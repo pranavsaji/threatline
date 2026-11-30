@@ -131,19 +131,47 @@ fix check is on.
 files out and cuts the change at whole files to keep the report under 256 KB; test results are never dropped. The web
 trigger answers `recorded-checking` while the check runs.
 
+## Fix brief: from "not fixed" to a pull request
+
+Threatline does not open the pull request itself: that would need write access to your repositories or a call out of
+Atlassian, and Threatline keeps to neither (it stays Runs on Atlassian, with no egress). Instead it hands the fix to the
+tools that already open pull requests from a Jira work item, such as Rovo Dev, Claude Code or Cursor.
+
+When the check holds a verified requirement as **not fixed**, **partly fixed** or **not shown**, Threatline builds a fix
+brief from the check's record:
+
+- the requirement (severity, title, acceptance criteria) and the commit and pull request it checked;
+- what the check found and what is still needed;
+- where to look (the requirement's file hints) and the lines it did find;
+- the suggested change, marked as written by Threatline Engine and to be reviewed before use;
+- how the developer knows it worked: push to the same pull request, and the hold clears when the new commit shows the fix.
+
+| Where | What |
+| --- | --- |
+| The requirement's sub-task | One comment per requirement per commit, as the app, text and code only (no links or mentions), at most 10 per check. A coding agent started from the sub-task reads it. |
+| Issue panel, Requirements | **Copy fix brief** under "Why and how to fix", and which sub-task it was posted on. |
+| Rovo agent and MCP | `get-security-requirements` returns `fixCheck.fixBrief` (Markdown) and `fixCheck.briefPostedOn`. |
+
+The brief is built by code, but its reason, missing and suggestion parts were written by a model that read the pull
+request author's text. So no brief is built for a change that looks like it addresses an AI, and any model-written part
+that itself reads like instructions to an AI is left out. Threatline never reads its own comments back as review
+context.
+
 ## Where it shows
 
 | Surface | What |
 | --- | --- |
 | Issue panel, Requirements | One quiet line per requirement. "Why and how to fix" or "Evidence" opens the checked quotes (path and line), what is still needed, a suggested change with **Copy suggested change**, and the deterministic signals (tests named for the requirement, whether the change touches the files the requirement points to). Champions get **Confirm it is fixed** on a held requirement. |
 | Header and Done gate | `fix_check_pending` and `fix_unconfirmed` reasons, like any other block. Attestations are issued only on a passing verdict, so Bitbucket's merge check and the GitHub Action block the merge too. |
-| Rovo agent and MCP | `get-security-requirements` returns `fixCheck` per requirement: verdict, commit, reason, evidence lines, what is missing, the suggested change, and `holdsDone`. |
+| Rovo agent and MCP | `get-security-requirements` returns `fixCheck` per requirement: verdict, commit, reason, evidence lines, what is missing, the suggested change, `holdsDone`, and the fix brief. |
+| The requirement's sub-task | The fix brief, once per commit (above). |
 | Risk ledger | `fix_check.completed` (actor `ci:<token id>`, per-requirement verdicts) and `fix_check.confirmed` (the champion). |
 
 ## Data and cost
 
 - **Stored:** the change only until the check finishes (in Forge storage, in parts), then deleted. The result keeps
-  short quotes of added lines (at most five per requirement, 300 characters each), the reason, and the suggestion.
+  short quotes of added lines (at most five per requirement, 300 characters each), the reason, and the suggestion. A
+  fix brief comment on a sub-task stays like any Jira comment.
 - **Who sees it:** anyone who can see the work item sees the quotes and suggestions for the requirements they can see.
   The CI token's project list decides which work items a pipeline can send a change for.
 - **Cost:** one deep-tier call per new commit, usually 5,000 to 25,000 input tokens and 1,000 to 4,000 output tokens

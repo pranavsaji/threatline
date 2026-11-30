@@ -1,4 +1,4 @@
-import { appendLedger, fixHold, MAX_FIX_DIFF, runFixCheck, type Usage } from '@threatline/core';
+import { appendLedger, fixBrief, fixHold, MAX_FIX_DIFF, runFixCheck, type FixBrief, type Usage } from '@threatline/core';
 import { FIX_CHECK_PROMPT_VERSION } from '@threatline/prompts';
 import { appError, err, ok, type FixCheckRecord, type Result } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
@@ -9,6 +9,8 @@ import { isBudgetPaused, monthOf } from './budget.js';
 import { isLicensed } from './license.js';
 import { refreshVerdict } from './verdict-service.js';
 import { fixCheckKey, readFixCheck } from './fix-check-store.js';
+import { postComment } from './notify.js';
+import type { AdfDoc, AdfNode } from '../adapters/jira.js';
 
 /**
  * Fix check (docs/FIX_CHECK.md), the Jira side: CI sends a pull request's diff with its report; the change is stored in
@@ -157,10 +159,68 @@ export async function fixCheckJob(deps: CoreDeps, job: FixJob, retriesLeft = 0):
     return finish({ status: 'failed', failure: r.error.code === 'budget' ? 'The check reached its token budget.' : 'Threatline Engine could not complete the check. Push again to re-run it.' });
   }
   log('fix_check.done', { issueKey: record.issueKey, checked: r.value.findings.length, fixed: r.value.findings.filter((f) => f.verdict === 'fixed').length, injection: r.value.injectionSuspected });
-  return finish({
+  const fin = await finish({
     status: 'done', findings: r.value.findings, files: r.value.files, omittedFiles: r.value.omittedFiles, model: [...usage.modelIds].join(', ') || undefined, promptVersion: FIX_CHECK_PROMPT_VERSION,
     ...(r.value.injectionSuspected ? { injectionSuspected: true } : {}),
   });
+  if (!fin.ok) return fin;
+  // Best effort, after the verdict is settled: a failed comment never fails the check (and never re-runs the model).
+  await postFixBriefs(deps, job.issueId, job.commitSha).catch((e: unknown) => log('fix_check.brief_failed', { issueKey: record.issueKey, error: e instanceof Error ? e.name : 'error' }));
+  return fin;
+}
+
+/** At most this many sub-task comments per commit, so a change that misses everything does not flood the project. */
+export const MAX_BRIEFS_PER_CHECK = 10;
+
+const text = (t: string, marks?: AdfNode['marks']): AdfNode => ({ type: 'text', text: t, ...(marks ? { marks } : {}) });
+const para = (...content: AdfNode[]): AdfNode => ({ type: 'paragraph', content });
+const bullets = (items: AdfNode[][]): AdfNode => ({ type: 'bulletList', content: items.map((c) => ({ type: 'listItem', content: [para(...c)] })) });
+
+/** The brief as a Jira comment: text and code only (no links, no mentions), so model-written text cannot ping or redirect anyone. */
+export function fixBriefAdf(b: FixBrief): AdfDoc {
+  const content: AdfNode[] = [
+    { type: 'heading', attrs: { level: 3 }, content: [text(`Threatline: ${b.headline.toLowerCase()}`)] },
+    bullets(b.lines.map((l) => [text(l)])),
+  ];
+  if (b.evidence.length > 0) content.push(para(text('Lines the check found in the change:')), bullets(b.evidence.map((e) => [text(e.at, [{ type: 'code' }]), text(` ${e.text}`)])));
+  if (b.suggestion) {
+    content.push(para(text(`Suggested change${b.suggestion.summary ? `: ${b.suggestion.summary}` : ''} `), text('(written by Threatline Engine from the pull request; review it before applying)', [{ type: 'em' }])));
+    content.push({ type: 'codeBlock', content: [text(b.suggestion.code)] });
+  }
+  content.push(para(text('Done when: ', [{ type: 'strong' }]), text(b.doneWhen)));
+  return { type: 'doc', version: 1, content };
+}
+
+/**
+ * Posts a fix brief on the sub-task of every requirement this commit's check holds as not (or partly) fixed, once per
+ * requirement per commit, as the app. Rovo Dev or any coding agent can open the pull request from there. Returns how
+ * many were posted.
+ */
+export async function postFixBriefs(deps: CoreDeps, issueId: string, commitSha: string): Promise<number> {
+  const rec = await readFixCheck(deps, issueId);
+  if (!rec.ok || !rec.value || rec.value.commitSha !== commitSha || rec.value.status !== 'done') return 0;
+  const record = rec.value;
+  const reqs = await deps.requirements.forIssue(issueId);
+  if (!reqs.ok) return 0;
+  const already = new Set((record.briefs ?? []).map((b) => b.requirementId));
+  const now = deps.clock.now();
+  const posted: NonNullable<FixCheckRecord['briefs']> = [];
+  for (const req of reqs.value) {
+    if (posted.length + already.size >= MAX_BRIEFS_PER_CHECK) break;
+    if (!req.subtaskKey || already.has(req.id)) continue;
+    const b = fixBrief(record, req, now);
+    if (!b) continue;
+    if (await postComment(deps, req.subtaskKey, fixBriefAdf(b))) posted.push({ requirementId: req.id, subtaskKey: req.subtaskKey, at: now.toISOString() });
+  }
+  if (posted.length === 0) return 0;
+  // Read again so a newer commit's record is never overwritten with this one's briefs.
+  const latest = await readFixCheck(deps, issueId);
+  if (latest.ok && latest.value && latest.value.commitSha === commitSha) {
+    const s = await save(deps, { ...latest.value, briefs: [...(latest.value.briefs ?? []), ...posted].slice(0, 40) });
+    if (!s.ok) log('fix_check.brief_save_failed', { issueId, code: s.error.code });
+  }
+  log('fix_check.briefs_posted', { issueKey: record.issueKey, count: posted.length });
+  return posted.length;
 }
 
 /**

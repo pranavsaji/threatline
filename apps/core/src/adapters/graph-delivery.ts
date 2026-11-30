@@ -1,9 +1,9 @@
 import type { GraphRequest } from './graph-enricher.js';
 
 /**
- * Teamwork Graph delivery links (Preview, as the viewing user): the pull requests and deployments linked to a Jira work
- * item, from any connected provider (Bitbucket, GitHub, GitLab, Jenkins, ...). Curated query fields need no persisted
- * query registration. Every string here comes from a third-party tool: it is display-only, trimmed and never sent to a
+ * Teamwork Graph delivery links (Preview, as the viewing user): the pull requests, deployments and security
+ * vulnerabilities linked to a Jira work item, from any connected provider (Bitbucket, GitHub, GitLab, Jenkins, Snyk,
+ * ...). Pull requests and deployments use curated fields; vulnerabilities use one persisted query. Every string here comes from a third-party tool: it is display-only, trimmed and never sent to a
  * model, and links are kept only when they are https.
  */
 
@@ -28,9 +28,26 @@ export interface LinkedDeployment {
   at: string | null;
 }
 
+export type VulnerabilitySeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
+
+/** A security vulnerability from a connected scanner (Snyk, GitHub, Mend, ...) linked to the work item. Display only. */
+export interface LinkedVulnerability {
+  id: string;
+  name: string;
+  url: string | null;
+  severity: VulnerabilitySeverity;
+  /** The provider's status, upper-cased and trimmed ("OPEN", "FIXED", "ACCEPTED_RISK", ...). */
+  status: string;
+  /** False only for a status that clearly means fixed, closed or accepted; an unknown status counts as open. */
+  open: boolean;
+  provider: string;
+  at: string | null;
+}
+
 export interface DeliveryLinks {
   pullRequests: LinkedPullRequest[];
   deployments: LinkedDeployment[];
+  vulnerabilities: LinkedVulnerability[];
   /** True when a query failed, was truncated or returned nothing because a scope is missing (TWG returns empty, not an error). */
   partial: boolean;
   reasons: string[];
@@ -49,6 +66,20 @@ export const PULL_REQUESTS_QUERY = `query threatline_linkedPullRequests($id: ID!
 export const DEPLOYMENTS_QUERY = `query threatline_linkedDeployments($id: ID!, $first: Int, $after: String) {
   jiraWorkItemLinkedExternalDeployments(id: $id, first: $first, after: $after) {
     edges { node { __typename ... on ExternalDeployment { id displayName url state lastUpdatedAt environment { displayName type } } } }
+    pageInfo { hasNextPage endCursor }
+  }
+}`;
+
+/**
+ * Persisted Cypher query (graph/queries/issueVulnerabilities.cypher), registered for this app on 2026-11-29. Teamwork
+ * Graph has no curated field for vulnerabilities. The key names the query, it grants nothing: only this app can run it,
+ * and rows are filtered to what the viewing user may see.
+ */
+export const VULNERABILITIES_QUERY_KEY = '5b92b55e-90e2-40b4-808f-90a451fbb9b4';
+
+export const VULNERABILITIES_QUERY = `query threatline_linkedVulnerabilities($queryKey: String!, $queryParams: CypherRequestParams, $first: Int, $after: String) {
+  customQuery(queryKey: $queryKey, queryParams: $queryParams, first: $first, after: $after) {
+    edges { node { columns { key value { __typename ... on CypherQueryResultNode { id data { __typename ... on ExternalVulnerability { id displayName url type status introducedAt lastUpdatedAt provider { name } } } } } } } }
     pageInfo { hasNextPage endCursor }
   }
 }`;
@@ -105,13 +136,38 @@ function toDeployment(n: Record<string, unknown>): LinkedDeployment | null {
   };
 }
 
-type Field = 'jiraWorkItemLinkedExternalPullRequests' | 'jiraWorkItemLinkedExternalDeployments';
+const SEVERITY = new Set<VulnerabilitySeverity>(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN']);
+/** Statuses that clearly mean nothing is left to do. Anything else, unknown included, is treated as open. */
+const CLOSED_STATUS = /^(FIXED|RESOLVED|CLOSED|DONE|REMEDIATED|ACCEPTED|ACCEPTED_RISK|RISK_ACCEPTED|IGNORED|DISMISSED|FALSE_POSITIVE|NOT_APPLICABLE|WONT_FIX)$/;
+
+/** One customQuery row (`RETURN vulnerability`): the hydrated ExternalVulnerability, or null for any other shape. */
+export function toVulnerability(row: Record<string, unknown>): LinkedVulnerability | null {
+  const cols = Array.isArray(row.columns) ? (row.columns as Array<{ value?: { data?: unknown } }>) : [];
+  const n = cols[0]?.value?.data;
+  if (typeof n !== 'object' || n === null) return null;
+  const v = n as Record<string, unknown>;
+  if (v.__typename !== 'ExternalVulnerability' || typeof v.id !== 'string' || !v.id) return null;
+  const status = cleanText(v.status, 40).toUpperCase().replace(/[\s-]+/g, '_') || 'UNKNOWN';
+  const provider = (typeof v.provider === 'object' && v.provider !== null ? v.provider : {}) as Record<string, unknown>;
+  return {
+    id: v.id,
+    name: cleanText(v.displayName) || 'Vulnerability',
+    url: safeUrl(v.url),
+    severity: pick(v.type, SEVERITY, 'UNKNOWN'),
+    status,
+    open: !CLOSED_STATUS.test(status),
+    provider: cleanText(provider.name, 60) || 'a connected tool',
+    at: isoOrNull(v.introducedAt) ?? isoOrNull(v.lastUpdatedAt),
+  };
+}
+
+type Field = 'jiraWorkItemLinkedExternalPullRequests' | 'jiraWorkItemLinkedExternalDeployments' | 'customQuery';
 
 async function runField<T>(
   request: GraphRequest,
   query: string,
   field: Field,
-  id: string,
+  vars: object,
   map: (n: Record<string, unknown>) => T | null,
 ): Promise<{ items: T[]; reasons: string[] }> {
   const items: T[] = [];
@@ -119,7 +175,7 @@ async function runField<T>(
   for (let page = 0; page < MAX_PAGES; page++) {
     let res: { data?: unknown; errors?: unknown[] };
     try {
-      res = await request(query, { id, first: PAGE, after });
+      res = await request(query, { ...vars, first: PAGE, after });
     } catch {
       return { items, reasons: [`graph_unavailable:${field}`] };
     }
@@ -148,22 +204,25 @@ async function runField<T>(
   return { items, reasons: [`graph_truncated:${field}`] };
 }
 
+const SEVERITY_ORDER: VulnerabilitySeverity[] = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'];
 const newestFirst = (a: string | null, b: string | null) => (b ?? '').localeCompare(a ?? '');
 
 export function graphDelivery(request: GraphRequest): { links(issueAri: string): Promise<DeliveryLinks> } {
   return {
     async links(issueAri) {
-      if (!ISSUE_ARI.test(issueAri)) return { pullRequests: [], deployments: [], partial: true, reasons: ['bad_issue_ari'] };
-      const [prs, deps] = await Promise.all([
-        runField(request, PULL_REQUESTS_QUERY, 'jiraWorkItemLinkedExternalPullRequests', issueAri, toPullRequest),
-        runField(request, DEPLOYMENTS_QUERY, 'jiraWorkItemLinkedExternalDeployments', issueAri, toDeployment),
+      if (!ISSUE_ARI.test(issueAri)) return { pullRequests: [], deployments: [], vulnerabilities: [], partial: true, reasons: ['bad_issue_ari'] };
+      const [prs, deps, vulns] = await Promise.all([
+        runField(request, PULL_REQUESTS_QUERY, 'jiraWorkItemLinkedExternalPullRequests', { id: issueAri }, toPullRequest),
+        runField(request, DEPLOYMENTS_QUERY, 'jiraWorkItemLinkedExternalDeployments', { id: issueAri }, toDeployment),
+        runField(request, VULNERABILITIES_QUERY, 'customQuery', { queryKey: VULNERABILITIES_QUERY_KEY, queryParams: { issueAri } }, toVulnerability),
       ]);
       const uniq = <T extends { id: string }>(xs: T[]) => [...new Map(xs.map((x) => [x.id, x])).values()];
       return {
         pullRequests: uniq(prs.items).sort((a, b) => newestFirst(a.updatedAt, b.updatedAt)),
         deployments: uniq(deps.items).sort((a, b) => newestFirst(a.at, b.at)),
-        partial: prs.reasons.length + deps.reasons.length > 0,
-        reasons: [...prs.reasons, ...deps.reasons],
+        vulnerabilities: uniq(vulns.items).sort((a, b) => Number(b.open) - Number(a.open) || SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity) || newestFirst(a.at, b.at)),
+        partial: prs.reasons.length + deps.reasons.length + vulns.reasons.length > 0,
+        reasons: [...prs.reasons, ...deps.reasons, ...vulns.reasons],
       };
     },
   };

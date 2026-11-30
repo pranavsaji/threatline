@@ -133,4 +133,4 @@ once the demo site shows a linked pull request and deployment (not in `docs/scre
 | `write:page:confluence` | Publish the threat-model page and ledger heads when a user asks. |
 | `manage:jira-project` | Project-level setup from the admin page. |
 | `manage:jira-configuration` (impersonation) | "Add the gate for me": adds the Done validator to a workflow, as the admin who clicks. |
-| `read:graph:issue:jira`, `read:graph:pull-request:external`, `read:graph:deployment:external` | Delivery check: PRs and deployments linked to the work item, as the viewer. |
+| `read:graph:issue:jira`, `read:graph:pull-request:external`, `read:graph:deployment:external`, `read:graph:vulnerability:external` | Delivery check: PRs, deployments and security vulnerabilities linked to the work item, as the viewer. |

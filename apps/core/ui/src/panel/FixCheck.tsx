@@ -84,7 +84,17 @@ export function FixCheckLine({ requirement, fix, champion, api, onChanged }: { r
           {notice}
         </span>
       )}
-      {open && finding && <FixDetail id={id} finding={finding} where={where} omitted={fix.omittedFiles} repeatReason={hold?.kind !== 'unconfirmed'} />}
+      {open && finding && (
+        <FixDetail
+          id={id}
+          finding={finding}
+          where={where}
+          omitted={fix.omittedFiles}
+          repeatReason={hold?.kind !== 'unconfirmed'}
+          brief={fix.fixBriefs?.[requirement.id]}
+          postedOn={fix.briefs?.find((b) => b.requirementId === requirement.id)?.subtaskKey}
+        />
+      )}
     </div>
   );
 }
@@ -97,14 +107,14 @@ function summary(f: Finding, pr: ReactNode): ReactNode {
   return <>Not in the {pr} yet.</>;
 }
 
-function FixDetail({ id, finding, where, omitted, repeatReason }: { id: string; finding: Finding; where: string; omitted: number; repeatReason: boolean }) {
+function FixDetail({ id, finding, where, omitted, repeatReason, brief, postedOn }: { id: string; finding: Finding; where: string; omitted: number; repeatReason: boolean; brief?: string; postedOn?: string }) {
   const [copied, setCopied] = useState<string | null>(null);
-  const copy = async (text: string) => {
+  const copy = async (text: string, what: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied('Copied the suggested change.');
+      setCopied(`Copied the ${what}.`);
     } catch {
-      setCopied('Your browser blocked copying. Select the code and copy it by hand.');
+      setCopied('Your browser blocked copying. Select the text and copy it by hand.');
     }
   };
   const signals = [
@@ -140,8 +150,26 @@ function FixDetail({ id, finding, where, omitted, repeatReason }: { id: string; 
           <span style={small}>Suggested change: {finding.suggestion.summary} (a suggestion from Threatline Engine; review it before use)</span>
           <pre style={{ ...code, padding: 8, borderRadius: 4, background: token('color.background.neutral'), maxHeight: 240, overflow: 'auto' }}>{finding.suggestion.code}</pre>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <Button spacing="compact" onClick={() => void copy(finding.suggestion!.code)}>
+            <Button spacing="compact" onClick={() => void copy(finding.suggestion!.code, 'suggested change')}>
               Copy suggested change
+            </Button>
+            {!brief && (
+              <span role="status" style={small}>
+                {copied}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+      {brief && (
+        <div style={{ display: 'grid', gap: 4 }}>
+          <span style={small}>
+            For a coding agent (Rovo Dev, Claude Code, Cursor): the requirement, what is missing, where to look and how it is checked again, ready to
+            open a pull request from.{postedOn ? ` Also posted on ${postedOn}.` : ''}
+          </span>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <Button spacing="compact" onClick={() => void copy(brief, 'fix brief')}>
+              Copy fix brief
             </Button>
             <span role="status" style={small}>
               {copied}

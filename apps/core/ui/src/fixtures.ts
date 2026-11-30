@@ -125,7 +125,20 @@ export const FIXTURES: Record<string, PanelDto> = {
         },
       ],
       confirmations: [],
+      briefs: [{ requirementId: 'req_1', subtaskKey: 'PAY-101', at: now }],
       holds: { req_1: { kind: 'unconfirmed', why: 'not_fixed' } },
+      fixBriefs: {
+        req_1: [
+          '## Threatline: not fixed by the pull request',
+          '',
+          '- Requirement (Critical): Re-authenticate before changing the account email',
+          '- Checked: acme/payments-service @ 4f1c2a9be03d (https://bitbucket.org/acme/payments-service/pull-requests/7).',
+          '- What the check found: changeEmail() still updates the address straight away; the new test only checks that the endpoint answers 200.',
+          '- Still needed: A one-time code sent to the old address, checked before the email changes.',
+          '',
+          'Done when: Push the fix to the same pull request. Threatline checks the new commit; the hold on PAY-6 clears when the change shows the fix and the requirement\'s tests pass.',
+        ].join('\n'),
+      },
     },
   },
 };

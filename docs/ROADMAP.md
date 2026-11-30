@@ -27,12 +27,16 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
   champion before Done or merge. Anything not fixed comes with what is still missing and a suggested change.
 - **Past incidents in the review itself** ([docs](MEMORY.md#in-the-review)): the gap check walks each past incident in
   the review context and asks whether this design repeats it.
+- **Fix brief** ([docs](FIX_CHECK.md#fix-brief-from-not-fixed-to-a-pull-request)): a requirement the pull request does
+  not fix gets a brief on its sub-task, in the panel and over MCP, for Rovo Dev or any coding agent to open the pull
+  request from. Threatline itself never writes to a repository.
+- **Linked vulnerabilities** (Teamwork Graph): open vulnerabilities from connected scanners (Snyk, GitHub, Mend, ...)
+  linked to the work item, in the Delivery tab, with an alert for open critical or high ones. Read as the viewer, never
+  stored or sent to a model.
 
 ## Next
 
-1. **Teamwork Graph memory.** Seen before and the gap check read Jira and Threatline's own history today. Next:
-   incidents and postmortems from connected tools (Jira Service Management, Opsgenie, Confluence) and code ownership
-   through Teamwork Graph, and the same CWE on recently shipped work.
-2. **Fix pull requests.** The fix check already writes a suggested change for each requirement still open; next, open
-   it as a pull request on request (never merged by Threatline).
-3. **Marketplace listing**, with per-site model and budget controls.
+1. **Teamwork Graph memory.** Seen before and the gap check read Jira and Threatline's own history today. Teamwork
+   Graph has no incident type for connected tools yet (only vulnerabilities, shown since 6.0.0). When it does:
+   incidents and postmortems from Opsgenie and others as review context, filtered to what each viewer may see.
+2. **Marketplace listing**, with per-site model and budget controls.

@@ -31,6 +31,13 @@ export interface RequirementDto {
     missing?: string;
     suggestedChange?: string;
     holdsDone: boolean;
+    /**
+     * When the check holds the requirement as not (or partly) fixed: everything a coding agent needs to fix it, in
+     * Markdown (requirement, what is missing, where to look, the suggested change, how it is re-checked).
+     */
+    fixBrief?: string;
+    /** The sub-task the brief was also posted on, when it was. */
+    briefPostedOn?: string;
   };
 }
 
@@ -72,6 +79,8 @@ export function fixCheckFor(fix: FixCheckDto | undefined, id: string): Requireme
     ...(f.quotes.length > 0 ? { evidence: f.quotes.map((q) => `${q.path}:${q.line}: ${q.text}`) } : {}),
     ...(f.missing ? { missing: f.missing } : {}),
     ...(f.suggestion ? { suggestedChange: `${f.suggestion.summary}\n${f.suggestion.code}` } : {}),
+    ...(fix.fixBriefs[id] ? { fixBrief: fix.fixBriefs[id] } : {}),
+    ...(fix.briefs?.find((b) => b.requirementId === id) ? { briefPostedOn: fix.briefs.find((b) => b.requirementId === id)!.subtaskKey } : {}),
   };
 }
 
