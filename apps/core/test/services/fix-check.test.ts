@@ -124,7 +124,7 @@ describe('fix check (docs/FIX_CHECK.md): CI sends the change, Threatline Engine 
     expect(body(again).fixCheck).toBe('already_checked');
     expect(s.t.pushed).toEqual([]);
     await s.report({ commitSha: SHA2, results: [] });
-    expect(s.t.pushed).toEqual([{ kind: 'fix_check', issueId: ISSUE, commitSha: SHA2, repo: 'acme/payments' }]);
+    expect(s.t.pushed).toEqual([{ kind: 'fix_check', issueId: ISSUE, commitSha: SHA2, repo: 'acme/payments' }, { kind: 'propagate', issueId: ISSUE }]);
     s.t.pushed.length = 0;
     await handleJob(s.t.deps, { kind: 'fix_check', issueId: ISSUE, commitSha: SHA, repo: 'acme/payments' });
     expect(((await readFixCheck(s.t.deps, ISSUE, 'acme/payments')) as { ok: true; value: { commitSha: string; status: string } }).value).toMatchObject({ commitSha: SHA2, status: 'pending' });

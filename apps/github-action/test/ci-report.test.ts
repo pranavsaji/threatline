@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { actionReportConfig, cliReportConfig, findJUnitFiles, globToRegExp, runCiReport, type CiReportInput } from '../src/ci-report.js';
+import { actionReportConfig, cliReportConfig, findJUnitFiles, fitDiff, globToRegExp, runCiReport, type CiReportInput } from '../src/ci-report.js';
 
 const A = 'req_1a2b3c4d5e6f7a8b';
 const B = 'req_0000ffff0000ffff';
@@ -237,6 +237,9 @@ describe('fix check (docs/FIX_CHECK.md): sending the change', () => {
     expect((calls[0]!.body.diff as string).length).toBeGreaterThan(100_000);
     // The files that did not fit are still named, so the check cannot call the change fixed on what it saw.
     expect(calls[0]!.body.diff).toContain('diff --git a/f39.ts b/f39.ts\n');
+  });
+  it('audit round 2: with no room left even for file names, fitDiff sends nothing (and the report is then not sent)', () => {
+    expect(fitDiff(DIFF, 10)).toEqual({ text: '', left: ['src/refund.ts', 'pnpm-lock.yaml'] });
   });
   it('audit J-12: a change of only generated files is still sent (headers only), so the check holds instead of not running', async () => {
     const only = 'diff --git a/vendor/x/auth.go b/vendor/x/auth.go\n--- a/vendor/x/auth.go\n+++ b/vendor/x/auth.go\n@@ -1 +1,2 @@\n a\n+check()\n';

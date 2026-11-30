@@ -1,4 +1,5 @@
 import { rebuildAcceptances, releaseReadiness, type ReleaseCall } from '@threatline/core';
+import { scopeVerdict } from '../services/verdict-scope.js';
 import type { Severity, Verdict } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -62,7 +63,8 @@ export async function getReleaseReadiness(payload: ActionPayload & Record<string
         inheritedFrom: [],
         updatedAt: now.toISOString(),
       };
-      return { issueKey: i.key, issueId: i.id, verdict };
+      // Ancestors this caller cannot open are named "a parent work item", as in the panel.
+      return { issueKey: i.key, issueId: i.id, verdict: await scopeVerdict(deps, caller, verdict) };
     }),
   );
   // Only acceptances whose requirement this caller can see are named; the others still make the call Conditional.

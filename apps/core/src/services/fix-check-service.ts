@@ -1,4 +1,4 @@
-import { appendLedger, fixBrief, fixCheckCovers, fixHold, MAX_FIX_DIFF, runFixCheck, type FixBrief, type Usage } from '@threatline/core';
+import { appendLedger, earlierFixes, fixBrief, fixCheckCovers, fixHold, MAX_FIX_DIFF, runFixCheck, type FixBrief, type Usage } from '@threatline/core';
 import { FIX_CHECK_PROMPT_VERSION } from '@threatline/prompts';
 import { appError, err, ok, type AppError, type FixCheckRecord, type Requirement, type Result } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
@@ -8,7 +8,7 @@ import type { ReviewJob } from '../jobs/types.js';
 import { isBudgetPaused, monthOf } from './budget.js';
 import { isLicensed } from './license.js';
 import { refreshVerdict } from './verdict-service.js';
-import { addFixRepo, dropLegacyFixCheck, readFixCheck, readFixChecks, saveFixCheck } from './fix-check-store.js';
+import { addFixCovered, readFixCheck, readFixChecks, saveFixCheck } from './fix-check-store.js';
 import { citesOnlyTheWorkItem } from './viewer-scope.js';
 import { postComment } from './notify.js';
 import type { AdfDoc, AdfNode } from '../adapters/jira.js';
@@ -33,13 +33,18 @@ type FixJob = Extract<ReviewJob, { kind: 'fix_check' }>;
 const voidOk = (): Result<void> => ok(undefined);
 const save = saveFixCheck;
 
-async function dropDiff(deps: Pick<CoreDeps, 'state'>, issueId: string, repo: string): Promise<void> {
-  for (let n = 0; n < MAX_CHUNKS; n++) await deps.state.delete(diffKey(issueId, repo, n)).catch(() => undefined);
+async function dropDiff(deps: Pick<CoreDeps, 'state'>, issueId: string, repo: string, legacy = false): Promise<void> {
+  for (let n = 0; n < MAX_CHUNKS; n++) await deps.state.delete(legacy ? `fixcheck-diff:${issueId}:${n}` : diffKey(issueId, repo, n)).catch(() => undefined);
 }
 
-/** Requirements this repository's check speaks for now (by evidence), added to those it already covered. */
-const coveredNow = (record: FixCheckRecord, reqs: readonly Requirement[], prior: readonly string[] = []): string[] =>
-  [...new Set([...prior, ...(record.covered ?? []), ...reqs.filter((r) => fixCheckCovers(record, r)).map((r) => r.id)])].slice(0, 200);
+/** Recomputes the work item's descendants (requirement sub-tasks) after a fix check changed. Best effort. */
+async function propagate(deps: CoreDeps, issueId: string): Promise<void> {
+  const q = await deps.queue.push([{ kind: 'propagate', issueId }]).catch(() => null);
+  if (!q?.ok) log('fix_check.propagate_failed', { issueId });
+}
+
+/** Requirements this repository's check speaks for now, by their evidence. */
+const coveredNow = (record: FixCheckRecord, reqs: readonly Requirement[]): string[] => reqs.filter((r) => fixCheckCovers(record, r)).map((r) => r.id);
 
 const fixChecksPerMonth = (): number => {
   const raw = process.env.THREATLINE_MAX_FIX_CHECKS_PER_MONTH?.trim() ?? '';
@@ -73,20 +78,22 @@ export async function startFixCheck(deps: CoreDeps, req: FixCheckRequest): Promi
   if (p && p.commitSha === req.commitSha && (p.status === 'done' || (p.status === 'pending' && now.getTime() - Date.parse(p.requestedAt) < FIX_RESTART_AFTER_MS))) return ok(p);
   const reqs = await deps.requirements.forIssue(req.issueId);
   if (!reqs.ok) return reqs;
-  const indexed = await addFixRepo(deps, req.issueId, req.repo);
-  if (!indexed.ok) return indexed;
   const base: FixCheckRecord = {
     issueId: req.issueId, issueKey: req.issueKey, repo: req.repo, commitSha: req.commitSha, ...(req.prUrl ? { prUrl: req.prUrl } : {}), runUrl: req.runUrl,
     status: 'pending', requestedAt: now.toISOString(), by: req.by, files: 0, omittedFiles: 0, findings: [], confirmations: [],
   };
-  // What this repository's earlier checks covered stays covered: a new commit can show a fix, not shed a hold.
-  const covered = coveredNow({ ...base, ...(p?.covered ? { covered: p.covered } : {}) }, reqs.value, p && p.repo.toLowerCase() === req.repo.toLowerCase() ? coveredNow(p, reqs.value) : []);
-  if (covered.length > 0) base.covered = covered;
+  // What this repository's previous change showed fixed carries forward while the new change leaves those files alone.
+  const earlier = earlierFixes(p && p.commitSha !== req.commitSha ? p : null);
+  if (earlier.length > 0) base.earlier = earlier;
+  // What this change's evidence covers now is recorded at once (what earlier checks covered stays in the list): a new
+  // commit can show a fix, not shed a hold.
+  const covered = await addFixCovered(deps, req.issueId, req.repo, coveredNow(base, reqs.value));
+  if (!covered.ok) return covered;
   const fail = async (failure: string) => {
     const r: FixCheckRecord = { ...base, status: 'failed', failure, finishedAt: now.toISOString() };
     const s = await save(deps, r);
     log('fix_check.not_run', { issueKey: req.issueKey, failure });
-    if (s.ok) await dropLegacyFixCheck(deps, req.issueId, req.repo);
+    if (s.ok) await propagate(deps, req.issueId);
     return s.ok ? ok(r) : s;
   };
   if (!isLicensed(await deps.license.state())) return fail('Threatline has no active license on this site, so the change was not checked.');
@@ -106,11 +113,16 @@ export async function startFixCheck(deps: CoreDeps, req: FixCheckRequest): Promi
   }
   const s = await save(deps, base);
   if (!s.ok) return s;
-  await dropLegacyFixCheck(deps, req.issueId, req.repo);
-  const q = await deps.queue.push([{ kind: 'fix_check', issueId: req.issueId, commitSha: req.commitSha, repo: req.repo }]);
+  // The pending record holds what it covers: requirement sub-tasks follow (their stored verdicts are recomputed).
+  const q = await deps.queue.push([
+    { kind: 'fix_check', issueId: req.issueId, commitSha: req.commitSha, repo: req.repo },
+    { kind: 'propagate', issueId: req.issueId },
+  ]);
   if (!q.ok) {
     // Nothing will settle this record: mark it failed (it holds), so CI's retry of the same commit starts it again.
     await save(deps, { ...base, status: 'failed', failure: 'The check could not be queued. Retry the report or push again.', finishedAt: now.toISOString() });
+    // The queue is down, so the propagate above was not queued either: recompute the work item's own verdict here.
+    await refreshVerdict(deps, req.issueId).catch(() => undefined);
     return q;
   }
   log('fix_check.requested', { issueKey: req.issueKey, bytes: req.diff.length });
@@ -118,23 +130,34 @@ export async function startFixCheck(deps: CoreDeps, req: FixCheckRequest): Promi
 }
 
 /**
- * CI just verified these requirements on this commit: the repository's check covers them from now on, whatever their
- * evidence becomes later. Best effort (the job also records what its change covered when it settles).
+ * A requirement was just marked Verified (by a person or an agent): every repository's check its evidence points to
+ * covers it from now on, so swapping the evidence later cannot shed that check's hold. Best effort, logged.
  */
-export async function markFixCovered(deps: CoreDeps, issueId: string, repo: string, commitSha: string, requirementIds: readonly string[]): Promise<void> {
-  if (requirementIds.length === 0) return;
-  const rec = await readFixCheck(deps, issueId, repo);
-  if (!rec.ok || !rec.value || rec.value.commitSha !== commitSha) return;
-  const covered = [...new Set([...(rec.value.covered ?? []), ...requirementIds])].slice(0, 200);
-  if (covered.length === (rec.value.covered ?? []).length) return;
-  const s = await save(deps, { ...rec.value, covered });
-  if (!s.ok) log('fix_check.cover_failed', { issueId, code: s.error.code });
+export async function noteFixCoverage(deps: CoreDeps, issueId: string, req: Requirement): Promise<void> {
+  const all = await readFixChecks(deps, issueId);
+  if (!all.ok) return log('fix_check.cover_failed', { issueId, code: all.error.code });
+  for (const r of all.value) {
+    if (r.covered?.includes(req.id) || !fixCheckCovers(r, req)) continue;
+    const c = await addFixCovered(deps, issueId, r.repo, [req.id]);
+    if (!c.ok) log('fix_check.cover_failed', { issueId, code: c.error.code });
+  }
 }
 
-async function readDiff(deps: Pick<CoreDeps, 'state'>, issueId: string, repo: string): Promise<string | null> {
+/**
+ * CI just verified these requirements: the repository's checks cover them from now on, whatever their evidence becomes
+ * later. Kept apart from the record (a grow-only list), so it never rewrites a record the job may be settling.
+ */
+export async function markFixCovered(deps: CoreDeps, issueId: string, repo: string, requirementIds: readonly string[]): Promise<void> {
+  const c = await addFixCovered(deps, issueId, repo, requirementIds);
+  if (!c.ok) log('fix_check.cover_failed', { issueId, code: c.error.code });
+}
+
+async function readDiff(deps: Pick<CoreDeps, 'state'>, issueId: string, repo: string, legacy = false): Promise<string | null> {
   let out = '';
   for (let n = 0; n < MAX_CHUNKS; n++) {
-    const part = await deps.state.get<unknown>(diffKey(issueId, repo, n)).catch(() => undefined);
+    // A 5.18 job (no repository) stored its change under the old keys.
+    const key = legacy ? `fixcheck-diff:${issueId}:${n}` : diffKey(issueId, repo, n);
+    const part = await deps.state.get<unknown>(key).catch(() => undefined);
     if (typeof part !== 'string') break;
     out += part;
   }
@@ -164,8 +187,9 @@ export async function fixCheckJob(deps: CoreDeps, job: FixJob, retriesLeft = 0):
     if (!latest.ok) return latest;
     if (!latest.value || latest.value.commitSha !== job.commitSha || latest.value.status !== 'pending') return voidOk();
     const merged: FixCheckRecord = { ...latest.value, ...patch, finishedAt: deps.clock.now().toISOString() };
-    const covered = coveredNow(merged, reqs);
-    const done: FixCheckRecord = { ...merged, ...(covered.length > 0 ? { covered } : {}) };
+    const covered = await addFixCovered(deps, job.issueId, repo, coveredNow(merged, reqs));
+    if (!covered.ok) return covered;
+    const done: FixCheckRecord = merged;
     // Ledger first: the settled check changes what the gates say, so it is recorded before it takes effect. A failed
     // entry is an error; the record stays pending (it holds) and the job retries.
     const l = await appendLedger(deps.ledger, deps.clock, 'fix_check.completed', {
@@ -178,13 +202,13 @@ export async function fixCheckJob(deps: CoreDeps, job: FixJob, retriesLeft = 0):
     }
     const s = await save(deps, done);
     if (!s.ok) return s;
-    await dropDiff(deps, job.issueId, repo);
+    await dropDiff(deps, job.issueId, repo, job.repo === undefined);
     const v = await refreshVerdict(deps, job.issueId);
     if (!v.ok) return v;
     return deps.queue.push([{ kind: 'propagate', issueId: job.issueId }]);
   };
   if (!isLicensed(await deps.license.state())) return finish({ status: 'failed', failure: 'Threatline has no active license on this site, so the change was not checked.' });
-  const diff = await readDiff(deps, job.issueId, repo);
+  const diff = await readDiff(deps, job.issueId, repo, job.repo === undefined);
   if (!diff) return finish({ status: 'failed', failure: 'The change was not stored, so it could not be checked. Push again to re-run the check.' });
   const [reqs, latest, policy] = await Promise.all([deps.requirements.forIssue(job.issueId), deps.reviews.latest(job.issueId), deps.config.site()]);
   if (!reqs.ok) return retriesLeft > 0 ? reqs : finish({ status: 'failed', failure: 'Threatline could not read the requirements, so the change was not checked. Push again to re-run it.' });
@@ -195,7 +219,7 @@ export async function fixCheckJob(deps: CoreDeps, job: FixJob, retriesLeft = 0):
   if (!threats.ok) return gave(threats);
   const usage: Usage = { tokensIn: 0, tokensOut: 0, modelIds: new Set() };
   const nonce = globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-  const r = await runFixCheck({ llm: deps.llm, policy: policy.value }, { requirements: reqs.value, threats: threats.value, diff }, usage, nonce);
+  const r = await runFixCheck({ llm: deps.llm, policy: policy.value }, { requirements: reqs.value, threats: threats.value, diff, ...(record.earlier ? { earlier: record.earlier } : {}) }, usage, nonce);
   if (usage.tokensIn > 0 || usage.tokensOut > 0) {
     const m = await deps.usage.add(monthOf(deps.clock.now()), { tokensIn: usage.tokensIn, tokensOut: usage.tokensOut, reviews: 0 });
     if (!m.ok) log('fix_check.usage_failed', { code: m.error.code });
@@ -269,6 +293,9 @@ export async function postFixBriefs(deps: CoreDeps, issueId: string, repo: strin
     if (!t || !citesOnlyTheWorkItem(t, facts.value, issueId)) continue;
     const b = fixBrief(record, req, now);
     if (!b) continue;
+    // Claimed before posting (a get-and-set), so two deliveries of the same job running at once post it once.
+    const claim = await deps.state.swap<unknown>(`fixbrief:${issueId}:${repo.trim().toLowerCase().replace('/', '#')}:${commitSha}:${req.id}`, now.toISOString()).catch(() => 'unknown');
+    if (claim !== undefined) continue;
     if (await postComment(deps, req.subtaskKey, fixBriefAdf(b))) posted.push({ requirementId: req.id, subtaskKey: req.subtaskKey, at: now.toISOString() });
   }
   if (posted.length === 0) return 0;
@@ -319,5 +346,7 @@ export async function confirmFix(deps: CoreDeps, actor: string, issueId: string,
   }
   const v = await refreshVerdict(deps, issueId);
   if (!v.ok) log('fix_check.verdict_refresh_failed', { issueId, code: v.error.code });
+  // The requirement's sub-task follows the confirmation.
+  await propagate(deps, issueId);
   return ok(last);
 }

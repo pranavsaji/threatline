@@ -20,6 +20,7 @@ import { isLicensed, licenseRefusal } from '../services/license.js';
 import type { DeliveryLinks, LinkedDeployment, LinkedPullRequest, LinkedVulnerability, VulnerabilitySeverity } from '../adapters/graph-delivery.js';
 import { engineStage, scopeFirstLook, storedFirstLook, type FirstLookDto } from '../services/first-look.js';
 import { readFixChecks } from '../services/fix-check-store.js';
+import { scopeVerdict } from '../services/verdict-scope.js';
 import { fixBrief, fixBriefMarkdown, fixHold, type FixHold } from '@threatline/core';
 import type { FixCheckRecord } from '@threatline/shared';
 
@@ -121,6 +122,7 @@ export function fixCheckDto(record: FixCheckRecord, shown: readonly Requirement[
     findings: record.findings.filter((f) => ids.has(f.requirementId)),
     confirmations: record.confirmations.filter((c) => ids.has(c.requirementId)),
     ...(record.briefs ? { briefs: record.briefs.filter((b) => ids.has(b.requirementId)) } : {}),
+    ...(record.covered ? { covered: record.covered.filter((id) => ids.has(id)) } : {}),
     holds,
     fixBriefs,
   };
@@ -195,30 +197,6 @@ export async function scopedReview(deps: CoreDeps, v: Viewer, reviewId: string, 
 function viewerScore(stored: number, scoped: { threats: Threat[]; facts: ContextFact[]; hiddenFacts: number; hiddenThreats: number }): number {
   if (scoped.hiddenFacts === 0 && scoped.hiddenThreats === 0) return stored;
   return riskScore(scoped.threats, reviewSignals(scoped.facts, []));
-}
-
-const HIDDEN_PARENT = 'a parent work item';
-
-/**
- * Security: an inherited reason names its ancestor ("SEC-9: …") and that ancestor's sub-tasks. For an ancestor this
- * viewer cannot browse, the reason says "A parent work item" and drops the ancestor's requirement ids and link; the
- * Done-gate message (built for everyone) is dropped too. A failed check counts as not browsable.
- */
-async function scopeVerdict<V extends Verdict & { message?: unknown }>(deps: CoreDeps, accountId: string, verdict: V): Promise<V> {
-  const keys = [...new Set(verdict.inheritedFrom)];
-  if (keys.length === 0) return verdict;
-  const browsable = await Promise.all(keys.map((k) => deps.jira.canBrowse(accountId, k).then((r) => r.ok && r.value, () => false)));
-  const hidden = new Set(keys.filter((_, i) => !browsable[i]));
-  if (hidden.size === 0) return verdict;
-  const { message: _m, ...rest } = verdict;
-  return {
-    ...rest,
-    inheritedFrom: verdict.inheritedFrom.map((k) => (hidden.has(k) ? HIDDEN_PARENT : k)),
-    reasons: verdict.reasons.map((r) => {
-      const from = [...hidden].find((k) => r.message.startsWith(`${k}: `));
-      return from ? { code: r.code, message: `A parent work item you cannot open blocks this (${r.code.replace(/_/g, ' ')}).` } : r;
-    }),
-  } as V;
 }
 
 /** The stored verdict carries the unscoped score (indexed for JQL): the panel's copy gets the viewer's score, or none. */

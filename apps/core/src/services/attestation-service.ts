@@ -1,4 +1,5 @@
 import { appendLedger, issueAttestation } from '@threatline/core';
+import { scopeVerdict } from './verdict-scope.js';
 import { appError, err, ok, type BlockReason, type Result } from '@threatline/shared';
 import { ISSUE_KEY } from '../actions/common.js';
 import type { CoreDeps } from '../deps.js';
@@ -46,7 +47,8 @@ export async function requestAttestation(deps: CoreDeps, i: { issueKey: string; 
   if (!refreshed.ok) return ok({ blocking: [{ code: 'review_failed', message: 'Threatline could not check this work item’s security verdict just now. Try again in a minute.' }] });
   const verdict = await storedVerdict(deps, issue.value.id);
   if (!verdict) return ok({ blocking: [{ code: 'review_failed', message: 'Threatline could not read this work item’s security verdict. Re-run the review from the Threatline panel.' }] });
-  if (verdict.state === 'block') return ok({ blocking: verdict.reasons });
+  // Ancestors the caller cannot open are named "a parent work item", as in the panel.
+  if (verdict.state === 'block') return ok({ blocking: (await scopeVerdict(deps, i.accountId, verdict)).reasons });
   // Final review C1: an unreviewed item's free pass must not become a merge attestation for sensitive changes.
   if (verdict.unreviewed)
     return ok({ blocking: [{ code: 'no_review', message: `Threatline does not review ${issue.value.key} (its project or issue type is not enabled), so it cannot attest a merge. Name the reviewed story or epic in the pull request and request the attestation there.` }] });

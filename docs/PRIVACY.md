@@ -41,8 +41,10 @@ item) a viewer cannot open. Admin pages are limited to Jira administrators.
 - The risk ledger and attestation records: for the life of the installation, because they are an audit trail.
 - Uninstalling Threatline removes its stored data according to Atlassian's Forge rules for app storage.
 - On the admin page, an administrator can export a project's evidence pack (Risk ledger) and, once Threatline is turned
-  off for a project, purge its reviews, gathered text and requirements (Data retention). Purges are recorded in the
-  ledger; the ledger itself is kept.
+  off for a project, purge its reviews, gathered text, requirements and fix checks (Data retention). Purges are
+  recorded in the ledger; the ledger itself is kept.
+- Fix checks: the pull request's change is deleted as soon as its check finishes; the result (short quotes of added
+  lines, the model's reason and suggestion) is kept until a newer change replaces it or the project is purged.
 
 ## Contact
 

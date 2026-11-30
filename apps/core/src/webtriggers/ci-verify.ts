@@ -160,7 +160,11 @@ export async function ciVerify(deps: CoreDeps, req: WebTriggerRequestLike): Prom
       issueId: target.id, issueKey: target.key, repo: report.repo, commitSha: report.commitSha, runUrl: report.runUrl, by: token.id, diff: report.diff,
       ...(report.prUrl ? { prUrl: report.prUrl } : {}),
     });
-    if (!started.ok) return unavailable();
+    if (!started.ok) {
+      // A check that could not start may still have left a failed record that holds: the gates must say so now.
+      await refreshVerdict(deps, target.id).catch(() => undefined);
+      return started.error.code === 'validation' ? refuse(400, 'validation', `The fix check could not start: ${started.error.message}.`) : unavailable();
+    }
     fixCheck = started.value.status === 'failed' ? 'not_run' : started.value.status === 'done' ? 'already_checked' : 'checking';
   }
 
@@ -220,7 +224,7 @@ export async function ciVerify(deps: CoreDeps, req: WebTriggerRequestLike): Prom
   // its evidence becomes: a hold cannot be shed later by swapping the evidence.
   if (fixCheck) {
     const ids = results.filter((r) => r.outcome === 'verified' || r.outcome === 'already_verified').map((r) => r.requirementId);
-    await markFixCovered(deps, target.id, report.repo, report.commitSha, ids);
+    await markFixCovered(deps, target.id, report.repo, ids);
   }
 
   // A fix check changes the verdict even when no requirement moved: recompute it rather than read the stored one.

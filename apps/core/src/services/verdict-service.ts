@@ -284,7 +284,7 @@ async function writeFailClosed(deps: CoreDeps, issueId: string, panelUrl: string
 /**
  * A Threatline requirement sub-task follows its own requirement rather than inheriting the whole story's block: it blocks
  * while any story reason names that requirement (open, waiting on the fix check, held by the fix check) or its threat
- * (waiting for a champion), and is lenient when the story is, for as long as the story is: an overridden story's
+ * (waiting for a champion), or while the story's review is not settled, and is lenient when the story is, for as long as the story is: an overridden story's
  * sub-task passes only until the override ends.
  */
 const SUBTASK_BLOCKS: Partial<Record<BlockReason['code'], (key: string) => string>> = {
@@ -295,13 +295,20 @@ const SUBTASK_BLOCKS: Partial<Record<BlockReason['code'], (key: string) => strin
   injection_unconfirmed: (k) => `The threat behind this requirement came from content that looked like instructions to the AI. A security champion must confirm it on ${k}.`,
 };
 
+/**
+ * Story reasons that mean its latest review is not settled (no review, re-running, failed, paused): the story's threats,
+ * and so what its requirements still need, are not known, so a requirement's sub-task cannot pass either.
+ */
+const UNSETTLED: ReadonlySet<BlockReason['code']> = new Set(['no_review', 'review_failed', 'agent_missing', 'budget_paused']);
+
 function requirementSubtaskVerdict(req: Requirement, story: Verdict, storyKey: string, now: Date): Verdict {
   // needs_human and injection_unconfirmed list threat ids; the others list requirement ids.
   const names = (r: BlockReason) => (r.requirementIds ?? []).includes(r.code === 'needs_human' || r.code === 'injection_unconfirmed' ? req.threatId : req.id);
-  const hits = story.reasons.filter((r) => SUBTASK_BLOCKS[r.code] && names(r));
+  const unsettled = story.reasons.filter((r) => UNSETTLED.has(r.code)).map((r) => ({ code: r.code, message: `${storyKey}: ${r.message}` }));
+  const hits = [...unsettled, ...story.reasons.filter((r) => SUBTASK_BLOCKS[r.code] && names(r))];
   const base = { reviewId: story.reviewId, revision: story.revision, inheritedFrom: [], updatedAt: now.toISOString() };
   if (hits.length === 0) return { state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [], ...base };
-  const reasons: BlockReason[] = hits.map((r) => ({ code: r.code, message: SUBTASK_BLOCKS[r.code]!(storyKey) }));
+  const reasons: BlockReason[] = hits.map((r) => ({ code: r.code, message: SUBTASK_BLOCKS[r.code]?.(storyKey) ?? r.message }));
   return {
     state: story.state,
     ...(story.overridden ? { overridden: true } : {}),

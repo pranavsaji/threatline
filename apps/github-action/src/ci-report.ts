@@ -276,7 +276,12 @@ export async function runCiReport(i: CiReportInput): Promise<CiReportOutcome> {
     if (change !== undefined) {
       // Test results are never dropped; the change is cut at whole files to fit what is left of the report.
       const fit = fitDiff(change, MAX_BODY_BYTES - Buffer.byteLength(body, 'utf8') - 64);
-      if (!fit.text) {
+      if (!fit.text && change.trim()) {
+        // The test results leave no room for even the names of the changed files: nothing is sent, rather than let
+        // requirements verify with no fix check.
+        problems.push(`${issueKey}: the test results fill the report, so the change could not be sent for the fix check and nothing was reported. Report fewer tests per run (only those whose names carry a requirement id).`);
+        continue;
+      } else if (!fit.text) {
         lines.push(`${issueKey}: the change is empty, so no fix check was sent.`);
       } else {
         body = JSON.stringify({ ...report, diff: fit.text });

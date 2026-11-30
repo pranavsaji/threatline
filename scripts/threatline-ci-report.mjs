@@ -335,7 +335,10 @@ async function runCiReport(i) {
       return fail(`Threatline: the report for ${issueKey} is larger than 256 KB (${cases.length} tests). Report fewer test files with the junit input; results are never dropped to fit.`, lines);
     if (change !== void 0) {
       const fit = fitDiff(change, MAX_BODY_BYTES - Buffer.byteLength(body, "utf8") - 64);
-      if (!fit.text) {
+      if (!fit.text && change.trim()) {
+        problems.push(`${issueKey}: the test results fill the report, so the change could not be sent for the fix check and nothing was reported. Report fewer tests per run (only those whose names carry a requirement id).`);
+        continue;
+      } else if (!fit.text) {
         lines.push(`${issueKey}: the change is empty, so no fix check was sent.`);
       } else {
         body = JSON.stringify({ ...report, diff: fit.text });

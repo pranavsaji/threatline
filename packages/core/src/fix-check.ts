@@ -268,6 +268,45 @@ export function settleFixCheck(targets: readonly Requirement[], files: readonly 
   });
 }
 
+/**
+ * A requirement an earlier commit of this repository was shown to fix stays fixed when this change touches none of the
+ * files the fix's quotes are in: a follow-up pull request is not asked to fix it again. A change to any of those files is
+ * judged afresh (it may undo the fix), and nothing is carried through a change that looks like it addresses an AI.
+ */
+export function carryForward(
+  findings: readonly FixFinding[],
+  earlier: FixCheckRecord['earlier'],
+  files: readonly ChangedFile[],
+  injectionSuspected: boolean,
+): FixFinding[] {
+  if (injectionSuspected || !earlier?.length) return [...findings];
+  const touched = new Set(files.map((f) => f.path));
+  return findings.map((f) => {
+    if (f.verdict === 'fixed') return f;
+    const e = earlier.find((x) => x.requirementId === f.requirementId);
+    if (!e || e.quotes.length === 0 || e.quotes.some((q) => touched.has(q.path))) return f;
+    const at = [...new Set(e.quotes.map((q) => q.path))].join(', ');
+    return {
+      requirementId: f.requirementId,
+      verdict: 'fixed' as const,
+      reason: `Fixed by commit ${e.commitSha.slice(0, 12)} of this repository; this change does not touch ${at}.`.slice(0, 400),
+      quotes: e.quotes,
+      testsNamed: f.testsNamed,
+      touchesHints: f.touchesHints,
+      carriedFrom: e.commitSha,
+    };
+  });
+}
+
+/** What a settled check passes on to the next commit of its repository: the requirements it showed fixed. */
+export function earlierFixes(record: FixCheckRecord | null | undefined): NonNullable<FixCheckRecord['earlier']> {
+  if (!record || record.status !== 'done' || record.injectionSuspected) return [];
+  return record.findings
+    .filter((f) => f.verdict === 'fixed' && f.quotes.length > 0)
+    .map((f) => ({ requirementId: f.requirementId, commitSha: f.carriedFrom ?? record.commitSha, quotes: f.quotes }))
+    .slice(0, 40);
+}
+
 /** The prompt items: each requirement with its threat's own words, so "fixed" means the attack stops. */
 export function fixCheckItems(targets: readonly Requirement[], threats: readonly Threat[]): FixCheckItem[] {
   return targets.map((r, n) => {
@@ -279,7 +318,7 @@ export function fixCheckItems(targets: readonly Requirement[], threats: readonly
 /** Runs the check: one deep-tier call, validated (one repair), then settled by code. */
 export async function runFixCheck(
   deps: Pick<PipelineDeps, 'llm' | 'policy'> & { budget?: StageBudget },
-  input: { requirements: readonly Requirement[]; threats: readonly Threat[]; diff: string },
+  input: { requirements: readonly Requirement[]; threats: readonly Threat[]; diff: string; earlier?: FixCheckRecord['earlier'] },
   usage: Usage,
   nonce: string,
 ): Promise<Result<{ findings: FixFinding[]; files: number; omittedFiles: number; injectionSuspected: boolean }>> {
@@ -290,13 +329,13 @@ export async function runFixCheck(
   const injectionSuspected = changeLooksInjected(files, new Set(shown.map((f) => f.path)));
   if (shown.length === 0) {
     const findings = settleFixCheck(targets, files, { results: targets.map((_, n) => ({ id: `R${n + 1}`, verdict: 'not_addressed', reason: 'The change adds no source code Threatline can read.', quotes: [] })) });
-    return ok({ findings, files: files.length, omittedFiles: omitted, injectionSuspected });
+    return ok({ findings: carryForward(findings, input.earlier, files, injectionSuspected), files: files.length, omittedFiles: omitted, injectionSuspected });
   }
   const note = omitted > 0 ? `${omitted} other changed file${omitted === 1 ? ' is' : 's are'} not shown` : undefined;
   const p = fixCheckPrompt(fixCheckItems(targets, input.threats), shown, nonce, note);
   const r = await callStage(deps, usage, { ...p, purpose: 'fix_check', tier: 'deep', maxOutputTokens: 12000 }, FittedFixCheckSchema, null);
   if (!r.ok) return r.error.code === 'schema' ? err(appError('schema', 'the fix check reply was not valid after one repair')) : r;
-  return ok({ findings: settleFixCheck(targets, files, r.value), files: files.length, omittedFiles: omitted, injectionSuspected });
+  return ok({ findings: carryForward(settleFixCheck(targets, files, r.value), input.earlier, files, injectionSuspected), files: files.length, omittedFiles: omitted, injectionSuspected });
 }
 
 /** A pull request link without query, fragment, trailing slash or a sub-page (files, diff, commits, overview, checks). */

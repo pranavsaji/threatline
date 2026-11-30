@@ -46,6 +46,9 @@ High  Verified  Magic links expire after 15 minutes
   sent from it. A report from another repository never replaces or releases it; a requirement held by any repository's
   check waits for a champion. The same commit is checked only once (a check whose job never finished runs again). A new
   commit replaces that repository's check, so a fix pushed after a "not addressed" clears the hold by itself.
+- **A follow-up pull request does not undo an earlier fix.** When this repository's previous change was shown to fix a
+  requirement, and the new change touches none of the files that fix's quotes are in, the requirement stays fixed
+  ("Fixed by commit … of this repository"). A change to any of those files is judged afresh, since it may undo the fix.
 - **A champion's confirmation** applies to that requirement on that commit. It is written to the risk ledger
   (`fix_check.confirmed`) before it is saved, and the next commit is checked again.
 

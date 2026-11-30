@@ -67,6 +67,31 @@ a regression test that fails without it.
 | J-17 | One CI token can spend the site's monthly fix checks. | Low | Accepted: tokens are admin-issued, project-scoped, revocable and limited to 120 reports an hour, and a check refused at the ceiling holds (fails closed). |
 | J-18 | Vulnerability severity read from `ExternalVulnerability.type`. | Rejected | Teamwork Graph's schema documents `type` as the severity (CRITICAL, HIGH, MEDIUM, LOW). |
 
+**Round 2.** The same three auditors then reviewed the fixes and the parts of the codebase round 1 covered lightly; every
+finding below has a regression test that fails without its fix (`apps/core/test/services/audit-round2.test.ts` and the
+suites named).
+
+| Found | Severity | Fixed by |
+| --- | --- | --- |
+| While a story was being re-reviewed (or its re-review failed), its requirement sub-task passed Done and could be attested, though the requirement was open: the new revision's threats were not known yet. Older than the fix check. | High | A sub-task blocks while its story's review is not settled (no review, re-running, failed, paused). |
+| A new or failed check, and a champion's confirmation, did not reach the requirement's sub-task (its stored verdict stayed stale). | Medium | Both queue the sub-tasks' recompute. |
+| A record still under the 5.18 key: a champion's confirmation was ledgered but never took effect; 5.18 jobs could not find their change. | Medium | Every save indexes the repository and drops the old record; 5.18 jobs read their change under the old keys. |
+| Verifying by the pull request link after the check settled, then swapping to a note, shed the hold (J-04 only partly fixed). | Medium | Coverage is recorded whenever a requirement is verified, in a grow-only list apart from the record. |
+| Marking coverage rewrote the whole record and could revert a settled check to pending. | Low | Coverage lives in its own grow-only list. |
+| A check that could not be queued left the story's stored verdict passing until something recomputed it. | Medium | The verdict is recomputed at once. |
+| Release readiness, merge attestation and Copy attestation returned an inherited reason naming a parent the caller cannot open. | Medium | Those reasons are scoped as in the panel ("a parent work item"). |
+| A champion could confirm a fix on a requirement whose threat they cannot see. | Low | Refused, as for risk acceptances. |
+| A follow-up pull request re-held requirements an earlier pull request fixed. | Low | An earlier fix carries forward while the new change leaves its files alone. |
+| Two deliveries of the same job could post a fix brief twice. | Low | Each brief is claimed (get-and-set) before it is posted. |
+| Project purge left fix-check records (code quotes, model text) behind. | Low | Purged with the project. |
+| Key rotation and rule revocation changed state before their ledger entry. | Low | Ledgered first (a failed revoke is ledgered as such). |
+| The CI client sent results with no change when they left no room for it; a work item with over 10 repositories got a misleading 503. | Low | Nothing is sent and the step says why; up to 25 repositories, then a clear refusal. |
+| `covered` ids were returned to the panel unscoped. | Low | Scoped to the viewer's requirements. |
+
+Still open: the Done-gate dialog's message is built once for everyone, so it can name a parent work item the person
+moving the item cannot open (the panel and every API scope it); and the fix-brief claim markers (timestamps, no
+content) are not purged with the project.
+
 ## Residual risks
 
 - **The Automation agent runs with the rule actor's permissions.** "Let this agent take actions" lets the agent call
