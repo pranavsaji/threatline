@@ -6,7 +6,7 @@ import { errorText, isError, type PanelApi } from '../bridge.js';
 import type { ApiError, PanelDto, Requirement } from '../types.js';
 import { useInFlight } from '../components/in-flight.js';
 
-type Fix = NonNullable<PanelDto['fixCheck']>;
+type Fix = NonNullable<PanelDto['fixChecks']>[number];
 type Finding = Fix['findings'][number];
 type Hold = Fix['holds'][string];
 
@@ -20,6 +20,20 @@ const HOLD_WHY: Record<Extract<Hold, { kind: 'unconfirmed' }>['why'], string> = 
   failed: 'Fix check did not run',
   injection: 'Change talks to the AI',
 };
+
+/**
+ * The fix check that speaks for one requirement (a work item has one per repository): the one holding it for a
+ * champion, else one holding it at all, else the newest that judged or confirmed it, else the newest still running.
+ */
+export function fixCheckFor(list: readonly Fix[] | undefined, requirementId: string): Fix | undefined {
+  const all = list ?? [];
+  return (
+    all.find((f) => f.holds[requirementId]?.kind === 'unconfirmed') ??
+    all.find((f) => f.holds[requirementId]) ??
+    all.find((f) => f.findings.some((x) => x.requirementId === requirementId) || f.confirmations.some((c) => c.requirementId === requirementId)) ??
+    all.find((f) => f.status === 'pending')
+  );
+}
 
 /** One quiet line under a requirement: what the fix check found, with the evidence and a suggested fix on request. */
 export function FixCheckLine({ requirement, fix, champion, api, onChanged }: { requirement: Requirement; fix: Fix | undefined; champion: boolean; api: PanelApi; onChanged: () => void }) {

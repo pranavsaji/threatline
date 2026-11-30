@@ -4,7 +4,7 @@ import type { CoreDeps } from '../deps.js';
 import type { JiraIssue } from '../adapters/jira.js';
 import { log } from '../adapters/log.js';
 import { isBudgetPaused } from './budget.js';
-import { readFixCheck } from './fix-check-store.js';
+import { readFixChecks } from './fix-check-store.js';
 
 export const contextKey = (issueId: string) => `ctx:${issueId}`;
 /**
@@ -195,8 +195,8 @@ async function ownVerdict(
   const paused = await isBudgetPaused(deps, policy, now);
   if (!paused.ok) return paused;
   // Fail closed: a fix check that cannot be read fails the verdict (it might hold a verified requirement).
-  const fixCheck = await readFixCheck(deps, issue.id);
-  if (!fixCheck.ok) return fixCheck;
+  const fixChecks = await readFixChecks(deps, issue.id);
+  if (!fixChecks.ok) return fixChecks;
   let current: string | null = null;
   try {
     const v = await deps.state.get<unknown>(contextKey(issue.id));
@@ -226,7 +226,7 @@ async function ownVerdict(
     injectionSuspected,
     now,
     panelUrl,
-    fixCheck: fixCheck.value,
+    fixChecks: fixChecks.value,
   });
   const [first, ...more] = verdict.reasons;
   if (scope && first) verdict.reasons = [{ ...first, message: `Threatline reviewed this work item before it ${scope}, so its review and security requirements still apply. ${first.message}` }, ...more];
@@ -255,6 +255,8 @@ function outOfScope(issue: JiraIssue, policy: SitePolicy): string | null {
   return why.length > 0 ? why.join(' and ') : null;
 }
 
+const FIX_PENDING_RECHECK_MS = 5 * 60 * 1000;
+
 /**
  * M1: the earliest moment an active acceptance this verdict relies on runs out. Readers recompute from then on, so an
  * expired acceptance blocks at once instead of when the hourly expiry job next runs.
@@ -281,14 +283,25 @@ async function writeFailClosed(deps: CoreDeps, issueId: string, panelUrl: string
 
 /**
  * A Threatline requirement sub-task follows its own requirement rather than inheriting the whole story's block: it blocks
- * only while the story's verdict lists that requirement as open (and is lenient when the story is, for as long as the
- * story is: an overridden story's sub-task passes only until the override ends).
+ * while any story reason names that requirement (open, waiting on the fix check, held by the fix check) or its threat
+ * (waiting for a champion), and is lenient when the story is, for as long as the story is: an overridden story's
+ * sub-task passes only until the override ends.
  */
+const SUBTASK_BLOCKS: Partial<Record<BlockReason['code'], (key: string) => string>> = {
+  open_requirement: (k) => `This security requirement is not verified yet. Add evidence on ${k} in the Threatline panel.`,
+  fix_check_pending: (k) => `Threatline is checking whether the pull request fixes this requirement. See ${k} in the Threatline panel.`,
+  fix_unconfirmed: (k) => `The pull request does not show it fixes this requirement. A security champion must confirm it on ${k}, or the developer fixes and pushes again.`,
+  needs_human: (k) => `The threat behind this requirement needs a security champion to confirm it on ${k}.`,
+  injection_unconfirmed: (k) => `The threat behind this requirement came from content that looked like instructions to the AI. A security champion must confirm it on ${k}.`,
+};
+
 function requirementSubtaskVerdict(req: Requirement, story: Verdict, storyKey: string, now: Date): Verdict {
-  const open = story.reasons.some((r) => r.code === 'open_requirement' && (r.requirementIds ?? []).includes(req.id));
+  // needs_human and injection_unconfirmed list threat ids; the others list requirement ids.
+  const names = (r: BlockReason) => (r.requirementIds ?? []).includes(r.code === 'needs_human' || r.code === 'injection_unconfirmed' ? req.threatId : req.id);
+  const hits = story.reasons.filter((r) => SUBTASK_BLOCKS[r.code] && names(r));
   const base = { reviewId: story.reviewId, revision: story.revision, inheritedFrom: [], updatedAt: now.toISOString() };
-  if (!open) return { state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [], ...base };
-  const reasons: BlockReason[] = [{ code: 'open_requirement', message: `This security requirement is not verified yet. Add evidence on ${storyKey} in the Threatline panel.` }];
+  if (hits.length === 0) return { state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [], ...base };
+  const reasons: BlockReason[] = hits.map((r) => ({ code: r.code, message: SUBTASK_BLOCKS[r.code]!(storyKey) }));
   return {
     state: story.state,
     ...(story.overridden ? { overridden: true } : {}),
@@ -404,7 +417,13 @@ export async function refreshVerdict(deps: CoreDeps, issueId: string): Promise<R
   };
   // Re-read at the earliest of an acceptance running out and (while held by a pause) the next pause check: a pause ends
   // on its own (new month, credits signal timing out), and then the way out is a re-run, not a champion confirmation.
-  const ends = [recheckAt(ledgered.acceptances, reqIds, now), final.reasons.some((r) => r.code === 'budget_paused') ? new Date(now.getTime() + PAUSE_RECHECK_MS).toISOString() : undefined];
+  // A fix check still running is re-read every few minutes, so one whose job died turns into a hold instead of
+  // "checking" for ever.
+  const ends = [
+    recheckAt(ledgered.acceptances, reqIds, now),
+    final.reasons.some((r) => r.code === 'budget_paused') ? new Date(now.getTime() + PAUSE_RECHECK_MS).toISOString() : undefined,
+    final.reasons.some((r) => r.code === 'fix_check_pending') ? new Date(now.getTime() + FIX_PENDING_RECHECK_MS).toISOString() : undefined,
+  ];
   const due = ends.filter((e): e is string => e !== undefined).sort()[0];
   if (due) value.recheckAt = due;
   const w = await write(deps, issue.id, value, version);

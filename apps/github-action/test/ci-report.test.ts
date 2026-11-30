@@ -216,7 +216,9 @@ describe('fix check (docs/FIX_CHECK.md): sending the change', () => {
     expect(seen[0]).toEqual(['diff', '--no-color', '--no-ext-diff', '--find-renames', '--unified=3', `${'d'.repeat(40)}...${SHA.toLowerCase()}`]);
     expect(calls[0]!.body).toMatchObject({ results: [], prUrl: 'https://github.com/acme/payments/pull/9' });
     expect(calls[0]!.body.diff).toContain('+verify(sig)');
-    expect(calls[0]!.body.diff).not.toContain('pnpm-lock');
+    // A generated file is named (header only), never its content: Threatline knows it was left out.
+    expect(calls[0]!.body.diff).toContain('diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml\n');
+    expect(calls[0]!.body.diff).not.toContain('+y');
     expect(r.lines.join('\n')).toMatch(/left out 1 file\(s\): pnpm-lock.yaml/);
     expect(r.lines.join('\n')).toMatch(/checking whether this change fixes/);
   });
@@ -233,6 +235,15 @@ describe('fix check (docs/FIX_CHECK.md): sending the change', () => {
     expect(calls[0]!.body.results).toHaveLength(1);
     expect(Buffer.byteLength(JSON.stringify(calls[0]!.body))).toBeLessThanOrEqual(256 * 1024);
     expect((calls[0]!.body.diff as string).length).toBeGreaterThan(100_000);
+    // The files that did not fit are still named, so the check cannot call the change fixed on what it saw.
+    expect(calls[0]!.body.diff).toContain('diff --git a/f39.ts b/f39.ts\n');
+  });
+  it('audit J-12: a change of only generated files is still sent (headers only), so the check holds instead of not running', async () => {
+    const only = 'diff --git a/vendor/x/auth.go b/vendor/x/auth.go\n--- a/vendor/x/auth.go\n+++ b/vendor/x/auth.go\n@@ -1 +1,2 @@\n a\n+check()\n';
+    const { f, calls } = fakeFetch(checking);
+    const r = await runCiReport(input(workspace({}), { junit: '', fixCheck: { base: 'd'.repeat(40) }, git: () => only, fetch: f }));
+    expect(r.success).toBe(true);
+    expect(calls[0]!.body.diff).toBe('diff --git a/vendor/x/auth.go b/vendor/x/auth.go\n');
   });
   it('the Bitbucket script: --fix-check uses the pull request destination commit and builds the link', () => {
     const env = { THREATLINE_URL: 'https://x/ci', THREATLINE_TOKEN: TOKEN, BITBUCKET_REPO_FULL_NAME: 'acme/payments', BITBUCKET_BUILD_NUMBER: '7', BITBUCKET_COMMIT: SHA, BITBUCKET_BRANCH: 'PAY-7-fix', BITBUCKET_PR_DESTINATION_COMMIT: 'abc123def456', BITBUCKET_PR_ID: '3' };

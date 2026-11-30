@@ -5,7 +5,7 @@ import { log } from '../adapters/log.js';
 import { authenticateCi } from '../services/ci-tokens.js';
 import { setRequirementStatus } from '../services/requirements-service.js';
 import { readVerdict, refreshVerdict } from '../services/verdict-service.js';
-import { startFixCheck } from '../services/fix-check-service.js';
+import { markFixCovered, startFixCheck } from '../services/fix-check-service.js';
 import { MAX_FIX_DIFF } from '@threatline/core';
 
 /**
@@ -214,6 +214,13 @@ export async function ciVerify(deps: CoreDeps, req: WebTriggerRequestLike): Prom
     else if (set.error.code === 'conflict') results.push({ ...base, outcome: 'not_open', message: 'It changed while this report ran (for example a risk was accepted); CI did not change it.' });
     else if (set.error.code === 'not_found') results.push({ ...base, outcome: 'not_current', message: 'Its threat is no longer in the latest review, so it was not verified.' });
     else results.push({ ...base, outcome: 'error', message: 'Threatline could not record this; nothing changed. Retry the report.' });
+  }
+
+  // What this report verified (or found already verified) is this repository's check to speak for from now on, whatever
+  // its evidence becomes: a hold cannot be shed later by swapping the evidence.
+  if (fixCheck) {
+    const ids = results.filter((r) => r.outcome === 'verified' || r.outcome === 'already_verified').map((r) => r.requirementId);
+    await markFixCovered(deps, target.id, report.repo, report.commitSha, ids);
   }
 
   // A fix check changes the verdict even when no requirement moved: recompute it rather than read the stored one.

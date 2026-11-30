@@ -42,6 +42,8 @@ export async function requestAttestation(deps: CoreDeps, i: { issueKey: string; 
 
   const refreshed = await refreshVerdict(deps, issue.value.id);
   if (!refreshed.ok && refreshed.error.code === 'not_found') return refreshed;
+  // Never sign from a stored verdict the recompute could not confirm: a failed write can leave an older pass behind.
+  if (!refreshed.ok) return ok({ blocking: [{ code: 'review_failed', message: 'Threatline could not check this work item’s security verdict just now. Try again in a minute.' }] });
   const verdict = await storedVerdict(deps, issue.value.id);
   if (!verdict) return ok({ blocking: [{ code: 'review_failed', message: 'Threatline could not read this work item’s security verdict. Re-run the review from the Threatline panel.' }] });
   if (verdict.state === 'block') return ok({ blocking: verdict.reasons });

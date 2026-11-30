@@ -104,7 +104,7 @@ export const FIXTURES: Record<string, PanelDto> = {
     verdict: { ...base.verdict!, state: 'block', blockingCount: 1, maxOpenSeverity: 'Critical', reasons: [{ code: 'fix_unconfirmed', message: 'The pull request does not show it fixes 1 verified requirement. A security champion must confirm it, or the developer fixes and pushes again.', requirementIds: ['req_1'] }] },
     roles: ['viewer', 'developer', 'champion'],
     requirements: base.requirements.map((r) => ({ ...r, status: 'Verified' as const, verifiedBy: 'ci:tok_1', evidence: { kind: 'ci' as const, ref: 'https://bitbucket.org/acme/payments-service/pipelines/results/42', note: '2 test(s) passed', commitSha: '4f1c2a9be03d5e6f7a8b9c0d1e2f3a4b5c6d7e8f', repo: 'acme/payments-service', attester: 'ci:tok_1' } })),
-    fixCheck: {
+    fixChecks: [{
       issueId: '66405', issueKey: 'PAY-6', repo: 'acme/payments-service', commitSha: '4f1c2a9be03d5e6f7a8b9c0d1e2f3a4b5c6d7e8f', prUrl: 'https://bitbucket.org/acme/payments-service/pull-requests/7',
       runUrl: 'https://bitbucket.org/acme/payments-service/pipelines/results/42', status: 'done', requestedAt: now, finishedAt: now, model: 'claude-opus-5', promptVersion: 'fix-v1.0.0', files: 4, omittedFiles: 1,
       findings: [
@@ -139,7 +139,7 @@ export const FIXTURES: Record<string, PanelDto> = {
           'Done when: Push the fix to the same pull request. Threatline checks the new commit; the hold on PAY-6 clears when the change shows the fix and the requirement\'s tests pass.',
         ].join('\n'),
       },
-    },
+    }],
   },
 };
 

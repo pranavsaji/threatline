@@ -34,13 +34,18 @@ High  Verified  Magic links expire after 15 minutes
   never verifies an open requirement, and never closes anything. The worst a fooled model can do is say "fixed" about a
   requirement the tests already verified, which is where Threatline was before the fix check existed.
 - **Which requirements a check speaks for.** A requirement Verified by CI in the same repository, or Verified with a
-  link to the same pull request. Evidence from somewhere else (another pull request, a Confluence page, a note) is not
-  about this change, so the check leaves it alone.
+  link to the same pull request (whatever query or sub-page the link carries). Evidence from somewhere else (another
+  pull request, a Confluence page, a note) is not about this change, so the check leaves it alone. Once a check covered
+  a requirement, it keeps covering it while it stays Verified: swapping the evidence for a note cannot shed a hold. A
+  covered requirement the check did not judge (more than 20 to check, or verified after it ran) waits for a champion.
 - **A quote counts** when it is code on an added line of that file within three lines of where the model said: at
-  least 8 characters (or the whole line), never a comment. Whitespace is ignored. A "fixed" or "partly fixed" whose
+  least 8 characters (or the whole line), never a comment, never inside a block comment or docstring, never from a
+  prose file (Markdown, text). Whitespace is ignored. A "fixed" or "partly fixed" whose
   quotes all fail becomes **unclear**.
-- **The latest change wins.** Each work item keeps one fix check: the newest commit CI sent. The same commit is checked
-  only once. A new commit replaces the check, so a fix pushed after a "not addressed" clears the hold by itself.
+- **The latest change wins, per repository.** Each work item keeps one fix check per repository: the newest commit CI
+  sent from it. A report from another repository never replaces or releases it; a requirement held by any repository's
+  check waits for a champion. The same commit is checked only once (a check whose job never finished runs again). A new
+  commit replaces that repository's check, so a fix pushed after a "not addressed" clears the hold by itself.
 - **A champion's confirmation** applies to that requirement on that commit. It is written to the risk ledger
   (`fix_check.confirmed`) before it is saved, and the next commit is checked again.
 
@@ -58,7 +63,8 @@ In progress or Verified (the 20 most severe), each with its threat's own words. 
 - when the fix might be in code the diff does not show, the answer is partial or not addressed, never fixed.
 
 The diff is the pull request author's text, so it is fenced with a random nonce as untrusted data, and the added lines
-go through the same injection scanner as design pages. What the model sees: every changed file except lock files,
+and paths of the files the model reads are scanned for directives to an AI, hidden Unicode and bidi overrides (role
+words like `user:` and base64 are ordinary in code, so they do not count here). What the model sees: every changed file except lock files,
 bundles, maps, snapshots and binaries, files the requirement's hints point to first, at most 80,000 characters.
 
 ## How accurate it is
@@ -128,7 +134,8 @@ fix check is on.
 
 **The request.** The CI report (`docs/CI_VERIFICATION.md`) takes two more fields: `diff`, the unified diff of
 `base...head` (at most 200,000 characters), and `prUrl`, the pull request's https link. The client leaves generated
-files out and cuts the change at whole files to keep the report under 256 KB; test results are never dropped. The web
+files out and cuts the change at whole files to keep the report under 256 KB, but still names every file it left out
+(header only), so Threatline knows code was not shown; test results are never dropped. The web
 trigger answers `recorded-checking` while the check runs.
 
 ## Fix brief: from "not fixed" to a pull request

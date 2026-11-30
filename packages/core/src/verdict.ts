@@ -10,7 +10,7 @@ import {
   type Threat,
   type Verdict,
 } from '@threatline/shared';
-import { fixHold } from './fix-check.js';
+import { fixHoldAll } from './fix-check.js';
 import { warnOnlyUntil } from './policy.js';
 import { gateThreats } from './suppressions.js';
 
@@ -40,7 +40,8 @@ export interface VerdictInput {
    */
   activeSuppressions?: ReadonlySet<string>;
   /** The work item's latest fix check (docs/FIX_CHECK.md): it can hold verified requirements, never release one. */
-  fixCheck?: FixCheckRecord | null;
+  /** The work item's fix checks, one per repository (docs/FIX_CHECK.md). */
+  fixChecks?: readonly FixCheckRecord[];
 }
 
 const IN_PROGRESS = new Set(['awaiting_agent', 'queued', 'gathering', 'modeling']);
@@ -125,7 +126,7 @@ export function computeVerdict(i: VerdictInput): Verdict {
       }
       if (RESOLVED.has(req.status)) {
         // A verified requirement whose change the fix check could not show fixes it waits for a champion.
-        const hold = fixHold(i.fixCheck, req, i.now);
+        const hold = fixHoldAll(i.fixChecks, req, i.now);
         if (hold?.kind === 'pending') fixPending.push({ id: req.id, severity: req.severity });
         else if (hold) fixHeld.push({ id: req.id, severity: req.severity });
         continue;

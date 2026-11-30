@@ -53,6 +53,11 @@ export const FixCheckRecordSchema = z
     findings: z.array(FixFindingSchema).max(40),
     /** A security champion confirmed these requirements are fixed by this commit despite the check. */
     confirmations: z.array(z.object({ requirementId: z.string().min(1), by: z.string().min(1).max(128), at: z.string() }).strict()).max(40),
+    /**
+     * Requirements this repository's checks have covered (Verified by its CI or a link to its pull request). They stay
+     * covered while Verified, whatever their evidence becomes, so a hold cannot be shed by swapping the evidence.
+     */
+    covered: z.array(z.string().min(1)).max(200).optional(),
     /** Fix briefs posted on requirements' sub-tasks for this commit (docs/FIX_CHECK.md), once each. */
     briefs: z.array(z.object({ requirementId: z.string().min(1), subtaskKey: z.string().min(1).max(255), at: z.string() }).strict()).max(40).optional(),
   })
