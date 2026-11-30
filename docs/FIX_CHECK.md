@@ -34,13 +34,21 @@ High  Verified  Magic links expire after 15 minutes
   never verifies an open requirement, and never closes anything. The worst a fooled model can do is say "fixed" about a
   requirement the tests already verified, which is where Threatline was before the fix check existed.
 - **Which requirements a check speaks for.** A requirement Verified by CI in the same repository, or Verified with a
-  link to the same pull request. Evidence from somewhere else (another pull request, a Confluence page, a note) is not
-  about this change, so the check leaves it alone.
+  link to the same pull request (whatever query or sub-page the link carries). Evidence from somewhere else (another
+  pull request, a Confluence page, a note) is not about this change, so the check leaves it alone. Once a check covered
+  a requirement, it keeps covering it while it stays Verified: swapping the evidence for a note cannot shed a hold. A
+  covered requirement the check did not judge (more than 20 to check, or verified after it ran) waits for a champion.
 - **A quote counts** when it is code on an added line of that file within three lines of where the model said: at
-  least 8 characters (or the whole line), never a comment. Whitespace is ignored. A "fixed" or "partly fixed" whose
+  least 8 characters (or the whole line), never a comment, never inside a block comment or docstring, never from a
+  prose file (Markdown, text). Whitespace is ignored. A "fixed" or "partly fixed" whose
   quotes all fail becomes **unclear**.
-- **The latest change wins.** Each work item keeps one fix check: the newest commit CI sent. The same commit is checked
-  only once. A new commit replaces the check, so a fix pushed after a "not addressed" clears the hold by itself.
+- **The latest change wins, per repository.** Each work item keeps one fix check per repository: the newest commit CI
+  sent from it. A report from another repository never replaces or releases it; a requirement held by any repository's
+  check waits for a champion. The same commit is checked only once (a check whose job never finished runs again). A new
+  commit replaces that repository's check, so a fix pushed after a "not addressed" clears the hold by itself.
+- **A follow-up pull request does not undo an earlier fix.** When this repository's previous change was shown to fix a
+  requirement, and the new change touches none of the files that fix's quotes are in, the requirement stays fixed
+  ("Fixed by commit … of this repository"). A change to any of those files is judged afresh, since it may undo the fix.
 - **A champion's confirmation** applies to that requirement on that commit. It is written to the risk ledger
   (`fix_check.confirmed`) before it is saved, and the next commit is checked again.
 
@@ -58,7 +66,8 @@ In progress or Verified (the 20 most severe), each with its threat's own words. 
 - when the fix might be in code the diff does not show, the answer is partial or not addressed, never fixed.
 
 The diff is the pull request author's text, so it is fenced with a random nonce as untrusted data, and the added lines
-go through the same injection scanner as design pages. What the model sees: every changed file except lock files,
+and paths of the files the model reads are scanned for directives to an AI, hidden Unicode and bidi overrides (role
+words like `user:` and base64 are ordinary in code, so they do not count here). What the model sees: every changed file except lock files,
 bundles, maps, snapshots and binaries, files the requirement's hints point to first, at most 80,000 characters.
 
 ## How accurate it is
@@ -128,8 +137,35 @@ fix check is on.
 
 **The request.** The CI report (`docs/CI_VERIFICATION.md`) takes two more fields: `diff`, the unified diff of
 `base...head` (at most 200,000 characters), and `prUrl`, the pull request's https link. The client leaves generated
-files out and cuts the change at whole files to keep the report under 256 KB; test results are never dropped. The web
+files out and cuts the change at whole files to keep the report under 256 KB, but still names every file it left out
+(header only), so Threatline knows code was not shown; test results are never dropped. The web
 trigger answers `recorded-checking` while the check runs.
+
+## Fix brief: from "not fixed" to a pull request
+
+Threatline does not open the pull request itself: that would need write access to your repositories or a call out of
+Atlassian, and Threatline keeps to neither (it stays Runs on Atlassian, with no egress). Instead it hands the fix to the
+tools that already open pull requests from a Jira work item, such as Rovo Dev, Claude Code or Cursor.
+
+When the check holds a verified requirement as **not fixed**, **partly fixed** or **not shown**, Threatline builds a fix
+brief from the check's record:
+
+- the requirement (severity, title, acceptance criteria) and the commit and pull request it checked;
+- what the check found and what is still needed;
+- where to look (the requirement's file hints) and the lines it did find;
+- the suggested change, marked as written by Threatline Engine and to be reviewed before use;
+- how the developer knows it worked: push to the same pull request, and the hold clears when the new commit shows the fix.
+
+| Where | What |
+| --- | --- |
+| The requirement's sub-task | One comment per requirement per commit, as the app, text and code only (no links or mentions), at most 10 per check. A coding agent started from the sub-task reads it. |
+| Issue panel, Requirements | **Copy fix brief** under "Why and how to fix", and which sub-task it was posted on. |
+| Rovo agent and MCP | `get-security-requirements` returns `fixCheck.fixBrief` (Markdown) and `fixCheck.briefPostedOn`. |
+
+The brief is built by code, but its reason, missing and suggestion parts were written by a model that read the pull
+request author's text. So no brief is built for a change that looks like it addresses an AI, and any model-written part
+that itself reads like instructions to an AI is left out. Threatline never reads its own comments back as review
+context.
 
 ## Where it shows
 
@@ -137,13 +173,15 @@ trigger answers `recorded-checking` while the check runs.
 | --- | --- |
 | Issue panel, Requirements | One quiet line per requirement. "Why and how to fix" or "Evidence" opens the checked quotes (path and line), what is still needed, a suggested change with **Copy suggested change**, and the deterministic signals (tests named for the requirement, whether the change touches the files the requirement points to). Champions get **Confirm it is fixed** on a held requirement. |
 | Header and Done gate | `fix_check_pending` and `fix_unconfirmed` reasons, like any other block. Attestations are issued only on a passing verdict, so Bitbucket's merge check and the GitHub Action block the merge too. |
-| Rovo agent and MCP | `get-security-requirements` returns `fixCheck` per requirement: verdict, commit, reason, evidence lines, what is missing, the suggested change, and `holdsDone`. |
+| Rovo agent and MCP | `get-security-requirements` returns `fixCheck` per requirement: verdict, commit, reason, evidence lines, what is missing, the suggested change, `holdsDone`, and the fix brief. |
+| The requirement's sub-task | The fix brief, once per commit (above). |
 | Risk ledger | `fix_check.completed` (actor `ci:<token id>`, per-requirement verdicts) and `fix_check.confirmed` (the champion). |
 
 ## Data and cost
 
 - **Stored:** the change only until the check finishes (in Forge storage, in parts), then deleted. The result keeps
-  short quotes of added lines (at most five per requirement, 300 characters each), the reason, and the suggestion.
+  short quotes of added lines (at most five per requirement, 300 characters each), the reason, and the suggestion. A
+  fix brief comment on a sub-task stays like any Jira comment.
 - **Who sees it:** anyone who can see the work item sees the quotes and suggestions for the requirements they can see.
   The CI token's project list decides which work items a pipeline can send a change for.
 - **Cost:** one deep-tier call per new commit, usually 5,000 to 25,000 input tokens and 1,000 to 4,000 output tokens

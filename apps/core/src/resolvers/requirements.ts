@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { RequirementStatusSchema, type Requirement } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
-import { createRequirementSubtasks, setRequirementStatus, type SkipReason } from '../services/requirements-service.js';
+import { createRequirementSubtasks, setRequirementStatus, threatVisible, type SkipReason } from '../services/requirements-service.js';
 import { apiError, type ApiError } from './errors.js';
 import { authorise, type Viewer } from './panel.js';
 import { confirmFix } from '../services/fix-check-service.js';
@@ -55,6 +55,13 @@ export async function fixCheckConfirm(deps: CoreDeps, v: Viewer, payload: unknow
   const policy = await deps.config.site();
   if (!policy.ok) return { error: 'unavailable' };
   if (!(await isChampion(deps, v.accountId, policy.value))) return { error: 'forbidden', message: 'Only a security champion can confirm a fix the check could not show.' };
+  // Like accepting a risk: only for a requirement whose threat this champion can see (its sources may be restricted).
+  const req = await deps.requirements.get(p.data.requirementId);
+  if (!req.ok) return { error: 'unavailable' };
+  if (!req.value || req.value.issueId !== v.issueId) return { error: 'not_found' };
+  const seen = await threatVisible(deps, v, req.value.threatId);
+  if (!seen.ok) return { error: 'unavailable' };
+  if (!seen.value) return { error: 'not_found' };
   const r = await confirmFix(deps, v.accountId, v.issueId, p.data.requirementId);
   // The panel reloads to show it (scoped to what this viewer may see).
   return r.ok ? { ok: true } : apiError(r.error);

@@ -8,6 +8,7 @@ import { count } from '../text.js';
 
 type Pr = DeliveryDto['pullRequests'][number];
 type Dep = DeliveryDto['deployments'][number];
+type Vuln = DeliveryDto['vulnerabilities'][number];
 
 /** Teamwork Graph delivery links for this work item, loaded once per panel (and again when the verdict changes). */
 export function useDelivery(api: PanelApi, verdictKey: string): DeliveryDto | null {
@@ -70,8 +71,31 @@ export function ShippedWhileOpen({ delivery }: { delivery: DeliveryDto | null })
   );
 }
 
+const vulnAppearance = (v: Vuln): 'removed' | 'moved' | 'default' | 'success' =>
+  !v.open ? 'success' : v.severity === 'CRITICAL' || v.severity === 'HIGH' ? 'removed' : v.severity === 'MEDIUM' ? 'moved' : 'default';
+
+/**
+ * Open critical or high vulnerabilities linked to the work item. The Done gate and merge checks run as the app and
+ * cannot read Teamwork Graph, so this is said here, whatever the verdict.
+ */
+export function OpenVulnerabilities({ delivery }: { delivery: DeliveryDto | null }) {
+  const o = delivery?.openVulnerabilities;
+  if (!o) return null;
+  const from = o.providers.length > 0 ? ` from ${o.providers.join(', ')}` : '';
+  const kind = o.worst === 'CRITICAL' ? 'critical or high' : 'high';
+  const title = `${o.severe} open ${kind} ${o.severe === 1 ? 'vulnerability' : 'vulnerabilities'} linked to this work item`;
+  return (
+    <SectionMessage appearance={o.worst === 'CRITICAL' ? 'error' : 'warning'} title={title}>
+      <p style={{ margin: 0 }}>
+        Reported{from}. Fix {o.severe === 1 ? 'it' : 'them'} or record the decision in that tool before this work item is Done: Threatline's
+        Done gate cannot see connected tools. Details are in the Delivery tab.
+      </p>
+    </SectionMessage>
+  );
+}
+
 export function DeliveryTab({ delivery }: { delivery: DeliveryDto | null }) {
-  if (!delivery) return <p style={{ color: token('color.text.subtle') }}>Loading linked pull requests and deployments…</p>;
+  if (!delivery) return <p style={{ color: token('color.text.subtle') }}>Loading linked pull requests, deployments and vulnerabilities…</p>;
   const { pullRequests, deployments } = delivery;
   const caption = { textAlign: 'left' as const, font: token('font.heading.xsmall'), margin: '12px 0 4px' };
   const row = { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' as const, padding: '4px 0' };
@@ -114,6 +138,23 @@ export function DeliveryTab({ delivery }: { delivery: DeliveryDto | null }) {
                 {d.environment.type === 'PRODUCTION' ? ' (production)' : ''}
               </span>
               <span style={{ color: token('color.text.subtle') }}>{when(d.at)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <h3 style={caption}>Vulnerabilities ({delivery.vulnerabilities.length})</h3>
+      {delivery.vulnerabilities.length === 0 ? (
+        <p style={{ margin: 0 }}>None linked from a connected security tool.</p>
+      ) : (
+        <ul aria-label="Linked vulnerabilities" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          {delivery.vulnerabilities.map((v) => (
+            <li key={v.id} style={row}>
+              <Lozenge appearance={vulnAppearance(v)}>{v.open ? v.severity.toLowerCase() : v.status.toLowerCase().replace(/_/g, ' ')}</Lozenge>
+              <Linked url={v.url}>{v.name}</Linked>
+              <span style={{ color: token('color.text.subtle') }}>
+                {v.provider}
+                {v.open && v.status !== 'OPEN' ? ` · ${v.status.toLowerCase().replace(/_/g, ' ')}` : ''}
+              </span>
             </li>
           ))}
         </ul>

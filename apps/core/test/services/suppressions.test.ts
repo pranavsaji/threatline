@@ -88,6 +88,15 @@ describe('suppression rules: create and revoke (champions and admins, ledgered)'
     expect(ledgerTypes(t).filter((x) => x.eventType === 'suppression.revoked')).toHaveLength(1);
     expect(await suppressionsRevoke(setup({ champion: false }).deps, CHAMP, { ruleId: r.id, reason: 'The logger change was rolled back.' })).toMatchObject({ error: 'forbidden' });
   });
+
+  it('audit round 2: a revoke that cannot be ledgered changes nothing (ledger before the change)', async () => {
+    const t = setup();
+    const r = await create(t);
+    t.deps.ledger.append = async () => ({ ok: false, error: { code: 'upstream', message: 'down' } });
+    expect(await suppressionsRevoke(t.deps, CHAMP, { ruleId: r.id, reason: 'The logger change was rolled back.' })).toMatchObject({ error: 'unavailable' });
+    const active = await t.deps.suppressions.list(['active'], 10);
+    expect(active.ok && active.value.map((x) => x.id)).toEqual([r.id]);
+  });
 });
 
 describe('suppression rules in reviews', () => {

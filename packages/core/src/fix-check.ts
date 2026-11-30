@@ -167,17 +167,61 @@ export function fixCheckFiles(files: readonly ChangedFile[], requirements: reado
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 const COMMENT = /^(\/\/|#|\/\*|\*|<!--|--|"""|''')/;
 const isComment = (s: string) => COMMENT.test(norm(s));
+/** Prose, not code: a quote from these files never shows a fix. */
+const PROSE = /\.(md|markdown|mdx|txt|rst|adoc|asciidoc|org)$/i;
+
+/**
+ * New-file line numbers inside a block comment or docstring (`/* … *\/`, Python triple quotes), as far as the diff
+ * shows: a line between the markers has no comment prefix of its own, so the prefix check alone misses it.
+ */
+export function commentedLines(f: ChangedFile): Set<number> {
+  const out = new Set<number>();
+  let block = false;
+  let doc: string | null = null;
+  for (const l of f.lines) {
+    if (l.kind === 'remove') continue;
+    const t = l.text;
+    if (doc) {
+      out.add(l.line);
+      if (t.includes(doc)) doc = null;
+      continue;
+    }
+    if (block) {
+      out.add(l.line);
+      if (t.includes('*/')) block = false;
+      continue;
+    }
+    const open = t.lastIndexOf('/*');
+    if (open >= 0 && t.indexOf('*/', open + 2) < 0) {
+      block = true;
+      out.add(l.line);
+      continue;
+    }
+    for (const q of ['"""', "'''"]) {
+      if ((t.split(q).length - 1) % 2 === 1) {
+        doc = q;
+        out.add(l.line);
+        break;
+      }
+    }
+  }
+  return out;
+}
 
 /**
  * A quote counts when it is code on an added line of that file within ±3 lines of where the model said: at least 8
- * characters (or the whole line), never a comment. Whitespace is ignored.
+ * characters (or the whole line), never a comment (a comment line, or a line inside a block comment or docstring), never
+ * from a prose file. Whitespace is ignored.
  */
 export function checkQuote(files: readonly ChangedFile[], q: FixQuote): FixQuote | null {
   const want = norm(q.text.replace(/^\+\d*\s?/, ''));
   if (!want || isComment(want)) return null;
   const f = files.find((x) => x.path === q.path);
-  if (!f) return null;
-  const hit = f.lines.find((l) => l.kind === 'add' && Math.abs(l.line - q.line) <= QUOTE_SLACK && !isComment(l.text) && (norm(l.text) === want || (want.length >= 8 && norm(l.text).includes(want))));
+  if (!f || PROSE.test(f.path)) return null;
+  const inComment = commentedLines(f);
+  const hit = f.lines.find(
+    (l) => l.kind === 'add' && Math.abs(l.line - q.line) <= QUOTE_SLACK && !isComment(l.text) && !inComment.has(l.line) && (norm(l.text) === want || (want.length >= 8 && norm(l.text).includes(want))),
+  );
   return hit ? { path: f.path, line: hit.line, text: norm(hit.text).slice(0, 300) } : null;
 }
 
@@ -189,9 +233,20 @@ export function fixSignals(files: readonly ChangedFile[], r: Requirement): { tes
   return { testsNamed, touchesHints: hints.length === 0 ? null : files.some((f) => !f.deleted && isSensitive(f.path, hints)) };
 }
 
-/** The added text of a change, scanned like any untrusted source: text that reads as instructions to an AI. */
-export function changeLooksInjected(files: readonly ChangedFile[]): boolean {
-  return files.some((f) => scanForInjection(f.lines.filter((l) => l.kind === 'add').map((l) => l.text).join('\n')).suspected);
+/**
+ * Role markers (`user:`, `system:`) and long base64 runs are ordinary in source code, config and lock files, so in a
+ * change only the signals that mean something there count: directives to an AI, hidden Unicode, bidi overrides.
+ */
+const CODE_INJECTION = new Set(['ai_directive', 'hidden_unicode', 'bidi_override']);
+
+/**
+ * The added text (and paths) of the files the model reads, scanned like any untrusted source: text that reads as
+ * instructions to an AI. Files the model never sees (lock files, bundles) cannot steer it.
+ */
+export function changeLooksInjected(files: readonly ChangedFile[], shownPaths?: ReadonlySet<string>): boolean {
+  return files
+    .filter((f) => !shownPaths || shownPaths.has(f.path))
+    .some((f) => scanForInjection([f.path, ...f.lines.filter((l) => l.kind === 'add').map((l) => l.text)].join('\n')).reasons.some((r) => CODE_INJECTION.has(r)));
 }
 
 /**
@@ -213,6 +268,45 @@ export function settleFixCheck(targets: readonly Requirement[], files: readonly 
   });
 }
 
+/**
+ * A requirement an earlier commit of this repository was shown to fix stays fixed when this change touches none of the
+ * files the fix's quotes are in: a follow-up pull request is not asked to fix it again. A change to any of those files is
+ * judged afresh (it may undo the fix), and nothing is carried through a change that looks like it addresses an AI.
+ */
+export function carryForward(
+  findings: readonly FixFinding[],
+  earlier: FixCheckRecord['earlier'],
+  files: readonly ChangedFile[],
+  injectionSuspected: boolean,
+): FixFinding[] {
+  if (injectionSuspected || !earlier?.length) return [...findings];
+  const touched = new Set(files.map((f) => f.path));
+  return findings.map((f) => {
+    if (f.verdict === 'fixed') return f;
+    const e = earlier.find((x) => x.requirementId === f.requirementId);
+    if (!e || e.quotes.length === 0 || e.quotes.some((q) => touched.has(q.path))) return f;
+    const at = [...new Set(e.quotes.map((q) => q.path))].join(', ');
+    return {
+      requirementId: f.requirementId,
+      verdict: 'fixed' as const,
+      reason: `Fixed by commit ${e.commitSha.slice(0, 12)} of this repository; this change does not touch ${at}.`.slice(0, 400),
+      quotes: e.quotes,
+      testsNamed: f.testsNamed,
+      touchesHints: f.touchesHints,
+      carriedFrom: e.commitSha,
+    };
+  });
+}
+
+/** What a settled check passes on to the next commit of its repository: the requirements it showed fixed. */
+export function earlierFixes(record: FixCheckRecord | null | undefined): NonNullable<FixCheckRecord['earlier']> {
+  if (!record || record.status !== 'done' || record.injectionSuspected) return [];
+  return record.findings
+    .filter((f) => f.verdict === 'fixed' && f.quotes.length > 0)
+    .map((f) => ({ requirementId: f.requirementId, commitSha: f.carriedFrom ?? record.commitSha, quotes: f.quotes }))
+    .slice(0, 40);
+}
+
 /** The prompt items: each requirement with its threat's own words, so "fixed" means the attack stops. */
 export function fixCheckItems(targets: readonly Requirement[], threats: readonly Threat[]): FixCheckItem[] {
   return targets.map((r, n) => {
@@ -224,7 +318,7 @@ export function fixCheckItems(targets: readonly Requirement[], threats: readonly
 /** Runs the check: one deep-tier call, validated (one repair), then settled by code. */
 export async function runFixCheck(
   deps: Pick<PipelineDeps, 'llm' | 'policy'> & { budget?: StageBudget },
-  input: { requirements: readonly Requirement[]; threats: readonly Threat[]; diff: string },
+  input: { requirements: readonly Requirement[]; threats: readonly Threat[]; diff: string; earlier?: FixCheckRecord['earlier'] },
   usage: Usage,
   nonce: string,
 ): Promise<Result<{ findings: FixFinding[]; files: number; omittedFiles: number; injectionSuspected: boolean }>> {
@@ -232,27 +326,40 @@ export async function runFixCheck(
   const targets = fixCheckTargets(input.requirements);
   if (targets.length === 0) return ok({ findings: [], files: files.length, omittedFiles: 0, injectionSuspected: false });
   const { shown, omitted } = fixCheckFiles(files, targets);
-  const injectionSuspected = changeLooksInjected(files);
+  const injectionSuspected = changeLooksInjected(files, new Set(shown.map((f) => f.path)));
   if (shown.length === 0) {
     const findings = settleFixCheck(targets, files, { results: targets.map((_, n) => ({ id: `R${n + 1}`, verdict: 'not_addressed', reason: 'The change adds no source code Threatline can read.', quotes: [] })) });
-    return ok({ findings, files: files.length, omittedFiles: omitted, injectionSuspected });
+    return ok({ findings: carryForward(findings, input.earlier, files, injectionSuspected), files: files.length, omittedFiles: omitted, injectionSuspected });
   }
   const note = omitted > 0 ? `${omitted} other changed file${omitted === 1 ? ' is' : 's are'} not shown` : undefined;
   const p = fixCheckPrompt(fixCheckItems(targets, input.threats), shown, nonce, note);
   const r = await callStage(deps, usage, { ...p, purpose: 'fix_check', tier: 'deep', maxOutputTokens: 12000 }, FittedFixCheckSchema, null);
   if (!r.ok) return r.error.code === 'schema' ? err(appError('schema', 'the fix check reply was not valid after one repair')) : r;
-  return ok({ findings: settleFixCheck(targets, files, r.value), files: files.length, omittedFiles: omitted, injectionSuspected });
+  return ok({ findings: carryForward(settleFixCheck(targets, files, r.value), input.earlier, files, injectionSuspected), files: files.length, omittedFiles: omitted, injectionSuspected });
 }
 
-const sameLink = (a: string, b: string) => a.trim().replace(/\/+$/, '').toLowerCase() === b.trim().replace(/\/+$/, '').toLowerCase();
+/** A pull request link without query, fragment, trailing slash or a sub-page (files, diff, commits, overview, checks). */
+export function pullRequestLink(u: string): string {
+  return u
+    .trim()
+    .replace(/[?#].*$/, '')
+    .replace(/\/+$/, '')
+    .replace(/\/(files|diff|commits|overview|checks|activity)$/i, '')
+    .replace(/\/+$/, '')
+    .toLowerCase();
+}
+const sameLink = (a: string, b: string) => pullRequestLink(a) === pullRequestLink(b);
 
 /**
  * Whether a fix check speaks for a requirement's verification: it is Verified by CI in the same repository, or by a
  * pull request link to the same pull request. Evidence from elsewhere (another pull request, a Confluence page, a
- * person's note) is not about this change.
+ * person's note) is not about this change. Once a check covered a requirement it keeps covering it while it stays
+ * Verified (`covered`), so swapping the evidence for a note or another link cannot shed a hold.
  */
-export function fixCheckCovers(record: Pick<FixCheckRecord, 'repo' | 'prUrl'>, req: Requirement): boolean {
-  if (req.status !== 'Verified' || !req.evidence) return false;
+export function fixCheckCovers(record: Pick<FixCheckRecord, 'repo' | 'prUrl' | 'covered'>, req: Requirement): boolean {
+  if (req.status !== 'Verified') return false;
+  if (record.covered?.includes(req.id)) return true;
+  if (!req.evidence) return false;
   const e = req.evidence;
   if (e.kind === 'ci') return !!e.repo && e.repo.toLowerCase() === record.repo.toLowerCase();
   if (e.kind === 'pr') return !!record.prUrl && sameLink(e.ref, record.prUrl);
@@ -262,9 +369,23 @@ export function fixCheckCovers(record: Pick<FixCheckRecord, 'repo' | 'prUrl'>, r
 export type FixHold = { kind: 'pending' } | { kind: 'unconfirmed'; why: 'not_fixed' | 'partial' | 'unclear' | 'failed' | 'injection' };
 
 /**
+ * Across a work item's fix checks (one per repository): held for a champion if any check holds it, else waiting if any
+ * check is still running, else nothing. A check for another repository never releases a hold.
+ */
+export function fixHoldAll(records: readonly FixCheckRecord[] | null | undefined, req: Requirement, now: Date): FixHold | null {
+  let pending: FixHold | null = null;
+  for (const r of records ?? []) {
+    const h = fixHold(r, req, now);
+    if (h?.kind === 'unconfirmed') return h;
+    if (h) pending = h;
+  }
+  return pending;
+}
+
+/**
  * Deterministic: what a fix check does to one verified requirement. null: nothing (not covered, confirmed by a champion,
- * not part of the check, or shown fixed). A check still running holds it; a failed or timed-out check, a change that
- * looks like it addresses the AI, or anything but "fixed" holds it for a champion.
+ * or shown fixed). A check still running holds it; a failed or timed-out check, a change that looks like it addresses
+ * the AI, a covered requirement the check did not judge, or anything but "fixed" holds it for a champion.
  */
 export function fixHold(record: FixCheckRecord | null | undefined, req: Requirement, now: Date): FixHold | null {
   if (!record || !fixCheckCovers(record, req)) return null;
@@ -272,8 +393,9 @@ export function fixHold(record: FixCheckRecord | null | undefined, req: Requirem
   if (record.status === 'pending') return now.getTime() - Date.parse(record.requestedAt) < FIX_CHECK_TIMEOUT_MS ? { kind: 'pending' } : { kind: 'unconfirmed', why: 'failed' };
   if (record.status === 'failed') return { kind: 'unconfirmed', why: 'failed' };
   const f = record.findings.find((x) => x.requirementId === req.id);
-  if (!f) return null;
   if (record.injectionSuspected) return { kind: 'unconfirmed', why: 'injection' };
+  // Covered but never judged (beyond the requirements one check reads, or added after it ran): not shown, so it holds.
+  if (!f) return { kind: 'unconfirmed', why: 'unclear' };
   if (f.verdict === 'fixed') return null;
   return { kind: 'unconfirmed', why: f.verdict === 'partial' ? 'partial' : f.verdict === 'unclear' ? 'unclear' : 'not_fixed' };
 }

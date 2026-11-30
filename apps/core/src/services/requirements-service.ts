@@ -6,6 +6,7 @@ import { log } from '../adapters/log.js';
 import type { Viewer } from '../resolvers/panel.js';
 import { scopedReview } from '../resolvers/panel.js';
 import { refreshVerdict } from './verdict-service.js';
+import { noteFixCoverage } from './fix-check-service.js';
 import { rolesOf } from './roles.js';
 import { citesOnlyTheWorkItem } from './viewer-scope.js';
 
@@ -277,6 +278,9 @@ export async function setRequirementStatus(
     if (!undo.ok) log('requirement.status_change_failed_unrecorded', { requirementId: req.id, code: undo.error.code });
     return u;
   }
+  // A fix check this verification points to keeps covering the requirement (docs/FIX_CHECK.md), whatever its
+  // evidence becomes later.
+  if (next.status === 'Verified') await noteFixCoverage(deps, v.issueId, next);
   await refreshVerdict(deps, v.issueId);
   await deps.queue.push([{ kind: 'propagate', issueId: v.issueId }]);
   return ok({ requirement: next, entryHash: row.value.entryHash });

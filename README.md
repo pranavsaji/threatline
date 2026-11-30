@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C052%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C092%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/line%20coverage-92.9%25-brightgreen)
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28graded%2C%20Opus%205%29-60%2F60-blue)
 ![injection resistance](https://img.shields.io/badge/injection%20resistance%20%2855%20cases%2C%20Opus%205%29-15%2F15-blue)
@@ -132,6 +132,7 @@ the production apps ([index](docs/screenshots/README.md)).
 
 | Version (Jira / Bitbucket) | Date | What changed |
 | --- | --- | --- |
+| 6.0.0 / 2.12.0 | 2026-11-29 | **Fix brief** ([docs](docs/FIX_CHECK.md#fix-brief-from-not-fixed-to-a-pull-request)): a verified requirement the pull request does not fix gets a brief on its sub-task, a **Copy fix brief** button and `fixBrief` over MCP: what is missing, where to look, the suggested change and how it is checked again, for Rovo Dev or any coding agent to open the pull request from. **Linked vulnerabilities**: the Delivery tab lists vulnerabilities from connected scanners linked to the work item (Teamwork Graph), with an alert for open critical or high ones. Major version: admins approve one new read permission (`read:graph:vulnerability:external`). |
 | 5.18.0 / 2.12.0 | 2026-11-26 | **Fix check** ([docs](docs/FIX_CHECK.md)): CI sends the pull request's change (`fix-check: true` in the GitHub Action, `--fix-check` in Bitbucket Pipelines), and Threatline Engine says per requirement whether it is fixed, partly fixed or not addressed, quoting the added lines that enforce it, each checked against the diff by code. A verified requirement the change does not show is fixed waits for a security champion before Done and merge; anything not fixed comes with what is still missing and a **suggested change** to copy. **Past incidents in the review**: the gap check asks of each past incident in the context whether this design repeats it. |
 | 5.17.0 / 2.12.0 | 2026-11-25 | One quiet panel: colour only for severity and exceptions, details on demand, the champion's confirm inline in the headline, grouped admin navigation. |
 | 5.16.0 / 2.12.0 | 2026-11-24 | **First look in seconds** from Threatline's rules while the AI review runs. **Verdict comment** on the work item when a review settles (once per revision, names a threat only when every viewer may see its evidence, never Threatline's own comments in the next review). **Turn N requirements into tasks** under the headline. **Seen before**: past incidents and the same threat on other work items, under each threat. **Accuracy here** on the posture page, gadget and `posture-summary`. |
@@ -141,7 +142,7 @@ the production apps ([index](docs/screenshots/README.md)).
 | 5.12.0 | 2026-11-24 | Production cap of 5 Engine reviews per site per month, with per-review ceilings of 400,000 input and 60,000 output tokens. |
 | Engine `gaps-v2` | 2026-11-23 | The gap check and a sharper verifier: high-severity recall 59 → 60 of 60, graded recall 93.1% → 97.7% ([eval](#eval)). |
 | Engine | 2026-11-22 | Clustering keeps threats the runs agree on across STRIDE categories; severity from stated facts by a fixed table. |
-| Delivery check | 2026-11 | Teamwork Graph: pull requests and deployments linked to the work item, and an alert when code reached production while requirements were open. |
+| Delivery check | 2026-11 | Teamwork Graph: pull requests and deployments linked to the work item, and an alert when code reached production while requirements were open (vulnerabilities added in 6.0.0). |
 
 ## How a review works
 
@@ -244,9 +245,14 @@ rule in code, with tests:
   does not show is fixed waits for a security champion before Done and merge, and anything not fixed comes with what is
   still missing and a suggested change. The model can only hold a requirement, never release one
   ([fix check](docs/FIX_CHECK.md)).
-- **Delivery check (Teamwork Graph).** The panel lists the pull requests and deployments linked to the work item from
-  any connected provider, read as the viewer, never stored and never sent to a model. If code reached production while
-  security requirements were still open, the panel says so: the one alert neither gate can raise by itself.
+- **A fix brief, not a robot commit.** For a requirement the pull request does not fix, Threatline posts a fix brief on
+  its sub-task (and offers it to copy and over MCP): what is missing, where to look, the suggested change and how it is
+  checked again. Rovo Dev or any coding agent opens the pull request from there; Threatline never writes to a
+  repository ([fix brief](docs/FIX_CHECK.md#fix-brief-from-not-fixed-to-a-pull-request)).
+- **Delivery check (Teamwork Graph).** The panel lists the pull requests, deployments and security vulnerabilities
+  (Snyk, GitHub, Mend, ...) linked to the work item from any connected provider, read as the viewer, never stored and
+  never sent to a model. If code reached production while security requirements were still open, or an open critical
+  or high vulnerability is linked, the panel says so: alerts neither gate can raise by itself.
 - **Incidents reopen reviews.** An incident on a component re-reviews the open work there, so the next story touching
   it cannot repeat the mistake; the panel names the incident ([incidents](docs/INCIDENTS.md)).
 - **Seen before.** Under each threat, what already happened on this site: the incident it repeats, and the same threat
@@ -551,14 +557,12 @@ Both links install the production apps. Rovo is optional; Threatline Engine need
 ## Roadmap
 
 Shipped: CI verification, the champion inbox, incidents reopening reviews, data-flow diagrams, team-level learning,
-compliance evidence, the Delivery check, the Security gate label, the in-panel attestation check, the **fix check**
-with suggested changes, and past incidents in the review's gap check. Next:
+compliance evidence, the Delivery check with linked vulnerabilities, the Security gate label, the in-panel attestation
+check, the **fix check** with suggested changes and fix briefs, and past incidents in the review's gap check. Next:
 
-1. **Teamwork Graph memory.** Incidents and postmortems from connected tools (Jira Service Management, Opsgenie,
-   Confluence) and code ownership, as context for every review.
-2. **Fix pull requests.** Open the fix check's suggested change as a pull request on request, never merged by
-   Threatline.
-3. **Marketplace listing of the Jira app**, with per-site model and budget controls.
+1. **Teamwork Graph memory.** Incidents and postmortems from connected tools as review context, once Teamwork Graph
+   has an incident type for them (today it has vulnerabilities, which the Delivery tab shows).
+2. **Marketplace listing of the Jira app**, with per-site model and budget controls.
 
 Detail: [roadmap](docs/ROADMAP.md).
 

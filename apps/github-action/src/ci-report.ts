@@ -161,25 +161,40 @@ const defaultGit = (root: string) => (args: string[]) => execFileSync('git', ['-
 
 /**
  * The change as `git diff base...head` (what the pull request merges), with generated files left out, and cut at whole
- * files to fit `budget` bytes of the report. Returns the files it had to leave out, so the log can say so.
+ * files to fit `budget` bytes of the report. Files left out are still sent, header only. Returns the files it had to
+ * leave out, so the log can say so.
  */
 export function fitDiff(text: string, budget: number): { text: string; left: string[] } {
   const parts = text.split(/(?=^diff --git )/m).filter((p) => p.trim());
   const pathOf = (p: string) => /^diff --git "?a\/.+?"? "?b\/(.+?)"?$/m.exec(p)?.[1] ?? '(unknown)';
+  const headerOf = (p: string) => `${/^diff --git .*$/m.exec(p)?.[0] ?? `diff --git a/${pathOf(p)} b/${pathOf(p)}`}\n`;
+  // Room is kept for every file's header (up to 20 KB of them), so the files that do not fit can still be named.
+  const reserve = Math.min(20_000, parts.reduce((n, p) => n + Buffer.byteLength(JSON.stringify(headerOf(p)), 'utf8'), 0));
   let size = 2;
   let chars = 0;
   const kept: string[] = [];
   const left: string[] = [];
+  const stubs: string[] = [];
   for (const p of parts) {
     const path = pathOf(p);
     const cost = Buffer.byteLength(JSON.stringify(p), 'utf8') - 2;
-    if (GENERATED.test(path) || size + cost > budget || chars + p.length > MAX_DIFF) {
+    if (GENERATED.test(path) || size + cost > budget - reserve || chars + p.length > MAX_DIFF - reserve) {
       left.push(path);
+      stubs.push(headerOf(p));
       continue;
     }
     kept.push(p);
     size += cost;
     chars += p.length;
+  }
+  // Every file left out is still named, header only: Threatline then knows the change has code it was not shown (and
+  // holds rather than calls it fixed), instead of getting no change at all and checking nothing.
+  for (const stub of stubs) {
+    const cost = Buffer.byteLength(JSON.stringify(stub), 'utf8') - 2;
+    if (size + cost > budget || chars + stub.length > MAX_DIFF) break;
+    kept.push(stub);
+    size += cost;
+    chars += stub.length;
   }
   return { text: kept.join(''), left };
 }
@@ -261,8 +276,13 @@ export async function runCiReport(i: CiReportInput): Promise<CiReportOutcome> {
     if (change !== undefined) {
       // Test results are never dropped; the change is cut at whole files to fit what is left of the report.
       const fit = fitDiff(change, MAX_BODY_BYTES - Buffer.byteLength(body, 'utf8') - 64);
-      if (!fit.text) {
-        lines.push(`${issueKey}: the change has no reviewable files${fit.left.length ? ` (${fit.left.length} generated or too large)` : ''}, so no fix check was sent.`);
+      if (!fit.text && change.trim()) {
+        // The test results leave no room for even the names of the changed files: nothing is sent, rather than let
+        // requirements verify with no fix check.
+        problems.push(`${issueKey}: the test results fill the report, so the change could not be sent for the fix check and nothing was reported. Report fewer tests per run (only those whose names carry a requirement id).`);
+        continue;
+      } else if (!fit.text) {
+        lines.push(`${issueKey}: the change is empty, so no fix check was sent.`);
       } else {
         body = JSON.stringify({ ...report, diff: fit.text });
         lines.push(`${issueKey}: sent the change for a fix check (${(fit.text.length / 1024).toFixed(0)} KB${fit.left.length ? `; left out ${fit.left.length} file(s): ${fit.left.slice(0, 5).join(', ')}${fit.left.length > 5 ? ', …' : ''}` : ''}).`);

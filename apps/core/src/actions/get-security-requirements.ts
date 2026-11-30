@@ -1,6 +1,7 @@
 import { fixBy, dueDate, severityRank, testScaffold, type Requirement, type Severity, type TestLanguage } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
-import { panelGet, type FixCheckDto } from '../resolvers/panel.js';
+import { scanForInjection } from '@threatline/core';
+import { fixCheckFor, panelGet, type FixCheckDto } from '../resolvers/panel.js';
 import type { ActionPayload } from './common.js';
 import { callerOnIssue, fitJson, issueUrl, parseInput, SCHEMAS, type ActionError } from './schemas.js';
 
@@ -31,6 +32,13 @@ export interface RequirementDto {
     missing?: string;
     suggestedChange?: string;
     holdsDone: boolean;
+    /**
+     * When the check holds the requirement as not (or partly) fixed: everything a coding agent needs to fix it, in
+     * Markdown (requirement, what is missing, where to look, the suggested change, how it is re-checked).
+     */
+    fixBrief?: string;
+    /** The sub-task the brief was also posted on, when it was. */
+    briefPostedOn?: string;
   };
 }
 
@@ -57,21 +65,31 @@ export const toRequirementDto = (r: Requirement, o: { now?: Date; testLanguage?:
 });
 
 /** The fix check's word on one requirement, for an agent: absent when the latest change says nothing about it. */
-export function fixCheckFor(fix: FixCheckDto | undefined, id: string): RequirementDto['fixCheck'] | undefined {
+export function fixCheckDtoFor(list: readonly FixCheckDto[] | undefined, id: string): RequirementDto['fixCheck'] | undefined {
+  const fix = fixCheckFor(list, id);
   if (!fix) return undefined;
   const hold = fix.holds[id];
   const f = fix.findings.find((x) => x.requirementId === id);
   const base = { commit: fix.commitSha.slice(0, 12), holdsDone: hold !== undefined };
   if (fix.status === 'pending') return f || hold ? { ...base, verdict: 'checking' } : undefined;
   if (fix.status === 'failed') return hold ? { ...base, verdict: 'not_run', ...(fix.failure ? { reason: fix.failure } : {}) } : undefined;
-  if (!f) return undefined;
+  if (!f) return hold ? { ...base, verdict: 'unclear', reason: 'The latest change was not checked against this requirement, so a security champion must confirm it.' } : undefined;
+  // The model wrote reason, missing and suggestion after reading the pull request author's text. A coding agent reads
+  // this, so none of it is passed on when the change looked like it addresses an AI, and no part that does itself.
+  if (fix.injectionSuspected) return { ...base, verdict: f.verdict, reason: 'The change contains text that reads like instructions to an AI, so a security champion must review it.' };
+  const safe = (t: string | undefined) => (t && !scanForInjection(t).suspected ? t : undefined);
+  const reason = safe(f.reason);
+  const missing = safe(f.missing);
+  const suggested = f.suggestion ? safe(`${f.suggestion.summary}\n${f.suggestion.code}`) : undefined;
   return {
     ...base,
     verdict: f.verdict,
-    reason: f.reason,
+    ...(reason ? { reason } : {}),
     ...(f.quotes.length > 0 ? { evidence: f.quotes.map((q) => `${q.path}:${q.line}: ${q.text}`) } : {}),
-    ...(f.missing ? { missing: f.missing } : {}),
-    ...(f.suggestion ? { suggestedChange: `${f.suggestion.summary}\n${f.suggestion.code}` } : {}),
+    ...(missing ? { missing } : {}),
+    ...(suggested ? { suggestedChange: suggested } : {}),
+    ...(fix.fixBriefs[id] ? { fixBrief: fix.fixBriefs[id] } : {}),
+    ...(fix.briefs?.find((b) => b.requirementId === id) ? { briefPostedOn: fix.briefs.find((b) => b.requirementId === id)!.subtaskKey } : {}),
   };
 }
 
@@ -91,7 +109,7 @@ export async function getSecurityRequirements(payload: ActionPayload & Record<st
     .sort((a, b) => OPEN_FIRST[a.status] - OPEN_FIRST[b.status] || severityRank(b.severity) - severityRank(a.severity) || a.title.localeCompare(b.title))
     .map((r) => {
       const dto = toRequirementDto(r, { now: deps.clock.now(), ...(input.value.testLanguage ? { testLanguage: input.value.testLanguage } : {}) });
-      const fix = fixCheckFor(panel.fixCheck, r.id);
+      const fix = fixCheckDtoFor(panel.fixChecks, r.id);
       return fix ? { ...dto, fixCheck: fix } : dto;
     });
   return fitJson({ issueKey: panel.issueKey, panelUrl: await issueUrl(deps, panel.issueKey), requirements, hiddenRequirements: panel.hiddenRequirements }, ['requirements']);

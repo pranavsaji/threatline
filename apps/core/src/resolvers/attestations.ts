@@ -62,6 +62,9 @@ export async function keysRotate(deps: CoreDeps, a: Admin): Promise<{ kid: strin
   if (denied) return denied;
   const before = await deps.keys.describe();
   if (!before.ok) return apiError(before.error);
+  // Ledger before the change: the request is recorded before any key moves (the new key id follows in key.rotated).
+  const asked = await appendLedger(deps.ledger, deps.clock, 'key.rotation_requested', { previousKid: before.value.active.kid }, a.accountId);
+  if (!asked.ok) return apiError(asked.error);
   const k = await deps.keys.rotate();
   if (!k.ok) return apiError(k.error);
   const after = await deps.keys.describe();

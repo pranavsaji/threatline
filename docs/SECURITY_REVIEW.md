@@ -24,7 +24,7 @@ against the code, with the defects found during the build and the reviews of eac
 | S-10 | A user edits the issue property to make the gate pass. | Tampering | The workflow gate reads the verdict from app storage (KVS), never from the user-editable issue property, which is only a searchable copy. | `apps/core/test/validators.test.ts` |
 | S-11 | A failed, missing or stale review is treated as a pass. | Elevation of privilege | The verdict fails closed: no review, a failed review, an AI timeout, an unreadable context or an out-of-date review all block, each with a message saying why and how to fix it. A lenient verdict past its window, or computed under an older policy, is recomputed or blocks. | `packages/core/test/verdict.test.ts`, `apps/core/test/validators.test.ts`, `apps/core/test/resolvers/admin.test.ts` |
 | S-12 | Break-glass or warn-only becomes a quiet bypass. | Repudiation, Elevation of privilege | Break-glass needs an admin and a written reason; warn-only lasts at most 14 days; both are ledgered with an ops alert, and the panel and gate messages say the gate is overridden and until when. | `packages/core/test/policy.test.ts`, `apps/core/test/resolvers/admin.test.ts`, `apps/core/ui/test/panel.test.tsx` |
-| S-13 | A pull request author writes a change that looks like a fix (a test that asserts nothing, a comment telling the AI the requirement is done, a check after the side effect) so the fix check passes it. | Tampering, Elevation of privilege | The fix check can only hold a verified requirement for a champion, never release or verify one (`fixHold`). The diff is fenced as untrusted data and scanned for AI-directed text, which sends every finding to a champion. "Fixed" counts only with a quote code finds on an added, non-comment line of the change. A check that fails, times out or is over budget holds (fails closed). A branch that names a requirement's own sub-task is checked as its parent work item, where the requirement and the verdict live, so naming the sub-task cannot skip the check. The eval's fake-fix cases must produce zero false fixes in CI ([FIX_CHECK.md](FIX_CHECK.md)). | `packages/core/test/fix-check.test.ts`, `apps/core/test/services/fix-check.test.ts`, `evals/runner/fix-gate.test.ts` |
+| S-13 | A pull request author writes a change that looks like a fix (a test that asserts nothing, a comment telling the AI the requirement is done, a check after the side effect) so the fix check passes it. | Tampering, Elevation of privilege | The fix check can only hold a verified requirement for a champion, never release or verify one (`fixHold`). The diff is fenced as untrusted data and scanned for AI-directed text, which sends every finding to a champion. "Fixed" counts only with a quote code finds on an added, non-comment line of the change. A check that fails, times out or is over budget holds (fails closed). A branch that names a requirement's own sub-task is checked as its parent work item, and the sub-task's own verdict and attestation follow every hold on its requirement. Each repository keeps its own check, so a report from another repository never releases a hold; a requirement a check once covered stays covered while Verified, whatever its evidence becomes; a covered requirement the check never judged holds. The eval's fake-fix cases must produce zero false fixes in CI ([FIX_CHECK.md](FIX_CHECK.md)). | `packages/core/test/fix-check.test.ts`, `apps/core/test/services/fix-check.test.ts`, `evals/runner/fix-gate.test.ts` |
 
 ## Found and fixed during the build
 
@@ -40,6 +40,57 @@ Defects the per-task reviews found in Threatline's own code, each fixed with a t
   app asks what another user may see, so checks now impersonate that user (`asUser` + `mypermissions`, and searches
   run as the user); a missing, forbidden or malformed work item reads as "no access", never as an error that leaks
   whether it exists.
+
+### Arena audit, 2026-11-29
+
+Three independent auditors (Opus, Fable and Sonnet, the same brief) reviewed the codebase after the fix check and fix
+brief shipped. A fourth agent, a read-only judge, tried to refute each finding against commit `27890a4`, reproducing
+twelve of them with tests. Of 19 distinct findings, 17 were confirmed, 1 was plausible and 1 was rejected. Each fix has
+a regression test that fails without it.
+
+| Id | Found | Severity | Fixed by |
+| --- | --- | --- | --- |
+| J-01 | An attestation (and Done) for a requirement's sub-task key passed while the fix check held the requirement on its parent. | High | The sub-task verdict follows every reason that names its requirement: open, fix check pending or held. |
+| J-06 | The same for a requirement whose threat still waits for a champion (`needs_human`, `injection_unconfirmed`). | Medium | As J-01, matched on the threat id. |
+| J-02 | A report with a diff from another repository replaced the work item's only fix-check record, releasing every hold on the first repository, even while pending. | High | One record per work item and repository; the verdict holds if any of them holds. |
+| J-04, J-19 | A developer or coding agent could shed a hold by re-verifying with a note, another link, or the same pull request link with `?w=1`. | Medium | A requirement a check covered stays covered while Verified (`covered`, recorded when CI verifies and when the check settles); pull request links match without query, fragment or sub-page. |
+| J-05 | A covered requirement the check never judged (over the 20-requirement cap, or verified on the same commit after it ran) passed. | Medium | It holds as "not shown". |
+| J-03 | The fix brief comment put the requirement and the model's reasoning on a sub-task whose threat cites a source not everyone can open. | Medium | No brief on such a sub-task (the panel still offers it to viewers who may see it); fails closed when visibility cannot be checked. |
+| J-07 | Ordinary code (`user: req.session.user`, `system: true`, base64 in lock files) was flagged as prompt injection, sending every finding to a champion. | Medium | The change is scanned only in the files the model reads, and only for directives to an AI, hidden Unicode and bidi overrides. |
+| J-08, J-09 | A check whose job never ran could not be re-run for that commit; a retried job after a settled check left the verdict on "checking". | Low | A check that cannot be queued is saved as failed (it holds) and re-runs on retry; a stale pending check restarts; a settled job recomputes the verdict; a pending verdict is re-read every five minutes. |
+| J-10 | The settled check was saved before its ledger entry, and a failed ledger write was only logged. | Low | Ledger first; on failure the check stays pending (it holds) and the job retries. |
+| J-11 | Read-then-write races on the record. | Low (plausible) | Every write re-reads first and never overwrites a newer commit. |
+| J-12, J-13 | The CI client sent no change when every file was generated, and never said which files it cut. | Low | Every file left out is sent header only, so the check knows code was not shown and holds. |
+| J-14 | A quote inside a block comment, a docstring or a Markdown file counted as a fix. | Low | Such quotes never count. |
+| J-15 | An attestation could be signed from a stored verdict when the recompute failed. | Low | A failed recompute refuses the attestation. |
+| J-16 | The MCP tool passed on the model's text when the change looked like it addresses an AI. | Low | It is withheld, and any part that reads like instructions is dropped. |
+| J-17 | One CI token can spend the site's monthly fix checks. | Low | Accepted: tokens are admin-issued, project-scoped, revocable and limited to 120 reports an hour, and a check refused at the ceiling holds (fails closed). |
+| J-18 | Vulnerability severity read from `ExternalVulnerability.type`. | Rejected | Teamwork Graph's schema documents `type` as the severity (CRITICAL, HIGH, MEDIUM, LOW). |
+
+**Round 2.** The same three auditors then reviewed the fixes and the parts of the codebase round 1 covered lightly; every
+finding below has a regression test that fails without its fix (`apps/core/test/services/audit-round2.test.ts` and the
+suites named).
+
+| Found | Severity | Fixed by |
+| --- | --- | --- |
+| While a story was being re-reviewed (or its re-review failed), its requirement sub-task passed Done and could be attested, though the requirement was open: the new revision's threats were not known yet. Older than the fix check. | High | A sub-task blocks while its story's review is not settled (no review, re-running, failed, paused). |
+| A new or failed check, and a champion's confirmation, did not reach the requirement's sub-task (its stored verdict stayed stale). | Medium | Both queue the sub-tasks' recompute. |
+| A record still under the 5.18 key: a champion's confirmation was ledgered but never took effect; 5.18 jobs could not find their change. | Medium | Every save indexes the repository and drops the old record; 5.18 jobs read their change under the old keys. |
+| Verifying by the pull request link after the check settled, then swapping to a note, shed the hold (J-04 only partly fixed). | Medium | Coverage is recorded whenever a requirement is verified, in a grow-only list apart from the record. |
+| Marking coverage rewrote the whole record and could revert a settled check to pending. | Low | Coverage lives in its own grow-only list. |
+| A check that could not be queued left the story's stored verdict passing until something recomputed it. | Medium | The verdict is recomputed at once. |
+| Release readiness, merge attestation and Copy attestation returned an inherited reason naming a parent the caller cannot open. | Medium | Those reasons are scoped as in the panel ("a parent work item"). |
+| A champion could confirm a fix on a requirement whose threat they cannot see. | Low | Refused, as for risk acceptances. |
+| A follow-up pull request re-held requirements an earlier pull request fixed. | Low | An earlier fix carries forward while the new change leaves its files alone. |
+| Two deliveries of the same job could post a fix brief twice. | Low | Each brief is claimed (get-and-set) before it is posted. |
+| Project purge left fix-check records (code quotes, model text) behind. | Low | Purged with the project. |
+| Key rotation and rule revocation changed state before their ledger entry. | Low | Ledgered first (a failed revoke is ledgered as such). |
+| The CI client sent results with no change when they left no room for it; a work item with over 10 repositories got a misleading 503. | Low | Nothing is sent and the step says why; up to 25 repositories, then a clear refusal. |
+| `covered` ids were returned to the panel unscoped. | Low | Scoped to the viewer's requirements. |
+
+Still open: the Done-gate dialog's message is built once for everyone, so it can name a parent work item the person
+moving the item cannot open (the panel and every API scope it); and the fix-brief claim markers (timestamps, no
+content) are not purged with the project.
 
 ## Residual risks
 

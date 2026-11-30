@@ -237,20 +237,32 @@ var defaultGit = (root) => (args) => execFileSync("git", ["-C", root, ...args], 
 function fitDiff(text, budget) {
   const parts = text.split(/(?=^diff --git )/m).filter((p) => p.trim());
   const pathOf = (p) => /^diff --git "?a\/.+?"? "?b\/(.+?)"?$/m.exec(p)?.[1] ?? "(unknown)";
+  const headerOf = (p) => `${/^diff --git .*$/m.exec(p)?.[0] ?? `diff --git a/${pathOf(p)} b/${pathOf(p)}`}
+`;
+  const reserve = Math.min(2e4, parts.reduce((n, p) => n + Buffer.byteLength(JSON.stringify(headerOf(p)), "utf8"), 0));
   let size = 2;
   let chars = 0;
   const kept = [];
   const left = [];
+  const stubs = [];
   for (const p of parts) {
     const path = pathOf(p);
     const cost = Buffer.byteLength(JSON.stringify(p), "utf8") - 2;
-    if (GENERATED.test(path) || size + cost > budget || chars + p.length > MAX_DIFF) {
+    if (GENERATED.test(path) || size + cost > budget - reserve || chars + p.length > MAX_DIFF - reserve) {
       left.push(path);
+      stubs.push(headerOf(p));
       continue;
     }
     kept.push(p);
     size += cost;
     chars += p.length;
+  }
+  for (const stub of stubs) {
+    const cost = Buffer.byteLength(JSON.stringify(stub), "utf8") - 2;
+    if (size + cost > budget || chars + stub.length > MAX_DIFF) break;
+    kept.push(stub);
+    size += cost;
+    chars += stub.length;
   }
   return { text: kept.join(""), left };
 }
@@ -323,8 +335,11 @@ async function runCiReport(i) {
       return fail(`Threatline: the report for ${issueKey} is larger than 256 KB (${cases.length} tests). Report fewer test files with the junit input; results are never dropped to fit.`, lines);
     if (change !== void 0) {
       const fit = fitDiff(change, MAX_BODY_BYTES - Buffer.byteLength(body, "utf8") - 64);
-      if (!fit.text) {
-        lines.push(`${issueKey}: the change has no reviewable files${fit.left.length ? ` (${fit.left.length} generated or too large)` : ""}, so no fix check was sent.`);
+      if (!fit.text && change.trim()) {
+        problems.push(`${issueKey}: the test results fill the report, so the change could not be sent for the fix check and nothing was reported. Report fewer tests per run (only those whose names carry a requirement id).`);
+        continue;
+      } else if (!fit.text) {
+        lines.push(`${issueKey}: the change is empty, so no fix check was sent.`);
       } else {
         body = JSON.stringify({ ...report, diff: fit.text });
         lines.push(`${issueKey}: sent the change for a fix check (${(fit.text.length / 1024).toFixed(0)} KB${fit.left.length ? `; left out ${fit.left.length} file(s): ${fit.left.slice(0, 5).join(", ")}${fit.left.length > 5 ? ", \u2026" : ""}` : ""}).`);

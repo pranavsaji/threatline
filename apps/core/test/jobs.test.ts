@@ -261,7 +261,7 @@ describe('purge one project (admin, privacy)', () => {
     await x.exec("INSERT INTO threats (id, review_id, position, state, severity, threat_json) VALUES ('t1', 'rev_b', 0, 'accepted', 'High', '{}')", []);
     await x.exec("INSERT INTO requirements (id, issue_id, status, severity, requirement_json) VALUES ('r1', '1', 'Open', 'High', '{}'), ('r5', '5', 'Open', 'High', '{}'), ('r3', '3', 'Open', 'High', '{}')", []);
     const r = await sqlRetention(x).purgeProject('OLD');
-    expect(r).toEqual({ ok: true, value: { reviews: 2, requirements: 2 } });
+    expect(r).toMatchObject({ ok: true, value: { reviews: 2, requirements: 2 } });
     expect(await x.query('SELECT id FROM reviews ORDER BY id', [])).toEqual({ ok: true, value: [{ id: 'rev_keep' }, { id: 'rev_lookalike' }] });
     expect(await x.query('SELECT review_id FROM context_facts', [])).toEqual({ ok: true, value: [{ review_id: 'rev_keep' }] });
     expect(await x.query('SELECT COUNT(*) AS n FROM threats', [])).toEqual({ ok: true, value: [{ n: 0 }] });

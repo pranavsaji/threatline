@@ -47,6 +47,20 @@ describe('fix check in the Requirements tab (docs/FIX_CHECK.md)', () => {
     expect(evidence.textContent).toContain('src/auth/magic-link.ts:43');
   });
 
+  it('copies the fix brief for a coding agent, and says which sub-task it was posted on', async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    await open(withRoles(['viewer', 'developer']));
+    await userEvent.click(screen.getByRole('button', { name: 'Why and how to fix' }));
+    expect(screen.getByText(/Also posted on PAY-101\./)).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Copy fix brief' }));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('## Threatline: not fixed by the pull request'));
+    expect(screen.getByText('Copied the fix brief.')).toBeTruthy();
+    // A fixed requirement has no brief.
+    await userEvent.click(screen.getByRole('button', { name: 'Evidence' }));
+    expect(screen.getAllByRole('button', { name: 'Copy fix brief' })).toHaveLength(1);
+  });
+
   it('a champion confirms a held requirement and the panel reloads', async () => {
     const api = withRoles(['viewer', 'developer', 'champion']);
     const confirmFix = vi.fn(async () => ({ ok: true as const }));

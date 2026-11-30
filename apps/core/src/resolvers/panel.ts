@@ -17,10 +17,11 @@ import { reopenedBy, type ReopenedBy } from '../services/incident-reopen.js';
 import { buildDiagram, type DiagramDto } from '../services/diagram-service.js';
 import type { ApiError } from './errors.js';
 import { isLicensed, licenseRefusal } from '../services/license.js';
-import type { DeliveryLinks, LinkedDeployment, LinkedPullRequest } from '../adapters/graph-delivery.js';
+import type { DeliveryLinks, LinkedDeployment, LinkedPullRequest, LinkedVulnerability, VulnerabilitySeverity } from '../adapters/graph-delivery.js';
 import { engineStage, scopeFirstLook, storedFirstLook, type FirstLookDto } from '../services/first-look.js';
-import { readFixCheck } from '../services/fix-check-store.js';
-import { fixHold, type FixHold } from '@threatline/core';
+import { readFixChecks } from '../services/fix-check-store.js';
+import { scopeVerdict } from '../services/verdict-scope.js';
+import { fixBrief, fixBriefMarkdown, fixHold, type FixHold } from '@threatline/core';
 import type { FixCheckRecord } from '@threatline/shared';
 
 export const PAGE_SIZE = 50;
@@ -95,21 +96,50 @@ export interface PanelDto {
    */
   firstLook?: FirstLookDto;
   /** The latest fix check of a change for this work item (docs/FIX_CHECK.md), with findings for the shown requirements. */
-  fixCheck?: FixCheckDto;
+  /** The work item's fix checks, one per repository, newest first (only those that concern a shown requirement). */
+  fixChecks?: FixCheckDto[];
 }
 
-/** A fix check as the panel shows it: no CI token id; `holds` says which shown requirements it holds, and why. */
-export type FixCheckDto = Omit<FixCheckRecord, 'by'> & { holds: Record<string, FixHold> };
+/**
+ * A fix check as the panel shows it: no CI token id; `holds` says which shown requirements it holds, and why;
+ * `fixBriefs` is the Markdown fix brief for each shown requirement the check holds as not (or partly) fixed.
+ */
+export type FixCheckDto = Omit<FixCheckRecord, 'by'> & { holds: Record<string, FixHold>; fixBriefs: Record<string, string> };
 
 export function fixCheckDto(record: FixCheckRecord, shown: readonly Requirement[], now: Date): FixCheckDto {
   const ids = new Set(shown.map((r) => r.id));
   const { by: _by, ...rest } = record;
   const holds: Record<string, FixHold> = {};
+  const fixBriefs: Record<string, string> = {};
   for (const r of shown) {
     const h = fixHold(record, r, now);
     if (h) holds[r.id] = h;
+    const b = fixBrief(record, r, now);
+    if (b) fixBriefs[r.id] = fixBriefMarkdown(b);
   }
-  return { ...rest, findings: record.findings.filter((f) => ids.has(f.requirementId)), confirmations: record.confirmations.filter((c) => ids.has(c.requirementId)), holds };
+  return {
+    ...rest,
+    findings: record.findings.filter((f) => ids.has(f.requirementId)),
+    confirmations: record.confirmations.filter((c) => ids.has(c.requirementId)),
+    ...(record.briefs ? { briefs: record.briefs.filter((b) => ids.has(b.requirementId)) } : {}),
+    ...(record.covered ? { covered: record.covered.filter((id) => ids.has(id)) } : {}),
+    holds,
+    fixBriefs,
+  };
+}
+
+/**
+ * The fix check that speaks for one requirement: the one holding it (for a champion first), else the newest that judged
+ * or confirmed it, else the newest still running.
+ */
+export function fixCheckFor(list: readonly FixCheckDto[] | undefined, requirementId: string): FixCheckDto | undefined {
+  const all = list ?? [];
+  return (
+    all.find((f) => f.holds[requirementId]?.kind === 'unconfirmed') ??
+    all.find((f) => f.holds[requirementId]) ??
+    all.find((f) => f.findings.some((x) => x.requirementId === requirementId) || f.confirmations.some((c) => c.requirementId === requirementId)) ??
+    all.find((f) => f.status === 'pending')
+  );
 }
 
 type Denied = { error: 'not_found' | 'unavailable' | 'rate_limited'; message?: string };
@@ -167,30 +197,6 @@ export async function scopedReview(deps: CoreDeps, v: Viewer, reviewId: string, 
 function viewerScore(stored: number, scoped: { threats: Threat[]; facts: ContextFact[]; hiddenFacts: number; hiddenThreats: number }): number {
   if (scoped.hiddenFacts === 0 && scoped.hiddenThreats === 0) return stored;
   return riskScore(scoped.threats, reviewSignals(scoped.facts, []));
-}
-
-const HIDDEN_PARENT = 'a parent work item';
-
-/**
- * Security: an inherited reason names its ancestor ("SEC-9: …") and that ancestor's sub-tasks. For an ancestor this
- * viewer cannot browse, the reason says "A parent work item" and drops the ancestor's requirement ids and link; the
- * Done-gate message (built for everyone) is dropped too. A failed check counts as not browsable.
- */
-async function scopeVerdict<V extends Verdict & { message?: unknown }>(deps: CoreDeps, accountId: string, verdict: V): Promise<V> {
-  const keys = [...new Set(verdict.inheritedFrom)];
-  if (keys.length === 0) return verdict;
-  const browsable = await Promise.all(keys.map((k) => deps.jira.canBrowse(accountId, k).then((r) => r.ok && r.value, () => false)));
-  const hidden = new Set(keys.filter((_, i) => !browsable[i]));
-  if (hidden.size === 0) return verdict;
-  const { message: _m, ...rest } = verdict;
-  return {
-    ...rest,
-    inheritedFrom: verdict.inheritedFrom.map((k) => (hidden.has(k) ? HIDDEN_PARENT : k)),
-    reasons: verdict.reasons.map((r) => {
-      const from = [...hidden].find((k) => r.message.startsWith(`${k}: `));
-      return from ? { code: r.code, message: `A parent work item you cannot open blocks this (${r.code.replace(/_/g, ' ')}).` } : r;
-    }),
-  } as V;
 }
 
 /** The stored verdict carries the unscoped score (indexed for JQL): the panel's copy gets the viewer's score, or none. */
@@ -340,8 +346,8 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
   const p = policy.value;
   const diagram = review ? await buildDiagram(deps, review.id, { threats, requirements: requirements.value, sketchVisible }) : undefined;
   // Display only (the verdict reads it on its own): a fix check that cannot be read is left out here.
-  const fix = await readFixCheck(deps, v.issueId);
-  const fixCheck = fix.ok && fix.value ? fixCheckDto(fix.value, shownRequirements, deps.clock.now()) : undefined;
+  const fix = await readFixChecks(deps, v.issueId);
+  const fixChecks = fix.ok ? fix.value.map((r) => fixCheckDto(r, shownRequirements, deps.clock.now())) : [];
   const outOfScope = scopeRefusal(auth.issue, p);
   const verifying = review ? await verificationPending(deps, review).catch(() => false) : false;
 
@@ -375,7 +381,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     ...(verifying ? { verifying: true } : {}),
     ...(isLicensed(license) ? {} : { licenseInactive: true as const }),
     ...(firstLook ? { firstLook } : {}),
-    ...(fixCheck ? { fixCheck } : {}),
+    ...(fixChecks.length > 0 ? { fixChecks } : {}),
   };
 }
 
@@ -504,7 +510,28 @@ export interface DeliveryDto {
   shippedWhileOpen: { deployments: LinkedDeployment[]; openRequirements: number; maxOpenSeverity: Severity | null; gate: 'block' | 'warn' } | null;
   /** Linked pull requests merged while the gate is not passing (e.g. a provider without Threatline's merge check). */
   mergedWhileOpen: number;
+  /** Security vulnerabilities from connected scanners linked to this work item, open ones first. */
+  vulnerabilities: LinkedVulnerability[];
+  /**
+   * Open critical or high vulnerabilities linked to this work item. Shown whatever the verdict: the Done gate and merge
+   * checks run as the app and cannot read Teamwork Graph, so this panel is the only place they surface.
+   */
+  openVulnerabilities: { severe: number; open: number; worst: VulnerabilitySeverity; providers: string[] } | null;
   partial: boolean;
+}
+
+const SEVERE = new Set<VulnerabilitySeverity>(['CRITICAL', 'HIGH']);
+
+export function openVulnerabilityAlert(vulns: LinkedVulnerability[]): DeliveryDto['openVulnerabilities'] {
+  const open = vulns.filter((x) => x.open);
+  const severe = open.filter((x) => SEVERE.has(x.severity));
+  if (severe.length === 0) return null;
+  return {
+    severe: severe.length,
+    open: open.length,
+    worst: severe.some((x) => x.severity === 'CRITICAL') ? 'CRITICAL' : 'HIGH',
+    providers: [...new Set(severe.map((x) => x.provider))].slice(0, 3),
+  };
 }
 
 /**
@@ -518,7 +545,7 @@ export async function panelDelivery(deps: CoreDeps, v: Viewer & { cloudId: strin
   try {
     links = await source.links(`ari:cloud:jira:${v.cloudId}:issue/${v.issueId}`);
   } catch {
-    links = { pullRequests: [], deployments: [], partial: true, reasons: ['graph_unavailable'] };
+    links = { pullRequests: [], deployments: [], vulnerabilities: [], partial: true, reasons: ['graph_unavailable'] };
   }
   if (links.reasons.length > 0) log('graph.delivery_partial', { issueId: v.issueId, reasons: links.reasons.slice(0, 4).join(',') });
   const verdict = await readVerdict(deps, v.issueId);
@@ -533,6 +560,8 @@ export async function panelDelivery(deps: CoreDeps, v: Viewer & { cloudId: strin
         ? { deployments: shipped, openRequirements: open.blockingCount, maxOpenSeverity: open.maxOpenSeverity, gate: open.state as 'block' | 'warn' }
         : null,
     mergedWhileOpen: open ? links.pullRequests.filter((p) => p.status === 'MERGED').length : 0,
+    vulnerabilities: links.vulnerabilities ?? [],
+    openVulnerabilities: openVulnerabilityAlert(links.vulnerabilities ?? []),
     partial: links.partial,
   };
 }

@@ -155,7 +155,7 @@ export function coreDeps(o: { issues?: JiraIssue[]; policy?: SitePolicy; now?: s
       },
       snapshotPosture: async () => ok(undefined),
       postureTrend: async () => ok([]),
-      purgeProject: async (key) => (purgedProjects.push(key), ok({ reviews: 3, requirements: 2 })),
+      purgeProject: async (key) => (purgedProjects.push(key), ok({ reviews: 3, requirements: 2, issueIds: ['10042'] })),
     },
     queue: { push: async (jobs) => (pushed.push(...jobs), ok(undefined)) },
     clock,

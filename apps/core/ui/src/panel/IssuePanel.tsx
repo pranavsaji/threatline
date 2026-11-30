@@ -27,7 +27,7 @@ import { ThreatModelPage } from './ThreatModelPage.js';
 import { reopenedText } from './reopened.js';
 import { UnhideThreat } from './UnhideThreat.js';
 import { DiagramTab } from './DiagramTab.js';
-import { DeliveryTab, ShippedWhileOpen, prSuggestions, useDelivery } from './DeliveryTab.js';
+import { DeliveryTab, OpenVulnerabilities, ShippedWhileOpen, prSuggestions, useDelivery } from './DeliveryTab.js';
 import { useSeenBefore, type OpenIssue } from './SeenBefore.js';
 
 const STILL_STARTING = 'The review is still starting. Refresh the panel in a minute or two to see it.';
@@ -330,6 +330,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
             </SectionMessage>
           )}
           <ShippedWhileOpen delivery={delivery} />
+          <OpenVulnerabilities delivery={delivery} />
           <Tabs id="threatline-tabs">
             {/* A narrow panel scrolls the tab row itself rather than the whole page sideways. */}
             <div style={{ overflowX: 'auto', minWidth: 0 }}>
@@ -339,7 +340,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
                 <Tab>Acceptances ({dto.acceptances.length})</Tab>
                 <Tab>History</Tab>
                 <Tab>Diagram</Tab>
-                {api.delivery && <Tab>Delivery{delivery ? ` (${delivery.pullRequests.length + delivery.deployments.length})` : ''}</Tab>}
+                {api.delivery && <Tab>Delivery{delivery ? ` (${delivery.pullRequests.length + delivery.deployments.length + delivery.vulnerabilities.length})` : ''}</Tab>}
               </TabList>
             </div>
             <TabPanel>

@@ -18,7 +18,7 @@ describe('purgeProject follows the issue’s current project, not the key its re
     const r = await sqlRetention(x).purgeProject('OLD');
 
     // Reviews of an issue Threatline has no row for (rev_unknown) still go by the key prefix.
-    expect(r).toEqual({ ok: true, value: { reviews: 3, requirements: 2 } });
+    expect(r).toMatchObject({ ok: true, value: { reviews: 3, requirements: 2 } });
     expect(await x.query('SELECT id FROM reviews ORDER BY id', [])).toEqual({ ok: true, value: [{ id: 'rev_moved_out' }] });
     expect(await x.query('SELECT review_id FROM context_facts', [])).toEqual({ ok: true, value: [{ review_id: 'rev_moved_out' }] });
     expect(await x.query('SELECT id FROM requirements', [])).toEqual({ ok: true, value: [{ id: 'r1' }] });

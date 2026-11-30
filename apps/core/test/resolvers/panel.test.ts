@@ -5,7 +5,7 @@ import { panelDelivery, panelEnrich, panelGet, panelRerun, panelStatus, panelThr
 import { handleJob } from '../../src/consumers/review-consumer.js';
 import { coreDeps, jiraIssue, POLICY } from '../support/core-deps.js';
 import { verdictKey } from '../../src/services/verdict-service.js';
-import type { DeliveryLinks, LinkedDeployment } from '../../src/adapters/graph-delivery.js';
+import type { DeliveryLinks, LinkedDeployment, LinkedVulnerability } from '../../src/adapters/graph-delivery.js';
 
 const ISSUE = '10042';
 const viewer = (accountId = 'acc-1') => ({ accountId, issueId: ISSUE });
@@ -418,7 +418,7 @@ describe('panel.delivery (Teamwork Graph: shipped while security requirements ar
   });
   const source = (links: Partial<DeliveryLinks>) => {
     const asked: string[] = [];
-    return { asked, links: async (ari: string) => (asked.push(ari), { pullRequests: [], deployments: [], partial: false, reasons: [], ...links }) };
+    return { asked, links: async (ari: string) => (asked.push(ari), { pullRequests: [], deployments: [], vulnerabilities: [], partial: false, reasons: [], ...links }) };
   };
   const blocking = { state: 'block', blockingCount: 3, maxOpenSeverity: 'High', reasons: [], inheritedFrom: [], updatedAt: '2026-11-21T00:00:00Z' };
 
@@ -454,6 +454,28 @@ describe('panel.delivery (Teamwork Graph: shipped while security requirements ar
   it('a graph failure degrades to an empty, partial result', async () => {
     const { t } = await reviewed();
     const r = await panelDelivery(t.deps, { ...viewer(), cloudId: 'c' }, { links: async () => { throw new Error('boom'); } });
-    expect(r).toEqual({ pullRequests: [], deployments: [], shippedWhileOpen: null, mergedWhileOpen: 0, partial: true });
+    expect(r).toEqual({ pullRequests: [], deployments: [], shippedWhileOpen: null, mergedWhileOpen: 0, vulnerabilities: [], openVulnerabilities: null, partial: true });
+  });
+
+  const vuln = (over: Partial<LinkedVulnerability> = {}): LinkedVulnerability => ({
+    id: 'v1', name: 'SSRF in webhook client', url: null, severity: 'CRITICAL', status: 'OPEN', open: true, provider: 'Snyk', at: null, ...over,
+  });
+
+  it('open critical or high vulnerabilities raise an alert even when the gate passes', async () => {
+    const { t } = await reviewed();
+    t.kv.data.set(verdictKey(ISSUE), { ...blocking, state: 'pass', blockingCount: 0, maxOpenSeverity: null });
+    const r = await panelDelivery(t.deps, { ...viewer(), cloudId: 'c' }, source({
+      vulnerabilities: [vuln(), vuln({ id: 'v2', severity: 'HIGH', provider: 'GitHub' }), vuln({ id: 'v3', severity: 'LOW' }), vuln({ id: 'v4', severity: 'CRITICAL', status: 'FIXED', open: false })],
+    }));
+    if ('error' in r) throw new Error(r.error);
+    expect(r.openVulnerabilities).toEqual({ severe: 2, open: 3, worst: 'CRITICAL', providers: ['Snyk', 'GitHub'] });
+    expect(r.vulnerabilities).toHaveLength(4);
+  });
+
+  it('only low, medium or closed vulnerabilities raise nothing', async () => {
+    const { t } = await reviewed();
+    const r = await panelDelivery(t.deps, { ...viewer(), cloudId: 'c' }, source({ vulnerabilities: [vuln({ severity: 'MEDIUM' }), vuln({ id: 'v2', open: false, status: 'ACCEPTED_RISK' })] }));
+    if ('error' in r) throw new Error(r.error);
+    expect(r.openVulnerabilities).toBeNull();
   });
 });

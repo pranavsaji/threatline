@@ -34,7 +34,7 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'panel.rerun': (deps, v) => panelRerun(deps, v),
     'panel.enrich': (deps, v) => panelEnrich(deps, v, env.enricher()),
     'panel.delivery': (deps, v) =>
-      panelDelivery(deps, v, env.delivery?.() ?? { links: async () => ({ pullRequests: [], deployments: [], partial: true, reasons: ['graph_not_configured'] }) }),
+      panelDelivery(deps, v, env.delivery?.() ?? { links: async () => ({ pullRequests: [], deployments: [], vulnerabilities: [], partial: true, reasons: ['graph_not_configured'] }) }),
     'panel.memory': (deps, v) => panelMemory(deps, v),
     'panel.diff': (deps, v, payload) => panelDiff(deps, v, payload),
     'panel.whatIf': (deps, v, payload) => panelWhatIf(deps, v, payload),

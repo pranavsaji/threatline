@@ -1,5 +1,5 @@
 import { appendLedger, type DismissalRow, ruleMatches, suggestSuppressions, SUPPRESSION_MAX_ACTIVE_PER_PROJECT, SUPPRESSION_WINDOW_DAYS, unhidden, type ActiveSuppression, type SuppressionSuggestion } from '@threatline/core';
-import { appError, err, newId, ok, SUPPRESSION_MAX_DAYS, type Result, type Review, type Stride, type SuppressionRule, type Threat } from '@threatline/shared';
+import { appError, err, newId, ok, SUPPRESSION_MAX_DAYS, type AppError, type Result, type Review, type Stride, type SuppressionRule, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import type { JiraIssue } from '../adapters/jira.js';
 import { log } from '../adapters/log.js';
@@ -114,11 +114,16 @@ export async function revokeRule(deps: CoreDeps, actor: string, ruleId: string, 
   if (!rule.value) return err(appError('not_found', 'no such rule'));
   if (rule.value.status !== 'active') return err(appError('conflict', `This rule is already ${rule.value.status}.`));
   const at = deps.clock.now().toISOString();
-  const moved = await deps.suppressions.transition(ruleId, 'active', 'revoked', { by: actor, at, reason });
-  if (!moved.ok) return moved;
-  if (!moved.value) return err(appError('conflict', 'This rule is no longer active.'));
+  // Ledger before the change; if the change then does not happen, a second entry says so.
   const row = await appendLedger(deps.ledger, deps.clock, 'suppression.revoked', { ruleId, projectKey: rule.value.projectKey, reason }, actor);
   if (!row.ok) return row;
+  const moved = await deps.suppressions.transition(ruleId, 'active', 'revoked', { by: actor, at, reason });
+  const failed: { ok: false; error: AppError } | null = !moved.ok ? moved : !moved.value ? { ok: false, error: appError('conflict', 'This rule is no longer active.') } : null;
+  if (failed) {
+    const undo = await appendLedger(deps.ledger, deps.clock, 'suppression.revoke_failed', { ruleId, failedEntryHash: row.value.entryHash, code: failed.error.code }, actor);
+    if (!undo.ok) log('suppression.revoke_failed_unrecorded', { ruleId, code: undo.error.code });
+    return failed;
+  }
   return ok({ ...rule.value, status: 'revoked', endedBy: actor, endedAt: at, endReason: reason });
 }
 

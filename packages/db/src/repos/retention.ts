@@ -8,7 +8,8 @@ export interface RetentionStore {
    * Deletes every review of one Jira project (with its facts, threats, samples and stages) and the project's
    * requirements. Never the ledger or attestations: they are the audit trail. Callers check the project is turned off.
    */
-  purgeProject(projectKey: string): Promise<Result<{ reviews: number; requirements: number }>>;
+  /** Deletes the project's reviews and requirements; `issueIds` are the work items it covered (for app storage). */
+  purgeProject(projectKey: string): Promise<Result<{ reviews: number; requirements: number; issueIds: string[] }>>;
   snapshotPosture(day: string): Promise<Result<void>>;
   /** Open Critical and High requirements per snapshot day from `fromDay` (YYYY-MM-DD) on, oldest first. */
   postureTrend(fromDay: string): Promise<Result<TrendPoint[]>>;
@@ -99,7 +100,7 @@ export function sqlRetention(x: SqlExecutor): RetentionStore {
         const d = await x.exec(`DELETE FROM requirements WHERE issue_id IN (${marks(list.length)})`, list);
         if (!d.ok) return d;
       }
-      return ok({ reviews: reviewIds.length, requirements });
+      return ok({ reviews: reviewIds.length, requirements, issueIds });
     },
 
     async postureTrend(fromDay) {

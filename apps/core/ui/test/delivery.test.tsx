@@ -27,7 +27,7 @@ describe('Delivery check (Teamwork Graph)', () => {
 
   it('a passing work item shows no alert, and the Delivery tab lists pull requests and deployments with safe links', async () => {
     const r = await open(mockApi('pass'));
-    await userEvent.click(await screen.findByRole('tab', { name: /Delivery \(4\)/ }));
+    await userEvent.click(await screen.findByRole('tab', { name: /Delivery \(6\)/ }));
     expect(screen.queryByText('Shipped to production with security requirements open')).toBeNull();
     const prs = screen.getByRole('list', { name: 'Linked pull requests' });
     const link = within(prs).getByRole('link', { name: '#2 Verify webhook signatures' });
@@ -55,5 +55,26 @@ describe('Delivery check (Teamwork Graph)', () => {
     await open(api);
     expect(screen.queryByRole('tab', { name: /Delivery/ })).toBeNull();
     expect(screen.queryByText('Shipped to production with security requirements open')).toBeNull();
+  });
+
+  it('an open high vulnerability from a connected tool is raised above the tabs, and listed with its provider', async () => {
+    const r = await open(mockApi('pass'));
+    const alert = await screen.findByText('1 open high vulnerability linked to this work item');
+    expect(alert).toBeTruthy();
+    expect(screen.getByText(/Reported from Snyk\. Fix it or record the decision/)).toBeTruthy();
+    await userEvent.click(screen.getByRole('tab', { name: /Delivery \(6\)/ }));
+    const list = screen.getByRole('list', { name: 'Linked vulnerabilities' });
+    expect(within(list).getByRole('link', { name: 'Server-side request forgery in webhook client' }).getAttribute('rel')).toBe('noopener noreferrer');
+    // A fixed one is listed by its status, and without a link when the tool gave none.
+    expect(within(list).getByText('fixed')).toBeTruthy();
+    expect(within(list).queryByRole('link', { name: 'Prototype pollution in lodash.merge' })).toBeNull();
+    expect((await axe.run(r.container)).violations).toEqual([]);
+  });
+
+  it('no open critical or high vulnerability, no alert', async () => {
+    const base = mockApi('pass');
+    await open({ ...base, delivery: async () => ({ ...(await base.delivery!()), openVulnerabilities: null }) as never });
+    await screen.findByRole('tab', { name: /Delivery/ });
+    expect(screen.queryByText(/open high vulnerabilit/)).toBeNull();
   });
 });

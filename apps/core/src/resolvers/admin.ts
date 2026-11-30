@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { purgeFixChecks } from '../services/fix-check-store.js';
 import { appendLedger, WARN_ONLY_MAX_DAYS, warnOnlyUntil } from '@threatline/core';
 import { SitePolicySchema, type SitePolicy } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
@@ -303,8 +304,10 @@ export async function adminPurgeProject(deps: CoreDeps, a: Admin, payload: unkno
   if (!row.ok) return apiError(row.error);
   const done = await deps.retention.purgeProject(projectKey);
   if (!done.ok) return apiError(done.error);
+  // App storage too: each work item's fix checks (quotes from code, model text) and what they covered.
+  for (const issueId of done.value.issueIds) await purgeFixChecks(deps, issueId);
   await opsAlert(deps, `alert:purge:${row.value.entryHash}`, `Threatline: an administrator purged ${projectKey}'s reviews (${done.value.reviews} reviews, ${done.value.requirements} requirements). The risk ledger is kept. Recorded in the Threatline ledger.`);
-  return { projectKey, ...done.value, entryHash: row.value.entryHash };
+  return { projectKey, reviews: done.value.reviews, requirements: done.value.requirements, entryHash: row.value.entryHash };
 }
 
 export interface RunStage {
