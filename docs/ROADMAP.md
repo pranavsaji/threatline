@@ -37,6 +37,7 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 ## Next
 
 1. **Teamwork Graph memory.** Seen before and the gap check read Jira and Threatline's own history today. Teamwork
-   Graph has no incident type for connected tools yet (only vulnerabilities, shown since 6.0.0). When it does:
+   Graph has no incident type for connected tools yet (checked against the live schema on 2026-11-30: it has an Opsgenie
+   team type, but no incidents; vulnerabilities are shown since 6.0.0). When it does:
    incidents and postmortems from Opsgenie and others as review context, filtered to what each viewer may see.
 2. **Marketplace listing**, with per-site model and budget controls.

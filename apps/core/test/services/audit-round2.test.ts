@@ -191,3 +191,38 @@ describe('arena audit round 2', () => {
     expect([...s.t.kv.data.keys()].filter((k) => k.includes(`:${ISSUE}`) && k.startsWith('fixcheck'))).toEqual([]);
   });
 });
+
+describe('arena audit: the two items left open', () => {
+  it('the Done-gate message of a requirement sub-task never names its parent work item, and links to the sub-task', async () => {
+    const s = await setup();
+    await handleJob(s.t.deps, { kind: 'verdict', issueId: '20001' });
+    const gate = await validateTransition(s.t.deps, { issue: { id: '20001', key: 'PAY-101' } });
+    expect(gate.result).toBe(false);
+    expect(gate.errorMessage).toContain('its parent work item');
+    expect(gate.errorMessage).toContain('/browse/PAY-101');
+    expect(gate.errorMessage).not.toContain('PAY-7');
+    const stored = s.t.kv.data.get('verdict:20001') as { panelUrl: string; reasons: Array<{ message: string }> };
+    expect(stored.panelUrl).toMatch(/\/browse\/PAY-101$/);
+    expect(JSON.stringify(stored.reasons)).not.toContain('PAY-7');
+  });
+
+  it('a sub-task held while its story is re-reviewed does not name the story either', async () => {
+    const s = await setup();
+    await panelRerun(s.t.deps, { accountId: DEV, issueId: ISSUE });
+    await s.run();
+    const gate = await validateTransition(s.t.deps, { issue: { id: '20001', key: 'PAY-101' } });
+    expect(gate.result).toBe(false);
+    expect(gate.errorMessage).not.toContain('PAY-7');
+  });
+
+  it('purging a project deletes the fix-brief claim markers, and only that work item’s', async () => {
+    const s = await setup();
+    await s.report();
+    await s.run();
+    expect([...s.t.kv.data.keys()].some((k) => k.startsWith(`fixbrief:${ISSUE}:`))).toBe(true);
+    s.t.kv.data.set(`fixbrief:${ISSUE}9:acme#payments:${SHA}:req_x`, 'kept');
+    await adminPurgeProject(s.t.deps, { accountId: ADMIN }, { projectKey: 'OLD', confirm: 'OLD' });
+    expect([...s.t.kv.data.keys()].filter((k) => k.startsWith(`fixbrief:${ISSUE}:`))).toEqual([]);
+    expect(s.t.kv.data.has(`fixbrief:${ISSUE}9:acme#payments:${SHA}:req_x`)).toBe(true);
+  });
+});

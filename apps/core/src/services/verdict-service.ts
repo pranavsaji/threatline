@@ -286,13 +286,18 @@ async function writeFailClosed(deps: CoreDeps, issueId: string, panelUrl: string
  * while any story reason names that requirement (open, waiting on the fix check, held by the fix check) or its threat
  * (waiting for a champion), or while the story's review is not settled, and is lenient when the story is, for as long as the story is: an overridden story's
  * sub-task passes only until the override ends.
+ *
+ * Security: the messages say "its parent work item", never the parent's key, and the stored link is the sub-task's own.
+ * The Done-gate message is built once for everyone, so it must not name an item the person moving the sub-task may not
+ * be able to open (Jira shows the parent above the sub-task to anyone who can).
  */
-const SUBTASK_BLOCKS: Partial<Record<BlockReason['code'], (key: string) => string>> = {
-  open_requirement: (k) => `This security requirement is not verified yet. Add evidence on ${k} in the Threatline panel.`,
-  fix_check_pending: (k) => `Threatline is checking whether the pull request fixes this requirement. See ${k} in the Threatline panel.`,
-  fix_unconfirmed: (k) => `The pull request does not show it fixes this requirement. A security champion must confirm it on ${k}, or the developer fixes and pushes again.`,
-  needs_human: (k) => `The threat behind this requirement needs a security champion to confirm it on ${k}.`,
-  injection_unconfirmed: (k) => `The threat behind this requirement came from content that looked like instructions to the AI. A security champion must confirm it on ${k}.`,
+const PARENT = 'its parent work item';
+const SUBTASK_BLOCKS: Partial<Record<BlockReason['code'], string>> = {
+  open_requirement: `This security requirement is not verified yet. Add evidence on ${PARENT} in the Threatline panel.`,
+  fix_check_pending: `Threatline is checking whether the pull request fixes this requirement. See ${PARENT} in the Threatline panel.`,
+  fix_unconfirmed: `The pull request does not show it fixes this requirement. A security champion must confirm it on ${PARENT}, or the developer fixes and pushes again.`,
+  needs_human: `The threat behind this requirement needs a security champion to confirm it on ${PARENT}.`,
+  injection_unconfirmed: `The threat behind this requirement came from content that looked like instructions to the AI. A security champion must confirm it on ${PARENT}.`,
 };
 
 /**
@@ -301,14 +306,14 @@ const SUBTASK_BLOCKS: Partial<Record<BlockReason['code'], (key: string) => strin
  */
 const UNSETTLED: ReadonlySet<BlockReason['code']> = new Set(['no_review', 'review_failed', 'agent_missing', 'budget_paused']);
 
-function requirementSubtaskVerdict(req: Requirement, story: Verdict, storyKey: string, now: Date): Verdict {
+function requirementSubtaskVerdict(req: Requirement, story: Verdict, now: Date): Verdict {
   // needs_human and injection_unconfirmed list threat ids; the others list requirement ids.
   const names = (r: BlockReason) => (r.requirementIds ?? []).includes(r.code === 'needs_human' || r.code === 'injection_unconfirmed' ? req.threatId : req.id);
-  const unsettled = story.reasons.filter((r) => UNSETTLED.has(r.code)).map((r) => ({ code: r.code, message: `${storyKey}: ${r.message}` }));
+  const unsettled = story.reasons.filter((r) => UNSETTLED.has(r.code)).map((r) => ({ code: r.code, message: `On ${PARENT}: ${r.message}` }));
   const hits = [...unsettled, ...story.reasons.filter((r) => SUBTASK_BLOCKS[r.code] && names(r))];
   const base = { reviewId: story.reviewId, revision: story.revision, inheritedFrom: [], updatedAt: now.toISOString() };
   if (hits.length === 0) return { state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [], ...base };
-  const reasons: BlockReason[] = hits.map((r) => ({ code: r.code, message: SUBTASK_BLOCKS[r.code]?.(storyKey) ?? r.message }));
+  const reasons: BlockReason[] = hits.map((r) => ({ code: r.code, message: SUBTASK_BLOCKS[r.code] ?? r.message }));
   return {
     state: story.state,
     ...(story.overridden ? { overridden: true } : {}),
@@ -385,10 +390,10 @@ export async function refreshVerdict(deps: CoreDeps, issueId: string): Promise<R
       const storyUrl = `${site}/browse/${story.value.key}`;
       const sv = await ownVerdict(deps, story.value, policy.value, ledgered, storyUrl, now);
       if (!sv.ok) return fail(sv);
-      const v = requirementSubtaskVerdict(mine, sv.value.verdict, story.value.key, now);
+      const v = requirementSubtaskVerdict(mine, sv.value.verdict, now);
       // Same M1 recheck as the story: the sub-task passes on its acceptance only until that acceptance runs out.
       const due = recheckAt(ledgered.acceptances, new Set([mine.id]), now);
-      const w = await write(deps, issue.id, { ...v, panelUrl: storyUrl, message: gateMessage(v, new Map(), storyUrl, guarded), ...(due ? { recheckAt: due } : {}) }, version);
+      const w = await write(deps, issue.id, { ...v, panelUrl, message: gateMessage(v, new Map(), panelUrl, guarded), ...(due ? { recheckAt: due } : {}) }, version);
       return w.ok ? ok(v) : w;
     }
   }

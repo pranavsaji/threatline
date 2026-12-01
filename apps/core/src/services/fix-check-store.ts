@@ -18,6 +18,12 @@ export const legacyFixCheckKey = (issueId: string) => `fixcheck:${issueId}`;
 const indexKey = (issueId: string) => `fixcheck-repos:${issueId}`;
 /** Requirements a repository's checks cover, kept apart from the record so marking coverage never rewrites a record. */
 const coveredKey = (issueId: string, repo: string) => `fixcheck-covered:${issueId}:${repoPart(repo)}`;
+/** At most this many claim markers are purged per work item: 25 repositories x 10 briefs x a long run of commits. */
+const MAX_BRIEF_MARKERS = 5000;
+const fixBriefPrefix = (issueId: string) => `fixbrief:${issueId}:`;
+/** The claim marker a fix brief is posted under, once per requirement per commit (docs/FIX_CHECK.md). */
+export const fixBriefKey = (issueId: string, repo: string, commitSha: string, requirementId: string) =>
+  `${fixBriefPrefix(issueId)}${repoPart(repo)}:${commitSha}:${requirementId}`;
 
 type Deps = Pick<CoreDeps, 'state'>;
 const sameRepo = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -157,7 +163,10 @@ export async function dropLegacyFixCheck(deps: Deps, issueId: string, repo: stri
   if (legacy.ok && legacy.value && sameRepo(legacy.value.repo, repo)) await deps.state.delete(legacyFixCheckKey(issueId)).catch(() => undefined);
 }
 
-/** Deletes every fix check of a work item (project purge): records, coverage, stored changes, the index, the 5.18 record. */
+/**
+ * Deletes every fix check of a work item (project purge): records, coverage, stored changes, the index, the 5.18 record
+ * and the fix-brief claim markers.
+ */
 export async function purgeFixChecks(deps: Deps, issueId: string): Promise<void> {
   const index = await readIndex(deps, issueId);
   const del = (k: string) => deps.state.delete(k).catch(() => undefined);
@@ -169,4 +178,8 @@ export async function purgeFixChecks(deps: Deps, issueId: string): Promise<void>
   for (let n = 0; n < MAX_DIFF_CHUNKS; n++) await del(`fixcheck-diff:${issueId}:${n}`);
   await del(legacyFixCheckKey(issueId));
   await del(indexKey(issueId));
+  // The fix-brief claim markers (`fixbrief:<issueId>:<repo>:<sha>:<requirementId>`): their commits are not kept anywhere.
+  const briefs = await deps.state.keys(fixBriefPrefix(issueId), MAX_BRIEF_MARKERS).catch(() => [] as string[]);
+  for (const k of briefs) await del(k);
 }
+

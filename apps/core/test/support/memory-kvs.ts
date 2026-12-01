@@ -15,6 +15,7 @@ export function memoryKvs(): KvsPort & { data: Map<string, unknown>; secrets: Ma
       data.set(k, clone(v));
       return prev;
     },
+    keys: async (prefix, limit) => [...data.keys()].filter((k) => k.startsWith(prefix)).slice(0, limit),
     getSecret: async <T>(k: string) => clone(secrets.get(k)) as T | undefined,
     setSecret: async (k, v) => void secrets.set(k, clone(v)),
     deleteSecret: async (k) => void secrets.delete(k),

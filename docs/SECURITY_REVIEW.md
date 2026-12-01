@@ -88,9 +88,12 @@ suites named).
 | The CI client sent results with no change when they left no room for it; a work item with over 10 repositories got a misleading 503. | Low | Nothing is sent and the step says why; up to 25 repositories, then a clear refusal. |
 | `covered` ids were returned to the panel unscoped. | Low | Scoped to the viewer's requirements. |
 
-Still open: the Done-gate dialog's message is built once for everyone, so it can name a parent work item the person
-moving the item cannot open (the panel and every API scope it); and the fix-brief claim markers (timestamps, no
-content) are not purged with the project.
+Closed afterwards (6.1.0, with regression tests in `apps/core/test/services/audit-round2.test.ts`):
+
+| Finding | Severity | Fix |
+|---|---|---|
+| The Done-gate message of a requirement sub-task, built once for everyone, named its parent work item, which the person moving the sub-task might not be able to open. The panel showed the same text unscoped. | Low | A requirement sub-task's reasons and gate message say "its parent work item", and its stored link is the sub-task's own. |
+| The fix-brief claim markers (timestamps, no content) were not purged with the project. | Low | A purge deletes every `fixbrief:<issueId>:` key, found by key prefix. |
 
 ## Residual risks
 
