@@ -1,4 +1,4 @@
-import { kvs } from '@forge/kvs';
+import { kvs, WhereConditions } from '@forge/kvs';
 import { DEFAULT_SITE_POLICY } from '@threatline/core';
 import { appError, err, ok, SitePolicySchema, type Result, type SitePolicy } from '@threatline/shared';
 
@@ -9,6 +9,8 @@ export interface KvsPort {
   delete(key: string): Promise<void>;
   /** Atomically writes `value` and returns what the key held before (undefined if nothing): a get-and-set. */
   swap<T>(key: string, value: unknown): Promise<T | undefined>;
+  /** Keys that begin with `prefix`, at most `limit` of them (for purges). */
+  keys(prefix: string, limit: number): Promise<string[]>;
   getSecret<T>(key: string): Promise<T | undefined>;
   setSecret<T>(key: string, value: T): Promise<void>;
   deleteSecret(key: string): Promise<void>;
@@ -19,6 +21,18 @@ export const forgeKvs = (): KvsPort => ({
   set: (k, v) => kvs.set(k, v),
   delete: (k) => kvs.delete(k),
   swap: async <T>(k: string, v: unknown) => (await kvs.set<unknown, T>(k, v, { keyPolicy: 'OVERRIDE', returnValue: 'PREVIOUS' }))?.value,
+  keys: async (prefix, limit) => {
+    const out: string[] = [];
+    let cursor: string | undefined;
+    do {
+      let q = kvs.query().where('key', WhereConditions.beginsWith(prefix)).limit(Math.min(100, limit - out.length));
+      if (cursor) q = q.cursor(cursor);
+      const page = await q.getMany<unknown>();
+      out.push(...page.results.map((r) => r.key));
+      cursor = page.nextCursor;
+    } while (cursor && out.length < limit);
+    return out;
+  },
   getSecret: (k) => kvs.getSecret(k),
   setSecret: (k, v) => kvs.setSecret(k, v),
   deleteSecret: (k) => kvs.deleteSecret(k),

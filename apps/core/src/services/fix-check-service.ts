@@ -8,7 +8,7 @@ import type { ReviewJob } from '../jobs/types.js';
 import { isBudgetPaused, monthOf } from './budget.js';
 import { isLicensed } from './license.js';
 import { refreshVerdict } from './verdict-service.js';
-import { addFixCovered, readFixCheck, readFixChecks, saveFixCheck } from './fix-check-store.js';
+import { addFixCovered, fixBriefKey, readFixCheck, readFixChecks, saveFixCheck } from './fix-check-store.js';
 import { citesOnlyTheWorkItem } from './viewer-scope.js';
 import { postComment } from './notify.js';
 import type { AdfDoc, AdfNode } from '../adapters/jira.js';
@@ -294,7 +294,7 @@ export async function postFixBriefs(deps: CoreDeps, issueId: string, repo: strin
     const b = fixBrief(record, req, now);
     if (!b) continue;
     // Claimed before posting (a get-and-set), so two deliveries of the same job running at once post it once.
-    const claim = await deps.state.swap<unknown>(`fixbrief:${issueId}:${repo.trim().toLowerCase().replace('/', '#')}:${commitSha}:${req.id}`, now.toISOString()).catch(() => 'unknown');
+    const claim = await deps.state.swap<unknown>(fixBriefKey(issueId, repo, commitSha, req.id), now.toISOString()).catch(() => 'unknown');
     if (claim !== undefined) continue;
     if (await postComment(deps, req.subtaskKey, fixBriefAdf(b))) posted.push({ requirementId: req.id, subtaskKey: req.subtaskKey, at: now.toISOString() });
   }
