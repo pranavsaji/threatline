@@ -6,7 +6,7 @@
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28golden%20set%29-59%2F60-blue)
 ![injection resistance](https://img.shields.io/badge/injection%20resistance%20%2855%20cases%2C%20Opus%205%29-15%2F15-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
-![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.3.0-0052CC)
+![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.4.0-0052CC)
 ![Bitbucket app](https://img.shields.io/badge/Threatline%20for%20Bitbucket-2.12.0-0052CC)
 
 **Security review that gates Done and merge.** Security review is advisory, so it loses to the deadline. Threatline
@@ -60,7 +60,7 @@ someone allowed to accept it.
 | --- | --- |
 | **What** | AI threat modelling for Jira work items, enforced at Done (workflow validator) and at merge (signed attestation checked by a Bitbucket merge check or a GitHub Action). |
 | **Who it is for** | Software teams that ship through Jira and Bitbucket or GitHub, and the security champions who cannot read every design. |
-| **Apps** | **Threatline for Jira** 6.3.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
+| **Apps** | **Threatline for Jira** 6.4.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
 | **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models, harmless tickets blocked outright 1 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by an independent model, 59% of the threats shown on real designs real (78% of those that block outright), severity too high on 45% after calibration (54% before) ([details](docs/REAL_EVAL.md#threat-by-threat-how-many-of-the-threats-shown-are-real)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
