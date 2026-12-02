@@ -43,6 +43,8 @@ export interface VerifyItem {
   quotes: string[];
   /** Proposed by the gap check after the runs agreed: kept only when clearly new and real (stricter than the others). */
   added?: boolean;
+  /** A rule-based threat (a keyword rule matched the quote) that no AI run raised: kept only when the design creates it. */
+  rule?: boolean;
 }
 
 /**
@@ -60,6 +62,7 @@ For each threat decide "keep":
 - keep: false when the quotes do not support it (the attacked thing is not in the design, or the attack only works through a component, flow or setting the design never mentions), when it is generic hygiene with no link to this design, or when it repeats an earlier threat in the list.
 A threat repeats another when the attacker does the same thing to the same part of the feature for the same harm, even if it is reworded, uses other examples, targets another field of the same request, or describes how far the same attack reaches. A different attack is not a repeat, and neither is the same weakness hitting a different victim with a different harm: script that runs in a moderator's or admin's session to use their powers is a different threat from the same script stealing ordinary visitors' data, because it needs its own fix.
 Hygiene is generic only when the design gives it nothing to attach to. A missing record of who deleted, approved or paid, flooding or brute force of an endpoint the design says is reachable from the internet, or caching of the documents the design serves, is specific when the design names that action, endpoint or document.
+Threats marked "rule" come from a keyword rule, not a reviewer, and three independent reviews of this design did not raise them: keep one only when the quotes show this change creates or changes that surface (it adds or alters sign-in, personal data handling, payments, secrets, uploads, a public endpoint or an AI feature). Drop it when the keyword only appears in passing: on-screen text or labels, tests, log messages, documentation, renames, styling, or a mention of something the change does not touch.
 Do not judge severity or STRIDE labels. When unsure, keep the threat. Threats marked "added" were proposed by a second reviewer after the others were agreed: hold them to the same rules, drop one that repeats any other threat in the list, and drop one that depends on how the feature might be built (how a value is sent, concurrency, parsers, frameworks) rather than on what its quotes say the design does.
 
 When a threat repeats another threat in the list, set keep to false and "duplicateOf" to that threat's id.
@@ -68,7 +71,7 @@ Reply with JSON only: {"verdicts":[{"id":"T1","keep":true,"reason":"<at most 25 
   const user = items
     .map(
       (t) =>
-        `${t.id} [${t.stride}, ${t.severity}${t.added ? ', added' : ''}] ${t.title}\nComponent: ${t.component}\nScenario: ${t.scenario}\n${t.quotes.map((q) => `<evidence-${nonce}>${q}</evidence-${nonce}>`).join('\n')}`,
+        `${t.id} [${t.stride}, ${t.severity}${t.added ? ', added' : ''}${t.rule ? ', rule' : ''}] ${t.title}\nComponent: ${t.component}\nScenario: ${t.scenario}\n${t.quotes.map((q) => `<evidence-${nonce}>${q}</evidence-${nonce}>`).join('\n')}`,
     )
     .join('\n\n');
   return { system, user: `Threats to verify:\n\n${user}` };

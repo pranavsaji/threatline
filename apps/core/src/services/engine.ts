@@ -172,6 +172,16 @@ export async function isEngineReview(deps: Pick<CoreDeps, 'reviews'>, reviewId: 
 
 type Verdicts = Array<{ threatId: string; keep: boolean; reason: string }>;
 
+/**
+ * Whether the verifier also decides uncovered rule-based threats (core/verify.ts `isRuleCandidate`): only when every
+ * expected run answered with a valid threat model. A failed run, like suspected injection (the verifier does not run at
+ * all then), leaves the rule-based floor as it is.
+ */
+async function runsComplete(deps: CoreDeps, review: Review): Promise<boolean> {
+  const s = await deps.reviews.samples(review.id);
+  return s.ok && s.value.length >= review.samplesExpected && s.value.every((x) => !('failed' in x));
+}
+
 /** How long after a review settles the panel keeps waiting for the verifier (a lost job must not poll for ever). */
 export const VERIFY_WAIT_MS = 10 * 60_000;
 
@@ -191,9 +201,9 @@ export async function verificationPending(deps: Pick<CoreDeps, 'reviews' | 'cloc
 /** After a re-assembly, the stored verifier verdicts are applied again so a late run cannot undo them. */
 export async function reapplyVerification(deps: CoreDeps, review: Review): Promise<Result<void>> {
   const s = await deps.reviews.stage(review.id, 'verify');
-  const verdicts = s.ok && s.value?.status === 'done' ? (s.value.checkpoint as { verdicts?: Verdicts } | undefined)?.verdicts : undefined;
-  if (!verdicts?.length) return voidOk();
-  return applyAndStore(deps, review, verdicts);
+  const saved = s.ok && s.value?.status === 'done' ? (s.value.checkpoint as { verdicts?: Verdicts; rules?: boolean } | undefined) : undefined;
+  if (!saved?.verdicts?.length) return voidOk();
+  return applyAndStore(deps, review, saved.verdicts, saved.rules === true);
 }
 
 /**
@@ -212,7 +222,7 @@ async function triagedThreatIds(deps: CoreDeps, review: Review): Promise<Result<
   return ok(ids);
 }
 
-async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts): Promise<Result<void>> {
+async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts, rules: boolean): Promise<Result<void>> {
   // Read after the model call: a champion may have triaged threats while the verifier ran (the review is already
   // ready, so the panel allows it). Their decisions stand; only the untouched threats take the verifier's verdicts.
   const [threats, facts, triaged] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.facts(review.id), triagedThreatIds(deps, review)]);
@@ -224,7 +234,7 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts)
   const blockAtOrAbove = policy.ok ? policy.value.blockAtOrAbove : 'Low';
   const untouched = verdicts.filter((v) => !triaged.value.has(v.threatId));
   if (untouched.length < verdicts.length) log('engine.verify_skipped_triaged', { reviewId: review.id, skipped: verdicts.length - untouched.length });
-  const applied = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove });
+  const applied = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });
   for (const t of applied.changed) {
     // dismissReason is always written, so a gap-check candidate the verifier kept loses its `unconfirmed` reason.
     const u = await deps.reviews.updateThreat(t.id, { state: t.state, verification: t.verification, coveredBy: t.coveredBy, dismissReason: t.dismissReason });
@@ -274,7 +284,8 @@ async function verify(deps: CoreDeps, review: Review, stageDeps: Parameters<type
   if (!gaps.ok) return gaps;
   if (gaps.value?.status !== 'done' && gaps.value?.status !== 'failed') return gapCheck(deps, review, stageDeps, usage, before, cap);
   const nonce = globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-  const v = await engineVerify(stageDeps, threats.value, usage, nonce);
+  const rules = await runsComplete(deps, review);
+  const v = await engineVerify(stageDeps, threats.value, usage, nonce, { rules });
   await record(deps, review, before, usage);
   if (!v.ok) {
     // Verification only ever removes noise; without it the review stands as assembled (stricter, never looser).
@@ -285,9 +296,9 @@ async function verify(deps: CoreDeps, review: Review, stageDeps: Parameters<type
     await commentOnSettle(deps, review.id);
     return voidOk();
   }
-  const stored = await applyAndStore(deps, review, v.value);
+  const stored = await applyAndStore(deps, review, v.value, rules);
   if (!stored.ok) return stored;
-  await deps.reviews.saveStage(review.id, 'verify', 'done', { verdicts: v.value });
+  await deps.reviews.saveStage(review.id, 'verify', 'done', { verdicts: v.value, rules });
   await trace(deps, review.id, 'verify', 'done');
   log('engine.verified', { reviewId: review.id, checked: v.value.length, rejected: v.value.filter((x) => !x.keep).length });
   const r = await refreshVerdict(deps, review.issueId);

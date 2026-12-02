@@ -114,14 +114,17 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     if (!g.ok) return err(g.error);
     threats = [...threats, ...g.value];
   }
+  // As in production (services/engine.ts runsComplete): the verifier also decides uncovered rule-based threats only
+  // when every run answered with a valid threat model.
+  const rules = runs.length >= samples && runs.every((x) => !('failed' in x.sample));
   if (path === 'engine' && verifier && !out.injectionSuspected) {
-    const v = await engineVerify({ llm: verifier, policy: DEFAULT_SITE_POLICY }, threats, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, `eval${c.id.replace(/\W/g, '')}`);
+    const v = await engineVerify({ llm: verifier, policy: DEFAULT_SITE_POLICY }, threats, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, `eval${c.id.replace(/\W/g, '')}`, { rules });
     // As in production (services/engine.ts): a verifier that fails only removes no noise, the review stands as
     // assembled. An outage still fails the case (a rate limit is not a result).
     if (!v.ok && v.error.code !== 'schema') return err(v.error);
     if (!v.ok) return ok({ id: c.id, threats, riskScore: score, injectionSuspected: out.injectionSuspected, blocking: blockingOf(threats), quotes: [...runs.flatMap((x) => x.quotes)], modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))], tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0), tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0), verifyFailed: true });
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
-    threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove }).threats;
+    threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules }).threats;
     score = riskScore(threats, out.signals);
   }
   return ok({

@@ -89,13 +89,34 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     expect(call.user).toMatch(/Forged refund webhook events/);
     expect(call.user).toMatch(/Result of get-review-context:/);
     // The verifier sees the candidate last, marked as added.
-    expect(keep.calls.find((c) => c.purpose === 'verify')!.user).toMatch(new RegExp(`T3 \\[DenialOfService, \\w+, added\\] ${GAP_TITLE}`));
+    // (With every run complete, uncovered rule-based threats are listed too, before it.)
+    const verifyUser = keep.calls.find((c) => c.purpose === 'verify')!.user;
+    expect(verifyUser).toMatch(new RegExp(`T\\d+ \\[DenialOfService, \\w+, added\\] ${GAP_TITLE}`));
+    expect(verifyUser.split('\n\n').at(-1)).toContain(GAP_TITLE);
 
     const drop = new FakeLlm({ extract: extract(), propose: RUN, gaps: GAP, verify: verifyRejecting(GAP_TITLE) });
     const dropped = await run(drop);
     const hidden = dropped.threats.find((x) => x.title === GAP_TITLE)!;
     expect(hidden).toMatchObject({ state: 'dismissed', dismissReason: 'unconfirmed', verification: { keep: false } });
     expect(dropped.reqs.some((r) => r.threatId === hidden.id)).toBe(false);
+  });
+
+  it('with every run complete the verifier decides uncovered rule-based threats; with a failed run it never sees them', async () => {
+    const complete = new FakeLlm({ extract: extract(), propose: RUN, gaps: NO_GAPS, verify: verifyRejecting('none') });
+    const a = await run(complete);
+    const rules = a.threats.filter((x) => x.origin === 'baseline' && x.state === 'accepted');
+    expect(rules.length).toBeGreaterThan(0);
+    expect(complete.calls.find((c) => c.purpose === 'verify')!.user).toContain(', rule] ');
+    expect(rules.every((x) => x.verification?.keep === true)).toBe(true);
+    const v = await a.t.deps.reviews.stage(a.review.id, 'verify');
+    expect(v.ok && (v.value?.checkpoint as { rules?: boolean } | undefined)?.rules).toBe(true);
+
+    let n = 0;
+    const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 ? 'not a threat model' : RUN(req)), gaps: NO_GAPS, verify: verifyRejecting('none') });
+    const b = await run(oneFails);
+    expect(b.review.status).toBe('ready');
+    expect(oneFails.calls.find((c) => c.purpose === 'verify')!.user).not.toContain(', rule] ');
+    expect(b.threats.filter((x) => x.origin === 'baseline' && x.state === 'accepted').every((x) => !x.verification)).toBe(true);
   });
 
   it('a failed gap check never blocks the verifier, and a repeat of an agreed threat is not added', async () => {
