@@ -203,3 +203,31 @@ describe('ready state', () => {
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 });
+
+describe('threats the verifier called repeats are folded under the threat they repeat', () => {
+  it('shows the repeat once, collapsed, and a champion merges it in one click', async () => {
+    const calls: unknown[] = [];
+    const base = mockApi('repeats');
+    await renderState('repeats', { ...base, triage: async (input) => (calls.push(input), []) });
+    expect(screen.queryByRole('heading', { name: 'A sign-in link found in an old email still works.' })).toBeNull();
+    const fold = screen.getByRole('region', { name: /Similar threats folded under: Someone could reuse an old sign-in link/ });
+    expect(within(fold).getByText(/1 similar threat the verifier thinks repeats this one; it waits for a champion\./)).toBeTruthy();
+    await userEvent.click(within(fold).getByRole('button', { name: 'Show' }));
+    expect(within(fold).getByRole('heading', { name: 'A sign-in link found in an old email still works.' })).toBeTruthy();
+    await userEvent.click(within(fold).getByRole('button', { name: 'Same threat: merge' }));
+    await waitFor(() => expect(calls).toEqual([{ threatId: 'thr_5', op: 'merge', intoThreatId: 'thr_1' }]));
+  });
+  it('a viewer who is not a champion sees the fold without the merge button', async () => {
+    const base = mockApi('repeats');
+    const dto = await base.get();
+    if ('error' in dto) throw new Error('fixture');
+    await renderState('repeats', { ...base, get: async () => ({ ...dto, roles: ['viewer'] }) });
+    const fold = screen.getByRole('region', { name: /Similar threats folded under/ });
+    expect(within(fold).queryByRole('button', { name: /Same threat/ })).toBeNull();
+  });
+  it('the folded panel has no accessibility violations', async () => {
+    const { container } = await renderState('repeats');
+    const r = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    expect(r.violations.map((v) => v.id)).toEqual([]);
+  });
+});

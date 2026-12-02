@@ -18,6 +18,8 @@ import { WhatIf } from './WhatIf.js';
 import { StatusSteps } from './StatusSteps.js';
 import { FirstLook } from './FirstLook.js';
 import { ThreatCard } from './ThreatCard.js';
+import { Repeats } from './Repeats.js';
+import { foldRepeats } from './fold-repeats.js';
 import { pollMs, RERUN_WAIT_MS, rerunLanded, rerunWaitOf, viewOf, type RerunWait } from './states.js';
 import { useInFlight } from '../components/in-flight.js';
 import { RequirementsTab } from './RequirementsTab.js';
@@ -190,6 +192,56 @@ export function IssuePanel({ api }: { api: PanelApi }) {
   const humanReason = dto.verdict?.reasons.find((r) => r.code === 'needs_human' || r.code === 'injection_unconfirmed');
   const facts = new Map(dto.facts.map((f) => [f.id, f]));
   const threats = [...dto.threats, ...(more?.threats ?? [])];
+  const folded = foldRepeats(threats);
+  const renderThreat = (t: Threat, repeats: readonly Threat[] = []): JSX.Element => (
+    <ThreatCard
+      key={t.id}
+      threat={t}
+      facts={facts}
+      covers={dto.covered.filter((c) => c.coveredBy === t.id).map((c) => c.title)}
+      seenBefore={memory?.threats[t.id] ?? []}
+      onOpen={openIssue}
+      explain={async (x) => {
+        const r = await api.explain(x.reviewId, x.id).catch((): ApiError => ({ error: 'unavailable' }));
+        return isError(r) ? null : r;
+      }}
+    >
+      {champion && settled && t.state === 'suppressed' && (
+        <UnhideThreat
+          threat={t}
+          api={api}
+          onDone={() => {
+            setMore(null);
+            void load();
+          }}
+        />
+      )}
+      {champion && settled && t.state !== 'dismissed' && t.state !== 'suppressed' && (
+        <ThreatTriage
+          threat={t}
+          others={threats.filter((o) => o.id !== t.id && o.state !== 'dismissed')}
+          api={api}
+          onDone={() => {
+            setMore(null);
+            void load();
+          }}
+        />
+      )}
+      {repeats.length > 0 && (
+        <Repeats
+          cover={t}
+          repeats={repeats}
+          champion={champion && settled}
+          api={api}
+          onDone={() => {
+            setMore(null);
+            void load();
+          }}
+          render={(r) => renderThreat(r)}
+        />
+      )}
+    </ThreatCard>
+  );
   // Why the current revision exists, when an incident reopened it (docs/INCIDENTS.md).
   const latestHistory = dto.history.at(-1);
   const reopened = latestHistory?.reopenedBy && latestHistory.revision === dto.review?.revision ? latestHistory.reopenedBy : null;
@@ -308,7 +360,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
           )}
           {view.partial && (
             <SectionMessage appearance="warning" title="Partial context">
-              Some linked sources could not be read, so this review may miss threats.
+              Some linked sources could not be read in full, so this review may miss threats.
             </SectionMessage>
           )}
           {injected.length > 0 && (
@@ -348,42 +400,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
                 {reopened && <p style={{ margin: 0, font: token('font.body.small'), color: token('color.text.subtle') }}>{reopenedText(reopened)}</p>}
                 {dto.history.length >= 2 && <ThreatDiff api={api} revisions={dto.history.map((h) => h.revision)} />}
                 {threats.length === 0 && <p style={{ color: token('color.text.subtle') }}>No threats yet.</p>}
-                {threats.map((t) => (
-                  <ThreatCard
-                    key={t.id}
-                    threat={t}
-                    facts={facts}
-                    covers={dto.covered.filter((c) => c.coveredBy === t.id).map((c) => c.title)}
-                    seenBefore={memory?.threats[t.id] ?? []}
-                    onOpen={openIssue}
-                    explain={async (x) => {
-                      const r = await api.explain(x.reviewId, x.id).catch((): ApiError => ({ error: 'unavailable' }));
-                      return isError(r) ? null : r;
-                    }}
-                  >
-                    {champion && settled && t.state === 'suppressed' && (
-                      <UnhideThreat
-                        threat={t}
-                        api={api}
-                        onDone={() => {
-                          setMore(null);
-                          void load();
-                        }}
-                      />
-                    )}
-                    {champion && settled && t.state !== 'dismissed' && t.state !== 'suppressed' && (
-                      <ThreatTriage
-                        threat={t}
-                        others={threats.filter((o) => o.id !== t.id && o.state !== 'dismissed')}
-                        api={api}
-                        onDone={() => {
-                          setMore(null);
-                          void load();
-                        }}
-                      />
-                    )}
-                  </ThreatCard>
-                ))}
+                {folded.top.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
                 {dto.hiddenThreats > 0 && (
                   <p style={{ color: token('color.text.subtlest'), font: token('font.body.small') }}>
                     {count(dto.hiddenThreats, 'threat')} {dto.hiddenThreats === 1 ? 'cites a source' : 'cite sources'} you cannot open and {dto.hiddenThreats === 1 ? 'is' : 'are'} not shown.

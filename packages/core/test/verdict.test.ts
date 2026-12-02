@@ -199,6 +199,18 @@ describe('verdict copy is plain language (Task 32)', () => {
     expect(msg(computeVerdict(input({ threats: [threat({ state: 'needs_human' })] })), 'needs_human')).toBe('1 threat needs a security champion to confirm it.');
     const twoHuman = computeVerdict(input({ threats: [threat({ state: 'needs_human' }), threat({ id: 'thr_2', state: 'needs_human' })] }));
     expect(msg(twoHuman, 'needs_human')).toBe('2 threats need a security champion to confirm them.');
+    // Threats the verifier called repeats of a threat in force are counted in the wording (the panel folds them).
+    const rep = (id: string, of: string) => threat({ id, state: 'needs_human', verification: { keep: false, reason: 'repeats it', duplicateOf: of } });
+    const cover = threat({ id: 'thr_c' });
+    expect(msg(computeVerdict(input({ threats: [cover, rep('thr_2', 'thr_c'), threat({ id: 'thr_3', state: 'needs_human' })] })), 'needs_human')).toBe(
+      '2 threats need a security champion to confirm them; 1 of them looks like a repeat of other threats.',
+    );
+    expect(msg(computeVerdict(input({ threats: [cover, rep('thr_2', 'thr_c'), rep('thr_3', 'thr_c')] })), 'needs_human')).toBe(
+      '2 threats need a security champion to confirm them; all 2 look like repeats of other threats.',
+    );
+    expect(msg(computeVerdict(input({ threats: [cover, rep('thr_2', 'thr_c')] })), 'needs_human')).toBe('1 threat needs a security champion to confirm it; it looks like a repeat of another threat.');
+    // A repeat of a dismissed threat is not counted as one.
+    expect(msg(computeVerdict(input({ threats: [threat({ id: 'thr_c', state: 'dismissed' }), rep('thr_2', 'thr_c')] })), 'needs_human')).toBe('1 threat needs a security champion to confirm it.');
     expect(msg(computeVerdict(input({ threats: [threat({ state: 'needs_human' })], injectionSuspected: true })), 'injection_unconfirmed')).toBe(
       '1 threat came from content that looked like instructions to the AI. A security champion must confirm it.',
     );

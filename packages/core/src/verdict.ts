@@ -58,6 +58,18 @@ export const acceptanceCovers = (a: Pick<Acceptance, 'severity'>, req: Pick<Requ
  * The single source of truth both gates read (via the precomputed property). Fails closed: every unknown or
  * in-between state is a block with a reason that says exactly what to do.
  */
+/**
+ * "; 2 of them look like repeats of another threat": how many waiting threats the verifier called a repeat of a threat
+ * still in force (the panel folds them under it, and one click merges them). Wording only; they still gate.
+ */
+function repeatNote(waiting: readonly Threat[], all: readonly Threat[]): string {
+  const live = new Set(all.filter((t) => t.state === 'accepted' || t.state === 'needs_human').map((t) => t.id));
+  const n = waiting.filter((t) => t.verification?.duplicateOf && t.verification.duplicateOf !== t.id && live.has(t.verification.duplicateOf)).length;
+  if (n === 0) return '';
+  if (n === waiting.length) return n === 1 ? '; it looks like a repeat of another threat' : `; all ${n} look like repeats of other threats`;
+  return `; ${n} of them ${n === 1 ? 'looks' : 'look'} like ${n === 1 ? 'a repeat' : 'repeats'} of other threats`;
+}
+
 export function computeVerdict(i: VerdictInput): Verdict {
   const reasons: BlockReason[] = [];
   const rerun = { label: 'Re-run review', href: `${i.panelUrl}?rerun=1` };
@@ -107,7 +119,7 @@ export function computeVerdict(i: VerdictInput): Verdict {
         code: injected ? 'injection_unconfirmed' : 'needs_human',
         message: injected
           ? `${count(humanOpen.length, 'threat')} came from content that looked like instructions to the AI. A security champion must confirm ${humanOpen.length === 1 ? 'it' : 'them'}.`
-          : `${count(humanOpen.length, 'threat')} ${humanOpen.length === 1 ? 'needs' : 'need'} a security champion to confirm ${humanOpen.length === 1 ? 'it' : 'them'}.`,
+          : `${count(humanOpen.length, 'threat')} ${humanOpen.length === 1 ? 'needs' : 'need'} a security champion to confirm ${humanOpen.length === 1 ? 'it' : 'them'}${repeatNote(humanOpen, threats)}.`,
         requirementIds: humanOpen.map((t) => t.id),
       });
       for (const t of humanOpen) bump(t.severity);

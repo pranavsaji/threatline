@@ -85,6 +85,22 @@ const reviewing: PanelDto = withReview(
 
 export const FIXTURES: Record<string, PanelDto> = {
   ready: base,
+  // A threat the verifier called a repeat of thr_1: folded under it, one click merges it (panel/fold-repeats.ts).
+  repeats: {
+    ...base,
+    roles: ['viewer', 'developer', 'champion'],
+    threats: [
+      ...THREATS,
+      threat(5, {
+        title: 'Sign-in links stay valid indefinitely',
+        plainLanguage: 'A sign-in link found in an old email still works.',
+        state: 'needs_human',
+        votes: 2,
+        verification: { keep: false, reason: 'Repeats “Magic links never expire”: same reuse of a non-expiring link.', duplicateOf: 'thr_1' },
+      }),
+    ],
+    threatsTotal: THREATS.length + 1,
+  },
   not_reviewed: { ...base, review: null, verdict: { ...base.verdict!, reasons: [{ code: 'no_review', message: 'Threatline has not reviewed this work item yet.' }] }, threats: [], threatsTotal: 0, discarded: [], facts: [], requirements: [], history: [], samples: { received: 0, expected: 0 } },
   reviewing,
   in_progress: withReview({ status: 'awaiting_agent', samplesReceived: 1, riskScore: 40 }, { samples: { received: 1, expected: 3 }, verdict: { ...base.verdict!, reasons: [{ code: 'agent_missing', message: 'Review in progress (1 of 3 agent runs received).' }] } }),
