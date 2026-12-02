@@ -10,24 +10,24 @@ export interface ChangeImpact {
 }
 
 /**
- * Reads "Change impact: none — …" from the plain-text check the gap check writes before its JSON. Only the text before
- * the first "{" counts (the JSON carries quotes of untrusted design text), and only the first such line. Anything
- * unreadable is null, which never relaxes the gate.
+ * Reads the verdict from the FIRST non-empty line of the gap check's reply ("Change impact: none — …"), where the prompt
+ * asks for it. A matching line anywhere else (inside the plain-text check, or in design text a model echoed) is not a
+ * verdict, so untrusted text cannot supply one. Anything missing or malformed is null, which never relaxes the gate.
  */
 export function parseChangeImpact(text: string): ChangeImpact | null {
-  const head = text.slice(0, Math.max(0, text.indexOf('{') >= 0 ? text.indexOf('{') : text.length)).slice(0, 4000);
-  const m = /change impact:\s*\**\s*(none|security)\b\**\s*[—–:-]*\s*([^\n]*)/i.exec(head);
+  const first = text.split('\n').map((l) => l.trim()).find((l) => l.length > 0) ?? '';
+  const m = /^\**\s*change impact:\s*\**\s*(none|security)\b\**\s*[—–:-]*\s*(.*)$/i.exec(first.slice(0, 600));
   if (!m) return null;
   const reason = (m[2] ?? '').replace(/\s+/g, ' ').trim().slice(0, 400);
   return { impact: m[1]!.toLowerCase() === 'none' ? 'none' : 'security', reason };
 }
 
 /**
- * Deterministic: what a "no security impact" judgement does (docs/REAL_EVAL.md). Threats stay listed and keep their
- * state, but become advisory, so the gate does not count them (suppressions.ts `gateThreats`) and they open no
- * requirement. Only when every run answered and nothing suspected injection (`rules`, as for the rule check), never for
- * a threat a champion triaged, and never for a Critical threat the verifier kept: that one still blocks. Anything else
- * (impact `security`, no answer) clears advisory marks an earlier judgement set.
+ * Deterministic: what a "no security impact" judgement does (docs/REAL_EVAL.md). An AI threat the review stands behind
+ * (accepted), below Critical, stays listed but becomes advisory, so the gate does not count it (suppressions.ts
+ * `gateThreats`) and it opens no requirement. Only when every run answered and nothing suspected injection (`rules`).
+ * Never relaxed: a Critical threat, a rule-based one (the verifier already decided those), one waiting for a champion,
+ * and one a champion triaged. Anything else (impact `security`, no answer) clears advisory marks an earlier judgement set.
  */
 export function applyChangeImpact(
   threats: readonly Threat[],
@@ -39,9 +39,7 @@ export function applyChangeImpact(
   const changed: Threat[] = [];
   const out = threats.map((t) => {
     if (opts.triaged?.has(t.id)) return t;
-    const live = t.state === 'accepted' || t.state === 'needs_human';
-    const keptCritical = t.severity === 'Critical' && t.state === 'accepted' && t.verification?.keep === true;
-    const want = relax && live && !keptCritical;
+    const want = relax && t.state === 'accepted' && t.origin !== 'baseline' && t.severity !== 'Critical';
     if (want && !t.advisory) {
       const u = { ...t, advisory: { reason: reason.slice(0, 400) } };
       changed.push(u);

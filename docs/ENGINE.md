@@ -10,12 +10,12 @@ Each stage is its own queue job, so every model call fits a function timeout and
 
 | Stage | Model tier | Reads | Produces |
 | --- | --- | --- | --- |
-| 1. Gather | none | the work item, linked pages, incidents, parent and children (scoped to who triggered it; Threatline's own published threat-model page is never read back) | facts, each with a source, trust level and injection flag; a long page becomes up to six parts of 2,000 characters, so the model and the rules read 12,000 characters of it, not only its opening |
+| 1. Gather | none | the work item, linked pages, incidents, parent and children (scoped to who triggered it; Threatline's own published threat-model page is never read back) | facts, each with a source, trust level and injection flag; a long page becomes up to 15 parts of 2,000 characters, each filled before the next starts, so the model and the rules read 30,000 characters of it; anything beyond is recorded as `source_truncated` and the review says its context was partial |
 | 2. Injection check (quarantined) | balanced (`claude-sonnet-5`, falling back to `claude-sonnet-4-6`, then `claude-sonnet-4-5-20250929`) | the raw untrusted text, fenced with a random nonce | a typed sketch whose `injectionSuspected` flag joins the scanner's: if set, every AI threat waits for a champion and the verifier is skipped. If the check cannot complete, the verifier is skipped too |
-| 3. Three independent runs, in parallel | deep (`claude-opus-5`, falling back through `claude-opus-4-8`, `-4-7`, `-4-6`) | the Threatline agent prompt over the review context, with untrusted text fenced by a random nonce: exactly what a Rovo agent run sees | three threat models, each threat quoting its evidence |
+| 3. Three independent runs, in parallel | deep (`claude-opus-5`, falling back through `claude-opus-4-8`, `-4-7`, `-4-6`) | the Threatline agent prompt over the review context, with untrusted text fenced by a random nonce: exactly what a Rovo agent run sees | three threat models, each threat quoting its evidence. A run whose answer is not a valid threat model (broken or cut JSON, about 4% of runs on the real-world eval) gets one repair call before it counts as missing |
 | 4. Assemble (deterministic) | none | the three runs | consensus (a threat needs a majority of runs; runs match on the quoted passage and wording, whatever STRIDE category each gave, each threat joins the closest match, and one run counts once per threat, for votes and for severity alike), quotes checked word for word against the sources, the rule-based floor, coverage, severity and STRIDE/ASVS/CWE mappings, the risk score |
-| 5. Gap check | deep | the same fenced review context, the threats the runs agreed on, and the ones only one run raised | at most 3 threats the list misses, after a one-line check of each threat reviews commonly leave out (automated abuse, staff screens showing other people's content, no record of who deleted or paid, cached documents, attacker text reaching logs or exports). Each is stored **hidden** (dismissed, "unconfirmed") until the verifier keeps it |
-| 6. Verify (adversarial) | deep | each accepted AI threat and each gap-check candidate (listed last, marked "added") with the quotes it rests on, fenced as data | keep or drop, with a reason |
+| 5. Gap check | deep | the same fenced review context, the threats the runs agreed on, and the ones only one run raised | at most 3 threats the list misses, after a one-line check of each threat reviews commonly leave out (automated abuse, staff screens showing other people's content, no record of who deleted or paid, cached documents, attacker text reaching logs or exports). Each is stored **hidden** (dismissed, "unconfirmed") until the verifier keeps it. First, one line on the **change's security impact**: whether the change adds or alters anything an attacker could use (`Change impact: none` or `security`, with a quoted reason) |
+| 6. Verify (adversarial) | deep | each accepted AI threat and each gap-check candidate (listed last, marked "added") with the quotes it rests on, fenced as data | keep or drop, with a reason. When every run answered and nothing suspected injection, also the rule-based threats no AI threat covers, marked "rule" |
 
 ### The first look, in seconds
 
@@ -38,8 +38,17 @@ Code decides what a verifier verdict does:
   it, or stands back under a kept threat it duplicates. An untouched requirement it had is removed.
 - A threat at or above the blocking level that the verifier doubts goes to a **security champion**. It never just
   disappears.
-- Rule-based threats are never sent to the verifier. One that a dropped AI threat covered becomes active again, with
-  its requirement.
+- A rule-based threat goes to the verifier only when every expected run answered and nothing suspected injection, and
+  only if no AI threat covers it (a keyword such as "Password" in a label or "Sign in" in UI copy fired it, and three
+  runs that read the design did not raise it). Dropped, it is dismissed with the verifier's reason, at any severity, or
+  stands back under the AI threat it repeats. With a failed run the rule-based floor stands as before: it exists for a
+  failed or poisoned review. One that a dropped AI threat covered becomes active again, with its requirement.
+- **No security impact.** When the gap check says the change adds or alters nothing an attacker could use, every run
+  answered and nothing suspected injection, the AI threats the review stands behind (accepted) below Critical become
+  **advisory**: still listed ("For information"), but the gate does not count them and they open no requirement. Never
+  relaxed: a Critical threat, a rule-based one (the verifier already decided those), one waiting for a champion, and a
+  champion's earlier decisions. The verdict is read only from the first line of the gap check's reply, so design text a
+  model echoes cannot supply it. A champion can make any advisory threat blocking again (triage accept, ledgered). Measured on real harmless tickets in [REAL_EVAL.md](REAL_EVAL.md).
 - A gap-check candidate becomes active (with its requirement) only when the verifier keeps it; otherwise it stays
   hidden with the verifier's reason. So the gap check alone never changes what gates Done, and a candidate citing a
   flagged source is never made active.

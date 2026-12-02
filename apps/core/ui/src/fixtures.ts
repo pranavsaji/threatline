@@ -91,7 +91,9 @@ export const FIXTURES: Record<string, PanelDto> = {
     roles: ['viewer', 'developer', 'champion'],
     verdict: { ...base.verdict!, state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [] },
     requirements: [],
-    threats: THREATS.map((t) => ({ ...t, advisory: { reason: 'No security impact found in this change: "rename the Password field label" only changes on-screen text.' } })),
+    // Only accepted, non-Critical AI threats become advisory (core/impact.ts).
+    threats: THREATS.filter((t) => t.origin === 'agent' && t.state === 'accepted' && t.severity !== 'Critical').map((t) => ({ ...t, advisory: { reason: 'No security impact found in this change: "rename the Password field label" only changes on-screen text.' } })),
+    threatsTotal: 2,
   },
   // A threat the verifier called a repeat of thr_1: folded under it, one click merges it (panel/fold-repeats.ts).
   repeats: {

@@ -121,17 +121,22 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
 
   it('a change with no security impact: threats stay listed as advisory, open no requirement, and the gate passes', async () => {
     const noImpact = (req: { user: string }) => `Change impact: none — the design only rewords the refund page.\n${NO_GAPS(req)}`;
-    const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: noImpact, verify: verifyRejecting('none') });
+    // The verifier drops the keyword rules (marked "rule") and keeps the AI threats.
+    const keepAiOnly = (req: { user: string }) => {
+      const items = [...req.user.matchAll(/^(T\d+) \[([^\]]+)\]/gm)].map((m) => ({ id: m[1]!, rule: m[2]!.includes('rule') }));
+      return JSON.stringify({ verdicts: items.map((i) => ({ id: i.id, keep: !i.rule, reason: i.rule ? 'keyword only' : 'quoted' })) });
+    };
+    const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: noImpact, verify: keepAiOnly });
     const { t, threats, reqs } = await run(llm);
     const live = threats.filter((x) => x.state === 'accepted' || x.state === 'needs_human');
     expect(live.length).toBeGreaterThan(0);
-    expect(live.every((x) => x.advisory?.reason.startsWith('No security impact found in this change: the design only rewords'))).toBe(true);
+    expect(live.every((x) => x.origin === 'agent' && x.advisory?.reason.startsWith('No security impact found in this change: the design only rewords'))).toBe(true);
     expect(reqs.filter((r) => r.status === 'Open')).toEqual([]);
     expect((t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('pass');
 
     // With a failed run the judgement relaxes nothing: the gate blocks as before.
     let n = 0;
-    const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 || req.user.includes('Answer again') ? 'not a threat model' : RUN(req)), gaps: noImpact, verify: verifyRejecting('none') });
+    const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 || req.user.includes('Answer again') ? 'not a threat model' : RUN(req)), gaps: noImpact, verify: keepAiOnly });
     const b = await run(oneFails);
     expect(b.threats.some((x) => x.advisory)).toBe(false);
     expect((b.t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('block');

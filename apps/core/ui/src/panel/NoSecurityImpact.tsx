@@ -9,7 +9,7 @@ import type { Threat } from '../types.js';
 
 /**
  * Threatline Engine's gap check found that the change adds or alters nothing an attacker could use (core/impact.ts):
- * its threats are listed for information and gate nothing, except a Critical one the verifier kept.
+ * its accepted, non-Critical AI threats are listed for information and gate nothing.
  */
 export function NoSecurityImpact({ threats }: { threats: readonly Threat[] }) {
   const advisory = threats.filter((t) => t.advisory);
