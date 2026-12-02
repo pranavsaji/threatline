@@ -47,10 +47,10 @@ export function mockApi(state = new URLSearchParams(window.location.search).get(
         shippedWhileOpen: blocked ? { deployments: [prod], openRequirements: dto.verdict!.blockingCount, maxOpenSeverity: dto.verdict!.maxOpenSeverity, gate: dto.verdict!.state as 'block' | 'warn' } : null,
         mergedWhileOpen: blocked ? 1 : 0,
         vulnerabilities: [
-          { id: 'vuln_1', name: 'Server-side request forgery in webhook client', url: 'https://app.snyk.io/org/acme/project/payments-service', severity: 'HIGH' as const, status: 'OPEN', open: true, provider: 'Snyk', at: '2026-11-18T12:00:00.000Z' },
-          { id: 'vuln_0', name: 'Prototype pollution in lodash.merge', url: null, severity: 'MEDIUM' as const, status: 'FIXED', open: false, provider: 'Snyk', at: '2026-11-02T12:00:00.000Z' },
+          { id: 'vuln_1', name: 'Server-side request forgery in webhook client', url: 'https://app.snyk.io/org/acme/project/payments-service', severity: 'HIGH' as const, kind: 'SCA' as const, status: 'OPEN', open: true, provider: 'Snyk', at: '2026-11-18T12:00:00.000Z' },
+          { id: 'vuln_0', name: 'Prototype pollution in lodash.merge', url: null, severity: 'MEDIUM' as const, kind: 'SCA' as const, status: 'FIXED', open: false, provider: 'Snyk', at: '2026-11-02T12:00:00.000Z' },
         ],
-        openVulnerabilities: { severe: 1, open: 1, worst: 'HIGH' as const, providers: ['Snyk'] },
+        openVulnerabilities: { severe: 1, unrated: 0, open: 1, worst: 'HIGH' as const, providers: ['Snyk'] },
         partial: false,
       };
     },

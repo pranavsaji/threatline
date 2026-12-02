@@ -29,13 +29,20 @@ export interface LinkedDeployment {
 }
 
 export type VulnerabilitySeverity = 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | 'UNKNOWN';
+export type VulnerabilityKind = 'SCA' | 'SAST' | 'DAST' | 'UNKNOWN';
 
 /** A security vulnerability from a connected scanner (Snyk, GitHub, Mend, ...) linked to the work item. Display only. */
 export interface LinkedVulnerability {
   id: string;
   name: string;
   url: string | null;
+  /**
+   * From the provider's description ("Severity: High"): Teamwork Graph's ExternalVulnerability has no severity field.
+   * UNKNOWN when the description does not say.
+   */
   severity: VulnerabilitySeverity;
+  /** What kind of scan found it (Teamwork Graph `type`): SCA, SAST, DAST, or UNKNOWN. Never a severity. */
+  kind: VulnerabilityKind;
   /** The provider's status, upper-cased and trimmed ("OPEN", "FIXED", "ACCEPTED_RISK", ...). */
   status: string;
   /** False only for a status that clearly means fixed, closed or accepted; an unknown status counts as open. */
@@ -79,7 +86,7 @@ export const VULNERABILITIES_QUERY_KEY = '5b92b55e-90e2-40b4-808f-90a451fbb9b4';
 
 export const VULNERABILITIES_QUERY = `query threatline_linkedVulnerabilities($queryKey: String!, $queryParams: CypherRequestParams, $first: Int, $after: String) {
   customQuery(queryKey: $queryKey, queryParams: $queryParams, first: $first, after: $after) {
-    edges { node { columns { key value { __typename ... on CypherQueryResultNode { id data { __typename ... on ExternalVulnerability { id displayName url type status introducedAt lastUpdatedAt provider { name } } } } } } } }
+    edges { node { columns { key value { __typename ... on CypherQueryResultNode { id data { __typename ... on ExternalVulnerability { id displayName description url type status introducedAt lastUpdatedAt provider { name } } } } } } } }
     pageInfo { hasNextPage endCursor }
   }
 }`;
@@ -136,7 +143,22 @@ function toDeployment(n: Record<string, unknown>): LinkedDeployment | null {
   };
 }
 
-const SEVERITY = new Set<VulnerabilitySeverity>(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN']);
+const KIND = new Set<VulnerabilityKind>(['SCA', 'SAST', 'DAST', 'UNKNOWN']);
+/** How much of a third-party description is searched for a severity: enough for the header lines, bounded for the regex. */
+const DESCRIPTION_SCAN = 4000;
+const SEVERITY_WORD: Record<string, VulnerabilitySeverity> = { critical: 'CRITICAL', high: 'HIGH', moderate: 'MEDIUM', medium: 'MEDIUM', low: 'LOW' };
+
+/**
+ * The severity a scanner wrote into its description, e.g. GitHub's "**Severity:** High - 7.5". Teamwork Graph's
+ * ExternalVulnerability has no severity field, so this is the only place it can come from. Only a severity word right
+ * after "severity" counts; the text is read, never shown or stored.
+ */
+export function severityFromDescription(v: unknown): VulnerabilitySeverity {
+  if (typeof v !== 'string') return 'UNKNOWN';
+  const m = /\bseverity\b[\s*_:=|>-]{0,8}(critical|high|moderate|medium|low)\b/i.exec(v.slice(0, DESCRIPTION_SCAN));
+  return (m && SEVERITY_WORD[(m[1] ?? '').toLowerCase()]) || 'UNKNOWN';
+}
+
 /** Statuses that clearly mean nothing is left to do. Anything else, unknown included, is treated as open. */
 const CLOSED_STATUS = /^(FIXED|RESOLVED|CLOSED|DONE|REMEDIATED|ACCEPTED|ACCEPTED_RISK|RISK_ACCEPTED|IGNORED|DISMISSED|FALSE_POSITIVE|NOT_APPLICABLE|WONT_FIX)$/;
 
@@ -153,7 +175,8 @@ export function toVulnerability(row: Record<string, unknown>): LinkedVulnerabili
     id: v.id,
     name: cleanText(v.displayName) || 'Vulnerability',
     url: safeUrl(v.url),
-    severity: pick(v.type, SEVERITY, 'UNKNOWN'),
+    severity: severityFromDescription(v.description),
+    kind: pick(v.type, KIND, 'UNKNOWN'),
     status,
     open: !CLOSED_STATUS.test(status),
     provider: cleanText(provider.name, 60) || 'a connected tool',

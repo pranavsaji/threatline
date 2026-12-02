@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEPLOYMENTS_QUERY, PULL_REQUESTS_QUERY, VULNERABILITIES_QUERY, VULNERABILITIES_QUERY_KEY, cleanText, graphDelivery, safeUrl, toVulnerability } from '../../src/adapters/graph-delivery.js';
+import { DEPLOYMENTS_QUERY, PULL_REQUESTS_QUERY, VULNERABILITIES_QUERY, VULNERABILITIES_QUERY_KEY, cleanText, graphDelivery, safeUrl, severityFromDescription, toVulnerability } from '../../src/adapters/graph-delivery.js';
 import { CUSTOM_QUERY } from '../../src/adapters/graph-enricher.js';
 import type { GraphRequest } from '../../src/adapters/graph-enricher.js';
 
@@ -122,18 +122,19 @@ describe('cleanText and safeUrl', () => {
 
   it('reads linked vulnerabilities from the persisted query: hydrated data only, open and most severe first', async () => {
     const row = (data: unknown) => ({ columns: [{ key: 'vulnerability', value: { __typename: 'CypherQueryResultNode', id: (data as { id?: string })?.id ?? 'x', data } }] });
+    // Teamwork Graph's real shape: `type` is the scan kind (SCA/SAST/DAST), severity only appears in the description.
     const v = (id: string, over: Record<string, unknown> = {}) => ({
-      __typename: 'ExternalVulnerability', id, displayName: 'SSRF in webhook client', url: `https://app.snyk.io/vuln/${id}`, type: 'HIGH', status: 'open', introducedAt: '2026-11-01T00:00:00Z', provider: { name: 'Snyk' }, ...over,
+      __typename: 'ExternalVulnerability', id, displayName: 'SSRF in webhook client', description: '**Severity:** High - 7.5\n\nDetails', url: `https://app.snyk.io/vuln/${id}`, type: 'SCA', status: 'open', introducedAt: '2026-11-01T00:00:00Z', provider: { name: 'Snyk' }, ...over,
     });
     const { request } = scripted(new Map([
-      [VULNERABILITIES_QUERY, [conn('customQuery', [row(v('a', { status: 'Fixed' })), row(v('b', { type: 'critical' })), row(v('c')), row({ __typename: 'JiraWorkItem', id: 'w' }), row(v('d', { url: 'javascript:alert(1)', type: 'weird', status: 'In triage' }))])]],
+      [VULNERABILITIES_QUERY, [conn('customQuery', [row(v('a', { status: 'Fixed' })), row(v('b', { description: 'Severity: CRITICAL' })), row(v('c')), row({ __typename: 'JiraWorkItem', id: 'w' }), row(v('d', { url: 'javascript:alert(1)', type: 'weird', description: null, status: 'In triage' }))])]],
     ]));
     const r = await graphDelivery(request).links(ISSUE);
-    expect(r.vulnerabilities.map((x) => [x.id, x.severity, x.status, x.open])).toEqual([
-      ['b', 'CRITICAL', 'OPEN', true],
-      ['c', 'HIGH', 'OPEN', true],
-      ['d', 'UNKNOWN', 'IN_TRIAGE', true],
-      ['a', 'HIGH', 'FIXED', false],
+    expect(r.vulnerabilities.map((x) => [x.id, x.severity, x.kind, x.status, x.open])).toEqual([
+      ['b', 'CRITICAL', 'SCA', 'OPEN', true],
+      ['c', 'HIGH', 'SCA', 'OPEN', true],
+      ['d', 'UNKNOWN', 'UNKNOWN', 'IN_TRIAGE', true],
+      ['a', 'HIGH', 'SCA', 'FIXED', false],
     ]);
     expect(r.vulnerabilities.find((x) => x.id === 'd')!.url).toBeNull();
     expect(r.vulnerabilities[0]).toMatchObject({ provider: 'Snyk', url: 'https://app.snyk.io/vuln/b', at: '2026-11-01T00:00:00.000Z' });
@@ -149,6 +150,21 @@ describe('cleanText and safeUrl', () => {
     expect(r.vulnerabilities).toEqual([]);
     expect(r.partial).toBe(true);
     expect(r.reasons.join()).toContain('graph_error:customQuery:QUERY_NOT_FOUND');
+  });
+
+  it('a severity-named type is not read as a severity: Teamwork Graph `type` is the scan kind', () => {
+    const r = toVulnerability({ columns: [{ value: { data: { __typename: 'ExternalVulnerability', id: 'x', type: 'HIGH', status: 'OPEN' } } }] });
+    expect(r).toMatchObject({ severity: 'UNKNOWN', kind: 'UNKNOWN' });
+  });
+
+  it('severityFromDescription reads only a severity word right after "severity"', () => {
+    expect(severityFromDescription('**Vulnerability:** x\n\n**Severity:** High - 7.5')).toBe('HIGH');
+    expect(severityFromDescription('Severity: **Moderate**')).toBe('MEDIUM');
+    expect(severityFromDescription('severity=low')).toBe('LOW');
+    expect(severityFromDescription('A high-impact bug; severity unknown')).toBe('UNKNOWN');
+    expect(severityFromDescription('Critical path code. No rating.')).toBe('UNKNOWN');
+    expect(severityFromDescription(`${'x'.repeat(5000)} Severity: High`)).toBe('UNKNOWN');
+    expect(severityFromDescription(42)).toBe('UNKNOWN');
   });
 
   it('toVulnerability ignores rows without hydrated vulnerability data', () => {

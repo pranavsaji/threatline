@@ -513,10 +513,11 @@ export interface DeliveryDto {
   /** Security vulnerabilities from connected scanners linked to this work item, open ones first. */
   vulnerabilities: LinkedVulnerability[];
   /**
-   * Open critical or high vulnerabilities linked to this work item. Shown whatever the verdict: the Done gate and merge
-   * checks run as the app and cannot read Teamwork Graph, so this panel is the only place they surface.
+   * Open vulnerabilities linked to this work item that are critical, high, or of a severity the tool did not report.
+   * Shown whatever the verdict: the Done gate and merge checks run as the app and cannot read Teamwork Graph, so this
+   * panel is the only place they surface. `severe` counts critical and high, `unrated` counts unknown severity.
    */
-  openVulnerabilities: { severe: number; open: number; worst: VulnerabilitySeverity; providers: string[] } | null;
+  openVulnerabilities: { severe: number; unrated: number; open: number; worst: VulnerabilitySeverity; providers: string[] } | null;
   partial: boolean;
 }
 
@@ -525,12 +526,16 @@ const SEVERE = new Set<VulnerabilitySeverity>(['CRITICAL', 'HIGH']);
 export function openVulnerabilityAlert(vulns: LinkedVulnerability[]): DeliveryDto['openVulnerabilities'] {
   const open = vulns.filter((x) => x.open);
   const severe = open.filter((x) => SEVERE.has(x.severity));
-  if (severe.length === 0) return null;
+  // Teamwork Graph carries no severity field; when the tool's description does not say, the vulnerability may be
+  // critical, so it is raised rather than hidden.
+  const unrated = open.filter((x) => x.severity === 'UNKNOWN');
+  if (severe.length === 0 && unrated.length === 0) return null;
   return {
     severe: severe.length,
+    unrated: unrated.length,
     open: open.length,
-    worst: severe.some((x) => x.severity === 'CRITICAL') ? 'CRITICAL' : 'HIGH',
-    providers: [...new Set(severe.map((x) => x.provider))].slice(0, 3),
+    worst: severe.some((x) => x.severity === 'CRITICAL') ? 'CRITICAL' : severe.length > 0 ? 'HIGH' : 'UNKNOWN',
+    providers: [...new Set([...severe, ...unrated].map((x) => x.provider))].slice(0, 3),
   };
 }
 

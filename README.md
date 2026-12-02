@@ -5,7 +5,7 @@
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28graded%2C%20Opus%205%29-60%2F60-blue)
 ![injection resistance](https://img.shields.io/badge/injection%20resistance%20%2855%20cases%2C%20Opus%205%29-15%2F15-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
-![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.1.0-0052CC)
+![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.2.0-0052CC)
 ![Bitbucket app](https://img.shields.io/badge/Threatline%20for%20Bitbucket-2.12.0-0052CC)
 
 **Security review that gates Done and merge.** Security review is advisory, so it loses to the deadline. Threatline
@@ -59,7 +59,7 @@ someone allowed to accept it.
 | --- | --- |
 | **What** | AI threat modelling for Jira work items, enforced at Done (workflow validator) and at merge (signed attestation checked by a Bitbucket merge check or a GitHub Action). |
 | **Who it is for** | Software teams that ship through Jira and Bitbucket or GitHub, and the security champions who cannot read every design. |
-| **Apps** | **Threatline for Jira** 6.1.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
+| **Apps** | **Threatline for Jira** 6.2.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
 | **Measured** | On the production model and path: 60 of 60 high-severity must-find threats, 97.7% graded recall, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
@@ -132,6 +132,7 @@ the production apps ([index](docs/screenshots/README.md)).
 
 | Version (Jira / Bitbucket) | Date | What changed |
 | --- | --- | --- |
+| 6.2.0 / 2.12.0 | 2026-12-01 | **Linked vulnerability severity, from real data**: Teamwork Graph has no severity field for a vulnerability (its `type` is the scan kind: SCA, SAST or DAST), so 6.0.0 showed every one as "unknown" and never raised the alert. Severity now comes from the tool's description (GitHub: "Severity: High"); a vulnerability whose tool reports none is labelled open, shows its scan kind, and still raises the alert instead of being hidden. Found by linking a real GitHub Dependabot alert to a work item. |
 | 6.1.0 / 2.12.0 | 2026-11-30 | Closes the last two audit items ([security review](docs/SECURITY_REVIEW.md)): a requirement sub-task's Done-gate message no longer names its parent work item, and a project purge also deletes the fix-brief claim markers. |
 | 6.0.0 / 2.12.0 | 2026-11-29 | **Fix brief** ([docs](docs/FIX_CHECK.md#fix-brief-from-not-fixed-to-a-pull-request)): a verified requirement the pull request does not fix gets a brief on its sub-task, a **Copy fix brief** button and `fixBrief` over MCP: what is missing, where to look, the suggested change and how it is checked again, for Rovo Dev or any coding agent to open the pull request from. **Linked vulnerabilities**: the Delivery tab lists vulnerabilities from connected scanners linked to the work item (Teamwork Graph), with an alert for open critical or high ones. Major version: admins approve one new read permission (`read:graph:vulnerability:external`). |
 | 5.18.0 / 2.12.0 | 2026-11-26 | **Fix check** ([docs](docs/FIX_CHECK.md)): CI sends the pull request's change (`fix-check: true` in the GitHub Action, `--fix-check` in Bitbucket Pipelines), and Threatline Engine says per requirement whether it is fixed, partly fixed or not addressed, quoting the added lines that enforce it, each checked against the diff by code. A verified requirement the change does not show is fixed waits for a security champion before Done and merge; anything not fixed comes with what is still missing and a **suggested change** to copy. **Past incidents in the review**: the gap check asks of each past incident in the context whether this design repeats it. |
@@ -253,7 +254,8 @@ rule in code, with tests:
 - **Delivery check (Teamwork Graph).** The panel lists the pull requests, deployments and security vulnerabilities
   (Snyk, GitHub, Mend, ...) linked to the work item from any connected provider, read as the viewer, never stored and
   never sent to a model. If code reached production while security requirements were still open, or an open critical
-  or high vulnerability is linked, the panel says so: alerts neither gate can raise by itself.
+  or high vulnerability (or one whose tool reports no severity) is linked, the panel says so: alerts neither gate can
+  raise by itself.
 - **Incidents reopen reviews.** An incident on a component re-reviews the open work there, so the next story touching
   it cannot repeat the mistake; the panel names the incident ([incidents](docs/INCIDENTS.md)).
 - **Seen before.** Under each threat, what already happened on this site: the incident it repeats, and the same threat
