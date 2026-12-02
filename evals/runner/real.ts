@@ -104,6 +104,8 @@ export interface RealCaseResult {
   tokensOut: number;
   misses: Array<{ title: string; reason: string }>;
   tricky?: boolean;
+  /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
+  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; matched?: string }>;
 }
 
 export interface RealOptions {
@@ -239,6 +241,19 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
       ...usage,
       misses,
       ...(c.tricky ? { tricky: true } : {}),
+      threats: shown.map((t, n) => {
+        const hit = verdicts.findIndex((v) => v.reported === `T${n + 1}`);
+        return {
+          n: n + 1,
+          stride: t.stride,
+          severity: t.severity,
+          title: t.title,
+          ...(t.plainLanguage ? { plain: t.plainLanguage } : {}),
+          scenario: t.scenario,
+          blocking: severityRank(t.severity) >= severityRank('High'),
+          ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
+        };
+      }),
     },
   };
 }
