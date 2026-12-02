@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"MockEndpointTimeClauseTest\", \"camel-core mock component\", \"CI test runner\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"MockEndpointTimeClauseTest (camel-core unit test)\", \"Awaitility test assertions\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats reported. This change is confined to a single unit test file: it replaces `Thread.sleep(50)` calls with Awaitility-based assertions to remove CI flakiness (\"These Thread.sleep calls should be replaced with Awaitility-based assertions per project guidelines\", affecting only `core/camel-core/src/test/java/.../MockEndpointTimeClauseTest.java`). There is no production code path, no trust boundary, no data of any class, no authentication or authorization logic, and no externally reachable surface, so there is nothing a security reviewer would require a change for.\n\nI could not submit this review: `get-review-context` did not return a `submissionToken` for EVAL-015, and I won't submit without the token for that exact work item. If you can re-run the context fetch (or paste the token), I'll call `submit-threat-model` with this JSON as-is.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"MockEndpointTimeClauseTest (camel-core unit test)\", \"Awaitility assertions\", \"CI build\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNotes: no `submissionToken` was returned in the context I was given, so I cannot call `submit-threat-model`; the JSON object is output above instead.\n\nThis work item is a test-only maintenance change — replacing `Thread.sleep(50)` calls in `MockEndpointTimeClauseTest.java` with Awaitility-based assertions. There is no production code path, no data, no trust boundary, no authentication, no external service and no LLM involvement, so there are no threats a security reviewer would require a change for. Reporting generic hygiene items here would be noise.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

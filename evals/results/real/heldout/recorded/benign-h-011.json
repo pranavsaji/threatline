@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-011",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-011\",\n  \"sketch\": {\n    \"components\": [\"New UI editor\", \"PARAGRAPH_ADDED handler\", \"PARAGRAPH_MOVED handler\", \"paragraph clone/insert action\", \"editor setValue / dirty-marking\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-011\",\n  \"sketch\": {\n    \"components\": [\"New UI notebook editor\", \"PARAGRAPH_ADDED handler\", \"PARAGRAPH_MOVED handler\", \"paragraph clone/insert action\", \"editor setValue / dirty-marking\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I have no Threatline actions available in this session, so I could not call `get-review-context` or `submit-threat-model`; the JSON above is built from the context included in your message.\n\nSummary of the assessment: EVAL-011 is a client-side focus/cursor fix in the notebook editor's New UI. It changes when the new paragraph's editor receives focus (one tick later, gated to local clone/insert) and suppresses dirty-marking on programmatic `setValue`. There is no authentication, authorization, data exposure, untrusted input, external service or trust boundary involved — \"the cursor stays on the wrapper element instead of the editor\" and the fix to \"focus the new paragraph's editor a tick later\" affect only local UI behaviour. The dirty-marking change is a correctness/data-loss concern for the editing flow rather than a security threat, so I did not raise it as one. I found no threats a security reviewer would require a change for, and I did not invent any.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-011\",\n  \"sketch\": {\n    \"components\": [\"New UI notebook editor\", \"PARAGRAPH_ADDED handler\", \"PARAGRAPH_MOVED handler\", \"paragraph editor component\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: the context returned no `submissionToken`, so I could not call `submit-threat-model`. The JSON above is the model.\n\nSummary: EVAL-011 is a client-side editor focus fix — the cursor is not placed in the editor after cloning or inserting a paragraph, fixed by focusing a tick later, gating to local clone/insert, and skipping dirty-marking on programmatic `setValue`. No trust boundary is crossed, no new input is accepted from an untrusted party, no credentials, personal data or authorization decision is involved, and the deterministic signals report `exposure: internal` with no auth, payment, file upload, third party or LLM features. The focus gating and dirty-flag change affect local editing correctness, not an attacker-controlled path, so I am not raising any threat that would justify a required change here. If you want, I can re-run once the design grows a server-side or collaborative-sync component.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

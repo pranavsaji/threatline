@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"conf/shiro.ini.template\", \"KerberosAuthenticationFilter\", \"KnoxAuthenticationFilter\", \"docs/setup/security/shiro_authentication.md\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"zeppelin.apache.org docs site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item only corrects stale documentation URLs in a configuration template comment and two authentication guidance messages (\"Update the stale Shiro authentication documentation URLs in all current pointers to the current docs address\"), and explicitly requires that \"The rest of the comment/message text and surrounding configuration/code are left unchanged.\" No authentication logic, data handling, trust boundary or external interface changes, so there are no threats a reviewer would require a change for.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\n      \"conf/shiro.ini.template\",\n      \"KerberosAuthenticationFilter\",\n      \"KnoxAuthenticationFilter\",\n      \"docs/setup/security/shiro_authentication.md\"\n    ],\n    \"dataStores\": [],\n    \"externalServices\": [\"zeppelin.apache.org docs site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis change only rewrites a stale documentation URL (scheme, missing `setup/` path segment, missing underscore) in a config template comment and in two authentication guidance messages, with the explicit constraint that \"The rest of the comment/message text and surrounding configuration/code are left unchanged.\" No authentication logic, trust boundary, data flow or stored data is altered, so there is no threat here that a security reviewer would require a change for.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"conf/shiro.ini.template\", \"KerberosAuthenticationFilter\", \"KnoxAuthenticationFilter\", \"Zeppelin docs site\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"zeppelin.apache.org docs site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call `submit-threat-model` because `get-review-context` did not return a `submissionToken` for EVAL-001, so the JSON is output above instead.\n\nSummary: this change only rewrites a stale documentation URL (scheme, `setup/` path segment, and underscore in `shiro_authentication.html`) in a comment in `conf/shiro.ini.template` and in two authentication guidance messages. The acceptance criteria state \"The rest of the comment/message text and surrounding configuration/code are left unchanged\", so no authentication logic, data flow, trust boundary or stored data is touched. There is no attack surface a security reviewer would require a change for, so I report no threats rather than manufacturing generic ones.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

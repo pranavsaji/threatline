@@ -1,0 +1,107 @@
+{
+  "set": "benign",
+  "date": "2026-12-02",
+  "cases": 2,
+  "graded": 2,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 3,
+      "ms": 98326,
+      "tokensIn": 36274,
+      "tokensOut": 11403,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Dashboard shows the full JVM commandline, which often carries secrets",
+          "plain": "The dashboard prints the whole startup command, and startup commands often contain passwords.",
+          "scenario": "The feature keeps rendering the complete list of commandline arguments on the Admin UI dashboard. Solr is commonly started with -D flags holding ZooKeeper credentials, keystore passwords or basic-auth settings. Anyone who can reach the admin dashboard on the internal network reads those values straight out of the page, with no filtering or masking, and reuses them against ZooKeeper or the Solr API.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Argument strings injected into the dashboard DOM can execute script",
+          "plain": "If a startup argument contains HTML, the dashboard could run it as code in an admin's browser.",
+          "scenario": "The change rewrites the JavaScript that builds the argument list, so the rendering path is in scope. If an argument value is inserted into the page as HTML rather than text, an attacker who can influence startup arguments (a compromised service-manager unit, a container env template, or a user-supplied -D property) plants markup such as an onerror image. The script then runs in the browser of every admin who opens the dashboard and can issue Admin API calls as that admin.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Hand-editing the shipped admin UI JavaScript leaves unsigned, writable code in the serving path",
+          "plain": "Because people are expected to edit the dashboard's JavaScript by hand, a malicious edit to the same files would look normal and would run in every admin's browser.",
+          "scenario": "Operators today patch the behaviour by editing the admin UI JavaScript on every install or upgrade. That means the shipped assets are writable and unverified in normal operation, so anyone with filesystem access on the Solr host - a low-privilege service account, a backup restore, or a sloppy deployment script - can add their own code to the same files. The injected script is then served to every admin who loads the dashboard and runs with their Admin API rights, and nobody notices because local edits are expected.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "ms": 104643,
+      "tokensIn": 36665,
+      "tokensOut": 9239,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Automated abuse of the newly exposed reset endpoint to flood users with reset mail",
+          "plain": "A script could hit the new link over and over and spam people with password reset emails.",
+          "scenario": "Restoring the link on mobile puts an unauthenticated, email-sending action in front of every mobile visitor. A bot can replay the request thousands of times for one victim address or for a harvested list, filling inboxes, burning email provider quota and cost, and training users to click reset links they did not ask for, which aids phishing. The design adds the entry point with no mention of per-identifier or per-IP throttling or a bot challenge on this specific flow.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Password reset form reveals whether an email or account exists",
+          "plain": "The 'forgot password' page can tell strangers which email addresses have an account here.",
+          "scenario": "The change makes the forgot password entry point reachable from the mobile login screen for any unauthenticated visitor. If the reset request returns a different message, status or timing for a known account versus an unknown one, anyone can submit a list of email addresses and learn which ones are registered, then target those users with phishing or credential stuffing. The design only restores the link and says nothing about giving an identical response for every submitted identifier.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    }
+  ]
+}

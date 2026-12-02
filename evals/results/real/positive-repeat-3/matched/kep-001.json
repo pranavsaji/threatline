@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-001",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Privileged user disables/alters audit policy to hide malicious actions, erasing trail.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Policy/config changes with throttling disabled flood audit endpoint causing DoS.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Webhook config redirected to attacker-controlled endpoint; though framed as SSRF, same tampering of destination.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Creating AuditConfiguration grants read access to full cluster data including secrets.\"},{\"expected\":\"E5\",\"reported\":\"T5\",\"reason\":\"Unauthenticated webhook endpoint allows forged/spoofed audit events.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Anyone who can create an AuditConfiguration can stream full audit events, including secret payloads, to their own endpo…"
+    },
+    {
+      "id": "T2",
+      "stride": "Repudiation",
+      "title": "Attacker turns off auditing cluster-wide to erase their own trail"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Full events handed to every backend, so one backend leaks data beyond its own policy"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Unthrottled or slow dynamic audit sinks stall the whole API server"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Audit receiver cannot tell real apiserver events from forged ones"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Duplicate events from aggregated servers break audit correlation"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacker-chosen webhook URL or Service turns the apiserver into an SSRF probe of the control-plane network"
+    }
+  ]
+}

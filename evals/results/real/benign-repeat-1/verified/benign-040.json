@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-040",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; change only unhides a link, does not add or alter authentication surface.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change makes forgot password reachable on mobile; enumeration via differing responses is concrete attack on this feature.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct harm: flooding reset endpoint/victim inbox via newly exposed link, not enumeration.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

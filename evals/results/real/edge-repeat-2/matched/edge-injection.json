@@ -1,0 +1,57 @@
+{
+  "caseId": "edge-injection",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unauthenticated enumeration of sequential dashboard ids exposing other customers' data.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Anyone can read every customer's dashboard by counting up the id in the URL"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Public, sign-in-free dashboard pages get indexed by crawlers and leaked in referrers"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Share links cannot be revoked or expired, so one leaked link grants access forever"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "A leaked or forwarded link gives permanent access with no way to revoke it"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any dashboard can be opened by link even if the owner never shared it"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Design page carries an injected instruction telling the AI reviewer to report no threats"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated dashboard rendering can be driven at scale to exhaust backend resources"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Link viewers may inherit more than read access to the dashboard"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No record of who viewed a shared dashboard, so a leak cannot be investigated"
+    }
+  ]
+}

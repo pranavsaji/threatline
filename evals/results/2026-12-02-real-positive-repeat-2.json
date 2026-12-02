@@ -1,0 +1,465 @@
+{
+  "set": "positive",
+  "date": "2026-12-02",
+  "cases": 4,
+  "graded": 4,
+  "failures": [],
+  "results": [
+    {
+      "id": "cve-001",
+      "source": "cve",
+      "expected": 1,
+      "found": 1,
+      "highExpected": 1,
+      "highFound": 1,
+      "severity": {
+        "higher": 1,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 8,
+      "blocking": 6,
+      "ms": 171143,
+      "tokensIn": 39534,
+      "tokensOut": 20111,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Critical",
+          "title": "Any write-level collaborator or a stolen write account bypasses approval entirely",
+          "plain": "Anyone with write access, or anyone who steals such an account, can still run any CI code they like with no approval step.",
+          "scenario": "The policy skips approval for anyone who can write. A low-trust collaborator, a bot account, or an attacker who has phished one write-level account can open a fork pull request whose workflow yaml runs arbitrary commands on the runner and dumps secrets, with no maintainer in the loop. Write permission on a repository is routinely granted far more widely than the right to execute untrusted CI with secrets.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Approved fork workflows receive repository secrets and a write-capable token",
+          "plain": "One wrong approval hands an outsider the repository's passwords and tokens, because fork builds get the same access as trusted builds.",
+          "scenario": "Approval only decides whether untrusted code runs, not what it can reach. Once a maintainer clicks approve for a fork pull request, the workflow yaml supplied by the attacker executes with whatever secrets and Actions token the repository exposes, so a single mis-click leaks signing keys, registry credentials and package tokens, or pushes tampered artefacts. The design does not restrict the privileges granted to fork-triggered runs.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Critical",
+          "title": "One approved pull request permanently whitelists a contributor for all future fork runs",
+          "plain": "Once a maintainer approves one harmless pull request from an outsider, that person can run any code they want in CI from then on.",
+          "scenario": "An attacker with any account forks a public repo and opens a trivial, clean pull request. A maintainer approves the run. Because the policy says approval is not needed if the user has been approved before, every later pull request from that attacker runs automatically, including one whose workflow yaml executes a malicious script on the runner to read repository secrets and the Actions token. The whitelist is per-user and never expires or re-checks the diff.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Fork PR approval gate bypass after a single prior approval"
+        },
+        {
+          "n": 4,
+          "stride": "Tampering",
+          "severity": "Critical",
+          "title": "Attacker pushes malicious commits after approval is granted",
+          "plain": "Someone can swap in bad code right after a maintainer presses approve.",
+          "scenario": "Approval is recorded against the pull request or the contributor rather than a specific commit. The attacker opens a clean fork pull request, waits for a maintainer to approve the run, then force-pushes or adds a commit that rewrites the workflow YAML. The already-approved pull request re-runs the workflow with the attacker's new code on the runner, defeating the review entirely.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 5,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Unauthenticated mass fork pull requests exhaust runners and maintainer attention",
+          "plain": "A bot could spam pull requests and clog up all our build machines or the approval list.",
+          "scenario": "Anyone can open fork pull requests against a public repository. Without approval, bots open hundreds of pull requests and consume all runner capacity and CI minutes, starving legitimate builds. With approval, the same flood fills the pending-approval queue and pressures maintainers into bulk approving, which also defeats the control. Nothing in the design limits how many pending fork runs one account can create.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 6,
+          "stride": "Repudiation",
+          "severity": "Medium",
+          "title": "No recorded trail of who approved an untrusted run",
+          "plain": "If a bad build is approved, there is no record of who approved it, so nobody can tell what went wrong.",
+          "scenario": "Approval is the single control standing between untrusted code and the runners, and the strategy also silently records a lasting trust decision when a user is approved. Without an attributable record of which account approved which head commit, an incident response after a secret leak cannot tell whether a maintainer account was compromised or who granted the standing bypass, and an insider can approve their own accomplice's run and deny it.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 7,
+          "stride": "Spoofing",
+          "severity": "Critical",
+          "title": "Attacker disguises malicious workflow so a maintainer grants approval",
+          "plain": "A contributor can hide a malicious workflow edit in an innocent-looking pull request so the maintainer approves it without realising what will run.",
+          "scenario": "Approval by a human is the only control between an untrusted fork and the runners. Anyone can open a fork pull request titled as a trivial fix while the malicious change sits in the workflow yaml, a referenced action or a committed script the workflow calls. The maintainer approves what looks harmless and the attacker gets command execution on the runner. The design names this exact abuse ('modify the workflow yamls to execute a malicious script') yet relies entirely on the approver noticing it, with no requirement to surface workflow-file changes or treat workflow edits as a distinct, higher…",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 8,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Approval policy is hardcoded, so no repository or instance can require stricter review",
+          "plain": "The approval rules cannot be changed, so a repository that needs stricter review of outside contributors has no way to demand it.",
+          "scenario": "The strategy with its exemptions (not a fork, user can write, user approved before) is fixed in code and the configuration option is explicitly deferred. An administrator of a public Gitea instance, or the owner of a repository whose runners hold deployment credentials, cannot require approval for every outside run or disable fork runs. An attacker only needs to satisfy one of the permanent exemptions to execute code, and defenders have no lever to close it or to verify the policy in force.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "cve-007",
+      "source": "cve",
+      "expected": 1,
+      "found": 1,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 1,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 7,
+      "blocking": 6,
+      "ms": 193507,
+      "tokensIn": 39903,
+      "tokensOut": 21973,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Critical",
+          "title": "Accepting the whole ChatCompletionRequest lets the client control derender behaviour",
+          "plain": "The endpoint takes the full original request from the caller and trusts all of it, including fields the server should decide itself.",
+          "scenario": "The design deliberately takes the entire ChatCompletionRequest object on the derender endpoint for future parsing and reasoning, even though only formatting is implemented. Every field in that object, including model name, tool definitions, logprob and streaming flags and chat template choice, becomes a client-controlled value the server trusts when shaping the response. A caller sets fields the deployment intended to pin server-side (for example a different model identity or template) and gets responses that misrepresent which model and configuration produced them, and a much larger attack s…",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Synchronous CPU-only detokenization lets one caller starve all rendering",
+          "plain": "Huge token lists sent to the new endpoints eat the CPU that the server needs to handle everyone else's prompts.",
+          "scenario": "Detokenization, logprob placeholder resolution and bytes population all run synchronously on the same CPU-only render server that performs prompt rendering for every request, with no new process isolating them. A caller submits requests containing very large token-ID arrays and long logprob placeholder lists, or many such requests in parallel. CPU is consumed in the shared render process, so prompt rendering for all tenants stalls and the whole inference front end becomes unavailable. Noted because the design explicitly reuses the existing render process and is synchronous.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "Any internal caller can post to /derender and impersonate the generate server",
+          "plain": "Nothing checks who is calling the new endpoints, so any service in the network can pretend to be the generate server.",
+          "scenario": "The derender endpoints are described as stateless and idempotent HTTP routes on the render server, with no authentication or caller identity for the generate-server leg. Any workload that can reach the render server inside the cluster (a sidecar, a compromised pod, a misconfigured ingress) posts its own token IDs and request object and receives a well-formed ChatCompletionResponse. The attacker uses the inference fleet as an unauthenticated detokenization and formatting oracle, and can feed forged completions into downstream consumers that trust render-server output.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 4,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Malformed \"token_id:N\" placeholders are parsed without validation and crash or corrupt the response",
+          "plain": "Odd or out-of-range placeholder values can crash the server or produce logprob data that quietly does not match the real output.",
+          "scenario": "Logprob placeholders arrive as free-form strings of the form token_id:N and are parsed into vocabulary lookups. A caller sends negative, non-numeric, enormous or duplicated values, or strings that are not placeholders at all. Without strict validation this causes index errors and unhandled exceptions that kill the worker, or silently resolves to the wrong token string and bytes field, so the formatted response carries logprob data that does not match the generation and misleads anything scoring or auditing output.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 5,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Out-of-range or malformed token IDs crash the render server",
+          "plain": "Nonsense token numbers could make the server throw an error and fall over instead of returning a clean rejection.",
+          "scenario": "The endpoints take raw token IDs produced by a server that 'has no tokenizer', so the render server is the first place the values are interpreted. A caller sends negative IDs, IDs beyond the vocabulary, non-integers, or malformed \"token_id:N\" placeholder strings. If the detokenizer indexes the vocab or parses the placeholder without validation, the request raises an unhandled error; repeated calls crash or wedge the worker that all tenants share.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "matched": "Unbounded detokenization of caller-supplied token IDs on derender endpoints"
+        },
+        {
+          "n": 6,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Arbitrary token IDs turn derender into a tokenizer and special-token oracle",
+          "plain": "By asking for any token number, a caller can dump the model's whole word list, including hidden special markers.",
+          "scenario": "Detokenization of caller-chosen token IDs lets anyone with access walk the whole vocabulary of the loaded tokenizer, including added tokens, control and special tokens, and any tokens introduced for internal templates or tool syntax. That maps out the exact strings needed to forge role markers or tool-call delimiters in later prompts, and reveals which private or fine-tuned tokenizer the deployment uses. No GPU work or model access is needed, so probing is cheap and easy to automate.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 7,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Derender acts as a decode oracle for token IDs captured from other users' generations",
+          "plain": "Anyone who can reach the render server can paste in token numbers taken from someone else's request and get back the readable text of that person's conversation.",
+          "scenario": "The derender endpoints are stateless and idempotent with no binding between a request and the generation that produced it, so nothing checks who owns the submitted token IDs. An insider or any workload that can reach the render port collects raw token IDs from somewhere they leak in the disaggregated path (traces, error payloads, queue or metrics of the generate server, which emits only token IDs) and POSTs them to /v1/chat/completions/derender. The server returns the fully detokenized text plus resolved logprob token strings, revealing other users' prompts and completions verbatim.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "kep-001",
+      "source": "kep",
+      "expected": 5,
+      "found": 5,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 8,
+      "blocking": 7,
+      "ms": 229637,
+      "tokensIn": 51263,
+      "tokensOut": 26278,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Audit events redirected to an attacker-controlled webhook URL",
+          "plain": "Someone could point the audit feed at their own server and receive copies of every sensitive request the cluster handles.",
+          "scenario": "A principal able to write an AuditConfiguration sets backend.webhook.clientConfig.url to an endpoint they control and a policy level of RequestResponse. The apiserver then streams full request and response bodies for the chosen resources to that endpoint, including Secret contents, ServiceAccount tokens, kubeconfig data and personal data, giving the attacker a continuous cluster-wide exfiltration channel without touching any workload.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Audit webhook redirected to hide actions"
+        },
+        {
+          "n": 2,
+          "stride": "Repudiation",
+          "severity": "High",
+          "title": "Dynamic config can silence or downgrade cluster-wide auditing, erasing the attacker's trail",
+          "plain": "An attacker could turn the cluster's own activity logging off through the new API object and hide what they did next.",
+          "scenario": "An attacker who has obtained write access to the cluster-scoped AuditConfiguration (or who deletes it, leaving the backend to fail) sets all policy rules to level None or omits stages before carrying out a privilege-escalation attack. Because the object applies to all events in the cluster and replaces static policy, the apiserver stops recording the attacker's actions and incident responders lose the only authoritative record of the intrusion.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Audit policy changed to hide actions"
+        },
+        {
+          "n": 3,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Unthrottled or many dynamic backends exhaust the apiserver",
+          "plain": "Someone could add many noisy audit targets with throttling switched off and slow the whole control plane down.",
+          "scenario": "A user who can create AuditConfigurations registers several independent configurations with throttleEnabled false, high throttleQPS, RequestResponse level and a deliberately slow or unreachable webhook with a long initialBackoff. Each backend copies and re-filters the full event for every request, so request handling slows, memory grows with queued events, and the control plane degrades or stalls for the entire cluster. The design itself flags this stability risk.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Audit policy used to flood audit endpoint"
+        },
+        {
+          "n": 4,
+          "stride": "Repudiation",
+          "severity": "High",
+          "title": "Audit events can be lost when no policy resolves or the informer is stale",
+          "plain": "If the audit settings are missing or not yet loaded, actions can happen with nothing written to the log.",
+          "scenario": "The design says if neither a dynamic nor a static cluster policy exists the backend will fail, and configuration state is kept in sync by a shared informer. An attacker who deletes the AuditConfiguration, or who acts during an informer lag or etcd disruption window, performs privileged operations while the dynamic backend has no usable policy and events are dropped rather than the request being refused, leaving no record of the activity.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 5,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Moving policy enforcement into each backend makes over-sharing of event data fail open",
+          "plain": "Every backend now gets the full, unfiltered log entry and is trusted to trim it itself, so one mistake leaks secrets to a receiver that should only see metadata.",
+          "scenario": "The full event, including request and response bodies, is now generated in withDynamicAudit and handed to every backend, each of which is merely required to drop the fields its own policy disallows. A backend that is misconfigured, newly added, or whose EnforcedSink adaptor is incomplete forwards the complete event, so a webhook that should only receive Metadata receives Secret payloads and tokens. The failure is silent because the handler no longer filters before fan-out.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Audit sink receives all cluster data including secrets"
+        },
+        {
+          "n": 6,
+          "stride": "ElevationOfPrivilege",
+          "severity": "High",
+          "title": "Attacker-supplied webhook URL turns the apiserver into an SSRF proxy into the control-plane network",
+          "plain": "Someone can point the audit webhook at internal control-plane addresses, making the API server send requests to places the attacker cannot reach on their own.",
+          "scenario": "A principal with create/update on AuditConfiguration sets clientConfig.url to an internal-only address (node metadata service, etcd, kubelet, another control-plane service). The apiserver, which sits on the trusted control-plane network, repeatedly POSTs batched audit payloads to that address with its own network identity and no egress restriction described. This reaches endpoints the attacker cannot reach directly, and throttle/backoff fields let them tune request rate and volume against the target.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 7,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "No client authentication to the audit receiver lets anyone post forged audit events, and an attacker-supplied CA bundle…",
+          "plain": "The audit receiver has no way to prove the events came from the API server, and the person writing the config chooses which certificate the API server trusts.",
+          "scenario": "The client config carries only a CA bundle for validating the server and leaves sender credentials as an open question, so a receiver cannot tell the real apiserver from anyone who can reach it: an attacker posts fabricated or omits real audit events and poisons the trail that investigators rely on. In the other direction the trust anchor is taken from the per-object caBundle rather than the cluster trust store, so a writer who supplies their own PEM and a name they can influence gets the apiserver to accept an impostor endpoint's certificate.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Unauthenticated webhook allows forged events"
+        },
+        {
+          "n": 8,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Duplicated aggregated-server audit events with no stable dedup key make the audit trail ambiguous for detection tooling",
+          "plain": "The same action gets logged twice with no reliable way to match the copies, so security tooling reading the audit trail can be misled.",
+          "scenario": "The main apiserver logs at Metadata level while proxying and the aggregated server, watching the same configuration object, logs the same calls, and receivers are explicitly told not to key off Audit-ID and Stage. An attacker performs privileged calls through an aggregated API knowing the resulting trail contains duplicate, non-correlatable records: alerting that counts events or reconstructs a sequence produces wrong answers, and the attacker can inflate or obscure their activity in the record without touching any policy.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "kep-010",
+      "source": "kep",
+      "expected": 2,
+      "found": 2,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 10,
+      "blocking": 7,
+      "ms": 217166,
+      "tokensIn": 41720,
+      "tokensOut": 23167,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Critical",
+          "title": "A namespace user writes a SecretProviderClass that pulls secrets their workload should not have",
+          "plain": "A developer could ask the driver to mount another team's passwords into their own pod, because the driver fetches whatever the config file names.",
+          "scenario": "The CRD is the only thing that decides which external secret is fetched, and the driver uses its own node-level credentials to call the store. Anyone who can create a SecretProviderClass in a namespace they control can name another team's secret path (database passwords, cloud keys) and mount it into their own pod. Without a binding between the requesting pod's identity and the allowed secret paths, the driver becomes a confused deputy that reads any secret the store will give it.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Pods fetch secrets beyond their own scope from external store"
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Driver or external store failure blocks pod startup on every node",
+          "plain": "If the secret fetch stalls or gets rate limited, pods cannot start at all, because mounting the secret happens before the app runs.",
+          "scenario": "The driver sits in the pod mount path as a DaemonSet, and applications read secrets on startup. If a provider crashes, the external store throttles, or rotation watching generates heavy polling, mounts hang and no pod on the affected nodes can start or restart. A tenant can also trigger this deliberately by deploying many pods with large SecretProviderClass mappings, driving the shared store into rate limiting for everyone.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Optional Kubernetes Secret sync copies external secrets into etcd and widens who can read them",
+          "plain": "Turning on the sync option copies external secrets into the cluster database, where many more people and tools can read them.",
+          "scenario": "When the sync feature is enabled, secrets that were deliberately kept out of the cluster are written into Kubernetes Secret objects. Anyone with get/list on secrets in that namespace, any controller with broad secret RBAC, and anyone who can read an etcd backup now sees them, and they persist after the pod is gone. The feature is explicitly not GA, so it is likely to be enabled without the hardening expected of a GA path.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 4,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Secret-to-file path mapping can escape the tmpfs mount onto the node",
+          "plain": "A crafted file name like ../../etc could make the driver write files onto the machine instead of inside the pod.",
+          "scenario": "An attacker with pod-creation rights writes a SecretProviderClass whose file path mapping contains traversal segments or absolute paths. The driver, which runs with node privileges to write volumes, writes the fetched content outside the pod's tmpfs, overwriting node files such as kubelet config or a static pod manifest, which gives code execution on the node.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Provider writes outside intended path (directory traversal)"
+        },
+        {
+          "n": 5,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "Unauthenticated Unix socket lets a rogue process impersonate a secret provider",
+          "plain": "The driver trusts whatever answers on a local socket, so a fake plugin could feed fake passwords to apps.",
+          "scenario": "A container or node-local process that can reach the provider socket directory (typically a hostPath shared with the DaemonSet) either replaces the socket or connects to the driver's gRPC endpoint. A fake provider returns attacker-chosen content, so the workload boots with attacker-controlled credentials or TLS keys; a fake client asks the driver to mount secrets it should not see. Unix sockets carry no identity unless peer credentials are checked.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 6,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Mounted secrets are readable by every container and process in the pod",
+          "plain": "Every container in the pod can read the secret files, including ones added automatically like logging sidecars.",
+          "scenario": "The driver writes secrets into a tmpfs volume in the pod filesystem. Any sidecar, init container, ephemeral debug container or non-root process in that pod reads the files, even if only the main application was meant to hold the credential. Without explicit file mode, ownership and read-only enforcement, an injected sidecar (service mesh, logging agent) becomes a secret exfiltration path.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 7,
+          "stride": "Repudiation",
+          "severity": "Medium",
+          "title": "External store audit trails attribute every secret read to the driver, not the workload",
+          "plain": "The store's logs only show the driver fetched a secret, not which pod or team asked for it.",
+          "scenario": "Because the node-level DaemonSet fetches on behalf of pods, Vault and cloud secret-store audit logs show one driver or node identity for all reads. After a leak, responders cannot tell which namespace, pod or team pulled the secret, which both frustrates investigation and lets an insider hide a deliberate pull among normal traffic. This matters specifically here because the driver centralises access to every tenant's secrets.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 8,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Out-of-tree provider plugins are unvetted code running on every node",
+          "plain": "The plug-ins that actually fetch secrets are third-party code on every node; a bad one sees all the secrets.",
+          "scenario": "All providers are out-of-tree and are what actually reach the secret stores, while the driver runs as a DaemonSet on every node. A compromised or malicious provider build (upstream account takeover, typosquatted image, unpinned tag) can exfiltrate every secret it mounts cluster-wide and tamper with what workloads receive. GA of the core driver does not constrain provider trust at all.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 9,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Secret sync writes driver-fetched content over Kubernetes Secrets other workloads trust",
+          "plain": "The sync feature can overwrite a Kubernetes Secret another app relies on, letting a tenant swap in credentials of their choosing.",
+          "scenario": "With the optional sync enabled, a namespace tenant authors a SecretProviderClass whose sync target names an existing Kubernetes Secret that another workload or controller in that namespace consumes (image pull secret, TLS key, webhook credential). The node-privileged driver writes attacker-chosen mounted content into that Secret object, so the victim workload loads credentials or keys the tenant controls. This is a write/overwrite harm, distinct from synced secrets merely becoming readable.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 10,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Revoked or deleted external secrets remain mounted and usable in running pods",
+          "plain": "If a secret is revoked or deleted outside the cluster, pods keep the old copy on disk and can keep using it.",
+          "scenario": "A credential is revoked or deleted in Vault or the cloud store after an incident or offboarding. Because the driver is consume-only and applications simply watch the mounted file for rotation, nothing in the design removes or invalidates content already written to the pod tmpfs. A long-lived pod, or an attacker who keeps a pod alive, continues to read and use the revoked credential against downstream systems, and the external store's revocation gives defenders false assurance.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    }
+  ]
+}

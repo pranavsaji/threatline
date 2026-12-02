@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only an attachment URL; design shows no file upload feature or processing surface.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

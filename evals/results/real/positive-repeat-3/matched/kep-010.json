@@ -1,0 +1,57 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover provider-controlled path mapping causing writes outside intended tmpfs path via traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods obtaining secrets beyond their scope since external store can't see requesting pod identity.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A pod can mount secrets it is not entitled to by pointing at a SecretProviderClass"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Attacker-controlled file path mapping could write provider content outside the pod's tmpfs mount"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Node-wide DaemonSet and rotation loops let one namespace block pod startup or exhaust the secret store"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Secret sync feature copies external-store secrets into etcd and widens who can read them"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Unauthenticated Unix socket lets a local process impersonate a provider or drive the driver"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Out-of-tree provider plugins run with the driver's node privileges and are not vetted by the project"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Revoked or rotated secrets keep working because the mount is never invalidated"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "External store audit trail cannot attribute a secret read to the pod that caused it"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Secrets written as plain tmpfs files are readable by every container and process in the pod"
+    }
+  ]
+}

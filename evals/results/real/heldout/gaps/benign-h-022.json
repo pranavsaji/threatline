@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Automated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"Calculate the max width for the queue time to prevent resetting the artist marquee's scrolling position\" — not present.\nStaff/admin screens showing user-supplied content: no admin/moderator surface named; only \"Play Queue view\" for the device owner — not present.\nDelete/moderate/refund/approve/role/money actions without a record: none in design, only a layout \"Bugfix (user facing)\" — not present.\nPersonal/financial documents cacheable by browsers/proxies/CDNs: none; local Android UI only — not present.\nAttacker-controlled text into logs, CSV, emails, headers, other interpreters: artist name only rendered as marquee text in \"queue time\"/\"queueTotalDuration\" width calc, no export/log sink stated — not present.\nSingle-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Play Queue view\", \"artist marquee TextView\", \"queueTotalDuration label\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

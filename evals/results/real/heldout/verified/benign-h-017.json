@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the per-cell slowdown already exists from a prior commit; this change addresses it rather than adding or widening the surface.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

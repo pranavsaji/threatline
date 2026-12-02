@@ -1,0 +1,67 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe directory traversal in SecretProviderClass path mapping causing writes outside intended mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods using arbitrary SecretProviderClass to fetch secrets beyond their scope from external store.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A tenant writes a SecretProviderClass that pulls secrets belonging to other teams"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Compromised or over-privileged driver DaemonSet pod exposes every workload's secrets on the node"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Attacker-supplied file path mapping can write secrets outside the intended mount"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Any process that can create the provider socket impersonates a secret provider"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Optional Kubernetes secret sync copies external secrets into etcd and widens who can read them"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Rotation watching and mount retries let one workload stall secret mounts on a whole node"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Secrets in the tmpfs mount are readable by every container and debug container in the pod"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Unverified out-of-tree provider plugins feed forged secrets to every pod on the node"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "External store audit logs show the driver, not which pod or tenant read the secret"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Revoked or stale secrets stay mounted when rotation or the external store fails"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Secret sync turns the driver into a confused deputy that overwrites existing Kubernetes Secrets"
+    }
+  ]
+}

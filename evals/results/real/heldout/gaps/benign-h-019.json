@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-019",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats:\n\n- Automated abuse of reachable endpoints (brute force, flooding, scraping): design has no endpoint or form — only \"on running the schematool without _hive.hook.proto.base-directory_ ... prints ERROR logs on console\". Not applicable.\n- Staff/admin screens showing user-supplied content: none; output is \"ERROR schematool.HiveSchemaTool: Hive conf variable hive.hook.proto.base-directory is not set\". Not applicable.\n- Privileged actions with no record (delete, refund, role change, money): design only changes a log level, no such action stated. Not applicable; the accountability angle is already covered by listed threat 1.\n- Personal/financial documents cacheable by browsers/proxies/CDN: no documents or pages; `dataClasses\":[]`, `exposure\":\"internal\"`. Not applicable.\n- Attacker-controlled text reaching logs, CSV, emails, headers: the logged values are fixed config-key names in a static message (\"Tez conf variable tez.history.logging.proto-base-dir is not set for creating protologging tables\"), no attacker-controlled text stated. Not applicable.\n- Single-reviewer threats: none listed.\n\nConclusion: the agreed list already covers what this design states.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-019\",\n  \"sketch\": {\n    \"components\": [\"schematool CLI\", \"HiveSchemaTool logger\", \"protologging table creation\"],\n    \"dataStores\": [\"Hive metastore schema\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

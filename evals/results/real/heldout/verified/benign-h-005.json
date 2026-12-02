@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only rewords an error string; it does not add or alter authentication. Keyword appears in passing in message text.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Directly attacks the new permission error message, describing namespace/ACL probing by an unauthorized client.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Default world:anyone ACL is pre-existing ZooKeeper behaviour shown in repro; this message change neither adds nor widens it.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

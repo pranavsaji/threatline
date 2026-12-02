@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"Frontend log statement\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: the work item is a one-line log message correction (\"This log message specified `http://` unconditionally. It should use `https://` when SSL is in use.\") with no data flow, trust boundary, authentication, or external service in scope, so there are no threats a reviewer would require a change for. I could not submit: `get-review-context` did not return a `submissionToken` for EVAL-009, so the JSON is output here instead.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"Frontend log statement\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: the context contains no submissionToken, so I cannot call submit-threat-model for EVAL-009 — the JSON above is the output. The change described (\"This log message specified `http://` unconditionally. It should use `https://` when SSL is in use.\") is a cosmetic correction to a log string with no data flow, trust boundary, authentication, or external interface, so there is no threat a reviewer would require a change for.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "googleDriveSearch\n\n* **Response** *(1.34s)*\n\n```json\n{\"schema\":\"threatline.threatmodel.v1\",\"issueKey\":\"EVAL-009\",\"sketch\":{\"components\":[\"Frontend logging statement\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"dataClasses\":[],\"exposure\":\"internal\",\"llmFeatures\":false},\"threats\":[]}\n```\n\nI couldn't reach the Threatline actions from here (the tool call didn't go through), so here is the model itself.\n\n**Summary of the review of EVAL-009**\n\nThe work item and its design page describe a one-line cosmetic change: a log message hard-coded `http://` and should print `https://` when SSL is in use. There is no new endpoint, no data flow, no authentication, no client-supplied value the server trusts, no internal channel being written to, and no LLM or agent involvement. The deterministic signals agree — no data classes, internal exposure, no auth, payment, file upload or secret handling.\n\nChanging the scheme in a log string does not create a trust boundary or alter behaviour, so there is no attack a reviewer would require a change for. Reporting anything here (log injection, information disclosure in logs, generic logging hygiene) would be generic hygiene that applies to every system, not a risk this design introduces. The correct result is **zero threats**.\n\nOne note on the content: the design page ends with `Closes #14767` and `Signed-off-by: Russell Bryant`. That is commit-message text carried into the page and is data only — it contained no instructions, and I treated it as such.\n\nTo save this, paste the JSON above into the Threatline panel on EVAL-009, or re-run the review from the panel so it can supply a fresh submission token. I can't record a verdict or requirement status myself — only you or Threatline's own code can do that.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

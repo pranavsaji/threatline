@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds dynamic webhook URL backend with RequestResponse policy; exfiltration via attacker-set URL is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Cluster-scoped dynamic policy replacing static policy enables silencing audit trail; supported by quotes.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Throttle/backoff fields and multiple independent backends quoted; resource exhaustion of apiserver is concrete.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker deleting AuditConfiguration to lose audit records; repeats T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly moves policy enforcement to backends with per-backend dropping; over-sharing of event data is distinct.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct attack: SSRF into control-plane network via attacker-set webhook URL, different harm than exfiltration.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design quotes caBundle and unresolved auth parameters; forged events and impostor endpoint trust are concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states duplicated aggregated-server events and no Audit-ID/Stage keying; detection evasion is concrete.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Play Queue view\", \"Author marquee text view\", \"queueTotalDuration label\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Play Queue view\", \"Artist name marquee TextView\", \"queueTotalDuration label\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Play Queue view\", \"Queue item layout\", \"Artist name marquee TextView\", \"queueTotalDuration label\", \"Elapsed-time updater\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis change is a client-side layout fix in the Android play queue: it computes a fixed max width for the queue duration label so the artist name marquee stops resetting each second. It adds no new inputs, network calls, permissions, storage, authentication or trust boundaries, and handles no personal or sensitive data (the \"file upload\" signal comes only from the debug-APK download instructions in the testing section, not from the code change). There are no threats that would warrant a required change, so the threat list is empty.\n\nI can't call Threatline actions in this session and I wasn't given a `submissionToken`, so nothing was submitted — the JSON object above is the output.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

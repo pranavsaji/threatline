@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-019",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Change itself demotes the only signal that proto audit tables were skipped, plausibly harming later attribution; tied to quoted design.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

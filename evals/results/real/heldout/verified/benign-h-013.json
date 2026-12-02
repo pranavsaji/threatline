@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds description fallback into header tooltip rendered for all viewers; concrete injection attack via field config.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change surfaces previously authoring-only description to viewers; concrete disclosure of internal metadata on hover.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

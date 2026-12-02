@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Checks (step 2 list):\n- Automated abuse / brute force / scraping: no sign-in, form, email/SMS or API listed — design only says \"Fall back to FieldConfig.description when a TableNG column has no custom headerTooltip.\" Not applicable.\n- Staff/admin screens showing other people's content: no moderation or support console in the design; the only viewer surface is a dashboard panel header tooltip, and markup/script in that surface is already listed threat 1. Covered / not applicable.\n- Delete, moderate, refund, role change with no record: design describes no such action, only a rendering fallback plus \"Add focused regression coverage.\" Not applicable.\n- Cacheable personal/financial documents or pages: no document or HTTP response described; deterministic signals say `\"dataClasses\":[]`, `\"exposure\":\"internal\"`. Not applicable.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers, other interpreters: design only renders into the browser tooltip (\"Preserve custom headerTooltip precedence\"), no export or log sink stated. Not applicable.\n- Single-reviewer DoS (very long description): the design never states the tooltip is unbounded or how it is sized — that is an implementation assumption, not design text. Excluded.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-013\",\n  \"sketch\": {\n    \"components\": [\"TableNG HeaderCell\", \"FieldConfig\", \"Grafana dashboard panel\", \"datasource plugin\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"datasource/plugin query response → UI render\", \"dashboard editor → dashboard viewer\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

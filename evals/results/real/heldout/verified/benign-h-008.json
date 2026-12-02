@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes only mention an AI assistant preparing the two-line code change; design adds no agent or AI feature surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a checklist line stating no AI tools used; no agent tooling exists in this change.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

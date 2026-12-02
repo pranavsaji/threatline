@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-024",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only a UI chat statistics component change; no agent reading untrusted text is added or altered.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is a Svelte UI statistics component; design mentions no agent tools or privileged tool invocation.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

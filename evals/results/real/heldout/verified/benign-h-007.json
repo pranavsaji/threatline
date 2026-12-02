@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions keyboard-aware layout of a login field; design does not add or change authentication.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a passing request for Copilot review, not an AI agent surface created or changed by this feature.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
