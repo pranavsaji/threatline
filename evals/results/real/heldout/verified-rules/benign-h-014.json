@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-014",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Stems from an incorrect javadoc example the change fixes; documentation wording issue with no attacker, pre-existing behaviour.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same documentation-example typo being corrected; self-inflicted misconfiguration from doc wording, no attacker or new surface.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

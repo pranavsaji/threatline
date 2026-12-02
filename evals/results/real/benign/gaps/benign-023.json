@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-023",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only describes \"Flakey failures in CassandraRoleManagerTest (happening in 4.0+)\", a test-only flakiness issue with no change to behaviour, entry points or data.\n\n- Automated abuse of a reachable entry point: design names no sign-in, form, page or API — only \"junit.framework.AssertionFailedError: Expected OverloadedException for test_role_1\" in a unit test. Not applicable.\n- Staff/admin screens showing user-supplied content: no screen described. Not applicable.\n- Privileged actions without a record: no delete/refund/role-change action described; the text is \"Flaky CassandraRoleManagerTest\". Not applicable.\n- Cacheable personal/account documents: no documents or pages; deterministic signals say `\"dataClasses\":[]`. Not applicable.\n- Attacker text reaching logs/CSV/emails/other interpreters: only a CI link \"https://ci-cassandra.apache.org/job/Cassandra-5.0/574/testReport/...\" is given, no export or sink. Not applicable.\n- Single-reviewer threats: \"(none)\".\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"CassandraRoleManagerTest\", \"CassandraRoleManager\", \"CI pipeline\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"ci-cassandra.apache.org\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

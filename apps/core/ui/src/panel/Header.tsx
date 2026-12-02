@@ -6,7 +6,7 @@ import type { PanelDto, SeenBeforeDto } from '../types.js';
 import { TurnIntoTasks } from './CreateTasks.js';
 import { HappenedBefore, type OpenIssue } from './SeenBefore.js';
 import { day, utc } from '../text.js';
-import { headlineOf } from '@threatline/shared/verdict-words';
+import { headlineOf, onlyOpenRequirements } from '@threatline/shared/verdict-words';
 import { OVERRIDDEN, VERDICT } from './verdict-labels.js';
 
 /** Reasons a security champion clears by confirming the threats (the panel's `confirm('review')`). */
@@ -58,6 +58,10 @@ export function Header({
   const overridden = v?.state === 'pass' && v.overridden === true;
   const meta = overridden ? OVERRIDDEN : v ? VERDICT[v.state] : null;
   const actions = (v?.reasons ?? []).slice(0, 3);
+  const openReqs = (ids: readonly string[] | undefined) =>
+    (ids ?? []).flatMap((id) => dto.requirements.filter((r) => r.id === id && (r.status === 'Open' || r.status === 'InProgress')));
+  // Only open requirements in the way: the shared headline counts them and the list below names them.
+  const only = v && onlyOpenRequirements(v) > 0 ? openReqs(v.reasons[0]!.requirementIds) : [];
   const headline = headlineOf(v ?? null);
   return (
     <header style={{ display: 'grid', gap: 10 }}>
@@ -86,11 +90,13 @@ export function Header({
           {headline}
         </p>
       )}
-      {actions.length > 0 && (v?.state !== 'pass' || overridden) && (
+      {only.length > 0 && <RequirementList reqs={only} />}
+      {only.length === 0 && actions.length > 0 && (v?.state !== 'pass' || overridden) && (
         <ul aria-label="What to do next" style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 4 }}>
           {actions.map((a, i) => (
             <li key={`${a.code}-${i}`}>
               {a.message}
+              {a.code === 'open_requirement' && openReqs(a.requirementIds).length > 0 && <RequirementList reqs={openReqs(a.requirementIds)} nested />}
               {onConfirm && CONFIRMABLE.has(a.code) && (
                 <>
                   {' '}
@@ -121,5 +127,24 @@ export function Header({
       {dto.review && <HappenedBefore memory={memory} onOpen={onOpen} />}
       {tasks && dto.review && <TurnIntoTasks dto={dto} api={tasks.api} onChanged={tasks.onChanged} onOpen={onOpen} />}
     </header>
+  );
+}
+
+const SEVERITY_APPEARANCE = { Critical: 'removed', High: 'removed', Medium: 'moved', Low: 'default' } as const;
+
+/** The open requirements by name, most severe first, the first three; the rest are counted (the Requirements tab lists all). */
+function RequirementList({ reqs, nested = false }: { reqs: PanelDto['requirements']; nested?: boolean }) {
+  const rank = { Critical: 3, High: 2, Medium: 1, Low: 0 } as const;
+  const sorted = [...reqs].sort((a, b) => rank[b.severity] - rank[a.severity]);
+  const shown = sorted.slice(0, 3);
+  return (
+    <ul aria-label="Open security requirements" data-testid="open-requirements" style={{ margin: nested ? '4px 0 0' : 0, paddingLeft: 18, display: 'grid', gap: 4 }}>
+      {shown.map((r) => (
+        <li key={r.id}>
+          <Lozenge appearance={SEVERITY_APPEARANCE[r.severity]}>{r.severity}</Lozenge> {r.title}
+        </li>
+      ))}
+      {sorted.length > shown.length && <li style={{ color: token('color.text.subtle'), listStyle: 'none' }}>and {sorted.length - shown.length} more in Requirements</li>}
+    </ul>
   );
 }

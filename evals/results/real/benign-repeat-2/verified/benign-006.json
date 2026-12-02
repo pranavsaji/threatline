@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Dashboard already renders commandline args; change only adds optional sorting, neither adding exposure nor widening reach.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change rewrites the JS rendering the args list; concrete XSS attack on admins via injected argument markup.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Describes pre-existing operator practice of editing shipped JS; the change removes that need rather than adding the weakness.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

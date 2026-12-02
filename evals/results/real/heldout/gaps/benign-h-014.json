@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-014",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only states \"Proposed fix: correct the example in the javadoc, and add a test that the example gives the delays the javadoc describes\", i.e. a documentation correction plus a test, with no change to runtime behaviour, entry points or permissions.\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or API is described — the design only touches \"The class javadoc of {{org.apache.camel.processor.errorhandler.RedeliveryPolicy}}\" — not present.\nStaff/admin screens showing user-supplied content: no such screen in the design — not present.\nDelete/moderate/refund/approve/role/money actions without a record: none described — not present.\nPersonal/financial pages cacheable by browsers, proxies or CDNs: no pages or personal data (\"dataClasses\":[]) — not present.\nAttacker-controlled text reaching logs, CSV, emails, headers or another interpreter: the only text flow is the fixed example string in `{{NumberFormatException: For input string: \"5000:20:20000\"}}`, which is author-controlled javadoc, not attacker input — not present (the exception-overwrite harm is already covered by listed threat 1).\nUnconfirmed reviewer threats (zero-delay retry storm / copied example hammering downstream): these describe the pre-existing javadoc typo's effect on a hypothetical \"route copying the example\"; the design's change removes it, and no endpoint or route is defined in the design — not a gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-014\",\n  \"sketch\": {\n    \"components\": [\"RedeliveryPolicy javadoc\", \"delayPattern parser\", \"unit test\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-ja",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design stores unchecked files with original name in public /uploads/; server-side execution attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Admin list screen is in design; payload in admin session is distinct victim/harm from T5.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Original client filename storage supports path traversal/overwrite tampering; distinct from execution threats.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states no format check and public serving; mass upload disk exhaustion/malware hosting is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Same-domain serving of unchecked HTML/SVG enables stored XSS against ordinary visitors; distinct victim from T2.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design says anyone can view stored files; unauthenticated harvesting of profile photos is concrete disclosure.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names admin review of uploads with no uploader record; attribution gap is specific, not generic.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

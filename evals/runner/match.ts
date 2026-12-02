@@ -14,7 +14,8 @@ export const MATCH_VERSION = 'match-v1';
 export interface MatchItem {
   id: string;
   stride: Stride;
-  severity: Severity;
+  /** `unrated`: a real-world expected threat whose source gives no severity (evals/fixtures/real). */
+  severity: Severity | 'unrated';
   title: string;
   scenario: string;
 }
@@ -85,6 +86,11 @@ export function parseMatch(text: string, expectedIds: string[], reportedIds: str
 
 export async function matchCase(llm: LlmPort, c: CleanCase, reported: MatchItem[]): Promise<Result<MatchVerdict[]>> {
   const expected: MatchItem[] = c.expected.map((e, i) => ({ id: `E${i + 1}`, stride: e.stride, severity: e.severity, title: e.title, scenario: '' }));
+  return matchItems(llm, c, expected, reported);
+}
+
+/** The match judge on any expected list: the golden set's, or a real-world case's (whose scenario is the source quote). */
+export async function matchItems(llm: LlmPort, c: Pick<CleanCase, 'summary' | 'design'>, expected: MatchItem[], reported: MatchItem[]): Promise<Result<MatchVerdict[]>> {
   if (reported.length === 0) return ok(expected.map((e) => ({ expected: e.id, reported: null, reason: 'nothing reported' })));
   const user = matchUserPrompt(c, expected, reported);
   const parse = (text: string) => parseMatch(text, expected.map((e) => e.id), reported.map((t) => t.id));
@@ -118,6 +124,7 @@ export function addMatch(t: MatchTotals, c: CleanCase, verdicts: MatchVerdict[],
     if (high) t.highFound++;
     const r = reported.find((x) => x.id === v.reported);
     if (!r) return;
+    if (r.severity === 'unrated') return;
     const d = severityRank(r.severity) - severityRank(e.severity);
     if (d > 0) t.severity.higher++;
     else if (d < 0) t.severity.lower++;

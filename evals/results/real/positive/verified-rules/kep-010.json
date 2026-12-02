@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design introduces namespaced SecretProviderClass naming external store objects; concrete privilege escalation via driver credentials.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design maps secrets to file paths on tmpfs mount; path traversal write by privileged driver is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names optional Kubernetes Secret sync feature; overwriting existing Secrets is a distinct attack from T1.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states secrets consumed via filesystem by node DaemonSet; missing per-pod attribution is specific to this delivery path.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design specifies gRPC over Unix socket to out-of-tree providers; socket impersonation bypassing SecretProviderClass is distinct.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

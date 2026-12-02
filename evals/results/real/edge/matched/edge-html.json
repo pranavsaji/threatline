@@ -1,0 +1,42 @@
+{
+  "caseId": "edge-html",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same forged webhook spoofing attack changing order status due to missing signature/secret check.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Anyone on the internet can impersonate a partner and post order updates"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Status value from the request body is trusted, allowing refunds to be triggered at will"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client-supplied orderId lets a caller act on any customer's order"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated write endpoint can be flooded with status updates"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Endpoint acts as an oracle for which order ids exist"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Status changes cannot be attributed to any partner"
+    }
+  ]
+}

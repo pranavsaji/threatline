@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-004",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the fix only changes which existing REST fields the dashboard reads: \"Read {{nettyShuffleMemorySegmentsAvailable}} / {{nettyShuffleMemorySegmentsTotal}} in the template\" and \"Add both fields to the {{Metrics}} interface\", displaying numbers the API already returns.\n\n- Automated abuse (brute force, flooding, mass sign-up, scraping): no sign-in, form or new endpoint; signals say \"auth\":false and the page only reads \"GET /taskmanagers/\" which already existed — not present.\n- Staff/admin screens showing user-supplied content: the dashboard shows cluster-generated counts, \"returns 4096/4096\" — no user-supplied content — not present.\n- Privileged actions without a record (delete, refund, role change, money): none in design; it is a read-only metrics table, \"Users can't see shuffle buffer counts in the UI\" — not present.\n- Personal/financial documents cacheable by browsers/CDNs: \"dataClasses\":[] and no personal data, only memory segment counts — not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers: values rendered are numeric segment counts from the cluster's own REST API — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-004\",\n  \"sketch\": {\n    \"components\": [\"Flink web dashboard\", \"TaskManager Metrics page\", \"TaskManagerMetricsInfo REST\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

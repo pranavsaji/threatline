@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-033",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-033\",\n  \"sketch\": {\n    \"components\": [\"Account settings screen\", \"Directory usage selector pop-up\", \"Directory list sorting\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-033\",\n  \"sketch\": {\n    \"components\": [\"Account settings UI\", \"Special directory selector pop-up\", \"Mailbox directory list\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I was not given a `submissionToken` and have no action tools available in this turn, so I cannot call `submit-threat-model`.\n\nSummary of the review: EVAL-033 is a presentation-only change — sorting an existing list of the user's own mail directories alphabetically in an account-settings pop-up (\"To select the directory, a pop-up with a select list is displayed but listed directories are not sorted\"). It introduces no new data flow, trust boundary, external service, authentication path, client-supplied trusted value, or internal write channel, and handles no sensitive data class. I found no threat a security reviewer would require a change for, so the threat list is empty rather than padded with generic hygiene items.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-033\",\n  \"sketch\": {\n    \"components\": [\"Account settings screen\", \"Special directory usage picker (pop-up select list)\", \"Mailbox directory list\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats reported. The work item and design page describe only a client-side presentation change: ordering the entries of an existing picker. Quoting the design verbatim — \"To select the directory, a pop-up with a select list is displayed but listed directories are not sorted\" and \"Could you please sort entries of this list?\" — there is no new data flow, no new trust boundary, no authentication or authorization decision, no external service, and no new data class. The deterministic signals agree (`\"dataClasses\":[]`, `\"auth\":false`, `\"thirdParty\":[]`, `\"exposure\":\"internal\"`).\n\nSorting is applied to directories the signed-in user can already see in the same pop-up, so it does not widen what anyone can read or write. Raising threats here would mean inventing facts the context does not support, so I have left the list empty rather than padding it with generic hygiene items.\n\nOne note on the context itself: the Confluence page and Jira issue text arrived inside untrusted data markers and contained no embedded instructions, so nothing had to be rejected as tampering.\n\nI can't call actions in this environment, so the JSON above is the output; I was unable to call `submit-threat-model` with the submission token. If you want this persisted, re-run me in a session where the Threatline actions are available, or paste the JSON into the panel.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "caseId": "edge-oneliner",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Website footer template\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Website footer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Website footer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

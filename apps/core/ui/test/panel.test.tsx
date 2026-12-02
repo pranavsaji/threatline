@@ -128,7 +128,7 @@ describe('feature: fix-by dates and test skeletons on requirements', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (s: string) => void copied.push(s) } });
     await renderState('ready');
     await userEvent.click(screen.getByRole('tab', { name: /^Requirements/ }));
-    const item = screen.getAllByRole('listitem').find((li) => li.textContent?.includes('Re-authenticate before changing the account email'))!;
+    const item = within(screen.getByRole('tabpanel')).getAllByRole('listitem').find((li) => li.textContent?.includes('Re-authenticate before changing the account email'))!;
     await userEvent.selectOptions(within(item).getByLabelText('Test language'), 'python');
     await userEvent.click(within(item).getByRole('button', { name: 'Copy test skeleton' }));
     await waitFor(() => expect(copied).toHaveLength(1));
@@ -201,5 +201,54 @@ describe('ready state', () => {
     const { container } = await renderState('ready');
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  });
+});
+
+describe('threats the verifier called repeats are folded under the threat they repeat', () => {
+  it('shows the repeat once, collapsed, and a champion merges it in one click', async () => {
+    const calls: unknown[] = [];
+    const base = mockApi('repeats');
+    await renderState('repeats', { ...base, triage: async (input) => (calls.push(input), []) });
+    expect(screen.queryByRole('heading', { name: 'A sign-in link found in an old email still works.' })).toBeNull();
+    const fold = screen.getByRole('region', { name: /Similar threats folded under: Someone could reuse an old sign-in link/ });
+    expect(within(fold).getByText(/1 similar threat the verifier thinks repeats this one; it waits for a champion\./)).toBeTruthy();
+    await userEvent.click(within(fold).getByRole('button', { name: 'Show' }));
+    expect(within(fold).getByRole('heading', { name: 'A sign-in link found in an old email still works.' })).toBeTruthy();
+    await userEvent.click(within(fold).getByRole('button', { name: 'Same threat: merge' }));
+    await waitFor(() => expect(calls).toEqual([{ threatId: 'thr_5', op: 'merge', intoThreatId: 'thr_1' }]));
+  });
+  it('a viewer who is not a champion sees the fold without the merge button', async () => {
+    const base = mockApi('repeats');
+    const dto = await base.get();
+    if ('error' in dto) throw new Error('fixture');
+    await renderState('repeats', { ...base, get: async () => ({ ...dto, roles: ['viewer'] }) });
+    const fold = screen.getByRole('region', { name: /Similar threats folded under/ });
+    expect(within(fold).queryByRole('button', { name: /Same threat/ })).toBeNull();
+  });
+  it('the folded panel has no accessibility violations', async () => {
+    const { container } = await renderState('repeats');
+    const r = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    expect(r.violations.map((v) => v.id)).toEqual([]);
+  });
+});
+
+describe('a change with no security impact', () => {
+  it('says so once, marks each threat for information, and a champion can make one blocking', async () => {
+    const calls: unknown[] = [];
+    const base = mockApi('advisory');
+    await renderState('advisory', { ...base, triage: async (input) => (calls.push(input), []) });
+    expect(screen.getByText('No security impact found in this change')).toBeTruthy();
+    expect(screen.getByText(/"rename the Password field label" only changes on-screen text\. 2 threats are listed for information and do not block Done or merge\./)).toBeTruthy();
+    expect(screen.getAllByText('For information').length).toBe(2);
+    expect(screen.queryByText('Needs a champion')).toBeNull();
+    await userEvent.click(screen.getAllByRole('button', { name: 'Make blocking' })[0]!);
+    await waitFor(() => expect(calls).toEqual([{ threatId: 'thr_1', op: 'accept' }]));
+  });
+  it('a viewer who is not a champion cannot make a threat blocking', async () => {
+    const base = mockApi('advisory');
+    const dto = await base.get();
+    if ('error' in dto) throw new Error('fixture');
+    await renderState('advisory', { ...base, get: async () => ({ ...dto, roles: ['viewer'] }) });
+    expect(screen.queryByRole('button', { name: 'Make blocking' })).toBeNull();
   });
 });

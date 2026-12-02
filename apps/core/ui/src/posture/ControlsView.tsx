@@ -15,6 +15,7 @@ const STATE: Record<Control['state'], { label: string; appearance: 'removed' | '
 };
 
 const row = {
+  position: 'relative' as const,
   display: 'grid',
   gridTemplateColumns: 'auto minmax(0, 1fr) auto',
   gap: 8,
@@ -123,7 +124,6 @@ export function ControlsView({ api, project }: { api: PostureApi; project: strin
                           <button
                             type="button"
                             style={{ ...row, borderLeft: `4px solid ${s.border}` }}
-                            aria-label={`${c.id} ${c.title}. ${s.label}: ${n.open} open, ${n.verified} verified, ${n.acceptedRisk} accepted risk. Show the work items`}
                             onClick={() => open(shown.framework, c)}
                           >
                             <strong style={{ whiteSpace: 'nowrap' }}>{c.id}</strong>
@@ -132,6 +132,8 @@ export function ControlsView({ api, project }: { api: PostureApi; project: strin
                               <Lozenge appearance={s.appearance}>{s.label}</Lozenge>
                               {`${n.open} open · ${n.verified} verified · ${n.acceptedRisk} accepted`}
                             </span>
+                            {/* Spoken, not shown: the name starts with the words on screen (WCAG 2.5.3). */}
+                            <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>Show the work items</span>
                           </button>
                         </li>
                       );

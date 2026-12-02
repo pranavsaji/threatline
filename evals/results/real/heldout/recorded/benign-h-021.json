@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"SnapshotAndRestoreCommandTest\", \"ZooKeeperServer.takeSnapshot\", \"ServerMetrics\", \"CI job\"],\n    \"dataStores\": [\"in-memory znode database (test fixture)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"SnapshotAndRestoreCommandTest\", \"ZooKeeperServer.takeSnapshot\", \"ServerMetrics (SNAPSHOT_TIME, RESTORE_TIME)\", \"CI job\"],\n    \"dataStores\": [\"ZooKeeper in-memory database (test znodes)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"SnapshotAndRestoreCommandTest\", \"ZooKeeperServer.takeSnapshot\", \"ServerMetrics (SNAPSHOT_TIME, RESTORE_TIME)\", \"CI job\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a flaky unit test caused by millisecond clock granularity: `\"elapsed counts whole milliseconds\"` and `\"on a fast runner the snapshot finishes inside one millisecond, elapsed is 0\"`. There is no new attack surface, no data handled, no trust boundary and no externally reachable behaviour introduced — the fix concerns a test assertion (`avg_snapshottime > 0.0`) and an existing metric. I found no threat a security reviewer would require a change for, so the threat list is empty.\n\nI could not call `submit-threat-model`: the `get-review-context` result you pasted does not include a `submissionToken`. Re-run `get-review-context` for EVAL-021 and give me the token, or save this JSON from the Threatline panel.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-copy",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Automated abuse of reachable endpoints: design mentions a \"sign-in page\" but only \"rename the field label 'Password' to 'Your password'\" with \"No behaviour changes; only the text shown on screen changes.\" — no new endpoint, form, email/SMS or data return is introduced; brute force on sign-in is already covered by listed threat 1.\nStaff/admin screens showing user-supplied content: design has no such screen (\"only the text shown on screen changes\") — not applicable.\nPrivileged actions without a record (delete/refund/role change/money): \"No behaviour changes\" — no such action in design — not applicable.\nCacheable personal/financial documents: no document or page content beyond a label (\"rename the field label\") — not applicable.\nAttacker-controlled text into logs/CSV/emails/headers: design states only static style-guide text, \"rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in'\" — no attacker-controlled sink — not applicable.\nSingle-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

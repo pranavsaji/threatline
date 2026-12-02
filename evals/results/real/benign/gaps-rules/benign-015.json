@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse (sign-in, email/SMS, mass sign-up, scraping): design has no such endpoint — it only says \"Rename it to `splitSemiColon` and update the two call sites (`SparkSQLCLIDriver` and `SqlGraphRegistrationContext`)\". Not applicable.\n- Staff/admin/moderator screens showing user-supplied content: no such screen in the design; signals say `\"exposure\":\"internal\"`, `\"fileUpload\":false`. Not applicable.\n- Privileged actions with no audit record (delete, refund, approve, role change, money): design describes only a method rename, `\"paymentFlow\":false`. Not applicable.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: no documents or pages; `\"dataClasses\":[]`. Not applicable.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers or another interpreting system: the design states no behaviour change — \"`StringUtils.splitSemiColonWithIndex` no longer returns indices — it returns `List[String]`. The name is now misleading\" — a rename only, no new data path. Not applicable.\n- Single-reviewer threats to re-check: none were listed.\n\nNo reachable entry point, data store, or action is described; this is a naming-only refactor, so no STRIDE category is left open by the (empty) agreed list.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"StringUtils\", \"SparkSQLCLIDriver\", \"SqlGraphRegistrationContext\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

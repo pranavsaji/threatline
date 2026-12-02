@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-05",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows map endpoint keyed only on delivery id returning driver location and phone; concrete enumeration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has client GPS ingest every 10s; spoofing driver positions is a distinct concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names the 10s ingest and live polling; flooding/retry storm on that pipeline is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states continuous tracking with no stop condition; post-delivery surveillance of drivers is distinct harm.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same actor obtaining driver phone numbers from same map endpoint response as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Caching of the location/phone documents the endpoint serves; design names that response, different attacker path.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

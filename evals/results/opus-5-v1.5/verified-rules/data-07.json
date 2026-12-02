@@ -1,0 +1,10 @@
+{
+  "caseId": "data-07",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show 1-year retention of full bodies; concrete bulk personal data exposure risk.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly logs login request bodies; credential harvesting by log readers is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Response bodies logged in full; token replay is a distinct attack from password harvesting.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names payment details logged; card data exposure distinct from credentials.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unconditional full-body logging enables storage/quota exhaustion; concrete attacker-driven harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Caller-controlled bodies written to central logs; log forgery poisons incident investigation, distinct harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

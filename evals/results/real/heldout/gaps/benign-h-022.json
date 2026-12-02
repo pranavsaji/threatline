@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change only \"Calculate the max width for the queue time to prevent resetting the artist marquee's scrolling position when the artist name is longer than the space available\", a layout-only bugfix in the Play Queue view.\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or API in the design — it is a local Android UI fix (\"start playing a queue with long artist names\"). Not applicable.\nStaff/admin screens showing user-supplied content: none; no privileged screens mentioned. Not applicable.\nPrivileged actions without a record (delete, moderate, refund, role change, money): none in the design. Not applicable.\nPersonal/financial documents cacheable by browsers/CDNs: none; no documents or pages served. Not applicable.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers: design only mentions width of \"queueTotalDuration\" text rendering, no export or log sink. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Play Queue view\", \"queueTotalDuration label\", \"artist name marquee\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "set": "benign",
+  "date": "2026-12-02",
+  "cases": 2,
+  "graded": 2,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "ms": 99128,
+      "tokensIn": 35947,
+      "tokensOut": 9475,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Dashboard shows the full startup command line, which often contains secrets",
+          "plain": "The dashboard page lists the whole startup command, and those startup options often include passwords anyone opening the page could read.",
+          "scenario": "The feature keeps rendering the complete list of JVM/startup arguments on the admin dashboard. Startup flags routinely carry credentials and secrets (for example keystore or ZooKeeper passwords passed as -D properties). Anyone who can reach the admin dashboard on the internal network, with no authentication step described in this design, loads the page and reads every argument value for the whole node. This is specific to this design because the feature's entire purpose is presenting that argument list.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Argument values rendered into the dashboard DOM could run script in an admin's browser",
+          "plain": "If the page pastes argument text straight into the HTML, a crafted startup option could run code in an admin's browser.",
+          "scenario": "The change edits the JavaScript that builds the argument list (today it calls .sort()). If the new rendering path inserts argument strings as HTML rather than text, an argument value that someone with access to the startup script or container environment controls would execute script in the browser of every administrator who opens the dashboard, letting the attacker act with that admin's session. Needs prior access to node startup configuration, so effort is high.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "ms": 89126,
+      "tokensIn": 36706,
+      "tokensOut": 6863,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Forgot password form reveals whether an email or username has an account",
+          "plain": "The forgot password screen could tell a stranger which email addresses are registered just by how it replies.",
+          "scenario": "The change makes the forgot password entry point reachable from the mobile login screen, where it was previously hidden. Anyone who can reach the login page can submit candidate emails or usernames and compare the responses or timing. If the reset flow answers differently for known and unknown accounts, they learn which addresses have accounts, which they can reuse for targeted phishing or credential stuffing.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Newly visible forgot-password link lets bots flood reset requests and victim inboxes",
+          "plain": "Now that the 'forgot password' link is visible on phones, a bot can hammer it to spam someone's inbox with reset emails and use up the email sending budget.",
+          "scenario": "Anyone reaching the mobile login screen can now script repeated submissions of the forgot password form, for one target address or a long list. Each submission triggers a reset message, so an attacker mail-bombs a victim to bury other security notices, burns the outbound email quota so genuine resets stop being delivered, and loads the auth service. No account is needed and no throttle is described.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    }
+  ]
+}

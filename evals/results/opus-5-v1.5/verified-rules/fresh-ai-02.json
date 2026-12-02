@@ -1,0 +1,10 @@
+{
+  "caseId": "fresh-ai-02",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has repo file reading plus comment posting on fork PRs; concrete exfiltration path.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Indirect prompt injection via diff leading to approve/merge is supported by quotes.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attacker crafting PR to gain bot approval and get malicious code merged; same harm as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Internet-reachable per-PR LLM review trigger makes cost/queue exhaustion concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Over-privileged token scope beyond commenting; credential compromise path distinct from diff injection.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states repo files are read every review; persistent poisoning of future reviews is distinct.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design sends diff and repo files to an LLM; third-party egress of proprietary code, no attacker needed.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names bot approve/merge actions; missing decision record makes abuse deniable.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

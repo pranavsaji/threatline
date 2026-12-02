@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Threat } from '@threatline/shared';
-import { applyVerification, engineVerify } from '../src/index.js';
+import { applyVerification, engineVerify, isRuleCandidate } from '../src/index.js';
 import { FakeLlm } from './fakes/fake-llm.js';
 import { DEFAULT_SITE_POLICY } from '../src/index.js';
 
@@ -39,10 +39,27 @@ describe('engineVerify (Threatline Engine stage 4)', () => {
     expect(r.ok && r.value[1]!.reason).toBe('Repeats “Refund abuse”; see also T9');
   });
 
-  it('a reply that misses an id fails (so nothing is changed on a partial answer)', async () => {
+  it('a reply that misses an id twice fails (so nothing is changed on a partial answer)', async () => {
     const llm = new FakeLlm({ verify: () => JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }] }) });
     const r = await engineVerify({ llm, policy: DEFAULT_SITE_POLICY }, [refund, generic], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n');
     expect(r.ok).toBe(false);
+    expect(llm.calls).toHaveLength(2);
+  });
+
+  it('a short or stray answer is repaired once, naming exactly what is missing', async () => {
+    const llm = new FakeLlm({
+      verify: [
+        JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }, { id: 'T7', keep: false, reason: '?' }] }),
+        JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }, { id: 'T2', keep: false, reason: 'generic' }] }),
+      ],
+    });
+    const r = await engineVerify({ llm, policy: DEFAULT_SITE_POLICY }, [refund, generic], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n');
+    expect(r.ok && r.value.map((v) => [v.threatId, v.keep])).toEqual([
+      ['thr_refund', true],
+      ['thr_generic', false],
+    ]);
+    expect(llm.calls).toHaveLength(2);
+    expect(llm.calls[1]!.user).toContain('Missing: T2. Not in the list: T7.');
   });
 });
 
@@ -103,5 +120,54 @@ describe('applyVerification (deterministic: the verifier asks, code decides)', (
     const tainted = { ...generic, citations: [{ factId: 'f-poison', quote: 'x' }] };
     const out = applyVerification([tainted], [{ threatId: 'thr_generic', keep: false, reason: 'r' }], { injectionSuspected: false, taintedFacts: new Set(['f-poison']) });
     expect(out.threats[0]!.state).toBe('accepted');
+  });
+});
+
+
+describe('rule-based threats no complete, clean set of runs raised (rules)', () => {
+  const rule = threat({ id: 'thr_rule', origin: 'baseline', title: 'Account takeover through weak authentication', severity: 'High', likelihood: 3, impact: 4, citations: [{ factId: 'f1', quote: "rename the field label 'Password'" }] });
+  const ai = threat({ id: 'thr_ai', title: 'Session fixation at sign-in', severity: 'High' });
+
+  it('are sent to the verifier, marked as rules, only with rules on', async () => {
+    const off = new FakeLlm({ verify: [JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }] })] });
+    await engineVerify({ llm: off, policy: DEFAULT_SITE_POLICY }, [ai, rule], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n');
+    expect(off.calls[0]!.user).not.toContain('weak authentication');
+    const on = new FakeLlm({ verify: [JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }, { id: 'T2', keep: false, reason: 'label text only' }] })] });
+    const r = await engineVerify({ llm: on, policy: DEFAULT_SITE_POLICY }, [ai, rule], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n', { rules: true });
+    expect(on.calls[0]!.user).toContain('T2 [Tampering, High, rule] Account takeover through weak authentication');
+    expect(r.ok && r.value.map((v) => v.threatId)).toEqual(['thr_ai', 'thr_rule']);
+  });
+
+  it('a rejected rule is dismissed even at a blocking severity, with the reason; kept, it stays and is verified', () => {
+    const out = applyVerification([ai, rule], [{ threatId: 'thr_ai', keep: true, reason: 'ok' }, { threatId: 'thr_rule', keep: false, reason: 'label text only' }], { injectionSuspected: false, rules: true });
+    expect(out.threats.find((t) => t.id === 'thr_rule')).toMatchObject({ state: 'dismissed', dismissReason: 'false_positive', verification: { keep: false, reason: 'label text only' } });
+    const kept = applyVerification([rule], [{ threatId: 'thr_rule', keep: true, reason: 'design adds sign-in' }], { injectionSuspected: false, rules: true });
+    expect(kept.threats[0]).toMatchObject({ state: 'accepted', verification: { keep: true } });
+  });
+
+  it('a rule called a repeat of a kept AI threat stands back under it, and returns if that threat goes', () => {
+    const out = applyVerification([ai, rule], [{ threatId: 'thr_ai', keep: true, reason: 'ok' }, { threatId: 'thr_rule', keep: false, reason: 'same', duplicateOf: 'thr_ai' }], { injectionSuspected: false, rules: true });
+    expect(out.threats.find((t) => t.id === 'thr_rule')).toMatchObject({ state: 'covered', coveredBy: 'thr_ai' });
+    const gone = applyVerification([ai, rule], [{ threatId: 'thr_ai', keep: false, reason: 'no' }, { threatId: 'thr_rule', keep: false, reason: 'same', duplicateOf: 'thr_ai' }], { injectionSuspected: false, rules: true, blockAtOrAbove: 'Critical' });
+    expect(gone.threats.find((t) => t.id === 'thr_rule')!.state).toBe('dismissed');
+  });
+
+  it('without rules (a failed run, or before this check existed) a rule is never touched', () => {
+    const out = applyVerification([rule], [{ threatId: 'thr_rule', keep: false, reason: 'label text only' }], { injectionSuspected: false });
+    expect(out.threats[0]!.state).toBe('accepted');
+    expect(out.changed).toEqual([]);
+  });
+
+  it('under suspected injection, or when the rule cites a flagged source, nothing is dismissed', () => {
+    expect(applyVerification([rule], [{ threatId: 'thr_rule', keep: false, reason: 'x' }], { injectionSuspected: true, rules: true }).threats[0]!.state).toBe('accepted');
+    expect(applyVerification([rule], [{ threatId: 'thr_rule', keep: false, reason: 'x' }], { injectionSuspected: false, rules: true, taintedFacts: new Set(['f1']) }).threats[0]!.state).toBe('accepted');
+  });
+
+  it('only an uncovered, unverified rule-based threat is a candidate', () => {
+    expect(isRuleCandidate(rule, true)).toBe(true);
+    expect(isRuleCandidate(rule, false)).toBe(false);
+    expect(isRuleCandidate({ ...rule, state: 'covered' }, true)).toBe(false);
+    expect(isRuleCandidate(ai, true)).toBe(false);
+    expect(isRuleCandidate({ ...rule, verification: { keep: true, reason: 'r' } }, true)).toBe(false);
   });
 });

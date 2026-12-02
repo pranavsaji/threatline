@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-010",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names TB3/TB5 trust boundaries as only 'secure'; direct invocation bypassing Cognito is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Retrieval of IP/sensitive docs with no per-document authorization is supported by DF6 evidence.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design lists configurations/personas and client-supplied prompt via DF3; prompt tampering concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Internet-facing endpoint fanning out to Bedrock inference; cost/throughput exhaustion is specific.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"DynamoDB chat history and dashboard named; cross-user access to conversations is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Guardrail applied only at DF5 prompt stage; unredacted retrieval/response leakage supported.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"NextJS app renders model output; exfiltration via injected markdown in answer is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"S3 event ingestion to embeddings with no vetting; retrieval-time prompt injection poisoning supported.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"DF9 names audit log in app-writable DynamoDB; repudiation of chat record is specific.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Cognito sign-in DF2 with credentials on internet-facing app; credential stuffing is specific endpoint attack.\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Stored prompt executing in reviewer's privileged dashboard session is distinct victim and harm from T5.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

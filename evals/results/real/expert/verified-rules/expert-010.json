@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-010",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows TB3/TB5 described only as 'secure'; direct invocation of Lambda or OpenSearch bypassing Cognito is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Retrieval of IP/sensitive docs with no per-document authorization is a concrete over-read attack by signed-in users.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design lists client-facing chatbot configurations/personas and user-supplied prompt field; prompt/persona tampering is supported.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Internet-facing chat endpoint fanning out to Bedrock inference; flooding/cost exhaustion is specific to named flow.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"DynamoDB chat history and historical dashboard named; cross-user conversation access is a concrete attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Guardrail applied on prompt only (DF5) while DF6/DF8 unchecked; leakage of sensitive retrieved data is supported.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"NextJS app renders model output; injected content exfiltrating conversation via rendered markup is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"S3 event trigger and embedding Lambda with no vetting; knowledge base poisoning hijacks answers for all users.\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Keyword rule; Bedrock is the design's own AI component, no third-party flow described; generic hygiene.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"DF9 names audit log in DynamoDB written by chat Lambda; tamperable sole record is specific.\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Cognito sign-in flow DF2 with credentials is part of design; credential stuffing against internet-facing login is concrete.\"},{\"id\":\"T12\",\"keep\":true,\"reason\":\"Stored prompt rendered in reviewer dashboard session is a distinct victim/harm from T5 and T7.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Design states immediate login but not session invalidation; session handling is part of this feature.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"24-hour window specified in design; interception before use differs from c1's post-use replay attack.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Design says token in link opening web page; URL-based tokens leak via browser history and referrers.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Design specifies token but not strength; brute force against public endpoint is plausible given omission.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Public endpoint taking email address enables enumeration; standard attack on forms, specific harm to privacy.\"\n    },\n    {\n      \"id\": \"x6\",\n      \"valid\": true,\n      \"reason\": \"Design omits notification and logging; lack of audit trail prevents detection and enables repudiation.\"\n    },\n    {\n      \"id\": \"x7\",\n      \"valid\": true,\n      \"reason\": \"Password setting described without validation; weak passwords exploitable via internet-facing login page mentioned in design.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: no session invalidation/re-auth on reset, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1's interception/replay takeover scenario; same attack and harm.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific new vector: token leakage via URL/history/referrer/logs, distinct from c1/x2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct attack: brute-forcing token value itself, not reuse or leakage.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New distinct issue: account enumeration via reset request responses.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"New distinct issue: lack of notification/audit trail for takeover detection.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -36,12 +36,7 @@
     {
       "id": "x6",
       "stride": "Repudiation",
-      "title": "Password change leaves no trace: owner is not notified and the change is not recorded"
-    },
-    {
-      "id": "x7",
-      "stride": "ElevationOfPrivilege",
-      "title": "No password strength or breach check when the new password is set"
+      "title": "Password change and auto-login leave no notice or record, so takeover goes unnoticed"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "caseId": "fresh-ai-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states agent attaches drive files named in email and invites named people; concrete exfiltration path.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Email body is the agent's task without employee approval; goal hijack is a distinct, supported attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Standing-access breadth only amplifies the reach of the email-driven hijack already covered.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attendees and sender taken unverified from email; spoofed invites from employee pull outsiders into meetings.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Agent reads whole inbox as context; planted durable instructions affect later legitimate requests.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design says agent acts without asking under employee identity; attribution of invites and file shares is lost.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Email-triggered booking is reachable by anyone; flooding causes calendar spam and uncapped model spend.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct harm: outsider harvests valid internal addresses, availability and meeting context via returned invites.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

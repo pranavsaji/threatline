@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change only \"Add a displayOrder variable to WebUITab to specify the order in which tabs appear\", a layout/ordering attribute with no new entry point, permission, data or secret.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or API returning data is described — the design only says \"the tabs are ordered by when they get attached, which isn't always desired\". Not applicable.\nStaff/admin screens showing user-supplied content: none described; displayOrder is a developer-set constant, \"The default is MIN_VALUE\". Not applicable.\nPrivileged actions without a record (delete, refund, role change, money): none described. Not applicable.\nPersonal/financial pages cacheable by browsers or CDNs: no such page or document in the design. Not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: no such sink or user input; example given is \"we would like to have the SQL Tab appear before the Connect tab\". Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-002\",\n  \"sketch\": {\n    \"components\": [\"WebUITab\", \"Web UI tab ordering\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

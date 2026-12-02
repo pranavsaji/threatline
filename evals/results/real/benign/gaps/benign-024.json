@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-024",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only says \"the testCreateConnectorWithoutHeaderAuthorization and testCreateConnectorWithHeaderAuthorization tests within ConnectorsResourceTest aren't actually doing anything\" and the work is to make those tests exercise the forwarding path, which changes no entry point, check, data or behaviour.\n\n- Automated abuse of a reachable endpoint: the design names no sign-in, form, sign-up or data-returning page; the only reachable thing mentioned is that \"requests should be forwarded to a leader\" — already covered by listed threats 1 and 2 (and the unconfirmed DoS item), nothing new.\n- Staff/admin screens showing user-supplied content: not present; design mentions only \"ConnectorsResourceTest\".\n- Privileged actions with no record of who did it: design states no delete/approve/refund/role flow; only \"a leader RestClient request is made\" — the unconfirmed repudiation item is speculation about unstated logging, not design text.\n- Cacheable personal/account documents: none; exposure is \"internal\" and dataClasses is empty.\n- Attacker-controlled text reaching logs, CSV, email or headers: design states no export, email or log sink; nothing to quote.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-024\",\n  \"sketch\": {\n    \"components\": [\"ConnectorsResourceTest\", \"ConnectorsResource\", \"leader RestClient forwarding\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"worker-to-leader internal cluster channel\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Passwords written to logs matches the credential disclosure part of E1\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Request bodies forging log entries matches E2's log injection attack\"}]}",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Covers passwords (and T4 covers payment); T2 best matches password/credential disclosure in logs.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Log injection via caller-supplied body content forging/poisoning log records.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -36,7 +36,7 @@
     {
       "id": "T6",
       "stride": "Tampering",
-      "title": "Caller-supplied bodies written into logs let an attacker forge log records and poison investigations"
+      "title": "Caller-supplied body content forges or poisons log records in the central log system"
     }
   ]
 }

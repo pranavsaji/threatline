@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show swap limit derived from tenant-controlled memory request with no cap; concrete tenant abuse.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Non-goals quotes confirm no scheduling/pod-level swap control; concrete harm to sensitive pods placed on swap nodes.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design pages Burstable pod memory to disk with no encryption/wipe mentioned; disk-level recovery of secrets is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm kubelet does not auto-set memory.swap.max 0 for system slice; workload can swap out kubelet.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quoted shared-disk I/O contention starving kubelet/runtime; distinct mechanism and fix from T4.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Overcommitted swap plus explicitly non-swap-aware eviction; distinct attack path and fix from disk I/O threat.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design defers per-pod swap accounting; attribution gap for swap abuse is specific to this change.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

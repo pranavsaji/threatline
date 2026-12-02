@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[\n  {\n    \"id\":\"x1\",\n    \"valid\":true,\n    \"reason\":\"Design explicitly states server trusts client flag; direct bypass attack is specific and plausible.\"\n  },\n  {\n    \"id\":\"x2\",\n    \"valid\":false,\n    \"reason\":\"Duplicate of x1—same vulnerability (server trusts client input) described from receipt angle instead of flag.\"\n  },\n  {\n    \"id\":\"x3\",\n    \"valid\":false,\n    \"reason\":\"Assumes absence of authentication not stated; design scope is payment flow not full API security.\"\n  },\n  {\n    \"id\":\"x4\",\n    \"valid\":false,\n    \"reason\":\"Describes impact and consequences of x1, not a separate attack; lacks attacker action.\"\n  },\n  {\n    \"id\":\"x5\",\n    \"valid\":true,\n    \"reason\":\"One-way unlock without revocation logic enables buy-refund cycling; distinct temporal attack from c1's spatial reuse.\"\n  }\n]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1's core flaw: trusting client flag unlocks premium freely\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of same no-validation root cause already described in c1/x1\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New specific harm: unlocking premium on other users' accounts via missing auth binding\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: no revocation/audit trail for fraud or refunds, distinct from unlocking itself\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New attack: refund/lapse cycle exploiting lack of ongoing entitlement checks\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
     {
       "id": "x5",
       "stride": "Tampering",
-      "title": "Premium stays unlocked after refund or cancellation, enabling buy-and-refund cycles"
+      "title": "Premium stays unlocked after refund or lapsed purchase, enabling buy-and-refund cycles"
     }
   ]
 }

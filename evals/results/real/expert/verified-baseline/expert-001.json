@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has controllers acting on CRs with AWS provisioning credentials; confused-deputy attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states kubeconfig secrets managed in management cluster; unauthorized read grants workload cluster admin.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design covers node join via bootstrap controller and crossed node/VPC/internet boundaries; rogue node spoofing concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states userdata contains CA certificate; metadata/userdata disclosure yields CA material. Distinct from T5 tampering.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states userdata bash script fetched from Secrets Manager; write access yields root code on every node.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names local workstation bootstrap cluster provisioning management cluster; endpoint compromise attack is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names declarative destroy/scale and operator access to management cluster; destructive reconcile is distinct from T1 provisioning.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names self-managed management cluster lifecycle and destroy actions; missing attribution is specific to those actions.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

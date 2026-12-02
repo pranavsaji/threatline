@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Solr Admin UI Security panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was included in the `get-review-context` result above, so I did not call `submit-threat-model`. This work item is a purely cosmetic presentation change (\"It's a trivial change to bold that and make sure it's aligned to the left\") to an existing internal admin panel — it adds no new entry points, data flows, trust boundaries or client-supplied values, so there are no threats a reviewer would require a change for. If you re-run `get-review-context` and give me the token, I'll submit this as-is.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Solr Admin UI Security panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a presentation-only change: it bolds and left-aligns the Authz/Authc plugin class-name labels in the admin Security panel (\"It's a trivial change to bold that and make sure it's aligned to the left\"). There is no new data flow, no new endpoint, no authentication or authorization logic, no user input handling and no new data exposure — the class names shown were already rendered on the page before this change. I found no threat that a security reviewer would require a change for, so I am submitting an empty threat list rather than inventing generic risks.\n\nWant me to save this review to EVAL-022?",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Admin UI security panel\", \"Parameter title styling\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats to report. This work item is a purely cosmetic styling change — \"It's a trivial change to bold that and make sure it's aligned to the left and it looks better\" — affecting only font weight and alignment of parameter titles on an internal admin page. It adds no new endpoint, data flow, trust boundary, client-supplied value or privilege path, so there is nothing a security reviewer would require a change for.\n\nI could not save this review: `get-review-context` for EVAL-022 did not return a `submissionToken`, and I only ever submit with the token issued for the same work item. Re-run the review from the Threatline panel (or call `start-review`) to get a fresh token, and I will submit then.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

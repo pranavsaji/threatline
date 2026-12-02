@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-07",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Automatic memory writing of anything users say persists sensitive data; concrete disclosure risk in designed store.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states per-user memory store without retrieval scoping; cross-tenant leakage is a concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unbounded automatic memory writes fed into later prompts; concrete cost/latency degradation attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Memory written from user text and replayed into prompts enables persistent injection; core designed behaviour.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same poisoned-memory-as-instruction attack and harm as T4.\",\"duplicateOf\":\"T4\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names automatic memory writes driving answers; missing provenance blocks investigation and correction of specific memories.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

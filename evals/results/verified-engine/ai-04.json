@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-04",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design gives agent forwarding power on internet-sourced email; concrete exfiltration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct spoofed-sender attack exploiting agent trust in triage; supported by quotes.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same injected-email-to-forward-exfiltration attack and harm as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same prompt injection causing forwarding/leak as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct channel: confidential data leaked via summaries/drafted replies rather than forwarding.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Different harm: attacker-controlled draft content sent to recipients, trust exploitation.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names agent drafting replies on team's behalf; missing attribution record is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states inbox reachable by anyone on internet; flooding exhausts processing of each email.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

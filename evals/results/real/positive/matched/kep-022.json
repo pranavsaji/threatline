@@ -1,0 +1,42 @@
+{
+  "caseId": "kep-022",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both address secrets/credentials in emptyDir env file lacking Secret-object protections, including no rotation.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Symlink or relative path in the emptyDir makes root kubelet read files it should not"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Unbounded env file lets a pod exhaust kubelet memory or block node startup"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Vendor licence keys and one-time tokens become long-lived process environment"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Anything that can write the env file controls the main container's environment"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Rotated or revoked secrets keep being used because env vars are never refreshed"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Env values created on the node after admission escape cluster policy review"
+    }
+  ]
+}

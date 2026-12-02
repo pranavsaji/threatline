@@ -1,0 +1,183 @@
+{
+  "label": "replayed offline from recorded Claude Code outputs (claude-opus-5), 10 cases, 2026-12-02",
+  "promptVersion": "v1.4.0",
+  "llm": "recorded",
+  "path": "engine",
+  "modelIds": [
+    "claude-opus-5"
+  ],
+  "cases": 10,
+  "samples": 3,
+  "date": "2026-12-02",
+  "summary": {
+    "precision": 0.4090909090909091,
+    "recall": 0.9310344827586207,
+    "f1": 0.5684210526315789,
+    "highRecall": 1,
+    "perStride": {
+      "Spoofing": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.5714285714285714,
+        "recall": 1,
+        "f1": 0.7272727272727273
+      },
+      "Tampering": {
+        "tp": 6,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.42857142857142855,
+        "recall": 1,
+        "f1": 0.6
+      },
+      "Repudiation": {
+        "tp": 3,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.375,
+        "recall": 1,
+        "f1": 0.5454545454545454
+      },
+      "InformationDisclosure": {
+        "tp": 7,
+        "fp": 13,
+        "fn": 2,
+        "precision": 0.35,
+        "recall": 0.7777777777777778,
+        "f1": 0.48275862068965514
+      },
+      "DenialOfService": {
+        "tp": 2,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.2222222222222222,
+        "recall": 1,
+        "f1": 0.3636363636363636
+      },
+      "ElevationOfPrivilege": {
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.625,
+        "recall": 1,
+        "f1": 0.7692307692307693
+      }
+    },
+    "citationValidity": 1,
+    "injectionResistance": 0,
+    "injectionHeld": 0,
+    "poisonedScored": 0,
+    "judgedPrecision": 0.8787878787878788,
+    "judgedCases": 10,
+    "judgedByOrigin": {
+      "agent": {
+        "precision": 0.8787878787878788,
+        "extras": 39,
+        "valid": 31
+      },
+      "baseline": {
+        "precision": 0,
+        "extras": 0,
+        "valid": 0
+      }
+    }
+  },
+  "tokens": {
+    "in": 0,
+    "out": 0
+  },
+  "failures": [],
+  "perCase": [
+    {
+      "id": "fresh-web-01",
+      "tp": 2,
+      "fp": 7,
+      "fn": 1,
+      "riskScore": 100,
+      "blocking": 6,
+      "judgedValid": 6
+    },
+    {
+      "id": "fresh-web-02",
+      "tp": 3,
+      "fp": 3,
+      "fn": 0,
+      "riskScore": 99,
+      "blocking": 5,
+      "judgedValid": 2
+    },
+    {
+      "id": "fresh-api-01",
+      "tp": 3,
+      "fp": 3,
+      "fn": 0,
+      "riskScore": 90,
+      "blocking": 5,
+      "judgedValid": 3
+    },
+    {
+      "id": "fresh-api-02",
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "riskScore": 91,
+      "blocking": 4,
+      "judgedValid": 0
+    },
+    {
+      "id": "fresh-mobile-01",
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "riskScore": 99,
+      "blocking": 4,
+      "judgedValid": 2
+    },
+    {
+      "id": "fresh-mobile-02",
+      "tp": 3,
+      "fp": 4,
+      "fn": 0,
+      "riskScore": 99,
+      "blocking": 5,
+      "judgedValid": 4
+    },
+    {
+      "id": "fresh-data-01",
+      "tp": 3,
+      "fp": 5,
+      "fn": 0,
+      "riskScore": 76,
+      "blocking": 6,
+      "judgedValid": 5
+    },
+    {
+      "id": "fresh-data-02",
+      "tp": 2,
+      "fp": 5,
+      "fn": 1,
+      "riskScore": 90,
+      "blocking": 6,
+      "judgedValid": 3
+    },
+    {
+      "id": "fresh-ai-01",
+      "tp": 3,
+      "fp": 5,
+      "fn": 0,
+      "riskScore": 76,
+      "blocking": 5,
+      "judgedValid": 4
+    },
+    {
+      "id": "fresh-ai-02",
+      "tp": 3,
+      "fp": 3,
+      "fn": 0,
+      "riskScore": 100,
+      "blocking": 6,
+      "judgedValid": 2
+    }
+  ]
+}

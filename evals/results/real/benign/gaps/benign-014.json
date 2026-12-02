@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-014",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change only \"Rename all ElasticSearch to Elasticsearch (without camel case)\", a spelling correction in text with no user-facing API affected (\"I don't believe there are any user-facing APIs with incorrect capitalization\").\n\nAutomated abuse of a reachable entry point: design names no sign-in, form, page or API — nothing to abuse; not applicable.\nStaff/admin screens showing user-supplied content: none in design, only \"user documentation\"; not applicable.\nUnlogged destructive/privileged actions: no delete, moderate, refund, approve or role change described; not applicable.\nCacheable personal/financial documents: no documents or pages described, dataClasses empty; not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: no such flow described; not applicable.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-014\",\n  \"sketch\": {\n    \"components\": [\"documentation\", \"codebase identifiers\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

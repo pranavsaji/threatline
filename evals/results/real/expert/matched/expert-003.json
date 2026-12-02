@@ -1,0 +1,52 @@
+{
+  "caseId": "expert-003",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers PSK exposure via container env vars specifically.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Shared PSK allows impersonation/key misuse across all clients, matching spoofing via shared key.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses admins modifying models they don't own via missing fga store scoping.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat discusses playground being reachable without authorization.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers Helm chart running containers with elevated privilege.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers mutable tag pinning of third-party image.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"T2 is about shared PSK impersonation, not brute force of fixed tokens; no exact match.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers fingerprinting via playground/API shape.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat covers PII stored in tuples disclosure.\"},{\"expected\":\"E10\",\"reported\":\"T7\",\"reason\":\"Audit log/changelog lacking actor identity enabling unattributed, unnoticed operations matches repudiation threat.\"},{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Expensive graph queries causing DoS matches general DDoS impact on authorization server dependency.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers tuple ordering/id collision crypto evaluation issues.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers AES-GCM key derivation side-channel vulnerability.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Authentication can be turned off, letting anyone who can reach the server rewrite all authorization data"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "A single shared pre-shared key gives every client the same identity"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "In-memory store is the default, so all authorization data is lost on restart"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "OIDC tokens accepted without pinning issuer, audience and signing keys"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Expensive graph queries can exhaust the authorization service that every application depends on"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Query APIs let a client enumerate the whole relationship graph, including other users' access"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Permission grants and deletions cannot be attributed to the client or operator that made them"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Store delete API lets any accepted client destroy the authorization data every application depends on"
+    }
+  ]
+}

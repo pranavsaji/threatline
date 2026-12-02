@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-005\",\n  \"sketch\": {\n    \"components\": [\"job-status.component\", \"application-status.component\", \"Cancel Job/Application action\", \"Confirmation dialog\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-005\",\n  \"sketch\": {\n    \"components\": [\"job-status.component\", \"application-status.component\", \"Web dashboard UI\", \"Cancel confirmation dialog\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a presentation-only change: the Cancel action on the Job and Application detail pages is restyled from a 24px text link into an `nz-button nzDanger nzSize=\"small\"` with a hover fill. The design states \"Keep behaviour unchanged — confirmation dialog and cancel logic untouched\", and the acceptance criteria confirm the dialog and cancellation still work. No new endpoints, data flows, trust boundaries, client-supplied values, authorization decisions or data classes are introduced, so there is no threat here that would justify requiring a design change. (No submissionToken was available in the context provided, so the JSON is output rather than submitted.)",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-005\",\n  \"sketch\": {\n    \"components\": [\"job-status.component\", \"application-status.component\", \"Web dashboard (Angular/ng-zorro)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a presentation-only change: the Cancel action on the Job and Application detail pages is re-rendered as an `nz-button nzDanger nzSize=\"small\"` with a hover transition, and the design explicitly states \"Keep behaviour unchanged — confirmation dialog and cancel logic untouched.\" No new endpoints, data flows, trust boundaries, client-supplied values, authentication paths or third-party services are introduced, and no sensitive data classes are involved. There are no threats a security reviewer would require a change for, so the threat list is empty.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

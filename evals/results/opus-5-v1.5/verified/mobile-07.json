@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states app accepts any TLS cert when flag set; concrete MITM impersonation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacks the bundled config file itself via repackaging; distinct from network MITM.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Response tampering by MITM is a distinct harm from credential theft/impersonation.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same MITM on same TLS bypass harvesting session tokens/credentials as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Insider/pipeline setting flag in release config is a different actor and attack path.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states app accepts any TLS cert when flag set, flag bundled in release; concrete MITM attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: tampering with bundled config/repackaging to enable bypass, not network interception.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct harm: integrity of responses rewritten by fake backend, not just credential capture.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same network MITM on same channel capturing credentials/tokens as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Device-side flag leaves backend unable to identify affected installs; tied to design's bundled flag.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-020",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cgroupOptions to SecurityContext with no admission/RBAC gate; concrete tenant privilege escalation.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design permits unbounded sub-cgroup creation; kernel memory exhaustion DoS on node is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design lists nsdelegate only as caveat; writable mount escaping pod subtree is a distinct attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Writable own-subtree limit files allow rewriting cpu.max/memory.max to exceed allocation; distinct from sub-cgroup flooding.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states runtime support and cgroup v2 requirements plus backward compatibility; version-skew silent ignore is grounded.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's pod-level cgroup and KubeVirt story support sibling-container tampering; different victim and fix than T4.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: writing lifecycle control files (freeze, cgroup.procs) to evade eviction/deletion; grounded in writable subtree.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Read access to mounted cgroupfs enabling enumeration of co-located pods' metrics is a distinct disclosure harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

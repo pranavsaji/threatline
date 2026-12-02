@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": false,\n      \"reason\": \"Duplicate of c1; operating as owner includes elevated permissions, same unrestricted access flaw.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": false,\n      \"reason\": \"Duplicate of c1; full account takeover already includes tampering capability.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Session persistence beyond support interaction is distinct temporal flaw not covered by c1-c3.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": false,\n      \"reason\": \"Duplicate of c1; compromised account exploits same flaw (no per-case authorization), different attacker only.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: impersonation session inherits higher privileges, distinct from c1's account takeover.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1/c2 harm: full account control/takeover already counted via admin console access.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New specific flaw: unbounded, unrevocable session lifetime not covered by c1-c3.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New attacker type: external account compromise, not covered by insider-focused c1-c3.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -26,7 +26,7 @@
     {
       "id": "x4",
       "stride": "Spoofing",
-      "title": "One compromised support account becomes a generator of customer sessions, with no step-up check"
+      "title": "One compromised support account becomes an unlimited customer-session generator"
     }
   ]
 }

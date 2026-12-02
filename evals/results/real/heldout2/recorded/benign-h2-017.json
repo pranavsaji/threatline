@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h2-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2017\",\n  \"sketch\": {\n    \"components\": [\"Core streaming documentation\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Slack (reference thread)\", \"OpenAI (AI-agent authoring assistance)\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2017\",\n  \"sketch\": {\n    \"components\": [\"Core streaming documentation\", \"Streaming guidance for astream_events / stream / astream\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Slack (reference thread)\", \"OpenAI (AI-agent authoring assistance)\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true,\n    \"threats\": []\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2017\",\n  \"sketch\": {\n    \"components\": [\"Core streaming docs\", \"stream() / astream() guidance\", \"astream_events v2/v3 guidance\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Slack (reference thread)\", \"OpenAI (authoring agent)\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

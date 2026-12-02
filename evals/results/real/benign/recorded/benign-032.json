@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-032",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-032\",\n  \"sketch\": {\n    \"components\": [\"Message list UI\", \"Sort drop-down menu\", \"Sort indicator (dot)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-032\",\n  \"sketch\": {\n    \"components\": [\"Message list sort drop-down (mobile client)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was provided in the context I was given, so I could not call `submit-threat-model`. The JSON above is the model.\n\nThis change is a client-side visual affordance only — \"Sort by list has a simple dot indicator prior to the selected item to denote it is the option currently sorting the message list\" — with no new data, no new endpoint, no auth or trust boundary change, and no personal or sensitive data in scope. I found no threat that would justify requiring a design change, so I did not invent any.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-032\",\n  \"sketch\": {\n    \"components\": [\"Message list sort drop-down\", \"Mobile message list UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

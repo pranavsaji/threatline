@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-023",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"Settings screen\", \"Main player\", \"Caption size preference\"],\n    \"dataStores\": [\"Local app preferences\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"Settings screen (caption size preference)\", \"Main player\", \"Caption renderer\"],\n    \"dataStores\": [\"Local app preferences\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"Caption size setting (app settings UI)\", \"Main video player\", \"Player restart logic\"],\n    \"dataStores\": [\"Local app preferences (caption size setting)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was present in the `get-review-context` result above, so I did not call `submit-threat-model`; the JSON object is output instead.\n\nThis change is a local, user-facing UI bugfix — \"The caption size setting now correctly applies to the main player\" — affecting only a device-local rendering preference. There is no authentication, no network trust boundary, no client-supplied value the server trusts, no personal or payment data, no file upload, no internal channel writes, and no LLM or agent features. I found no threat a security reviewer would require a change for; the only noted gap (\"additional test are probably needed to ensure it works correctly on all devices\") is a quality/compatibility concern, not a security one.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Protocol inherently sends arguments to third-party servers; data disclosure even without malicious code execution.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": false,\n      \"reason\": \"Duplicate of c1; both describe malicious code execution, installation phase not materially distinct from runtime.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Prompt injection via tool descriptions; different mechanism from code execution or data exfiltration threats.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Resource exhaustion through installation spam; different harm (DoS) from confidentiality/integrity threats in c1/c2.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": false,\n      \"reason\": \"Assumes no audit trail; design says 'without deploy' but doesn't state no logging of installs.\"\n    },\n    {\n      \"id\": \"x6\",\n      \"valid\": true,\n      \"reason\": \"Supply chain update attack; server becomes malicious after trust, distinct from initially malicious install.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: data exfiltration via tool I/O, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1: malicious tool code running with agent's privileges.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct attack: prompt injection via tool metadata without invocation, new mechanism.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct DoS harm via runtime install loop, not covered elsewhere.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct harm: lack of attribution/audit trail, new concern.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct attack: post-install version substitution bypassing original install decision.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -36,7 +36,7 @@
     {
       "id": "x6",
       "stride": "Tampering",
-      "title": "Rug pull: a server that was fine before serves malicious code on the next runtime install"
+      "title": "Silent version substitution (rug pull) of an MCP server already in use by the agent"
     }
   ]
 }

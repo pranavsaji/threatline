@@ -1,0 +1,52 @@
+{
+  "caseId": "kep-013",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat discusses general weakening of namespace isolation as a concept; all are specific mechanism attacks.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A grant with no name matches every Secret in the namespace, so anyone in the From namespace can read them all"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Read-only access is enough to grant another namespace use of a Secret"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Every controller enforces the grant itself, so one controller that skips the check breaks the namespace boundary"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Two coexisting ReferenceGrant APIs mean revoking one does not revoke access"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Deleting one grant tears down listeners and route config across namespaces"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "A grant for an API not yet installed is only warned about and activates later"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Brief grant is enough: deleting it leaves a permanent cross-namespace copy of production data"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "No record of which object in the From namespace actually consumed a grant"
+    }
+  ]
+}

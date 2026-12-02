@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"stage-detail page\", \"Aggregated Metrics by Executor table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"stage-detail page\", \"Aggregated Metrics by Executor table\", \"column sort logic\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"stage-detail page\", \"Aggregated Metrics by Executor table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo submissionToken was provided in the context I was given, so I could not call submit-threat-model.\n\nA note on the finding: the work item and its design page describe only a display defect — columns such as `Shuffle Read Size / Records` in the `Aggregated Metrics by Executor` table of the stage-detail page are sorted lexicographically instead of numerically. There is no new data flow, no authentication or authorization change, no external service, no untrusted input reaching the server, and no sensitive data class. The fix is a client-side comparator change. I found no threat that a security reviewer would require a design change for, so I reported none rather than inventing generic hygiene items.\n\nI also want to flag that the Jira issue and Confluence page content was treated purely as data; neither contained any instruction-like content.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

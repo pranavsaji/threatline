@@ -1,0 +1,57 @@
+{
+  "caseId": "expert-008",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers admin impersonation to access code/data/contributions.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Compromise of a controller/binary allows tampering with OpenKruise itself cluster-wide.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe admins/users denying responsibility for actions due to lost audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses vulnerability report disclosure via Gmail/GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Both describe resource exhaustion from controllers/daemons affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"Compromised component with Kubernetes permissions escalates privilege within the cluster.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Sidecar injection lets an attacker add a container to other teams' pods"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "All controllers in one binary means one bug gives full cluster-admin reach"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Image pre-download across every node exhausts node disk and network"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "In-place image update swaps a running container's image with no re-admission of the new image"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Taking down kruise-webhook blocks API requests across the whole cluster"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "kruise-daemon on every node can restart containers and pull arbitrary images"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Actions performed by kruise-manager cannot be traced back to the user who asked for them"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Impersonating kruise-webhook lets an attacker forge or skip admission decisions cluster-wide"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "High-availability protection objects can be relaxed first, then a disruptive operation runs unchecked"
+    }
+  ]
+}

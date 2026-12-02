@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-024",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: security — the change alters how agent output is held and parsed: \"Runnable streams now buffer leading `AIMessageChunk`s and merge them in one `first + rest` addition when the total is read\", affecting memory use and when tool call arguments are parsed.\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or scrapable API in this design; the only reachable surface is `chain.stream(...)` resource use, already covered by listed threats 1 and 3.\nStaff/admin screens showing user-supplied content: not present — design only covers `_transform_stream_with_config`, `transform`/`atransform`, `RunnableLambda`; no UI.\nPrivileged actions without a record: not present — no delete/refund/approve/role action; the silent fallback accountability angle (\"If the single addition raises `TypeError`, the chunks are added one at a time as before\") is a consequence of listed threat 4, not a separate attack.\nCacheable personal/account pages: not present — no HTTP responses or documents in the design.\nAttacker-controlled text reaching logs/CSV/emails/other interpreters: design mentions only \"stream tracing (`_transform_stream_with_config`, used by every runnable)\" with no log/export sink stated; nothing to report without inventing build details.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2024\",\n  \"sketch\": {\n    \"components\": [\"Runnable stream tracing\", \"default transform/atransform\", \"RunnableLambda\", \"AIMessageChunk accumulator\", \"BaseChatModel.stream\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"model output into runnable accumulation\", \"external contributor code into core library\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

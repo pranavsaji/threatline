@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds server/realm hostname to connection failure log; threat concretely attacks that new log content via log readers.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

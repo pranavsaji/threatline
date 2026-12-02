@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms cached auth with no expiry/repull non-goal; concrete revoked-credential abuse.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states no-auth pulls permanently exempt; distinct poisoning attack from T1.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Default NeverVerifyPreloadedImages quoted; concrete cross-tenant access to preloaded private images.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design persists authentication information on disk; concrete credential harvesting from node.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design flags registry in critical path; concrete tenant-driven startup DoS.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Wildcard allowlist granularity quoted; concrete over-broad exemption enabling unverified private image use.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Files in kubelet directory quoted; tampering to forge records is distinct from reading them.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names credential records and skip paths; missing audit of grant decisions is specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

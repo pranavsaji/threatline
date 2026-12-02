@@ -17,7 +17,7 @@ test('Journey A: review lands, requirements verified with evidence, Done allowed
 
   await openPanel(page, USERS.dev);
   await expect(page.getByText('Blocks Done and merge')).toBeVisible();
-  await expect(page.getByText('3 open security requirements at High or above.')).toBeVisible();
+  await expect(page.getByTestId('threatline-headline')).toHaveText('3 security requirements stand between this work item and Done:');
 
   // Seen before: the past incident on the same component, under the threat it repeats and in the headline.
   await expect(page.getByTestId('threatline-happened-before')).toHaveText('This happened before: PAY-3 — Forged refund webhook paid out to an attacker.');

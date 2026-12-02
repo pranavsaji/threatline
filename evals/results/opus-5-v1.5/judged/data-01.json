@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Design explicitly copies email, phone, purchase history wholesale; threat addresses this specific feature choice\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": false,\n      \"reason\": \"Introduces platform staff, job host, credential storage—implementation components design does not mention\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": false,\n      \"reason\": \"Design states analysts have read access only; threat assumes write path and analyst write capability not in design\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": false,\n      \"reason\": \"Assumes accumulation and indefinite retention; design states nightly copy but not whether it replaces or accumulates\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": false,\n      \"reason\": \"Assumes no replica, full scan, peak-hour triggering—multiple implementation details design does not specify\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: lack of minimisation/masking widens blast radius via other access paths.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific new threat: standing export credentials enable bypass of nightly window controls.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New threat: unauthenticated writes allow tampering with warehouse data, unaddressed elsewhere.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: indefinite retention defeats production deletion, distinct from access/logging issues.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: nightly full-table read risk of degrading production, not previously covered.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
     {
       "id": "x5",
       "stride": "DenialOfService",
-      "title": "Nightly full copy of the production customers table can starve customer-facing traffic"
+      "title": "Nightly whole-table read of production customers can degrade the production database"
     }
   ]
 }

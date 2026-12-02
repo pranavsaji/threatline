@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": false,\n      \"reason\": \"Server-side payment validation is separate component, not specific to deep link feature.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Physical access or malicious app attacks enabled by no re-authentication requirement.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": false,\n      \"reason\": \"Assumes internet-facing HTTP endpoint not mentioned in design; generic DDoS prevention advice.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Website can repeatedly trigger deep link, forcing app to foreground, making unusable.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Specific to deep link fraud risks; not generic logging advice.\"\n    },\n    {\n      \"id\": \"x6\",\n      \"valid\": true,\n      \"reason\": \"Overlay attack distinct from social engineering in c1 or scheme hijacking.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: backend trust of client-supplied values, distinct from UI deception in c1.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New attack: missing re-auth/step-up before payment, distinct from phishing/spoofing in c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New DoS harm from repeated link triggering, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New repudiation/logging gap distinct from theft itself in c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New disclosure via URL persistence in history, distinct from prior threats.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -21,22 +21,17 @@
     {
       "id": "x3",
       "stride": "DenialOfService",
-      "title": "Unauthenticated endpoint abused for resource exhaustion"
-    },
-    {
-      "id": "x4",
-      "stride": "DenialOfService",
       "title": "A website can repeatedly force the payment screen open and make the app unusable"
     },
     {
-      "id": "x5",
+      "id": "x4",
       "stride": "Repudiation",
       "title": "No record of where the payment request came from, so disputes cannot be resolved"
     },
     {
-      "id": "x6",
-      "stride": "Tampering",
-      "title": "Overlay or tapjacking turns the pre-filled confirmation into an invisible approval tap"
+      "id": "x5",
+      "stride": "InformationDisclosure",
+      "title": "Payee and amount sit in a URL that persists in browser and device history"
     }
   ]
 }

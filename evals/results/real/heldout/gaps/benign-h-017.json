@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change only \"Fix performance regression of BinaryUtils#isBinaryArray after IGNITE-29158\" by restoring the cheaper class check in a hot path, which alters the speed of work the engine already did, not any entry point, permission, data or secret.\n\nAutomated abuse of a reachable endpoint: design mentions only \"Calcite SQL queries\" throughput internally; the cost-amplification angle is already covered by listed threat 1.\nPrivileged screens showing user-supplied content: not present in design.\nUnlogged delete/moderate/refund/role/money actions: not present in design.\nCacheable personal or account pages: not present in design.\nAttacker-controlled text into logs, CSV, emails, headers: not present in design — only \"plain {{Integer}}/{{String}} objects\" passed through a type check.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-017\",\n  \"sketch\": {\n    \"components\": [\"BinaryUtils#isBinaryArray\", \"CacheObjectUtils#unwrapBinary\", \"Calcite SQL engine\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

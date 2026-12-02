@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-016",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers upgraded connection being redirected to other API endpoints.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Cross-site WebSocket hijacking of exec through a browser"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Terminal sessions and forwarded traffic are exposed to intermediate WebSocket gateways"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Unbounded port-forward subrequests exhaust API Server goroutines and memory"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Exec session keeps running after the user's permissions are revoked"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Stream-identifier byte from the client is trusted when demultiplexing into the upstream SPDY connection"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Fallback retry can execute the same command twice"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Forced protocol downgrade back to deprecated SPDY via the FallbackExecutor"
+    }
+  ]
+}

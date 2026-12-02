@@ -1,0 +1,52 @@
+{
+  "caseId": "kep-001",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Privileged user edits policy to level None, erasing audit trail of malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Policy/backend config (unthrottled, high QPS) used to DoS audit endpoint/apiserver.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Webhook config redirected to attacker URL to hide/exfiltrate actions.\"},{\"expected\":\"E4\",\"reported\":\"T5\",\"reason\":\"Audit policy creator effectively gets full cluster data including secrets via backend.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Unauthenticated webhook receiver allows forged/posted events by anyone.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Audit events redirected to an attacker-controlled webhook URL"
+    },
+    {
+      "id": "T2",
+      "stride": "Repudiation",
+      "title": "Dynamic config can silence or downgrade cluster-wide auditing, erasing the attacker's trail"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Unthrottled or many dynamic backends exhaust the apiserver"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "Audit events can be lost when no policy resolves or the informer is stale"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Moving policy enforcement into each backend makes over-sharing of event data fail open"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacker-supplied webhook URL turns the apiserver into an SSRF proxy into the control-plane network"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "No client authentication to the audit receiver lets anyone post forged audit events, and an attacker-supplied CA bundle…"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Duplicated aggregated-server audit events with no stable dedup key make the audit trail ambiguous for detection tooling"
+    }
+  ]
+}

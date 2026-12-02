@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Design specifies 10-second updates and live polling. DoS from surge or replay follows. Specific harm stated.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"No end condition stated in design. Customer tracking post-delivery follows from that omission. Specific scenario.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": false,\n      \"reason\": \"Introduces components (CDN, proxy, shared devices) and users (later device users) not mentioned in design.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific DoS from write/read scaling and replay storms, not a duplicate.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct harm: post-delivery tracking to home address, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate of c1, which already covers phone number disclosure via the endpoint.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -21,7 +21,7 @@
     {
       "id": "x3",
       "stride": "InformationDisclosure",
-      "title": "Driver location and phone number cached by browsers, shared proxies or CDNs"
+      "title": "Driver phone number returned to customers who only need a map pin"
     }
   ]
 }

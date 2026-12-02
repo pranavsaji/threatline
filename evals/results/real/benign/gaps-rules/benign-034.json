@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-034",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse (brute force, email/SMS flooding, mass sign-up, scraping): design has no sign-in, form or API — only \"Tap the bottom-right button labeled *Schlaues Mischen* (smart shuffle)\" in a local app UI; signals say `\"auth\":false`, `\"exposure\":\"internal\"`. Not present.\n- Staff/admin/moderator screens showing user-supplied content: no such screen; the only screens named are \"Go to the *Warteschlange* (queue) tab\" and the sort menu. Not present.\n- Privileged actions without a record (delete, moderate, refund, approve, role change, money movement): none in design; signals say `\"paymentFlow\":false`. Not present.\n- Personal/financial/account documents cacheable by browsers, proxies or CDNs: no documents or pages served; `\"dataClasses\":[]`. Not present.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers or another system: the only text is a fixed localized label, \"the text ‘Schlaues Mischen’ with the triangle does not fit in the button\"; \"Crash logs _No response_\". Not present.\n\nThe design describes a client-side display defect — \"The triangle is instead cut off\" so \"It is now impossible to know how the queue is being sorted\" — with no entry point reachable by another party, no data class, and no trust boundary. No security threat is supportable from the text as written, and inventing one would require assuming implementation details the design does not state.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-034\",\n  \"sketch\": {\n    \"components\": [\"AntennaPod Android app\", \"Queue tab\", \"Sort dialog\", \"Sort direction indicator\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

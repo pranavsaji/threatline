@@ -85,6 +85,32 @@ const reviewing: PanelDto = withReview(
 
 export const FIXTURES: Record<string, PanelDto> = {
   ready: base,
+  // A change with no security impact (core/impact.ts): the threats are listed for information and the gate passes.
+  advisory: {
+    ...base,
+    roles: ['viewer', 'developer', 'champion'],
+    verdict: { ...base.verdict!, state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [] },
+    requirements: [],
+    // Only accepted, non-Critical AI threats become advisory (core/impact.ts).
+    threats: THREATS.filter((t) => t.origin === 'agent' && t.state === 'accepted' && t.severity !== 'Critical').map((t) => ({ ...t, advisory: { reason: 'No security impact found in this change: "rename the Password field label" only changes on-screen text.' } })),
+    threatsTotal: 2,
+  },
+  // A threat the verifier called a repeat of thr_1: folded under it, one click merges it (panel/fold-repeats.ts).
+  repeats: {
+    ...base,
+    roles: ['viewer', 'developer', 'champion'],
+    threats: [
+      ...THREATS,
+      threat(5, {
+        title: 'Sign-in links stay valid indefinitely',
+        plainLanguage: 'A sign-in link found in an old email still works.',
+        state: 'needs_human',
+        votes: 2,
+        verification: { keep: false, reason: 'Repeats “Magic links never expire”: same reuse of a non-expiring link.', duplicateOf: 'thr_1' },
+      }),
+    ],
+    threatsTotal: THREATS.length + 1,
+  },
   not_reviewed: { ...base, review: null, verdict: { ...base.verdict!, reasons: [{ code: 'no_review', message: 'Threatline has not reviewed this work item yet.' }] }, threats: [], threatsTotal: 0, discarded: [], facts: [], requirements: [], history: [], samples: { received: 0, expected: 0 } },
   reviewing,
   in_progress: withReview({ status: 'awaiting_agent', samplesReceived: 1, riskScore: 40 }, { samples: { received: 1, expected: 3 }, verdict: { ...base.verdict!, reasons: [{ code: 'agent_missing', message: 'Review in progress (1 of 3 agent runs received).' }] } }),

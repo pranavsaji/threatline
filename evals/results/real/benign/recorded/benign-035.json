@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-035",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-035\",\n  \"sketch\": {\n    \"components\": [\"Stats block tabs (mobile UI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-035\",\n  \"sketch\": {\n    \"components\": [\"Stats block UI\", \"Block tabs component\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-035\",\n  \"sketch\": {\n    \"components\": [\"Stats block tabs (mobile UI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: this work item is a purely visual change — \"Modify tab alignment within stats block to a left alignment\" — with no data, auth, trust boundary or external service involved, so there are no threats a security reviewer would require a change for. I could not submit the model because `get-review-context` did not return a `submissionToken` for EVAL-035; re-run it to get a token if you want this saved.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

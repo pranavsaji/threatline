@@ -167,6 +167,16 @@ describe('cleanText and safeUrl', () => {
     expect(severityFromDescription(42)).toBe('UNKNOWN');
   });
 
+  it('without a severity word, a CVSS base score is rated on the CVSS v3 scale; a bare vector is not', () => {
+    expect(severityFromDescription('CVSS 3.1 score: 9.8')).toBe('CRITICAL');
+    expect(severityFromDescription('Base score — CVSS: 7.5')).toBe('HIGH');
+    expect(severityFromDescription('CVSS v3 base score **5.3**')).toBe('MEDIUM');
+    expect(severityFromDescription('cvss 2.1')).toBe('LOW');
+    expect(severityFromDescription('CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H')).toBe('UNKNOWN');
+    expect(severityFromDescription('CVSS score 12')).toBe('UNKNOWN');
+    expect(severityFromDescription('Severity: Low. CVSS 9.8')).toBe('LOW');
+  });
+
   it('toVulnerability ignores rows without hydrated vulnerability data', () => {
     expect(toVulnerability({})).toBeNull();
     expect(toVulnerability({ columns: [{ value: { data: null } }] })).toBeNull();

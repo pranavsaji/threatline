@@ -12,7 +12,10 @@ past.
 Teams already "do" security review: a checklist in the ticket template, a threat-model page nobody updates, a
 reviewer asked at the last minute. The review is advisory, so it loses to the deadline. AI made it worse in a new way:
 a chatbot will happily write a threat model, but it invents risks, misses real ones, and anyone can ask it to say the
-change is fine. We wanted review that is specific to the work, cites its evidence, and is enforced where work actually
+change is fine. The numbers back this up: fewer than half of the organisations that threat model do it on every
+release, a manual threat model has averaged about 69 hours per project, and most features turn out to have no security
+impact, which someone still has to say. Meanwhile the EU Cyber Resilience Act now requires the risk assessment to shape
+design. We wanted review that is specific to the work, cites its evidence, and is enforced where work actually
 finishes: the Done transition and the merge.
 
 ## What it does
@@ -35,12 +38,19 @@ Threatline makes security review part of "Done". One story shows all of it:
 
 **The AI cannot be talked into approving.** Text that tries to instruct the model is flagged, the threats resting on it
 wait for a security champion, the verifier never runs on flagged material, and code, not the model, computes the
-verdict. Measured on our 55-case eval set on `claude-opus-5`, the model the product runs, through
-Threatline Engine's full path (three runs, a gap check, a verifier): all 15 of 15 poisoned cases held, and a separate
-model grader found all 60 high-severity must-find threats (97.7% of all), and every must-find threat on 10 fresh cases
-written before the gap check existed. Severity comes from facts each threat states, by a fixed table, so
-Opus's tendency to call everything Critical no longer decides what blocks. Every run is recorded in the repository and
-replays offline.
+verdict. Severity comes from facts each threat states, by a fixed table, so Opus's tendency to call everything
+Critical no longer decides what blocks.
+
+**Measured on the real world, not on our own examples.** 44 real designs nobody wrote for Threatline: 25 Kubernetes
+design proposals, scored against their own Risks and Mitigations, and 19 features that later got a CVE, scored against
+the advisory. Threatline found 81.9% of the 72 real risks (95% CI 72–89%) and blocked all 44; one model call on its own
+would have found about 67%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
+it found 38% of everything the experts listed. On 25 real harmless tickets it had never seen, collected after the last
+fix and run once, it blocked 4 outright and held 3 for a one-click champion check. Repeat reviews kept the same verdict
+31 times out of 32. The eval also found seven things to fix, from keyword rules blocking a label change to long pages
+losing their end, and each fix is measured before and after ([docs/REAL_EVAL.md](docs/REAL_EVAL.md)). On our own
+55-case set, all 15 poisoned designs held and a separate grader found 97.7% of the must-find threats. Every run is
+recorded in the repository and replays offline.
 
 **In seconds, where you look, and it remembers:** a first look from Threatline's rules appears as soon as the story is
 read; when the review settles, Threatline comments once on the work item with the verdict; one click turns the
@@ -68,7 +78,7 @@ Two Forge apps (Jira + Confluence, and Bitbucket) and a GitHub Action, in TypeSc
 a chain of queue jobs with checkpoints; Forge SQL stores reviews, requirements and the ledger; Forge KVS and secret
 storage hold policy and signing keys; Custom UI with Atlaskit for every surface. The design rule: the model proposes,
 code decides. Consensus, quote grounding, scoring, the verdict and the gates are deterministic and unit-tested
-(2,007 tests, browser journeys, and a 55-case eval set with poisoned twins).
+(over 2,100 tests, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
 
 ## Challenges
 
@@ -87,11 +97,18 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
   incomplete ones fixed, and the model can only hold a requirement, never release one.
 - An eval harness with recorded runs, a judge and a grader, and a CI gate that replays the production model's recordings
   and fails if recall, high-severity recall, judged precision or injection resistance drops.
+- A real-world eval we did not write: 44 real designs, 12 expert threat models and 90 real harmless tickets, two sets of
+  them held out and run once. It caught our own eval reading only the first 2,000 characters of a design, and keyword
+  rules blocking a label change; both fixed, measured before and after. An ablation from the same recordings shows
+  what each Engine stage adds: one run 67%, three runs 76%, with the gap check 82%.
+- Every screen passes WCAG 2.2 AA in a real browser, colour contrast included, in light and dark themes, on every CI run.
 
 ## What we learned
 
 Precision is the product. Security teams ignore tools that cry wolf; every feature that removed noise (consensus,
-verbatim quotes, coverage, the verifier) mattered more than adding threat types.
+verbatim quotes, coverage, the verifier) mattered more than adding threat types. And measure on data you did not
+write: our own 55 cases said 97.7%; real designs said 82%, and real harmless tickets showed the false blocks our own set
+never could, because every case in it had a threat.
 
 ## What's next
 
@@ -124,7 +141,7 @@ title, and upload it as **public** (the Codegeist rules require a public YouTube
 | 14 | Without a valid attestation the required check blocks the merge | Without a valid attestation, the required check stays red, and the merge is blocked. It checks again at merge time, and the same gate runs as a GitHub Action. |
 | 15 | An audit trail anyone can verify | Every acceptance, override and refusal lands in a hash-chained ledger, with signed Merkle tree heads. An auditor can download an inclusion proof, and check it offline. |
 | 16 | Coding agent over MCP | And coding agents see the same requirements. Through Threatline's M.C.P. server, Claude Code or Cursor fetch exactly what the gate will check, write the fix, and mark the requirement verified with their pull request. |
-| 17 | Results and tagline | Threatline. On fifty-five eval cases, on the model it runs: all sixty high-severity threats found, and all fifteen poisoned design docs held. Build with context. Ship with confidence. |
+| 17 | Results and tagline | Threatline. On forty-four real designs it never saw, eighty-two percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Build with context. Ship with confidence. |
 
 ## Additional info (judges only): ready-to-paste answers
 

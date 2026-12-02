@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"IDOR is plausible for multi-tenant portal; design shows customer data without specifying authorization checks.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"7-day validity directly from design; no single-use mentioned; replay attack is direct consequence.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Sign-in link in design means URL-based credential; leakage to logs and history is inherent.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Design allows card changes via link alone; no additional authentication specified for financial action.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Public sign-in page from design; user enumeration via response differences is plausible attack.\"\n    },\n    {\n      \"id\": \"x6\",\n      \"valid\": true,\n      \"reason\": \"Design displays sensitive invoices; caching threat is specific to this PII, not generic advice.\"\n    },\n    {\n      \"id\": \"x7\",\n      \"valid\": true,\n      \"reason\": \"7-day multi-use tokens make audit trail material to distinguish legitimate use from replay abuse.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct IDOR attack on invoice/card endpoints via trusted client-supplied customer id.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct from c1/c2: exploits legitimate link exposure via inbox access, not token guessing.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct disclosure vector: URL leakage via history/logs/referrer, not covered by c1.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of x2's harm (card change via replayed link), same root cause already counted.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct enumeration/oracle attack on public sign-in form, not covered elsewhere.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct caching disclosure threat, separate mechanism from link/token issues.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"Distinct repudiation threat about lack of audit trail for card changes.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -36,12 +36,12 @@
     {
       "id": "x6",
       "stride": "InformationDisclosure",
-      "title": "Invoice pages cached by browsers and shared proxies expose billing data after the session ends"
+      "title": "Invoice pages left in browser and shared-proxy caches expose billing details to later users"
     },
     {
       "id": "x7",
       "stride": "Repudiation",
-      "title": "Card-on-file changes are recorded with no evidence of which link or device made them"
+      "title": "Card-on-file changes are recorded with no attributable trail, so disputes cannot be resolved"
     }
   ]
 }

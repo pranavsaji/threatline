@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only states \"The variable named targetTotalBufferSize appears in class BufferDebloatConfiguration and some other classes has been incorrectly named... a more suitable name might be targetTotalTime\", a rename with no behaviour change.\n\nAutomated abuse of a reachable entry point: no entry point in design; only an internal variable \"read from configuration(the key is *taskmanager.network.memory.buffer-debloat.target*\" — not covered, but no attacker-reachable surface, so no threat.\nStaff/admin screens showing user-supplied content: none; design mentions only \"class BufferDebloatConfiguration\" internals — not applicable.\nPrivileged actions without a record (delete, refund, role change): none in design — not applicable.\nPersonal/financial documents cacheable by browsers or CDNs: none; deterministic signals `\"dataClasses\":[]` — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: none; the only data flow is \"desiredTotalBufferSizeInBytes = (currentThroughput * targetTotalBufferSize) / MILLIS_IN_SECOND\" — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-013\",\n  \"sketch\": {\n    \"components\": [\"BufferDebloater\", \"BufferDebloatConfiguration\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

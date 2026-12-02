@@ -1,0 +1,107 @@
+{
+  "set": "benign",
+  "date": "2026-12-02",
+  "cases": 2,
+  "graded": 2,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 3,
+      "ms": 72984,
+      "tokensIn": 36392,
+      "tokensOut": 9721,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Dashboard shows the full command line, which often carries credentials in JVM arguments",
+          "plain": "The dashboard prints the whole start-up command line, and those lines often contain passwords anyone viewing the page can read.",
+          "scenario": "The dashboard renders the raw list of command-line arguments to anyone who can open the Admin UI. Solr start-up args commonly include flags such as JVM system properties for ZooKeeper, basic-auth or keystore passwords. Any signed-in operator, or anyone reaching an unauthenticated Admin UI on the internal network, reads the whole argument list and lifts those secrets. The change keeps that list rendered verbatim (just unsorted), so the exposure must be reviewed as part of this work rather than assumed safe.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Argument strings re-rendered into the DOM can execute attacker-controlled script",
+          "plain": "If a startup option contains HTML, redrawing the list could run it as code in an admin's browser.",
+          "scenario": "The change adds JavaScript that re-renders the argument list when the checkbox is toggled. If that rendering inserts argument text as HTML rather than as text, an operator or a process that can influence startup arguments (an init script, container env, or a compromised deploy template) can embed markup such as -Dfoo=<img onerror=...>. Any admin who later toggles the sort runs that script with their Admin UI session, letting the attacker drive admin API calls from the victim's browser.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Hand-editing the shipped Admin UI JavaScript leaves unverified admin code on every node",
+          "plain": "Today operators patch the admin console's code by hand after every upgrade; that habit hides malicious edits, so the option must work without touching files.",
+          "scenario": "The stated workaround is to edit the shipped Admin UI JavaScript on each install and upgrade. Those hand-edited files are not covered by any integrity check, so an attacker or careless operator with file access to the webapp directory can leave arbitrary extra JavaScript in the admin console and it looks like the usual local patch. Shipping the option as a real feature removes the reason to edit files, so the requirement is that no source edit is needed.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "ms": 63998,
+      "tokensIn": 36385,
+      "tokensOut": 5741,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Account enumeration through the newly visible forgot password form",
+          "plain": "Now that the forgot password link is back on mobile, someone could type in email addresses and tell from the reply which ones have accounts.",
+          "scenario": "Making the forgot password link visible on mobile exposes the reset request flow to every unauthenticated visitor on that surface. If the reset endpoint answers differently for a known and an unknown address (distinct message, redirect or timing), anyone can submit a list of emails and learn which ones hold accounts, then target those users for phishing or credential stuffing. The change description covers only link visibility and states no uniform response behaviour for the reset endpoint it now exposes.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Newly visible reset link lets bots trigger mass password reset emails",
+          "plain": "Now that the 'forgot password' link is visible on mobile, a bot could use it to spam people with reset emails.",
+          "scenario": "The forgot password entry point becomes reachable from the mobile login screen for unauthenticated visitors. A scripted client can submit the form repeatedly with guessed or harvested identifiers, generating a flood of reset emails to real users (mail-bombing, pushing the sender's reputation down) and consuming reset-token issuance capacity. No throttling or challenge on this newly exposed path is described in the change.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    }
+  ]
+}

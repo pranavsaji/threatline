@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the work only updates text: \"Update the stale Shiro authentication documentation URLs in all current pointers to the current docs address\" and \"The rest of the comment/message text and surrounding configuration/code are left unchanged.\"\n\nAutomated abuse of a reachable entry point: no entry point added or changed; design only changes comment/message URLs — not applicable.\nStaff/admin screens showing user-supplied content: none in design — not applicable.\nUnlogged privileged actions (delete, refund, role change): none in design — not applicable.\nCacheable personal/account documents: none; only public docs page \"https://zeppelin.apache.org/docs/latest/setup/security/shiro_authentication.html\" — not applicable.\nAttacker-controlled text reaching logs/CSV/emails/headers: URLs are static constants, \"The Kerberos and Knox authentication guidance messages point to the same corrected URL.\" — not applicable.\nUnconfirmed single-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"conf/shiro.ini.template\", \"KerberosAuthenticationFilter\", \"KnoxAuthenticationFilter\", \"docs site\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

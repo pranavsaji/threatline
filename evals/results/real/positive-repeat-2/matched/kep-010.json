@@ -1,0 +1,62 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Both describe SecretProviderClass path mapping escaping tmpfs via traversal to write node files.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe lack of binding between pod identity and secret paths, letting pods fetch out-of-scope secrets.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A namespace user writes a SecretProviderClass that pulls secrets their workload should not have"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Driver or external store failure blocks pod startup on every node"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Optional Kubernetes Secret sync copies external secrets into etcd and widens who can read them"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Secret-to-file path mapping can escape the tmpfs mount onto the node"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Unauthenticated Unix socket lets a rogue process impersonate a secret provider"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Mounted secrets are readable by every container and process in the pod"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "External store audit trails attribute every secret read to the driver, not the workload"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Out-of-tree provider plugins are unvetted code running on every node"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Secret sync writes driver-fetched content over Kubernetes Secrets other workloads trust"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Revoked or deleted external secrets remain mounted and usable in running pods"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design states it \"changes Active Record to eagerly assign the predicate builder to avoid lazy main proxying\", a performance refactor of work the system already did, with no new entry point, permission, data or dependency.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or data-returning API described — the only stated behaviour is \"predicate builder ivars can be eagerly assigned in Active Record models\" — not applicable.\nStaff/admin screens showing user-supplied content: no screen, comment, file or profile field in the design — not applicable.\nPrivileged actions without a record (delete, refund, approve, role change, money): no such action named; signals say `\"paymentFlow\":false,\"auth\":false` — not applicable.\nPersonal/financial documents cacheable by browsers, proxies or CDNs: no document or page served; `\"dataClasses\":[]` — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers or other interpreters: no logging, export or outbound message described, only \"eagerly assign the predicate builder\" — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2015\",\n  \"sketch\": {\n    \"components\": [\"Active Record model\", \"predicate builder\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

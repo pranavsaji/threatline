@@ -1,0 +1,62 @@
+{
+  "caseId": "expert-006",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen credentials/token let attacker spoof Karmada Admin and control API server.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Rogue agent/cluster spoofs Karmada API server via registration, gaining unauthorized access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components via unvetted image supply chain during build/install/runtime.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses in-transit tampering of control-plane-to-worker communication.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Actions by admin/user not attributable to individual, enabling undetected misuse.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers eavesdropping/snooping on control plane-worker communication.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Resource exhaustion by user/misbehaving cluster causing DoS on control plane/worker interaction.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromised worker cluster/credentials used to access etcd and control plane secrets.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Access to API server/create permissions used to elevate to cluster-admin-level control.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Anyone who reaches the Karmada API server can deploy workloads to every member cluster"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Stolen Karmada API token gives control of every member cluster's workloads"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Control plane etcd concentrates member cluster credentials and propagated Secrets"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Scheduler trusts cluster status self-reported by the member cluster"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Rogue pull-mode agent can register as a cluster and read other clusters' manifests"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Single control plane is a choke point for every cluster's deployments"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Unregistered cluster keeps live credentials because deletion is manual"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Agent images pulled from an unvetted registry run with cluster privileges"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "Cluster join, unjoin and manifest propagation cannot be attributed to a person"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Write access to the karmada-es execution namespace propagates workloads bypassing the scheduler and webhook"
+    }
+  ]
+}

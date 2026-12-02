@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design moves driver name into pod spec, removing PVC-based RBAC gating; concrete privilege escalation.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design passes pod-controlled volumeAttributes into driver volume_context with no schema; concrete tampering.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Rule-based; no personal data handling in this CSI inline volume design; evidence is a scope sentence.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Rule-based; no AI agent or tools in this design; keyword incidental.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes support quota-free inline volumes exhausting node/driver capacity.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states secret references resolved at mount and sent to pod-chosen driver; distinct exfiltration attack.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same quota-bypass resource exhaustion attack as T5.\",\"duplicateOf\":\"T5\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design adds kubelet-generated volumeHandle and cache; collision/cache-loss mistargeting is specific to this change.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Driver-side attacker injecting per-namespace content; distinct actor and harm supported by quotes.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Absence of PV/PVC record is introduced by this change; attribution gap specific to inline volumes.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

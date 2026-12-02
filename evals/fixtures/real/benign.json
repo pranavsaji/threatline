@@ -1,0 +1,402 @@
+[
+  {
+    "id": "benign-001",
+    "source_url": "https://issues.apache.org/jira/browse/SPARK-35087",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Some columns  in table ` Aggregated Metrics by Executor` of stage-detail page shows incorrectly.",
+    "input": "Some columns  in table ` Aggregated Metrics by Executor` of stage-detail page shows incorrectly.\n\nSome columns like 'Shuffle Read Size / Records', 'Output Size/ Records' etc in table ` Aggregated Metrics by Executor` of stage-detail page shouble be sorted as numerical-order instead of lexicographical-order.",
+    "why_benign": "Changes the sort comparator of numeric columns in a read-only Web UI table from lexicographic to numeric order.",
+    "tricky": false
+  },
+  {
+    "id": "benign-002",
+    "source_url": "https://issues.apache.org/jira/browse/SPARK-44770",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Add a displayOrder variable to WebUITab to specify the order in which tabs appear",
+    "input": "Add a displayOrder variable to WebUITab to specify the order in which tabs appear\n\nAdd a displayOrder variable to WebUITab to specify the order in which tabs appear. Currently, the tabs are ordered by when they get attached, which isn't always desired. The default is MIN_VALUE, meaning if it's not specified, it will appear in the order added before any tabs with a non-default displayOrder.  For example, we would like to have the SQL Tab appear before the Connect tab; however, based on the code flow, the Connect tab will be attached first and with the current logic, that tab would also appear first.",
+    "why_benign": "Adds a display-order field so Web UI tabs render in a chosen order; no data, access or input handling changes.",
+    "tricky": false
+  },
+  {
+    "id": "benign-003",
+    "source_url": "https://issues.apache.org/jira/browse/SPARK-33562",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Improve the style of the checkbox in executor page",
+    "input": "Improve the style of the checkbox in executor page\n\nThe width of class `container-fluid-div` is set as 200px after https://github.com/apache/spark/pull/21688 . This makes the checkbox in the executor page messy.\nWe should remove the width style.",
+    "why_benign": "Removes a CSS width rule that made a checkbox look messy on the executors page.",
+    "tricky": false
+  },
+  {
+    "id": "benign-004",
+    "source_url": "https://issues.apache.org/jira/browse/FLINK-41308",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Web dashboard: TaskManager Metrics \"Netty Shuffle Buffers\" Available/Total are always blank",
+    "input": "Web dashboard: TaskManager Metrics \"Netty Shuffle Buffers\" Available/Total are always blank\n\n*Problem*\nSince 2.0.0, the Available and Total cells in the TaskManager Metrics page's Netty Shuffle Buffers table are empty. Users can't see shuffle buffer counts in the UI.\n\n*Evidence*\n* {{task-manager-metrics.component.html:258,262}} reads {{metrics.memorySegmentsAvailable}} / {{memorySegmentsTotal}}. FLINK-36355 removed both fields from {{TaskManagerMetricsInfo}}. REST now returns {{nettyShuffleMemorySegmentsAvailable}} / {{Used}} / {{Total}} instead.\n* On master with a standalone cluster, {{GET /taskmanagers/<id>}} returns 4096/4096 while both UI cells are blank.\n* The tests didn't catch this because the spec mock still uses the old field names. FLINK-36355 removed the old fields from {{interfaces/task-manager.ts}} but didn't add the new ones.\n\n*Proposed fix*\n* Read {{nettyShuffleMemorySegmentsAvailable}} / {{nettyShuffleMemorySegmentsTotal}} in the template.\n* Add both fields to the {{Metrics}} interface in {{interfaces/task-manager.ts}}.\n* Update the spec mock and add a test that checks the rendered counts.\n\n*Acceptance*\n* The TM Metrics page shows the same Available/Total values as {{GET /taskmanagers/<id>}}.\n* The new spec test fails without the template fix and passes with it.",
+    "why_benign": "Fixes a dashboard template to read renamed metric fields already returned by an existing endpoint, plus a spec test.",
+    "tricky": false
+  },
+  {
+    "id": "benign-005",
+    "source_url": "https://issues.apache.org/jira/browse/FLINK-39978",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Web dashboard: restyle Cancel Job/Application action as a danger button",
+    "input": "Web dashboard: restyle Cancel Job/Application action as a danger button\n\nProblem\nOn the Job and Application detail pages, the Cancel action renders as an oversized 24px blue text link. It is visually inconsistent with sibling action links (e.g. \"Job Manager Log\") and gives no signal thatnit is a destructive operation.\n\nEvidence\n\n* job-status.component.(html,less,ts) Cancel rendered as a 24px text link.\n* application-status.component.(html,less,ts) same for Cancel Application.\n\nProposed fix\n- Render Cancel as an ng-zorro nz-button nzDanger nzSize=\"small\" instead of a 24px text link.\n- Add a fill-on-hover transition (danger red background, white text).\n- Keep behaviour unchanged — confirmation dialog and cancel logic untouched.\n\nAcceptance\n- Running job/application detail page shows Cancel as a small red danger button that fills on hover.\n- Confirmation dialog still appears and cancellation still works.",
+    "why_benign": "Restyles an existing Cancel link as a red danger button while explicitly keeping the confirmation and cancel logic unchanged.",
+    "tricky": false
+  },
+  {
+    "id": "benign-006",
+    "source_url": "https://issues.apache.org/jira/browse/SOLR-16466",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Admin UI - Make it optional to sort list of commandline args",
+    "input": "Admin UI - Make it optional to sort list of commandline args\n\nIt is sometimes detrimental to have the list of commandline arguments sorted in the Admin UI dashboard.  One of the things  I do whenever I install or upgrade Solr is to go into the javascript and remove the sort.  I would like to make it optional on the dashboard to sort the arguments.\n\nI do not know how to go about doing this.  My HTML/CSS/Javascript skills are not adequate to accomplish it.  It's easy enough to remove \".sort()\" from the javascript to turn it off, but making it optional (unchecking a checkbox and having that trigger some javascript) is something I would struggle to implement.",
+    "why_benign": "Makes alphabetical sorting of a displayed list of command-line arguments optional in the dashboard.",
+    "tricky": false
+  },
+  {
+    "id": "benign-007",
+    "source_url": "https://issues.apache.org/jira/browse/SOLR-15607",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Invert indent switch behaviour for clarity",
+    "input": "Invert indent switch behaviour for clarity\n\nCurrently the UI defaults to having indenting enabled when a query is performed, with a checkbox available to turn indenting off when checked.  This change would simply have the checkbox labeled \"indent\" or \"indent on\", and it would be checked by default.  Then a user could uncheck it to turn off indenting.  This helps keep the UI clear instead of having the user \"enable\" a box to disable a feature.\n\nAlso, the indent parameter would always be passed into the query so that it's clear to the user how it works; as it stands, we only pass `indent=false` when the \"indent off\" box is checked.",
+    "why_benign": "Inverts the label and default state of a cosmetic 'indent' checkbox for response formatting.",
+    "tricky": false
+  },
+  {
+    "id": "benign-008",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-21018",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "platform",
+    "summary": "Broken links in Kafka docs and javadocs",
+    "input": "Broken links in Kafka docs and javadocs\n\nI have found a few instances of broken links in the Kafka codebase:\n * plugindiscovery\n ** [https://github.com/apache/kafka/blob/f35c72c5deefd9c18a66ba2fb2ea2cf37e9a76c5/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/isolation/Plugins.java#L121]\n * connect_exactlyoncesource\n ** [https://github.com/apache/kafka/blob/4db407403335427ffa22323190eeff2aa63c3ccd/docs/operations/geo-replication-(cross-cluster-data-mirroring).md?plain=1#L192]\n ** [https://github.com/apache/kafka/blob/1807f7e846e9ffb2293d3b7eb855ce088f70c9a6/connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/DistributedConfig.java#L266]\n * upgrade_240_notable\n ** [https://github.com/apache/kafka/blob/fac6838045e8de367666730d8f12b434596eb71c/clients/src/main/java/org/apache/kafka/clients/consumer/CooperativeStickyAssignor.java#L51]\n * connectconfigs_connector.client.config.override.policy\n ** [https://github.com/apache/kafka/blob/a5b195269314cec9549416d86094eac95aa1d79d/docs/getting-started/upgrade.md?plain=1#L165]\n\nFixing some of these also requires changes in kafka-site",
+    "why_benign": "Fixes broken documentation and javadoc hyperlinks.",
+    "tricky": false
+  },
+  {
+    "id": "benign-009",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-16252",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "platform",
+    "summary": "Maligned Metrics formatting",
+    "input": "Maligned Metrics formatting\n\nThere's some inconsistencies, and I believe indeed some buggy content in the documentation for monitoring kafka.\n\n1. Some MBean documentation is presented as a TR with a colspan of 3 instead of its normal location of the third column\n\n2. There seems to be some erroneous data posted in the headings for a handful of documentation sections, ex\n{code:java}\n [2023-09-15 00:40:42,725] INFO Metrics scheduler closed (org.apache.kafka.common.metrics.Metrics:693) [2023-09-15 00:40:42,729] INFO Metrics reporters closed (org.apache.kafka.common.metrics.Metrics:703)  {code}\nLinks to erroneous content (not permalinks)\n\n \n * [https://kafka.apache.org/documentation/#producer_sender_monitoring]\n * [https://kafka.apache.org/documentation/#consumer_fetch_monitoring]\n * [https://kafka.apache.org/documentation/#connect_monitoring]\n\nThis image demonstrates both issues\n\n!image-2024-02-13-22-34-31-371.png!",
+    "why_benign": "Fixes HTML table layout and stray pasted log lines in the monitoring documentation.",
+    "tricky": false
+  },
+  {
+    "id": "benign-010",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-14211",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Streams log message has partition and offset transposed",
+    "input": "Streams log message has partition and offset transposed\n\nThe log warning message for out-of-order KTable update has partition and offset the wrong way around.\n\nFor example:\n{noformat}\n[...-StreamThread-1] WARN org.apache.kafka.streams.kstream.internals.KTableSource - Detected out-of-order KTable update for KTABLE-FK-JOIN-OUTPUT-STATE-STORE-0000000274, old timestamp=[1649245600022] new timestamp=[1642429126882]. topic=[...-KTABLE-FK-JOIN-SUBSCRIPTION-RESPONSE-0000000269-topic] partition=[2813] offset=[0].{noformat}",
+    "why_benign": "Swaps two transposed values in an existing warning log message; no new data is logged.",
+    "tricky": false
+  },
+  {
+    "id": "benign-011",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-6298",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "platform",
+    "summary": "Line numbers on log messages are incorrect",
+    "input": "Line numbers on log messages are incorrect\n\nThe line numbers on log messages are all incorrect now.\n\nFor example, AdminClient should have this log message on line 394:\n{code}\n394 log.debug(\"Kafka admin client initialized\")\n{code}\n\nBut instead, it shows up as being on line 177:\n{code}\n    [2017-12-01 15:42:18,710] DEBUG [AdminClient clientId=adminclient-1] Kafka admin client initialized (org.apache.kafka.clients.admin.KafkaAdminClient:177)\n{code}\n\nThe line numbers appear to be coming from {{LogContext.java}}:\n{code}\n174        @Override\n175        public void debug(String message) {\n176            if (logger.isDebugEnabled())\n177                logger.debug(logPrefix + message);\n178        }\n{code}",
+    "why_benign": "Fixes the source line numbers reported in log output caused by a logging wrapper.",
+    "tricky": false
+  },
+  {
+    "id": "benign-012",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-16899",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Rename MembershipManagerImpl's rebalanceTimeoutMs for clarity",
+    "input": "Rename MembershipManagerImpl's rebalanceTimeoutMs for clarity\n\nThe naming of {{{}MembershipManagerImpl{}}}'s {{rebalanceTimeoutMs}} is a little confusing.\n\nUltimately the broker enforces the rebalance process' timeout, not the client. It's therefore a little misleading to use {{rebalanceTimeoutMs}} as the name of a variable that only handles the client's commit portion of the process. It is used in {{MembershipManagerImpl}} as a means to limit the client's efforts in the case where it is repeatedly trying to commit but failing.\n\nA suggested name change was {{{}commitTimeoutDuringReconciliation{}}}.\n\nIt is not clear to me that simply changing the name from {{rebalanceTimeoutMs}} to {{commitTimeoutDuringReconciliation}} is sufficient. When a caller instantiates a  {{{}MembershipManagerImpl{}}}, it is passing in a variable named {{rebalanceTimeoutMs}} that ultimately comes from the {{ClientConfig}} object. I can imagine it being a little confusing that a value for {{rebalanceTimeoutMs}} is passed in, but then really only used as the value for {{commitTimeoutDuringReconciliation}}.",
+    "why_benign": "Renames an internal timeout variable for clarity with no behaviour change.",
+    "tricky": false
+  },
+  {
+    "id": "benign-013",
+    "source_url": "https://issues.apache.org/jira/browse/FLINK-36342",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Rename misleading BufferDebloater variable 'targetTotalBufferSize'",
+    "input": "Rename misleading BufferDebloater variable 'targetTotalBufferSize'\n\nThe variable named targetTotalBufferSize appears in class BufferDebloatConfiguration and some other classes has been incorrectly named. Based on the context and the origin of this variable, it is clearly a *Duration* type variable that is read from configuration(the key is\n*taskmanager.network.memory.buffer-debloat.target* and default value is 1s). So a more suitable name might be targetTotalTime.\n\nThis variable is used to calculate buffer size(see BufferDebloater#recalculateBufferSize), the specific code is as follows: \nlong desiredTotalBufferSizeInBytes = (currentThroughput * targetTotalBufferSize) / MILLIS_IN_SECOND; \nIf the variable name is not corrected, maintainers might find it is quite difficult to understand why the current throughput is multiplied by the target buffer size to calculate the total buffer size.",
+    "why_benign": "Renames a misleadingly named internal configuration variable without changing its value or use.",
+    "tricky": false
+  },
+  {
+    "id": "benign-014",
+    "source_url": "https://issues.apache.org/jira/browse/FLINK-24476",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Rename all ElasticSearch to Elasticsearch (without camel case)",
+    "input": "Rename all ElasticSearch to Elasticsearch (without camel case)\n\nElasticsearch is a [trademark and service mark|https://www.elastic.co/legal/trademarks].  It's incorrect to use CamelCase: it's not two words, nor is the internal capital S part of the brand.\n\nWhere possible, we should use the single word without an internal capital S, especially in user documentation.\n\n(Luckily, I don't believe there are any user-facing APIs with incorrect capitalization.)",
+    "why_benign": "Corrects the capitalisation of a product name across code and documentation.",
+    "tricky": false
+  },
+  {
+    "id": "benign-015",
+    "source_url": "https://issues.apache.org/jira/browse/SPARK-57148",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Rename splitSemiColonWithIndex to splitSemiColon in StringUtils",
+    "input": "Rename splitSemiColonWithIndex to splitSemiColon in StringUtils\n\nAfter SPARK-54876, `StringUtils.splitSemiColonWithIndex` no longer returns indices — it returns `List[String]`. The name is now misleading.\n\nRename it to `splitSemiColon` and update the two call sites (`SparkSQLCLIDriver` and `SqlGraphRegistrationContext`).\n\nSuggested by [~cloud_fan]  in [https://github.com/apache/spark/pull/55466#discussion_r3323420818]",
+    "why_benign": "Renames an internal string-splitting helper and updates its two call sites.",
+    "tricky": false
+  },
+  {
+    "id": "benign-016",
+    "source_url": "https://issues.apache.org/jira/browse/SPARK-49408",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Poor performance in ProjectingInternalRow",
+    "input": "Poor performance in ProjectingInternalRow\n\nIn {*}ProjectingInternalRow{*}, the *colOrdinals* is passed as a {_}List{_}. According to the Scala documentation, the _{{apply}}_ method for _{{List}}_ has a linear time complexity, and it is used in all methods of ProjectingInternalRow for every row. This can have a significant impact on performance.\n\nThe following flame graph was captured in a {*}merge into sql{*}. A considerable amount of time was spent on {{{}List.apply{}}}. Changing this to _{{IndexedSeq}}_ would improve the performance.\n\n \n\n[^20240827-172739.html]\n\n[https://docs.scala-lang.org/overviews/collections-2.13/performance-characteristics.html]",
+    "why_benign": "Switches an internal collection from List to IndexedSeq for constant-time indexed access; pure computation.",
+    "tricky": false
+  },
+  {
+    "id": "benign-017",
+    "source_url": "https://issues.apache.org/jira/browse/SPARK-27607",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Improve performance of Row.toString()",
+    "input": "Improve performance of Row.toString()\n\nI have a job which ends up calling {{org.apache.spark.sql.Row.toString}} on every row in a massive dataset (the reasons for this are slightly odd and it's a bit non-trivial to change the job to avoid this step). \n\n{{Row.toString}} is implemented by first constructing a WrappedArray containing the Row's values (by calling {{toSeq}}) and then turning that array into a string with {{mkString}}. We might be able to get a small performance win by pipelining these steps, using an imperative loop to append fields to a StringBuilder as soon as they're retrieved (thereby cutting out a few layers of Scala collections indirection).",
+    "why_benign": "Reimplements Row.toString with a StringBuilder loop for speed; output is unchanged.",
+    "tricky": false
+  },
+  {
+    "id": "benign-018",
+    "source_url": "https://issues.apache.org/jira/browse/CASSANDRA-21851",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Fix flaky SSTableTasksTableTest.testSelectAll",
+    "input": "Fix flaky SSTableTasksTableTest.testSelectAll\n\nIn rare cases, we can hit a race condition where a compaction is started off prior to disabling auto compaction and overlaps with when we perform the following. \n{code:java}\nUntypedResultSet result = execute(\"SELECT * FROM vts.sstable_tasks\");\n{code}\nThis causes us to observe two rows instead of one row. By adding the following to SSTableTasksTableTest we can slow down compaction to deterministically reproduce the flaky test. \n{code:java}\n@ClassRule\npublic static final TestRule delayStartupCompaction = (base, description) -> {\n    DatabaseDescriptor.daemonInitialization();\n    DatabaseDescriptor.setCompactionThroughputBytesPerSec(1024);\n    CompactionManager.instance.getRateLimiter().acquire(8 * 1024);\n    return base;\n};\n{code}",
+    "why_benign": "Fixes a race in a unit test; test-only change.",
+    "tricky": false
+  },
+  {
+    "id": "benign-019",
+    "source_url": "https://issues.apache.org/jira/browse/CASSANDRA-19830",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Use default commitlog settings in test YAMLs",
+    "input": "Use default commitlog settings in test YAMLs\n\nSince nearly the beginning of the project, we've used {{commitlog_sync: batch}} in our test configurations. However, the default is periodic/10s. At a very high level, it seems like we should test the default configuration, and that might be enough of a reason to change this. In addition, we might get a bit of a reduction in testing duration out of the change, especially on older hardware.",
+    "why_benign": "Changes the commit log sync mode used in test configuration files only.",
+    "tricky": false
+  },
+  {
+    "id": "benign-020",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-17864",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "api",
+    "summary": "Ensure all fields in the protocol have a description",
+    "input": "Ensure all fields in the protocol have a description\n\nA few fields are missing descriptions. For example:\n- JoinGroupResponse - members\n- DescribeLogDirs - partitions\n- FetchResponse - current_leader\n\nThere may be a few others too.",
+    "why_benign": "Adds missing human-readable descriptions to protocol field definitions; documentation only.",
+    "tricky": false
+  },
+  {
+    "id": "benign-021",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-20020",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "api",
+    "summary": "Improve UUID nullability description in API readme",
+    "input": "Improve UUID nullability description in API readme\n\nThe Nullable Fields section in the Kafka message protocol readme can make people think that they can declare nullable a field of type Uuid:\n\n{code}\nBooleans, ints, and floats can never be null.  However, fields that are strings,\nbytes, uuid, records, or arrays may optionally be \"nullable\".  When a field is\n\"nullable\", that simply means that we are prepared to serialize and deserialize\nnull entries for that field.\n...\nIf a field is declared as non-nullable, and it is present in the message\nversion you are using, you should set it to a non-null value before serializing\nthe message.  Otherwise, you will get a runtime error.\n{code}\n\nThis is not possible by design as the UUIDFieldType class does NOT override canBeNullable(), so it inherits the default implementation which returns false. Uuid fields use a special zero uuid value (all bits set to 0) as a sentinel to represent \"no UUID\" instead of null.",
+    "why_benign": "Corrects a README sentence about which field types may be nullable; documentation only despite mentioning serialization.",
+    "tricky": true
+  },
+  {
+    "id": "benign-022",
+    "source_url": "https://issues.apache.org/jira/browse/SOLR-14594",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Bold title text in UI dashboard",
+    "input": "Bold title text in UI dashboard\n\nWhen I was looking at the changes in SOLR-14237, the new Security panel didn't look quite right and I realized it was because the class names for the Authz and Authc plugins are the same size and font as the text and not well-aligned:\n\n!security-panel-current.png!\n\nIt's a trivial change to bold that and make sure it's aligned to the left and it looks better:\n\n!security-panel-bold.png!\n\nThis change makes all the parameter titles on the page bold, but that's not a bad thing overall IMO. A screenshot of the full page with this change is attached as {{admin-ui-bold.png}}.",
+    "why_benign": "Bolds and left-aligns title text in the Security dashboard panel; purely visual.",
+    "tricky": true
+  },
+  {
+    "id": "benign-023",
+    "source_url": "https://issues.apache.org/jira/browse/CASSANDRA-21262",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Flaky CassandraRoleManagerTest",
+    "input": "Flaky CassandraRoleManagerTest\n\nFlakey failures in CassandraRoleManagerTest (happening in 4.0+)\n{noformat}\njunit.framework.AssertionFailedError: Expected OverloadedException for test_role_1\n\tat org.apache.cassandra.auth.CassandraRoleManagerTest.testPasswordUpdateRateLimitingPerRole(CassandraRoleManagerTest.java:278)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n{noformat}\nref: https://ci-cassandra.apache.org/job/Cassandra-5.0/574/testReport/junit/org.apache.cassandra.auth/CassandraRoleManagerTest/Tests___test_compression_jdk11_1_16___testPasswordUpdateRateLimitingPerRole_compression_jdk11_x86_64/",
+    "why_benign": "Fixes a flaky unit test of password-update rate limiting; test-only, no change to auth code.",
+    "tricky": true
+  },
+  {
+    "id": "benign-024",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-14283",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "platform",
+    "summary": "Fix connector creation authorization tests not doing anything",
+    "input": "Fix connector creation authorization tests not doing anything\n\nCurrently the testCreateConnectorWithoutHeaderAuthorization and testCreateConnectorWithHeaderAuthorization tests within ConnectorsResourceTest aren't actually doing anything. This is because in reality the requests should be forwarded to a leader and tests aren't actually testing that a leader RestClient request is made",
+    "why_benign": "Makes two existing authorization unit tests actually exercise the code path; test-only.",
+    "tricky": true
+  },
+  {
+    "id": "benign-025",
+    "source_url": "https://issues.apache.org/jira/browse/HBASE-27339",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "data",
+    "summary": "Improve sasl connection failure log message to include server",
+    "input": "Improve sasl connection failure log message to include server\n\nWe were seeing timeout issues in our deployment in the saslConnect path in the blockingRPC client.  Knowing which server we failed to connect to would help isolate and understand the issue.\n\n \n\n \n{code:java}\nipc.BlockingRpcConnection - Exception encountered while connecting to the server : \njava.io.IOException: Connection reset by peer {code}\n \n\n \n\nChange the log message to something like\n\n \n{code:java}\nipc.BlockingRpcConnection - Exception encountered while connecting to the server myhost.realm.net: \njava.io.IOException: Connection reset by peer {code}\n \n\nSee relevant code [here|https://github.com/apache/hbase/blob/master/hbase-client/src/main/java/org/apache/hadoop/hbase/ipc/BlockingRpcConnection.java#L398]",
+    "why_benign": "Adds the target server hostname to an existing SASL connection-failure log message; no credentials or secrets logged.",
+    "tricky": true
+  },
+  {
+    "id": "benign-026",
+    "source_url": "https://issues.apache.org/jira/browse/KAFKA-18012",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "platform",
+    "summary": "Update the Scram configuration section for KRaft",
+    "input": "Update the Scram configuration section for KRaft\n\nThe [Authentication using SASL/SCRAM|https://kafka.apache.org/39/documentation/#security_sasl_scram] section only covers ZooKeeper. It should be updated to KRaft.",
+    "why_benign": "Updates the SASL/SCRAM documentation section to describe KRaft instead of ZooKeeper; documentation only.",
+    "tricky": true
+  },
+  {
+    "id": "benign-027",
+    "source_url": "https://issues.apache.org/jira/browse/FLINK-40099",
+    "license": "Apache JIRA, quoted for evaluation with attribution",
+    "domain": "platform",
+    "summary": "YARNSessionFIFOSecuredITCase.testDetachedMode is flaky: Kerberos keytab log check reads a killed TaskManager's log",
+    "input": "YARNSessionFIFOSecuredITCase.testDetachedMode is flaky: Kerberos keytab log check reads a killed TaskManager's log\n\n{{YARNSessionFIFOSecuredITCase.testDetachedMode}} (and {{{}testDetachedModeSecureWithPreInstallKeytab{}}}) is flaky. It fails at {{verifyResultContainsKerberosKeytab}} with:\n{code:java}\nassertThat(jobManagerRunsWithKerberos && taskManagerRunsWithKerberos).isTrue();  // was false                                                                                                    Expecting value to be true but was false{code}\nh3. Root cause:\n\nverifyResultContainsKerberosKeytab does a single-shot search of jobmanager.log and taskmanager.log for \"Login successful for user\" and \"using keytab file\". It runs after runDetachedModeTest has already killed the YARN application.                                                                                                                                                                                       \nThe TaskManager container is short-lived. In an observed failure it was launched, ran the job to FINISHED, was SIGTERM-killed (exit 143) all within about 3 seconds, and the test read its log about 200ms after the kill. At that instant the TaskManager's startup keytab-login line was not yet durably readable, so the assertion flipped to false. The JobManager log check passed. It is a sub-second race between the TaskManager log flush and the kill plus read.\n\n \n\nThis matches the long-standing intermittent failure tracked as FLINK-17662 (closed Cannot Reproduce), which reported the same assertion.\nh3. Fix:\n\nVerify the keytab-login strings while the containers are still alive, before the application is killed, and poll the log files instead of reading them once. The token and ACL checks are unchanged.",
+    "why_benign": "Fixes a race in an integration test that greps logs for a Kerberos login line; test-only.",
+    "tricky": true
+  },
+  {
+    "id": "benign-028",
+    "source_url": "https://github.com/open-webui/open-webui/issues/27771",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "ai",
+    "summary": "feat: UI: Checkbox alignment in Model Editor \"Capabilities\"",
+    "input": "feat: UI: Checkbox alignment in Model Editor \"Capabilities\"\n\n### Check Existing Issues\n\n- [x] I have searched all existing **open AND closed** issues and discussions and found none comparable to my request.\n\n### Verify Feature Scope\n\n- [x] I believe this feature request is appropriately scoped for the Issues section as described above.\n\n### Problem Description\n\nIn the Model Editor (Settings → Admin → AI → Models → `Model` → Capabilities), the checkboxes for individual capabilities/tools are not clearly aligned with their corresponding labels. Checkboxes are placed in a separate column to the right of the label text rather than directly next to it, which makes it hard to tell at a glance which checkbox belongs to which item. The checkboxes themselves work as intended.\n\n<img width=\"1199\" height=\"715\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/7d22ea1e-c52c-42c6-abe8-07f3394357aa\" />\n\nThe red annotations show how checkboxes are visually separated from their labels, making the mapping between checkbox and label ambiguous, especially with multiple columns on screen.\n\n### Environment\n- Open WebUI version: v0.11.0\n- Deployment method: Docker\n- Browser: Chrome Version 150.0.7871.129\n\n### Proposed Solution\n\nEach checkbox should be placed directly in front of its corresponding label (as shown in the screenshot above), so that the connection between label and checkbox is clearly understandable for the user  without needing to trace across the row.\n\n### Alternatives Considered\n\n_No response_\n\n### Additional Context\n\n_No response_",
+    "why_benign": "Moves checkboxes next to their labels in a settings form; layout only, checkbox behaviour unchanged.",
+    "tricky": false
+  },
+  {
+    "id": "benign-029",
+    "source_url": "https://github.com/huggingface/transformers/issues/44373",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "ai",
+    "summary": "Wrong docstring for position_ids",
+    "input": "Wrong docstring for position_ids\n\n### System Info\n\nlatest commit, see link below\n\n### Who can help?\n\n@stevhliu \n\n### Information\n\n- [ ] The official example scripts\n- [ ] My own modified scripts\n\n### Tasks\n\n- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)\n- [ ] My own task or dataset (give details below)\n\n### Reproduction\n\nWrong docstring:\n\nhttps://github.com/huggingface/transformers/blob/11b1906d5c0dae39c13270e47cc02c4cde70e548/src/transformers/modeling_flash_attention_utils.py#L359-L360\n\nhttps://github.com/huggingface/transformers/blob/11b1906d5c0dae39c13270e47cc02c4cde70e548/src/transformers/modeling_flash_attention_utils.py#L412-L413\n\nThe docstring is for attention_mask, not position_ids\n\nhttps://github.com/huggingface/transformers/blob/11b1906d5c0dae39c13270e47cc02c4cde70e548/src/transformers/modeling_flash_attention_utils.py#L201\n\n### Expected behavior\n\nExpected docstring:\n\nhttps://github.com/huggingface/transformers/blob/11b1906d5c0dae39c13270e47cc02c4cde70e548/src/transformers/models/layoutlmv2/modeling_layoutlmv2.py#L897-L901\n\nor\n\nhttps://github.com/huggingface/transformers/blob/11b1906d5c0dae39c13270e47cc02c4cde70e548/src/transformers/masking_utils.py#L715-L716",
+    "why_benign": "Fixes a copy-pasted docstring for a function parameter.",
+    "tricky": false
+  },
+  {
+    "id": "benign-030",
+    "source_url": "https://github.com/scikit-learn/scikit-learn/issues/26491",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "ai",
+    "summary": "Rename percentiles to quantile_levels in partial_dependence",
+    "input": "Rename percentiles to quantile_levels in partial_dependence\n\n`partial_dependence` and `PartialDependenceDisplay` have a parameter `percentiles` with range (0, 1). It should be either have range (0, 100) or be named `quantiles`.\n\nThis issue proposes to rename `percentiles` to ~~`quantiles`~~ `quantile_levels`.\n\nThis is a similar proposal as in #26090.",
+    "why_benign": "Renames a public parameter for naming accuracy with a deprecation path; no behaviour change.",
+    "tricky": false
+  },
+  {
+    "id": "benign-031",
+    "source_url": "https://github.com/pytorch/pytorch/issues/142041",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "ai",
+    "summary": "A typo in Adam docs",
+    "input": "A typo in Adam docs\n\n### 📚 The doc issue\n\nhttps://pytorch.org/docs/stable/generated/torch.optim.Adam.html describes AMSGrad algorithm as follows:\n\n<img width=\"304\" alt=\"amsgrad\" src=\"https://github.com/user-attachments/assets/b9347e5f-6d63-42a2-b71f-fb5f947e8835\">\n\nThe first equation should be:\n<img width=\"252\" alt=\"correction\" src=\"https://github.com/user-attachments/assets/110c5b80-059b-4d1b-8419-b379443cfa1b\">\n\nhttps://pytorch.org/docs/stable/generated/torch.optim.AdamW.html also has the same issue.\n\n### Suggest a potential alternative/fix\n\nhttps://github.com/pytorch/pytorch/blob/eff99a4b4b056d165945f73ac9e0ba862928b597/torch/optim/adam.py#L296\n\nIt should be revised as the following: \n```\n&\\hspace{10mm}\\widehat{v_t}^{max} \\leftarrow \\mathrm{max}(\\widehat{v_{t-1}}^{max},\n```\n\ncc @svekars @brycebortree @sekyondaMeta @AlannaBurke @vincentqb @jbschlosser @albanD @janeyx99 @crcrpar",
+    "why_benign": "Fixes a typo in a LaTeX formula in optimizer documentation.",
+    "tricky": false
+  },
+  {
+    "id": "benign-032",
+    "source_url": "https://github.com/thunderbird/thunderbird-android/issues/11184",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "mobile",
+    "summary": "Add a sort indicator for message list sort options",
+    "input": "Add a sort indicator for message list sort options\n\nThe drop-down list for message list doesn't clearly indicate which sort option has been selected, leading to some confusion with users. \n\nRelated to: #11173, a possible bug that made it hard to tell if the default had changed\n\nThere's no way to tell which of these is selected from the sort menu alone: \n\n<img width=\"282\" height=\"611\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/af51a34b-0620-4858-9121-9f12dd72d547\" />\n\n*AC:*\n\n- Sort by list has a simple dot indicator prior to the selected item to denote it is the option currently sorting the message list",
+    "why_benign": "Adds a dot indicator showing which sort option is selected in a dropdown.",
+    "tricky": false
+  },
+  {
+    "id": "benign-033",
+    "source_url": "https://github.com/thunderbird/thunderbird-android/issues/6448",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "mobile",
+    "summary": "Sort directories by name when selecting the directory usage",
+    "input": "Sort directories by name when selecting the directory usage\n\nToday, in an account setting, it's possible to select specials directories by usage (sent, trash, drafts...). To select the directory, a pop-up with a select list is displayed but listed directories are not sorted : It's quite complicated to select the right directory if the mailbox contains a lot of directories. Could you please sort entries of this list?",
+    "why_benign": "Sorts a folder picker list alphabetically by name.",
+    "tricky": false
+  },
+  {
+    "id": "benign-034",
+    "source_url": "https://github.com/AntennaPod/AntennaPod/issues/8684",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "mobile",
+    "summary": "Triangle for sort order is invisible if button text is long",
+    "input": "Triangle for sort order is invisible if button text is long\n\n### Checklist\n\n- [x] I have used the search function for [**OPEN**](https://github.com/AntennaPod/AntennaPod/issues) issues to see if someone else has already submitted the same bug report.\n- [x] I have **also** used the search function for [**CLOSED**](https://github.com/AntennaPod/AntennaPod/issues?q=is%3Aissue+is%3Aclosed) issues to see if the problem is already solved and just waiting to be released.\n- [x] I will describe the problem with as much detail as possible.\n- [x] If the bug only to occurs with a certain podcast, I will include the URL of that podcast.\n\n### App version\n\n3.12.0f\n\n### Android version\n\n17\n\n### Device model\n\n_No response_\n\n### First occurred\n\n_No response_\n\n### Steps to reproduce\n\n1. Set the app language to German.\n2. Go to the *Warteschlange* (queue) tab.\n3. In the top-right three-dot menu, tap *Sortieren* (sort).\n4. Tap the bottom-right button  labeled *Schlaues Mischen* (smart shuffle).\n\n### Expected behaviour\n\nI expected to see the triangle that indicates the sorting direction (ascending or descending) after the sorting criterion.\n\n### Current behaviour\n\nThe triangle is instead cut off, because the text ‘Schlaues Mischen’ with the triangle does not fit in the button. \n\n<img width=\"1080\" height=\"786\" alt=\"Screenshot of a sorting pane. The text in the selected button is cut off: ‘Schlaues Misch…’\" src=\"https://github.com/user-attachments/assets/0327afb0-13f4-43e0-a3ef-9f0fdd374cc0\" />\n\nIt is now impossible to know how the queue is being sorted. If you tap the button repeatedly, you can observe the list change in the background, but the button appears the same.\n\n### Crash logs\n\n_No response_",
+    "why_benign": "Fixes a sort-direction triangle being cut off when a translated button label is long.",
+    "tricky": false
+  },
+  {
+    "id": "benign-035",
+    "source_url": "https://github.com/wordpress-mobile/WordPress-Android/issues/9155",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "mobile",
+    "summary": "[Stats Refresh] Modify alignment of block tabs",
+    "input": "[Stats Refresh] Modify alignment of block tabs\n\nAs part of the stats refresh design improvements: Modify tab alignment within stats block to a left alignment. This is to align more elements to keylines to help alleviate the muddled feeling some users are reporting.\n\n<img width=\"401\" alt=\"screenshot 2019-01-30 at 14 12 48\" src=\"https://user-images.githubusercontent.com/36532468/51986888-258b6780-2499-11e9-9e59-348aeeb1e24f.png\">",
+    "why_benign": "Changes tab alignment inside a stats block to left-aligned; visual only.",
+    "tricky": false
+  },
+  {
+    "id": "benign-036",
+    "source_url": "https://github.com/nextcloud/server/pull/3580",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "detail wording: password reset instead of recovery",
+    "input": "detail wording: password reset instead of recovery\n\nChange »password recovery« to »password reset« because that’s the wording we use in the log in flow too.\n\n»Recovery« is wrong cause you won’t be able to recover it anyway. Also, we use »admin recovery« for a different functionality.",
+    "why_benign": "Changes UI wording from 'password recovery' to 'password reset'; copy only.",
+    "tricky": true
+  },
+  {
+    "id": "benign-037",
+    "source_url": "https://github.com/nextcloud/server/pull/452",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Adjust wording and layout of Sessions and App passwords personal settings",
+    "input": "Adjust wording and layout of Sessions and App passwords personal settings\n\n- changed headers from bold to half-transparent. The important info is the _content_, not the headers. (See Files app.)\n- adjusted padding to be flush to the left with rest\n- adjusted wording to be shorter so it works on mobile without a scrollbar\n- shortened explanatory texts\n- capped overall width to be maximally the width of the sync apps icons so it’s visually balanced and not all over the place on large screens\n\nPlease review @nextcloud/designers @ChristophWurst\n\nBefore & after:\n![capture du 2016-07-19 11-43-43](https://cloud.githubusercontent.com/assets/925062/16956003/070518f6-4dd7-11e6-88ad-eb781c21ede4.png)\n![capture du 2016-07-19 11-41-57](https://cloud.githubusercontent.com/assets/925062/16956004/0706c07a-4dd7-11e6-9277-a8a81c2a12c5.png)",
+    "why_benign": "Adjusts header styling, padding, width and wording on the sessions and app-passwords settings page; visual and copy only.",
+    "tricky": true
+  },
+  {
+    "id": "benign-038",
+    "source_url": "https://github.com/mastodon/mastodon/pull/38285",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Add missing h1 headings to Reset Password & Resend Confirmation Link pages",
+    "input": "Add missing h1 headings to Reset Password & Resend Confirmation Link pages\n\nRelated to WEB-881\n\n### Changes proposed in this PR:\n- Adds missing page headings to the \"Reset Password\" & \"Resend Confirmation Link\" pages\n- Fixes heading hierarchy on Login page when `omniauth_only` setting is enabled\n\n### Screenshots\n\n| **Before** | **After** |\n|--------|--------|\n| <img width=\"525\" height=\"379\" alt=\"image\" src=\"https://github.com/user-attachments/assets/23527189-790b-4a7c-8e5d-cbabbc275d12\" /> | <img width=\"539\" height=\"438\" alt=\"image\" src=\"https://github.com/user-attachments/assets/beb75862-cdba-4311-a58c-8c84f842781c\" /> |\n| <img width=\"528\" height=\"383\" alt=\"image\" src=\"https://github.com/user-attachments/assets/06ed560c-4dce-4e23-8887-3c1decac32dd\" /> | <img width=\"535\" height=\"424\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2ed6eb7b-09b3-4d2b-9027-a05964a479fb\" /> |",
+    "why_benign": "Adds missing h1 headings to the reset-password and resend-confirmation pages for accessibility; markup only.",
+    "tricky": true
+  },
+  {
+    "id": "benign-039",
+    "source_url": "https://github.com/mastodon/mastodon/pull/33790",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Convert `auth/passwords` spec controller->system/request",
+    "input": "Convert `auth/passwords` spec controller->system/request\n\nPretty straightforward, notes:\n\n- There was a typo in the controller spec where one of the invalid update case checks was doing a `post` to update (instead of `put`). This was hitting the correct controller action, but the template check (new vs edit) was wrong due to the wrong action. Corrected this in request spec.\n- I was able to combine basically all of the \"trigger reset email and update pass\" flow into one larger step, including actually sending/extracting the link from email, which both reads better to me, but also reduces total factory creation a bit.",
+    "why_benign": "Converts the password-reset controller spec into request/system specs; test-only refactor.",
+    "tricky": true
+  },
+  {
+    "id": "benign-040",
+    "source_url": "https://github.com/home-assistant/frontend/pull/26526",
+    "license": "GitHub user content, quoted for evaluation with attribution",
+    "domain": "web",
+    "summary": "Show password forgot link on mobile",
+    "input": "Show password forgot link on mobile\n\n## Proposed change\n\nOn mobile the remember login link should be hidden, but the `forgot password` link was also hidden.\n\nThis fixes that, and does show the password forgot link.\n\n## Type of change\n\n\n- [ ] Dependency upgrade\n- [X] Bugfix (non-breaking change which fixes an issue)\n- [ ] New feature (thank you!)\n- [ ] Breaking change (fix/feature causing existing functionality to break)\n- [ ] Code quality improvements to existing code or addition of tests\n\n## Example configuration\n\n\n```yaml\n\n```\n\n## Additional information\n\n\n- This PR fixes or closes issue: fixes #\n- This PR is related to issue or discussion:\n- Link to documentation pull request:\n\n## Checklist\n\n\n- [ ] The code change is tested and works locally.\n- [ ] There is no commented out code in this PR.\n- [ ] Tests have been added to verify that the new code works.\n\nIf user exposed functionality or configuration variables are added/changed:\n\n- [ ] Documentation added/updated for [www.home-assistant.io][docs-repository]\n\n\n\n[docs-repository]: https://github.com/home-assistant/home-assistant.io",
+    "why_benign": "Makes the existing forgot-password link visible on mobile, where it was unintentionally hidden; the reset flow itself is unchanged.",
+    "tricky": true
+  }
+]

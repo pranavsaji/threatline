@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-027",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design never mentions assertion messages echoing log content; attack depends on speculative implementation of reporting, not stated behaviour.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm the polling change to the keytab-login assertion; concrete path to a green test masking missing Kerberos login.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same part (keytab assertion), same harm (keytab-login regression ships unnoticed) as T2, just via dismissal instead of false green.\",\"duplicateOf\":\"T2\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

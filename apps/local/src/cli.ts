@@ -13,6 +13,11 @@
  *   rematch --record-set <name> [--subset 30|all|holdout] [--match claude-code|recorded|resume] [--match-model m] [--concurrency 4] [--yes]
  *     replays a recorded Engine run and has a separate claude -p call decide which reported threat finds each must-find
  *     threat (recorded into evals/results/<name>/matched/), so recall is not limited by the keyword matcher.
+ *   real-eval [--set positive|expert|benign|edge|heldout|heldout2|all] [--llm recorded|resume|claude-code] [--model claude-opus-5] [--judge-model m]
+ *        [--only id,id] [--repeat n] [--concurrency 3] [--yes]
+ *     the real-world eval (docs/REAL_EVAL.md, evals/fixtures/real/): public design text with public answers. resume
+ *     replays what is recorded and calls the model only for the rest; --repeat n re-runs live into a separate folder
+ *     (stability). Writes evals/results/<date>-real-<set>[-repeat-n].md and .json.
  *   fix-eval [--llm claude-code|recorded|resume] [--model claude-opus-5] [--only id,id] [--yes]
  *     the fix-check eval (docs/FIX_CHECK.md, evals/fixtures/fix-cases.ts) through runFixCheck; claude-code records each
  *     reply into evals/results/fix-check/, recorded replays them (the CI gate does the same).
@@ -31,6 +36,7 @@ import { gateCheck, loadRecording, recordingLlm, replayLlm, saveRecording } from
 import { fixReportMarkdown, runFixEval } from '../../../evals/runner/fix-eval.js';
 import { FIX_CASES } from '../../../evals/fixtures/fix-cases.js';
 import { addMatch, emptyTotals, matchCase, MATCH_VERSION, parseMatch, type MatchItem } from '../../../evals/runner/match.js';
+import { loadRealCases, realReportMarkdown, REAL_SETS, runRealEval, type RealSet } from '../../../evals/runner/real.js';
 
 const AGENT_RECORDED = 'evals/results/recorded';
 const BASELINE = 'evals/results/baseline.json';
@@ -307,6 +313,46 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
     writeFileSync(`${base}.json`, JSON.stringify({ set, subset: which, model, version: MATCH_VERSION, date, totals, keyword, missing }, null, 2));
     console.log(md);
     console.log(`wrote ${base}.md and ${base}.json`);
+    return;
+  }
+  if (cmd === 'real-eval') {
+    const which = flag('set', 'all')!;
+    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign, edge, heldout, heldout2 or all, not "${which.slice(0, 20)}"`);
+    const sets: RealSet[] = which === 'all' ? [...REAL_SETS] : [which as RealSet];
+    const mode = flag('llm', 'recorded')!;
+    if (mode !== 'recorded' && mode !== 'resume' && mode !== 'claude-code') throw new Error('--llm takes recorded, resume or claude-code');
+    const model = flag('model', 'claude-opus-5')!;
+    const judgeModel = flag('judge-model', 'claude-sonnet-5')!;
+    const repeatRaw = flag('repeat');
+    const repeat = repeatRaw === undefined ? undefined : Number(repeatRaw);
+    if (repeat !== undefined && (!Number.isInteger(repeat) || repeat < 1)) throw new Error('--repeat takes a positive whole number');
+    const only = flag('only')?.split(',').map((x) => x.trim()).filter(Boolean);
+    const live = mode !== 'recorded' || repeat !== undefined;
+    if (live) {
+      const n = sets.reduce((a, s) => a + (only?.length ? loadRealCases(s).filter((c) => only.includes(c.id)).length : loadRealCases(s).length), 0);
+      if (!(await confirm(n * 6, `${model} (3 runs, gap check and verifier per case) and ${judgeModel} (match judge)`))) return;
+    }
+    for (const set of sets) {
+      const r = await runRealEval({
+        set,
+        mode: repeat !== undefined ? 'live' : mode === 'claude-code' ? 'live' : mode,
+        ...(live ? { live: () => claudeCodeLlm({ model }), judge: () => claudeCodeLlm({ model: judgeModel }) } : {}),
+        concurrency: Math.max(1, Number(flag('concurrency', '3'))),
+        ...(only ? { only } : {}),
+        ...(repeat !== undefined ? { repeat } : {}),
+        onProgress: (d, t) => process.stderr.write(`${set} ${d}/${t}\r`),
+      });
+      if (r.cases === 0) {
+        console.log(`${set}: no cases in evals/fixtures/real/${set}.json`);
+        continue;
+      }
+      const md = realReportMarkdown(r, live ? model : `recorded (${model})`);
+      const base = `evals/results/${r.date}-real-${set}${repeat !== undefined ? `-repeat-${repeat}` : ''}`;
+      writeFileSync(`${base}.md`, md);
+      writeFileSync(`${base}.json`, JSON.stringify(r, null, 2));
+      console.log(md);
+      console.log(`wrote ${base}.md and ${base}.json`);
+    }
     return;
   }
   if (cmd === 'fix-eval') {

@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Distinct from c1: local filesystem access via URL schemes, not network SSRF\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": false,\n      \"reason\": \"Duplicate of c1: same attack and harm, just describing authentication enabler\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": false,\n      \"reason\": \"Design has no validation to bypass; threat targets hypothetical mitigation, not current design\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Distinct harm from c1: write/execute actions versus read-only information disclosure\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Distinct harm from c2: proxy abuse and reputation damage, not resource exhaustion\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack vector: non-HTTP schemes reading local files, not covered by SSRF-to-metadata threat.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific missing-auth threat enabling abuse and attribution loss; distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific bypass technique (redirect/DNS rebinding) undermining mitigations, distinct from c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct harm: triggering internal state-changing actions via confused deputy, not just reading data.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct harm: abuse as outbound proxy against third parties, not memory exhaustion.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
     {
       "id": "x5",
       "stride": "DenialOfService",
-      "title": "Service works as an open forward proxy: attackers scrape or flood third parties from our egress IPs"
+      "title": "Open proxy: service relays arbitrary third-party fetches from our egress IPs"
     }
   ]
 }

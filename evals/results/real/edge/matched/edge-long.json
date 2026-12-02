@@ -1,0 +1,37 @@
+{
+  "caseId": "edge-long",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Same disclosure: public /debug/env leaks DB password and payment API key.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Leaked database password gives direct read access to the orders database replica"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Leaked payment provider API key lets an attacker act as the company against the payment provider"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Public /debug/env endpoint hands out the database password and payment provider API key"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Order dashboards served on the public load balancer with no stated authentication or tenant checks"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated endpoint abused for resource exhaustion"
+    }
+  ]
+}

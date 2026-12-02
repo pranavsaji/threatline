@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-008\",\n  \"sketch\": {\n    \"components\": [\"docs/topics/auth/passwords.txt\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-008\",\n  \"sketch\": {\n    \"components\": [\"docs/topics/auth/passwords.txt\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: this change is documentation-only — it corrects two documented parameter names (`asetter=None` → `setter`, `encoded_password` → `encoded`) to match `django/contrib/auth/hashers.py`. No runtime code, data flow, trust boundary or LLM feature is introduced or altered, so there is no threat a security reviewer would require a change for. The \"AI assistance\" disclosure describes how the patch was written, not an LLM feature in the product, so the agentic/LLM checks do not apply.\n\nI could not call `submit-threat-model`: `get-review-context` did not return a `submissionToken` in what I was given, and I will not invent one. If you paste the token I will submit this model for EVAL-008.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-008\",\n  \"sketch\": {\n    \"components\": [\"docs/topics/auth/passwords.txt\", \"django/contrib/auth/hashers.py (reference only)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats to report. This work item is a two-line documentation correction: `asetter=None` → `setter` and `encoded_password` → `encoded` in the documented signatures of `acheck_password()` and `is_password_usable()`, matching the real definitions in `django/contrib/auth/hashers.py`. No code paths, data flows, trust boundaries, authentication logic or runtime behaviour change, so there is no attack surface to model. The deterministic signals flagged `credentials` and `llmFeatures`/`agentTools`, but on reading the content those come from the docs *topic* (password hashers) and from the AI-assistance disclosure about how the patch was authored — not from any credential handling or LLM feature being introduced by this change. If anything, correcting the signatures removes a `TypeError` footgun for callers following the docs.\n\nI could not submit this: the `get-review-context` result above contains no `submissionToken`, and I have no live action channel here. To save it, re-run `get-review-context` for EVAL-008 and pass its token to `submit-threat-model`.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

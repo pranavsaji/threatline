@@ -1,0 +1,10 @@
+{
+  "caseId": "fresh-mobile-02",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states open seller sign-up plus chat/photo sending; concrete phishing abuse path.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Server-stored photos with no access control; concrete enumeration attack on private images.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names local chat database; device-access disclosure of full history is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Upload endpoint plus open sign-up named; storage exhaustion is concrete to this design.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Malicious file upload rendered in victim's chat is distinct attack from T2/T4.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"EXIF location leak via served photos is a distinct harm to the sender.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states history only on phone; lack of server-side record enables abuser deniability.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

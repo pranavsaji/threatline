@@ -3,8 +3,8 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"T1\",\n      \"keep\": true,\n      \"reason\": \"Evidence confirms HR/finance spaces are indexed. Concrete attack: unauthorized retrieval without permission checks.\"\n    },\n    {\n      \"id\": \"T2\",\n      \"keep\": true,\n      \"reason\": \"Evidence confirms LLM answers queries. Concrete attack: prompt injection to manipulate LLM behavior. Different vector from T1.\"\n    },\n    {\n      \"id\": \"T3\",\n      \"keep\": true,\n      \"reason\": \"Evidence confirms pages are indexed and retrieved. Concrete attack: tampering with source content. Different vector from authorization.\"\n    },\n    {\n      \"id\": \"T4\",\n      \"keep\": false,\n      \"reason\": \"Evidence doesn't mention logging presence or absence. Not a concrete attack scenario, just missing control recommendation.\"\n    },\n    {\n      \"id\": \"T5\",\n      \"keep\": false,\n      \"reason\": \"Same attack and harm as T1: unauthorized RAG retrieval of sensitive data leading to disclosure.\",\n      \"duplicateOf\": \"T1\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design indexes HR/finance pages with no permission check; concrete unauthorized disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has LLM answering employee questions over RAG context; prompt injection is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Indexing of all Confluence pages supports knowledge-base poisoning via writable pages.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names sensitive HR/finance queries; missing access log is specific to this feature.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same retrieval of unauthorized HR/finance docs into answers/context; duplicates T1.\",\"duplicateOf\":\"T1\"}]}",
+      "modelId": "claude-opus-5"
     }
   ]
 }

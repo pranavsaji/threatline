@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-table",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows unauthenticated admin refund endpoint on public gateway; concrete money-moving attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Order creation endpoint trusts customer app data; concrete price tampering attack on payment flow.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states public gateway and session-only gating; flooding of named payment endpoint is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Refund endpoint lacks caller identity per quote; missing attribution for money-moving action is specific.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design shows unauthenticated health endpoint on public gateway; fingerprinting disclosure is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Different harm: enumerating order existence/volume rather than issuing refunds; needs separate fix.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

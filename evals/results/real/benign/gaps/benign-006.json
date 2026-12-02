@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only asks to \"make it optional on the dashboard to sort the arguments\", a display-ordering toggle in existing dashboard JavaScript that changes no entry point, permission, stored data or dependency.\n\n- Automated abuse (brute force, flooding, mass sign-up, scraping): design has no sign-in, form or API; deterministic signals say `\"auth\":false` and the only described control is \"unchecking a checkbox and having that trigger some javascript\" — not present.\n- Staff/admin screens showing content others supply: the dashboard renders \"the list of commandline arguments\" set by operators at startup — present, already covered by listed threat 3 (rendering into DOM) and threat 1 (disclosure).\n- Privileged actions with no record (delete, refund, role change): design describes no such action, only \"make it optional on the dashboard to sort the arguments\" — not present.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: no such pages; content is \"list of commandline arguments\" in an internal Admin UI — not present.\n- Attacker-controlled text into logs, CSV/spreadsheet exports, emails, headers: design mentions no export, email or logging path — not present.\n- Unconfirmed reviewer threats 1 and 4 (unauthenticated/CSRF write of the sort preference): these depend on an endpoint the design never states; the text says only \"making it optional (unchecking a checkbox and having that trigger some javascript)\" — speculative about how it would be built, so excluded. Unconfirmed 2 and 3 duplicate listed threats 2 and 3.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-006\",\n  \"sketch\": {\n    \"components\": [\"Solr Admin UI dashboard\", \"dashboard JavaScript\", \"commandline args list\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"operator browser to Admin UI\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

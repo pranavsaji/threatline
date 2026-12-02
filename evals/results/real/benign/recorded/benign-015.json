@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"StringUtils\", \"SparkSQLCLIDriver\", \"SqlGraphRegistrationContext\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"StringUtils\", \"SparkSQLCLIDriver\", \"SqlGraphRegistrationContext\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"StringUtils\", \"SparkSQLCLIDriver\", \"SqlGraphRegistrationContext\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a pure identifier rename: `StringUtils.splitSemiColonWithIndex` → `splitSemiColon`, plus updating two in-repo call sites. No behaviour, data flow, trust boundary, authentication path or external interface changes, and the deterministic signals show no data classes, no auth, no third parties and internal exposure only. I found no threat a security reviewer would require a change for, so I am reporting none rather than inventing generic hygiene findings.\n\nOne non-security correctness note for the implementer (not a threat): make sure both call sites and any reflective or string-based references to the old method name are updated, since a missed reference would be a build or runtime break rather than a security issue.\n\nI could not call the Threatline actions in this run, so nothing was submitted — the JSON above is the output. If you want this saved, re-run with the action tools available (I need the `submissionToken` from `get-review-context` for EVAL-015 to submit).",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

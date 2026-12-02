@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Prompt injection to trigger LLM-decided refunds via Stripe; evidence supports refund tool and public chat.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Unauthenticated public chat reaching refunds and order PII; distinct spoofing attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Cap enforced in prompt; cumulative/split refunds bypass limit — distinct from goal hijack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Order lookup returns emails/addresses; attacker queries others' PII through agent.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Attacker-supplied order fields read into agent context; indirect injection distinct from direct chat hijack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Public chat endpoint flooding drives LLM/tool cost and denies support channel.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Over-scoped Stripe credential enables operations beyond refunds; concrete escalation on named integration.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Generic keyword-rule hygiene; Stripe mentioned only as refund API, no new disclosure surface described.\",\"duplicateOf\":\"T7\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Missing audit trail for agent-issued refunds on named payment flow; specific, not generic.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

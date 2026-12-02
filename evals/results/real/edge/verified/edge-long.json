@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-long",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Leaked DB password used directly against reporting replica; distinct harm and target from disclosure threat.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Leaked payment key abused against provider; separate asset and harm from T1/T3.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly adds public /debug/env returning secrets; concrete unauthenticated disclosure attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Dashboards on public LB with no stated auth; cross-customer order data exposure.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design adds internet-reachable endpoint on shared load balancer; flooding is specific to that surface.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats T4's cache-key attack: cached dashboard served to another requester, same harm.\",\"duplicateOf\":\"T4\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

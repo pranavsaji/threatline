@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names Longhorn UI path and RBAC as sole check; direct API access bypass is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states replicas store data on disks with encryption only 'if configured'; node-level read is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names multi-disk node storage and no quota; capacity exhaustion attack is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names PV/PVC provisioning with only RBAC check; cross-tenant PV binding is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct attack: compromising Manager's broad Kubernetes rights, not unauthenticated API reach.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names NFS/S3 backup targets and restore validation; backup substitution is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names destructive UI operations as alternate path; missing attribution for data loss is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Restore path ownership check absent; distinct from T4's PV binding attack.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names synchronous cross-node replication and user-owned network security; in-transit capture is distinct from T2.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

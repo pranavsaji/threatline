@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: security — the change makes the client \"Change the log message to something like `ipc.BlockingRpcConnection - Exception encountered while connecting to the server myhost.realm.net:`\", altering what data is written to logs.\n\n- Automated abuse of a reachable entry point: no sign-in, form, email/SMS or public API in this design; it only touches a client-side log line in \"the saslConnect path in the blockingRPC client\" — not applicable.\n- Staff/admin screens showing user-supplied content: none in the design — not applicable.\n- Delete/moderate/refund/role-change without a record: no such action; the change only adds detail to a failure message — not applicable.\n- Personal/financial pages cacheable by browsers/CDNs: no HTTP responses or documents in the design — not applicable.\n- Attacker-controlled text reaching logs/CSV/headers: the only value added is \"the server myhost.realm.net\", described as the server the client failed to connect to; the design never states this value is attacker- or remote-supplied, so the single-reviewer log-forgery threat depends on how the value is obtained and is not supported — not reportable.\n- Single-reviewer DoS (retry loop flooding logs): the design states only \"We were seeing timeout issues in our deployment\", with no retry loop, log volume or rate described — not supported by the design text.\n- Single-reviewer hostname/realm disclosure: same weakness and same harm as listed threat 1 — already covered.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-025\",\n  \"sketch\": {\n    \"components\": [\"BlockingRpcConnection (hbase-client)\", \"saslConnect path\", \"application logs\"],\n    \"dataStores\": [\"application log files\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"client to RPC server\", \"log consumers vs cluster operators\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

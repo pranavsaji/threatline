@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design moves author-supplied expressions into apiserver process; concrete attack on evaluator sandbox.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show CEL evaluated in critical serving path; costly rules stalling control plane is concrete.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; cel-go is a library dependency, not a third-party service receiving data.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design adds rule failure messages/field references; disclosure via API errors is concrete to feature.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design adopts cel-go into apiserver; supply-chain tampering of admission decisions is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm CEL expressiveness limits and webhook replacement; weakened validation admitting unsafe objects is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Rules now live in CRD object; CRD editor disabling control is a distinct privilege attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Always-rejecting rule blocking all writes to a kind is a distinct DoS from expensive-rule exhaustion.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-034",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-034\",\n  \"sketch\": {\n    \"components\": [\"Queue tab sort dialog\", \"Sort order button\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-034\",\n  \"sketch\": {\n    \"components\": [\"AntennaPod Android app\", \"Queue tab\", \"Sort dialog\", \"Sort order button\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a client-side layout defect: the ascending/descending triangle on the \"Schlaues Mischen\" sort button is clipped when the localised label is long (\"The triangle is instead cut off, because the text ‘Schlaues Mischen’ with the triangle does not fit in the button.\"). There is no authentication, no data store, no network boundary, no user-supplied input that crosses a trust boundary, and no sensitive data class involved — the only impact is that a local user cannot see which sort direction is active. I found no threat a security reviewer would require a change for, so the threat list is empty rather than padded with generic hygiene items.\n\nI have no Threatline actions available in this session, so I could not call `get-review-context` for a `submissionToken` or call `submit-threat-model`; the JSON object above is the output. If you run this through the Threatline panel or the automation rule, it will submit with the token from the live context call.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-034\",\n  \"sketch\": {\n    \"components\": [\"Queue tab\", \"Sort dialog\", \"Sort order button (smart shuffle)\", \"Sort direction indicator\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

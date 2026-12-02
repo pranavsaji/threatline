@@ -3,8 +3,8 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"T1\",\n      \"keep\": true,\n      \"reason\": \"Query string API keys create concrete logging exposure risk; evidence supports attack vector\"\n    },\n    {\n      \"id\": \"T2\",\n      \"keep\": true,\n      \"reason\": \"Non-expiring keys enable indefinite impersonation post-theft; distinct from T1's initial exposure\"\n    },\n    {\n      \"id\": \"T3\",\n      \"keep\": true,\n      \"reason\": \"No rate limiting enables resource exhaustion DoS; evidence confirms vulnerability exists\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states API key in query string; leakage via logs/history is a concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design says keys never expire; stolen key gives indefinite impersonation with no revocation.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design says no rate limiting on public API; flooding of internet-reachable endpoint is specific.\"}]}",
+      "modelId": "claude-opus-5"
     }
   ]
 }

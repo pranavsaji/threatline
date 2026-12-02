@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-copy",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed items:\n- Automated abuse (brute force / mass sign-up / scraping): design mentions \"On the sign-in page\" but states \"No behaviour changes; only the text shown on screen changes\" — no new endpoint or rate-limited action is added; brute force on credentials is already in the agreed list (\"reuses stolen or guessed credentials\").\n- Staff/admin screens showing user-supplied content: not present — design only covers \"rename the field label 'Password' to 'Your password'\".\n- Privileged actions without an audit record (delete, refund, role change): not present in design text.\n- Personal/financial documents cacheable by browsers/CDNs: not present; no document or page content beyond label text.\n- Attacker-controlled text flowing into logs, CSV, emails, headers: not present; the only changed values are static labels from the \"new style guide\".\n\nNo gaps.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"unauthenticated visitor to authenticated session\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

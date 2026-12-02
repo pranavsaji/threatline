@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has tenant-authored ExternalSecret fetched with operator's broad credentials; concrete confused-deputy attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Generators minting STS/ECR/Vault tokens are in design; distinct attack from fetching existing secrets.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Continuous watch/re-fetch sync loop is in design; resource exhaustion of shared provider credential is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"PushSecret to central source of truth with delete policy is quoted; tampering attack concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states etcd encryption only optional and ESO provides no encryption; plaintext recovery concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Operator's cross-namespace RBAC and provider credentials are in design; pod compromise exposes all.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Webhook provider/generator in design; attacker-controlled URL enables exfiltration/SSRF from trusted position.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Admission webhook validation and cert controller renewal are quoted; availability/cert failure bypass is concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design explicitly disclaims auditing; shared operator identity makes attribution of reads/pushes impossible.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Create-or-update of target Secret quoted; name collision hijacking neighbouring workload is a distinct harm.\"},{\"id\":\"T11\",\"keep\":false,\"reason\":\"Same PushSecret delete-policy propagation harming remote consumers already covered.\",\"duplicateOf\":\"T4\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

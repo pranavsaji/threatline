@@ -1,0 +1,57 @@
+{
+  "caseId": "kep-024",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe admission policy bypass via the /ephemeralcontainers UPDATE subresource vs CREATE path.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Debug container can read the target container's filesystem, including mounted secrets"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Arbitrary image pulled at debug time bypasses image provenance controls"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Unlimited, unbounded ephemeral containers can evict production pods and exhaust nodes"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Debug container with SYS_ADMIN/SYS_PTRACE breaks into the target container and modifies it"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "Debug shells cannot be killed or removed, giving durable hidden access"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Pod security and admission policies written for pod creation can be bypassed via the subresource"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Shared debug terminal lets another party observe and inject commands"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Debug container output before attach is written to pod logs, spreading secrets to the log store"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Read-only support viewers gain code execution in other tenants' pods via the debug path"
+    }
+  ]
+}

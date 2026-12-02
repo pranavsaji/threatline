@@ -50,10 +50,11 @@ describe('the verdict comment when a review settles', () => {
     expect(posted).toHaveLength(1);
     const expected = readFileSync(new URL('../fixtures/comments/verdict-pay-7-blocks.txt', import.meta.url), 'utf8').trimEnd().split('\n');
     expect(textOf(posted[0]!.adf)).toEqual(expected);
-    // ADF only: the verdict line in bold, the reasons as a list, no mentions or links.
+    // ADF only: the verdict line in bold, no mentions or links. Only open requirements block, so the headline counts
+    // them and there is no one-item list of reasons.
     const doc = posted[0]!.adf as { type: string; version: number; content: Array<{ type: string; content: Array<{ marks?: unknown }> }> };
     expect([doc.type, doc.version]).toEqual(['doc', 1]);
-    expect(doc.content.map((n) => n.type)).toEqual(['paragraph', 'paragraph', 'bulletList', 'paragraph', 'paragraph', 'paragraph', 'paragraph']);
+    expect(doc.content.map((n) => n.type)).toEqual(['paragraph', 'paragraph', 'paragraph', 'paragraph', 'paragraph', 'paragraph']);
     expect(doc.content[0]!.content[0]!.marks).toEqual([{ type: 'strong' }]);
     expect(JSON.stringify(posted[0]!.adf)).not.toMatch(/"mention"|"link"/);
     expect(await stageOf(t, reviewId)).toMatchObject({ status: 'done', checkpoint: { state: 'block', blockingCount: 3 } });
@@ -207,6 +208,12 @@ describe('verdictCommentLines: wording and the leak rule', () => {
     facts: [ISSUE_FACT, PAGE_FACT, PARENT_FACT],
     requirements: [],
     ...over,
+  });
+
+  it('when only open requirements block, the headline counts them and no one-line list repeats the count', () => {
+    const lines = verdictCommentLines(input({ verdict: { state: 'block', blockingCount: 2, reasons: [{ code: 'open_requirement', message: '2 open security requirements at High or above.', requirementIds: ['r1', 'r2'] }] } }));
+    expect(lines.slice(0, 2)).toEqual([`Threatline security review: ${VERDICT.block.icon} ${VERDICT.block.label}`, '2 security requirements stand between this work item and Done.']);
+    expect(lines.some((l) => l.includes('2 open security requirements at High or above.'))).toBe(false);
   });
 
   it('uses the panel\'s verdict wording for every state (one shared source of words)', () => {

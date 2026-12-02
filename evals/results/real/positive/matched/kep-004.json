@@ -1,0 +1,42 @@
+{
+  "caseId": "kep-004",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover attacker-controlled endpoint feeding fake log data once TLS verification is skipped.\"}]}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any user who can read pod logs can force the insecure path; no admin-only gate"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Cluster operators cannot disable the insecure option for their cluster"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Attacker on the node network impersonates a kubelet and feeds fake pod logs"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Insecure transport reused beyond log fetches lets an impostor steal apiserver credentials"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "No record that a log response came from an unverified backend"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Safety rests on an unenforced assumption that apiserver-to-kubelet auth is certificate based"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-024",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"New leading-chunk buffering is in design; unbounded memory growth per stream is a concrete attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Concerns provenance of contributed code and absence of flags/differential tests — how the change is made, not feature behaviour.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Quadratic accumulation on out-of-scope paths is pre-existing; this change neither adds it nor widens reach.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design introduces TypeError fallback; attacker-triggered fallback restoring measured 17s stall is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Attacks the new one-shot merge of tool call arguments quoted in design; divergent tool invocation is concrete harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

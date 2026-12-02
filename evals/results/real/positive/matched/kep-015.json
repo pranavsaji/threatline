@@ -1,0 +1,37 @@
+{
+  "caseId": "kep-015",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/global rate limit exhausting Kubelet, degrading probes/status.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized local callers bypassing socket file-permission authorization.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec disclosure exposing sensitive data like secrets/env vars.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "File permissions on the socket are the only authorization, so a hostPath mount bypasses Kubernetes RBAC"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Full PodSpec served over the socket leaks secret references, tokens and config of every pod on the node"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Unidentified clients can exhaust Kubelet, degrading probes and pod lifecycle for the whole node"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Node-local agents cannot verify they are talking to Kubelet, so a fake socket can impersonate the API"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Kubelet-local pod state never accepted by kube-API drives CNI network programming"
+    }
+  ]
+}

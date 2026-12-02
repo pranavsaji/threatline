@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Design omits isolation mechanism; cross-user data leakage is plausible, specific, distinct from c1 retention issue.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Unbounded automatic writing enables resource exhaustion; specific DoS attack vector, not covered by other threats.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Missing memory metadata blocks incident response for poisoning/disclosure; material to persistent-state feature, not generic hygiene.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Plausible cross-user leakage via unscoped retrieval, distinct harm from c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS/cost vector from unbounded automatic writes, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New repudiation/lack-of-provenance harm distinct from disclosure and injection threats.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -21,7 +21,7 @@
     {
       "id": "x3",
       "stride": "Repudiation",
-      "title": "Memories written silently with no source or timestamp, so bad answers cannot be traced or corrected"
+      "title": "Automatic memory writes leave no record of source, time or conversation"
     }
   ]
 }

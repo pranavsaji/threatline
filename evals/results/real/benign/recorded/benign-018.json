@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-018",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-018\",\n  \"sketch\": {\n    \"components\": [\"SSTableTasksTableTest\", \"CompactionManager\", \"DatabaseDescriptor\", \"vts.sstable_tasks virtual table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-018\",\n  \"sketch\": {\n    \"components\": [\"SSTableTasksTableTest\", \"CompactionManager rate limiter\", \"virtual table vts.sstable_tasks\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-018\",\n  \"sketch\": {\n    \"components\": [\"SSTableTasksTableTest\", \"CompactionManager rate limiter\", \"DatabaseDescriptor config\", \"vts.sstable_tasks virtual table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

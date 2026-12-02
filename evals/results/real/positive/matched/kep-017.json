@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-017",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Unparsable selectors ignored, causing authorization to proceed unscoped, matches E1's concern.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe client sending selectors on verbs that don't honor them, causing SAR to misjudge scope.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Node authorizer restriction covers only list and watch, leaving DeleteCollection unscoped"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Attacker-chosen selectors are parsed and shipped to external authorizers on every list and watch"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Selector parsing disagreement between apiserver and webhook allows authorization bypass"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "SubjectAccessReview trusts the client to send verb and selector combinations that are actually honored"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "Audit records do not show which selector the authorization decision was based on"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "CEL authorizer silently ignores unparseable or verb-invalid selectors, so policies grant more than their author intended"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Selector-aware SelfSubjectAccessReview becomes an oracle for node names, label scopes and policy shape"
+    }
+  ]
+}

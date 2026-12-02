@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-023",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm quadratic frame-selection work and nested-group handling; concrete hang/data-loss attack via crafted deeply nested drawing.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

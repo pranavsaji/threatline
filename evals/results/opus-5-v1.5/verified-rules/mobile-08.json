@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-08",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms email-only sign-up and $10 dual credit; concrete mass referral farming attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design mentions referral codes with no stated randomness; code enumeration is a distinct attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; design adds no credential/session authentication surface, only email-only sign-up already covered.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct attack: replaying/stacking redemptions on one account to multiply credit.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Self-referral via second account is same farming attack on same payout as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Email-only sign-up enables account enumeration; distinct harm of disclosing membership.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names real-money credit grants; missing redemption attribution is specific, not generic.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

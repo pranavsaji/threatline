@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-018",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design's new table-scan preference for unbounded scans is quoted; attacker-submitted unfiltered query/join starving engine is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct mechanism: zero-cost/zero-size heuristic picking index scan, quoted in design; separate pathological-plan DoS.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

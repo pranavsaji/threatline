@@ -86,6 +86,9 @@ export function applySuppressions(
  */
 export function gateThreats<T extends Threat>(threats: readonly T[], o: { blockAtOrAbove: Severity; now: Date; activeRuleIds?: ReadonlySet<string> }): T[] {
   return threats.map((t) => {
+    // Advisory (core/impact.ts): an accepted, non-Critical AI threat listed for information on a change with no security
+    // impact gates nothing. A Critical one, or one waiting for a champion, gates whatever its mark says.
+    if (t.advisory && t.state === 'accepted' && t.origin !== 'baseline' && t.severity !== 'Critical') return { ...t, state: 'covered' };
     if (t.state !== 'suppressed') return t;
     const s = t.suppression;
     const holds =

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-011",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm wrapper misattributes log source location; threat concretely attacks that traceability gap for deniability.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

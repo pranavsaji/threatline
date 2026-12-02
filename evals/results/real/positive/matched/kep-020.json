@@ -1,0 +1,52 @@
+{
+  "caseId": "kep-020",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover gaining unauthorized write access to system/host cgroups via missing nsdelegate enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both cover container rewriting its own cpu/memory limit files to exceed allocation, causing resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both cover feature enabling bypass of pod security/RBAC restrictions in restricted environments.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat specifically addresses cpuset.cpus manipulation to steal CPUs from CPU Manager allocations.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both cover unbounded sub-cgroup creation exhausting node kernel memory outside container's own limit.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any user who can create a pod can opt in, with no RBAC or Pod Security Standards gate"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Unbounded sub-cgroup creation exhausts non-swappable kernel memory on the node"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Writable cgroup mount on a node without nsdelegate exposes the whole host cgroup hierarchy"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Container rewrites its own cpu.max and memory.max to exceed its allocation"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Field accepted but silently ignored by older runtimes or cgroup v1 nodes"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "One container in a pod rewrites the cgroup limits of its sibling containers"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Container writes its own cgroup control files to freeze or hide processes and resist eviction"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Readable cgroupfs mount leaks other tenants' cgroup paths and live resource metrics"
+    }
+  ]
+}

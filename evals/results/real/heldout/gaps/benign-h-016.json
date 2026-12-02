@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-016",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds a new data field to an operator-facing view: \"It would be nice to also have the component type of the provenance event next to the event type.\"\n\nCheck of commonly-missed threats:\n- Automated abuse / scraping / brute force: no sign-in, form, email/SMS or sign-up in this design; the only reachable action is \"the lineage allows someone to see the chain of events for a given flowfile\" — repeated expansion cost is already covered by listed threat 1. Not a new gap.\n- Staff/admin screens showing user-supplied content: the lineage view is an operator debugging screen, but the design only states \"the component type of the provenance event\" is added; it does not state any user-supplied free text or file content, and the XSS variants raised by one reviewer rest on rendering details (\"SVG text/tooltip/innerHTML\") rather than on anything the design says. Not reportable.\n- Delete/moderate/refund/approve/role-change without a record: none in this design; it is read-only (\"the provenance data is extremely useful and the lineage allows someone to see the chain of events\"). Accountability of event labels is already covered by listed threat 2.\n- Cacheable personal/financial documents: no such pages or documents named; design is \"In provenance lineage, display component type next to event type\". Not present.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails or headers: the design names no export, email, log or header sink. Not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-016\",\n  \"sketch\": {\n    \"components\": [\"NiFi UI lineage graph\", \"provenance repository\", \"flow controller\"],\n    \"dataStores\": [\"provenance repository\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"operator browser to NiFi web API\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

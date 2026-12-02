@@ -1,0 +1,57 @@
+{
+  "caseId": "kep-014",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Both cover disclosure of snapshot metadata via the networked API itself.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded access causing denial-of-service on the metadata service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe a caller gaining access to metadata of VolumeSnapshots it shouldn't access.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "No defined authorization model lets any token holder read snapshot metadata for other tenants"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "CSI driver metadata service on the UNIX socket is reachable without the sidecar's authentication"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Tampering with the SnapshotMetadataService CR redirects backup apps to a rogue endpoint that harvests tokens"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Bearer token carried in every request body is easy to capture and replay"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Client-supplied restart offsets and object names are trusted by the metadata stream"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Sidecar fetches provisioner secrets on behalf of client-named objects (confused deputy)"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Unbounded concurrent metadata streams exhaust the sidecar, driver and storage provider"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Metadata access bypasses the API server, so cross-tenant reads leave no audit trail"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Allocated/changed block maps let a legitimate reader infer tenant volume contents and activity"
+    }
+  ]
+}

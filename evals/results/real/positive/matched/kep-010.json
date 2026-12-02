@@ -1,0 +1,42 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover driver writing secret files outside intended mount path via path traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods/users fetching external secrets beyond their entitled scope via SecretProviderClass.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A namespace user writes a SecretProviderClass that makes the driver fetch secrets they are not entitled to"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Credentials or secrets leaked"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Attacker-controlled file path mapping writes secret files outside the intended mount"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Optional Secret sync lets a tenant create or overwrite Kubernetes Secrets in their namespace"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Tenant-created mounts and rotation watches exhaust the external secret store quota for the whole cluster"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "No record of which workload consumed which external secret"
+    }
+  ]
+}

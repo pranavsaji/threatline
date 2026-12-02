@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-009",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe costly CEL expressions exhausting apiserver CPU/memory on every write.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe untrusted CEL expressions escaping sandbox to execute code in apiserver.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "CRD authors gain expression execution inside the kube-apiserver process"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Expensive CEL rules run inside the apiserver on every write and can stall the control plane"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Rule failure messages echo object contents, leaking personal data to the caller"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Third-party expression library becomes part of the apiserver trust base"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Validation silently lost when webhook checks are replaced by CEL rules CEL cannot express"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Whoever edits the CRD can delete or relax a validation rule and stored objects are never re-validated"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "A rule that nothing satisfies blocks every write of a resource kind, with no fail-open switch the webhooks had"
+    }
+  ]
+}

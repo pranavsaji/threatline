@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design lists 'none' auth option and default getting-started config; concrete unauthenticated tuple/model write takeover.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names psk shared secret auth; impersonation and non-attribution is a concrete distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states in-memory store is the default; loss of tuples causing fail-open/outage is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design specifies OIDC jwks_uri discovery and RS256 tokens; unpinned issuer/audience token acceptance is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design lists recursive relations and streamed-list-objects; graph expansion exhausting central authz service is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design exposes expand/list-users/tuples read/list.changes; enumeration of relationship graph discloses access data.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design shows authenticated clients reach full stores/models/tuples API; unscoped credential privilege escalation distinct from T1/T2.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names MySQL/Postgres datastore and operator migration; direct DB tampering bypassing API checks is concrete.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

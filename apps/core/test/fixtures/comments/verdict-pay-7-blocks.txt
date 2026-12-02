@@ -1,6 +1,5 @@
 Threatline security review: ✕ Blocks Done and merge
-1 thing stands between this work item and Done:
-• 3 open security requirements at High or above.
+3 security requirements stand between this work item and Done.
 4 threats: 3 High, 1 Medium.
 Top risk (High): Anyone on the internet could post a fake refund and get money back.
 4 security requirements. One click turns the 4 open ones into tasks: "Turn 4 requirements into tasks" in the Threatline panel.

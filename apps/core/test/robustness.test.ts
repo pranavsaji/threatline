@@ -107,7 +107,8 @@ describe('runs stored in arrival order before a deploy (seam review 1)', () => {
 describe('too few valid runs fail closed (bug 7)', () => {
   it('two of three engine runs failing settles the review as failed with the reason and a re-run, not ready on one run', async () => {
     let n = 0;
-    const llm = new FakeLlm({ extract, propose: (req) => (++n <= 2 ? 'I could not do this.' : RUN(req)), verify: keepAll });
+    // Two runs fail, and so does the one repair each gets (jobs run one after another here: run, repair, run, repair).
+    const llm = new FakeLlm({ extract, propose: (req) => (++n <= 4 ? 'I could not do this.' : RUN(req)), verify: keepAll });
     const t = coreDeps({ policy: enginePolicy, llm });
     await handleJob(t.deps, { kind: 'gather', issueId: ISSUE, reason: 'created' });
     await drain((j) => handleJob(t.deps, j), t.pushed, 200);

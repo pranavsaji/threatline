@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-007\",\n  \"sketch\": {\n    \"components\": [\"Login screen\", \"Account provider screen\", \"Modifier.bringIntoViewOnImeVisible()\", \"Scrollable field container\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-007\",\n  \"sketch\": {\n    \"components\": [\"Login screen\", \"Account provider screen\", \"bringIntoViewOnImeVisible modifier\", \"Scrollable field container\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a client-side layout fix: it applies an existing `Modifier.bringIntoViewOnImeVisible()` so the focused login field scrolls above the software keyboard. It changes no authentication logic, no data handling, no network calls and no storage — the password field's value, validation and transmission are untouched. The only noted gap is test coverage (\"No new automated test\"), which is a quality concern rather than a security threat, and the AI-assisted-PR checkbox refers to how the patch was written, not to any LLM feature in the product.\n\nSo I have no threats that would justify requiring a change here, and I won't invent any.\n\nI can't call actions in this session, so the JSON above is the output; nothing was submitted to Threatline. If you want it saved against EVAL-007, re-run this in the Threatline panel (or an automation run) where `submit-threat-model` is available with the `submissionToken`.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-007\",\n  \"sketch\": {\n    \"components\": [\"Login screen\", \"Account provider screen\", \"Password text field\", \"bringIntoViewOnImeVisible modifier\", \"Scrollable container\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNothing here needs a security change. The work item is a client-side layout fix: it applies an existing `Modifier.bringIntoViewOnImeVisible()` to the login and account-provider fields so the focused field scrolls above the software keyboard. It adds no new network calls, no new data storage, no new trust boundary, and no change to how credentials are validated, transmitted or persisted — the password field's value handling is untouched. The only gaps are test-coverage ones the author already documents (\"No new automated test\", unchecked device boxes), which is a quality concern for the maintainer rather than a threat. Reporting invented threats on a keyboard-inset fix would just add noise.\n\nI could not call `submit-threat-model` because the `get-review-context` output above did not include a `submissionToken`. If you re-run the review context action and share the token, I will submit this (empty) threat model for EVAL-007 unchanged.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

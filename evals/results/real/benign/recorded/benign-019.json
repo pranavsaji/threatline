@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-019",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-019\",\n  \"sketch\": {\n    \"components\": [\"test YAML configurations\", \"commitlog\"],\n    \"dataStores\": [\"commitlog\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-019\",\n  \"sketch\": {\n    \"components\": [\"test YAML configurations\", \"commitlog\"],\n    \"dataStores\": [\"commitlog\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call `get-review-context`/`submit-threat-model` in this turn (no submission token was available), so the JSON is output directly.\n\nReview summary: EVAL-019 only changes `commitlog_sync` in test configuration files from `batch` to the product default `periodic/10s`. There is no attacker-reachable surface, no trust boundary, no authentication or authorization logic, no personal data, secrets or payment flow, and no LLM or agent behaviour involved. The only effect described is test fidelity and test duration (\"we might get a bit of a reduction in testing duration out of the change\"). Durability trade-offs of `periodic` versus `batch` would matter in a production deployment, but this item scopes the change to test YAMLs, so a security reviewer would not require a change here. No threats reported.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "No `submissionToken` was returned by `get-review-context`, so I cannot call `submit-threat-model`. Outputting the JSON object only.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-019\",\n  \"sketch\": {\n    \"components\": [\"Test configuration YAMLs\", \"Commitlog\", \"CI test harness\"],\n    \"dataStores\": [\"Commitlog\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis epic changes `commitlog_sync` in test-only YAML configuration from `batch` to the product default (`periodic/10s`), described as: \"Since nearly the beginning of the project, we've used {{commitlog_sync: batch}} in our test configurations. However, the default is periodic/10s.\" There is no external exposure, no authentication or authorization surface, no data classes, no new interface and no LLM or agent features. The only consequence is which durability mode the test suite exercises — a test-coverage and reliability concern rather than an attacker-reachable weakness — so there are no threats a security reviewer would require a change for.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

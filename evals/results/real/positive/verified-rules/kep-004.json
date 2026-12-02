@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-004",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds optional client-set field while targeting cluster-admins; concrete privilege gap for any pods/log reader.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same weakness as T1: insecure path reachable by any pod-log reader with no admin control.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm apiserver skips kubelet cert verification; concrete impostor-kubelet fake log attack.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Depends on hypothetical future reuse of transport or regression; design states redirects blocked and bidirectional out of scope.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names the insecure log read but no audit marker; forensic attribution gap specific to this feature.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct harm and fix: relayed body injects escape sequences/forged entries into kubectl terminal and log pipelines.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design adds insecure transport relaying backend stream; resource exhaustion of apiserver is a distinct attack and fix.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

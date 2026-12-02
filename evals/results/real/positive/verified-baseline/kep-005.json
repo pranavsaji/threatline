@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm agent is mandatory sole path with unverified kubelet retry; concrete node isolation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"DIAL_REQ destination is agent-supplied and server dials it; SSRF pivot on master network is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states local listener forwards to KAS with no client authentication; on-node workload abuse is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Kubeconfig/service endpoints point at local IP; local impersonation of KAS to harvest tokens is a distinct attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"SNI-based routing to dedicated KAS is quoted; client-controlled SNI cross-cluster pivot is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Transparent forwarding and fresh server-side TCP connection quoted; audit attribution loss is design-specific.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Credential provisioned on worker filesystem with no exchange/rotation defined; theft enables rogue tunnel, distinct from T3.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Flooding reachable listener to exhaust agent/server connections is a distinct attack and harm from T1 and T3.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

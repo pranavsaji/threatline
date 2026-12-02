@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-032",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change only adds \"a simple dot indicator prior to the selected item to denote it is the option currently sorting the message list\", a purely visual indicator in an existing sort drop-down.\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or data-returning API in the design; the only change is \"Sort by list has a simple dot indicator prior to the selected item\" — not applicable.\nStaff/admin screens showing user-supplied content: none described; design covers only \"The drop-down list for message list\" sort options — not applicable.\nPrivileged actions without a record (delete, moderate, refund, roles, money): none; no action is added, only an indicator of \"which sort option has been selected\" — not applicable.\nCacheable personal/financial documents or pages: none; no new page, document or response is introduced — not applicable.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers: none; the indicator is a \"simple dot indicator\" rendered from the app's own sort options — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-032\",\n  \"sketch\": {\n    \"components\": [\"message list UI\", \"sort drop-down\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

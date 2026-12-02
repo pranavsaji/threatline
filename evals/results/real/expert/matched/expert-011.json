@@ -1,0 +1,57 @@
+{
+  "caseId": "expert-011",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"MITM/compromised build tampers code to exfiltrate user input, same mechanism.\"},{\"expected\":\"E2\",\"reported\":\"T8\",\"reason\":\"Local access reading unencrypted local storage data.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers person-in-browser read/modify of stored input specifically.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Write access to S3 bucket objects modifies code to exfiltrate data.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers privileged IAM principal altering CloudFront origin.\"},{\"expected\":\"E6\",\"reported\":\"T9\",\"reason\":\"Spoofed/attacker-controlled lookalike deployment tricking users, similar domain confusion issue.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No DDoS-against-CloudFront availability threat reported.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No cost-based DoS threat reported.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Supply-chain/dependency compromise injecting malicious code into CI/CD, same mechanism.\"},{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Malicious imported JSON with script tags causing XSS exfiltration of local storage.\"},{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No threat about researcher publicizing XSS vulnerability via social media.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat about malicious PR merge into repo source.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No threat about vulnerable 3rd party package itself (distinct from T1's CI compromise).\"},{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No threat about forked deployment with added data exposed without auth.\"},{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No DOM-based unexpected datatype input threat reported.\"},{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No threat about disabling client-side validation regex via DevTools to demo XSS.\"},{\"expected\":\"E17\",\"reported\":\"T6\",\"reason\":\"Malicious/unexpected import data corrupting workspace causing unusable tool, closest match.\"},{\"expected\":\"E18\",\"reported\":\"T2\",\"reason\":\"Malicious JSON import causing exfiltration via embedded malicious content, same vector.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No threat about benign extension bypassing import validation via XSS.\"},{\"expected\":\"E20\",\"reported\":\"T5\",\"reason\":\"Extension/other script reading local storage to exfiltrate data, closest same-origin storage theft.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "A compromised CI pipeline or dependency silently replaces the app served to every user"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "A shared threat model JSON file can inject script that runs in the victim's workspace"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Exported threat models and diagrams leak unmitigated weaknesses when shared or committed"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Reaching the S3 website bucket directly bypasses CloudFront and the WAF"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Threat models in local storage are readable by any other site on the shared github.io origin"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "A crafted application URL silently overwrites or seeds the victim's workspaces"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "The only copy of a threat model is lost when browser storage is cleared or evicted"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Threat models sit unencrypted on the device, readable by anyone who later uses that browser profile"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Deployments are reachable by anyone because no option includes authentication by default"
+    }
+  ]
+}

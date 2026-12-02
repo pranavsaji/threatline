@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-019",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover sensitive credential/config data leaking via storage, logs, or process visibility.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both describe untrusted/replaced plugin binary executing with controller's identity and privileges.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"T5 already matched E2; no distinct reported threat covers path hijack tampering specifically.\",\"matched_note\":\"see below\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both address missing RBAC/scoping, controller holding excessive cross-cluster privileges.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Cluster endpoint taken from the ClusterProfile sends live credentials to an attacker-chosen server"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Credential handling and caching are unspecified, so member cluster tokens can leak to disk, logs or process listings"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Forgeable local signals let a co-located workload impersonate the controller and obtain cluster credentials"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "No scoping requirement means one controller holds credentials for every cluster in the inventory"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Replaced or planted plugin binary runs arbitrary code with the controller's identity"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Long-lived static credentials can be replayed indefinitely once stolen"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "No record of which controller obtained credentials for which member cluster"
+    }
+  ]
+}

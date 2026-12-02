@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a kubelet gRPC pod-info API; no AI agent or LLM prompt surface. Keyword rule misfire on 'agents'.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states no authorization, only socket file permissions; concrete RBAC bypass via hostPath mount.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design serves full PodSpec; concrete disclosure of secret references for all node pods.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design admits added kubelet load with only vague rate limit; node-wide probe/lifecycle degradation is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No server identity; socket substitution feeding CNI false readiness is a distinct spoofing attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly returns unaccepted local state and static pods; tampering drives CNI programming—distinct from T5.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same unauthenticated socket read of full pod specs for secret harvesting as T3/T2; no distinct attack.\",\"duplicateOf\":\"T3\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

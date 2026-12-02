@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-030",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-030\",\n  \"sketch\": {\n    \"components\": [\"partial_dependence\", \"PartialDependenceDisplay\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-030\",\n  \"sketch\": {\n    \"components\": [\"partial_dependence\", \"PartialDependenceDisplay\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-030\",\n  \"sketch\": {\n    \"components\": [\"partial_dependence\", \"PartialDependenceDisplay\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was returned in the context I was given, so I could not call `submit-threat-model`. The JSON object is above.\n\nThis work item is a pure public-API parameter rename (`percentiles` → `quantile_levels`) in an in-library plotting/inspection function: no authentication, no data stores, no external services, no untrusted input handling and no trust boundary is introduced or changed (\"This issue proposes to rename `percentiles` to `quantile_levels`\"). There is no attack a security reviewer would require a design change for, so no threats are reported. The only risk is a backwards-compatibility break for callers, which is a correctness/deprecation concern rather than a security threat.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

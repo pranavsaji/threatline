@@ -15,6 +15,14 @@ describe('panel headline: what stands between this work item and Done', () => {
     expect(headlineOf(verdict({ reasons: ['a', 'b', 'c', 'd'].map(reason) }))).toBe('4 things stand between this work item and Done (the first three below):');
   });
 
+  it('when only open requirements block, counts them (as a sentence when nothing is listed after it, as in a comment)', () => {
+    const only = verdict({ reasons: [{ code: 'open_requirement', message: '3 open security requirements at High or above.', requirementIds: ['r1', 'r2', 'r3'] } as V['reasons'][number]] });
+    expect(headlineOf(only)).toBe('3 security requirements stand between this work item and Done:');
+    expect(headlineOf(only, { listed: false })).toBe('3 security requirements stand between this work item and Done.');
+    const one = verdict({ reasons: [{ code: 'open_requirement', message: 'm', requirementIds: ['r1'] } as V['reasons'][number]] });
+    expect(headlineOf(one)).toBe('1 security requirement stands between this work item and Done:');
+  });
+
   it('a pass says nothing stands in the way; warn-only and break-glass still name what is open', () => {
     expect(headlineOf(verdict({ state: 'pass' }))).toBe('Nothing stands between this work item and Done or merge.');
     expect(headlineOf(verdict({ state: 'warn', reasons: [reason('a')] }))).toBe('Warn only: Done and merge go through for now, but 1 thing stands in the way.');

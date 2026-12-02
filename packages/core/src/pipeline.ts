@@ -75,16 +75,28 @@ export async function callText(
  */
 export async function engineAgentRun(deps: StageDeps, review: Review, bundle: ContextBundle, usage: Usage): Promise<Result<Sample>> {
   const ctx = renderReviewContext(buildReviewContext(bundle, { revision: review.revision }));
-  const r = await callText(deps, usage, {
+  const req = {
     system: agentPrompt(),
     user: `${automationPrompt(bundle.issueKey)}\n\nResult of get-review-context:\n${ctx}`,
-    tier: 'deep',
+    tier: 'deep' as const,
     maxOutputTokens: 16000,
-    purpose: 'propose',
-  });
+    purpose: 'propose' as const,
+  };
+  const r = await callText(deps, usage, req);
   if (!r.ok) return r.error.code === 'budget' ? r : ok({ failed: r.error.code });
-  return ok(agentSampleFromText(r.value, bundle.issueKey));
+  const sample = agentSampleFromText(r.value, bundle.issueKey);
+  if (!('failed' in sample) || !REPAIRABLE.has(sample.failed)) return ok(sample);
+  // A strong model sometimes breaks or cuts its JSON (about 4% of runs on the real-world eval): one repair, so a
+  // malformed answer does not count as a missing run (which leaves the review short and the rule-based floor unchecked).
+  const again = await callText(deps, usage, { ...req, user: `${req.user}\n\n${repairNote(sample.failed)}` });
+  if (!again.ok) return again.error.code === 'budget' ? again : ok(sample);
+  return ok(agentSampleFromText(again.value, bundle.issueKey));
 }
+
+/** Run failures a second answer can fix (the format), as opposed to a refusal or an outage. */
+export const REPAIRABLE: ReadonlySet<string> = new Set(['invalid_json', 'no_json', 'schema']);
+export const repairNote = (code: string) =>
+  `Your previous answer was not a valid threat model JSON object (${code}). Answer again: only the JSON object described in the output contract, complete and valid, with no other text.`;
 
 /**
  * One run's reply as a sample, exactly as the Engine reads it (the offline eval uses this too): the strict contract
