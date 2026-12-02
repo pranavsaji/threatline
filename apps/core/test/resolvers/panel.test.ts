@@ -458,7 +458,7 @@ describe('panel.delivery (Teamwork Graph: shipped while security requirements ar
   });
 
   const vuln = (over: Partial<LinkedVulnerability> = {}): LinkedVulnerability => ({
-    id: 'v1', name: 'SSRF in webhook client', url: null, severity: 'CRITICAL', status: 'OPEN', open: true, provider: 'Snyk', at: null, ...over,
+    id: 'v1', name: 'SSRF in webhook client', url: null, severity: 'CRITICAL', kind: 'SCA', status: 'OPEN', open: true, provider: 'Snyk', at: null, ...over,
   });
 
   it('open critical or high vulnerabilities raise an alert even when the gate passes', async () => {
@@ -468,8 +468,17 @@ describe('panel.delivery (Teamwork Graph: shipped while security requirements ar
       vulnerabilities: [vuln(), vuln({ id: 'v2', severity: 'HIGH', provider: 'GitHub' }), vuln({ id: 'v3', severity: 'LOW' }), vuln({ id: 'v4', severity: 'CRITICAL', status: 'FIXED', open: false })],
     }));
     if ('error' in r) throw new Error(r.error);
-    expect(r.openVulnerabilities).toEqual({ severe: 2, open: 3, worst: 'CRITICAL', providers: ['Snyk', 'GitHub'] });
+    expect(r.openVulnerabilities).toEqual({ severe: 2, unrated: 0, open: 3, worst: 'CRITICAL', providers: ['Snyk', 'GitHub'] });
     expect(r.vulnerabilities).toHaveLength(4);
+  });
+
+  it('an open vulnerability with no reported severity raises the alert: it may be critical', async () => {
+    const { t } = await reviewed();
+    const r = await panelDelivery(t.deps, { ...viewer(), cloudId: 'c' }, source({
+      vulnerabilities: [vuln({ severity: 'UNKNOWN', provider: 'GitHub Security' }), vuln({ id: 'v2', severity: 'LOW' }), vuln({ id: 'v3', severity: 'UNKNOWN', open: false, status: 'CLOSED' })],
+    }));
+    if ('error' in r) throw new Error(r.error);
+    expect(r.openVulnerabilities).toEqual({ severe: 0, unrated: 1, open: 2, worst: 'UNKNOWN', providers: ['GitHub Security'] });
   });
 
   it('only low, medium or closed vulnerabilities raise nothing', async () => {

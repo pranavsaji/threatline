@@ -71,6 +71,22 @@ describe('Delivery check (Teamwork Graph)', () => {
     expect((await axe.run(r.container)).violations).toEqual([]);
   });
 
+  it('an open vulnerability whose tool reported no severity still raises the alert, and is labelled open, not unknown', async () => {
+    const base = mockApi('pass');
+    const gh = { id: 'vuln_gh', name: 'jsonwebtoken unrestricted key type could lead to legacy keys usage', url: 'https://github.com/acme/pay/security/dependabot/4', severity: 'UNKNOWN' as const, kind: 'SCA' as const, status: 'OPEN', open: true, provider: 'GitHub Security', at: null };
+    await open({
+      ...base,
+      delivery: async () => ({ ...(await base.delivery!()), vulnerabilities: [gh], openVulnerabilities: { severe: 0, unrated: 1, open: 1, worst: 'UNKNOWN' as const, providers: ['GitHub Security'] } }) as never,
+    });
+    expect(await screen.findByText('1 open vulnerability linked to this work item')).toBeTruthy();
+    expect(screen.getByText(/Reported from GitHub Security\. The tool does not report a severity here: check it in that tool\. Fix it/)).toBeTruthy();
+    await userEvent.click(screen.getByRole('tab', { name: /Delivery/ }));
+    const list = screen.getByRole('list', { name: 'Linked vulnerabilities' });
+    expect(within(list).getByText('open')).toBeTruthy();
+    expect(within(list).queryByText('unknown')).toBeNull();
+    expect(within(list).getByText(/GitHub Security · SCA/)).toBeTruthy();
+  });
+
   it('no open critical or high vulnerability, no alert', async () => {
     const base = mockApi('pass');
     await open({ ...base, delivery: async () => ({ ...(await base.delivery!()), openVulnerabilities: null }) as never });

@@ -72,27 +72,38 @@ export function ShippedWhileOpen({ delivery }: { delivery: DeliveryDto | null })
 }
 
 const vulnAppearance = (v: Vuln): 'removed' | 'moved' | 'default' | 'success' =>
-  !v.open ? 'success' : v.severity === 'CRITICAL' || v.severity === 'HIGH' ? 'removed' : v.severity === 'MEDIUM' ? 'moved' : 'default';
+  !v.open ? 'success' : v.severity === 'CRITICAL' || v.severity === 'HIGH' ? 'removed' : v.severity === 'MEDIUM' || v.severity === 'UNKNOWN' ? 'moved' : 'default';
+
+const plural = (n: number) => (n === 1 ? 'vulnerability' : 'vulnerabilities');
 
 /**
- * Open critical or high vulnerabilities linked to the work item. The Done gate and merge checks run as the app and
- * cannot read Teamwork Graph, so this is said here, whatever the verdict.
+ * Open critical, high or unrated vulnerabilities linked to the work item. The Done gate and merge checks run as the app
+ * and cannot read Teamwork Graph, so this is said here, whatever the verdict.
  */
 export function OpenVulnerabilities({ delivery }: { delivery: DeliveryDto | null }) {
   const o = delivery?.openVulnerabilities;
   if (!o) return null;
   const from = o.providers.length > 0 ? ` from ${o.providers.join(', ')}` : '';
-  const kind = o.worst === 'CRITICAL' ? 'critical or high' : 'high';
-  const title = `${o.severe} open ${kind} ${o.severe === 1 ? 'vulnerability' : 'vulnerabilities'} linked to this work item`;
+  const count = o.severe + o.unrated;
+  const title =
+    o.severe > 0
+      ? `${o.severe} open ${o.worst === 'CRITICAL' ? 'critical or high' : 'high'} ${plural(o.severe)} linked to this work item`
+      : `${o.unrated} open ${plural(o.unrated)} linked to this work item`;
+  const unratedNote =
+    o.unrated > 0 ? ` ${o.severe > 0 ? `${o.unrated} more ${o.unrated === 1 ? 'does' : 'do'} not` : `The tool does not`} report a severity here: check ${o.unrated === 1 ? 'it' : 'them'} in that tool.` : '';
   return (
     <SectionMessage appearance={o.worst === 'CRITICAL' ? 'error' : 'warning'} title={title}>
       <p style={{ margin: 0 }}>
-        Reported{from}. Fix {o.severe === 1 ? 'it' : 'them'} or record the decision in that tool before this work item is Done: Threatline's
-        Done gate cannot see connected tools. Details are in the Delivery tab.
+        Reported{from}.{unratedNote} Fix {count === 1 ? 'it' : 'them'} or record the decision in that tool before this work item is Done:
+        Threatline's Done gate cannot see connected tools. Details are in the Delivery tab.
       </p>
     </SectionMessage>
   );
 }
+
+/** Open: the severity, or "open" when the tool did not report one. Closed: the tool's status. */
+const vulnLabel = (v: Vuln): string =>
+  !v.open ? v.status.toLowerCase().replace(/_/g, ' ') : v.severity === 'UNKNOWN' ? 'open' : v.severity.toLowerCase();
 
 export function DeliveryTab({ delivery }: { delivery: DeliveryDto | null }) {
   if (!delivery) return <p style={{ color: token('color.text.subtle') }}>Loading linked pull requests, deployments and vulnerabilities…</p>;
@@ -149,10 +160,11 @@ export function DeliveryTab({ delivery }: { delivery: DeliveryDto | null }) {
         <ul aria-label="Linked vulnerabilities" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {delivery.vulnerabilities.map((v) => (
             <li key={v.id} style={row}>
-              <Lozenge appearance={vulnAppearance(v)}>{v.open ? v.severity.toLowerCase() : v.status.toLowerCase().replace(/_/g, ' ')}</Lozenge>
+              <Lozenge appearance={vulnAppearance(v)}>{vulnLabel(v)}</Lozenge>
               <Linked url={v.url}>{v.name}</Linked>
               <span style={{ color: token('color.text.subtle') }}>
                 {v.provider}
+                {v.kind && v.kind !== 'UNKNOWN' ? ` · ${v.kind}` : ''}
                 {v.open && v.status !== 'OPEN' ? ` · ${v.status.toLowerCase().replace(/_/g, ' ')}` : ''}
               </span>
             </li>
