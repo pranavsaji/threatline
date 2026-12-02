@@ -97,7 +97,7 @@ export function ThreatCard({
           {threat.suppression && <SuppressionNote suppression={threat.suppression} />}
           {threat.advisory && (
             <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }}>
-              Does not block Done or merge: Threatline found no security impact in this change. A security champion can make it blocking.
+              Does not block Done or merge.
             </span>
           )}
           {covers.length > 0 && (

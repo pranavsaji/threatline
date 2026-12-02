@@ -90,6 +90,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Spoofing of Cloud Admin"
         },
         {
@@ -102,6 +104,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Using workload cluster credentials to get access to mgmt. Cluster"
         },
         {
@@ -114,6 +118,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Spoofing of a control plane node in a workload cluster"
         },
         {
@@ -126,6 +132,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Exposure of kubeadm token credentials"
         },
         {
@@ -138,6 +146,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Spoofing of a worker node in a workload cluster"
         },
         {
@@ -150,6 +160,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Exposure of Cloud credentials that allow privileged actions"
         },
         {
@@ -162,6 +174,9 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Misuse of cloud credentials to create unlimited number of cloud resources"
         },
         {
@@ -174,6 +189,9 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Repudiation of actions performed by Cloud Admin"
         }
       ]
@@ -255,6 +273,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Attacker uses policies to send confidential data from admission requests to external systems"
         },
         {
@@ -267,6 +287,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Attacker gets access to valid credentials for the webhook"
         },
         {
@@ -279,6 +301,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Attacker has rights to delete or modify the k8s webhook object"
         },
         {
@@ -291,6 +315,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Abusing a mutation rule to create a privileged container"
         },
         {
@@ -303,6 +329,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Attacker deploys privileged container to node running Webhook controller"
         },
         {
@@ -315,6 +343,9 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Block rule can be bypassed due to missing match (e.g. missing initcontainers)"
         },
         {
@@ -326,7 +357,10 @@
           "scenario": "The controller rewrites workload specs during admission, so the object that runs differs from the one the user submitted. With no per-decision record linking the final spec to the rule and controller version that produced it, an operator cannot distinguish legitimate hardening from an attacker-introduced or misconfigured mutation (injected sidecar, volume, service account), and whoever changed the rule set can deny responsibility. Abuse of the mutation path goes unseen and incidents cannot be reconstructed.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -398,7 +432,9 @@
           "scenario": "The server supports 'none' as an authentication option and the getting-started default is unauthenticated. Anyone who can reach the HTTP/gRPC port (another pod in the cluster, a misrouted ingress, an attacker with a foothold in any workload) can call relationships.tuples write and authz-models create to grant themselves owner/viewer on any object. Every application that externalizes authorization to OpenFGA then authorizes the attacker, so one unauthenticated port becomes full takeover of every dependent application.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -410,6 +446,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Shared API keys can be added or brute-forced"
         },
         {
@@ -421,7 +459,9 @@
           "scenario": "The default datastore keeps models and tuples only in memory. A team following the getting-started path and shipping that default loses every tuple when the pod restarts or is rescheduled on Kubernetes. After restart, checks return allowed:false for legitimate users (outage) or, for applications written to continue on errors, allow access that should be denied — and an attacker who can force a restart can trigger that state on demand.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 4,
@@ -432,7 +472,9 @@
           "scenario": "The server fetches jwks_uri from the IdP's /.well-known/openid-configuration and accepts RS256-signed tokens. If issuer and audience are not strictly pinned, any token the shared IdP issues for an unrelated application (or a token from an attacker-controlled issuer whose discovery document is reachable) is accepted as a trusted OpenFGA client. The attacker then calls check, tuples write and model create as a legitimate client and grants themselves access across applications.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 5,
@@ -444,6 +486,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "DDoS on authorization server"
         },
         {
@@ -455,7 +499,9 @@
           "scenario": "The query surface includes expand, list-objects, streamed-list-objects and list-users, plus tuples read and list.changes. A client credential intended only to check its own app's permissions can ask 'what are all the documents user:alice is a viewer of', list every member of group:engineering, or stream the tuple changelog. That discloses org structure, group membership and which sensitive documents exist and who can see them, giving an attacker a precise target map before any other attack.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 7,
@@ -467,6 +513,9 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Audit logs can be turned off"
         },
         {
@@ -478,7 +527,10 @@
           "scenario": "The API exposes stores list, create and delete, and all clients authenticate with the same \"[openfga.psk] secret\" (or auth option \"none\"). Any holder of that credential — a developer, a compromised integrated application, or anyone reaching the port in the default unauthenticated setup — can list stores and delete another team's store. Every subsequent check for that store fails, so access control breaks for all dependent applications and the destroyed models and tuples are not recoverable through the API.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -535,6 +587,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Redirect policy output to an attacker-readable bucket"
         },
         {
@@ -547,6 +601,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Conflicting remediation policies terminate all instances"
         },
         {
@@ -559,6 +615,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Malicious code, policy or dependency released upstream"
         },
         {
@@ -571,6 +629,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Arbitrary code via created Lambda functions"
         },
         {
@@ -582,7 +642,9 @@
           "scenario": "Custodian auto-binds policies to event sources such as CloudWatchEvents, EventGrid and Pub/Sub. If any principal can publish to that topic, rule or event bus without being the real audit trail, they can craft an event that makes the policy function believe a resource changed and invoke its action (stop, delete, tag, notify) against a resource they choose. The event payload is trusted as the trigger and as the resource identifier, so the attacker drives privileged remediation without touching the resource itself.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 6,
@@ -594,6 +656,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Time-of-check/time-of-use race on resource state"
         },
         {
@@ -605,7 +669,9 @@
           "scenario": "Remediation runs as the shared Custodian identity from a cron task or function, so every delete, stop or tag change in the provider audit log is attributed to that one principal rather than the person who wrote or approved the policy. Specific to this design because the tool is the thing that changes production resources at scale: after an incident or a malicious policy edit, responders cannot tell which policy version or which author caused a destructive action, and a malicious insider can hide behind the automation.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 8,
@@ -616,7 +682,10 @@
           "scenario": "Policies filter on tags, and tags themselves can trigger actions. Any cloud user or third-party system that can write tags on a resource adds the tag that makes a non-compliant resource fall outside a security policy's filter, so detection and remediation never fire; or tags someone else's production resource so an off-hours/stop/delete policy acts on it. No approval step sits between a tag write and the action.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -677,6 +746,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Insufficiently Restricted User Roles"
         },
         {
@@ -688,7 +759,9 @@
           "scenario": "Generators issue STS tokens for AWS, ECR access tokens and Vault tokens on demand. Anyone who can create a generator resource in any namespace effectively mints credentials in the operator's cloud identity, then uses them outside the cluster to reach whatever that identity can reach. Regeneration on a timer means a single foothold yields a renewing supply of valid cloud credentials, and revoking the namespace later does not revoke tokens already issued.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 3,
@@ -699,7 +772,9 @@
           "scenario": "The operator continuously watches and re-fetches to keep every secret current, and any namespace user can add ExternalSecrets with a short refresh interval. A tenant creating thousands of them, or one with a one-second refresh, drives the shared provider credential into API throttling or metered cost; the single Core Controller queue then backs up, so other teams' secrets go stale or are never created, and pods that depend on fresh credentials fail. No per-tenant quota or minimum interval is described.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 4,
@@ -710,7 +785,9 @@
           "scenario": "Secrets flow back out of the cluster to the provider. An attacker who can write a Kubernetes Secret (or a compromised workload in one namespace) edits the local value and PushSecret propagates the forged credential to the central secret manager, which other clusters treat as a single source of truth. With the delete policy configured, deleting the local Secret destroys the remote one, cutting off every consumer. Damage spreads outside the compromised cluster.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 5,
@@ -721,7 +798,9 @@
           "scenario": "Every synced secret is written into Kubernetes Secrets, which are stored in etcd and only 'can be' encrypted at rest. If the cluster ships without an encryption provider or KMS configured, anyone with an etcd backup, a snapshot in object storage, a stolen disk or node-level read access recovers every credential the operator pulled in plaintext. The design deliberately delegates encryption to the external systems, so nothing in this component compensates.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 6,
@@ -733,6 +812,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Unauthorized access to cluster secrets"
         },
         {
@@ -744,7 +825,9 @@
           "scenario": "The webhook provider and webhook generator take a URL and request body defined in the custom resource. An attacker who can create such a resource points it at a host they own and templates a fetched secret, the operator's service account token, or the cloud metadata endpoint into the request, so the operator sends internal data out of the cluster from a trusted network position.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 8,
@@ -756,6 +839,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Webhook DOS"
         },
         {
@@ -768,6 +853,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Unauthorized Modification Denial"
         },
         {
@@ -779,7 +866,10 @@
           "scenario": "A developer with create rights in a namespace writes an ExternalSecret whose target is the name of a Secret already consumed by a neighbouring deployment (TLS key pair, image pull secret, DB credential). The Core Controller 'creates or updates' that Secret with attacker-chosen remote data, so the victim pod loads an attacker-controlled key or registry credential on next mount/restart. The operator keeps re-asserting the forged value on every refresh, making the victim workload trust data the attacker chose.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         },
         {
           "n": 11,
@@ -790,7 +880,10 @@
           "scenario": "An author of an ExternalSecret or PushSecret supplies template data that renders a fetched credential into an arbitrary Secret key, type or annotation. Because the design only says secrets are 'transformed' into Kubernetes Secret form, the templated output can be shaped so another controller or tool that reads annotations/types copies the credential elsewhere (for example into a non-Secret object or a remote push payload), exposing it to parties the requester should not be able to reach.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -831,6 +924,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Using create cluster permission to get cluster admin access"
         },
         {
@@ -843,6 +938,8 @@
           "blocking": true,
           "state": "needs_human",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Spoofing of Karmada Admin"
         },
         {
@@ -855,6 +952,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Using Karmada worker cluster to get access to Karmada Control Plane"
         },
         {
@@ -866,7 +965,9 @@
           "scenario": "The scheduler ranks clusters using constraints and available resources, and that status is supplied by the member cluster itself (pull mode agent, or the member's own kube-apiserver in push mode). A compromised or malicious cluster reports inflated capacity or healthy status and attracts other teams' workloads, including Secrets propagated with them, onto attacker-controlled nodes; or reports itself unhealthy to shed load onto others.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 5,
@@ -878,6 +979,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Spoofing of a Karmada API-Sever"
         },
         {
@@ -890,6 +993,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Exhausting Cloud resources"
         },
         {
@@ -901,7 +1006,9 @@
           "scenario": "Unregistration splits into deleting the agent and a separate manual deletion of the Cluster object, so a decommissioned or handed-back cluster can remain registered with working credentials, or its credentials can remain valid after the Cluster object is gone. An operator who forgets a step, or an attacker who keeps the old agent credential, continues to pull manifests and push status into the fleet after they should have lost access.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 8,
@@ -913,6 +1020,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Tampering of Karmada"
         },
         {
@@ -925,6 +1034,9 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Repudiation of actions performed by Karmada Admin"
         },
         {
@@ -936,7 +1048,10 @@
           "scenario": "The pull-mode agent takes its work from the execution namespace: 'Agent watches karmada-es namespace and reports status to Karmada.' Any principal in the host cluster that can write to that namespace (a broadly scoped controller ServiceAccount or a compromised control plane component) creates work objects there directly, so the manifests reach member clusters without passing karmada-scheduler placement or karmada-webhook validation. The attacker runs chosen workloads in target clusters.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -985,6 +1100,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Unauthorised access to the Longhorn management interface or API"
         },
         {
@@ -997,6 +1114,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Unauthorised access to sensitive data stored in Longhorn volumes"
         },
         {
@@ -1009,6 +1128,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Overloading the Longhorn system, leading to unavailability"
         },
         {
@@ -1021,6 +1142,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Unauthorised access leading to control over Longhorn operations"
         },
         {
@@ -1033,6 +1156,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Unauthorised modifications to data in transit or at rest"
         },
         {
@@ -1045,6 +1170,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Exploitation of vulnerabilities to gain higher privileges"
         },
         {
@@ -1057,6 +1184,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Denial of actions performed by users or internal processes"
         },
         {
@@ -1069,6 +1198,9 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Exploiting vulnerabilities to crash the system or degrade performance"
         },
         {
@@ -1080,7 +1212,10 @@
           "scenario": "Restoration is driven by a reference to backup or snapshot data on a shared NFS/S3 target, and the design's only stated check validates the authenticity and integrity of the backup data, not whether the requester owns it. A developer who can request a restore in their own namespace supplies another team's backup or snapshot name; Longhorn restores it and attaches the volume to their pod, giving them that team's production personal data.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         },
         {
           "n": 10,
@@ -1091,7 +1226,10 @@
           "scenario": "Volumes are dynamically provisioned and released as pods come and go, and Longhorn optimises utilisation of shared node disks with no described wipe or crypto-erase on volume or replica deletion. A tenant repeatedly requests new volumes, reads blocks it never wrote, and recovers fragments of a deleted volume belonging to another workload, such as database pages containing personal data.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -1131,7 +1269,9 @@
           "scenario": "Sidecar injection is performed by the mutating webhook from a cluster-scoped definition. A user who can create or edit a SidecarSet-style object (or who compromises any account with that permission) selects pods by label across namespaces and injects a container with their own image, mounts and environment. The injected container runs beside the victim workload, reads its service account token and mounted secrets, and persists because injection is re-applied on every pod creation.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -1143,6 +1283,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Altering Critical Components"
         },
         {
@@ -1155,6 +1297,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Resource Exhaustion in Controllers"
         },
         {
@@ -1166,7 +1310,9 @@
           "scenario": "In-place update changes the image field on an existing Pod and asks kubelet to stop the old container and pull the new one. An attacker with update rights on the Kruise workload (a normal deploy account, or a stolen CI token) points the image at an attacker-controlled or malicious tag. The replacement runs with the victim pod's identity, service account token and network position, and no pod recreation or image-policy decision is re-made, so the change is easy to miss.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 5,
@@ -1177,7 +1323,9 @@
           "scenario": "The design states the API server fails requests when the webhook call fails. An attacker (or any tenant able to generate load, or a node-level disruption) who crashes, overloads or network-partitions kruise-webhook makes kube-apiserver reject every request matched by its admission rules, stalling deployments, scaling and recovery cluster-wide. Broad webhook rules plus a Fail policy turn one pod outage into a cluster-wide control plane outage.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 6,
@@ -1189,6 +1337,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Unauthorized Access to Kubernetes Resources"
         },
         {
@@ -1201,6 +1351,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Denial of Administrator Actions"
         },
         {
@@ -1212,7 +1364,10 @@
           "scenario": "The webhook is the only gate that validates and mutates Kruise requests, and the design makes component authentication a goal without stating any mechanism. An attacker already inside the cluster network who takes over the webhook Service endpoint or presents an accepted certificate answers admission calls in its place: they approve objects the real webhook would reject and inject their own mutations (images, mounts, env) into other teams' pods, while every change still looks like a normal admitted API request.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         },
         {
           "n": 9,
@@ -1223,7 +1378,10 @@
           "scenario": "OpenKruise adds extended availability protection that gates disruptive operations, but the design adds no authorisation of its own. An attacker holding a normal deploy or CI account (or a careless insider) edits or deletes the protection object guarding an application, then runs a rollout, scale or restart that the guardrail would have blocked, taking the application's replicas down or pushing an unsafe change into production. The guardrail removal looks like an ordinary configuration edit.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -1268,6 +1426,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 2,
           "matched": "Certificates written to disk unencrypted"
         },
         {
@@ -1280,6 +1440,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 2,
           "matched": "Unauthenticated read-only port 10255 leaks secrets"
         },
         {
@@ -1291,7 +1453,9 @@
           "scenario": "Text the agent reads (user input, stored content, a page or a tool result) contains instructions that redirect it to act for the attacker (prompt injection).",
           "blocking": true,
           "state": "accepted",
-          "origin": "baseline"
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 4,
@@ -1302,7 +1466,9 @@
           "scenario": "The agent calls one of its tools with attacker-chosen arguments, or does something the requesting user is not allowed to do.",
           "blocking": true,
           "state": "accepted",
-          "origin": "baseline"
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 5,
@@ -1313,7 +1479,9 @@
           "scenario": "An attacker who can write to the static pod manifest directory on the node, or who controls or spoofs the HTTP(S) endpoint the manifests are fetched from, defines a pod with host mounts and privileged settings. Because apiserver-less static pods bypass the kube-apiserver, no admission control, RBAC or subject access review applies, so the attacker gains root on the host and access to every secret and credential on it.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         },
         {
           "n": 6,
@@ -1325,6 +1493,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 2,
           "matched": "Long-lived bootstrap certificate without TTL"
         },
         {
@@ -1336,7 +1506,9 @@
           "scenario": "kubelet talks to the Container Runtime over local IPC across an explicit trust zone boundary and relies on it for health monitoring, log requests and host status it pushes to the kube-apiserver. A compromised or spoofed runtime socket reports healthy pods that are not running, serves falsified logs to the apiserver's log requests, and skews node status so the scheduler places or keeps workloads incorrectly — corrupting the cluster's view of reality and hiding an intrusion.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         },
         {
           "n": 8,
@@ -1347,7 +1519,9 @@
           "scenario": "The design states 'no auditing on kublet, but logged on kube-apiserver'. Actions that never transit the apiserver — static pod startup, /debug-flags changes, and exec/attach sessions reached directly on 10250 by anything already holding a token — leave no record on the node. An attacker who runs commands in other tenants' containers or starts a rogue static pod cannot be attributed, and incident response has no evidence of what was accessed.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         },
         {
           "n": 9,
@@ -1358,7 +1532,10 @@
           "scenario": "Anything that reaches port 10250 with a token the apiserver's subject access review approves — a broad nodes/proxy-style grant, a compromised monitoring or CI service account, or a permissive authorization mode — calls /exec, /attach, portforward or /cri/{exec, attach, portforward} and gets an interactive shell inside any pod on that node, plus /debug-flags to change kubelet behaviour at runtime. That yields every mounted secret and service account token on the node and code execution as the workloads.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         },
         {
           "n": 10,
@@ -1370,6 +1547,9 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Self-signed TLS on kubelet port 10250"
         }
       ]
@@ -1522,7 +1702,9 @@
           "scenario": "Authentication happens at the front door, while TB3 and TB5 are described only as 'secure' with no stated authorizer or resource policy. If API Gateway lacks a Cognito authorizer, or the OpenSearch Serverless collection and VPC endpoint accept any principal in the VPC, anyone who finds the API URL or gains a foothold in another VPC workload can invoke the query Lambda or query the vector store directly and read all indexed internal documents without a user account.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 2,
@@ -1534,6 +1716,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "To exfiltration of proprietary knowledge"
         },
         {
@@ -1546,6 +1730,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Force unintended actions from the LLM"
         },
         {
@@ -1558,6 +1744,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Denying service to legitimate users"
         },
         {
@@ -1570,6 +1758,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Unauthorized exposure of personal customer details"
         },
         {
@@ -1581,7 +1771,9 @@
           "scenario": "The flow applies the guardrail between the Lambda and the user's prompt (DF5), while documents are retrieved from OpenSearch (DF6) and the model response comes back (DF8) with no stated check. Personal data or secrets sitting in indexed documents are summarised straight back to the user and then written to DynamoDB in the clear, so one well-phrased question extracts personal records the guardrail was meant to protect.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 7,
@@ -1593,6 +1785,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Achieve XSS or code injection"
         },
         {
@@ -1605,6 +1799,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "AI system providing incorrect or malicious information"
         },
         {
@@ -1616,7 +1812,9 @@
           "scenario": "DynamoDB holds the question-answer pairs and is described as carrying the audit log, written by the same Lambda role that serves chat. Because this system's answers may drive customer-service and sales decisions and may surface sensitive data, anyone who compromises or misuses that role can delete or edit entries, leaving no reliable account of what the assistant was asked or what it disclosed during an incident.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 10,
@@ -1628,6 +1826,9 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Execution of unauthorized code"
         }
       ]
@@ -1713,6 +1914,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "To exfiltrating user-specified input to an attacker controlled endpoint"
         },
         {
@@ -1725,6 +1928,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Exfiltrate the contents of local storage using XSS"
         },
         {
@@ -1736,7 +1941,9 @@
           "scenario": "Export is the sharing mechanism: JSON for git, plus Markdown and PDF downloads. The exported artefacts contain systems descriptions, diagrams and threats whose mitigations are still only 'planned', and may include customer or staff names and other personal details typed into assumptions. Committed to a repository that is more widely readable than the design team, or attached to a ticket, this hands an attacker a prioritised list of the system's current weak points.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 4,
@@ -1748,6 +1955,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "Exfiltration of user-supplied input to an attacker controlled endpoint"
         },
         {
@@ -1760,6 +1969,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "The exfiltration of the contents of browser storage to an endpoint controlled by the actor"
         },
         {
@@ -1772,6 +1983,8 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "The user being unable to use the tool, until they clear the local data (or use a..."
         },
         {
@@ -1783,7 +1996,9 @@
           "scenario": "All user input, including architecture and dataflow diagrams, is kept only in browser storage with no backend. Clearing site data, private browsing, browser storage eviction under quota pressure, a device reset, or script on the shared origin calling clear() destroys every workspace with no recovery path. A team can lose weeks of threat modelling work, and an attacker with any script foothold on the origin can wipe it deliberately.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 8,
@@ -1795,6 +2010,9 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Read local storage"
         },
         {
@@ -1807,6 +2025,9 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "Trick our users into interacting with an illegitimate endpoint"
         }
       ]
@@ -1864,6 +2085,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "The ability to perform actions they should not be authorized to perform"
         },
         {
@@ -1876,6 +2099,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 3,
+          "samples": 3,
           "matched": "Read information they should not be authorized to read"
         },
         {
@@ -1887,7 +2112,9 @@
           "scenario": "ListVehicles takes no parameters and returns information for all available vehicles. Any signed-in Cognito user, including a newly self-registered or low-privilege account, gets the complete inventory of vehicle_ids and registration status. This both discloses fleet size and composition across tenants and supplies the id list that makes the register, deregister and describe attacks trivial instead of requiring GUID guessing.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 4,
@@ -1898,7 +2125,9 @@
           "scenario": "RegisterVehicle accepts a document as a blob of bytes with no size limit and ListVehicles returns every vehicle with no paging or parameters. A signed-in user scripts large repeated uploads and full-table list calls, driving Lambda duration, DynamoDB read capacity, S3 storage and egress. Because the APIs are reachable with an ordinary Cognito account and there is no stated quota per caller, a single credential degrades the service for all fleet managers and inflates the bill.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 5,
@@ -1910,6 +2139,8 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
+          "votes": 2,
+          "samples": 3,
           "matched": "The API Gateway performing actions on another user's resources"
         },
         {
@@ -1921,7 +2152,9 @@
           "scenario": "RegisterVehicle accepts a 'PDF version of the vehicle registration document (Bytes)' and a free-text vehicle_registration_number with no stated content-type, size, structure or format checks. A user uploads a non-PDF or active-content payload that is later served to staff via the pre-signed URL, and supplies an arbitrary registration number and so an arbitrary registered state. A vehicle is brought into service on the strength of a forged document that nothing in the flow verifies.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 7,
@@ -1932,7 +2165,9 @@
           "scenario": "RegisterVehicle writes the client-supplied vehicle_type and vehicle_registration_number straight into the DynamoDB record, and DescribeVehicle returns them to the Amplify front end. With no format validation or output encoding stated, a user can store script or markup in the registration number; it then executes in the browser of any fleet manager who views that vehicle, letting the attacker act as that user. It also lets bogus registration numbers be recorded as authoritative.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 8,
@@ -1943,7 +2178,10 @@
           "scenario": "DescribeVehicle hands the browser a pre-signed S3 URL for the registration PDF with no lifetime, scope or single-use binding stated. The string is a bearer credential that survives in browser history, shared-proxy and CDN caches, referrer headers, chat messages and support tickets. Anyone who later obtains it - with no Cognito account at all - downloads the registration document containing the registration number and holder details, long after the fleet manager's session has ended.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         },
         {
           "n": 9,
@@ -1955,6 +2193,9 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true,
           "matched": "The actor disputing financial charges related to the registration of a vehicle"
         }
       ]

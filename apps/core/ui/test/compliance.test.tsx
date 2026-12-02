@@ -58,7 +58,7 @@ describe('Posture: Controls view', () => {
     expect(within(region).getByRole('heading', { name: 'Controls (indicative)' })).toBeTruthy();
     expect(within(region).getByText(/not an audit opinion/i)).toBeTruthy();
     const soc2 = within(region).getByRole('list', { name: 'SOC 2 Trust Services Criteria controls' });
-    expect(within(soc2).getByRole('button', { name: /CC6\.1.*Open: 3 open, 4 verified, 1 accepted risk/ })).toBeTruthy();
+    expect(within(soc2).getByRole('button', { name: /CC6\.1.*Open\s*3 open · 4 verified · 1 accepted/ })).toBeTruthy();
     expect(within(soc2).getByRole('button', { name: /CC6\.3.*Accepted risk/ })).toBeTruthy();
     expect(within(soc2).getByRole('button', { name: /CC8\.1.*Verified/ })).toBeTruthy();
     await userEvent.click(within(region).getByRole('button', { name: 'PCI DSS', pressed: false }));

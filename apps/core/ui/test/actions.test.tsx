@@ -56,7 +56,7 @@ describe('Requirements tab', () => {
   it('Verified asks for evidence; the evidence goes to the server and its error is shown', async () => {
     const setStatus = vi.fn(async () => ({ error: 'validation' as const, message: 'A PR or Confluence link must start with https://.' }));
     await open({ ...withRoles('ready', ['viewer', 'developer']), setStatus }, /Requirements/);
-    const item = screen.getAllByRole('listitem').find((li) => within(li).queryByText('Magic links expire after 15 minutes'))!;
+    const item = within(screen.getByRole('tabpanel')).getAllByRole('listitem').find((li) => within(li).queryByText('Magic links expire after 15 minutes'))!;
     await userEvent.selectOptions(within(item).getByRole('combobox', { name: 'Status' }), 'Verified');
     const form = within(item).getByRole('form', { name: 'Verification evidence' });
     await userEvent.click(within(form).getByRole('button', { name: 'Save evidence' }));

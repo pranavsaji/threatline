@@ -44,7 +44,7 @@ describe('Accept risk (RL-1, RL-2)', () => {
   it('shows the requirement, caps the expiry by severity, previews the approver, and returns the ledger entry hash', async () => {
     const request = vi.fn(async () => ({ acceptanceId: 'acc_9', needsApprover: 'champion' as const, entryHash: HASH }));
     await open(api({}, { requestAcceptance: request }), /Requirements/);
-    const item = screen.getByText('Re-authenticate before changing the account email').closest('li')!;
+    const item = within(screen.getByRole('tabpanel')).getByText('Re-authenticate before changing the account email').closest('li')!;
     await userEvent.click(within(item).getByRole('button', { name: 'Accept risk' }));
     const form = screen.getByRole('form', { name: 'Accept risk' });
     expect(within(form).getByText(/Re-authenticate before changing the account email/)).toBeTruthy();
@@ -74,7 +74,7 @@ describe('Accept risk (RL-1, RL-2)', () => {
     const dto: PanelDto = { ...structuredClone(FIXTURES.ready!), roles: ['viewer', 'developer', 'tech_lead'], viewerAccountId: 'acc-dev' };
     dto.requirements[1] = { ...dto.requirements[1]!, severity: 'Medium' };
     await open({ ...mockApi('ready'), get: async () => structuredClone(dto) }, /Requirements/);
-    const item = screen.getByText('Magic links expire after 15 minutes').closest('li')!;
+    const item = within(screen.getByRole('tabpanel')).getByText('Magic links expire after 15 minutes').closest('li')!;
     await userEvent.click(within(item).getByRole('button', { name: 'Accept risk' }));
     const form = screen.getByRole('form', { name: 'Accept risk' });
     expect(within(form).getByText(/No second approval needed: you can accept Medium and lower risks yourself\. High and Critical always need a security champion\./)).toBeTruthy();
@@ -97,7 +97,7 @@ describe('Accept risk (RL-1, RL-2)', () => {
     dto.requirements[1] = { ...dto.requirements[1]!, severity: 'Medium' };
     dto.acceptancePolicy = { ...dto.acceptancePolicy, maxExpiryDays: { Critical: 30, default: cap } };
     await open({ ...mockApi('ready'), get: async () => structuredClone(dto) }, /Requirements/);
-    const item = screen.getByText('Magic links expire after 15 minutes').closest('li')!;
+    const item = within(screen.getByRole('tabpanel')).getByText('Magic links expire after 15 minutes').closest('li')!;
     await userEvent.click(within(item).getByRole('button', { name: 'Accept risk' }));
     const select = within(screen.getByRole('form', { name: 'Accept risk' })).getByRole('combobox', { name: 'Expires after' }) as HTMLSelectElement;
     expect([...select.options].map((o) => o.value)).toEqual(options);

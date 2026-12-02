@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { ok } from '@threatline/shared';
 import type { LlmPort } from '@threatline/core';
 import { CLEAN_CASES } from '../fixtures/cases.js';
-import { loadRealCases, realReportMarkdown, runRealCase, runRealEval, summarizeReal, type RealCase, type RealReport } from './real.js';
+import { ablation, benignAblation, ci, loadRealCases, realReportMarkdown, runRealCase, runRealEval, summarizeReal, wilson, type RealCase, type RealCaseResult, type RealReport } from './real.js';
 
 const dirs: string[] = [];
 const tmp = () => {
@@ -153,7 +153,7 @@ describe('report', () => {
   });
   it('lists misses (pipes escaped) and cases not graded', () => {
     const md = realReportMarkdown(report, 'claude-opus-5');
-    expect(md).toContain('| Recall (judged) | 66.7% (2 of 3) |');
+    expect(md).toContain('| Recall (judged) | 66.7% (2 of 3; 95% CI 21–94%) |');
     expect(md).toContain('| kep-1 | Quota bypass | no / match |');
     expect(md).toContain('Not graded: kep-9: no review recording');
   });
@@ -167,5 +167,43 @@ describe('bundleFor (the eval reads a long design the way production reads a lon
     const page = b.facts.filter((f) => f.sourceType === 'confluence_page');
     expect(page.length).toBeGreaterThan(5);
     expect(page.some((f) => f.excerpt.includes('/debug/env'))).toBe(true);
+  });
+});
+
+describe('confidence intervals and the stage ablation', () => {
+  it('Wilson intervals stay inside 0–100% and match published values', () => {
+    // 59 of 72 (the positive set): 95% Wilson interval 71.5%–89.1%.
+    const w = wilson(59, 72);
+    expect(w.lo).toBeCloseTo(0.715, 2);
+    expect(w.hi).toBeCloseTo(0.891, 2);
+    expect(wilson(0, 25).lo).toBe(0);
+    expect(wilson(25, 25).hi).toBeCloseTo(1, 10);
+    expect(wilson(0, 0)).toEqual({ lo: 0, hi: 1 });
+    expect(ci(4, 25)).toBe('6–35%');
+  });
+
+  const result = (id: string, expected: number, threats: NonNullable<RealCaseResult['threats']>, blocking = 0): RealCaseResult => ({
+    id, source: 'kep', expected, found: threats.filter((t) => t.matched).length, highExpected: 0, highFound: 0, severity: { higher: 0, same: 0, lower: 0 }, shown: threats.length, blocking, tokensIn: 0, tokensOut: 0, misses: [], threats,
+  });
+  const t = (over: Partial<NonNullable<RealCaseResult['threats']>[number]>) => ({ n: 1, stride: 'Spoofing', severity: 'High', title: 't', scenario: 's', blocking: true, state: 'accepted', origin: 'agent', votes: 3, samples: 3, ...over });
+
+  it('credits each matched threat to the stage that produced it', () => {
+    const r: RealReport = {
+      set: 'positive', date: 'd', cases: 1, graded: 1, failures: [],
+      results: [result('kep-1', 5, [t({ matched: 'a', votes: 3 }), t({ matched: 'b', votes: 1 }), t({ matched: 'c', gap: true, votes: 0 }), t({ matched: 'd', origin: 'baseline', votes: 0 }), t({ votes: 2 })])],
+    };
+    expect(ablation(r)).toEqual({ expected: 5, singleRun: 1 + 1 / 3, majority: 1, runs: 2, gap: 1, rules: 1, full: 4 });
+    const md = realReportMarkdown(r, 'm');
+    expect(md).toContain('| One run on its own (expected) | 1.3 | 26.7% |');
+    expect(md).toContain('| + gap check | 3 | 60.0% |');
+    expect(md).toContain('95% CI');
+  });
+
+  it('counts what a benign set would block without the no-security-impact check', () => {
+    const r: RealReport = {
+      set: 'heldout2', date: 'd', cases: 2, graded: 2, failures: [],
+      results: [result('b-1', 0, [t({ blocking: false, advisory: true })]), result('b-2', 0, [t({ severity: 'Low', blocking: false, advisory: true })])],
+    };
+    expect(benignAblation(r)).toEqual({ cases: 2, blocked: 0, withoutImpact: 1 });
   });
 });

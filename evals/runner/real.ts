@@ -110,7 +110,7 @@ export interface RealCaseResult {
   misses: Array<{ title: string; reason: string }>;
   tricky?: boolean;
   /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
-  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string }>;
+  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean }>;
 }
 
 export interface RealOptions {
@@ -259,6 +259,10 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
           state: t.state,
           ...(t.advisory ? { advisory: true } : {}),
           origin: t.origin,
+          // For the ablation (summarizeReal): how many of the runs proposed it, and whether only the gap check did.
+          votes: t.votes,
+          samples: t.samples,
+          ...(t.foundBy === 'gap_check' ? { gap: true } : {}),
           ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
         };
       }),
@@ -304,6 +308,68 @@ const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   return s[Math.floor(s.length / 2)]!;
 };
+
+/**
+ * Wilson score interval (95%) for k successes in n: honest on small sets and at 0% or 100%, where the normal
+ * approximation gives impossible bounds. Returned as fractions.
+ */
+export function wilson(k: number, n: number, z = 1.96): { lo: number; hi: number } {
+  if (n === 0) return { lo: 0, hi: 1 };
+  const p = k / n;
+  const d = 1 + (z * z) / n;
+  const mid = (p + (z * z) / (2 * n)) / d;
+  const half = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  return { lo: Math.max(0, mid - half), hi: Math.min(1, mid + half) };
+}
+export const ci = (k: number, n: number) => {
+  const w = wilson(k, n);
+  return `${(w.lo * 100).toFixed(0)}–${(w.hi * 100).toFixed(0)}%`;
+};
+
+/**
+ * What each stage of Threatline Engine adds, read from one recorded review per case (no extra model calls). Each
+ * expected threat the judge matched is credited to where its reported threat came from:
+ *  - `singleRun`: the expected recall of ONE run on its own: a matched AI threat proposed by v of n runs counts v/n
+ *    (the chance a single run, picked at random, proposed it). Gap-check and rule-based threats count 0.
+ *  - `majority`: the 2-of-3 vote filter an ensemble would usually apply: matched AI threats with votes >= 2.
+ *  - `runs`: every AI threat any of the three runs proposed (Threatline keeps minority threats for the verifier).
+ *  - `full`: what the review showed (adds the gap check's threats and the rule-based floor).
+ * An estimate: it assumes a threat a run proposed would have been matched the same way on its own.
+ */
+export function ablation(r: RealReport) {
+  let singleRun = 0;
+  let majority = 0;
+  let runs = 0;
+  let gap = 0;
+  let rules = 0;
+  let full = 0;
+  let expected = 0;
+  for (const x of r.results) {
+    expected += x.expected;
+    full += x.found;
+    for (const t of x.threats ?? []) {
+      if (!t.matched) continue;
+      if (t.origin === 'baseline') rules++;
+      else if (t.gap) gap++;
+      else {
+        runs++;
+        if ((t.votes ?? 0) >= 2) majority++;
+        singleRun += t.samples ? (t.votes ?? 0) / t.samples : 0;
+      }
+    }
+  }
+  return { expected, singleRun, majority, runs, gap, rules, full };
+}
+
+/**
+ * Benign tickets: how many a stage-less pipeline would have blocked. `withoutImpact`: advisory threats counted as
+ * blocking (no "no security impact" check). Read from the recorded reviews; no extra model calls.
+ */
+export function benignAblation(r: RealReport) {
+  const high = (t: { severity: string }) => t.severity === 'Critical' || t.severity === 'High';
+  const withoutImpact = r.results.filter((x) => (x.threats ?? []).some((t) => high(t) && (t.blocking || t.advisory))).length;
+  return { cases: r.results.length, blocked: r.results.filter((x) => x.blocking > 0).length, withoutImpact };
+}
 
 /** Totals a report: recall (by source), high-severity recall, severity drift, block rates, time and tokens. */
 export function summarizeReal(r: RealReport) {
@@ -357,8 +423,8 @@ ${time}`
       : isBenignSet(r.set)
       ? `| Metric | Value |
 | --- | --- |
-| Blocked (at least one blocking threat) | ${s.blocked} of ${r.graded} (${pct(s.blocked, r.graded)}) |
-| — blocked outright (a threat the review stands behind) | ${s.blockedOutright} of ${r.graded} (${pct(s.blockedOutright, r.graded)}) |
+| Blocked (at least one blocking threat) | ${s.blocked} of ${r.graded} (${pct(s.blocked, r.graded)}; 95% CI ${ci(s.blocked, r.graded)}) |
+| — blocked outright (a threat the review stands behind) | ${s.blockedOutright} of ${r.graded} (${pct(s.blockedOutright, r.graded)}; 95% CI ${ci(s.blockedOutright, r.graded)}) |
 | — held only for a champion (the verifier doubted every blocking threat) | ${s.heldForChampion} of ${r.graded} |
 | — blocked only by keyword rules | ${s.blockedByRuleOnly} of ${r.graded} |
 | Blocked among "looks risky but isn't" | ${s.trickyBlocked} of ${s.tricky} |
@@ -367,17 +433,37 @@ ${time}`
 ${time}`
       : `| Metric | Value |
 | --- | --- |
-| Recall (judged) | ${pct(s.found, s.expected)} (${s.found} of ${s.expected}) |
+| Recall (judged) | ${pct(s.found, s.expected)} (${s.found} of ${s.expected}; 95% CI ${ci(s.found, s.expected)}) |
 ${s.bySource.map((b) => `| — ${b.source} | ${pct(b.found, b.expected)} (${b.found} of ${b.expected}) over ${b.cases} cases; blocked ${b.blocked} |`).join('\n')}
 | High-severity recall (source-rated) | ${pct(s.highFound, s.highExpected)} (${s.highFound} of ${s.highExpected}) |
 | Severity vs source (found, rated) | ${s.severity.higher} higher, ${s.severity.same} same, ${s.severity.lower} lower |
 | Would block the change | ${s.blocked} of ${r.graded} |
 | Threats shown per case | ${s.shownPerCase.toFixed(2)} |
 ${time}`;
+  const a = ablation(r);
+  const b = benignAblation(r);
+  const stages =
+    r.set === 'edge'
+      ? ''
+      : isBenignSet(r.set)
+      ? `
+What the "no security impact" check saves (same recorded reviews): without it, ${b.withoutImpact} of ${b.cases} would block; with it, ${b.blocked}.
+`
+      : `
+What each stage adds (same recorded reviews, no extra model calls; see \`ablation\` in evals/runner/real.ts):
+
+| Pipeline | Expected threats found | Recall |
+| --- | --- | --- |
+| One run on its own (expected) | ${a.singleRun.toFixed(1)} | ${pct(a.singleRun, a.expected)} |
+| Three runs, 2-of-3 vote | ${a.majority} | ${pct(a.majority, a.expected)} |
+| Three runs, every threat kept for the verifier | ${a.runs} | ${pct(a.runs, a.expected)} |
+| + gap check | ${a.runs + a.gap} | ${pct(a.runs + a.gap, a.expected)} |
+| + rule-based floor (what the review showed) | ${a.full} | ${pct(a.full, a.expected)} |
+`;
   const rows = r.results.map((x) => `| ${x.id} | ${x.expected ? `${x.found}/${x.expected}` : '—'} | ${x.shown} | ${x.blocking} |${x.ms !== undefined ? ` ${(x.ms / 1000).toFixed(0)} s` : ' —'} |`).join('\n');
   const misses = r.results.flatMap((x) => x.misses.map((m) => `| ${x.id} | ${m.title} | ${m.reason.replace(/\|/g, '/')} |`));
   return `${head}
-${table}
+${table}${stages}
 Per case:
 
 | Case | Found | Shown | Blocking | Time |

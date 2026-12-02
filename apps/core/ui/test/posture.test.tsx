@@ -24,8 +24,8 @@ describe('Posture dashboard (PR-1)', () => {
     expect(screen.getByRole('status', { name: 'Loading security posture' })).toBeTruthy();
     release();
     const kpis = await screen.findByRole('list', { name: 'Key numbers' });
-    expect(within(kpis).getByRole('button', { name: /Open Critical: 3/ })).toBeTruthy();
-    expect(within(kpis).getByRole('button', { name: /Open High: 21/ })).toBeTruthy();
+    expect(within(kpis).getByRole('button', { name: /Open Critical\s*3/ })).toBeTruthy();
+    expect(within(kpis).getByRole('button', { name: /Open High\s*21/ })).toBeTruthy();
     expect(within(kpis).getByText(/Expiring in 14 days/).closest('li')!.textContent).toMatch(/1/);
     // Feature: requirements past their fix-by date, with the Critical count called out.
     expect(within(kpis).getByText('Overdue').closest('li')!.textContent).toBe('Overdue42 Critical');
@@ -52,7 +52,7 @@ describe('Drill-down (PR-2)', () => {
   it('clicking a KPI lists the work items behind it, with a link to the same search in Jira', async () => {
     const drill = vi.fn(mockPostureApi().drill);
     render(<PostureDashboard api={{ ...mockPostureApi(), drill }} />);
-    await userEvent.click(await screen.findByRole('button', { name: /Open Critical: 3/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /Open Critical\s*3/ }));
     expect(drill).toHaveBeenCalledWith({ severity: 'Critical' });
     const region = await screen.findByRole('region', { name: /Work items: open Critical/ });
     expect(within(region).getByRole('link', { name: /PAY-7/ }).getAttribute('href')).toBe('https://example.atlassian.net/browse/PAY-7');

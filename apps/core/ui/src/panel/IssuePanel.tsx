@@ -217,17 +217,22 @@ export function IssuePanel({ api }: { api: PanelApi }) {
           }}
         />
       )}
-      {champion && settled && t.advisory && <MakeBlocking threat={t} api={api} onDone={() => { setMore(null); void load(); }} />}
-      {champion && settled && t.state !== 'dismissed' && t.state !== 'suppressed' && (
-        <ThreatTriage
-          threat={t}
-          others={threats.filter((o) => o.id !== t.id && o.state !== 'dismissed')}
-          api={api}
-          onDone={() => {
-            setMore(null);
-            void load();
-          }}
-        />
+      {/* A champion's actions on one row: make an advisory threat blocking, and triage. */}
+      {champion && settled && t.state !== 'suppressed' && (t.advisory || t.state !== 'dismissed') && (
+        <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+          {t.advisory && <MakeBlocking threat={t} api={api} onDone={() => { setMore(null); void load(); }} />}
+          {t.state !== 'dismissed' && (
+            <ThreatTriage
+              threat={t}
+              others={threats.filter((o) => o.id !== t.id && o.state !== 'dismissed')}
+              api={api}
+              onDone={() => {
+                setMore(null);
+                void load();
+              }}
+            />
+          )}
+        </div>
       )}
       {repeats.length > 0 && (
         <Repeats

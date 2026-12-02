@@ -1,7 +1,7 @@
 import { token } from '@atlaskit/tokens';
 
 /**
- * Risk score 0–100 as a ring; the number is always printed, so colour is never the only signal. `handled`: nothing blocks
+ * Risk score 0–100 as a ring, captioned "risk"; the number is always printed, so colour is never the only signal. `handled`: nothing blocks
  * Done any more (the verdict passes), so the ring keeps the score but drops the alarm colour that would contradict the verdict.
  */
 export function RiskRing({ score, size = 56, handled = false }: { score: number; size?: number; handled?: boolean }) {
@@ -23,8 +23,12 @@ export function RiskRing({ score, size = 56, handled = false }: { score: number;
         strokeDasharray={`${(c * s) / 100} ${c}`}
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
       />
-      <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontSize={size / 3.4} fontWeight={650} fill={token('color.text')}>
+      <text x="50%" y="44%" dominantBaseline="central" textAnchor="middle" fontSize={size / 3.4} fontWeight={650} fill={token('color.text')}>
         {s}
+      </text>
+      {/* What the number is, so a reader does not take 72 for a grade or a count. */}
+      <text x="50%" y="70%" dominantBaseline="central" textAnchor="middle" fontSize={Math.max(8, size / 6.2)} fill={token('color.text.subtlest')} aria-hidden="true">
+        risk
       </text>
     </svg>
   );

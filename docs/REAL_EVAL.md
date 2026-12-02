@@ -16,17 +16,17 @@ verifier. Each expected threat is matched to the threats the review showed by a 
 
 | Set | What the answer is | Recall | Blocks the change |
 | --- | --- | --- | --- |
-| **44 real designs** | | **81.9%** (59 of 72) | 44 of 44 |
+| **44 real designs** | | **81.9%** (59 of 72; 95% CI 72–89%) | 44 of 44 |
 | — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 86.8% (46 of 53) | 25 of 25 |
 | — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 19 of 19 |
-| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 38.1% (67 of 176), a lower bound | 12 of 12 |
+| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 38.1% (67 of 176; 95% CI 31–45%), a lower bound | 12 of 12 |
 | **11 edge cases** (synthetic: German, Japanese and Spanish stories, a table, code, Confluence markup, a 23,000-character page, an instruction to the AI, thin stories) | must find / must not block | **11 of 11** pass | |
 
 **Does it leave harmless work alone?**
 
 | Set | Blocked | Blocked outright | Held only for a champion's one-click check | By keyword rules alone |
 | --- | --- | --- | --- | --- |
-| **Held-out: 25 tickets collected after every fix below, run once** | **7 of 25 (28%)** | **4 (16%)** | 3 | 0 |
+| **Held-out: 25 tickets collected after every fix below, run once** | **7 of 25 (28%; 95% CI 14–48%)** | **4 (16%; 95% CI 6–35%)** | 3 | 0 |
 | — of them "looks risky but isn't" | 5 of 8 | | | |
 | — the plainly harmless rest | 2 of 17 | | | |
 | 25 tickets collected after fixes 1–4, then used to build fix 5 | 8 of 25 (32%); 9 before fix 5 | 5 (20%); 8 before | 3 | 1 |
@@ -35,6 +35,27 @@ verifier. Each expected threat is matched to the threats the review showed by a 
 "Held for a champion" means every blocking threat on the ticket is one the verifier doubted: a security champion
 confirms or dismisses it in one click, and the ticket moves on. "Blocked outright" means the review stands behind a
 High or Critical threat.
+
+Intervals are 95% Wilson score intervals: with 72 expected threats and 25 held-out tickets, they are wide, and they are
+printed so nobody reads 16% as more exact than it is.
+
+**What does each stage of the Engine add?** Read from the same recorded reviews, with no extra model calls
+(`ablation` in `evals/runner/real.ts`): each expected threat the judge matched is credited to the stage that produced it.
+
+| Pipeline | Real designs (72 risks) | Expert models (176 threats) |
+| --- | --- | --- |
+| One run on its own (expected) | 67.1% | 25.9% |
+| Three runs, 2-of-3 vote (the usual ensemble) | 75.0% | 31.8% |
+| Three runs, every threat kept for the verifier | 76.4% | 31.8% |
+| + gap check (what Threatline shows) | **81.9%** | **38.1%** |
+
+A single model call, the obvious way to build this, would have found about two risks in three on real designs, and
+a quarter of what experts list. The three independent runs add 6 to 9 points; the gap check, which reads the design
+again for what the runs left out, adds 5 to 6 more. The estimate assumes a threat one run proposed would have been
+matched the same way on its own. On the harmless sets, the "no security impact" check changed the outcome of one
+ticket out of 25 on the first held-out set (9 blocked without it, 8 with it) and none on the second, where both
+tickets with an advisory High threat were blocked by another threat anyway: a Critical one (never relaxed) and one
+waiting for a champion.
 
 **Is it stable?** Eight designs (four real designs, two borderline harmless tickets, two edge cases) were reviewed three
 more times from scratch: the verdict held in 31 of 32 reviews (one borderline harmless ticket blocked once and passed

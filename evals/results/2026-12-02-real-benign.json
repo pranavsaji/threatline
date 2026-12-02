@@ -127,7 +127,9 @@
           "scenario": "Anyone who can reach the Admin UI dashboard sees the complete commandline argument list. In real deployments those arguments carry -D values such as keystore, ZooKeeper and datasource passwords. The change keeps rendering the whole list (sorted or unsorted) with no redaction or masking of secret-looking arguments, so a low-privileged internal user or someone who reaches the admin port harvests live credentials from one page load and reuses them against Solr or ZooKeeper.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -138,7 +140,9 @@
           "scenario": "The design is motivated by operators editing the shipped dashboard JavaScript on every install and upgrade. That means the Admin UI asset files are writable and unverified at load time. Anyone with filesystem access, a compromised upgrade script or a packaging step can insert extra code into the same file that steals the admin session or silently alters what the dashboard reports, and the change is indistinguishable from the normal manual edit.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 3,
@@ -150,7 +154,9 @@
           "blocking": false,
           "state": "accepted",
           "advisory": true,
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         }
       ]
     },
@@ -200,7 +206,9 @@
           "scenario": "The work is a bulk edit of URLs across docs and javadocs, and the published site is updated from a second repository. A contributor (or someone whose PR is merged with little scrutiny of link targets) can swap one of the many replacement URLs for a look-alike host. Readers following an official Kafka docs link reach a page that serves malicious config snippets or fake downloads, with the apparent authority of the project site.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 3
         },
         {
           "n": 2,
@@ -211,7 +219,9 @@
           "scenario": "The linked design page for this item was received flagged as hostile data. Content in work items and pages is read by automated reviewers and AI assistants; if it carried instructions rather than description, it could try to steer an automated review or a downstream agent. No instruction text was found here, only URLs, so the practical risk in this revision is low, but the flag means page content reaching automation should stay treated as data.",
           "blocking": false,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 3
         },
         {
           "n": 3,
@@ -222,7 +232,9 @@
           "scenario": "Part of the fix lands in the kafka repo and part must land in kafka-site. If only one side is merged, the published documentation keeps serving the old or half-updated links, so operators configuring Connect follow guidance that no longer matches the code they run. There is no stated check that both sides are applied together.",
           "blocking": false,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 3
         }
       ]
     },
@@ -542,7 +554,9 @@
           "scenario": "The two tests meant to prove that connector creation is rejected without an Authorization header, and accepted with one, pass regardless of behaviour. A developer (or a refactor of the forwarding path) can remove or bypass the authorization check on connector creation and CI stays green. An attacker who can reach the worker REST API then creates or replaces connector configurations without credentials, controlling what the whole cluster runs.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 2,
@@ -553,7 +567,9 @@
           "scenario": "Connector creation requests are forwarded worker-to-leader over the internal cluster channel, but no test proves the leader RestClient request is made or what credentials it carries. If the follower strips or substitutes the caller's Authorization header, the leader endpoint effectively trusts any request arriving on the internal channel. Anyone able to reach the leader's REST port inside the network can then create or overwrite connector configs as a trusted peer.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         }
       ]
     },
@@ -585,7 +601,9 @@
           "scenario": "The connection-failure log line is changed to include the target server and Kerberos realm (for example myhost.realm.net). Anyone with read access to application logs or the log aggregation pipeline, which is usually a much wider group than cluster operators, learns internal host names and realm names for the SASL endpoints. That is useful reconnaissance for an insider or a contractor with log-only access who otherwise cannot enumerate the cluster. Risk is limited to naming information, not credentials, so keep the fix scoped to not adding principal or token values alongside the host.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         }
       ]
     },
@@ -637,7 +655,9 @@
           "scenario": "The check searches jobmanager.log and taskmanager.log for 'Login successful for user' and 'using keytab file'. Making the check poll and report failures naturally leads to dumping matched or surrounding log content into assertion messages and CI artifacts, where the service principal name and keytab file path for the secured test cluster become visible to anyone who can read build logs. That gives an attacker targeting information about the Kerberos setup.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         }
       ]
     },
@@ -901,7 +921,9 @@
           "scenario": "The item ships a visibility change with the test boxes unchecked. If the two links are hidden by one shared rule or by CSS only, unhiding 'forgot password' can also restore the 'remember login' control on mobile, re-enabling a persistent-session option the team deliberately disabled for shared and easily stolen mobile devices. An attacker with brief physical access to an unlocked phone then keeps a long-lived session.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -912,7 +934,9 @@
           "scenario": "Anyone loading the login page on a mobile browser can now reach the forgot-password flow. If the reset response differs for a known versus unknown address (an error such as 'no such user' versus a sent-email confirmation), an attacker submits a list of candidate emails or usernames and learns which ones have accounts, building a target list for credential stuffing. The change only restores the link, so whatever enumeration behaviour the reset endpoint has is now exposed to the mobile entry point too.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 3,
@@ -923,7 +947,9 @@
           "scenario": "The change makes the reset request reachable from the mobile login page with no authentication. A script can submit the form repeatedly for one victim address (mail bombing that buries real mail and pushes the user to click a reset) or for many addresses, consuming email-sending quota and cost. This is called out specifically because the change re-opens an unauthenticated, email-sending entry point rather than a read-only page.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         }
       ]
     }

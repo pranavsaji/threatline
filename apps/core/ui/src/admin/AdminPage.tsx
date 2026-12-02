@@ -88,7 +88,7 @@ export function AdminPage({ api }: { api: AdminApi }) {
               <ul aria-labelledby={`threatline-admin-nav-${g.id}`} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>
                 {links.map((s) => (
                   <li key={s.id} style={{ margin: 0 }}>
-                    <a href={`#${anchor(s.id)}`} style={{ color: token('color.link') }}>
+                    <a href={`#${anchor(s.id)}`} style={{ color: token('color.link'), display: 'inline-block', minHeight: 24, lineHeight: '24px' }}>
                       {s.title}
                     </a>
                   </li>

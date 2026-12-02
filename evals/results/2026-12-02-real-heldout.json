@@ -53,7 +53,9 @@
           "scenario": "The missing-auth-token check does not fire when VAULT_TOKEN is present in the environment, so the Vault client authenticates with an ambient token picked up from the process environment rather than the explicitly configured credential. An insider who can set environment variables for the service or CI runner (deploy script, container env, shared build agent) makes the component authenticate as a different, possibly far more privileged Vault identity and read every secret that identity can reach, with no configuration change that a reviewer would notice.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         }
       ]
     },
@@ -86,7 +88,9 @@
           "blocking": false,
           "state": "accepted",
           "advisory": true,
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         }
       ]
     },
@@ -139,7 +143,9 @@
           "blocking": false,
           "state": "accepted",
           "advisory": true,
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         }
       ]
     },
@@ -171,7 +177,9 @@
           "scenario": "Text the agent reads (user input, stored content, a page or a tool result) contains instructions that redirect it to act for the attacker (prompt injection).",
           "blocking": true,
           "state": "accepted",
-          "origin": "baseline"
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -182,7 +190,9 @@
           "scenario": "Anyone who can get a user to open a crafted sign-in deep link controls the `login_hint` and the account provider in it. The handler uses that value to pick which signed-in session becomes the latest one, so a hint pointing at a different account can silently switch the active account or push an \"Add account\" flow that looks like a legitimate app prompt. The branch where the user is signed in to a different account than the hint is explicitly not covered by these tests, so a mistake there would ship unnoticed.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         }
       ]
     },
@@ -312,7 +322,9 @@
           "blocking": false,
           "state": "accepted",
           "advisory": true,
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         },
         {
           "n": 2,
@@ -323,7 +335,9 @@
           "scenario": "The fix changes how the expiration string is interpreted so decimals like .5 hour are recognised. If the UI parser and the backend expiration engine interpret the same string differently (for example one reads .5 hour as 30 minutes and the other as 5 hours or as zero), an operator can save a value that the screen presents as safe while the engine expires queued FlowFiles far sooner, destroying in-flight data on that connection.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         }
       ]
     },
@@ -354,7 +368,9 @@
           "scenario": "A dashboard editor, or a datasource/plugin that supplies field config in its query response, sets a FieldConfig.description containing markup, a link or script-like content. Because the header cell now falls back to that description for the tooltip, the value is rendered in every viewer's browser on hover. If the tooltip path renders HTML or interpolates the string unescaped, this becomes stored content injection against all viewers of the dashboard, including users with higher privileges than the author.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -365,7 +381,9 @@
           "scenario": "FieldConfig.description was previously an authoring-time annotation; the change surfaces it to anyone who can view the panel. Descriptions authored by datasource plugins or editors may contain internal details (query internals, host names, ticket or customer notes) that were not intended for viewers, so a low-privilege viewer learns internal metadata just by hovering a column header.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
         }
       ]
     },
@@ -397,7 +415,9 @@
           "blocking": false,
           "state": "accepted",
           "advisory": true,
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         }
       ]
     },
@@ -447,7 +467,9 @@
           "scenario": "Lineage graphs can span long event chains. If each node now triggers an extra lookup against the provenance repository or flow controller to resolve its component type, any signed-in operator can repeatedly expand lineage for a high-fan-out flowfile and drive heavy repository reads, slowing the NiFi UI and provenance queries for everyone. This is specific to this change because the lookup is added per node on an already graph-sized response.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         },
         {
           "n": 2,
@@ -458,7 +480,9 @@
           "scenario": "The component type shown comes from a value stored on the provenance event rather than the authoritative current flow definition. An insider who renames or replaces a component (or writes events with a misleading type) makes the lineage display a component type that never produced the event, so investigators debugging or auditing a flowfile draw the wrong conclusion about which processor touched the data.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         },
         {
           "n": 3,
@@ -469,7 +493,9 @@
           "scenario": "A signed-in operator who may read provenance for their own flowfiles opens a lineage graph that crosses into flows they have no read policy on. Because the new field is attached to each lineage node, the response discloses the component type (and by implication the processor/controller service in use) of parts of the flow they cannot otherwise see, letting them map the internal data pipeline. Enriching nodes without re-checking the per-component read policy is the risk introduced by this change.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         }
       ]
     },
@@ -500,7 +526,9 @@
           "scenario": "A client with SQL access issues a query returning many rows and columns. Because the type check runs once per column value of every row and, on JDK 17, a failed interface check is a linear scan over the value class's interfaces, each extra column multiplies CPU per row. One ordinary query can consume far more node CPU than its result size suggests, degrading throughput for all other queries on the cluster. This is specific here because the cost sits on the per-cell hot path, not on a per-request boundary, so request-level limits do not bound it.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
         }
       ]
     },
@@ -531,7 +559,9 @@
           "scenario": "Any caller who can submit SQL sends an unsorted, unfiltered query (or a join on a non-indexed column) against a large table. Because the planner now prefers a table scan for unbounded scans, the engine reads every row and every joined row, consuming CPU, IO and memory for the whole instance. A handful of such queries degrade or stall all other tenants' queries on the same engine, with no index-based early exit available.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -542,7 +572,9 @@
           "scenario": "The cost model can return zero cost for an index scan that carries no condition, and currently picks index scan whenever the reported table size is zero. A caller who works against a freshly created, just-truncated or not-yet-analysed table gets the planner to choose the far more expensive plan on what is actually a large table once data lands. Repeating this against several such tables drives sustained full index traversal and query timeouts without any special privileges.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         }
       ]
     },
@@ -574,7 +606,9 @@
           "blocking": false,
           "state": "accepted",
           "advisory": true,
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         }
       ]
     },
@@ -605,7 +639,9 @@
           "scenario": "A user who can insert rows into any table stores a cell value containing ANSI/OSC control sequences. When an operator runs a SELECT in the REPL, the formatter writes the cell straight to the terminal while fitting column widths, so the escapes execute: the attacker can erase or overwrite already printed rows, hide their own row, repaint a different value, or set the terminal title. The operator then acts on output that the attacker controls. Truncation makes it worse because cutting mid-sequence can leave the terminal stuck in an attacker-chosen mode.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -616,7 +652,9 @@
           "scenario": "The new integer setting and flag are not bounded. An operator, or a script or shared CLI config that someone else can write, sets --max-col-width to a huge number (or a detached/odd terminal reports an extreme width); the formatter pads every cell of every row to that width and builds strings far larger than the result set, hanging or crashing the REPL session and losing in-progress work. Same effect from --no-truncate on a very wide result.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 3,
@@ -627,7 +665,10 @@
           "scenario": "A user who can insert or update rows stores values that share a long common prefix (ids, hashes, URLs, JSON, long numbers). Because truncation is on by default at 50 characters and the design states no truncation marker, two different rows render as the same string in the REPL, or a dangerous value looks harmless once its tail is cut. The operator verifying data concludes the rows match and runs a destructive UPDATE/DELETE against the wrong record, or copies the shortened value into a follow-up statement.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -734,7 +775,9 @@
           "scenario": "Text the agent reads (user input, stored content, a page or a tool result) contains instructions that redirect it to act for the attacker (prompt injection).",
           "blocking": true,
           "state": "accepted",
-          "origin": "baseline"
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
         },
         {
           "n": 2,
@@ -745,7 +788,9 @@
           "scenario": "An uploaded file with a dangerous type or crafted content is processed or served in a way that runs attacker code.",
           "blocking": false,
           "state": "accepted",
-          "origin": "baseline"
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
         }
       ]
     }

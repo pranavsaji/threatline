@@ -57,12 +57,19 @@ export function ShippedWhileOpen({ delivery }: { delivery: DeliveryDto | null })
   if (!s) return null;
   const latest = s.deployments[0]!;
   return (
-    <SectionMessage appearance="error" title="Shipped to production with security requirements open">
+    <SectionMessage appearance="error" title={s.openRequirements > 0 ? 'Shipped to production with security requirements open' : 'Shipped to production before the security gate cleared'}>
       <p style={{ margin: 0 }}>
         <Linked url={latest.url}>{latest.name}</Linked> reached <strong>{latest.environment.name}</strong> ({when(latest.at)}) while{' '}
-        {count(s.openRequirements, 'security requirement')} {s.openRequirements === 1 ? 'was' : 'were'} still open
-        {s.maxOpenSeverity ? ` (highest: ${s.maxOpenSeverity})` : ''}. Verify the requirements now, or accept the risk, so the
-        record matches what is live.
+        {s.openRequirements > 0 ? (
+          <>
+            {count(s.openRequirements, 'security requirement')} {s.openRequirements === 1 ? 'was' : 'were'} still open
+            {s.maxOpenSeverity ? ` (highest: ${s.maxOpenSeverity})` : ''}. Verify the requirements now, or accept the risk, so the
+            record matches what is live.
+          </>
+        ) : (
+          // Blocked with no open requirement: the review had not finished or a champion had not confirmed it yet.
+          <>Threatline's gate still blocked this work item. Settle what the panel lists above, so the record matches what is live.</>
+        )}
       </p>
       {s.deployments.length > 1 && (
         <p style={{ margin: '4px 0 0', color: token('color.text.subtle') }}>{count(s.deployments.length - 1, 'earlier production deployment')} too.</p>

@@ -128,7 +128,7 @@ describe('feature: fix-by dates and test skeletons on requirements', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (s: string) => void copied.push(s) } });
     await renderState('ready');
     await userEvent.click(screen.getByRole('tab', { name: /^Requirements/ }));
-    const item = screen.getAllByRole('listitem').find((li) => li.textContent?.includes('Re-authenticate before changing the account email'))!;
+    const item = within(screen.getByRole('tabpanel')).getAllByRole('listitem').find((li) => li.textContent?.includes('Re-authenticate before changing the account email'))!;
     await userEvent.selectOptions(within(item).getByLabelText('Test language'), 'python');
     await userEvent.click(within(item).getByRole('button', { name: 'Copy test skeleton' }));
     await waitFor(() => expect(copied).toHaveLength(1));

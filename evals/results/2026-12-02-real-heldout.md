@@ -5,13 +5,15 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 
 | Metric | Value |
 | --- | --- |
-| Blocked (at least one blocking threat) | 8 of 25 (32.0%) |
-| — blocked outright (a threat the review stands behind) | 5 of 25 (20.0%) |
+| Blocked (at least one blocking threat) | 8 of 25 (32.0%; 95% CI 17–52%) |
+| — blocked outright (a threat the review stands behind) | 5 of 25 (20.0%; 95% CI 9–39%) |
 | — held only for a champion (the verifier doubted every blocking threat) | 3 of 25 |
 | — blocked only by keyword rules | 1 of 25 |
 | Blocked among "looks risky but isn't" | 2 of 9 |
 | Threats shown per case | 0.88 |
 | Blocking threats per case | 0.36 |
+
+What the "no security impact" check saves (same recorded reviews): without it, 9 of 25 would block; with it, 8.
 
 Per case:
 

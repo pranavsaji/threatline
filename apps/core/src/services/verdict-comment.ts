@@ -1,5 +1,5 @@
 import { count } from '@threatline/core';
-import { headlineOf, verdictWords } from '@threatline/shared/verdict-words';
+import { headlineOf, onlyOpenRequirements, verdictWords } from '@threatline/shared/verdict-words';
 import { SEVERITIES, severityRank, type ContextFact, type Requirement, type Review, type Severity, type Threat, type Verdict } from '@threatline/shared';
 import type { AdfDoc, AdfNode } from '../adapters/jira.js';
 import { log } from '../adapters/log.js';
@@ -77,7 +77,8 @@ export function verdictCommentLines(i: CommentInput): string[] {
   const lines = [`Threatline security review: ${words.icon} ${words.label}`];
   // What stands in the way, as the panel's header says it: the headline, then the first three reasons. A reason
   // inherited from a parent names that parent, which not everyone here may be able to open, so it is not repeated.
-  const shown = i.verdict.reasons.slice(0, MAX_REASONS);
+  // Only open requirements in the way: the headline already counts them, so a one-line list would repeat it.
+  const shown = onlyOpenRequirements(i.verdict) > 0 ? [] : i.verdict.reasons.slice(0, MAX_REASONS);
   const headline = headlineOf(i.verdict, { listed: shown.length > 0 });
   if (headline) lines.push(headline);
   for (const reason of shown) {

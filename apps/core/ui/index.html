@@ -11,6 +11,9 @@
       [role='tablist'] { flex-wrap: nowrap; }
       [role='tablist'] > [role='tab'], [role='tablist'] > * { flex-shrink: 0; max-width: none; }
       [role='tab'] span, [role='tab'] { text-overflow: clip; overflow: visible; }
+      /* WCAG 1.4.1: a link inside running text is told apart by more than colour (Atlassian's link blue is 2.75:1
+         against body text, under the 3:1 a colour-only link needs), so in-text links are underlined. */
+      p a, li a, td a, dd a, span a, label a { text-decoration: underline; text-underline-offset: 2px; }
     </style>
   </head>
   <body>

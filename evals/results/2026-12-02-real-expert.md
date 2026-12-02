@@ -5,12 +5,22 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 
 | Metric | Value |
 | --- | --- |
-| Recall (judged) | 38.1% (67 of 176) |
+| Recall (judged) | 38.1% (67 of 176; 95% CI 31–45%) |
 | — expert | 38.1% (67 of 176) over 12 cases; blocked 12 |
 | High-severity recall (source-rated) | 25.8% (8 of 31) |
 | Severity vs source (found, rated) | 9 higher, 7 same, 1 lower |
 | Would block the change | 12 of 12 |
 | Threats shown per case | 9.08 |
+
+What each stage adds (same recorded reviews, no extra model calls; see `ablation` in evals/runner/real.ts):
+
+| Pipeline | Expected threats found | Recall |
+| --- | --- | --- |
+| One run on its own (expected) | 45.7 | 25.9% |
+| Three runs, 2-of-3 vote | 56 | 31.8% |
+| Three runs, every threat kept for the verifier | 56 | 31.8% |
+| + gap check | 67 | 38.1% |
+| + rule-based floor (what the review showed) | 67 | 38.1% |
 
 Per case:
 

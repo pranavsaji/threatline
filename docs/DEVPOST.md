@@ -12,7 +12,10 @@ past.
 Teams already "do" security review: a checklist in the ticket template, a threat-model page nobody updates, a
 reviewer asked at the last minute. The review is advisory, so it loses to the deadline. AI made it worse in a new way:
 a chatbot will happily write a threat model, but it invents risks, misses real ones, and anyone can ask it to say the
-change is fine. We wanted review that is specific to the work, cites its evidence, and is enforced where work actually
+change is fine. The numbers back this up: fewer than half of the organisations that threat model do it on every
+release, a manual threat model has averaged about 69 hours per project, and most features turn out to have no security
+impact, which someone still has to say. Meanwhile the EU Cyber Resilience Act now requires the risk assessment to shape
+design. We wanted review that is specific to the work, cites its evidence, and is enforced where work actually
 finishes: the Done transition and the merge.
 
 ## What it does
@@ -40,7 +43,8 @@ Critical no longer decides what blocks.
 
 **Measured on the real world, not on our own examples.** 44 real designs nobody wrote for Threatline: 25 Kubernetes
 design proposals, scored against their own Risks and Mitigations, and 19 features that later got a CVE, scored against
-the advisory. Threatline found 81.9% of the 72 real risks and blocked all 44. Against 12 published expert threat models
+the advisory. Threatline found 81.9% of the 72 real risks (95% CI 72–89%) and blocked all 44; one model call on its own
+would have found about 67%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
 it found 38% of everything the experts listed. On 25 real harmless tickets it had never seen, collected after the last
 fix and run once, it blocked 4 outright and held 3 for a one-click champion check. Repeat reviews kept the same verdict
 31 times out of 32. The eval also found seven things to fix, from keyword rules blocking a label change to long pages
@@ -95,7 +99,9 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
   and fails if recall, high-severity recall, judged precision or injection resistance drops.
 - A real-world eval we did not write: 44 real designs, 12 expert threat models and 90 real harmless tickets, two sets of
   them held out and run once. It caught our own eval reading only the first 2,000 characters of a design, and keyword
-  rules blocking a label change; both fixed, measured before and after.
+  rules blocking a label change; both fixed, measured before and after. An ablation from the same recordings shows
+  what each Engine stage adds: one run 67%, three runs 76%, with the gap check 82%.
+- Every screen passes WCAG 2.2 AA in a real browser, colour contrast included, in light and dark themes, on every CI run.
 
 ## What we learned
 

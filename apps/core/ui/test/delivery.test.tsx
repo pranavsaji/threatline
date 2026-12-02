@@ -42,7 +42,7 @@ describe('Delivery check (Teamwork Graph)', () => {
     await open({ ...base, get: async () => ({ ...structuredClone(FIXTURES.ready!), roles: ['viewer', 'developer'] }), setStatus });
     await screen.findByText('Shipped to production with security requirements open');
     await userEvent.click(screen.getByRole('tab', { name: /Requirements/ }));
-    const item = screen.getAllByRole('listitem').find((li) => within(li).queryByText('Magic links expire after 15 minutes'))!;
+    const item = within(screen.getByRole('tabpanel')).getAllByRole('listitem').find((li) => within(li).queryByText('Magic links expire after 15 minutes'))!;
     await userEvent.selectOptions(within(item).getByRole('combobox', { name: 'Status' }), 'Verified');
     const form = within(item).getByRole('form', { name: 'Verification evidence' });
     await userEvent.click(within(form).getByRole('button', { name: 'Use #2 Verify webhook signatures' }));

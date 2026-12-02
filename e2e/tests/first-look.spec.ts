@@ -27,12 +27,13 @@ test('first look while the review runs, then one verdict comment when it settles
 
   await post(request, 'review');
   await openPanel(page, USERS.dev);
-  await expect(page.getByText('3 open security requirements at High or above.')).toBeVisible();
+  await expect(page.getByTestId('threatline-headline')).toHaveText('3 security requirements stand between this work item and Done:');
+  await expect(page.getByRole('list', { name: 'Open security requirements' }).getByRole('listitem')).toHaveCount(3);
   await expect(page.getByTestId('threatline-first-look')).toHaveCount(0);
 
   const { comments } = await post<{ comments: string[][] }>(request, 'comments');
   expect(comments).toHaveLength(1);
-  expect(comments[0]!.slice(0, 3)).toEqual(['Threatline security review: ✕ Blocks Done and merge', '1 thing stands between this work item and Done:', '• 3 open security requirements at High or above.']);
+  expect(comments[0]!.slice(0, 2)).toEqual(['Threatline security review: ✕ Blocks Done and merge', '3 security requirements stand between this work item and Done.']);
   expect(comments[0]).toContain('Evidence, requirements and next steps are in the Threatline panel on this work item.');
   expect(comments[0]!.some((l) => l.startsWith('Top risk (High): '))).toBe(true);
 });
