@@ -101,7 +101,8 @@ that the judge had already matched. The full table, with the judge's reason for 
 
 ## Caveats
 
-- **The judge is a model.** A person can mark every threat at the [marking page](#human-marking).
+- **The judge and the marker are models.** Recall is graded by `claude-sonnet-5`, precision marked by Claude Opus 5.5
+  ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)); no person has marked these yet.
 - **Fixes 3–5 were written after seeing tickets**, which is why the held-out row above is the one to quote.
 - **KEP and expert lists are not exhaustive.** A threat Threatline raised that the KEP or the experts did not list is
   not counted as wrong; expert recall is a lower bound (experts listed 15 threats per model, the review shows about 9).
@@ -121,11 +122,53 @@ that the judge had already matched. The full table, with the judge's reason for 
 Measured through `claude -p` on a developer machine, not Forge LLMs; production cost per review is in
 [PRICING.md](PRICING.md).
 
-## Human marking
+## Threat by threat: how many of the threats shown are real
 
-A private claude.ai page lists every threat the reviews showed, with the design beside it, for a person to mark real,
-duplicate or noise and its severity right, too high or too low. Marks are read back with `ArtifactData` and reported
-here once there are enough.
+Recall says what Threatline finds; this says how much of what it shows is worth a reader's time. Every one of the 546
+threats the reviews above showed was marked **real**, **duplicate** or **noise**, and its severity **right**, **too
+high** or **too low**, against the design text alone.
+
+**Who marked them: a model, not a person.** Six independent Claude Opus 5.5 subagents, one per batch of about 91
+threats, each saw only the design and the threats: not which set a case came from, not the match judge's verdict, not
+whether the threat blocked. "Real" was strict: a threat this change creates, widens or leaves unaddressed, grounded in
+the text; generic, process, speculative or pre-existing risks are noise. The marks, with a reason for each, are in
+`evals/results/real/model-marks.json`; `node scripts/model-marks-report.mjs` rebuilds this table.
+
+| Threats shown | n | Real | Duplicate | Noise | Severity too high | Too low |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 546 | 320 (58.6%) | 19 | 207 | 54.2% | 0.0% |
+| Real designs (KEPs, CVE features) | 328 | 194 (59.1%) | 8 | 126 | 57.9% | 0.0% |
+| Expert threat models | 109 | 92 (84.4%) | 2 | 15 | 32.1% | 0.0% |
+| Harmless tickets (all three sets) | 59 | 4 (6.8%) | 0 | 55 | 84.7% | 0.0% |
+| Edge cases | 50 | 30 (60.0%) | 9 | 11 | 42.0% | 0.0% |
+| Matched to an expected threat by the judge | 135 | 117 (86.7%) | 4 | 14 | 29.6% | 0.0% |
+| Blocking, accepted (the review stands behind it) | 332 | 238 (71.7%) | 7 | 87 | 53.9% | 0.0% |
+| Waiting for a champion (the verifier doubted it) | 63 | 21 (33.3%) | 11 | 31 | 69.8% | 0.0% |
+| Rule-based (keyword floor) | 18 | 0 (0.0%) | 0 | 18 | 100.0% | 0.0% |
+| Rated Critical | 92 | 64 (69.6%) | 11 | 17 | 58.7% | 0.0% |
+| Rated High | 298 | 195 (65.4%) | 6 | 97 | 56.7% | 0.0% |
+| Rated Medium | 119 | 52 (43.7%) | 1 | 66 | 60.5% | 0.0% |
+| Rated Low | 37 | 9 (24.3%) | 1 | 27 | 2.7% | 0.0% |
+
+What this says, without spin:
+
+- **About six in ten threats shown on real designs are real** (59.1%); on the expert models, 84.4%. Of the threats
+  that block outright, 71.7%. This is well below the 86.4% judged precision on the golden set, whose designs are short
+  and were written for Threatline, and whose judge was not this strict.
+- **The verifier's doubt means something.** Threats it sent to a champion are real a third of the time (33.3%) against
+  71.7% for the ones it stood behind, so the champion step catches mostly the right ones.
+- **Severity runs high, never low.** The marker called 54% of severities too high and none too low; Medium and Low
+  threats are mostly noise. This is the clearest thing to fix next: a calibration step that may only lower a severity.
+- **Rule-based threats that reach the list are noise** (0 of 18): they appear when the AI did not cover them, which is
+  when they are least likely to apply. They stay as the floor for a failed or poisoned review.
+- **On harmless tickets, almost everything shown is noise** (55 of 59), as it should be: these are the threats the gate
+  should not have raised, and most of them are advisory or wait for a champion.
+- The judge's matches and the marker agree: 86.7% of the threats the judge matched to an expected threat were marked
+  real.
+
+Caveats: one pass by one model family; batches differed (38 to 64 real out of 91, partly because batches mixed sets);
+"noise" includes risks a looser reviewer would keep. A person can still mark every threat at the private marking page
+(claude.ai), and those marks will be reported here separately, never merged with these.
 
 ## Reproduce
 
