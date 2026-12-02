@@ -274,16 +274,18 @@ export async function runRealEval(o: RealOptions): Promise<RealReport> {
   const failures: string[] = [];
   const conc = Math.max(1, o.concurrency ?? 3);
   let done = 0;
-  for (let i = 0; i < cases.length; i += conc) {
-    await Promise.all(
-      cases.slice(i, i + conc).map(async (c) => {
-        const r = await runRealCase(c, o);
-        if (r.ok) results.push(r.value);
-        else failures.push(`${c.id}: ${r.error}`);
-        o.onProgress?.(++done, cases.length);
-      }),
-    );
-  }
+  let next = 0;
+  // A pool, not batches: a slow case (a long design, a retried call) never holds the others back.
+  const worker = async () => {
+    while (next < cases.length) {
+      const c = cases[next++]!;
+      const r = await runRealCase(c, o);
+      if (r.ok) results.push(r.value);
+      else failures.push(`${c.id}: ${r.error}`);
+      o.onProgress?.(++done, cases.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(conc, cases.length) }, worker));
   results.sort((a, b) => a.id.localeCompare(b.id));
   return { set: o.set, date: new Date().toISOString().slice(0, 10), cases: cases.length, graded: results.length, failures: failures.sort(), results };
 }
