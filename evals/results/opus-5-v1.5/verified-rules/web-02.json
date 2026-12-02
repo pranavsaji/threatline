@@ -1,0 +1,10 @@
+{
+  "caseId": "web-02",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Stored XSS via rich-text comments rendered to all visitors is directly supported by quotes.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Spam/phishing link flooding on public comment endpoint is specific to this feature's link posting.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Delete endpoint authorization concretely attacked; design names moderator-only deletion.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attacker-controlled image URLs leaking visitor data is a distinct attack from script execution.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"CSRF on post/delete comment endpoints is a distinct attack supported by quotes.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Keyword rule; generic flooding duplicating T2's abuse of comment submission endpoint.\",\"duplicateOf\":\"T2\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Script in moderator admin session abusing moderation powers is a distinct victim and harm.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names moderator deletion action with no audit record; specific repudiation threat.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

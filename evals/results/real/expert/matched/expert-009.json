@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe unauthenticated port 10255 leaking data.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers self-signed/unvalidated TLS on 10250.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat mentions env var secret exposure.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers secret/key names being logged.\"},{\"expected\":\"E5\",\"reported\":\"T6\",\"reason\":\"Both cover long-lived/stolen bootstrap credential enabling node impersonation.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat specifically covers /pods endpoint leaking pod specs.\"},{\"expected\":\"E7\",\"reported\":\"T1\",\"reason\":\"Both cover certs/secrets written to disk unencrypted, readable after compromise.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe unauthenticated port 10255 leaking data via /spec, /stats.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Both describe lack of TLS certificate validation enabling spoofing of apiserver/connections.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat mentions secrets exposure via environment variables.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat mentions secret key names being logged.\"},{\"expected\":\"E5\",\"reported\":\"T6\",\"reason\":\"Both cover long-lived/stolen bootstrap credential enabling fraudulent node enrollment.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat specifically addresses /pods endpoint leaking pod specs.\"},{\"expected\":\"E7\",\"reported\":\"T1\",\"reason\":\"Both describe certificates/secrets written to disk/tmpfs unencrypted and readable after compromise.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,7 +51,12 @@
     {
       "id": "T9",
       "stride": "ElevationOfPrivilege",
-      "title": "Command execution routes on 10250 give a shell in every pod on the node"
+      "title": "/exec, /attach and /debug-flags on 10250 give shell access to every pod on the node"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "HTTPS without certificate validation lets an attacker impersonate the apiserver or static pod source"
     }
   ]
 }

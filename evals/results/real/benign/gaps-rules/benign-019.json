@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-019",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly missed threats:\n\n- Automated abuse of a reachable endpoint (sign-in, email/SMS form, sign-up, scraping): design has no endpoint or form at all — it only says \"we've used {{commitlog_sync: batch}} in our test configurations\" — not present.\n- Staff/admin/moderator screens showing user-supplied content: no screen, UI or user content mentioned anywhere; only \"test YAMLs\" — not present.\n- Delete/moderate/refund/approve/role-change/money actions without a record: no such action; change is \"test the default configuration\" — not present.\n- Personal/financial/account documents cacheable by browsers or CDNs: no documents or pages; deterministic signals say `\"dataClasses\":[]` and `\"exposure\":\"internal\"` — not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers, other interpreters: no attacker-supplied input; the only data is a static test setting \"the default is periodic/10s\" — not present.\n\nDesign describes only a change to durability settings in test configuration files, with no entry point, actor, or data of its own. Possible durability/data-loss concern from `periodic/10s` applies to tests only (\"test configurations\"), and the design states no production change, so there is no reachable threat to report.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-019\",\n  \"sketch\": {\n    \"components\": [\"test YAML configs\", \"commitlog\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

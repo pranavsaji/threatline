@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Design mentions export with no stated scope or approval; specific exfiltration harm not covered elsewhere\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Design mentions nightly job with no stated size or validation limits; specific DoS scenario\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Design allows overwrites; different harm than c3 (unauthorized targeting vs inability to audit)\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Design says 'summary' and 'emails the uploader'; does not support PII in email or wrong destination\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Design says 'Sales staff upload' implying access control; threat assumes absent authentication contrary to design\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: bulk export exfiltration by any user, distinct from c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS vector via unbounded file size/content, not previously counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct harm: overwriting other teams' records via trusted id fields, not just injection/formula.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New disclosure vector via summary email and spoofable destination address.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: missing authN/authZ on upload, distinct from data-level tampering already counted.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
     {
       "id": "x5",
       "stride": "Spoofing",
-      "title": "No authentication or role check stated for who may submit files the nightly job trusts"
+      "title": "No authentication or role check stated on who may submit customer CSV files"
     }
   ]
 }

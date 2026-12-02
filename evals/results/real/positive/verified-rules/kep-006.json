@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design's cross-namespace anti-affinity and empty selector support concrete cluster-wide scheduling denial of other tenants.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design is scheduler namespace selection, no personal data handling or record retrieval surface.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show pod spec selects all namespaces, bypassing namespace-scoped RBAC; concrete privilege escalation.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design makes namespace labels the placement boundary; label writers can alter other tenants' isolation.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Union and nil-vs-empty semantics are in design; silent scope widening is a distinct tampering path.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly preserves field while scheduler ignores it; isolation silently unenforced after rollback.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states per-pod precomputation over all namespaces; tenant-submitted broad selectors can stall scheduler.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Filter/Score matching against other tenants' pods gives readable oracle on namespaces attacker cannot list.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Distinct attack: forced co-location onto victim nodes via positive affinity, different harm from T1/T8.\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Added threat resting on mid-cycle timing of snapshot the design intentionally defines; build/concurrency-dependent.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

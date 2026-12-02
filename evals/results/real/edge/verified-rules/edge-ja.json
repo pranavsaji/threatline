@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-ja",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design stores unvalidated files under original name in public /uploads/; code execution attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Admin list screen is in design; stored payload executing in admin session is a distinct victim and harm.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Original client filename storage quoted; path traversal/overwrite is a distinct tampering attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unvalidated public upload endpoint supports disk exhaustion and malware hosting abuse.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Same-origin serving of unvalidated HTML/SVG lets script steal ordinary visitors' sessions; distinct from admin case.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design says anyone can view stored files; unauthenticated harvesting of profile photos is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names admin review of uploads with no uploader record; missing attribution is specific here.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

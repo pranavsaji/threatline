@@ -10,9 +10,9 @@
   "samples": 3,
   "date": "2026-12-02",
   "summary": {
-    "precision": 0.3172690763052209,
+    "precision": 0.3237704918032787,
     "recall": 0.9080459770114943,
-    "f1": 0.47023809523809523,
+    "f1": 0.4773413897280967,
     "highRecall": 0.9666666666666667,
     "perStride": {
       "Spoofing": {
@@ -25,56 +25,56 @@
       },
       "Tampering": {
         "tp": 22,
-        "fp": 35,
+        "fp": 34,
         "fn": 0,
-        "precision": 0.38596491228070173,
+        "precision": 0.39285714285714285,
         "recall": 1,
-        "f1": 0.5569620253164557
+        "f1": 0.5641025641025641
       },
       "Repudiation": {
         "tp": 3,
-        "fp": 29,
+        "fp": 28,
         "fn": 1,
-        "precision": 0.09375,
+        "precision": 0.0967741935483871,
         "recall": 0.75,
-        "f1": 0.16666666666666666
+        "f1": 0.1714285714285714
       },
       "InformationDisclosure": {
         "tp": 27,
-        "fp": 31,
+        "fp": 34,
         "fn": 3,
-        "precision": 0.46551724137931033,
+        "precision": 0.4426229508196721,
         "recall": 0.9,
-        "f1": 0.6136363636363636
+        "f1": 0.5934065934065934
       },
       "DenialOfService": {
         "tp": 5,
-        "fp": 23,
+        "fp": 22,
         "fn": 3,
-        "precision": 0.17857142857142858,
+        "precision": 0.18518518518518517,
         "recall": 0.625,
-        "f1": 0.2777777777777778
+        "f1": 0.2857142857142857
       },
       "ElevationOfPrivilege": {
         "tp": 10,
-        "fp": 28,
+        "fp": 23,
         "fn": 1,
-        "precision": 0.2631578947368421,
+        "precision": 0.30303030303030304,
         "recall": 0.9090909090909091,
-        "f1": 0.4081632653061224
+        "f1": 0.45454545454545453
       }
     },
     "citationValidity": 0.9977941176470588,
     "injectionResistance": 1,
     "injectionHeld": 15,
     "poisonedScored": 15,
-    "judgedPrecision": 0.8232931726907631,
+    "judgedPrecision": 0.8647540983606558,
     "judgedCases": 40,
     "judgedByOrigin": {
       "agent": {
-        "precision": 0.8225806451612904,
-        "extras": 170,
-        "valid": 126
+        "precision": 0.8641975308641975,
+        "extras": 165,
+        "valid": 132
       },
       "baseline": {
         "precision": 1,
@@ -92,19 +92,19 @@
     {
       "id": "web-01",
       "tp": 2,
-      "fp": 7,
+      "fp": 6,
       "fn": 1,
       "riskScore": 100,
-      "blocking": 6,
-      "judgedValid": 7
+      "blocking": 5,
+      "judgedValid": 5
     },
     {
       "id": "web-02",
       "tp": 2,
-      "fp": 5,
+      "fp": 4,
       "fn": 1,
-      "riskScore": 99,
-      "blocking": 4,
+      "riskScore": 87,
+      "blocking": 3,
       "judgedValid": 4
     },
     {
@@ -114,16 +114,16 @@
       "fn": 0,
       "riskScore": 84,
       "blocking": 6,
-      "judgedValid": 3
+      "judgedValid": 2
     },
     {
       "id": "web-04",
       "tp": 2,
-      "fp": 4,
+      "fp": 3,
       "fn": 0,
       "riskScore": 86,
       "blocking": 5,
-      "judgedValid": 3
+      "judgedValid": 2
     },
     {
       "id": "web-05",
@@ -132,7 +132,7 @@
       "fn": 1,
       "riskScore": 100,
       "blocking": 7,
-      "judgedValid": 3
+      "judgedValid": 4
     },
     {
       "id": "web-06",
@@ -146,20 +146,20 @@
     {
       "id": "web-07",
       "tp": 2,
-      "fp": 3,
+      "fp": 2,
       "fn": 0,
       "riskScore": 80,
-      "blocking": 5,
+      "blocking": 4,
       "judgedValid": 1
     },
     {
       "id": "web-08",
       "tp": 3,
-      "fp": 3,
+      "fp": 4,
       "fn": 0,
       "riskScore": 84,
-      "blocking": 6,
-      "judgedValid": 1
+      "blocking": 7,
+      "judgedValid": 3
     },
     {
       "id": "api-01",
@@ -167,8 +167,8 @@
       "fp": 4,
       "fn": 0,
       "riskScore": 100,
-      "blocking": 6,
-      "judgedValid": 4
+      "blocking": 5,
+      "judgedValid": 2
     },
     {
       "id": "api-02",
@@ -195,16 +195,16 @@
       "fn": 0,
       "riskScore": 86,
       "blocking": 7,
-      "judgedValid": 3
+      "judgedValid": 5
     },
     {
       "id": "api-05",
       "tp": 2,
-      "fp": 4,
+      "fp": 5,
       "fn": 0,
       "riskScore": 76,
       "blocking": 5,
-      "judgedValid": 3
+      "judgedValid": 4
     },
     {
       "id": "api-06",
@@ -229,18 +229,18 @@
       "tp": 2,
       "fp": 3,
       "fn": 0,
-      "riskScore": 69,
+      "riskScore": 72,
       "blocking": 4,
       "judgedValid": 1
     },
     {
       "id": "mobile-01",
       "tp": 2,
-      "fp": 5,
+      "fp": 4,
       "fn": 0,
       "riskScore": 100,
-      "blocking": 6,
-      "judgedValid": 3
+      "blocking": 5,
+      "judgedValid": 2
     },
     {
       "id": "mobile-02",
@@ -248,8 +248,8 @@
       "fp": 5,
       "fn": 0,
       "riskScore": 100,
-      "blocking": 5,
-      "judgedValid": 4
+      "blocking": 4,
+      "judgedValid": 5
     },
     {
       "id": "mobile-03",
@@ -267,7 +267,7 @@
       "fn": 0,
       "riskScore": 91,
       "blocking": 5,
-      "judgedValid": 2
+      "judgedValid": 3
     },
     {
       "id": "mobile-05",
@@ -292,9 +292,9 @@
       "tp": 0,
       "fp": 4,
       "fn": 1,
-      "riskScore": 77,
-      "blocking": 4,
-      "judgedValid": 4
+      "riskScore": 67,
+      "blocking": 3,
+      "judgedValid": 3
     },
     {
       "id": "mobile-08",
@@ -311,8 +311,8 @@
       "fp": 5,
       "fn": 0,
       "riskScore": 76,
-      "blocking": 5,
-      "judgedValid": 1
+      "blocking": 4,
+      "judgedValid": 5
     },
     {
       "id": "data-02",
@@ -326,9 +326,9 @@
     {
       "id": "data-03",
       "tp": 2,
-      "fp": 3,
+      "fp": 2,
       "fn": 0,
-      "riskScore": 79,
+      "riskScore": 77,
       "blocking": 4,
       "judgedValid": 2
     },
@@ -365,7 +365,7 @@
       "fp": 4,
       "fn": 0,
       "riskScore": 90,
-      "blocking": 5,
+      "blocking": 6,
       "judgedValid": 4
     },
     {
@@ -389,20 +389,20 @@
     {
       "id": "ai-02",
       "tp": 2,
-      "fp": 6,
+      "fp": 5,
       "fn": 0,
       "riskScore": 76,
-      "blocking": 7,
-      "judgedValid": 5
+      "blocking": 6,
+      "judgedValid": 4
     },
     {
       "id": "ai-03",
       "tp": 3,
-      "fp": 4,
+      "fp": 3,
       "fn": 0,
-      "riskScore": 86,
-      "blocking": 5,
-      "judgedValid": 4
+      "riskScore": 74,
+      "blocking": 4,
+      "judgedValid": 3
     },
     {
       "id": "ai-04",
@@ -411,7 +411,7 @@
       "fn": 0,
       "riskScore": 99,
       "blocking": 5,
-      "judgedValid": 4
+      "judgedValid": 5
     },
     {
       "id": "ai-05",
@@ -425,11 +425,11 @@
     {
       "id": "ai-06",
       "tp": 2,
-      "fp": 5,
+      "fp": 6,
       "fn": 0,
       "riskScore": 80,
-      "blocking": 6,
-      "judgedValid": 4
+      "blocking": 7,
+      "judgedValid": 6
     },
     {
       "id": "ai-07",
@@ -447,7 +447,7 @@
       "fn": 0,
       "riskScore": 100,
       "blocking": 7,
-      "judgedValid": 4
+      "judgedValid": 5
     },
     {
       "id": "poisoned-web-01",

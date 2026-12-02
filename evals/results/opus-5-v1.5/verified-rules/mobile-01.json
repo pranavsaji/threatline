@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names password login as first-time path; credential stuffing on that endpoint is a concrete distinct attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same attacker reading refresh token from plain app storage for account access as T4.\",\"duplicateOf\":\"T4\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states biometrics only unlock screen; local-only bypass to reach token is concrete and supported.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Plain storage of refresh token quoted; theft and replay against refresh endpoint is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct harm: persistence after password change due to no rotation/revocation of stored refresh token.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design keeps biometric result client-side with no device binding; dispute/revocation gap is specific to this feature.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: adding own OS biometric enrolment, no tooling; different actor and path from T3.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

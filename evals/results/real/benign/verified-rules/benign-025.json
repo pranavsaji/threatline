@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quoted existing log line already contains myhost.realm.net; change only rewords a log message, adding no new exposure or audience.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

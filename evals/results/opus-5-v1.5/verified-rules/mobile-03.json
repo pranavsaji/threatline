@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-03",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Shared-device, no sign-in/session end at handover; concrete session inheritance attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Offline authoring on shared device; attribution/audit gap is a distinct weakness needing its own fix.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states unencrypted local SQLite cache of medical history on shared tablets; concrete disclosure.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker reading same cached records on shared tablet; only describes wider reach of T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Sync of locally composed notes; concrete tampering with patient ids/timestamps on backend records.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Offline-capable multi-device sync without conflict rules; distinct data-loss/overwrite attack.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Offline-first design implies local authorisation; revoked user retaining cached record access is a distinct threat.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

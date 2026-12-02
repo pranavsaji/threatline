@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Attacks test coverage quality, not feature behaviour; design describes fixing empty tests, which is how the change is made.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Also purely about missing test assertions on forwarding path; test adequacy is out of scope.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Threat is about tests asserting nothing—test quality, i.e. how the change is made, not feature behaviour.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Also purely a test-coverage gap for forwarding path; design change is test-only, no new or widened exposure.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

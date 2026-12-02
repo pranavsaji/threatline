@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker with audit-config access sets policy to None/removes backend to hide actions, matching repudiation threat.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Attacker-controlled throttling/backend config used to overwhelm apiserver audit pipeline, matching DoS via policy/backend config.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Webhook redirected to attacker URL to receive/hide all audit data, matching tampering via webhook config change.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Same T1 covers audit policy creator gaining read access to entire cluster including secrets via webhook.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Lack of webhook authentication allows forged/injected audit events, matching spoofing threat.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker changes dynamic audit policy to level None/remove backend to hide malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Attacker-controlled throttle/webhook config used to overwhelm apiserver audit pipeline, DoS.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Redirecting webhook config to attacker-controlled/internal endpoint, tampering to hide/misuse actions.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"User with AuditConfiguration write access streams full cluster data including secrets to own URL.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Webhook lacks client authentication, allowing forged/injected audit events.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -40,8 +40,13 @@
     },
     {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "Unconstrained webhook URL turns the apiserver into an SSRF client against control-plane internals"
+      "stride": "Tampering",
+      "title": "Unrestricted webhook URL/Service makes the apiserver an SSRF proxy into the control-plane network"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Audit feed can be configured without TLS verification, exposing full events to a network attacker"
     }
   ]
 }

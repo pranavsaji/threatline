@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-06",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Unauthenticated queue plus card-charging payments agent supports concrete forged-message charge attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Prompt injection via supplier text into planner/payments chain is a distinct concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Standing card authority with no per-charge confirmation is a distinct design-level weakness.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"In-flight message tampering altering amount/payee differs from forging a new message.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Read access to unauthenticated queue exposes itineraries and payment data; distinct harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Flooding the unauthenticated queue stalls bookings and raises inference cost; distinct harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Unattributable charges on a named payment flow block chargeback investigation; design-specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

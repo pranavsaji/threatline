@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Session inheritance between shifts enables spoofing; distinct from c1 attribution issue.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Cache retention scope exceeds clinical need; distinct from c2's physical device security.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Server-side validation gap on sync enables tampering; not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Undefined conflict resolution can lose clinical data; distinct from malicious tampering.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Account revocation not enforced offline; distinct from c2's encryption concern.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: session inheritance causing wrong authorship/sync identity, not just reading cached data.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct from c2: scope creep across shifts/wards vs device theft, different cause and harm.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific tampering attack on sync trust/validation, new mechanism not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific conflict-resolution data-loss scenario, distinct from authorship and disclosure threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific long-term revocation/wipe gap, distinct from shift-handover session issue in x1.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
     {
       "id": "x5",
       "stride": "ElevationOfPrivilege",
-      "title": "Offline app keeps granting access to cached records after the account is revoked"
+      "title": "Revoked nurse or retired tablet keeps a working offline copy of medical histories"
     }
   ]
 }

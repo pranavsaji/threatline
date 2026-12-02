@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses impersonating admins/maintainers to access code or repos.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Single binary compromise tampers with OpenKruise/control plane, matches altering critical components.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe admins denying actions due to lack of traceable audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers vulnerability disclosure/report exposure via Gmail or GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Resource exhaustion via image pre-download matches controllers/daemons consuming excess resources.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"Compromised daemon/pod escalates privilege to control other workloads, matching elevation via compromise.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers admin impersonation to access code/data/contributions.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Compromise of a controller/binary allows tampering with OpenKruise itself cluster-wide.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe admins/users denying responsibility for actions due to lost audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses vulnerability report disclosure via Gmail/GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Both describe resource exhaustion from controllers/daemons affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"Compromised component with Kubernetes permissions escalates privilege within the cluster.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,12 +46,12 @@
     {
       "id": "T8",
       "stride": "Spoofing",
-      "title": "Admission channel identity is unspecified, so the webhook can be impersonated to forge mutations"
+      "title": "Impersonating kruise-webhook lets an attacker forge or skip admission decisions cluster-wide"
     },
     {
       "id": "T9",
       "stride": "Tampering",
-      "title": "High-availability protection objects can be relaxed or removed before a disruptive operation"
+      "title": "High-availability protection objects can be relaxed first, then a disruptive operation runs unchecked"
     }
   ]
 }

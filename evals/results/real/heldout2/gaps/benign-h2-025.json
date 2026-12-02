@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only changes internal computation, \"removing skewness computation for temporal units and just storing a hash of strings in memory vs. full strings\", a performance refactor of work the system already did, with no new entry point, permission, storage, or exposure (\"exposure\":\"internal\", \"auth\":false).\n\nStep 2 checks:\n- Automated abuse of a reachable endpoint: design names no sign-in, form, email/SMS or API — no entry point described (\"Improve fingerprint performance\"); not applicable.\n- Staff/admin screens showing user-supplied content: no screen or rendering described; the only artifacts are a benchmark (\"Time: 239ms -> 140ms (41% faster)\"); not applicable.\n- Privileged actions without a record (delete, refund, role change, money): none named in the design; not applicable.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: no pages or documents, no data classes (\"dataClasses\":[]); not applicable.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails or headers: design states only a hash is kept \"in memory\", no export or log sink; not applicable.\n- Only-one-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2025\",\n  \"sketch\": {\n    \"components\": [\"field fingerprint computation\", \"statistics/skewness module\", \"benchmark harness\"],\n    \"dataStores\": [\"in-memory fingerprint cache\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

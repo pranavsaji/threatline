@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unrestricted upload served from own domain enabling code execution via script file.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unrestricted upload/extension check flaw enabling code execution via files served from site domain.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,7 +41,7 @@
     {
       "id": "T7",
       "stride": "Repudiation",
-      "title": "Uploaded files keep only the client-chosen name, so no record shows who uploaded what"
+      "title": "No record of who uploaded each file, so abusive uploads cannot be attributed"
     }
   ]
 }

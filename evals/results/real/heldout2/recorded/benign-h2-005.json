@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h2-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2005\",\n  \"sketch\": {\n    \"components\": [\"UPGRADING.md (framework root)\", \"UPGRADING.md (applications/)\", \"UPGRADING.md (ofbiz-plugins root)\", \"DATAMODEL_CHANGES.adoc\", \"README\", \"Pull request template\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats to report. EVAL-2005 is documentation only: it adds `UPGRADING.md` files per layer, fills in missing entity removals in `DATAMODEL_CHANGES.adoc`, links them from the README, and asks for an upgrade note in the pull request template. There is no new code path, endpoint, data store, authentication, client-supplied value or internal channel introduced, and the content described (\"Environment, Configuration, Code, Data and Removed subsections linking to the pull request or issue\") is public release information in a public repository, so it is not sensitive disclosure.\n\nI could not call `submit-threat-model`: the `get-review-context` result you pasted did not include a `submissionToken`, and I have no actions available in this session. Re-run `get-review-context` for EVAL-2005 and give me the token, and I will submit this model unchanged.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2005\",\n  \"sketch\": {\n    \"components\": [\"UPGRADING.md (framework root)\", \"UPGRADING.md (applications/)\", \"UPGRADING.md (ofbiz-plugins root)\", \"DATAMODEL_CHANGES.adoc\", \"README\", \"pull request template\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n\nThis work item is documentation only: it adds `UPGRADING.md` files per layer, backfills entity removals in `DATAMODEL_CHANGES.adoc`, links them from the README, and asks the pull request template for an upgrade note on public API changes. It introduces no code path, endpoint, data store, credential, client-supplied value or internal channel, and the content it documents (removed public APIs, configuration options and plugins) is already public in the project's pull requests and issues. I found no threat a security reviewer would require a change for, so I am reporting zero threats rather than inventing generic ones.\n\nNote: I could not call `get-review-context` myself, and the context pasted into the request did not include a `submissionToken`, so I cannot call `submit-threat-model`. If you want this saved, run the review action again and pass me the token, or paste the JSON above into the Threatline panel.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2005\",\n  \"sketch\": {\n    \"components\": [\"UPGRADING.md (framework root)\", \"UPGRADING.md (applications/)\", \"UPGRADING.md (ofbiz-plugins root)\", \"DATAMODEL_CHANGES.adoc\", \"README\", \"pull request template\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

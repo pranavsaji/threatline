@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: unbounded nofile requests exhaust kernel FD table, DoS to node.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both: per-UID nproc limit shared across containers starves others.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both: unbounded memlock exhausts node RAM, not cgroup-constrained.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Tenant sets high nofile hard limits exhausting kernel FD table, matches directly.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Per-UID nproc pool shared across containers, same mechanism and harm.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Unbounded memlock exhausts node memory, matches directly.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,7 +36,7 @@
     {
       "id": "T6",
       "stride": "InformationDisclosure",
-      "title": "Open-ended rlimit name list lets a tenant enable large core dumps that write container memory to the host"
+      "title": "Open-ended ulimit name list lets a tenant enable large core dumps, writing container memory to the host"
     }
   ]
 }

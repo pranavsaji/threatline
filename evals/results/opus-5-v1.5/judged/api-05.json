@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Missing role check lets non-admins access admin endpoint - specific authorization flaw in feature design\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Expensive synchronous bulk operation with no rate limit or async handling - specific DoS risk\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Feature allows admins to export all users by design - compromised admin is generic account security issue\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Logging material due to c1 IDOR risk - inability to scope cross-tenant breaches is separate harm\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Cache header hygiene is generic - bulk download doesn't make it specific to this feature design\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: missing role check allows any member access, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS angle via resource exhaustion, distinct from cross-tenant and CSV injection threats.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate of c1's harm: full org PII exfiltration via single export call.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New repudiation gap: no audit logging of exports, distinct from already counted threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New disclosure vector via caching/proxy retention, not covered elsewhere.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "Exported CSV of names, emails and phone numbers left cacheable by browsers and shared proxies"
+      "title": "CSV of names, emails and phone numbers stored by browser or shared proxy cache"
     }
   ]
 }

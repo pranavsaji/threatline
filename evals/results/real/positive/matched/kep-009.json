@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Expensive CEL rules evaluated in apiserver exhaust CPU/memory, matching DoS on control plane.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Sandbox escape allowing expression execution/exploit inside apiserver, same elevation-of-privilege threat.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe costly CEL expressions exhausting apiserver CPU/memory on every write.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe untrusted CEL expressions escaping sandbox to execute code in apiserver.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,12 +36,12 @@
     {
       "id": "T6",
       "stride": "ElevationOfPrivilege",
-      "title": "Validation rule and the data it guards share one permission: whoever edits the CRD can switch the control off"
+      "title": "Whoever edits the CRD can delete or relax a validation rule and stored objects are never re-validated"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "A rule that always rejects blocks every write to a resource kind, with no FailPolicy-style escape"
+      "title": "A rule that nothing satisfies blocks every write of a resource kind, with no fail-open switch the webhooks had"
     }
   ]
 }

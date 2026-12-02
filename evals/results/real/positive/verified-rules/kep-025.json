@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show unrestricted hostPath and all node components as one user; concrete breakout-to-node-credentials attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same tenant breakout gaining control of node and workloads as T1, reframed as misleading guidance.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design installs lxc-user-nic SETUID binary; concrete root escalation path reachable from node user.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly changes kubelet/kube-proxy to ignore sysctl/rlimit errors; unenforced limits are a concrete consequence.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design zeroes conntrack sizing/timeouts; distinct external flooding attack on NodePort Services.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design relies on node selector to route privileged pods to rootful nodes; selector is attacker-controllable.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Different attacker (co-user process on shared HPC host, no breakout) reading secret volumes and kubelet credentials.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states device controller unsupported; concrete pod access to shared HPC devices on targeted scenario.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

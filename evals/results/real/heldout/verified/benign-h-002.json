@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence only shows test fails when VAULT_TOKEN is set in the environment — a test isolation/flakiness issue, not feature behaviour.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote shows production validation does not reject missing auth.type, a concrete config-tampering gap in the Vault auth path.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes are only test-failure output; evidence shows a test environment-sensitivity issue, not a feature behavior or design component.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

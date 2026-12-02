@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/DoS degrading kubelet performance and probes.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover unauthorized local callers bypassing socket file permission controls.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both cover sensitive PodSpec data (secrets, tokens) exposed via the API.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/global rate limit exhausting Kubelet, degrading probes/status.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized local callers bypassing socket file-permission authorization.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec disclosure exposing sensitive data like secrets/env vars.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -31,12 +31,7 @@
     {
       "id": "T5",
       "stride": "Tampering",
-      "title": "Kubelet-only pod state the control plane never accepted drives CNI network programming"
-    },
-    {
-      "id": "T6",
-      "stride": "Repudiation",
-      "title": "Harvesting full pod specs on a node leaves no record because the audited apiserver path is bypassed"
+      "title": "Kubelet-local pod state never accepted by kube-API drives CNI network programming"
     }
   ]
 }

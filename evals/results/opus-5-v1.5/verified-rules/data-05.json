@@ -1,0 +1,10 @@
+{
+  "caseId": "data-05",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows support deleting directly in main database with no scoping or approval; concrete insider mass-deletion attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly leaves warehouse, log and backup copies as is; concrete disclosure of supposedly deleted personal data.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has customer deletion requests actioned by support with no verification; concrete impersonation attack causing account loss.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Flag-only deletion plus retained copies enables silent restore; distinct attack and harm from T2 disclosure.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names manual privileged deletion action with no record of requester or operator; attribution gap is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Flag-only deletion leaves live access intact; distinct harm of continued use of supposedly deleted account.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

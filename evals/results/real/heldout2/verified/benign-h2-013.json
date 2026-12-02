@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is a session path, not a change to sign-in; design only alters auth-phase log level.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a commit trailer; design has no AI agent reading untrusted text.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Quote is a websocket auth function name, not agent tooling; no AI tool surface in design.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly lowers auth-phase disconnect logging to debug, enabling untraceable token probing.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about a Welcome page banner button; design adds no AI prompt/tool input surface. Keyword only in passing.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design changes banner gate from sentiment.disabled; concrete path exposing AI entry point where disabled.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Quote is an attachment URL in the issue; design has no file upload feature.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns test harness coverage, i.e. how the change is made, not feature behaviour.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only a UI chat statistics component change; no agent reading untrusted text is added or altered.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is a Svelte UI statistics component; design mentions no agent tools or privileged tool invocation.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is just a repo URL; design is a UI chat statistics component tweak, no agent prompt surface created or changed.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote shows a Svelte UI statistics component change; no agent tools or privileges in this design.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm unencrypted backups in bucket shared with reporting team; concrete over-broad data exposure.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names nightly backups in a shared bucket; deletion/overwrite destroying recovery points is a distinct harm.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack: overwriting backup to poison restore, integrity not verified; different harm from deletion.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names shared bucket access to backups; lack of access logging prevents scoping a mass data copy.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm unencrypted backups in bucket shared with reporting team; concrete disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names nightly backups in a shared bucket; deletion of recovery points is concrete to this feature.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Write access by shared-bucket users enabling poisoned restore is a distinct tampering attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names shared bucket access to plaintext backups; missing access logging is specific, not generic.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

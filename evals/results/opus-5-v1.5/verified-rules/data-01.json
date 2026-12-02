@@ -1,0 +1,10 @@
+{
+  "caseId": "data-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants all analysts read access to copied PII; concrete insider/compromised-account disclosure.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design copies full customers table with no minimisation; second full-fidelity PII copy is a concrete exposure.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Nightly job needs standing production read credentials; credential reuse to dump live table is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Write path into warehouse export table named; tampering with reports is a distinct concrete attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Specific to PII dataset all analysts can read; no query/export attribution for leak tracing.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Nightly recopy with no retention rule leaves deleted customers' PII readable by analysts.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Full nightly read of production table; availability impact on customer-facing traffic not covered elsewhere.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

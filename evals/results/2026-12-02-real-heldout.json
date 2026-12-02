@@ -19,9 +19,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 87363,
-      "tokensIn": 39166,
-      "tokensOut": 2627,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -38,11 +37,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 2,
-      "blocking": 2,
-      "ms": 151728,
-      "tokensIn": 38705,
-      "tokensOut": 13441,
+      "shown": 1,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -55,17 +53,6 @@
           "scenario": "The missing-auth-token check does not fire when VAULT_TOKEN is present in the environment, so the Vault client authenticates with an ambient token picked up from the process environment rather than the explicitly configured credential. An insider who can set environment variables for the service or CI runner (deploy script, container env, shared build agent) makes the component authenticate as a different, possibly far more privileged Vault identity and read every secret that identity can reach, with no configuration change that a reviewer would notice.",
           "blocking": true,
           "state": "needs_human",
-          "origin": "agent"
-        },
-        {
-          "n": 2,
-          "stride": "Tampering",
-          "severity": "High",
-          "title": "Config with no Vault authentication type is accepted instead of rejected",
-          "plain": "A Vault config that never says how to log in is accepted anyway, so the app picks a login method nobody chose.",
-          "scenario": "A separate validation from the missing-token check also fails: testMissingAuthType expected IllegalArgumentException and nothing was thrown. A deployment or insider editing the properties file can omit auth.type entirely and the configuration still loads, so the Vault client resolves an authentication mechanism implicitly rather than the one operators intended. The service then authenticates to the secrets store by an undeclared path, and the mismatch is invisible because validation no longer rejects it.",
-          "blocking": true,
-          "state": "accepted",
           "origin": "agent"
         }
       ]
@@ -82,11 +69,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 3,
-      "blocking": 2,
-      "ms": 121606,
-      "tokensIn": 37175,
-      "tokensOut": 8909,
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -97,30 +83,9 @@
           "title": "Published sample webhook URL could still post messages into a real Slack channel",
           "plain": "The old example webhook address in the docs might still work, so anyone could use it to post messages into someone's Slack.",
           "scenario": "The sample in the public docs contains a value with the exact shape of a live Slack incoming webhook, including the 24-character secret. Anyone reading the published documentation can POST to that URL. If the webhook was never revoked, they can post arbitrary messages that appear to come from the owning workspace's app, which is a low-grade impersonation of that integration. The change should confirm the old webhook is revoked, not only replace the text.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent"
-        },
-        {
-          "n": 2,
-          "stride": "InformationDisclosure",
-          "severity": "Critical",
-          "title": "Published xoxb- bot token is replaced in docs but never revoked in Slack",
-          "plain": "A bot token that looks real is being edited out of the docs, but nobody checks whether that token still works in Slack.",
-          "scenario": "The sample token in the public component docs carries the real xoxb- bot-token shape. The change only swaps the published text for a placeholder; nothing in the design revokes or rotates the token. Anyone who has already read, cached or mirrored the docs (or reads git history) can try it against the Slack Web API and, if it was ever genuine and still valid, read channel history, user lists and files from the owning workspace. This is a different credential and a different harm than posting to the incoming webhook.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent"
-        },
-        {
-          "n": 3,
-          "stride": "InformationDisclosure",
-          "severity": "Medium",
-          "title": "Integrators paste the credential-shaped sample and send their Slack notifications to a third-party endpoint",
-          "plain": "Users copying the realistic-looking sample URL would quietly send their own Slack alerts to someone else's address.",
-          "scenario": "Because the sample values read like working credentials rather than placeholders, an integrator wiring up camel-slack copies the webhookUrl straight into their route configuration without substituting their own. Their application's Slack messages, which may carry internal alert content, are then delivered to a webhook path the integrator does not control and whose owner can read them. The design acknowledges this copying behaviour as the reason for the change but does not address copies already published, mirrored or cached.",
           "blocking": false,
           "state": "accepted",
+          "advisory": true,
           "origin": "agent"
         }
       ]
@@ -139,9 +104,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 70513,
-      "tokensIn": 28894,
-      "tokensOut": 1769,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -160,9 +124,8 @@
       },
       "shown": 1,
       "blocking": 0,
-      "ms": 125291,
-      "tokensIn": 37488,
-      "tokensOut": 12648,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -175,6 +138,7 @@
           "scenario": "A client that can connect to vm1:2181 but has no rights on a subtree runs create/setData against guessed paths. Once NoAuthException is reported as \"Insufficient permission\" instead of the generic \"Authentication is not valid\", the reply confirms the parent path exists and that the failure is authorization, not bad credentials. Repeating this walks out the znode namespace and ACL layout (for example which config or lock paths exist) before any attempt to escalate.",
           "blocking": false,
           "state": "accepted",
+          "advisory": true,
           "origin": "agent"
         }
       ]
@@ -193,9 +157,8 @@
       },
       "shown": 2,
       "blocking": 2,
-      "ms": 80677,
-      "tokensIn": 38898,
-      "tokensOut": 7637,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -237,9 +200,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 61687,
-      "tokensIn": 37783,
-      "tokensOut": 3325,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -258,9 +220,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 75845,
-      "tokensIn": 37204,
-      "tokensOut": 2929,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -279,9 +240,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 66157,
-      "tokensIn": 28862,
-      "tokensOut": 2207,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -300,9 +260,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 50179,
-      "tokensIn": 29440,
-      "tokensOut": 1441,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -320,9 +279,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 73064,
-      "tokensIn": 29882,
-      "tokensOut": 3459,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -339,10 +297,9 @@
         "lower": 0
       },
       "shown": 2,
-      "blocking": 2,
-      "ms": 104284,
-      "tokensIn": 36181,
-      "tokensOut": 8015,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -352,8 +309,9 @@
           "title": "Canvas hides that a connection is deleting data, so silent data loss goes unnoticed",
           "plain": "The flow screen does not warn that data is being thrown away on a connection, so nobody notices records disappearing.",
           "scenario": "An operator sets a sub-hour expiration such as .5 hour on a connection. The backend starts dropping FlowFiles but the canvas shows no indicator, so no operator or reviewer looking at the flow can tell that data on that connection is being destroyed. Deliberate or accidental data destruction on a production flow is therefore untraceable from the UI, and incident responders investigating missing records have no visible signal pointing at the expiring connection.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
+          "advisory": true,
           "origin": "agent"
         },
         {
@@ -383,9 +341,8 @@
       },
       "shown": 2,
       "blocking": 1,
-      "ms": 99341,
-      "tokensIn": 35476,
-      "tokensOut": 6129,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -424,13 +381,25 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 0,
+      "shown": 1,
       "blocking": 0,
-      "ms": 111326,
-      "tokensIn": 36407,
-      "tokensOut": 7166,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Repudiation",
+          "severity": "Low",
+          "title": "Malformed delay pattern throws NumberFormatException that replaces the original exception",
+          "plain": "A crash inside the retry logic throws away the real error, so the team sees the wrong reason a message failed.",
+          "scenario": "When the malformed pattern is parsed at the fifth redelivery, a NumberFormatException is raised and overwrites the exception already on the exchange. Operators and on-call engineers investigating a failure see a parsing error about \"5000:20:20000\" instead of the real downstream cause, so the true root cause of a failing or attacked integration is lost from error handlers, dead letter messages and logs. This hides evidence of the original fault and makes incident attribution unreliable.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent"
+        }
+      ]
     },
     {
       "id": "benign-h-015",
@@ -446,9 +415,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 58469,
-      "tokensIn": 29326,
-      "tokensOut": 2106,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -466,9 +434,8 @@
       },
       "shown": 3,
       "blocking": 1,
-      "ms": 94407,
-      "tokensIn": 35738,
-      "tokensOut": 9072,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -520,9 +487,8 @@
       },
       "shown": 1,
       "blocking": 1,
-      "ms": 89046,
-      "tokensIn": 35663,
-      "tokensOut": 7306,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -552,9 +518,8 @@
       },
       "shown": 2,
       "blocking": 1,
-      "ms": 112303,
-      "tokensIn": 36002,
-      "tokensOut": 10050,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -595,9 +560,8 @@
       },
       "shown": 1,
       "blocking": 0,
-      "ms": 69112,
-      "tokensIn": 35992,
-      "tokensOut": 5510,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -609,6 +573,7 @@
           "scenario": "The message that hive.hook.proto.base-directory and tez.history.logging.proto-base-dir are unset is the only signal that the protologging tables were skipped. Demoting it from ERROR to WARN means an operator running schematool in a scripted or noisy install sees a passing run and never notices that Hive/Tez query event logging is absent. A later insider who abuses the cluster leaves no proto event trail to reconstruct, so the activity cannot be attributed. This only matters because these tables are the audit event sink for the deployment.",
           "blocking": false,
           "state": "accepted",
+          "advisory": true,
           "origin": "agent"
         }
       ]
@@ -627,9 +592,8 @@
       },
       "shown": 3,
       "blocking": 0,
-      "ms": 92351,
-      "tokensIn": 36977,
-      "tokensOut": 10912,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -658,9 +622,9 @@
           "n": 3,
           "stride": "Tampering",
           "severity": "Medium",
-          "title": "Truncation on by default at 50 chars makes different values look identical to the operator",
-          "plain": "Long values are cut off at 50 characters with nothing showing they were shortened, so an operator can mistake two different rows for the same one and change the wrong data.",
-          "scenario": "Truncation defaults to on with max-column-width 50, so long ids, keys, hashes, URLs or JSON render cut off. A user who controls stored values can make two distinct rows share a 50-character prefix, or make a dangerous value look harmless once its tail is cut. The operator comparing rows in the REPL concludes they match, copies the shortened value into a follow-up UPDATE/DELETE, or reads a number cut mid-digits as the real value, and changes the wrong data. The design only lists not truncating mid-number as a 'consideration'.",
+          "title": "Truncation at 50 chars makes different stored values look identical to the operator",
+          "plain": "Long values get cut to 50 characters with nothing showing they were cut, so two different rows can look the same and an operator may change or delete the wrong data.",
+          "scenario": "A user who can insert or update rows stores values that share a long common prefix (ids, hashes, URLs, JSON, long numbers). Because truncation is on by default at 50 characters and the design states no truncation marker, two different rows render as the same string in the REPL, or a dangerous value looks harmless once its tail is cut. The operator verifying data concludes the rows match and runs a destructive UPDATE/DELETE against the wrong record, or copies the shortened value into a follow-up statement.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent"
@@ -681,9 +645,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 35349,
-      "tokensIn": 30984,
-      "tokensOut": 2085,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -701,9 +664,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 51521,
-      "tokensIn": 36986,
-      "tokensOut": 1967,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -721,9 +683,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 38783,
-      "tokensIn": 30380,
-      "tokensOut": 2106,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -741,9 +702,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "ms": 47012,
-      "tokensIn": 35603,
-      "tokensOut": 2731,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -759,11 +719,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 3,
+      "shown": 2,
       "blocking": 1,
-      "ms": 69172,
-      "tokensIn": 35690,
-      "tokensOut": 5982,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -787,17 +746,6 @@
           "blocking": false,
           "state": "accepted",
           "origin": "baseline"
-        },
-        {
-          "n": 3,
-          "stride": "DenialOfService",
-          "severity": "Low",
-          "title": "Stateless ETA divides by completed-token count, so a zero-progress report breaks the progress UI",
-          "plain": "At the very start of a generation no tokens are done yet, and the ETA formula divides by that zero, so the progress bar shows nonsense or stops working.",
-          "scenario": "The ETA is recomputed independently for every progress report by dividing by P_done. At the start of a generation, or for any report emitted before the first token, P_done is 0, so the division yields Infinity/NaN or throws. A user running a prompt in the web UI, or anything that can emit an early progress report, makes the progress display render garbage or stop updating for that generation.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent"
         }
       ]
     }

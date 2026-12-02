@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-023",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse (brute force, email/SMS flooding, mass sign-up, scraping): design has no such entry point — it is a local setting, \"The caption size setting now correctly applies to the main player\", signals say `\"auth\":false`, `\"exposure\":\"internal\"`. Not present.\n- Staff/admin/moderator screens showing user-supplied content: no such screen in the design; only \"Restarting the app is no longer required - only restarting the player is necessary.\" Not present.\n- Privileged actions without a record (delete, refund, approve, role change, money): none; `\"paymentFlow\":false`. Not present.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: none; the only artifact is a debug build, \"which contains the debug APK of this PR\". Not present.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers or another interpreter: design states no such sink; `\"dataClasses\":[]`, `\"fileUpload\":false`. Not present.\n\nThe design describes only a client-side caption size setting fix with no data classes, no auth, no network surface and no privileged action, so there is nothing a security reviewer would require a change for.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"Android settings screen\", \"Main video player\", \"Caption/subtitle renderer\"],\n    \"dataStores\": [\"Local app preferences\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

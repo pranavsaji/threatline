@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only changes test code: \"the suffix only keeps test delegator and dispatcher names unique, and it is not a secret\" and the fix is to \"Replace the call with {{StringUtil.randomString(10, StringUtil.ALPHANUMERIC_CHARS)}}\".\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or API added — the change is confined to \"{{ModelTestSuite}} builds the unique suffix for the test delegator and dispatcher names\" — not present.\nStaff/admin screens showing user-supplied content: no screen or content rendering in the design — not present.\nDelete/moderate/refund/approve/role-change without a record: no such action; only \"remove the {{RandomStringUtils}} import\" — not present.\nPersonal/financial documents cacheable by browsers/proxies/CDNs: no pages or documents; \"None at runtime\" — not present.\nAttacker-controlled text reaching logs, CSV, emails, headers: the only value is a random test suffix, \"it is not a secret\" — not present.\nUnconfirmed single-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2003\",\n  \"sketch\": {\n    \"components\": [\"ModelTestSuite\", \"ServiceDispatcher\", \"StringUtil\", \"UtilCache\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

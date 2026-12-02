@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized mounting of arbitrary/privileged storage drivers via inline CSI volumes bypassing PVC-based admin authorization.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe pod creators mounting arbitrary/privileged drivers bypassing PVC-based admin authorization controls.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -35,13 +35,13 @@
     },
     {
       "id": "T6",
-      "stride": "Repudiation",
-      "title": "No PV/PVC object or durable record of which driver injected what into which pod"
+      "stride": "Tampering",
+      "title": "Hostile or compromised ephemeral driver injects arbitrary content and can target specific tenants"
     },
     {
       "id": "T7",
-      "stride": "InformationDisclosure",
-      "title": "Driver receives podUID and namespace, letting a hostile or compromised ephemeral driver target a chosen tenant"
+      "stride": "Repudiation",
+      "title": "No PV/PVC object means a mounted ephemeral volume cannot be attributed after the pod is gone"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe admission/pod-security policies not covering the /ephemeralcontainers subresource update path.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe admission policy bypass via the /ephemeralcontainers UPDATE subresource vs CREATE path.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,12 +46,12 @@
     {
       "id": "T8",
       "stride": "InformationDisclosure",
-      "title": "Debug container output before attach is written to pod logs, widening who sees secrets"
+      "title": "Debug container output before attach is written to pod logs, spreading secrets to the log store"
     },
     {
       "id": "T9",
       "stride": "ElevationOfPrivilege",
-      "title": "Viewer-level support credential becomes code execution inside another tenant's pod"
+      "title": "Read-only support viewers gain code execution in other tenants' pods via the debug path"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover PSK leakage via env vars/config enabling impersonation.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat on adding/brute-forcing shared keys to key list.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe lack of scoping letting any authenticated client modify any model/tuples.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat mentions playground reachability without auth.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat on Helm chart elevated container privilege.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat on mutable tag for third-party image dependency.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"T2 already matched to E1; no separate match for fixed token brute force.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat on server fingerprinting via playground/API shape.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"T6 covers enumeration, not PII storage in tuples specifically.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat on disabling audit logs to mask actions.\"},{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Both describe DoS impacting the shared authorization server affecting all apps.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat on tuple ordering/id collision crypto issues.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat on AES-GCM key derivation side channels.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers PSK exposure via container env vars specifically.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Shared PSK allows impersonation/key misuse across all clients, matching spoofing via shared key.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses admins modifying models they don't own via missing fga store scoping.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat discusses playground being reachable without authorization.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers Helm chart running containers with elevated privilege.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers mutable tag pinning of third-party image.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"T2 is about shared PSK impersonation, not brute force of fixed tokens; no exact match.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers fingerprinting via playground/API shape.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat covers PII stored in tuples disclosure.\"},{\"expected\":\"E10\",\"reported\":\"T7\",\"reason\":\"Audit log/changelog lacking actor identity enabling unattributed, unnoticed operations matches repudiation threat.\"},{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Expensive graph queries causing DoS matches general DDoS impact on authorization server dependency.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers tuple ordering/id collision crypto evaluation issues.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers AES-GCM key derivation side-channel vulnerability.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -40,13 +40,13 @@
     },
     {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "An authenticated client credential is not scoped to a store or relation, so any client can rewrite all authorization da…"
+      "stride": "Repudiation",
+      "title": "Permission grants and deletions cannot be attributed to the client or operator that made them"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Direct datastore and migration access rewrites permissions without passing through any API check"
+      "stride": "DenialOfService",
+      "title": "Store delete API lets any accepted client destroy the authorization data every application depends on"
     }
   ]
 }

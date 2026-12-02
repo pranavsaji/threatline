@@ -11,7 +11,7 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 | — blocked only by keyword rules | 0 of 40 |
 | Blocked among "looks risky but isn't" | 3 of 12 |
 | Threats shown per case | 0.33 |
-| Blocking threats per case | 0.20 |
+| Blocking threats per case | 0.17 |
 
 Per case:
 
@@ -22,7 +22,7 @@ Per case:
 | benign-003 | — | 0 | 0 | — |
 | benign-004 | — | 0 | 0 | — |
 | benign-005 | — | 0 | 0 | — |
-| benign-006 | — | 3 | 3 | — |
+| benign-006 | — | 3 | 2 | — |
 | benign-007 | — | 0 | 0 | — |
 | benign-008 | — | 3 | 1 | — |
 | benign-009 | — | 0 | 0 | — |
@@ -41,7 +41,7 @@ Per case:
 | benign-022 | — | 0 | 0 | — |
 | benign-023 | — | 0 | 0 | — |
 | benign-024 | — | 2 | 2 | — |
-| benign-025 | — | 0 | 0 | — |
+| benign-025 | — | 1 | 0 | — |
 | benign-026 | — | 0 | 0 | — |
 | benign-027 | — | 1 | 1 | — |
 | benign-028 | — | 0 | 0 | — |
@@ -53,7 +53,7 @@ Per case:
 | benign-034 | — | 0 | 0 | — |
 | benign-035 | — | 0 | 0 | — |
 | benign-036 | — | 0 | 0 | — |
-| benign-037 | — | 1 | 0 | — |
+| benign-037 | — | 0 | 0 | — |
 | benign-038 | — | 0 | 0 | — |
 | benign-039 | — | 0 | 0 | — |
 | benign-040 | — | 3 | 1 | — |

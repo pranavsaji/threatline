@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting the privileged csi-proxy named pipe to perform unauthorized privileged host operations.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod/container mounting csi-proxy pipe to perform unauthorized privileged host operations.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,12 +46,17 @@
     {
       "id": "T8",
       "stride": "Spoofing",
-      "title": "Writable kubelet plugins_registry hostPath lets a container register as another storage driver"
+      "title": "Writable kubelet plugins_registry hostPath lets a container register as an existing storage driver"
     },
     {
       "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Unbounded privileged disk scan/format/resize calls from a container can stall the Windows node"
+    },
+    {
+      "id": "T10",
       "stride": "Repudiation",
-      "title": "Privileged disk and mount operations are not attributable to the requesting container"
+      "title": "Destructive host storage operations cannot be attributed to the requesting container"
     }
   ]
 }

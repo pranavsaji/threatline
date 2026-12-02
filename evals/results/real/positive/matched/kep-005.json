@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic tunnel reaching arbitrary control-plane destinations beyond KAS via unenforced DIAL_REQ allow-list.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe undefined destination allow-list letting tunnel reach arbitrary control-plane destinations beyond KAS.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -56,12 +56,12 @@
     {
       "id": "T10",
       "stride": "Spoofing",
-      "title": "Agent tunnel credential left on the worker file-system lets a stolen identity open tunnels into the master network"
+      "title": "Stolen node-provisioned tunnel credential lets an attacker impersonate an agent from outside the cluster"
     },
     {
       "id": "T11",
       "stride": "DenialOfService",
-      "title": "Local clients can flood the agent listener to exhaust tunnel connections on the node and the shared server"
+      "title": "A hostile pod opens unlimited tunnel connections, exhausting the shared Konnectivity Server for other nodes"
     }
   ]
 }

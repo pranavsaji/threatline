@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: security — the change alters what data is retained on the device: \"Now we keep newest 2000 rows, and only trim when the log passes 3000\" instead of the previous behaviour where \"app start deletes all of them\".\n\nAutomated abuse of a reachable entry point: no entry point in the design — it is a local trim at \"app start\" on \"app logs\", no sign-in, form, or API; nothing to brute force or scrape. Not applicable.\nStaff/admin screens showing user-supplied content: none; design mentions only \"app logs\" rows and \"repository tests\", no privileged viewer. Not applicable.\nPrivileged actions with no record (delete/refund/role change): the only action is the log delete itself (\"drift's manager delete ignores orderBy and limit, so it deletes every row\"); the accountability angle is already covered by the agreed DoS/retention framing and the unconfirmed repudiation items, which are consequences of the same row-count retention, not a different attack. Not a gap.\nCacheable personal/financial pages: none; storage is local device only (\"Tested on iPad simulator\"). Not applicable.\nAttacker-controlled text into logs/CSV/headers/other systems: the design says nothing about log content, export, or any consumer of the log lines beyond local trim. Nothing stated to quote. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2021\",\n  \"sketch\": {\n    \"components\": [\"mobile app\", \"app log repository\", \"drift local database\", \"app start trim\"],\n    \"dataStores\": [\"on-device app log table\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"device local storage\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

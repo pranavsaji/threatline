@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm indicator missing while expiration actually occurs; concrete loss of visible signal for data destruction.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show timeout does occur correctly; divergent UI/backend parsing is speculative implementation detail not in design.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm indicator missing while expiration occurs; concrete loss of UI traceability for data destruction.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes don't show the fix alters backend/UI duration parsing; speculative parser-mismatch attack unsupported by design.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

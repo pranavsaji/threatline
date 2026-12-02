@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-04",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states server trusts client purchased flag; concrete free-premium attack on named endpoint.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Receipt replay across accounts is a distinct attack on entitlement binding/reuse.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attacker forging purchase proof on same endpoint for same harm as T1; other field of same request.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Missing auth/account binding lets attacker alter other customers' premium state; distinct victim and harm.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Missing transaction record for payment-driven entitlement grant named in design; revocation/dispute harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Post-refund persistence of entitlement is a distinct attack on the unlock grant lifecycle.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

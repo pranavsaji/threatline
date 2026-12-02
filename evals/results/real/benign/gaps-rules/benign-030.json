@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-030",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check:\n- Automated abuse of reachable endpoints: no sign-in, form, email/SMS or API described — design says only \"Rename `percentiles` to ~~`quantiles`~~ `quantile_levels`\". Not applicable.\n- Staff/admin screens showing user-supplied content: none described; signals say `\"exposure\":\"internal\"` with no UI. Not applicable.\n- Privileged actions without audit record (delete, refund, roles, money): none; `\"paymentFlow\":false`. Not applicable.\n- Cacheable personal/financial documents or pages: none; `\"dataClasses\":[]`. Not applicable.\n- Attacker-controlled text reaching logs, CSV, email, headers: nothing in the design beyond a parameter named `percentiles` with range (0, 1). Not applicable.\n- Single-reviewer threats: none listed.\n\nConclusion: the design is a parameter rename in a library API with no entry points, data or actors stated; no security-relevant gap to report.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-030\",\n  \"sketch\": {\n    \"components\": [\"partial_dependence\", \"PartialDependenceDisplay\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

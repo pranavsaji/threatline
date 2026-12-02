@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design states \"Documentation only; no runtime behavior or test changes.\" and only aims to \"document v3 as deprecated in favor of `stream()` / `astream()` or v2 events\".\n\nAutomated abuse of a reachable entry point: design adds no endpoint or form — \"Documentation only; no runtime behavior or test changes.\" — not applicable.\nStaff/admin screens showing user-supplied content: none in design — not applicable.\nPrivileged actions without a record (delete, refund, role change, money): none in design — not applicable.\nPersonal/financial pages cacheable by browsers, proxies or CDNs: no such page or data (\"dataClasses\":[]) — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers or another interpreter: no such sink in design — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2017\",\n  \"sketch\": {\n    \"components\": [\"streaming docs (core)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"openai\", \"slack\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe stored XSS via rich-text comments on public product pages\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe script executing in moderator context to hijack session and abuse privileges\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Both describe missing audit trail for comment deletions by moderators\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same stored XSS via rich-text comments rendered to all visitors.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"T1 explicitly covers moderator session takeover via injected script, same attack as E2.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Both describe no audit trail/log for moderator comment deletions.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -35,18 +35,8 @@
     },
     {
       "id": "T6",
-      "stride": "DenialOfService",
-      "title": "Unauthenticated endpoint abused for resource exhaustion"
-    },
-    {
-      "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "Comment markup executes in the moderator admin screen and abuses moderation powers"
-    },
-    {
-      "id": "T8",
       "stride": "Repudiation",
-      "title": "Comment deletions by moderators leave no record of who deleted what"
+      "title": "Moderator comment deletions leave no record of who deleted what"
     }
   ]
 }

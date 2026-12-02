@@ -7,11 +7,11 @@
   "totals": {
     "found": 85,
     "expected": 87,
-    "highFound": 60,
+    "highFound": 59,
     "highExpected": 60,
     "severity": {
-      "higher": 45,
-      "same": 39,
+      "higher": 46,
+      "same": 38,
       "lower": 1
     }
   },

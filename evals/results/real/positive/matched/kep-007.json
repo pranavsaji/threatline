@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe cached/trusted credentials never expiring, allowing revoked access to persist.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification, enabling cross-tenant access by default.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe trusted-forever cached credentials allowing revoked/expired access to persist.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification, enabling cross-tenant unauthorized access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -45,8 +45,13 @@
     },
     {
       "id": "T8",
+      "stride": "Spoofing",
+      "title": "Kubelet becomes a registry credential-testing oracle for tenants"
+    },
+    {
+      "id": "T9",
       "stride": "Repudiation",
-      "title": "No record is emitted when verification is skipped or a credential record grants image access"
+      "title": "No event when verification is skipped by policy or allowlist, so cross-tenant image use is untraceable"
     }
   ]
 }

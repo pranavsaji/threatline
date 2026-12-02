@@ -1,0 +1,10 @@
+{
+  "caseId": "api-05",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states organisation id comes from request body; cross-tenant PII export is concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names admin-only export with no role check; distinct from tenant id tampering.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Expensive full-directory export endpoint named in design; resource exhaustion attack is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"CSV export of user-supplied names supports formula injection harming admin opening file.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Bulk PII export in one request; compromised admin account is distinct attacker and harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Missing export audit record is specific to this named bulk PII action and body-supplied org id.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

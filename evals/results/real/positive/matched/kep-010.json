@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover malicious path mapping causing driver to write secret files outside intended mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods obtaining secrets beyond their scope via SecretProviderClass referencing unauthorized external secrets.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover driver writing secret files outside intended mount path via path traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods/users fetching external secrets beyond their entitled scope via SecretProviderClass.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,17 +26,17 @@
     {
       "id": "T4",
       "stride": "ElevationOfPrivilege",
-      "title": "Secret sync lets a tenant make the driver create or overwrite Kubernetes Secrets it chooses"
+      "title": "Optional Secret sync lets a tenant create or overwrite Kubernetes Secrets in their namespace"
     },
     {
       "id": "T5",
-      "stride": "Repudiation",
-      "title": "No attribution of which pod or tenant consumed which external secret"
+      "stride": "DenialOfService",
+      "title": "Tenant-created mounts and rotation watches exhaust the external secret store quota for the whole cluster"
     },
     {
       "id": "T6",
-      "stride": "Spoofing",
-      "title": "Any node-local process reaching the provider Unix socket can impersonate the driver and fetch secrets"
+      "stride": "Repudiation",
+      "title": "No record of which workload consumed which external secret"
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic rule restating credential-in-docs; covered concretely by T2/T4 for the webhook and token.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms live-shaped webhook secret in public docs; concrete impersonation attack on that credential.\",\"keep_reason\":\"\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Design mentions no internet-facing endpoint or flooding surface; keyword rule unsupported by quotes.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate credential (xoxb token) with distinct harm: Web API read access; not revoked by text swap.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct attack: integrators copy sample webhook, leaking their alerts to webhook owner.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show server charges browser-supplied price; concrete price tampering attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has discount code entry with browser-side validation; code enumeration/harvesting is a distinct concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Browser-only discount evaluation supported by quotes; reuse/stacking/expired codes is a distinct attack from arbitrary price tampering.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names order store and Stripe charge with only browser-sent amount; missing discount provenance is specific.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Checkout endpoint passes charges to Stripe; scripted flooding/card testing is a distinct attack and harm.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show browser-supplied final price charged via Stripe; concrete price tampering attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has discount code entry at checkout; brute-force harvesting of valid codes is a distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Browser-side discount evaluation supported by quotes; reuse/stacking/expired codes is distinct from arbitrary price tampering.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states server stores only browser-sent amount and Stripe charge; missing discount provenance blocks dispute resolution.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

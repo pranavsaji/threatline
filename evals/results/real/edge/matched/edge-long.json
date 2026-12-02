@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Same public /debug/env endpoint exposing DB password and payment API key via disclosure.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Same disclosure: public /debug/env leaks DB password and payment API key.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -15,8 +15,8 @@
     },
     {
       "id": "T2",
-      "stride": "Tampering",
-      "title": "Leaked payment provider API key lets an attacker act as the merchant"
+      "stride": "ElevationOfPrivilege",
+      "title": "Leaked payment provider API key lets an attacker act as the company against the payment provider"
     },
     {
       "id": "T3",
@@ -27,6 +27,11 @@
       "id": "T4",
       "stride": "InformationDisclosure",
       "title": "Order dashboards served on the public load balancer with no stated authentication or tenant checks"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated endpoint abused for resource exhaustion"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h2-004",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2004\",\n  \"sketch\": {\n    \"components\": [\"CMS content forms (CMSForms.xml)\", \"Forum forms (ForumForms.xml)\", \"Template drop-down widget\", \"Screen rendering layer\", \"Seed/demo data\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo security-relevant threats to report for EVAL-2004. The work item is dead-code cleanup: it removes form definitions that no screen renders (\"only 4 of the 14 forms in `content/widget/cms/CMSForms.xml` and 1 of the 19 in `ecommerce/widget/ForumForms.xml` are included anywhere\") and the dangling `TEMPLATE_IMAGE_CENTERED` option plus the labels only those forms used. There is no new entry point, no new data handling, no authentication or authorization change, and the deterministic signals show no data classes, no auth, no payment, no file upload and no LLM features. Removing unreachable form definitions reduces attack surface rather than adding to it.\n\nOne thing worth confirming with the team, as a correctness rather than security matter: that the removed forms really are unreferenced in all editions and customer overlays, since the design notes the removals are only recorded in UPGRADING notes.\n\nI could not call actions here — the `get-review-context` result was provided to me as text and contains no `submissionToken`, so I cannot call `submit-threat-model`. Re-run the review from the Threatline panel (or an automation run) if you want this saved against EVAL-2004.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2004\",\n  \"sketch\": {\n    \"components\": [\"CMSForms.xml template drop-down\", \"ForumForms.xml template drop-down\", \"Screen rendering layer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2004\",\n  \"sketch\": {\n    \"components\": [\"Template drop-down widget\", \"content/widget/cms/CMSForms.xml forms\", \"ecommerce/widget/ForumForms.xml forms\", \"Screen rendering layer\", \"UPGRADING notes\"],\n    \"dataStores\": [\"Seed/demo data resources\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n\nNo security-relevant threats were found. This work item removes unrendered form definitions (`\"Remove the forms that no screen renders, which removes the dangling option, together with the labels only they used.\"`) and the dangling `TEMPLATE_IMAGE_CENTERED` option. It is a dead-code cleanup with no data classes, no auth or payment flow, no external services and no new exposure; it reduces attack surface rather than adding any. Raising threats here would be generic hygiene, so the model is submitted with an empty threat list.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

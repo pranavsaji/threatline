@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Both cover disclosure of snapshot metadata via the networked gRPC API itself.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe unbounded/uncontrolled access causing DoS on the metadata service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe a principal using the service to read metadata of VolumeSnapshots it shouldn't access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Both cover disclosure of snapshot metadata via the networked API itself.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded access causing denial-of-service on the metadata service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe a caller gaining access to metadata of VolumeSnapshots it shouldn't access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,7 +51,7 @@
     {
       "id": "T9",
       "stride": "InformationDisclosure",
-      "title": "Allocated/changed block maps leak volume layout and write activity even without data blocks"
+      "title": "Allocated/changed block maps let a legitimate reader infer tenant volume contents and activity"
     }
   ]
 }

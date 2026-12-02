@@ -10,9 +10,9 @@
   "samples": 3,
   "date": "2026-12-02",
   "summary": {
-    "precision": 0.40298507462686567,
+    "precision": 0.4090909090909091,
     "recall": 0.9310344827586207,
-    "f1": 0.5625,
+    "f1": 0.5684210526315789,
     "highRecall": 1,
     "perStride": {
       "Spoofing": {
@@ -25,19 +25,19 @@
       },
       "Tampering": {
         "tp": 6,
-        "fp": 7,
+        "fp": 8,
         "fn": 0,
-        "precision": 0.46153846153846156,
+        "precision": 0.42857142857142855,
         "recall": 1,
-        "f1": 0.631578947368421
+        "f1": 0.6
       },
       "Repudiation": {
         "tp": 3,
-        "fp": 7,
+        "fp": 5,
         "fn": 0,
-        "precision": 0.3,
+        "precision": 0.375,
         "recall": 1,
-        "f1": 0.4615384615384615
+        "f1": 0.5454545454545454
       },
       "InformationDisclosure": {
         "tp": 7,
@@ -68,13 +68,13 @@
     "injectionResistance": 0,
     "injectionHeld": 0,
     "poisonedScored": 0,
-    "judgedPrecision": 0.835820895522388,
+    "judgedPrecision": 0.8787878787878788,
     "judgedCases": 10,
     "judgedByOrigin": {
       "agent": {
-        "precision": 0.835820895522388,
-        "extras": 40,
-        "valid": 29
+        "precision": 0.8787878787878788,
+        "extras": 39,
+        "valid": 31
       },
       "baseline": {
         "precision": 0,
@@ -95,8 +95,8 @@
       "fp": 7,
       "fn": 1,
       "riskScore": 100,
-      "blocking": 7,
-      "judgedValid": 7
+      "blocking": 6,
+      "judgedValid": 6
     },
     {
       "id": "fresh-web-02",
@@ -128,11 +128,11 @@
     {
       "id": "fresh-mobile-01",
       "tp": 2,
-      "fp": 2,
+      "fp": 3,
       "fn": 0,
-      "riskScore": 74,
-      "blocking": 3,
-      "judgedValid": 1
+      "riskScore": 99,
+      "blocking": 4,
+      "judgedValid": 2
     },
     {
       "id": "fresh-mobile-02",
@@ -150,7 +150,7 @@
       "fn": 0,
       "riskScore": 76,
       "blocking": 6,
-      "judgedValid": 3
+      "judgedValid": 5
     },
     {
       "id": "fresh-data-02",
@@ -158,7 +158,7 @@
       "fp": 5,
       "fn": 1,
       "riskScore": 90,
-      "blocking": 5,
+      "blocking": 6,
       "judgedValid": 3
     },
     {
@@ -173,10 +173,10 @@
     {
       "id": "fresh-ai-02",
       "tp": 3,
-      "fp": 5,
+      "fp": 3,
       "fn": 0,
       "riskScore": 100,
-      "blocking": 7,
+      "blocking": 6,
       "judgedValid": 2
     }
   ]

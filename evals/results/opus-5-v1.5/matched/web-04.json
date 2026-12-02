@@ -3,8 +3,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"IDOR attack via URL manipulation exposing other customers' invoices\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Billing data cached by proxies and browsers\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"IDOR via sequential invoice ids exposing other customers' PDFs, same root cause and harm.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Shared proxy/CDN caching of billing PDF exposes data to later users, matches exactly.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,12 +31,7 @@
     {
       "id": "T5",
       "stride": "InformationDisclosure",
-      "title": "Invoice PDFs with billing address and card last four left cacheable by browsers and shared proxies"
-    },
-    {
-      "id": "T6",
-      "stride": "Repudiation",
-      "title": "No download audit record, so an invoice data leak cannot be attributed or scoped"
+      "title": "Invoice PDFs cached by browsers, shared proxies or CDN expose billing data to later users"
     }
   ]
 }

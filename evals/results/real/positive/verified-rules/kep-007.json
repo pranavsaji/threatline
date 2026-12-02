@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show cached auth with no expiry; revoked credentials still start images — concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes support permanent no-auth exemption record; distinct attack from T1's cached credential path.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Default NeverVerifyPreloadedImages quoted; cross-tenant use of preloaded private images is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design persists authentication information on disk; disclosure of pull secrets is a concrete attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design itself flags registry in critical path; tenant-driven pod startup stall is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Wildcard allowlist quoted; broad exemption of private repos enables cross-tenant image access.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Writable kubelet record files enable forged entries bypassing verification; distinct tampering attack from T4 read.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names verification-skip and allowlist decisions; missing record of credential/policy grant is specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

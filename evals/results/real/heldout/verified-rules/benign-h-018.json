@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-018",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design's new preference for unbounded table scans supports concrete resource-exhaustion attack by any SQL caller.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show zero-cost index scan selection on zero-size tables; distinct plan-choice attack from T1.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

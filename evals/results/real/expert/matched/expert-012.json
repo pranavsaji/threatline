@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers phishing/lookalike domain interception of API requests.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses direct unauthorized access/compromise of DynamoDB table itself.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers in-transit interception/tampering of data to S3.\"},{\"expected\":\"E4\",\"reason\":\"T8 covers repudiation of deregistration actions lacking actor records, matching billing dispute substance.\",\"reported\":\"T8\"},{\"expected\":\"E5\",\"reason\":\"T2 (and T3) show authenticated users reading data they shouldn't be authorized to access; T2 best matches cross-tenant read.\",\"reported\":\"T2\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data exposure via Lambda logs.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying access to delete DynamoDB data (availability).\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying S3 access causing deletion of documents.\"},{\"expected\":\"E9\",\"reason\":\"T5 describes manipulating vehicle_id parameter causing API to act on another user's resource.\",\"reported\":\"T5\"},{\"expected\":\"E10\",\"reason\":\"T1 shows authorization logic flaw letting any user deregister any vehicle, unauthorized action.\",\"reported\":\"T1\"}]}",
+      "text": "{\"matches\":[\n  {\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses domain spoofing/fake endpoint interception of API traffic.\"},\n  {\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers direct DynamoDB table access disclosure outside the API.\"},\n  {\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers in-transit interception/tampering between user and S3.\"},\n  {\"expected\":\"E4\",\"reported\":\"T9\",\"reason\":\"Both describe lack of audit trail letting actor deny registering/deregistering a vehicle.\"},\n  {\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Missing ownership check lets authenticated user read data they're not authorized to access.\"},\n  {\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data exposure via Lambda logs.\"},\n  {\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying DynamoDB access permissions to delete data.\"},\n  {\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying S3 access permissions to delete data.\"},\n  {\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Manipulating vehicle_id parameter causes API to act on another user's resource.\"},\n  {\"expected\":\"E10\",\"reported\":\"T1\",\"reason\":\"Missing authorization check lets user perform deregister actions they shouldn't be allowed to.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -45,8 +45,13 @@
     },
     {
       "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Pre-signed document URL with no stated lifetime leaks registration PDFs to people with no account"
+    },
+    {
+      "id": "T9",
       "stride": "Repudiation",
-      "title": "Deregistration destroys the record and PDF with no actor record, versioning or recovery path"
+      "title": "Registration and deregistration leave no record of which identity changed or destroyed the record"
     }
   ]
 }

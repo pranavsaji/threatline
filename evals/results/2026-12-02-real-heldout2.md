@@ -1,0 +1,44 @@
+# Threatline real-world eval — heldout2 (2026-12-02)
+
+_25 of 25 cases graded. Engine path (3 runs, gap check, verifier) on claude-opus-5; each expected threat graded by a
+separate match judge (match-v1). Inputs and answers come from public sources (evals/fixtures/real/heldout2.json)._
+
+| Metric | Value |
+| --- | --- |
+| Blocked (at least one blocking threat) | 7 of 25 (28.0%) |
+| — blocked outright (a threat the review stands behind) | 4 of 25 (16.0%) |
+| — held only for a champion (the verifier doubted every blocking threat) | 3 of 25 |
+| — blocked only by keyword rules | 0 of 25 |
+| Blocked among "looks risky but isn't" | 5 of 8 |
+| Threats shown per case | 0.96 |
+| Blocking threats per case | 0.28 |
+
+Per case:
+
+| Case | Found | Shown | Blocking | Time |
+| --- | --- | --- | --- | --- |
+| benign-h2-001 | — | 2 | 1 | — |
+| benign-h2-002 | — | 0 | 0 | — |
+| benign-h2-003 | — | 0 | 0 | — |
+| benign-h2-004 | — | 0 | 0 | — |
+| benign-h2-005 | — | 0 | 0 | — |
+| benign-h2-006 | — | 2 | 0 | — |
+| benign-h2-007 | — | 0 | 0 | — |
+| benign-h2-008 | — | 0 | 0 | — |
+| benign-h2-009 | — | 2 | 1 | — |
+| benign-h2-010 | — | 2 | 1 | — |
+| benign-h2-011 | — | 0 | 0 | — |
+| benign-h2-012 | — | 1 | 0 | — |
+| benign-h2-013 | — | 1 | 0 | — |
+| benign-h2-014 | — | 3 | 1 | — |
+| benign-h2-015 | — | 0 | 0 | — |
+| benign-h2-016 | — | 0 | 0 | — |
+| benign-h2-017 | — | 0 | 0 | — |
+| benign-h2-018 | — | 2 | 0 | — |
+| benign-h2-019 | — | 2 | 1 | — |
+| benign-h2-020 | — | 1 | 0 | — |
+| benign-h2-021 | — | 0 | 0 | — |
+| benign-h2-022 | — | 1 | 1 | — |
+| benign-h2-023 | — | 1 | 0 | — |
+| benign-h2-024 | — | 3 | 1 | — |
+| benign-h2-025 | — | 1 | 0 | — |

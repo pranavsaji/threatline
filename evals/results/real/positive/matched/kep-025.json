@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses kernel userns-escape vulnerability granting real host root.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses kernel userns-escape vulnerability granting host root.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,17 +41,17 @@
     {
       "id": "T7",
       "stride": "ElevationOfPrivilege",
-      "title": "Node selector, not authorization, separates rootless nodes from the rootful nodes in the same cluster"
+      "title": "Node selector is the only barrier keeping privileged pods on rootful nodes"
     },
     {
       "id": "T8",
-      "stride": "InformationDisclosure",
-      "title": "Any other process of the same host user on a shared machine can read pods' secret volumes and the kubelet's credentials"
+      "stride": "Tampering",
+      "title": "Recommended mutating webhook becomes a cluster-wide primitive for rewriting pod security settings"
     },
     {
       "id": "T9",
       "stride": "ElevationOfPrivilege",
-      "title": "Missing cgroup device controller leaves permissively-moded host devices reachable from pods"
+      "title": "No cgroup device controller leaves permissively-moded devices reachable from pods on shared HPC hosts"
     }
   ]
 }

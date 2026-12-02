@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design includes the published Slack invite on community-resources; reusable bearer link enabling unauthenticated workspace join and impersonation is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Download page and Apache mirror options are in the design; mirror-served tampered artefact with no integrity step is a concrete attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

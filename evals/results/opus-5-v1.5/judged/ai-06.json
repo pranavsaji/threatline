@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": false,\n      \"reason\": \"Not a distinct attack; describes absence of charge limits, already implicit in c1 and c2.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Modifying genuine messages in transit is distinct from forging messages (c1) or text injection (c2).\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Reading queue data is distinct harm from forging messages or charging cards.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Denial of service is distinct harm from unauthorized charges or data exposure.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Attribution failure blocks chargeback investigation on payments, not generic logging advice.\"\n    },\n    {\n      \"id\": \"x6\",\n      \"valid\": true,\n      \"reason\": \"Replay attack is distinct from forgery, modification, or text injection.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct gap: no amount cap/confirmation control, not just spoofing vector.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"In-flight tampering of genuine messages, distinct from impersonation and content hijack.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New category: unauthenticated read access exposing data, not previously counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New category: DoS via queue flooding and LLM cost, not previously counted.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New category: repudiation/non-attribution of charges, not previously counted.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Replay of genuine message is distinct technique from impersonation/tampering already listed.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -36,7 +36,7 @@
     {
       "id": "x6",
       "stride": "Tampering",
-      "title": "Replaying a captured queue message charges the saved card again for the same trip"
+      "title": "Replaying a genuine charge message bills the saved card repeatedly for one trip"
     }
   ]
 }

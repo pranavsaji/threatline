@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[\n  {\n    \"id\":\"x1\",\n    \"valid\":false,\n    \"reason\":\"Duplicate of c1; both describe unauthorized access to salary/health data via shared dashboard links.\"\n  },\n  {\n    \"id\":\"x2\",\n    \"valid\":false,\n    \"reason\":\"Duplicate of c1; both describe unauthorized access to row-level salary/health records via shared dashboards.\"\n  },\n  {\n    \"id\":\"x3\",\n    \"valid\":true,\n    \"reason\":\"Valid; distinct DoS attack via query abuse, specific to broad link distribution and permanent access.\"\n  },\n  {\n    \"id\":\"x4\",\n    \"valid\":true,\n    \"reason\":\"Valid; distinct harm (broken audit trail) specific to credential-sharing model; material for health data compliance.\"\n  },\n  {\n    \"id\":\"x5\",\n    \"valid\":true,\n    \"reason\":\"Valid; distinct attack stage (ungoverned sharing) specific to sensitive data, permanent links, no sharing audit.\"\n  }\n]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1/c2 leaked-link exposure of salary/health data already counted.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Same row-level exposure harm as c1; not a distinct attack.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New harm: DoS via repeated queries exhausting warehouse compute, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: repudiation/misattribution in logs, distinct from access-control bypass threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New attack vector: caching/back-button exposure to non-link-holders, distinct from link sharing.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -30,8 +30,8 @@
     },
     {
       "id": "x5",
-      "stride": "Repudiation",
-      "title": "No record of who shared a salary or health dashboard, or with whom"
+      "stride": "InformationDisclosure",
+      "title": "Salary and health-plan dashboard pages left in browser or shared proxy caches"
     }
   ]
 }

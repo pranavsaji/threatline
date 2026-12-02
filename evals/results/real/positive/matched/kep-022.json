@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover secrets/tokens in emptyDir env files lacking Secret-level protection and rotation.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both address secrets/credentials in emptyDir env file lacking Secret-object protections, including no rotation.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -30,13 +30,13 @@
     },
     {
       "id": "T5",
-      "stride": "ElevationOfPrivilege",
-      "title": "Env values created on the node after admission escape policy review and constraint"
+      "stride": "Tampering",
+      "title": "Rotated or revoked secrets keep being used because env vars are never refreshed"
     },
     {
       "id": "T6",
-      "stride": "Repudiation",
-      "title": "No record of which environment values a container actually received"
+      "stride": "ElevationOfPrivilege",
+      "title": "Env values created on the node after admission escape cluster policy review"
     }
   ]
 }

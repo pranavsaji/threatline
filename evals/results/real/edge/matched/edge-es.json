@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Matches extracted/embedded payments key used to issue refunds without server-side authorization.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Matches: extracted/embedded secret used to issue refunds bypassing server authorization.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,12 +36,12 @@
     {
       "id": "T6",
       "stride": "DenialOfService",
-      "title": "Map provider key on the handset lets anyone run up our map bill or exhaust quota"
+      "title": "Map provider key pulled from the app is scripted to exhaust quota and run up billing"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "Static key in shipped builds cannot be revoked without breaking every installed app"
+      "title": "Leaked shared key cannot be rotated without a new store release, forcing an outage"
     }
   ]
 }

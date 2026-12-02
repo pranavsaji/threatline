@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Unparseable selectors ignored, authorization proceeds unscoped/broader than intended, matches CEL case.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Client sends selector on verb that doesn't honor it, apiserver trusts combination, gaining broader access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Unparsable selectors ignored, causing authorization to proceed unscoped, matches E1's concern.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe client sending selectors on verbs that don't honor them, causing SAR to misjudge scope.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,12 +41,7 @@
     {
       "id": "T7",
       "stride": "InformationDisclosure",
-      "title": "Selector-aware SelfSubjectAccessReview becomes an enumeration oracle for node names, label values and policy scope"
-    },
-    {
-      "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Node authorizer's new nodeName-selector requirement denies kubelets and older callers during version skew"
+      "title": "Selector-aware SelfSubjectAccessReview becomes an oracle for node names, label scopes and policy shape"
     }
   ]
 }

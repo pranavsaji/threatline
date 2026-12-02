@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-copy",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats:\n\n- Automated abuse reachable by anyone: design has a sign-in surface — \"On the sign-in page, rename the field label 'Password' to 'Your password'\" — but credential stuffing/brute force is already covered by listed threat 1 (weak authentication / stolen or guessed credentials). Covered.\n- Staff/admin/moderator screens showing other people's content: nothing in the design; it is only \"the text shown on screen changes\" on the sign-in page. Not present.\n- Delete/moderate/refund/approve/role-change/money actions without a record: nothing of the kind; \"No behaviour changes\". Not present.\n- Personal/financial/account documents or pages browsers, proxies or CDNs could store: no documents or account pages described. Not present.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers or another system: no such flow; the only change is a static label and button text. Not present.\n- Single-reviewer threats to re-check: none listed.\n\nConclusion: the design is a static label rename with \"No behaviour changes\"; no new threat is supportable from the text as written.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"unauthenticated visitor to authenticated session\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

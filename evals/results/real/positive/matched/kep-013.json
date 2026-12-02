@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses general weakening of namespace isolation as a concept itself.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat discusses general weakening of namespace isolation as a concept; all are specific mechanism attacks.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,12 +41,12 @@
     {
       "id": "T7",
       "stride": "InformationDisclosure",
-      "title": "Revoking a grant does not take back data already copied across the namespace boundary"
+      "title": "Brief grant is enough: deleting it leaves a permanent cross-namespace copy of production data"
     },
     {
       "id": "T8",
       "stride": "Repudiation",
-      "title": "No record of which objects consumed a grant, so cross-namespace access cannot be investigated"
+      "title": "No record of which object in the From namespace actually consumed a grant"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"T1 describes forged assertions through signature validation failure, matching E1's forging attack.\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T4\",\n      \"reason\": \"T4 exactly describes user-influenced role attribute manipulation granting admin access.\"\n    },\n    {\n      \"expected\": \"E3\",\n      \"reported\": null,\n      \"reason\": \"No reported threat describes DoS, brute-force, or flooding attacks.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Forged/unsigned SAML assertion accepted, same spoofing attack on login.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Role attribute manipulation granting admin access matches exactly.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Internet-facing admin portal lacking controls, DoS-adjacent exposure concern matches closest.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -46,7 +46,7 @@
     {
       "id": "T8",
       "stride": "Repudiation",
-      "title": "No record of who signed in as admin or what they changed in the portal"
+      "title": "No record of SSO logins or admin access grants, so admin abuse goes unseen and deniable"
     }
   ]
 }

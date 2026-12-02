@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show broad consumer access to card BIN, last four, customer id; concrete over-exposure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared topic with no producer controls; forged payment events corrupt downstream ledgers — distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding of the named shared payment topic stalls payment consumers; specific to this design.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct harm: card data proliferating into consumer stores/logs reachable via secondary systems.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No producer identity in event schema prevents attributing forged payment records; separate fix from T2.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show card data on topic readable by every internal service; concrete disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared writable payment topic with no producer auth; forged payment events corrupt downstream consumers.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Single shared payment topic; flooding stalls payment consumers. Distinct harm from tampering.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Fan-out of card data into consumers' stores/logs is a distinct secondary-exposure attack path.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same forged-event write path and harm as T2; adds only attribution framing.\",\"duplicateOf\":\"T2\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

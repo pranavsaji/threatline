@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-code",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows search handler with no auth check; direct access exposes customer contact data.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quoted concatenation of search box input into SQL supports concrete injection attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Leading-wildcard LIKE with no cap lets an agent harvest all customer contacts.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unbounded leading-wildcard scan on quoted query supports resource exhaustion of support console.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same console search returning full email/phone to any agent; duplicates harvesting/exposure threat.\",\"duplicateOf\":\"T3\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names lookup of personal data with no audit record; scoping breach impossible.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Depends on unstated rendering/escaping behaviour of console; design never describes stored field rendering.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

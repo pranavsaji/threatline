@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-07",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states app accepts any TLS cert when flag set; concrete MITM impersonation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacks the bundled config file itself via repackaging; distinct tampering attack from T1.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Response-tampering/integrity harm via trusted fake backend, distinct from credential interception.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same MITM position harvesting session tokens/credentials as T1 already describes.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct actor: insider/pipeline sets flag in release config, downgrading entire production fleet.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

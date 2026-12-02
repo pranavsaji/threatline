@@ -19,64 +19,64 @@
       },
       "shown": 8,
       "blocking": 7,
-      "tokensIn": 8615,
-      "tokensOut": 508,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
-          "title": "Spoofing of Cloud Admin",
-          "reason": "No reported threat covers Cloud Admin identity spoofing via stolen credentials from workload cluster."
-        },
-        {
           "title": "Spoofing of cloud provider services",
-          "reason": "No reported threat covers spoofing of cloud provider services like EC2/ELB/Secrets Manager traffic."
+          "reason": "No reported threat covers spoofing of cloud provider services like EC2/ELB/Secrets Manager API traffic sniffing."
         },
         {
           "title": "Spoofing of image-builder maintainer",
-          "reason": "No reported threat covers maintainer account compromise tampering pre-baked images."
+          "reason": "No reported threat covers spoofing of image-builder maintainer accounts/supply chain tampering of base image by maintainers."
         },
         {
           "title": "Tampering of Cluster API component binaries and configuration files",
-          "reason": "No reported threat covers tampering of Cluster API controller binaries/config during build or install."
+          "reason": "No reported threat covers tampering of Cluster API controller binaries/config at build or install time."
+        },
+        {
+          "title": "Tampering of Machine Images",
+          "reason": "No reported threat covers tampering of machine images themselves during build/install/runtime."
         },
         {
           "title": "Repudiation of actions performed using cloud credentials",
-          "reason": "T8 addresses admin action repudiation, not repudiation of cloud credential misuse specifically; no exact match."
+          "reason": "No reported threat specifically addresses repudiation of cloud credential misuse/leakage detection."
         },
         {
-          "title": "Exposure of kubeadm token credentials",
-          "reason": "T4 focuses on tampering not token exposure; no exact match for kubeadm token credential exposure/reuse."
+          "title": "Privilege escalation from workload cluster co-located with management cluster",
+          "reason": "No reported threat covers colocated workload/mgmt cluster snapshot/disk exfiltration of etcd via shared AWS account."
         },
         {
           "title": "Exposure of Management and Workload Cluster CA private keys and certs",
-          "reason": "Both cover exposure of CA private keys/certs via userdata/instance metadata leading to cluster control."
-        },
-        {
-          "title": "Exposure of Cloud credentials that allow privileged actions",
-          "reason": "No reported threat covers general exposure of cloud credentials enabling spoofing or DoS."
+          "reason": "Exposure of CA private keys/certs matches CA material readable via instance metadata in userdata."
         },
         {
           "title": "Misuse of Infra Admin credentials to create unlimited number of clusters",
-          "reason": "T7 covers scaling/creating resources exhausting capacity, matching unlimited cluster creation DoS."
+          "reason": "No reported threat specifically addresses creating unlimited clusters to exhaust ops capacity/cost."
         },
         {
           "title": "Misuse of Infra Admin credentials to create unlimited number of Nodes",
-          "reason": "T7 already matched to E15; no separate reported threat for unlimited node creation specifically."
+          "reason": "Unlimited node creation exhausting capacity matches DoS via scaling MachineDeployment replicas."
         },
         {
           "title": "Misuse of Infra Admin credentials to create unlimited number of CRDs to exhaust etcd storage",
-          "reason": "No reported threat covers CRD/etcd storage exhaustion via mass object creation."
+          "reason": "No reported threat covers etcd storage exhaustion via unlimited CRD creation."
         },
         {
           "title": "Deleting ELB instance for API server of workload cluster to disconnect management cluster from workload cluster(s)",
-          "reason": "No reported threat covers deleting ELB to sever management/workload connectivity."
+          "reason": "No reported threat covers deleting ELB to sever mgmt-workload connectivity."
         },
         {
           "title": "Exhausting Cloud resources",
-          "reason": "No reported threat covers general cloud resource exhaustion via misuse of images/ELB."
+          "reason": "No reported threat covers general cloud resource exhaustion via machine image/ELB misuse causing bills/congestion."
+        },
+        {
+          "title": "Using create pod permission to get cluster admin access to workload cluster",
+          "reason": "Pod create permission used to drive controller's broad credentials for cluster-admin access matches elevation via CR creation."
         },
         {
           "title": "Use shared cloud credentials to get access to other unrelated cloud resources",
-          "reason": "No reported threat covers using shared cloud credentials for unrelated resource creation/misuse."
+          "reason": "Shared cloud credentials misused beyond cluster scope matches credential leak enabling unrelated resource creation."
         }
       ],
       "threats": [
@@ -90,7 +90,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Using create pod permission to get cluster admin access to workload cluster"
+          "matched": "Spoofing of Cloud Admin"
         },
         {
           "n": 2,
@@ -126,7 +126,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Tampering of Machine Images"
+          "matched": "Exposure of kubeadm token credentials"
         },
         {
           "n": 5,
@@ -150,15 +150,15 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Privilege escalation from workload cluster co-located with management cluster"
+          "matched": "Exposure of Cloud credentials that allow privileged actions"
         },
         {
           "n": 7,
           "stride": "DenialOfService",
           "severity": "High",
-          "title": "Declarative destroy and scale operations let one resource edit wipe out or inflate production clusters",
-          "plain": "Because shrinking or deleting a cluster is just an edit to a config object, one wrong or malicious edit can delete live clusters or spin up machines until the cloud bill explodes.",
-          "scenario": "The API treats destroy and scale as ordinary declarative edits, and workload and platform operators all interact with the management cluster. An operator or a compromised automation identity with write access edits or deletes a Cluster, MachineDeployment or control plane object; the controllers faithfully reconcile by terminating control plane and worker EC2 instances and tearing down networks, taking production workload clusters offline, or by scaling replicas up until AWS capacity and budget are exhausted. No quota, approval step or guard is described.",
+          "title": "Declarative destroy and scale let one resource edit delete workload clusters or burn cloud capacity",
+          "plain": "Anyone who can edit cluster definitions can make the system delete real clusters or spin up unlimited machines, taking services down or running up a huge bill.",
+          "scenario": "A platform or workload operator, or a compromised automation identity with write access to Cluster, MachineDeployment or control plane objects in the management cluster, edits replica counts or deletes the objects. The controllers faithfully reconcile: the AWS controller tears down EC2 instances, VPCs and load balancers for running workload clusters, or provisions machines until account limits and budget are exhausted, starving other tenants. Production clusters go down with no approval step described anywhere in the design.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
@@ -168,9 +168,9 @@
           "n": 8,
           "stride": "Repudiation",
           "severity": "Medium",
-          "title": "No attribution for who provisioned or destroyed clusters, and self-managed cluster can erase its own record",
-          "plain": "Nothing outside the management cluster records who created or deleted clusters, so an insider can destroy clusters and the evidence along with them.",
-          "scenario": "All cluster state lives in the management cluster and the design names no audit record of which operator created, scaled or destroyed a cluster. Because a self-managed management cluster manages its own lifecycle, an attacker or insider with write access there can destroy or replace the management cluster's own control plane and state, removing the only trace of the destructive change. Investigators cannot tell which identity deleted a tenant's production clusters, and routine abuse by operators goes unseen.",
+          "title": "No attribution for who created, scaled or destroyed clusters, and a self-managed cluster can erase its own record",
+          "plain": "There is no tamper-proof log of who created or deleted clusters, and the cluster that holds the record can delete itself, so destructive actions can be denied.",
+          "scenario": "An operator or compromised service account provisions or destroys workload clusters by changing resources in the management cluster. The design names no audit record of which identity made the change, and because the management cluster's own lifecycle is managed by Cluster API running on itself, an attacker with write access can replace or destroy that cluster and its state. Investigators cannot tell who destroyed a tenant cluster or created unauthorised infrastructure, so abuse goes unseen and is deniable.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
@@ -192,56 +192,56 @@
       },
       "shown": 7,
       "blocking": 6,
-      "tokensIn": 7472,
-      "tokensOut": 439,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Attacker floods webhook with traffic preventing its operations",
-          "reason": "No reported threat covers raw network traffic flooding the webhook."
+          "reason": "No reported threat covers raw traffic-volume flooding DoS."
         },
         {
           "title": "Attacker passes workloads which require complex processing causing timeouts",
-          "reason": "No reported threat covers complex-processing-induced timeouts/DoS."
+          "reason": "No reported threat covers complex-processing timeout DoS."
         },
         {
-          "title": "Attacker has rights to delete or modify the k8s webhook object",
-          "reason": "Overlaps but T3 already matched E3; delete/modify webhook object tampering covered there."
+          "title": "Attacker exploits misconfiguration of webhook to bypass",
+          "reason": "General misconfiguration bypass not matched by a specific reported threat."
         },
         {
           "title": "Attacker gains access to a cluster admin credential",
-          "reason": "No reported threat discusses attacker obtaining cluster-admin credentials directly."
+          "reason": "No reported threat specifically about obtaining cluster-admin credentials."
         },
         {
           "title": "Attacker sniffs traffic on the container network",
-          "reason": "No reported threat discusses network sniffing of API server-webhook traffic."
+          "reason": "No reported threat about network sniffing of traffic."
         },
         {
           "title": "Attacker carries out a MITM attack on the webhook",
-          "reason": "No reported threat describes MITM via NET_RAW on container network."
+          "reason": "Covers MITM-style interception/spoofing between API server and webhook."
         },
         {
           "title": "Attacker steals traffic from the webhook via spoofing",
-          "reason": "T2's spoofed webhook response matches traffic redirection/spoofing to steal webhook role."
+          "reason": "T2 covers spoofing/redirecting webhook traffic via impersonation."
         },
         {
           "title": "Attacker deploys workloads to namespaces that are exempt from admission control",
-          "reason": "No reported threat covers namespace-exemption bypass specifically."
+          "reason": "No reported threat on namespace exemption bypass specifically."
         },
         {
           "title": "Attacker exploits bad string matching on a blocklist to bypass rules",
-          "reason": "No reported threat discusses blocklist string-matching bypass."
+          "reason": "No reported threat on bad string matching for blocklist bypass."
         },
         {
           "title": "Attacker uses new/old features of the Kubernetes API which have no rules",
-          "reason": "Already matched; new/old API features bypassing rules overlaps T6's kind/op gaps."
+          "reason": "Covers new/old API versions or paths bypassing rules."
         },
         {
           "title": "Attacker mounts a privileged node hostpath allowing modification of Webhook controller configuration",
-          "reason": "hostPath access to controller files enabling compromise/disable matches T5's compromise scenario."
+          "reason": "Covers compromising controller via privileged access to its files/config."
         },
         {
           "title": "Attacker has privileged SSH access to cluster node running admission webhook",
-          "reason": "No reported threat covers SSH node access as attack vector."
+          "reason": "No reported threat on SSH access to nodes."
         }
       ],
       "threats": [
@@ -279,7 +279,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Attacker exploits misconfiguration of webhook to bypass"
+          "matched": "Attacker has rights to delete or modify the k8s webhook object"
         },
         {
           "n": 4,
@@ -309,9 +309,9 @@
           "n": 6,
           "stride": "ElevationOfPrivilege",
           "severity": "High",
-          "title": "Rules match only some workload kinds or operations, so an equivalent privileged workload is admitted",
-          "plain": "If the rules only check one kind of workload, someone can deploy the same risky container a different way and the checks never run.",
-          "scenario": "A tenant who cannot create a bare Pod submits the same privileged spec through a Deployment, Job, CronJob, DaemonSet or an update/subresource path, or via an initContainer or ephemeralContainers field the rule set does not inspect. The controller's logical rules never match, so the API server admits a workload with hostPath mounts, privileged securityContext or a powerful service account, defeating the cluster's only workload security control without touching the controller or its configuration.",
+          "title": "Equivalent request paths (Deployment, CronJob, update, subresource) slip past the rule set",
+          "plain": "If the rules only check Pods, someone can get the same privileged pod created indirectly through a Deployment or CronJob and skip the checks.",
+          "scenario": "A user who cannot create a bare Pod creates a Deployment, Job, CronJob or DaemonSet, or patches an existing workload, so the kubelet/controller-manager produces the Pod instead. If the logical rules match only Pods, only CREATE, or only one apiVersion, the same privileged configuration (privileged container, hostPath, hostNetwork, extra service account) is admitted unchecked, giving node-level access and a route to cluster admin while the controller reports policy as enforced.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
@@ -321,9 +321,9 @@
           "n": 7,
           "stride": "Repudiation",
           "severity": "Medium",
-          "title": "Allow, block and mutate decisions leave no record of what ran or which rule changed it",
-          "plain": "Nothing records which workloads were allowed, blocked or silently changed, so nobody can tell a safe edit from an attacker's edit.",
-          "scenario": "The controller rewrites workload specs during admission, so the object that runs is not the object the submitter sent, and allow/block outcomes are the cluster's security decisions. With no durable per-decision record outside the controller pod linking the final spec to the rule and controller version, an operator cannot distinguish a legitimate hardening mutation from an attacker-introduced sidecar or service account, cannot show which workloads were admitted under a weakened rule, and a tenant can deny having deployed a given spec. Bypasses go unseen.",
+          "title": "Silent mutations leave no record of what changed a workload, by which rule or version",
+          "plain": "Workloads are quietly rewritten, with no trail of what was changed or why, so bad or malicious changes can't be spotted or pinned on anyone.",
+          "scenario": "The controller rewrites workload specs during admission, so the object that runs differs from the one the user submitted. With no per-decision record linking the final spec to the rule and controller version that produced it, an operator cannot distinguish legitimate hardening from an attacker-introduced or misconfigured mutation (injected sidecar, volume, service account), and whoever changed the rule set can deny responsibility. Abuse of the mutation path goes unseen and incidents cannot be reconstructed.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent"
@@ -336,56 +336,56 @@
       "expected": 13,
       "found": 3,
       "highExpected": 9,
-      "highFound": 3,
+      "highFound": 2,
       "severity": {
-        "higher": 2,
-        "same": 0,
+        "higher": 1,
+        "same": 1,
         "lower": 1
       },
       "shown": 8,
-      "blocking": 6,
-      "tokensIn": 8516,
-      "tokensOut": 474,
+      "blocking": 5,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
-          "title": "Shared API keys can be added or brute-forced",
-          "reason": "No reported threat on adding/brute-forcing shared keys to key list."
+          "title": "Pre-shared keys exposed in container environment variables",
+          "reason": "No reported threat covers PSK exposure via container env vars specifically."
+        },
+        {
+          "title": "Admins can modify authorization models they do not own",
+          "reason": "No reported threat addresses admins modifying models they don't own via missing fga store scoping."
         },
         {
           "title": "Playground reachable without authorization",
-          "reason": "No reported threat mentions playground reachability without auth."
+          "reason": "No reported threat discusses playground being reachable without authorization."
         },
         {
           "title": "Helm chart runs containers with elevated privilege",
-          "reason": "No reported threat on Helm chart elevated container privilege."
+          "reason": "No reported threat covers Helm chart running containers with elevated privilege."
         },
         {
           "title": "Third-party image dependency pinned by mutable tag",
-          "reason": "No reported threat on mutable tag for third-party image dependency."
+          "reason": "No reported threat covers mutable tag pinning of third-party image."
         },
         {
           "title": "Fixed API tokens susceptible to brute force",
-          "reason": "T2 already matched to E1; no separate match for fixed token brute force."
+          "reason": "T2 is about shared PSK impersonation, not brute force of fixed tokens; no exact match."
         },
         {
           "title": "Server fingerprinting via playground link and API shape",
-          "reason": "No reported threat on server fingerprinting via playground/API shape."
+          "reason": "No reported threat covers fingerprinting via playground/API shape."
         },
         {
           "title": "PII stored in relationship tuples",
-          "reason": "T6 covers enumeration, not PII storage in tuples specifically."
-        },
-        {
-          "title": "Audit logs can be turned off",
-          "reason": "No reported threat on disabling audit logs to mask actions."
+          "reason": "No reported threat covers PII stored in tuples disclosure."
         },
         {
           "title": "Tuple ordering and id collision attacks",
-          "reason": "No reported threat on tuple ordering/id collision crypto issues."
+          "reason": "No reported threat covers tuple ordering/id collision crypto evaluation issues."
         },
         {
           "title": "Key derivation for AES-GCM vulnerable to side channels",
-          "reason": "No reported threat on AES-GCM key derivation side channels."
+          "reason": "No reported threat covers AES-GCM key derivation side-channel vulnerability."
         }
       ],
       "threats": [
@@ -410,7 +410,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Pre-shared keys exposed in container environment variables"
+          "matched": "Shared API keys can be added or brute-forced"
         },
         {
           "n": 3,
@@ -459,23 +459,23 @@
         },
         {
           "n": 7,
-          "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
-          "title": "An authenticated client credential is not scoped to a store or relation, so any client can rewrite all authorization da…",
-          "plain": "Once an app is let in, nothing stops it from editing or deleting another team's permissions, including making itself the owner of any record.",
-          "scenario": "Clients authenticate once and then reach the full API: stores list/create/delete, authz-models create and tuples write/delete. The design states no scoping of a credential to a store, type or relation. A developer integrating an SDK for one low-value application, or an attacker who compromises that application, calls tuples write with 'user:attacker owner document:payroll', or adds itself to group:engineering, or creates a permissive authz-model version for another team's store. Every application relying on the central service then grants that access.",
-          "blocking": true,
+          "stride": "Repudiation",
+          "severity": "Medium",
+          "title": "Permission grants and deletions cannot be attributed to the client or operator that made them",
+          "plain": "Because every app logs in with the same shared key and only tuple changes are recorded, no one can prove who granted or removed a permission.",
+          "scenario": "Tuple writes and deletes are the record of who may access what, but clients \"Authenticate against [openfga.server] with [openfga.psk] secret\" — one identity shared by all applications. A developer or compromised service writes an owner tuple or deletes a store; the only history offered is tuples list.changes, with no actor identity. After an unauthorized grant or a wiped store is discovered, nobody can tell which application, person or pipeline did it, and the abuse can continue unnoticed.",
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Admins can modify authorization models they do not own"
+          "matched": "Audit logs can be turned off"
         },
         {
           "n": 8,
-          "stride": "Tampering",
+          "stride": "DenialOfService",
           "severity": "High",
-          "title": "Direct datastore and migration access rewrites permissions without passing through any API check",
-          "plain": "Anyone with the database password for the permissions database can hand themselves access directly, and nothing in the service would show it.",
-          "scenario": "All authorization models and tuples live in the pluggable MySQL/Postgres datastore, and operators are responsible for migrating it, which implies standing database credentials. An operator, a shared migration job, a stolen helm value or CI secret, a backup copy, or any workload that reaches the database from inside the cluster can INSERT an owner tuple or relax a stored model directly in the tables. No API authentication, payload validation or list.changes entry records it, so every application's access decisions are silently altered.",
+          "title": "Store delete API lets any accepted client destroy the authorization data every application depends on",
+          "plain": "Any app with the shared key can delete a whole authorization store, breaking access control for every application that relies on it.",
+          "scenario": "The API exposes stores list, create and delete, and all clients authenticate with the same \"[openfga.psk] secret\" (or auth option \"none\"). Any holder of that credential — a developer, a compromised integrated application, or anyone reaching the port in the default unauthenticated setup — can list stores and delete another team's store. Every subsequent check for that store fails, so access control breaks for all dependent applications and the destroyed models and tuples are not recoverable through the API.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -494,22 +494,22 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 9,
-      "blocking": 6,
-      "tokensIn": 8838,
-      "tokensOut": 547,
+      "shown": 8,
+      "blocking": 5,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Disable event-based checks via Lambda concurrency 0",
-          "reason": "No reported threat covers disabling via Lambda concurrency 0."
+          "reason": "No reported threat covers Lambda concurrency-based disabling of event checks."
         },
         {
           "title": "Update existing function code to reuse its IAM role",
-          "reason": "Already matched to E3; no separate reported threat for UpdateFunctionCode bypassing PassRole."
+          "reason": "Already matched to E3; same privilege escalation via Lambda role reuse covered by T4."
         },
         {
           "title": "Open network ACLs of sensitive applications via PassRole",
-          "reason": "No reported threat covers PassRole abuse to open NACLs/SGs for PCI apps."
+          "reason": "No reported threat covers PassRole-based NACL/SG changes to PCI apps causing disclosure."
         },
         {
           "title": "Assume Custodian roles to obtain KMS keys",
@@ -517,11 +517,11 @@
         },
         {
           "title": "Use of Custodian's broad permissions for lateral movement",
-          "reason": "Already matched; lateral movement via broad privileges overlaps E3 match, no distinct reported threat."
+          "reason": "No reported threat covers using Custodian's broad permissions for lateral movement/covering tracks."
         },
         {
           "title": "Disabling Custodian to evade detection",
-          "reason": "No reported threat specifically covers disabling Custodian overall to evade detection of other attacks."
+          "reason": "No reported threat covers disabling Custodian entirely to evade detection."
         }
       ],
       "threats": [
@@ -611,20 +611,9 @@
           "n": 8,
           "stride": "Tampering",
           "severity": "High",
-          "title": "Resource owners self-tag to exempt resources from detection controls",
-          "plain": "Because policies decide what to check based on resource tags, anyone who can tag their own resource can make it invisible to the security check.",
-          "scenario": "Policies select resources with filters on tags, and tags are explicitly a trigger mechanism. Any cloud user (or third-party system) able to tag a resource they own sets or removes the tag the security policy filters on, so their non-compliant resource (unencrypted store, open access) no longer matches. The audit policy reports clean and remediation never fires, giving indefinite silent evasion of the control while reports and metrics assert compliance. Different harm from over-broad filters: this is evasion of enforcement, not mass destruction.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent"
-        },
-        {
-          "n": 9,
-          "stride": "DenialOfService",
-          "severity": "High",
-          "title": "Event-driven policy functions amplify attacker resource churn into unbounded invocation and API cost",
-          "plain": "Every resource change wakes up a policy function you pay for, so someone making lots of changes can run up the bill and throttle the checks.",
-          "scenario": "Policies are auto-bound to provider event sources and run as pay-per-invocation functions that scale automatically. Any user who can create, delete or tag resources in a monitored account runs a rapid churn loop; each event invokes a policy function, which in turn makes provider API calls. The result is millions of invocations, provider API throttling that stalls all other policies (so real detections are missed), and a direct cloud bill run up by the victim organisation.",
+          "title": "Resource owners use tags to exempt themselves from policy or aim destructive actions at others",
+          "plain": "Because policies key off resource tags, anyone who can set a tag can dodge a security rule or point a delete/stop rule at someone else's resource.",
+          "scenario": "Policies filter on tags, and tags themselves can trigger actions. Any cloud user or third-party system that can write tags on a resource adds the tag that makes a non-compliant resource fall outside a security policy's filter, so detection and remediation never fire; or tags someone else's production resource so an off-hours/stop/delete policy acts on it. No approval step sits between a tag write and the action.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -635,7 +624,7 @@
       "id": "expert-005",
       "source": "expert",
       "expected": 11,
-      "found": 6,
+      "found": 4,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -643,30 +632,38 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 10,
-      "blocking": 9,
-      "tokensIn": 9641,
-      "tokensOut": 702,
+      "shown": 11,
+      "blocking": 10,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Spoofing of External Secrets Operator",
-          "reason": "No reported threat covers attacker impersonating ESO itself to external systems."
+          "reason": "No reported threat covers impersonating ESO itself to external systems."
+        },
+        {
+          "title": "Spoofing of External Secrets",
+          "reason": "No reported threat covers a counterfeit/fake external secret store deceiving ESO."
         },
         {
           "title": "Supply Chain Attacks",
-          "reason": "No reported threat covers supply chain/build/dependency compromise of ESO."
+          "reason": "No reported threat addresses supply-chain compromise of ESO source/build/dependencies."
+        },
+        {
+          "title": "Tampering with ESO configuration files",
+          "reason": "No reported threat covers tampering with ESO's own configuration files."
         },
         {
           "title": "Disputing Synchronization",
-          "reason": "No reported threat addresses disputes over sync timing/logging discrepancies."
-        },
-        {
-          "title": "Webhook DOS",
-          "reason": "No reported threat matches webhook cert-based DoS from unauthenticated apiserver."
+          "reason": "No reported threat addresses disputes over synchronization timing specifically."
         },
         {
           "title": "Man-in-the-Middle (MITM) attack",
-          "reason": "No reported threat describes MITM hijack of webhook pod causing DoS/injection."
+          "reason": "No reported threat covers MITM hijack of webhook pod to manipulate conversion data."
+        },
+        {
+          "title": "Exploiting Vulnerabilities for Higher Privileges",
+          "reason": "No reported threat describes generic software vulnerability exploitation for privilege escalation."
         }
       ],
       "threats": [
@@ -680,7 +677,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Exploiting Vulnerabilities for Higher Privileges"
+          "matched": "Insufficiently Restricted User Roles"
         },
         {
           "n": 2,
@@ -691,8 +688,7 @@
           "scenario": "Generators issue STS tokens for AWS, ECR access tokens and Vault tokens on demand. Anyone who can create a generator resource in any namespace effectively mints credentials in the operator's cloud identity, then uses them outside the cluster to reach whatever that identity can reach. Regeneration on a timer means a single foothold yields a renewing supply of valid cloud credentials, and revoking the namespace later does not revoke tokens already issued.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent",
-          "matched": "Insufficiently Restricted User Roles"
+          "origin": "agent"
         },
         {
           "n": 3,
@@ -748,8 +744,7 @@
           "scenario": "The webhook provider and webhook generator take a URL and request body defined in the custom resource. An attacker who can create such a resource points it at a host they own and templates a fetched secret, the operator's service account token, or the cloud metadata endpoint into the request, so the operator sends internal data out of the cluster from a trusted network position.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent",
-          "matched": "Spoofing of External Secrets"
+          "origin": "agent"
         },
         {
           "n": 8,
@@ -761,7 +756,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Tampering with ESO configuration files"
+          "matched": "Webhook DOS"
         },
         {
           "n": 9,
@@ -779,9 +774,20 @@
           "n": 10,
           "stride": "Tampering",
           "severity": "High",
-          "title": "ExternalSecret can target the name of a Secret another workload already relies on, overwriting it",
-          "plain": "Someone can point a sync job at the name of a secret another app already uses, so the operator keeps replacing that app's credentials with values the attacker chose.",
-          "scenario": "A developer with create rights in a namespace writes an ExternalSecret whose target Secret name matches a Secret already consumed by a neighbouring deployment (TLS key pair, image pull secret, app DB credential). The Core Controller 'creates or updates' that Secret with attacker-chosen fetched data and keeps re-asserting it on every refresh, so the victim workload loads values the attacker controls, breaking TLS trust or redirecting it to an attacker-run backend. No admission rule described prevents name collision with pre-existing Secrets.",
+          "title": "ExternalSecret can target the name of a Secret another workload already trusts, hijacking that workload",
+          "plain": "Someone can point the operator at the name of a secret another app already uses, so that app silently starts using values the attacker controls.",
+          "scenario": "A developer with create rights in a namespace writes an ExternalSecret whose target is the name of a Secret already consumed by a neighbouring deployment (TLS key pair, image pull secret, DB credential). The Core Controller 'creates or updates' that Secret with attacker-chosen remote data, so the victim pod loads an attacker-controlled key or registry credential on next mount/restart. The operator keeps re-asserting the forged value on every refresh, making the victim workload trust data the attacker chose.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 11,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "User-supplied templates relabel fetched secrets into keys, types or annotations other controllers consume",
+          "plain": "The user-written template that formats a secret can place it into fields other tools read, moving the secret somewhere it was never meant to go.",
+          "scenario": "An author of an ExternalSecret or PushSecret supplies template data that renders a fetched credential into an arbitrary Secret key, type or annotation. Because the design only says secrets are 'transformed' into Kubernetes Secret form, the templated output can be shaped so another controller or tool that reads annotations/types copies the credential elsewhere (for example into a non-Secret object or a remote push payload), exposing it to parties the requester should not be able to reach.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -801,17 +807,17 @@
         "lower": 0
       },
       "shown": 10,
-      "blocking": 7,
-      "tokensIn": 9410,
-      "tokensOut": 719,
+      "blocking": 8,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Tampering of Communication to Karmada Worker Cluster",
-          "reason": "No reported threat addresses in-transit tampering of control-to-cluster communication."
+          "reason": "No reported threat addresses in-transit tampering of control-plane-to-worker communication."
         },
         {
           "title": "Exposure of communication between Karmada Control Plane and Karmada Worker Cluster",
-          "reason": "No reported threat covers eavesdropping/snooping on control-worker communication channel."
+          "reason": "No reported threat covers eavesdropping/snooping on control plane-worker communication."
         }
       ],
       "threats": [
@@ -913,9 +919,9 @@
           "n": 9,
           "stride": "Repudiation",
           "severity": "Medium",
-          "title": "Cluster join/unjoin and manual Cluster deletion leave no attributable record",
-          "plain": "Nobody can tell who attached or removed a cluster from the fleet, so a harmful change can be denied or go unnoticed.",
-          "scenario": "An operator or anyone holding a valid token runs `kubectl-karmada join` to attach a hostile cluster, or `unjoin`/manual Cluster deletion to detach a production cluster, and the design names only a generic 'User' plus shared karmada-admin identity with no audit or approval step for these fleet-wide actions. Member clusters see changes arriving as Karmada's own identity. The insider can later deny the action, and abuse (a cluster quietly attached to receive other teams' manifests, or a cluster detached to break failover) goes unseen.",
+          "title": "Cluster join, unjoin and manifest propagation cannot be attributed to a person",
+          "plain": "Nobody can tell which person attached, detached or redeployed to a cluster, because every action looks like it came from Karmada itself.",
+          "scenario": "An operator or an attacker holding a shared karmada-admin kubeconfig runs kubectl-karmada join to attach a hostile cluster, propagates a manifest, then runs unjoin and manually deletes the Cluster object. Member clusters see every change as coming from the control plane's own identity because 'the controllers ... talk to the underlying clusters' API servers', and the design names only a generic 'User' and 'karmada-admin'. No per-person record ties fleet-wide registration, unregistration or propagation to an individual, so abuse is deniable and goes unseen.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
@@ -924,11 +930,11 @@
         {
           "n": 10,
           "stride": "ElevationOfPrivilege",
-          "severity": "Medium",
-          "title": "Writing into the karmada-es execution namespace propagates manifests, bypassing scheduler and webhook",
-          "plain": "Anything that can write into the internal hand-off namespace gets its workloads shipped to member clusters without passing the scheduler or admission checks.",
-          "scenario": "The agent watches the karmada-es namespace and syncs whatever manifests appear there into its member cluster. Any host-cluster principal that can write to that namespace — a loosely scoped controller ServiceAccount, a CI identity, or a compromised control plane component — injects work objects directly, skipping the scheduler's placement constraints and karmada-webhook validation. The attacker runs chosen workloads in targeted member clusters without ever creating a Karmada propagation object that reviewers or policies would inspect.",
-          "blocking": false,
+          "severity": "High",
+          "title": "Write access to the karmada-es execution namespace propagates workloads bypassing the scheduler and webhook",
+          "plain": "Anything that can write into the internal work namespace can push workloads straight to member clusters, skipping Karmada's scheduling and validation checks.",
+          "scenario": "The pull-mode agent takes its work from the execution namespace: 'Agent watches karmada-es namespace and reports status to Karmada.' Any principal in the host cluster that can write to that namespace (a broadly scoped controller ServiceAccount or a compromised control plane component) creates work objects there directly, so the manifests reach member clusters without passing karmada-scheduler placement or karmada-webhook validation. The attacker runs chosen workloads in target clusters.",
+          "blocking": true,
           "state": "accepted",
           "origin": "agent"
         }
@@ -938,7 +944,7 @@
       "id": "expert-007",
       "source": "expert",
       "expected": 12,
-      "found": 7,
+      "found": 8,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -946,30 +952,26 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 9,
-      "blocking": 7,
-      "tokensIn": 8764,
-      "tokensOut": 491,
+      "shown": 10,
+      "blocking": 8,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Impersonation of Longhorn components or services",
-          "reason": "No reported threat covers impersonation of Longhorn components/services."
+          "reason": "No reported threat covers impersonation of Longhorn components/services specifically."
         },
         {
           "title": "Tampering with Longhorn configuration or codebase",
-          "reason": "No threat addresses tampering with Longhorn config/codebase."
+          "reason": "No reported threat addresses tampering with Longhorn configuration or codebase."
         },
         {
           "title": "Lack of auditing trails for critical operations",
-          "reason": "T7 also covers lack of audit trail for operations outside Kubernetes audit."
+          "reason": "Lack of reliable audit trail for destructive ops matches missing auditing."
         },
         {
           "title": "Exposure of internal configuration or metadata",
-          "reason": "No threat covers exposure of internal configuration/metadata."
-        },
-        {
-          "title": "Exploiting vulnerabilities to crash the system or degrade performance",
-          "reason": "No threat describes exploiting vulnerabilities to crash/degrade system."
+          "reason": "No reported threat covers exposure of internal configuration/metadata specifically."
         }
       ],
       "threats": [
@@ -1061,20 +1063,32 @@
           "n": 8,
           "stride": "InformationDisclosure",
           "severity": "High",
-          "title": "Restoring another team's snapshot or backup by naming it in a restore request",
-          "plain": "Anyone who can start a restore can type in another team's backup name and get a copy of their data in their own pod.",
-          "scenario": "Restore is driven by a snapshot or backup reference and the only stated check is authenticity/integrity of the backup data, never that the requesting namespace owns that backup. A developer who can create a PVC or trigger a restore in their own namespace supplies another team's backup or snapshot name, Longhorn restores that block data into a new volume, and they mount it in their own pod and read the other team's production personal data. This is a read of foreign data through the restore path, not a bind to an existing PV.",
+          "title": "Engine-to-replica block traffic on the cluster network is neither authenticated nor encrypted",
+          "plain": "Volume data is copied between nodes over the network with no login and no encryption, so any pod on that network can read or change it.",
+          "scenario": "An attacker with any pod foothold on the cluster network sniffs or connects directly to the engine-to-replica channel, which the design describes as protected only by checksums, with end-to-end encryption explicitly pushed onto users. They read raw block data of other tenants' volumes (personal records, database files) in transit, or write attacker-chosen blocks to a replica, without ever touching the Longhorn UI, the Manager API or a node's disk.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "matched": "Exploiting vulnerabilities to crash the system or degrade performance"
         },
         {
           "n": 9,
           "stride": "InformationDisclosure",
           "severity": "High",
-          "title": "Engine-to-replica block traffic crosses the cluster network with encryption left to the user",
-          "plain": "Volume data is copied between nodes over the network; if that link isn't encrypted, anyone sniffing the cluster network can read it.",
-          "scenario": "Every write is synchronously replicated from the per-volume engine to replicas on other nodes over the cluster network. The design only lists in-transit protection as a goal, states replication integrity rests on checksums, and pushes end-to-end encryption onto users. An attacker with a foothold in any pod, a compromised CNI component or a tapped node link can capture replication streams and reconstruct volume contents holding personal data without ever touching a node disk.",
+          "title": "Restoring another tenant's backup or snapshot by naming it",
+          "plain": "Nothing ties a backup to the team that made it, so a user can restore someone else's backup into their own pod and read it.",
+          "scenario": "Restoration is driven by a reference to backup or snapshot data on a shared NFS/S3 target, and the design's only stated check validates the authenticity and integrity of the backup data, not whether the requester owns it. A developer who can request a restore in their own namespace supplies another team's backup or snapshot name; Longhorn restores it and attaches the volume to their pod, giving them that team's production personal data.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 10,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Freed replica space reused without wiping leaks the previous volume's blocks",
+          "plain": "Disk space from a deleted volume is handed to the next volume without being erased, so a user may read the old data.",
+          "scenario": "Volumes are dynamically provisioned and released as pods come and go, and Longhorn optimises utilisation of shared node disks with no described wipe or crypto-erase on volume or replica deletion. A tenant repeatedly requests new volumes, reads blocks it never wrote, and recovers fragments of a deleted volume belonging to another workload, such as database pages containing personal data.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -1095,16 +1109,16 @@
       },
       "shown": 9,
       "blocking": 3,
-      "tokensIn": 8585,
-      "tokensOut": 1051,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Impersonating an Administrator",
-          "reason": "No reported threat addresses impersonating admins/maintainers to access code or repos."
+          "reason": "No reported threat covers admin impersonation to access code/data/contributions."
         },
         {
           "title": "Vulnerability Exploitation Through User Reports",
-          "reason": "No reported threat covers vulnerability disclosure/report exposure via Gmail or GitHub."
+          "reason": "No reported threat addresses vulnerability report disclosure via Gmail/GitHub."
         }
       ],
       "threats": [
@@ -1193,9 +1207,9 @@
           "n": 8,
           "stride": "Spoofing",
           "severity": "Medium",
-          "title": "Admission channel identity is unspecified, so the webhook can be impersonated to forge mutations",
-          "plain": "Nothing proves the admission webhook answering the cluster is the real one, so an impostor could rewrite everything that gets created.",
-          "scenario": "The design makes component authentication only a goal and never says how kube-apiserver verifies kruise-webhook. An attacker with in-cluster network position (service/DNS hijack, stale CA bundle, or a compromised pod) answers admission calls in the webhook's place and returns mutations of its choosing — extra containers, mounts or image fields — on every request matched by the webhook's rules across all namespaces, or silently approves objects the real webhook would reject. Nothing in the design lets the API server tell the forged responder from the real one.",
+          "title": "Impersonating kruise-webhook lets an attacker forge or skip admission decisions cluster-wide",
+          "plain": "If something can pretend to be the Kruise admission service, it can approve bad changes and quietly edit other teams' pods.",
+          "scenario": "The webhook is the only gate that validates and mutates Kruise requests, and the design makes component authentication a goal without stating any mechanism. An attacker already inside the cluster network who takes over the webhook Service endpoint or presents an accepted certificate answers admission calls in its place: they approve objects the real webhook would reject and inject their own mutations (images, mounts, env) into other teams' pods, while every change still looks like a normal admitted API request.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent"
@@ -1204,9 +1218,9 @@
           "n": 9,
           "stride": "Tampering",
           "severity": "Medium",
-          "title": "High-availability protection objects can be relaxed or removed before a disruptive operation",
-          "plain": "The safety brake on risky rollouts is itself an editable object, so someone can remove the brake and then do the risky thing.",
-          "scenario": "OpenKruise adds extended availability protection that gates disruptive operations, but the design states it adds no security of its own, so these protection objects are governed only by whatever custom-resource RBAC a cluster already grants. A tenant or a stolen deploy token that can manage Kruise resources first edits or deletes the protection object guarding an application, then runs a mass rollout, restart or scale operation that the guardrail would have blocked, taking the application below its safe availability level.",
+          "title": "High-availability protection objects can be relaxed first, then a disruptive operation runs unchecked",
+          "plain": "Someone can switch off the safety limits that stop mass restarts or deletions, then run the risky operation anyway.",
+          "scenario": "OpenKruise adds extended availability protection that gates disruptive operations, but the design adds no authorisation of its own. An attacker holding a normal deploy or CI account (or a careless insider) edits or deletes the protection object guarding an application, then runs a rollout, scale or restart that the guardrail would have blocked, taking the application's replicas down or pushing an unsafe change into production. The guardrail removal looks like an ordinary configuration edit.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent"
@@ -1217,7 +1231,7 @@
       "id": "expert-009",
       "source": "expert",
       "expected": 7,
-      "found": 3,
+      "found": 4,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -1225,26 +1239,22 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 9,
-      "blocking": 7,
-      "tokensIn": 8480,
-      "tokensOut": 815,
+      "shown": 10,
+      "blocking": 8,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
-          "title": "Self-signed TLS on kubelet port 10250",
-          "reason": "No reported threat covers self-signed/unvalidated TLS on 10250."
-        },
-        {
           "title": "Secrets exposed through environment variables",
-          "reason": "No reported threat mentions env var secret exposure."
+          "reason": "No reported threat mentions secrets exposure via environment variables."
         },
         {
           "title": "Secret key names logged",
-          "reason": "No reported threat covers secret/key names being logged."
+          "reason": "No reported threat mentions secret key names being logged."
         },
         {
           "title": "/pods endpoint leaks pod specs",
-          "reason": "No reported threat specifically covers /pods endpoint leaking pod specs."
+          "reason": "No reported threat specifically addresses /pods endpoint leaking pod specs."
         }
       ],
       "threats": [
@@ -1342,13 +1352,25 @@
         {
           "n": 9,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
-          "title": "Command execution routes on 10250 give a shell in every pod on the node",
-          "plain": "Anyone with a broad enough token can open a shell inside any container on the node through the kubelet's own port.",
-          "scenario": "Port 10250 exposes /exec, /attach, portforward and /cri/{exec, attach, portforward}, authorized only by a SubjectAccessReview delegated to kube-apiserver. Any internal principal or compromised service account holding a broad nodes/proxy-style grant — or anything that can reach the port with a valid bearer token — opens an interactive session inside any container on the node, reads its mounted secrets from tmpfs and pivots to other workloads. Because the kubelet keeps no local audit, the session leaves no node-side record.",
+          "severity": "High",
+          "title": "/exec, /attach and /debug-flags on 10250 give shell access to every pod on the node",
+          "plain": "The node's management port offers remote shell into any container, so one over-broad token or service account becomes full control of every workload on that node.",
+          "scenario": "Anything that reaches port 10250 with a token the apiserver's subject access review approves — a broad nodes/proxy-style grant, a compromised monitoring or CI service account, or a permissive authorization mode — calls /exec, /attach, portforward or /cri/{exec, attach, portforward} and gets an interactive shell inside any pod on that node, plus /debug-flags to change kubelet behaviour at runtime. That yields every mounted secret and service account token on the node and code execution as the workloads.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
+        },
+        {
+          "n": 10,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "HTTPS without certificate validation lets an attacker impersonate the apiserver or static pod source",
+          "plain": "Because kubelet does not check the server certificate on some connections, someone on the network can pretend to be the control plane, feed it fake workloads and steal its token.",
+          "scenario": "An attacker on the node's network path (ARP/DNS spoofing, a compromised intermediate or a hostile sidecar) intercepts a kubelet connection that uses 'HTTPS without certificate validation by default', including 'Static pod fetch via HTTP(S)'. They present any certificate, serve forged pod specs or manifests so kubelet runs attacker-chosen containers on the node, and capture the bearer token kubelet presents on the connection.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Self-signed TLS on kubelet port 10250"
         }
       ]
     },
@@ -1356,146 +1378,138 @@
       "id": "expert-010",
       "source": "expert",
       "expected": 37,
-      "found": 5,
+      "found": 7,
       "highExpected": 17,
-      "highFound": 2,
+      "highFound": 4,
       "severity": {
-        "higher": 3,
-        "same": 2,
+        "higher": 4,
+        "same": 3,
         "lower": 0
       },
-      "shown": 11,
-      "blocking": 10,
-      "tokensIn": 9468,
-      "tokensOut": 721,
+      "shown": 10,
+      "blocking": 9,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
+          "title": "Manipulation of the LLM into undertaking harmful actions",
+          "reason": "No reported threat covers generic indirect prompt injection via submitted content distinct from KB poisoning."
+        },
+        {
           "title": "Access unauthorized functionality or data",
-          "reason": "No reported threat covers compromised LLM plugins/agents causing unauthorized access."
+          "reason": "No plugins/agents described; no reported threat matches compromised plugin exploitation."
         },
         {
           "title": "Exploiting vulnerabilities like command injections in integrated downstream functions...",
-          "reason": "No threat on malicious outputs causing command injection in downstream functions."
-        },
-        {
-          "title": "Execution of unauthorized code",
-          "reason": "No threat describes crafted LLM output payloads causing unauthorized code execution downstream."
+          "reason": "No reported threat on malicious LLM output triggering command injection in downstream functions."
         },
         {
           "title": "Model poisoning or backdoors",
-          "reason": "No insider training-data poisoning/backdoor threat reported."
+          "reason": "No training/fine-tuning pipeline or insider data poisoning reported."
         },
         {
           "title": "Tampering with training data",
-          "reason": "No threat on tampering with training/fine-tuning pipelines."
+          "reason": "No training pipeline tampering reported."
         },
         {
           "title": "Overwhelming resources with queued jobs",
-          "reason": "No threat on abusing batching/queued jobs specifically."
+          "reason": "No reported threat on batching/queued job abuse specifically."
         },
         {
           "title": "High hosting costs",
-          "reason": "Already matched to T4"
+          "reason": "T4 already matched to availability aspect; no separate denial-of-wallet threat reported."
         },
         {
           "title": "Unauthorized system access",
-          "reason": "No threat on compromised open-source dependencies."
+          "reason": "No reported threat on compromised upstream open-source dependencies."
         },
         {
           "title": "Degraded model performance and compromised training",
-          "reason": "No threat on untrusted data supplier degrading training."
+          "reason": "No untrusted training data supplier threat reported."
         },
         {
           "title": "Successful exploitation of security weaknesses",
-          "reason": "No threat on deprecated third-party inference API vulnerabilities."
+          "reason": "No deprecated third-party inference API threat reported."
         },
         {
           "title": "Unfiltered model outputs  or model inversion attacks",
-          "reason": "No threat on training on confidential data causing model inversion exposure."
+          "reason": "No training-on-confidential-data/model inversion threat reported."
         },
         {
           "title": "Exposing it via model outputs",
-          "reason": "No threat on insufficient anonymization of training data."
+          "reason": "No insufficient anonymization of training data threat reported."
         },
         {
           "title": "The LLM memorizing and potentially exposing confidential information through various...",
-          "reason": "No threat on overfitting/memorization exposing training data."
+          "reason": "No overfitting/memorization threat reported."
         },
         {
           "title": "Remote code execution",
-          "reason": "No threat on third-party plugin RCE."
+          "reason": "No third-party plugin RCE threat reported; design has no plugins."
         },
         {
           "title": "Security control bypasses",
-          "reason": "No threat on insecure plugin coding practices bypassing controls."
+          "reason": "No insecure plugin coding practices threat reported."
         },
         {
           "title": "Privilege escalation",
-          "reason": "No threat on overprivileged plugins/tools privilege escalation."
+          "reason": "No overprivileged plugin/tool threat reported."
         },
         {
           "title": "Damage connected systems when operating under ambiguous instructions or in multi-agent...",
-          "reason": "No threat on LLM agents with external system permissions causing damage."
+          "reason": "No multi-agent/external system permission abuse threat reported."
         },
         {
           "title": "Automated propagation of errors or biases",
-          "reason": "No threat on automated system acting on unconstrained biased LLM outputs."
+          "reason": "No automated downstream decision-propagation threat reported."
         },
         {
           "title": "Unauthorized operations",
-          "reason": "No threat on excessive functional capabilities causing unauthorized operations."
+          "reason": "No excessive LLM functional capability abuse threat reported."
         },
         {
           "title": "Discriminatory outcomes, reputational damage, financial loss, legal issues or cyber risks",
-          "reason": "No threat on user over-reliance on biased/incorrect LLM guidance."
+          "reason": "No over-reliance/biased-advice threat reported."
         },
         {
           "title": "Leads to propagation of erroneous information",
-          "reason": "No threat on propagation of erroneous info from user over-dependence."
+          "reason": "No over-dependence erroneous-decision threat reported."
         },
         {
           "title": "Unauthorized competitive use",
-          "reason": "No threat on exfiltrating proprietary model artifacts from insecure environments."
+          "reason": "No model/artifact exfiltration threat reported."
         },
         {
           "title": "Competitive misuse or training of shadow models",
-          "reason": "No threat on insider exfiltrating model artifacts for shadow models."
-        },
-        {
-          "title": "To exfiltration of proprietary knowledge",
-          "reason": "No threat on crafted queries extracting proprietary knowledge via inference API."
-        },
-        {
-          "title": "AI system providing incorrect or malicious information",
-          "reason": "Already matched; same corruption of knowledge base causing incorrect info."
+          "reason": "No internal exfiltration of model artifacts threat reported."
         },
         {
           "title": "Bypassing text-based security controls",
-          "reason": "No threat on multimodal hidden instruction injection bypassing text controls."
+          "reason": "No multimodal hidden-instruction bypass threat reported."
         },
         {
           "title": "Extracting sensitive source information from the embedding space",
-          "reason": "No threat on embedding inversion attacks extracting source info."
+          "reason": "No embedding inversion attack threat reported."
         },
         {
           "title": "Cross-tenant data leakage during embedding similarity searches",
-          "reason": "No threat on cross-tenant vector DB data leakage."
+          "reason": "No multi-tenant vector DB isolation threat reported."
         },
         {
           "title": "Extracting system prompt instructions and internal operation details",
-          "reason": "No threat on extracting system prompt via crafted queries."
+          "reason": "No system-prompt-extraction-via-crafted-query threat reported."
         },
         {
           "title": "Introducing backdoors or harmful behaviors when the adapter is integrated",
-          "reason": "No threat on LoRA adapter backdoor compromise."
+          "reason": "No LoRA adapter supply-chain threat reported."
         },
         {
           "title": "Distribution of compromised models through legitimate channels",
-          "reason": "No threat on malicious code injection during model merging/conversion."
+          "reason": "No model merge/conversion supply-chain threat reported."
         },
         {
           "title": "Replicating model functionality through distillation",
-          "reason": "No threat on model distillation via strategic querying."
+          "reason": "No model distillation/extraction-via-queries threat reported."
         }
       ],
       "threats": [
@@ -1519,7 +1533,8 @@
           "scenario": "The design authenticates users with Cognito but describes no per-document authorization on retrieval: OpenSearch is queried for 'relevant information' and the assets include intellectual property and sensitive data. Any signed-in user can phrase a question that pulls restricted internal documents into the answer, using the chatbot as a universal read bypass over everything in the knowledge base.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "matched": "To exfiltration of proprietary knowledge"
         },
         {
           "n": 3,
@@ -1554,7 +1569,8 @@
           "scenario": "DynamoDB stores every question-answer pair and a dashboard exposes past queries. If the conversation or session identifier is supplied by the client and the Lambda trusts it, any signed-in user can change it to another user's id and read that person's prompts and answers, which routinely contain personal details, account context and business secrets.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "matched": "Unauthorized exposure of personal customer details"
         },
         {
           "n": 6,
@@ -1565,8 +1581,7 @@
           "scenario": "The flow applies the guardrail between the Lambda and the user's prompt (DF5), while documents are retrieved from OpenSearch (DF6) and the model response comes back (DF8) with no stated check. Personal data or secrets sitting in indexed documents are summarised straight back to the user and then written to DynamoDB in the clear, so one well-phrased question extracts personal records the guardrail was meant to protect.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent",
-          "matched": "Unauthorized exposure of personal customer details"
+          "origin": "agent"
         },
         {
           "n": 7,
@@ -1590,7 +1605,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Manipulation of the LLM into undertaking harmful actions"
+          "matched": "AI system providing incorrect or malicious information"
         },
         {
           "n": 9,
@@ -1605,25 +1620,15 @@
         },
         {
           "n": 10,
-          "stride": "Spoofing",
-          "severity": "Critical",
-          "title": "No stated rate limit or lockout on Cognito sign-in allows credential stuffing of existing accounts",
-          "plain": "Nothing stops an attacker from trying thousands of stolen passwords against the login page until one works.",
-          "scenario": "The assistant is internet-facing and every request is authenticated by Cognito over DF2 with credentials. The design names WAF and Cognito but states no login throttling, lockout, MFA or anomaly detection. An attacker replays breached email/password pairs against the sign-in endpoint from distributed IPs and takes over accounts of staff or customers, then uses that seat to query internal documents through the chatbot.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent"
-        },
-        {
-          "n": 11,
           "stride": "ElevationOfPrivilege",
           "severity": "High",
-          "title": "Stored prompt text runs as script in the historical review dashboard session",
-          "plain": "A customer can hide code in a chat question; when staff review past conversations, the code runs with the staff member's access.",
-          "scenario": "DF9 persists the raw user supplied prompt and LLM response, and a centralized dashboard lets reviewers read past queries and answers. A user submits a prompt containing markup or script instead of a question; when a reviewer or support agent opens the dashboard, the stored text executes in their privileged session, letting the attacker read other customers' conversations shown on that page or act as the reviewer.",
+          "title": "Stored script in a user prompt runs in the historical review dashboard session",
+          "plain": "A customer can hide code in a chat question; when staff open the review dashboard, that code runs with the reviewer's access to everyone's conversations.",
+          "scenario": "A signed-in customer sends a question whose text is markup or script rather than a real query. The prompt is persisted (DF9) and later rendered on the centralized dashboard used to review past queries and answers. Because the design states no output encoding for stored prompts or LLM responses on that review surface, the payload executes in the reviewer's privileged session and can read or act on every user's conversations shown there, rather than just the attacker's own chat window.",
           "blocking": true,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "matched": "Execution of unauthorized code"
         }
       ]
     },
@@ -1631,82 +1636,70 @@
       "id": "expert-011",
       "source": "expert",
       "expected": 20,
-      "found": 4,
+      "found": 7,
       "highExpected": 5,
       "highFound": 2,
       "severity": {
-        "higher": 2,
-        "same": 2,
+        "higher": 4,
+        "same": 3,
         "lower": 0
       },
-      "shown": 8,
-      "blocking": 5,
-      "tokensIn": 8608,
-      "tokensOut": 582,
+      "shown": 9,
+      "blocking": 6,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
-          "title": "Read local storage",
-          "reason": "No reported threat addresses local device access reading browser local storage directly."
+          "title": "Read or modify locally stored user input",
+          "reason": "No reported threat covers person-in-browser read/modify of stored input specifically."
         },
         {
           "title": "The distribution serving content from an origin that is unexpected or contains...",
-          "reason": "No reported threat covers IAM-privileged actor altering CloudFront origin configuration."
-        },
-        {
-          "title": "Trick our users into interacting with an illegitimate endpoint",
-          "reason": "No reported threat covers domain spoofing/phishing with similar domain name."
+          "reason": "No reported threat covers privileged IAM principal altering CloudFront origin."
         },
         {
           "title": "To the web tool being unresponsive to callers",
-          "reason": "No reported threat covers DDoS causing unavailability of CloudFront-served tool."
+          "reason": "No DDoS-against-CloudFront availability threat reported."
         },
         {
           "title": "Unnecessary and/or excessive costs",
-          "reason": "No reported threat covers excessive cost from resource-intensive requests to CloudFront."
+          "reason": "No cost-based DoS threat reported."
         },
         {
           "title": "Untrusted code running in a users browser",
-          "reason": "Both describe malicious npm/dependency code injected into CI/CD leading to untrusted code in browser."
+          "reason": "Supply-chain/dependency compromise injecting malicious code into CI/CD, same mechanism."
         },
         {
           "title": "To them finding and demonstrating an XSS vulnerability which they make public via...",
-          "reason": "No reported threat covers researcher finding/publicizing XSS via malicious UI input."
+          "reason": "No threat about researcher publicizing XSS vulnerability via social media."
         },
         {
           "title": "Merging malicious code that exfiltrates user-supplied input to an end-point that they...",
-          "reason": "Both describe malicious code merged/injected into build/pipeline exfiltrating user-supplied data."
+          "reason": "No reported threat about malicious PR merge into repo source."
         },
         {
           "title": "Take advantage of security vulnerability within a 3rd party package used by Threat...",
-          "reason": "No reported threat covers exploiting a vulnerability in a 3rd party package itself (distinct from supply-chain injection)."
+          "reason": "No threat about vulnerable 3rd party package itself (distinct from T1's CI compromise)."
         },
         {
           "title": "Discovery of the additional data by an adversary",
-          "reason": "No reported threat covers a forked deployment exposing additional embedded data to adversaries."
+          "reason": "No threat about forked deployment with added data exposed without auth."
         },
         {
           "title": "Can input a datatype not expected by the code",
-          "reason": "No reported threat covers unexpected datatype input via DOM causing DoS."
+          "reason": "No DOM-based unexpected datatype input threat reported."
         },
         {
           "title": "Allowing them to demonstrate a Cross-site Script (XSS) vulnerability",
-          "reason": "No reported threat covers disabling client-side validation regex via DevTools to demonstrate XSS."
-        },
-        {
-          "title": "The user being unable to use the tool, until they clear the local data (or use a...",
-          "reason": "No reported threat covers malformed JSON schema causing tool unusability until data cleared."
+          "reason": "No threat about disabling client-side validation regex via DevTools to demo XSS."
         },
         {
           "title": "Exfiltration the contents of local storage to and end-point controlled by the actor",
-          "reason": "No reported threat covers malicious BASE64 image exploiting browser render vuln to exfiltrate storage."
+          "reason": "Malicious JSON import causing exfiltration via embedded malicious content, same vector."
         },
         {
           "title": "The exfiltration of the contents of browser storage via XSS due to the extension...",
-          "reason": "No reported threat covers userscript extension bypassing import sanitisation via XSS."
-        },
-        {
-          "title": "The exfiltration of the contents of browser storage to an endpoint controlled by the actor",
-          "reason": "No reported threat covers malicious browser extension reading/exfiltrating local storage."
+          "reason": "No threat about benign extension bypassing import validation via XSS."
         }
       ],
       "threats": [
@@ -1767,7 +1760,7 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "matched": "Read or modify locally stored user input"
+          "matched": "The exfiltration of the contents of browser storage to an endpoint controlled by the actor"
         },
         {
           "n": 6,
@@ -1778,7 +1771,8 @@
           "scenario": "Application mode and state are driven from the URL in the client, and workspaces live in local storage with no confirmation step described. An attacker sends a colleague a link to the normal, trusted tool URL carrying parameters (or a linked/imported model) that overwrites or injects workspaces. The victim then threat models against attacker-planted assumptions, mitigations marked 'implemented' or deleted threats, and ships a design believing risks were handled.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "matched": "The user being unable to use the tool, until they clear the local data (or use a..."
         },
         {
           "n": 7,
@@ -1793,14 +1787,27 @@
         },
         {
           "n": 8,
-          "stride": "Repudiation",
-          "severity": "Low",
-          "title": "No record of who changed threats or flipped a mitigation to 'implemented'",
-          "plain": "The tool keeps no author or history, so someone can quietly change or remove a threat and nobody can tell who did it.",
-          "scenario": "All model content lives only in browser storage and is exchanged as JSON files with no identity, author or change history. A team member (or anyone who hands over a crafted file) can delete a threat, downgrade a priority, or mark a planned mitigation as implemented, then deny having done it; the insights dashboard shows a clean model and reviewers have no way to see which change came from whom or when. Security sign-off rests on a document whose history cannot be reconstructed from the tool.",
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Threat models sit unencrypted on the device, readable by anyone who later uses that browser profile",
+          "plain": "Threat models are saved in plain form inside the browser, so whoever uses or recovers that machine can read them.",
+          "scenario": "All workspaces, system descriptions, diagrams and unmitigated weaknesses are kept only in browser local storage with no authentication and no encryption. Someone who later uses the same shared workstation or kiosk, recovers a lost or resold laptop, or reads the browser profile from a backup or a malicious extension opens the tool and sees every stored threat model, including weaknesses whose mitigations are still only 'planned' and any customer or staff names typed into assumptions.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "matched": "Read local storage"
+        },
+        {
+          "n": 9,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Deployments are reachable by anyone because no option includes authentication by default",
+          "plain": "Self-hosted copies of the tool are open to anyone who finds the web address, with no login in front of them.",
+          "scenario": "An organisation deploys the CDK app and gets a public CloudFront URL with no access control on the assets. Anyone on the internet who discovers or guesses the distribution URL can use the internally branded instance, and because it is indistinguishable from the team's official deployment an attacker can point colleagues at a URL they control-adjacent copy of, or simply confirm that the organisation is running the tool. The WebACL restricts requests but is not an authentication control.",
           "blocking": false,
           "state": "accepted",
-          "origin": "agent"
+          "origin": "agent",
+          "matched": "Trick our users into interacting with an illegitimate endpoint"
         }
       ]
     },
@@ -1816,22 +1823,22 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 8,
-      "blocking": 7,
-      "tokensIn": 9025,
-      "tokensOut": 570,
+      "shown": 9,
+      "blocking": 8,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [
         {
           "title": "Interception of valid API requests",
-          "reason": "No reported threat covers phishing/lookalike domain interception of API requests."
+          "reason": "No reported threat addresses domain spoofing/fake endpoint interception of API traffic."
         },
         {
           "title": "Access sensitive data",
-          "reason": "No reported threat addresses direct unauthorized access/compromise of DynamoDB table itself."
+          "reason": "No reported threat covers direct DynamoDB table access disclosure outside the API."
         },
         {
           "title": "Read or modify that data",
-          "reason": "No reported threat covers in-transit interception/tampering of data to S3."
+          "reason": "No reported threat covers in-transit interception/tampering between user and S3."
         },
         {
           "title": "Find sensitive data captured within the logs",
@@ -1839,11 +1846,11 @@
         },
         {
           "title": "Delete the data",
-          "reason": "No reported threat covers IAM principal modifying access to delete DynamoDB data (availability)."
+          "reason": "No reported threat covers IAM principal modifying DynamoDB access permissions to delete data."
         },
         {
           "title": "Cause data in the Amazon S3 bucket to be deleted",
-          "reason": "No reported threat covers IAM principal modifying S3 access causing deletion of documents."
+          "reason": "No reported threat covers IAM principal modifying S3 access permissions to delete data."
         }
       ],
       "threats": [
@@ -1929,11 +1936,22 @@
         },
         {
           "n": 8,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Pre-signed document URL with no stated lifetime leaks registration PDFs to people with no account",
+          "plain": "The download link for a vehicle's registration PDF works for anyone who gets the link, with no stated expiry, so cached or forwarded links expose documents.",
+          "scenario": "DescribeVehicle hands the browser a pre-signed S3 URL for the registration PDF with no lifetime, scope or single-use binding stated. The string is a bearer credential that survives in browser history, shared-proxy and CDN caches, referrer headers, chat messages and support tickets. Anyone who later obtains it - with no Cognito account at all - downloads the registration document containing the registration number and holder details, long after the fleet manager's session has ended.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 9,
           "stride": "Repudiation",
           "severity": "Medium",
-          "title": "Deregistration destroys the record and PDF with no actor record, versioning or recovery path",
-          "plain": "Deregistering a vehicle erases its details and deletes its registration PDF with no log of who did it and no way to get the document back.",
-          "scenario": "A signed-in fleet manager (or a compromised account) calls Deregister vehicle on one or many vehicle_ids. The DynamoDB fields are deleted in place, vehicle_registered is flipped to false and the S3 PDF is deleted outright. The design records no actor, timestamp, prior value, soft delete or object versioning, and the control plane is explicitly out of scope. Afterwards the operator cannot show who wiped a registration, the user can deny it, repeated abuse goes unnoticed, and the registration evidence cannot be restored.",
+          "title": "Registration and deregistration leave no record of which identity changed or destroyed the record",
+          "plain": "Nothing records who registered or deregistered a vehicle or deleted its document, so abuse or mistakes cannot be traced or undone.",
+          "scenario": "DeregisterVehicle deletes vehicle_type and vehicle_registration_number and deletes the PDF from S3, and RegisterVehicle overwrites the same fields in place. The design states no actor, timestamp, prior value, versioning or soft delete, and explicitly puts the administrative plane out of scope. A user who mass-deregisters vehicles or plants a forged registration number can deny it, and the operator cannot tell which Cognito identity acted or restore what was there, so abuse goes unseen.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent",

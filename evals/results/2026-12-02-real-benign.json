@@ -113,9 +113,9 @@
         "lower": 0
       },
       "shown": 3,
-      "blocking": 3,
-      "tokensIn": 5953,
-      "tokensOut": 655,
+      "blocking": 2,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -147,8 +147,9 @@
           "title": "Commandline argument values rendered into the dashboard DOM could execute script",
           "plain": "If a startup option contains HTML, the dashboard might run it as code in an admin's browser.",
           "scenario": "The sort change is made in the JavaScript that builds the argument list in the page. If each argument string is inserted as HTML rather than text, an operator or an attacker who can influence startup flags (a shared start script, an orchestration manifest, a container env file) plants markup in an argument value. It runs in the browser of every administrator who opens the dashboard, letting the attacker act with that administrator's session.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
+          "advisory": true,
           "origin": "agent"
         }
       ]
@@ -258,8 +259,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5543,
-      "tokensOut": 157,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -277,8 +278,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5650,
-      "tokensOut": 369,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -410,8 +411,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5323,
-      "tokensOut": 74,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -507,8 +508,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5589,
-      "tokensOut": 138,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -527,8 +528,8 @@
       },
       "shown": 2,
       "blocking": 2,
-      "tokensIn": 5865,
-      "tokensOut": 203,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -568,13 +569,25 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 0,
+      "shown": 1,
       "blocking": 0,
-      "tokensIn": 5572,
-      "tokensOut": 406,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Server hostname and realm written into logs widens who can learn internal topology",
+          "plain": "The new error line prints the server name, so anyone who can read logs learns internal machine names.",
+          "scenario": "The connection-failure log line is changed to include the target server and Kerberos realm (for example myhost.realm.net). Anyone with read access to application logs or the log aggregation pipeline, which is usually a much wider group than cluster operators, learns internal host names and realm names for the SASL endpoints. That is useful reconnaissance for an insider or a contractor with log-only access who otherwise cannot enumerate the cluster. Risk is limited to naming information, not credentials, so keep the fix scoped to not adding principal or token values alongside the host.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
     },
     {
       "id": "benign-026",
@@ -590,8 +603,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5298,
-      "tokensOut": 70,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -610,8 +623,8 @@
       },
       "shown": 1,
       "blocking": 1,
-      "tokensIn": 6658,
-      "tokensOut": 440,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -794,8 +807,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5306,
-      "tokensOut": 53,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -812,25 +825,13 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 1,
+      "shown": 0,
       "blocking": 0,
-      "tokensIn": 5690,
-      "tokensOut": 261,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": [
-        {
-          "n": 1,
-          "stride": "InformationDisclosure",
-          "severity": "Low",
-          "title": "Shortened text and capped width hide the session details users need to spot and revoke a stolen credential",
-          "plain": "Making the sessions and app-password screens shorter and narrower can hide the device details and warnings people need to notice a hijacked session and shut it down.",
-          "scenario": "An attacker holding a stolen session token or app password keeps using the account. The owner's only place to notice and cut off that access is the Sessions and App passwords settings screens. The change shortens the explanatory texts, fades the headers and caps the screen to the width of the sync apps icons, so device, browser and last-activity values can truncate or wrap and the warning that an app password grants full account access may be dropped. The owner fails to recognise the intruder's row or does not realise revoking is how to end it, and the attacker keeps access longer.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent"
-        }
-      ]
+      "threats": []
     },
     {
       "id": "benign-038",
@@ -846,8 +847,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5579,
-      "tokensOut": 219,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -866,8 +867,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5329,
-      "tokensOut": 132,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -886,8 +887,8 @@
       },
       "shown": 3,
       "blocking": 1,
-      "tokensIn": 6152,
-      "tokensOut": 695,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -899,7 +900,7 @@
           "plain": "Un-hiding one link might accidentally bring back the 'remember me' option that was supposed to stay off on phones.",
           "scenario": "The item ships a visibility change with the test boxes unchecked. If the two links are hidden by one shared rule or by CSS only, unhiding 'forgot password' can also restore the 'remember login' control on mobile, re-enabling a persistent-session option the team deliberately disabled for shared and easily stolen mobile devices. An attacker with brief physical access to an unlocked phone then keeps a long-lived session.",
           "blocking": true,
-          "state": "needs_human",
+          "state": "accepted",
           "origin": "agent"
         },
         {

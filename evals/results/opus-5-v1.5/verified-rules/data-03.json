@@ -1,0 +1,10 @@
+{
+  "caseId": "data-03",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show broad consumer access to card BIN, last four, customer id; concrete over-exposure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared topic with no producer controls; forged payment events corrupt downstream ledgers — distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding of the named shared payment topic stalls payment consumers; specific to this design.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct harm: card data proliferating into consumer stores/logs reachable via secondary systems.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No producer identity in event schema prevents attributing forged payment records; separate fix from T2.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

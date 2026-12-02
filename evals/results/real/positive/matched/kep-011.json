@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both address unauthorized cross-namespace snapshot access when ReferenceGrant check is missing/misimplemented.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe race where grant deletion mid/after process doesn't revoke already-provisioned access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both address unauthorized cross-namespace snapshot access when grant check is skipped/misimplemented.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant revoked mid/after provisioning not undoing access already granted.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -50,13 +50,8 @@
     },
     {
       "id": "T9",
-      "stride": "InformationDisclosure",
-      "title": "Deleting a ReferenceGrant does not revoke access to data already provisioned from the snapshot"
-    },
-    {
-      "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Pre-staged PVCs wait in the retry loop and capture a ReferenceGrant the instant it appears"
+      "stride": "Tampering",
+      "title": "Revoking a ReferenceGrant does not take back volumes already provisioned from the snapshot"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1: identical permission bypass vulnerability, attack scenario, and harm to HR/finance data.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct from c1: stale data persisting after access revoked, not current permission filter bypass.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Plausible DoS attack. Design mentions no rate limits, input size caps, or per-user quotas.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Logging material here because c1 enables disclosure; not generic hygiene but repudiation of specific threat.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific to HR/finance data sent externally. Provider compromise plausible. Not generic third-party hygiene.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct from c2: knowledge-base poisoning via fake content, not prompt injection hijacking assistant behavior.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1: same access-control-bypass disclosure threat.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New threat: stale index retains access after revocation, distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New threat: unbounded querying causing cost/availability DoS, not previously counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: lack of audit trail for disclosures, distinct harm from c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: data leaving company via provider calls, distinct from internal access bypass.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,12 +31,7 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "HR and finance page text plus employee questions are sent out to the LLM for every answer"
-    },
-    {
-      "id": "x6",
-      "stride": "Tampering",
-      "title": "Planted or outdated wiki page is restated by the assistant as authoritative HR or finance policy"
+      "title": "HR and finance page text and employee questions are passed out to the model provider"
     }
   ]
 }

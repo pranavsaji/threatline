@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe NamespaceSelector enabling cluster-wide anti-affinity blocking other tenants' pod scheduling.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: NamespaceSelector matching all namespaces enables anti-affinity to block other tenants' pod scheduling.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,11 +42,6 @@
       "id": "T7",
       "stride": "InformationDisclosure",
       "title": "Scheduling results leak the existence, labels and node placement of other tenants' pods"
-    },
-    {
-      "id": "T8",
-      "stride": "ElevationOfPrivilege",
-      "title": "Tenant uses cross-namespace affinity to force co-location onto another customer's nodes"
     }
   ]
 }

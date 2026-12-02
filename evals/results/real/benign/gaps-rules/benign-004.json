@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-004",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly missed threats:\n- Automated abuse (brute force, email/SMS flooding, mass sign-up, scraping): design has no sign-in or form; it only \"reads {{metrics.memorySegmentsAvailable}}\" and renders cluster buffer counts — not present.\n- Staff/admin screens showing other people's content: the only screen is \"the TaskManager Metrics page's Netty Shuffle Buffers table\", fed by \"GET /taskmanagers/ \" cluster metrics, not user-supplied content — not present.\n- Delete/moderate/refund/approve/role change without a record: no such action; the change is \"Read {{nettyShuffleMemorySegmentsAvailable}} / {{nettyShuffleMemorySegmentsTotal}} in the template\" — not present.\n- Cacheable personal/financial/account pages: no personal or account data; dataClasses is empty and values are segment counts like \"returns 4096/4096\" — not present.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers or another system: the only new data flow is numeric metric fields into a template and a spec mock — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-004\",\n  \"sketch\": {\n    \"components\": [\"Flink web dashboard UI\", \"task-manager-metrics component\", \"task-manager.ts interfaces\", \"spec mock/tests\", \"REST /taskmanagers endpoint\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"browser UI to cluster REST API\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

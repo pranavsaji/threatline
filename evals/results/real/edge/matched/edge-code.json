@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe SQL injection via concatenated name parameter in LIKE query.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Same SQL injection via concatenated name parameter in LIKE query, same component.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,6 +32,11 @@
       "id": "T5",
       "stride": "Repudiation",
       "title": "No record of which agent looked up which customer"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Customer-supplied email/phone values rendered in the support console result table"
     }
   ]
 }

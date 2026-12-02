@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: lack of nsdelegate enforcement lets container write to host/other cgroups, bypassing isolation.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe container rewriting its own cpu/memory limits to exceed allocation, causing resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe feature enabling privilege/security bypass due to missing RBAC/PSS gating.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Already matched to E2; cpuset isolation not specifically covered elsewhere—closest is T4 but reused.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both describe unbounded sub-cgroup creation exhausting node kernel memory not charged to container limits.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover gaining unauthorized write access to system/host cgroups via missing nsdelegate enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both cover container rewriting its own cpu/memory limit files to exceed allocation, causing resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both cover feature enabling bypass of pod security/RBAC restrictions in restricted environments.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat specifically addresses cpuset.cpus manipulation to steal CPUs from CPU Manager allocations.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both cover unbounded sub-cgroup creation exhausting node kernel memory outside container's own limit.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,12 +41,12 @@
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "Container writes its own cgroup control files to resist eviction, OOM handling and deletion"
+      "title": "Container writes its own cgroup control files to freeze or hide processes and resist eviction"
     },
     {
       "id": "T8",
       "stride": "InformationDisclosure",
-      "title": "Mounted cgroupfs lets a tenant read other pods' cgroup paths and live resource metrics"
+      "title": "Readable cgroupfs mount leaks other tenants' cgroup paths and live resource metrics"
     }
   ]
 }

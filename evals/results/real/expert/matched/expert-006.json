@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen admin token/credential spoofing Karmada admin identity to control plane.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Rogue agent/cluster spoofs Karmada identity to gain unauthorized cluster/secret access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components/images during build or runtime via unvetted registry.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses in-transit tampering of control-to-cluster communication.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Lack of audit/logging for admin join/unjoin actions enabling repudiation.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers eavesdropping/snooping on control-worker communication channel.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Resource exhaustion/flooding causing control plane or cluster unavailability.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Co-located credential/etcd access exposing control plane secrets to worker cluster compromise.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Create-cluster/API access permission escalated to full cluster-admin control.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen credentials/token let attacker spoof Karmada Admin and control API server.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Rogue agent/cluster spoofs Karmada API server via registration, gaining unauthorized access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components via unvetted image supply chain during build/install/runtime.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses in-transit tampering of control-plane-to-worker communication.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Actions by admin/user not attributable to individual, enabling undetected misuse.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers eavesdropping/snooping on control plane-worker communication.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Resource exhaustion by user/misbehaving cluster causing DoS on control plane/worker interaction.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromised worker cluster/credentials used to access etcd and control plane secrets.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Access to API server/create permissions used to elevate to cluster-admin-level control.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,12 +51,12 @@
     {
       "id": "T9",
       "stride": "Repudiation",
-      "title": "Cluster join/unjoin and manual Cluster deletion leave no attributable record"
+      "title": "Cluster join, unjoin and manifest propagation cannot be attributed to a person"
     },
     {
       "id": "T10",
       "stride": "ElevationOfPrivilege",
-      "title": "Writing into the karmada-es execution namespace propagates manifests, bypassing scheduler and webhook"
+      "title": "Write access to the karmada-es execution namespace propagates workloads bypassing the scheduler and webhook"
     }
   ]
 }

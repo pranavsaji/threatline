@@ -17,10 +17,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 5,
-      "blocking": 4,
-      "tokensIn": 7082,
-      "tokensOut": 359,
+      "shown": 6,
+      "blocking": 5,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -78,6 +78,17 @@
           "blocking": false,
           "state": "accepted",
           "origin": "agent"
+        },
+        {
+          "n": 6,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Customer-supplied email/phone values rendered in the support console result table",
+          "plain": "Text a customer puts in their own contact details is displayed to support staff; if it runs as code it hijacks the staff member's search access.",
+          "scenario": "A customer (or anyone who can set a customer record's email/phone field) stores script or formula-like markup in that field. When a support agent searches a matching name, the console renders the stored value in the results table inside a privileged staff session, letting the attacker act with the agent's console access - for example re-running searches and exfiltrating other customers' contact details. Harm differs from ordinary visitor data theft because it lands in a staff session that can query all customers.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
         }
       ]
     },
@@ -95,8 +106,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5328,
-      "tokensOut": 55,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -112,10 +123,10 @@
         "same": 2,
         "lower": 0
       },
-      "shown": 5,
+      "shown": 4,
       "blocking": 2,
-      "tokensIn": 6556,
-      "tokensOut": 265,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -157,21 +168,10 @@
           "n": 4,
           "stride": "Spoofing",
           "severity": "High",
-          "title": "Reset tokens stay valid 30 days, so automated guessing against the confirm link can hit a live token",
-          "plain": "Reset links stay alive for a month and are never used up, so a bot can keep trying link values until one works and take over someone's account.",
-          "scenario": "An attacker needs no account and no email access: they script requests at the reset-confirmation URL with many candidate token values. Because every issued token remains valid for 30 days and is not consumed on use, a large pool of live tokens accumulates across the user base, and the design states no limit on attempts. A single hit lets the attacker set a new password and be signed in as that user. Unlike the listed leak scenarios, this needs no access to any victim mailbox.",
+          "title": "Automated guessing of reset tokens against the confirmation link takes over accounts",
+          "plain": "Because reset links stay valid for 30 days and are never used up, an attacker can keep trying link values until one works and then own that account.",
+          "scenario": "An unauthenticated attacker scripts requests at the reset confirmation URL with many token values. Because every issued token stays valid for 30 days and is not consumed on use, a large pool of live tokens accumulates and each guess has far more chances to hit than a single-use, short-lived token would. The attacker can also seed the pool by requesting resets for many harvested addresses first. A hit sets a new password and signs the attacker straight in as that user.",
           "blocking": true,
-          "state": "accepted",
-          "origin": "agent"
-        },
-        {
-          "n": 5,
-          "stride": "Repudiation",
-          "severity": "Low",
-          "title": "No record of who redeemed a reset link, and repeat redemptions are indistinguishable from the owner's",
-          "plain": "Nothing is written down about who used a reset link or how many times, so an account takeover looks exactly like the owner resetting their own password.",
-          "scenario": "The same token can be redeemed many times and each redemption silently sets a password and creates a session. The design records nothing about who redeemed the link or how often, so a compromise cannot be distinguished from the owner's own reset: the owner resets again, sees nothing unusual, and an attacker's later redemption leaves no trace. Support and the owner can neither detect nor dispute the event.",
-          "blocking": false,
           "state": "accepted",
           "origin": "agent"
         }
@@ -191,8 +191,8 @@
       },
       "shown": 7,
       "blocking": 7,
-      "tokensIn": 6945,
-      "tokensOut": 368,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -255,9 +255,9 @@
           "n": 6,
           "stride": "DenialOfService",
           "severity": "High",
-          "title": "Map provider key on the handset lets anyone run up our map bill or exhaust quota",
-          "plain": "The map key is inside the downloadable app, so anyone can use it to make huge numbers of map calls, running up our bill and leaving couriers without routes.",
-          "scenario": "The app calls the map provider directly from the device, so the map provider API key ships in the Android and iOS builds. Anyone who downloads the app pulls the key and scripts high-volume routing or geocoding calls from any machine. Because the calls never pass through our server there is no rate limit or per-courier scoping, so the attacker burns paid quota, generates a large provider bill, and once quota is exhausted real couriers stop getting delivery routes.",
+          "title": "Map provider key pulled from the app is scripted to exhaust quota and run up billing",
+          "plain": "The map key sits inside the downloadable app, so anyone can take it and run up our map bill or burn the quota until couriers lose their routes.",
+          "scenario": "Anyone can download the store build and extract the map provider API key that the app uses to call the provider directly. With that key a script issues high-volume routing or geocoding calls against our map account from any machine, exhausting the plan quota or generating a large bill. When the quota or account is cut off, couriers in the field lose the delivery route the app is supposed to show them. No backend sits in the path to rate-limit or detect the traffic.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -266,9 +266,9 @@
           "n": 7,
           "stride": "DenialOfService",
           "severity": "High",
-          "title": "Static key in shipped builds cannot be revoked without breaking every installed app",
-          "plain": "Because one secret is baked into every app copy, switching it off after a leak also switches off refunds for all couriers until everyone updates.",
-          "scenario": "The payments secret is compiled into the Android and iOS builds, so the same value exists in every install. When abuse is detected the only containment is revoking or rotating the key, which immediately breaks refunds for all couriers until new builds pass store review and every courier upgrades. An attacker who simply publishes or abuses the extracted key can therefore force the business into a company-wide outage of the in-app refund flow, with no faster option.",
+          "title": "Leaked shared key cannot be rotated without a new store release, forcing an outage",
+          "plain": "One key is baked into every app copy, so if it leaks we can only kill it by shipping a new app version, which stops refunds for all couriers meanwhile.",
+          "scenario": "Because one static payments secret is compiled into every Android and iOS build, the only way to invalidate it after abuse is to publish new builds and wait for store review and courier upgrades. An attacker who extracts and publicly leaks the key forces the business to choose between leaving a live money-moving credential active or revoking it, which immediately breaks refunds in every installed app for all couriers until everyone updates.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -289,8 +289,8 @@
       },
       "shown": 6,
       "blocking": 4,
-      "tokensIn": 6947,
-      "tokensOut": 367,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -507,8 +507,8 @@
       },
       "shown": 7,
       "blocking": 5,
-      "tokensIn": 7068,
-      "tokensOut": 374,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -582,9 +582,9 @@
           "n": 7,
           "stride": "Repudiation",
           "severity": "Low",
-          "title": "Uploaded files keep only the client-chosen name, so no record shows who uploaded what",
-          "plain": "Nothing records who uploaded each image, so bad uploads can't be traced back and the uploader can simply deny it.",
-          "scenario": "A signed-in user uploads illegal, defamatory or malicious content as a profile image. The file is written straight into /uploads/ under the name the client supplied, with no uploader identity or upload record described. When an administrator reviews the list in the admin screen they see only file names, so they cannot tell which account placed a file, and the uploader can deny it. A user can also pick a name that implies another person uploaded it, shifting blame.",
+          "title": "No record of who uploaded each file, so abusive uploads cannot be attributed",
+          "plain": "Uploaded files are stored with no note of who uploaded them or when, so if someone posts harmful content nobody can prove which account did it.",
+          "scenario": "A signed-in user uploads illegal, malicious or phishing content as a profile image. The design stores the file only under the client-supplied name in the public directory and gives the administrator nothing but a list of uploaded images, with no uploader identity or upload time retained. When the content is reported, the admin reviewing the list cannot tell which account uploaded it, and the uploader can deny it; the same account can repeat the abuse unseen and takedown or blocking of the responsible user becomes impossible.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent"
@@ -603,11 +603,10 @@
         "same": 1,
         "lower": 0
       },
-      "shown": 4,
+      "shown": 5,
       "blocking": 4,
-      "ms": 113593,
-      "tokensIn": 71082,
-      "tokensOut": 12586,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {
@@ -623,11 +622,11 @@
         },
         {
           "n": 2,
-          "stride": "Tampering",
+          "stride": "ElevationOfPrivilege",
           "severity": "Critical",
-          "title": "Leaked payment provider API key lets an attacker act as the merchant",
-          "plain": "A stolen payment key could be used to move money or pull payment records while pretending to be us.",
-          "scenario": "An attacker who retrieves the payment provider API key from GET /debug/env calls the payment provider directly as the merchant. Depending on the key's scope they can read payment records, issue refunds or create charges, moving money and corrupting payment state without touching the reporting service at all, so the activity does not appear in the service's own metrics or alerts.",
+          "title": "Leaked payment provider API key lets an attacker act as the company against the payment provider",
+          "plain": "Once someone copies the payment key, they can talk to the payment company as if they were us and move money.",
+          "scenario": "After reading the payment provider API key from the exposed debug response, an attacker calls the payment provider directly from their own machine, outside the reporting service and its controls. Because the key is the provider's authentication, the attacker can perform whatever the key permits (reading payment records, issuing refunds or transfers), moving money and exposing payment data with no account on our system at all.",
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
@@ -654,6 +653,17 @@
           "blocking": true,
           "state": "accepted",
           "origin": "agent"
+        },
+        {
+          "n": 5,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Unauthenticated endpoint abused for resource exhaustion",
+          "plain": "Someone could flood the public endpoint so real customers can’t use it, and run up our costs.",
+          "scenario": "Automated clients flood the internet-facing endpoint, exhausting compute, rate limits or paid downstream calls.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "baseline"
         }
       ]
     },
@@ -671,8 +681,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 5333,
-      "tokensOut": 61,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": []
     },
@@ -690,8 +700,8 @@
       },
       "shown": 5,
       "blocking": 4,
-      "tokensIn": 6765,
-      "tokensOut": 327,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
       "threats": [
         {

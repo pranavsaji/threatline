@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is only a footer copyright year text change; no public endpoint or auth surface created or altered.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is only a footer copyright year text change; no public endpoint or auth surface created.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]
