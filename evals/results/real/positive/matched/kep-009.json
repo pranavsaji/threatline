@@ -3,25 +3,25 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe costly CEL expressions exhausting apiserver CPU/memory on every write.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe untrusted CEL expressions escaping sandbox to execute code in apiserver.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe expensive CEL expressions causing CPU/memory exhaustion on apiserver.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe lack of sandbox hardening letting expression execution compromise apiserver process.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Personal data exposed to unauthorised users"
+    },
+    {
+      "id": "T2",
       "stride": "ElevationOfPrivilege",
       "title": "CRD authors gain expression execution inside the kube-apiserver process"
     },
     {
-      "id": "T2",
+      "id": "T3",
       "stride": "DenialOfService",
       "title": "Expensive CEL rules run inside the apiserver on every write and can stall the control plane"
-    },
-    {
-      "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Rule failure messages echo object contents, leaking personal data to the caller"
     },
     {
       "id": "T4",

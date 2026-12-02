@@ -17,15 +17,16 @@ import { matchItems, MATCH_VERSION, parseMatch, type MatchItem, type MatchVerdic
  * - `heldout`: more harmless tickets from other projects, collected after the false-block fixes and run once with the
  *   final code, so the false-block figure is not measured only on the tickets the fixes were made from.
  * - `heldout2`: a second such set, collected after the "no security impact" check was built from `heldout`'s results.
+ * - `heldout3`: a third, collected after severity calibration was built from the model marks of the sets above.
  * - `edge`: synthetic robustness checks, labelled as such (other languages, tables, code, a 23,000-character page,
  *   an instruction to the AI, Confluence markup, one-line and vague stories). A case with answers must find them; one
  *   without must not block.
  * Real inputs are verbatim; each case keeps its source URL and licence.
  */
-export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2'];
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3'];
 /** Sets whose cases expect nothing: graded on whether the change was blocked. */
-const isBenignSet = (s: RealSet) => s === 'benign' || s === 'heldout' || s === 'heldout2';
+const isBenignSet = (s: RealSet) => s === 'benign' || s.startsWith('heldout');
 
 export interface RealExpected {
   quote: string;

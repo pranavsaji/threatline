@@ -251,7 +251,18 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   for (const t of applied.changed) {
     // dismissReason and advisory are always written, so a gap-check candidate the verifier kept loses its `unconfirmed`
     // reason, and a cleared advisory mark is removed.
-    const u = await deps.reviews.updateThreat(t.id, { state: t.state, verification: t.verification, coveredBy: t.coveredBy, dismissReason: t.dismissReason, advisory: t.advisory });
+    const u = await deps.reviews.updateThreat(t.id, {
+      state: t.state,
+      verification: t.verification,
+      coveredBy: t.coveredBy,
+      dismissReason: t.dismissReason,
+      advisory: t.advisory,
+      // Severity calibration (core/verify.ts `calibrate`): lowered by the verifier, or set back.
+      severity: t.severity,
+      likelihood: t.likelihood,
+      impact: t.impact,
+      calibration: t.calibration,
+    });
     if (!u.ok) return u;
   }
   // Requirements follow: an untouched row of a dropped threat goes; a threat that is active again gets its row.
@@ -262,6 +273,11 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
     if ((t.state === 'dismissed' || t.state === 'covered' || t.advisory) && row && row.status === 'Open' && !row.subtaskKey && !row.evidence) {
       const d = await deps.requirements.remove(row.id);
       if (!d.ok) return d;
+    }
+    // A calibrated threat's open requirement takes its new severity, so the gate counts what the threat now is.
+    if (row && row.status === 'Open' && row.severity !== t.severity && (t.state === 'accepted' || t.state === 'needs_human')) {
+      const u = await deps.requirements.upsert({ ...row, severity: t.severity });
+      if (!u.ok) return u;
     }
     if ((t.state === 'accepted' || t.state === 'needs_human') && !t.advisory && !row) {
       const fresh = requirementsFor([t], { issueId: review.issueId, issueKey: review.issueKey })[0];

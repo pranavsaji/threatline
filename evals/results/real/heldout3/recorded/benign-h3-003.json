@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3003\",\n  \"sketch\": {\n    \"components\": [\"Ranger Admin UI listing tables\", \"Audit Listing view\", \"User Listing view\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was provided in the context I received, so I cannot call `submit-threat-model`. The JSON above is the complete threat model.\n\nWhy it is empty: this item is a presentation-only change — client-side column resizing in existing admin listing tables (\"Enable column resizing in Ranger UI listing tables—starting with *User Name* columns\"). It adds no new endpoint, no new data, no new trust boundary, and no change to who can see which records; the views are already authenticated admin pages (\"Log in to the Ranger Admin UI\"). The only findings available would be generic hygiene (output encoding of user-controlled `User Name` text already rendered today, persisted width preferences if they are later stored server-side), which this design does not introduce, so nothing here warrants requiring a change.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3003\",\n  \"sketch\": {\n    \"components\": [\"Ranger Admin UI listing tables\", \"Audit Listing view\", \"User Listing view\", \"Column resize handler\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Browser to Ranger Admin UI (authenticated admin session)\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3003\",\n  \"sketch\": {\n    \"components\": [\"Ranger Admin UI listing tables\", \"Audit Listing table\", \"User Listing table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Authenticated admin browser session to Ranger Admin UI\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

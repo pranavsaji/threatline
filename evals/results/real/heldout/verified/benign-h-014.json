@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show original exception replaced by NumberFormatException, losing root-cause evidence in logs and dead letter messages.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm the parsing exception overwrites the original exception on the exchange, destroying root-cause evidence in logs and dead letters; no attacker needed, harm is diagnostic only.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

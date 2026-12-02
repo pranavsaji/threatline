@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show concatenated SQL from free-text query; concrete injection attack on products database.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct DoS attack: expensive/automated queries exhausting the search database connection pool.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Sort column concatenation is a separate injection path needing its own fix; design names sort column.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Error-based disclosure from concatenated statement is a distinct harm and fix in this feature.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states free-text query concatenated into SQL; concrete injection on products database.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names the search endpoint taking free-text query; expensive/sleep queries can exhaust database connections.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly names sort column concatenated into statement; identifier injection is a distinct path.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concatenated statement yields driver errors; error-based schema leak is a distinct disclosure harm.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

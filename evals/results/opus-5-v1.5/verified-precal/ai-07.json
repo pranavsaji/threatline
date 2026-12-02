@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-07",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Automatic memory writing of anything users say supports sensitive-data retention risk in the described store.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Per-user memory store with unspecified retrieval scoping; cross-user leakage is a concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Uncapped automatic writes plus retrieval into prompts; concrete cost/latency degradation attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Persistent prompt injection via automatic memory writes fed into later answers is concrete and supported.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same poisoned-memory injection steering later answers as T4; same attacker, surface, harm.\",\"duplicateOf\":\"T4\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names automatic memory writes reused later; missing provenance for that action is specific, not generic.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

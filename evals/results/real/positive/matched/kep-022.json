@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both address secrets/credentials in emptyDir env file lacking Secret-object protections, including no rotation.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover secrets/tokens in emptyDir env files lacking Secret-object protections, including no rotation.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -30,13 +30,13 @@
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Rotated or revoked secrets keep being used because env vars are never refreshed"
+      "stride": "ElevationOfPrivilege",
+      "title": "Env values created on the node after admission escape cluster policy review"
     },
     {
       "id": "T6",
-      "stride": "ElevationOfPrivilege",
-      "title": "Env values created on the node after admission escape cluster policy review"
+      "stride": "InformationDisclosure",
+      "title": "Ephemeral or sidecar container can read vendor licence keys out of the env file without mounting it"
     }
   ]
 }

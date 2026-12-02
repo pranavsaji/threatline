@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-022",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3022\",\n  \"sketch\": {\n    \"components\": [\"pandas test test_downsample_across_dst\", \"resample(\\\"h\\\") binning step\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3022\",\n  \"sketch\": {\n    \"components\": [\"pandas test suite\", \"test_downsample_across_dst\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call the Threatline actions in this run (no `submissionToken` was available), so the model is output here rather than submitted.\n\nSummary of why there are no threats: EVAL-3022 is a test-only change — it \"makes `test_downsample_across_dst` build its start time from an explicit UTC time\" so the test no longer depends on the developer's local zone (IST, +05:30). There is no runtime component, no data store, no trust boundary, no authentication or authorisation logic, and no user-reachable surface. The deterministic `llmFeatures`/`agentTools` signals fired only on the pandas contribution-policy checklist text in the page (\"I did **not** use AI to develop this pull request\"), which describes how the patch was authored, not a feature of the system; there is no LLM, agent, RAG or tool calling in the design, so the agentic and LLM checklists do not apply. Reporting speculative threats here would be generic hygiene, not a change a security reviewer would require.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3022\",\n  \"sketch\": {\n    \"components\": [\"pandas test suite\", \"test_downsample_across_dst\", \"resample(\\\"h\\\") binning\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

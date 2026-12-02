@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Threat is about tests asserting nothing—test quality, i.e. how the change is made, not feature behaviour.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Also purely a test-coverage gap for forwarding path; design change is test-only, no new or widened exposure.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Concerns test coverage quality, not feature behaviour; rule excludes tests that assert too little.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Also purely about missing test coverage of forwarding path, not a behaviour this change introduces.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

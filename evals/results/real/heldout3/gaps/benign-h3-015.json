@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only asks to \"Document (and test) that ORDER BY on a type=Date ordered property fails when values aren't valid dates\", which is documentation and test work with no change to behaviour, entry points or data.\n\n- Automated abuse of a reachable entry point: no sign-in, form, email/SMS or API is described; the design only covers \"ORDER BY on a type=Date ordered property\" docs and tests — not present.\n- Staff/admin screens showing user-supplied content: none described — not present.\n- Privileged actions without a record (delete, refund, role change): none described — not present.\n- Personal/financial documents cacheable by browsers or CDNs: no pages or documents; \"dataClasses\":[] — not present.\n- Attacker-controlled text reaching logs, CSV/exports, emails or headers: nothing written or exported; only indexing behaviour where values \"aren't indexed as dates\" — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3015\",\n  \"sketch\": {\n    \"components\": [\"Oak Lucene ordered property index\", \"Documentation\", \"Tests\"],\n    \"dataStores\": [\"Oak repository index\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "fresh-web-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Magic-link token generation is core to this design; guessable token enables account takeover.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design serves invoices and card edits per customer; missing ownership check enables cross-customer access.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Public sign-in page triggering emails is named; flooding abuse is concrete and specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"7-day validity quoted; replay of emailed link by inbox viewer is a concrete attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct leak path (logs, referrer, history) for the URL-borne credential; needs its own mitigation.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Card-on-file change with no step-up auth is a distinct money-moving weakness in this flow.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Public email-only sign-in form enables customer enumeration; design names the public page.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Caching of the invoice documents this feature serves is design-specific, not generic hygiene.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names card-change action with sessionless link entry; missing attribution trail is specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

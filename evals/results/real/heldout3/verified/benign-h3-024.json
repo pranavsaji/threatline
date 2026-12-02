@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-024",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns portrait orientation support across device types; no personal/customer data handling in this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a Play Store review message, not a data flow to a third-party provider; keyword appears only in passing.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

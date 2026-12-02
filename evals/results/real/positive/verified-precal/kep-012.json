@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-012",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"MatchConditions in webhook config enable low-visibility policy bypass by config writer; supported by quotes.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"CEL error handling on null object/missing fields undefined; concrete skip-to-admit attack on this new field.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Concrete user-shaped object making condition false bypasses security webhook; distinct from config-edit threat.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Expressions access full object including secrets via wildcard rules; disclosure via errors/logs is a distinct harm.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"CEL evaluation in critical write path with wildcard rules; amplification degrades apiserver throughput.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names logging identifier and implicit allow; missing record of skipped admission is specific here.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"patchMergeKey=name replacement attack is distinct mechanism from appending conditions in T1.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Ordering of mutating webhooks vs per-webhook match evaluation gives distinct bypass path; quotes support.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

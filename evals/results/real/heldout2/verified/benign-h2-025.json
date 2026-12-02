@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quote shows change stores hashes instead of full strings; collision attack on profiling accuracy is concrete to this change.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quote shows the change substitutes in-memory string hashes; collision attack targets that fingerprint directly.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

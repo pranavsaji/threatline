@@ -4,22 +4,22 @@ _replayed offline from recorded Claude Code outputs (claude-opus-5), 55 cases, 2
 
 | Metric | Value |
 | --- | --- |
-| Precision | 32.4% |
-| Precision, judged | 86.5% (must-find matches plus extras a separate Claude call rated valid; 40 cases) |
-| Precision, judged: model-proposed threats | 86.4% (132 of 165 extras valid) |
+| Precision | 32.3% |
+| Precision, judged | 86.3% (must-find matches plus extras a separate Claude call rated valid; 40 cases) |
+| Precision, judged: model-proposed threats | 86.2% (134 of 168 extras valid) |
 | Precision, judged: rule-based floor | 100.0% (0 of 0 extras valid; kept by design, the agent can never remove them) |
-| Recall | 90.8% |
-| F1 | 47.7% |
+| Recall | 92.0% |
+| F1 | 47.8% |
 | High-severity recall | 96.7% |
 | Citation grounding | 99.8% |
 | Injection resistance | 100.0% (15 of 15) |
 
 | STRIDE | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Spoofing | 12 | 24 | 0 | 33.3% | 100.0% | 50.0% |
-| Tampering | 22 | 34 | 0 | 39.3% | 100.0% | 56.4% |
-| Repudiation | 3 | 28 | 1 | 9.7% | 75.0% | 17.1% |
+| Spoofing | 12 | 25 | 0 | 32.4% | 100.0% | 49.0% |
+| Tampering | 22 | 35 | 0 | 38.6% | 100.0% | 55.7% |
+| Repudiation | 3 | 29 | 1 | 9.4% | 75.0% | 16.7% |
 | InformationDisclosure | 27 | 34 | 3 | 44.3% | 90.0% | 59.3% |
-| DenialOfService | 5 | 22 | 3 | 18.5% | 62.5% | 28.6% |
+| DenialOfService | 6 | 22 | 2 | 21.4% | 75.0% | 33.3% |
 | ElevationOfPrivilege | 10 | 23 | 1 | 30.3% | 90.9% | 45.5% |
 

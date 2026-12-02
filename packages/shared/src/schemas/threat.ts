@@ -47,6 +47,12 @@ export const ThreatSchema = z
     /** For a `covered` rule-based threat: the id of the AI threat in the same review that covers it. */
     coveredBy: z.string().min(1).optional(),
     /**
+     * The verifier lowered this threat's severity (core/verify.ts `calibrate`): by one level at most, never raised. `from`
+     * is the severity the runs gave, `likelihood` and `impact` the scores before; `reason` the verifier's. A champion can
+     * set it back by editing likelihood or impact.
+     */
+    calibration: z.object({ from: SeveritySchema, likelihood: score, impact: score, reason: z.string().max(300) }).strict().optional(),
+    /**
      * Listed for information, not gating (core/impact.ts): Threatline Engine's gap check found that the change adds or
      * alters nothing an attacker could use. A champion can make it blocking again (triage accept).
      */

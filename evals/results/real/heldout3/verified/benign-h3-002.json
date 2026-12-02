@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms aria-disabled keeps rotation menu items activatable; concrete concurrent-rotation/removal harm by an authorized vault user.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

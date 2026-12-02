@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm indicator missing while expiration occurs; concrete loss of UI traceability for data destruction.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes don't show the fix alters backend/UI duration parsing; speculative parser-mismatch attack unsupported by design.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states indicator not displayed although timeouts occur; silent data loss invisible to operators is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Speculative parser-mismatch about how the fix might be built; quotes only show the duration string format.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "caseId": "ai-06",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Unauthenticated queue plus card-charging payments agent supports forged-sender charge attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Prompt injection via supplier/itinerary text hijacking planner into payment is a distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Standing card authority with no per-charge confirmation is a distinct design weakness in quoted components.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"In-flight modification of amount/payee differs from forging a message; integrity gap supported by quotes.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unauthenticated queue readers harvesting itinerary and payment data is a distinct disclosure harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Flooding writable unauthenticated queue stalls bookings; design names the queue and agent chain.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No authenticated sender for charges blocks attribution of disputed payments; tied to named payment flow.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Replay of unmodified genuine charge message causing duplicate billing is a distinct attack and harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

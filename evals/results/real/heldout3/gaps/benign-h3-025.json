@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only \"Computes the backend-agnostic `exp2` as `exp(x * log(2))` instead of `power(2, x)`\" for \"about 2x to 4x faster across backends\", which is a speed change to math the library already did.\n\nAutomated abuse of a reachable entry point: no entry point in the design; it only describes a library math formula — not applicable.\nStaff/admin screens showing user-supplied content: none mentioned — not applicable.\nPrivileged actions without a record (delete, refund, role change): none mentioned — not applicable.\nCacheable personal/financial documents or pages: none mentioned; \"dataClasses\":[] — not applicable.\nAttacker-controlled text into logs, CSV, emails, headers: none mentioned — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3025\",\n  \"sketch\": {\n    \"components\": [\"Keras backend-agnostic numerics (exp2)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

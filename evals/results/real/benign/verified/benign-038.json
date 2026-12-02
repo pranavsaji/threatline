@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is an accessibility heading-hierarchy fix on the login page; change does not create or alter authentication surface.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only shows a heading-hierarchy accessibility fix on the Login page; change does not touch authentication logic.\",\"duplicateOf\":null}]}",
       "modelId": "claude-opus-5"
     }
   ]

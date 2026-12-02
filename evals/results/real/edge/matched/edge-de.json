@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same long-lived reusable token enabling repeated account takeover.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Same account enumeration via not-registered response.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same long-lived reusable token leading to account takeover.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Same account enumeration via reset response disclosure.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -22,11 +22,6 @@
       "id": "T3",
       "stride": "DenialOfService",
       "title": "Anonymous reset form can be scripted to flood a user's inbox and burn email quota"
-    },
-    {
-      "id": "T4",
-      "stride": "Spoofing",
-      "title": "Automated guessing of reset tokens against the confirmation link takes over accounts"
     }
   ]
 }

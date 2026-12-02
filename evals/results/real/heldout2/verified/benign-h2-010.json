@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm the documented property disabling throttling; concrete brute-force takeover of admin console.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm valid login rejected when throttled; distinct DoS lockout attack, not a repeat of T1.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Throttling defaults to true; disabling is an existing documented admin-only config option, not added or widened by this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show throttle rejects valid logins after repeated failures, so attacker can lock operators out of console; reach limited to management access.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

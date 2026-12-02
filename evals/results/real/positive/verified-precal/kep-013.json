@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows name-less `to` entries for secrets; broad grant enabling cross-namespace Secret read is concrete.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design does not add secret storage or handling, 'resource: secrets' is only a grant example.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show read-access-only authorization check; concrete privilege escalation via read-only grant author.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Non-goal of central authorizer quoted; inconsistent per-controller enforcement bypasses namespace boundary.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"API group move quoted; coexisting old-group grants defeating revocation is a concrete attack on this change.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states deletion invalidates listener and removes data plane config; concrete cross-namespace outage.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Warn-only validation for unserved APIs quoted; dormant grant activating later is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes state volumes persist after grant deletion; distinct from T6, concrete data retention harm.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Handshake design leaves grantor blind to consuming object; missing record of grant use is specific here.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

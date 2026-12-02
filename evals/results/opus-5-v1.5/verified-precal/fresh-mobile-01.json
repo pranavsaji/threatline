@@ -1,0 +1,10 @@
+{
+  "caseId": "fresh-mobile-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states QR holds only customer id; forging another's id to steal redeemable points is concrete.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Generic keyword-rule personal data exposure; quotes show no record-retrieval endpoint or personal data flow in this change.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Offline operation plus in-app redemption supports concrete double-spend of points for goods.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design has cashier-side 'add points'; tampering with submitted award amount is a distinct attack on accrual.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Design names no internet-facing endpoint; keyword-rule DoS unsupported by quotes.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Offline accrual with no issuance record is named by design; disputes and fraud denial are concrete harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Replay of static screenshotted code needs no id guessing; distinct attack from forgery in T1.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

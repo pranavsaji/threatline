@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule: quote only mentions logging into an existing Ranger Admin UI; design does not add or change authentication.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

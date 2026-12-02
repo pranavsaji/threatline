@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a flaky-test report with no design or fix; threat concerns test flakiness, not feature behaviour this change introduces.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a flaky test failure; the ticket is test triage, not a feature change, and any limiter weakness is pre-existing.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

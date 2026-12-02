@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design's cross-namespace anti-affinity with empty selector enables tenant to block others' scheduling; concrete attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design is about pod scheduling namespace selectors, not personal data handling or records access.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show NamespaceSelector lets namespace-scoped tenant query all namespaces, bypassing RBAC; distinct from DoS.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Namespace labels become scheduling boundary; label writers can alter other tenants' isolation. Distinct attacker and vector.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Union semantics and nil-vs-empty defaults supported by quotes; silent scope widening is a distinct tampering path.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Feature-flag gating quoted; silent non-enforcement of persisted selector after rollback is concrete and distinct.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"PreFilter/PreScore precomputation quoted; tenant-submitted broad selectors exhausting scheduler loop is concrete DoS.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Probe pods reading scheduling outcome as oracle for other tenants' pods; distinct information-disclosure attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

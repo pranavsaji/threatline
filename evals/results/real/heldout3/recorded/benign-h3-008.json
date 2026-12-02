@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3008\",\n  \"sketch\": {\n    \"components\": [\"Terraform plan renderer\", \"plan value unmarshalling methods\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is an internal performance refactor of the Terraform plan renderer (\"Remove a few more instances of duplicate unmarshaling in the renderer - this makes a 43-ish % improvement in speed and memory allocation\"). It adds no new entry points, data stores, trust boundaries or data classes, and the design states no changes to security controls. I found no threat that a security reviewer would require a change for, so the model is submitted with no threats.\n\nI could not call `submit-threat-model`: the `get-review-context` result above did not include a `submissionToken`, and I have no Threatline actions available in this session. Re-run with the token (or in the Threatline panel/automation) to save this review.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3008\",\n  \"sketch\": {\n    \"components\": [\"Terraform plan renderer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis is an internal performance refactor of the Terraform plan renderer: it removes duplicate unmarshalling of values already being unmarshalled, with no new inputs, no trust boundary, and no change to security controls (\"Changes to Security Controls\" was left unanswered with no described change). There is no attacker-reachable surface, no data class, and no auth, payment or LLM involvement, so there is nothing a security reviewer would require a change for. The only thing worth a non-blocking eye during code review is that the rendering path touches \"any time sensitive values are included\" — reviewers should confirm the refactor still redacts sensitive values in rendered output, but nothing in the design suggests it does not.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3008\",\n  \"sketch\": {\n    \"components\": [\"Terraform plan renderer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is an internal performance refactor of the Terraform plan renderer (\"remove duplicate unmarshaling in the renderer — this makes a 43-ish % improvement in speed and memory allocation\"), with no changes to security controls, no new interfaces, no data classes and no external services. There is no distinct attack a security reviewer would require a change for, so no threats are reported.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

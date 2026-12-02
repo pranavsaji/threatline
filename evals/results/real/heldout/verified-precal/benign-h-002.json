@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes are only test-failure output; evidence shows a test environment-sensitivity issue, not a feature behavior or design component.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

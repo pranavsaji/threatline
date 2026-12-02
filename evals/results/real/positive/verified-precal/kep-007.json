@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show cached authentication with no expiry and no periodic recheck; revoked credentials keep starting private images.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm permanent no-auth exemption for images once pulled without credentials; distinct poisoning attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm NeverVerifyPreloadedImages default allows tenants to run preloaded private images without credentials.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm authentication information persisted in files on node; disclosure of tenant registry credentials.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes confirm registry placed in critical path of container start; tenant-triggered stalls affect node workloads.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm registry-host wildcard allowlist granularity exempting whole registries from verification.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes confirm records stored as files in kubelet directory; write tampering bypasses verification, distinct from T4 read.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes confirm forced re-auth per unseen credential set; distinct credential-validation oracle harm, not DoS.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names policy/allowlist exemption decisions; absence of audit of exemption use is specific and distinct harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

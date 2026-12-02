@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states app accepts any TLS cert when flag set, flag bundled in release; concrete MITM attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: tampering with bundled config/repackaging to enable bypass, not network interception.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct harm: integrity of responses rewritten by fake backend, not just credential capture.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same network MITM on same channel capturing credentials/tokens as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Device-side flag leaves backend unable to identify affected installs; tied to design's bundled flag.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show TLS validation skipped via flag bundled in release build; network MITM steals tokens.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Flag in bundled config file can be flipped on device or in repackaged build to disable validation.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct integrity harm: MITM rewrites responses the app trusts, not just reading traffic.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same MITM reading credentials/tokens as T1's disclosure and replay.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Device-side flag leaves backend unable to identify installs in accept-anything mode after incident.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

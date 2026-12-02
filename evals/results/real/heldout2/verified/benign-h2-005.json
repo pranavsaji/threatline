@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns upgrade documentation of API-change labels; design adds no internet-facing endpoint, so rule keyword appears only in passing.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about upgrade notes for api-change labeled PRs; no public endpoint or service in design.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

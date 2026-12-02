@@ -5,18 +5,18 @@
   "version": "match-v1",
   "date": "2026-12-02",
   "totals": {
-    "found": 85,
+    "found": 86,
     "expected": 87,
     "highFound": 59,
     "highExpected": 60,
     "severity": {
-      "higher": 46,
-      "same": 38,
-      "lower": 1
+      "higher": 40,
+      "same": 43,
+      "lower": 3
     }
   },
   "keyword": {
-    "found": 79,
+    "found": 80,
     "expected": 87
   },
   "missing": []

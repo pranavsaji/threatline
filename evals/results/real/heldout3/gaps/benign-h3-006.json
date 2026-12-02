@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: security — the change \"Added {{0243_remove_unused_entity_access.xml}}, a Liquibase changeset that drops {{m_entity_to_entity_access}}\" alters what data is stored, so it has a security-relevant effect even though the code paths are dead.\n\nAutomated abuse of a reachable entry point: design states \"There is no API route, {{CommandWrapperBuilder}} method, permission record, or command handler for it anywhere in the codebase\" — no entry point added or exposed; not applicable.\nStaff/admin screens showing user-supplied content: nothing in the design; only \"Deleted {{FineractEntityAccessData.java}}\" and service classes; not applicable.\nPrivileged actions without a record: the only mutating action is the schema drop, \"a Liquibase changeset that drops {{m_entity_to_entity_access}}\" — already covered by listed threat 1 (irreversible drop of access-restriction rows).\nCacheable personal/account pages: none; \"no OpenAPI/swagger entry for {{createEntityAccess}}\" — not applicable.\nAttacker-controlled text into logs, exports, emails or headers: design mentions no logging, export or email path; not applicable.\nLive access-control path unchanged: \"{{createEntityToEntityMapping}}, {{updateEntityToEntityMapping}}, and {{deleteEntityToEntityMapping}} stay exactly as they are and are not touched by this change\" — no privilege or check altered.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3006\",\n  \"sketch\": {\n    \"components\": [\"FineractEntityAccessWriteServiceImpl\", \"FineractEntityAccessUtil\", \"FineractEntityAccessReadServiceImpl\", \"Liquibase changeset 0243\"],\n    \"dataStores\": [\"m_entity_to_entity_access\", \"m_entity_to_entity_mapping\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

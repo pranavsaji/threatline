@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions CodeQL tracing a value into a login-named dispatcher; design adds no authentication surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote explicitly states the suffix is not a secret; no secret handling introduced by this change.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions CodeQL tracing a dispatcher name; design does not add or change authentication surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote states suffix only keeps test names unique and is not a secret; no secret handling introduced.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

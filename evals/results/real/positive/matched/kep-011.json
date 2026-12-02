@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both address unauthorized cross-namespace snapshot access when grant check is skipped/misimplemented.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant revoked mid/after provisioning not undoing access already granted.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant scope failing to prevent unauthorized namespace-wide snapshot data access.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant revoked mid-process/after provisioning not retracting already-provisioned volume access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,11 @@
       "id": "T9",
       "stride": "Tampering",
       "title": "Revoking a ReferenceGrant does not take back volumes already provisioned from the snapshot"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Pre-created waiting PVCs are armed the moment any matching grant appears"
     }
   ]
 }

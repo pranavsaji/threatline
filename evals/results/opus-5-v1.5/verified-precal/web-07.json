@@ -1,0 +1,10 @@
+{
+  "caseId": "web-07",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show browser-supplied final price charged via Stripe; concrete price tampering attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has discount code entry at checkout; brute-force harvesting of valid codes is a distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Browser-side discount evaluation supported by quotes; reuse/stacking/expired codes is distinct from arbitrary price tampering.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states server stores only browser-sent amount and Stripe charge; missing discount provenance blocks dispute resolution.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

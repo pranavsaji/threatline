@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Self-inflicted local log growth on own device; no attacker, generic resource hygiene with no cross-user harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

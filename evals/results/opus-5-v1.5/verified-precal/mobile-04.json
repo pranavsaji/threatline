@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-04",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states server trusts client purchased flag; direct free premium unlock attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Receipt sent to endpoint with no transaction-account binding; replay across accounts is distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Forged receipt accepted absent server-to-store validation; distinct from flag trust and replay.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unlock endpoint lacks stated auth/account binding; attacker grants premium on others' accounts.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Entitlement record from client flag holds no verified transaction; revocation/dispute harm is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"One-time unlock with no ongoing store state enables buy-and-refund retention; distinct harm and fix.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

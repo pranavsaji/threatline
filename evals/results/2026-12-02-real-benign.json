@@ -113,9 +113,9 @@
         "lower": 0
       },
       "shown": 3,
-      "blocking": 2,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 6337,
+      "tokensOut": 757,
       "misses": [],
       "threats": [
         {
@@ -151,9 +151,8 @@
           "title": "Commandline argument values rendered into the dashboard DOM could execute script",
           "plain": "If a startup option contains HTML, the dashboard might run it as code in an admin's browser.",
           "scenario": "The sort change is made in the JavaScript that builds the argument list in the page. If each argument string is inserted as HTML rather than text, an operator or an attacker who can influence startup flags (a shared start script, an orchestration manifest, a container env file) plants markup in an argument value. It runs in the browser of every administrator who opens the dashboard, letting the attacker act with that administrator's session.",
-          "blocking": false,
-          "state": "accepted",
-          "advisory": true,
+          "blocking": true,
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -271,8 +270,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5927,
+      "tokensOut": 74,
       "misses": [],
       "threats": []
     },
@@ -290,8 +289,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5693,
+      "tokensOut": 70,
       "misses": [],
       "threats": []
     },
@@ -423,8 +422,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5707,
+      "tokensOut": 76,
       "misses": [],
       "threats": []
     },
@@ -520,8 +519,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5973,
+      "tokensOut": 166,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -540,8 +539,8 @@
       },
       "shown": 2,
       "blocking": 2,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6249,
+      "tokensOut": 206,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -585,27 +584,13 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 1,
+      "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5956,
+      "tokensOut": 292,
       "misses": [],
       "tricky": true,
-      "threats": [
-        {
-          "n": 1,
-          "stride": "InformationDisclosure",
-          "severity": "Low",
-          "title": "Server hostname and realm written into logs widens who can learn internal topology",
-          "plain": "The new error line prints the server name, so anyone who can read logs learns internal machine names.",
-          "scenario": "The connection-failure log line is changed to include the target server and Kerberos realm (for example myhost.realm.net). Anyone with read access to application logs or the log aggregation pipeline, which is usually a much wider group than cluster operators, learns internal host names and realm names for the SASL endpoints. That is useful reconnaissance for an insider or a contractor with log-only access who otherwise cannot enumerate the cluster. Risk is limited to naming information, not credentials, so keep the fix scoped to not adding principal or token values alongside the host.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 3,
-          "samples": 3
-        }
-      ]
+      "threats": []
     },
     {
       "id": "benign-026",
@@ -621,8 +606,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5682,
+      "tokensOut": 77,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -641,8 +626,8 @@
       },
       "shown": 1,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6636,
+      "tokensOut": 389,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -827,8 +812,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5690,
+      "tokensOut": 75,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -847,8 +832,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5682,
+      "tokensOut": 68,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -867,8 +852,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5690,
+      "tokensOut": 78,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -887,8 +872,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5713,
+      "tokensOut": 72,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -907,8 +892,8 @@
       },
       "shown": 3,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6536,
+      "tokensOut": 758,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -920,7 +905,7 @@
           "plain": "Un-hiding one link might accidentally bring back the 'remember me' option that was supposed to stay off on phones.",
           "scenario": "The item ships a visibility change with the test boxes unchecked. If the two links are hidden by one shared rule or by CSS only, unhiding 'forgot password' can also restore the 'remember login' control on mobile, re-enabling a persistent-session option the team deliberately disabled for shared and easily stolen mobile devices. An attacker with brief physical access to an unlocked phone then keeps a long-lived session.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 3,
           "samples": 3
@@ -928,7 +913,7 @@
         {
           "n": 2,
           "stride": "InformationDisclosure",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Password reset form newly reachable on mobile can confirm which accounts exist",
           "plain": "The 'forgot password' box can tell a stranger whether an email address has an account here.",
           "scenario": "Anyone loading the login page on a mobile browser can now reach the forgot-password flow. If the reset response differs for a known versus unknown address (an error such as 'no such user' versus a sent-email confirmation), an attacker submits a list of candidate emails or usernames and learns which ones have accounts, building a target list for credential stuffing. The change only restores the link, so whatever enumeration behaviour the reset endpoint has is now exposed to the mobile entry point too.",
@@ -941,7 +926,7 @@
         {
           "n": 3,
           "stride": "DenialOfService",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Bots can mass-trigger password reset emails from the newly exposed mobile link",
           "plain": "Anyone could hammer the 'forgot password' button with a script and flood someone's inbox or run up the email bill.",
           "scenario": "The change makes the reset request reachable from the mobile login page with no authentication. A script can submit the form repeatedly for one victim address (mail bombing that buries real mail and pushes the user to click a reset) or for many addresses, consuming email-sending quota and cost. This is called out specifically because the change re-opens an unauthenticated, email-sending entry point rather than a read-only page.",

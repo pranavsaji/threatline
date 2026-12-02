@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly demotes the only signal that protologging audit tables were skipped; concrete loss of attribution for insider activity.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only lowers a log level; tables are skipped by pre-existing config behaviour, and no concrete attacker action on the feature is shown.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

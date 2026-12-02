@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-020",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds formatter writing cell values to terminal with truncation; escape-sequence injection via stored data is concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds max-column-width setting/flag and terminal width detection; unbounded value causing memory exhaustion is supported.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design specifies default truncation at 50 chars; ambiguous rendering misleading operator is a distinct attack from escape injection.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

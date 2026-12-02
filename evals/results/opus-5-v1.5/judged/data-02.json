@@ -3,8 +3,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Specific attack on CSV order data (prices, customers); distinct from c2 code execution attacks.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Flags missing authentication spec; specific attack via weak credentials; not covered elsewhere.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Race condition with partial file; follows from multi-GB size mentioned; not c1 exhaustion.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Lack of SFTP isolation; specific partner-to-partner access; follows from shared server.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Missing audit trail; specific to bulk order disputes; follows from large file impacts.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: trusted content allows forging other partners' orders/prices, not duplicate.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific missing auth mechanism for SFTP drop, distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific race condition on partial uploads, distinct harm from c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific lack of per-partner isolation causing cross-partner read/overwrite, new harm.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific missing attribution/audit trail for uploads, distinct from other threats.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Specific replay/duplicate-import attack via re-dropped files, distinct from others.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -32,6 +32,11 @@
       "id": "x5",
       "stride": "Repudiation",
       "title": "No link between an imported order and the partner upload it came from"
+    },
+    {
+      "id": "x6",
+      "stride": "Tampering",
+      "title": "Re-dropped or renamed CSV files are imported again, creating duplicate orders"
     }
   ]
 }

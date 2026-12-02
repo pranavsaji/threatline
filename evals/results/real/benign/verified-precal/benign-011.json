@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-011",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a debug logging method signature; no public or unauthenticated endpoint appears in the design.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

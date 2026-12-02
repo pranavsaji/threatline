@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design derives swap limit from tenant-controlled memory request with no cap; concrete crowding-out attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm no scheduling or pod-level control; concrete harm to sensitive/latency-critical workloads on swap nodes.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design pages Burstable pod memory to disk with no encryption specified; plaintext secret recovery is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly declines to configure memory.swap.max 0; kubelet swapping degrades node control.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same workload-driven swap I/O overwhelming kubelet/runtime as T4's daemon-swap degradation surface.\",\"duplicateOf\":\"T4\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Overcommitted swap with non-swap-aware eviction; tenant thrashing node is a distinct attack from I/O starving daemons.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly defers per-pod swap accounting; non-attribution of swap abuse is specific to this change.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Self-inflicted local log growth on own device; no attacker, generic resource hygiene with no cross-user harm.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show trim runs only at app start above 3000 rows; unbounded in-session growth is a real, if self-inflicted, local issue.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Change surfaces field description into tooltip rendered for viewers; concrete injection attack via author/datasource-supplied text.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change exposes previously authoring-only description to all panel viewers; concrete internal metadata leak.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

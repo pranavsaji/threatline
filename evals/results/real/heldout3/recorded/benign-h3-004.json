@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-004",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3004\",\n  \"sketch\": {\n    \"components\": [\"Firefox for iOS password manager UI\", \"Password deletion confirmation modal\", \"Localized string resources\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: this work item is a user-facing copy change only — a new modal title (\"Delete Password?\"), a destructive button label (\"Delete\"), and a message for synced passwords. It adds no new endpoint, data flow, trust boundary, client-supplied value or privileged action, so there is no threat here a reviewer would require a design change for. I could not call `submit-threat-model` because no `submissionToken` was present in the context provided, so the JSON object is output above.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3004\",\n  \"sketch\": {\n    \"components\": [\"Firefox for iOS password manager UI\", \"Password deletion confirmation modal\", \"Localized string resources\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3004\",\n  \"sketch\": {\n    \"components\": [\"Firefox for iOS password manager UI\", \"Password deletion confirmation modal\", \"Localized strings (l10n)\"],\n    \"dataStores\": [\"On-device saved passwords\"],\n    \"externalServices\": [\"Firefox Sync\"],\n    \"trustBoundaries\": [\"Device UI to synced account data\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis change is copy-only: it updates the confirmation modal title to \"Delete Password?\", the destructive button to \"Delete\", and the synced-password message to \"This will delete the password from Firefox on all of your synced devices.\" It adds no new endpoint, no new data flow, no client-supplied trusted value, no new channel into the sync backend, and no change to who can delete a password — the deletion path and its authorization are unchanged. The copy change actually improves the user's understanding of the blast radius of the action, so there is no threat here a security reviewer would require a design change for. I found no basis in the provided context for any threat, so I am reporting none rather than inventing one.\n\nNote: I have no Threatline actions available in this session, so I could not call `submit-threat-model`. The JSON object above is the complete output; paste it or re-run in an environment with the actions enabled (the `submissionToken` from `get-review-context` was not included in what I was given either).",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

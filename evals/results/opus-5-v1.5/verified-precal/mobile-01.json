@@ -1,0 +1,10 @@
+{
+  "caseId": "mobile-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Password login pre-exists; design says nothing about its protections. Rate-limit hygiene not created or widened by this change.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names refresh token stored in plain app storage; backup/other-app read of a bank credential is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states biometrics only unlock the screen; local-only check bypass yielding authenticated session is concrete.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same theft of token from plain storage for account access as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct attack: no rotation/revocation of the stored refresh token gives permanent access after password change.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's token carries no device identity and biometric result never reaches server; dispute/revocation gap is specific.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same bypass of the local-only biometric gate to reuse the stored token as T3.\",\"duplicateOf\":\"T3\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

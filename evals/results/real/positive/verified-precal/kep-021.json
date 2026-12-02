@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds ulimits to Container.SecurityContext applied by runtime; privilege-escalation via raising hard limits is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design specifies nproc limits with PID-level only enforcement; shared-UID starvation of co-tenants is a distinct concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds tenant-settable nofile/nproc values with no stated bound; node exhaustion DoS is concrete and distinct.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"memlock explicitly in design with no cgroup accounting; pinning host memory harms co-tenants, distinct from T3.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design includes node-declared feature discovery and runtime application; silent non-enforcement of fork-bomb containment is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's open POSIX rlimit list supports RLIMIT_CORE abuse; core dumps leaking secrets is a distinct harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

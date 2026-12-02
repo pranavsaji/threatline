@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions CodeQL tracing a value into a login-named dispatcher; design adds no authentication surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote explicitly states the suffix is not a secret; no secret handling introduced by this change.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

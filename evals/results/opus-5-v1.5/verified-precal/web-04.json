@@ -1,0 +1,10 @@
+{
+  "caseId": "web-04",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms sequential ids, no ownership check, PDF with billing data; concrete enumeration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: unauthenticated access by anyone, not a signed-in user abusing id swap.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Concrete resource-exhaustion attack on the named PDF download endpoint.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same enumeration of sequential ids on same endpoint as T1; only lesser inference harm.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Caching of the specific invoice PDFs the design serves; distinct attacker and exposure path.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

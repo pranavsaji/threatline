@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design includes the published Slack invite on community-resources; reusable bearer link enabling unauthenticated workspace join and impersonation is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Download page and Apache mirror options are in the design; mirror-served tampered artefact with no integrity step is a concrete attack.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the invite link is dead, not that a live reusable invite is published; no such flow added by this change.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes only show mirror timeouts; mirror integrity/checksum weakness is pre-existing and not created or widened here.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]
