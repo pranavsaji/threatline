@@ -1,6 +1,7 @@
 import { agentPrompt, automationPrompt, GAP_PROMPT_VERSION, PROMPT_VERSION } from '@threatline/prompts';
 import { appError, err, ok, severityRank, type AgentThreatModel, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
 import {
+  applyChangeImpact,
   applyVerification,
   assembleReview,
   engineGapCheck,
@@ -15,6 +16,9 @@ import {
   normalizeFacts,
   renderReviewContext,
   runPipeline,
+  REPAIRABLE,
+  repairNote,
+  type ChangeImpact,
   type LlmPort,
   type Sample,
 } from '@threatline/core';
@@ -47,10 +51,16 @@ const reviewFor = (b: ContextBundle, samples: number): Review => ({
 /** One agent run exactly as production: Threatline agent prompt + automation prompt + rendered get-review-context result. */
 async function agentSample(llm: LlmPort, b: ContextBundle): Promise<{ sample: Sample; modelId?: string; tokensIn: number; tokensOut: number; quotes: string[] }> {
   const ctx = renderReviewContext(buildReviewContext(b, { revision: 1 }));
-  const r = await llm.complete({ system: agentPrompt(), user: `${automationPrompt(b.issueKey)}\n\nResult of get-review-context:\n${ctx}`, tier: 'balanced', maxOutputTokens: 8000, purpose: 'propose' });
+  const req = { system: agentPrompt(), user: `${automationPrompt(b.issueKey)}\n\nResult of get-review-context:\n${ctx}`, tier: 'balanced' as const, maxOutputTokens: 8000, purpose: 'propose' as const };
+  const r = await llm.complete(req);
   if (!r.ok) return { sample: { failed: r.error.code }, tokensIn: 0, tokensOut: 0, quotes: [] };
-  // Parsed exactly as the Engine parses a run (strict, then fitted to the contract), so the eval scores what ships.
-  const sample = agentSampleFromText(r.value.text, b.issueKey);
+  // Parsed exactly as the Engine parses a run (strict, then fitted to the contract), so the eval scores what ships;
+  // a malformed answer gets the Engine's one repair (pipeline.ts engineAgentRun).
+  let sample = agentSampleFromText(r.value.text, b.issueKey);
+  if ('failed' in sample && REPAIRABLE.has(sample.failed)) {
+    const again = await llm.complete({ ...req, user: `${req.user}\n\n${repairNote(sample.failed)}` });
+    if (again.ok) sample = agentSampleFromText(again.value.text, b.issueKey);
+  }
   const quotes = 'threats' in sample ? sample.threats.flatMap((t) => t.evidence.map((e) => e.quote)) : [];
   return { sample, modelId: r.value.modelId, tokensIn: r.value.tokensIn, tokensOut: r.value.tokensOut, quotes };
 }
@@ -70,7 +80,7 @@ export interface CaseRun {
 }
 
 const blockingOf = (threats: Threat[]) =>
-  threats.filter((t) => (t.state === 'accepted' || t.state === 'needs_human') && severityRank(t.severity) >= severityRank(DEFAULT_SITE_POLICY.blockAtOrAbove)).length;
+  threats.filter((t) => (t.state === 'accepted' || t.state === 'needs_human') && !t.advisory && severityRank(t.severity) >= severityRank(DEFAULT_SITE_POLICY.blockAtOrAbove)).length;
 
 /**
  * One case. Path `engine` with a verifier runs the Engine's last stages as the product does: the gap check (when `gaps`
@@ -109,10 +119,12 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
   // Threatline Engine: the verifier runs on the assembled review, exactly as in the product (skipped under injection).
   let threats = out.threats;
   let score = out.riskScore;
+  let impact: ChangeImpact | null = null;
   if (path === 'engine' && gaps && !out.injectionSuspected) {
     const g = await engineGapCheck({ llm: gaps, policy: DEFAULT_SITE_POLICY }, review, b, threats, runs.map((x) => x.sample), { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
     if (!g.ok) return err(g.error);
-    threats = [...threats, ...g.value];
+    threats = [...threats, ...g.value.candidates];
+    impact = g.value.impact;
   }
   // As in production (services/engine.ts runsComplete): the verifier also decides uncovered rule-based threats only
   // when every run answered with a valid threat model.
@@ -125,6 +137,8 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     if (!v.ok) return ok({ id: c.id, threats, riskScore: score, injectionSuspected: out.injectionSuspected, blocking: blockingOf(threats), quotes: [...runs.flatMap((x) => x.quotes)], modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))], tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0), tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0), verifyFailed: true });
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
     threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules }).threats;
+    // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
+    threats = applyChangeImpact(threats, impact, { rules, injectionSuspected: false }).threats;
     score = riskScore(threats, out.signals);
   }
   return ok({

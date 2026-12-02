@@ -112,11 +112,41 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     expect(v.ok && (v.value?.checkpoint as { rules?: boolean } | undefined)?.rules).toBe(true);
 
     let n = 0;
-    const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 ? 'not a threat model' : RUN(req)), gaps: NO_GAPS, verify: verifyRejecting('none') });
+    const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 || req.user.includes('Answer again') ? 'not a threat model' : RUN(req)), gaps: NO_GAPS, verify: verifyRejecting('none') });
     const b = await run(oneFails);
     expect(b.review.status).toBe('ready');
     expect(oneFails.calls.find((c) => c.purpose === 'verify')!.user).not.toContain(', rule] ');
     expect(b.threats.filter((x) => x.origin === 'baseline' && x.state === 'accepted').every((x) => !x.verification)).toBe(true);
+  });
+
+  it('a change with no security impact: threats stay listed as advisory, open no requirement, and the gate passes', async () => {
+    const noImpact = (req: { user: string }) => `Change impact: none — the design only rewords the refund page.\n${NO_GAPS(req)}`;
+    const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: noImpact, verify: verifyRejecting('none') });
+    const { t, threats, reqs } = await run(llm);
+    const live = threats.filter((x) => x.state === 'accepted' || x.state === 'needs_human');
+    expect(live.length).toBeGreaterThan(0);
+    expect(live.every((x) => x.advisory?.reason.startsWith('No security impact found in this change: the design only rewords'))).toBe(true);
+    expect(reqs.filter((r) => r.status === 'Open')).toEqual([]);
+    expect((t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('pass');
+
+    // With a failed run the judgement relaxes nothing: the gate blocks as before.
+    let n = 0;
+    const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 || req.user.includes('Answer again') ? 'not a threat model' : RUN(req)), gaps: noImpact, verify: verifyRejecting('none') });
+    const b = await run(oneFails);
+    expect(b.threats.some((x) => x.advisory)).toBe(false);
+    expect((b.t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('block');
+  });
+
+  it('a malformed run gets one repair: answered, it counts as a run', async () => {
+    let n = 0;
+    const llm = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 ? 'not a threat model' : RUN(req)), gaps: NO_GAPS, verify: verifyRejecting('none') });
+    const a = await run(llm);
+    const proposes = llm.calls.filter((c) => c.purpose === 'propose');
+    expect(proposes).toHaveLength(4);
+    expect(proposes.filter((c) => c.user.includes('Your previous answer was not a valid threat model JSON object'))).toHaveLength(1);
+    expect(a.review.samplesReceived).toBe(3);
+    // Every run answered, so the verifier also checked the rule-based threats.
+    expect(llm.calls.find((c) => c.purpose === 'verify')!.user).toContain(', rule] ');
   });
 
   it('a failed gap check never blocks the verifier, and a repeat of an agreed threat is not added', async () => {

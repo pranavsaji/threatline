@@ -85,6 +85,14 @@ const reviewing: PanelDto = withReview(
 
 export const FIXTURES: Record<string, PanelDto> = {
   ready: base,
+  // A change with no security impact (core/impact.ts): the threats are listed for information and the gate passes.
+  advisory: {
+    ...base,
+    roles: ['viewer', 'developer', 'champion'],
+    verdict: { ...base.verdict!, state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [] },
+    requirements: [],
+    threats: THREATS.map((t) => ({ ...t, advisory: { reason: 'No security impact found in this change: "rename the Password field label" only changes on-screen text.' } })),
+  },
   // A threat the verifier called a repeat of thr_1: folded under it, one click merges it (panel/fold-repeats.ts).
   repeats: {
     ...base,

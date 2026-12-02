@@ -5,6 +5,7 @@ import { agentSampleFromText, callText, type StageDeps, type Usage } from './pip
 import { buildReviewContext, renderReviewContext } from './review-context.js';
 import type { Sample } from './ports.js';
 import { severityOf } from './threats/severity.js';
+import { parseChangeImpact, type ChangeImpact } from './impact.js';
 
 /**
  * The past incidents in the review context (the gatherer adds those linked to the work item or on its components, and
@@ -22,7 +23,8 @@ const shown = (t: Threat) => t.state === 'accepted' || t.state === 'needs_human'
  * Threatline Engine, the gap check (after assembly, before the verifier): one deep-tier call reads the same nonce-fenced
  * review context the runs read, the threats they agreed on and the ones only one run raised, and names what the list
  * misses. Its answer becomes hidden candidates (gapCandidates); only the verifier's keep makes one active. The caller
- * skips it under suspected injection, as it skips the verifier. Returns the candidates, possibly none.
+ * skips it under suspected injection, as it skips the verifier. Returns the candidates, possibly none, and its judgement
+ * of the change's security impact (null when it gave none).
  */
 export async function engineGapCheck(
   deps: Pick<StageDeps, 'llm' | 'policy' | 'budget'>,
@@ -31,7 +33,7 @@ export async function engineGapCheck(
   threats: readonly Threat[],
   samples: readonly Sample[],
   usage: Usage,
-): Promise<Result<Threat[]>> {
+): Promise<Result<{ candidates: Threat[]; impact: ChangeImpact | null }>> {
   const context = renderReviewContext(buildReviewContext(bundle, { revision: review.revision }));
   const item = (t: { stride: string; title: string; scenario: string; likelihood: number; impact: number }, severity?: string) => ({
     stride: t.stride, title: t.title, scenario: t.scenario, severity: severity ?? severityOf(t.likelihood, t.impact),
@@ -49,12 +51,14 @@ export async function engineGapCheck(
   // An empty list is a valid answer ("nothing missing"); anything that is not a threat model gets one repair call
   // (a strong model sometimes writes past the JSON or breaks it), then the check fails.
   let sample = agentSampleFromText(r.value, bundle.issueKey);
+  let impact = parseChangeImpact(r.value);
   if ('failed' in sample) {
-    const again = await callText(deps, usage, { ...req, user: `${req.user}\n\nYour previous answer was not a valid threat model JSON object (${sample.failed}). Return only the corrected JSON object, with no other text.` });
+    const again = await callText(deps, usage, { ...req, user: `${req.user}\n\nYour previous answer was not a valid threat model JSON object (${sample.failed}). Return the "Change impact:" line, then only the corrected JSON object.` });
     if (!again.ok) return again;
     sample = agentSampleFromText(again.value, bundle.issueKey);
+    impact = parseChangeImpact(again.value) ?? impact;
   }
   if ('failed' in sample) return err(appError('schema', `gap check answer did not match the threat model format (${sample.failed})`));
   const llmFeatures = reviewSignals(bundle.facts, samples).llmFeatures;
-  return ok(gapCandidates({ review, bundle, threats, sample, llmFeatures }));
+  return ok({ candidates: gapCandidates({ review, bundle, threats, sample, llmFeatures }), impact });
 }

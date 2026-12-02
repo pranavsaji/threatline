@@ -86,6 +86,8 @@ export function applySuppressions(
  */
 export function gateThreats<T extends Threat>(threats: readonly T[], o: { blockAtOrAbove: Severity; now: Date; activeRuleIds?: ReadonlySet<string> }): T[] {
   return threats.map((t) => {
+    // Advisory (core/impact.ts): listed for information on a change with no security impact; it gates nothing.
+    if (t.advisory && (t.state === 'accepted' || t.state === 'needs_human')) return { ...t, state: 'covered' };
     if (t.state !== 'suppressed') return t;
     const s = t.suppression;
     const holds =

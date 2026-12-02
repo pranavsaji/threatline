@@ -123,8 +123,10 @@ async function saveTriage(
 
   switch (op.op) {
     case 'accept': {
-      const next = { ...t, state: 'accepted' as const };
-      const u = await update(t.id, { state: 'accepted' });
+      // Accepting an advisory threat (listed for information on a change with no security impact) makes it gate again.
+      const { advisory: _a, ...rest } = t;
+      const next = { ...rest, state: 'accepted' as const };
+      const u = await update(t.id, { state: 'accepted', advisory: undefined });
       if (!u.ok) return u;
       await feedback('accept');
       const s = await syncRequirement(deps, issue, next);

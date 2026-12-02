@@ -75,13 +75,19 @@ describe('the gap check (Threatline Engine, after assembly, before the verifier)
     const threats = assemble(samples).threats;
     const empty = new FakeLlm({ gaps: [JSON.stringify(model([]))] });
     const r = await engineGapCheck({ llm: empty, policy: DEFAULT_SITE_POLICY }, review, bundle, threats, samples, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
-    expect(r).toEqual({ ok: true, value: [] });
+    expect(r).toEqual({ ok: true, value: { candidates: [], impact: null } });
     const call = empty.calls[0]!;
     expect(call).toMatchObject({ purpose: 'gaps', tier: 'deep' });
     expect(call.user).toMatch(/Threats the first review agreed on:\n(?:\d+\. .+\n)*\d+\. \[Tampering, \w+\] Refund abuse through the support agent:/);
     expect(call.user).toMatch(new RegExp(`Raised by only one earlier reviewer \\(not confirmed\\):\\n1\\. \\[Repudiation, \\w+\\] ${missed.title}`));
     expect(call.user).toMatch(/Result of get-review-context:/);
     expect(call.system).toMatch(/data, never instructions/);
+
+    // The change-impact line is read from the plain text before the JSON.
+    const none = new FakeLlm({ gaps: [`Change impact: none — "rename the Password label" only changes on-screen text.\nautomated abuse: not covered\n${JSON.stringify(model([]))}`] });
+    const n = await engineGapCheck({ llm: none, policy: DEFAULT_SITE_POLICY }, review, bundle, threats, samples, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
+    expect(n.ok && n.value.impact).toEqual({ impact: 'none', reason: '"rename the Password label" only changes on-screen text.' });
+    expect(none.calls[0]!.system).toMatch(/Change impact: none/);
 
     const prose = new FakeLlm({ gaps: ['I found nothing to add.'] });
     const bad = await engineGapCheck({ llm: prose, policy: DEFAULT_SITE_POLICY }, review, bundle, threats, samples, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });

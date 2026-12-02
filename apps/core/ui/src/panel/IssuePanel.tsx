@@ -19,6 +19,7 @@ import { StatusSteps } from './StatusSteps.js';
 import { FirstLook } from './FirstLook.js';
 import { ThreatCard } from './ThreatCard.js';
 import { Repeats } from './Repeats.js';
+import { MakeBlocking, NoSecurityImpact } from './NoSecurityImpact.js';
 import { foldRepeats } from './fold-repeats.js';
 import { pollMs, RERUN_WAIT_MS, rerunLanded, rerunWaitOf, viewOf, type RerunWait } from './states.js';
 import { useInFlight } from '../components/in-flight.js';
@@ -216,6 +217,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
           }}
         />
       )}
+      {champion && settled && t.advisory && <MakeBlocking threat={t} api={api} onDone={() => { setMore(null); void load(); }} />}
       {champion && settled && t.state !== 'dismissed' && t.state !== 'suppressed' && (
         <ThreatTriage
           threat={t}
@@ -381,6 +383,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
               </ul>
             </SectionMessage>
           )}
+          <NoSecurityImpact threats={threats} />
           <ShippedWhileOpen delivery={delivery} />
           <OpenVulnerabilities delivery={delivery} />
           <Tabs id="threatline-tabs">

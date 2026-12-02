@@ -47,6 +47,11 @@ export const ThreatSchema = z
     /** For a `covered` rule-based threat: the id of the AI threat in the same review that covers it. */
     coveredBy: z.string().min(1).optional(),
     /**
+     * Listed for information, not gating (core/impact.ts): Threatline Engine's gap check found that the change adds or
+     * alters nothing an attacker could use. A champion can make it blocking again (triage accept).
+     */
+    advisory: z.object({ reason: z.string().max(400) }).strict().optional(),
+    /**
      * A team suppression rule of the project matched this threat. `hidden`: below the blocking threshold, so its state is
      * `suppressed` (`restoreTo` is the state it had). `blocking`: at or above the threshold, so the rule could not hide
      * it and it stands as it was. `unhidden`: a champion unhid it on this work item.

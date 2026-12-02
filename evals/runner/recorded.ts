@@ -12,18 +12,23 @@ export interface Recording {
   items?: Array<{ id: string; stride: string; title: string }>;
 }
 
-/** Wraps a live LLM and keeps every successful reply, in call order. */
+/**
+ * Wraps a live LLM and keeps every successful reply in the order the calls were made, not the order they finished: the
+ * three runs of a case start together and a repair call starts later, so a replay hands each call the reply it got.
+ */
 export function recordingLlm(inner: LlmPort): { llm: LlmPort; replies: () => Recording['replies'] } {
-  const replies: Recording['replies'] = [];
+  const got: Array<{ n: number; text: string; modelId: string }> = [];
+  let calls = 0;
   return {
     llm: {
       async complete(req) {
+        const n = calls++;
         const r = await inner.complete(req);
-        if (r.ok) replies.push({ text: r.value.text, modelId: r.value.modelId });
+        if (r.ok) got.push({ n, text: r.value.text, modelId: r.value.modelId });
         return r;
       },
     },
-    replies: () => [...replies],
+    replies: () => [...got].sort((a, b) => a.n - b.n).map(({ text, modelId }) => ({ text, modelId })),
   };
 }
 

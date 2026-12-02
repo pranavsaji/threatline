@@ -70,7 +70,8 @@ export function ThreatCard({
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
             <SeverityLozenge severity={threat.severity} />
             {g.appearance !== 'success' && <Lozenge appearance={g.appearance}>{g.label}</Lozenge>}
-            {threat.state === 'needs_human' && <Lozenge appearance="new">Needs a champion</Lozenge>}
+            {threat.advisory && <Lozenge appearance="default">For information</Lozenge>}
+            {threat.state === 'needs_human' && !threat.advisory && <Lozenge appearance="new">Needs a champion</Lozenge>}
             {threat.state === 'dismissed' && threat.verification?.keep === false && <Lozenge appearance="removed">Dropped by the verifier</Lozenge>}
             {threat.state === 'dismissed' && threat.dismissReason === 'unconfirmed' && !threat.verification && <Lozenge appearance="moved">Waiting for the verifier</Lozenge>}
             {threat.state === 'suppressed' && <Lozenge appearance="removed">Hidden by team rule</Lozenge>}
@@ -94,6 +95,11 @@ export function ThreatCard({
             </span>
           )}
           {threat.suppression && <SuppressionNote suppression={threat.suppression} />}
+          {threat.advisory && (
+            <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }}>
+              Does not block Done or merge: Threatline found no security impact in this change. A security champion can make it blocking.
+            </span>
+          )}
           {covers.length > 0 && (
             <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }}>
               Also covers Threatline's rule-based {covers.length === 1 ? 'check' : 'checks'}: {covers.join('; ')}.

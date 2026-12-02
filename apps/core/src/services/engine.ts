@@ -1,4 +1,4 @@
-import { applyVerification, engineAgentRun, engineExtract, engineGapCheck, engineVerify, requirementsFor, type Extracted, type Sample, type Usage } from '@threatline/core';
+import { applyChangeImpact, applyVerification, engineAgentRun, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage } from '@threatline/core';
 import { appError, err, ok, type ContextBundle, type Result, type Review } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -198,6 +198,13 @@ export async function verificationPending(deps: Pick<CoreDeps, 'reviews' | 'cloc
   return v.value?.status !== 'done' && v.value?.status !== 'failed';
 }
 
+/** The gap check's stored judgement of the change's security impact (gaps stage checkpoint), or null. */
+async function changeImpactOf(deps: CoreDeps, review: Review): Promise<ChangeImpact | null> {
+  const g = await deps.reviews.stage(review.id, 'gaps');
+  const c = g.ok && g.value?.status === 'done' ? (g.value.checkpoint as { impact?: ChangeImpact | null } | undefined) : undefined;
+  return c?.impact ?? null;
+}
+
 /** After a re-assembly, the stored verifier verdicts are applied again so a late run cannot undo them. */
 export async function reapplyVerification(deps: CoreDeps, review: Review): Promise<Result<void>> {
   const s = await deps.reviews.stage(review.id, 'verify');
@@ -234,10 +241,17 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   const blockAtOrAbove = policy.ok ? policy.value.blockAtOrAbove : 'Low';
   const untouched = verdicts.filter((v) => !triaged.value.has(v.threatId));
   if (untouched.length < verdicts.length) log('engine.verify_skipped_triaged', { reviewId: review.id, skipped: verdicts.length - untouched.length });
-  const applied = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });
+  const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });
+  // The gap check's judgement of the change (core/impact.ts): on a change with no security impact, the threats stay
+  // listed as advisory and gate nothing, except a Critical the verifier kept. Champion decisions are never touched.
+  const impact = await changeImpactOf(deps, review);
+  const relaxed = applyChangeImpact(verified.threats, impact, { rules, injectionSuspected: false, triaged: triaged.value });
+  const changedIds = new Set([...verified.changed, ...relaxed.changed].map((t) => t.id));
+  const applied = { changed: relaxed.threats.filter((t) => changedIds.has(t.id)) };
   for (const t of applied.changed) {
-    // dismissReason is always written, so a gap-check candidate the verifier kept loses its `unconfirmed` reason.
-    const u = await deps.reviews.updateThreat(t.id, { state: t.state, verification: t.verification, coveredBy: t.coveredBy, dismissReason: t.dismissReason });
+    // dismissReason and advisory are always written, so a gap-check candidate the verifier kept loses its `unconfirmed`
+    // reason, and a cleared advisory mark is removed.
+    const u = await deps.reviews.updateThreat(t.id, { state: t.state, verification: t.verification, coveredBy: t.coveredBy, dismissReason: t.dismissReason, advisory: t.advisory });
     if (!u.ok) return u;
   }
   // Requirements follow: an untouched row of a dropped threat goes; a threat that is active again gets its row.
@@ -245,11 +259,11 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   if (!rows.ok) return rows;
   for (const t of applied.changed) {
     const row = rows.value.find((r) => r.threatId === t.id);
-    if ((t.state === 'dismissed' || t.state === 'covered') && row && row.status === 'Open' && !row.subtaskKey && !row.evidence) {
+    if ((t.state === 'dismissed' || t.state === 'covered' || t.advisory) && row && row.status === 'Open' && !row.subtaskKey && !row.evidence) {
       const d = await deps.requirements.remove(row.id);
       if (!d.ok) return d;
     }
-    if ((t.state === 'accepted' || t.state === 'needs_human') && !row) {
+    if ((t.state === 'accepted' || t.state === 'needs_human') && !t.advisory && !row) {
       const fresh = requirementsFor([t], { issueId: review.issueId, issueKey: review.issueKey })[0];
       if (fresh) {
         const u = await deps.requirements.upsert({ ...fresh, createdAt: deps.clock.now().toISOString() });
@@ -321,20 +335,20 @@ async function gapCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
   if (!bundle.ok) return bundle;
   const g = await engineGapCheck(stageDeps, review, bundle.value, threats.value, samples.value, usage);
   await record(deps, review, before, usage);
-  if (g.ok && g.value.length > 0) {
+  if (g.ok && g.value.candidates.length > 0) {
     // Read again after the model call: a champion may have triaged meanwhile. Only new ids are added.
     const [current, discarded] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.discarded(review.id)]);
     if (!current.ok) return current;
     if (!discarded.ok) return discarded;
     const ids = new Set(current.value.map((t) => t.id));
-    const s = await deps.reviews.saveThreats(review.id, [...current.value, ...g.value.filter((t) => !ids.has(t.id))], discarded.value);
+    const s = await deps.reviews.saveThreats(review.id, [...current.value, ...g.value.candidates.filter((t) => !ids.has(t.id))], discarded.value);
     if (!s.ok) return s;
   }
   if (!g.ok) {
     log('engine.gaps_failed', { reviewId: review.id, code: g.error.code });
     if (g.error.code === 'budget') await tokenBudgetReached(deps, review, 'gap check', cap);
-  } else log('engine.gaps', { reviewId: review.id, candidates: g.value.length });
-  await deps.reviews.saveStage(review.id, 'gaps', g.ok ? 'done' : 'failed', g.ok ? { candidates: g.value.map((t) => t.id) } : undefined, g.ok ? undefined : g.error.code);
-  await trace(deps, review.id, 'gap_check', g.ok ? 'done' : 'failed', g.ok ? `${g.value.length} candidate(s)` : g.error.code);
+  } else log('engine.gaps', { reviewId: review.id, candidates: g.value.candidates.length, impact: g.value.impact?.impact ?? 'unknown' });
+  await deps.reviews.saveStage(review.id, 'gaps', g.ok ? 'done' : 'failed', g.ok ? { candidates: g.value.candidates.map((t) => t.id), impact: g.value.impact } : undefined, g.ok ? undefined : g.error.code);
+  await trace(deps, review.id, 'gap_check', g.ok ? 'done' : 'failed', g.ok ? `${g.value.candidates.length} candidate(s)${g.value.impact?.impact === 'none' ? ', no security impact' : ''}` : g.error.code);
   return deps.queue.push([{ kind: 'engine', reviewId: review.id, stage: 'verify' }]);
 }
