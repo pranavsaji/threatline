@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-010",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm the documented property disabling throttling; concrete brute-force takeover of admin console.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm valid login rejected when throttled; distinct DoS lockout attack, not a repeat of T1.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-012",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3012\",\n  \"sketch\": {\n    \"components\": [\"Jellyfin web dashboard\", \"Scheduled task list UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3012\",\n  \"sketch\": {\n    \"components\": [\"Jellyfin web dashboard\", \"Scheduled task list UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was present in the `get-review-context` result, so I cannot call `submit-threat-model`; the JSON above is the output.\n\nThis work item is a front-end presentation fix only — theme colour usage in the scheduled-task list and correcting swapped start/end values in the \"last run\" duration label (\"Also fixes the start/end time being swapped for the \\\"last run\\\" time\"). There is no authentication, data storage, external service, user input handling or LLM involvement in the described change, and the deterministic signals agree (`\"exposure\":\"internal\"`, all feature flags false). I found no threat a security reviewer would require a change for, so I reported none rather than inventing generic hygiene findings.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3012\",\n  \"sketch\": {\n    \"components\": [\"Jellyfin web dashboard\", \"Scheduled task list UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis change is a front-end styling fix plus a corrected ordering of start/end timestamps in a duration label (\"Also fixes the start/end time being swapped for the \\\"last run\\\" time\"). It introduces no new data flows, no authentication or authorisation logic, no untrusted input handling, and no new external services, so I found no threats a security reviewer would require a change for.\n\nI could not call `submit-threat-model`: `get-review-context` did not return a `submissionToken` in what I was given, and I will not invent one. If you can provide the token for EVAL-3012, I will submit this model as-is.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

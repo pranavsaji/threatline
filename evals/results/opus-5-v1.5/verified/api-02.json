@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states public endpoint serving customer profiles; unauthenticated harvesting is concrete attack on named component.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Nested arbitrary queries on public endpoint supports resolver amplification DoS.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same unauthenticated bulk harvesting of profiles/data via public endpoint as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Nested review-to-profile traversal by authenticated shopper is distinct authorization attack, supported by nesting quote.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly enables production introspection, exposing schema and sensitive fields to attackers.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design places customer profiles on public endpoint with no auth described; unauthenticated harvesting of PII.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Arbitrary nested queries on a public endpoint enable recursive query amplification and outage.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same unauthenticated bulk harvesting of profiles/data via the public endpoint as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Nested review-to-profile traversal lets an authenticated shopper read others' profiles; distinct IDOR attack path.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly states introspection enabled in production, exposing schema and hidden sensitive fields.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

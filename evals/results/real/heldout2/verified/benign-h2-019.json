@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds disabled edit/delete UI for non-admins; concrete server-side authorization bypass attack on named endpoints.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About verification process (no screenshots/browser check), not feature behaviour; generic rendering concern.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds disabled UI edit/delete actions for semantic views; server-side permission re-check unproven, non-admin could call API directly.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About how the change was made (no screenshots/browser check, test coverage), not feature behaviour.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change only adds a display element: \"its row menu now opens with the Rotating status and a divider\" and \"The explanatory text under the unavailable items was already on main, so only the status header is new\", with no new entry point, permission, data or action.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or data-returning API in the design (only \"row menu now opens with the Rotating status and a divider\") — not applicable.\nStaff/admin screens showing user-supplied content: menu shows fixed strings only, \"Rotate now shows \\\"A rotation is in progress.\\\"\" — not applicable.\nPrivileged actions without a record: rotation actions exist (\"Pause rotation, Edit rotation settings and View rotation history stay available\") but this change adds no action and removes no logging; the only triggerable-action concern is already covered by listed threat 1.\nCacheable personal/account documents: design describes no page, document or response delivery — not applicable.\nAttacker-controlled text into logs, exports, emails or headers: design contains only static labels and \"aria-describedby\" wiring — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3002\",\n  \"sketch\": {\n    \"components\": [\"managed-credentials row menu\", \"rotation status header\", \"rotation actions (Rotate now, Remove from rotation, Pause, Edit settings, View history)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

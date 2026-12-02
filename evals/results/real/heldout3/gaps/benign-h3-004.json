@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-004",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only \"Changes the confirmation title to “Delete Password?” and the destructive action to “Delete”\" and the synced message copy, which is on-screen wording in an existing confirmation modal.\n\n- Automated abuse of a reachable entry point: no sign-in, form, email/SMS or API added — design is \"[Sync] Update password deletion modal copy\" only. Not applicable.\n- Staff/admin screens showing user content: none in design. Not applicable.\n- Delete/moderate/refund/role actions without a record: the delete action already existed; design only changes \"the destructive action to “Delete”\" wording, no new action or audit surface. Not applicable.\n- Cacheable personal/account pages: none; this is an on-device iOS modal. Not applicable.\n- Attacker-controlled text into logs/CSV/emails/headers: no telemetry or export added — \"If adding telemetry ... will request a data review\" is unchecked. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3004\",\n  \"sketch\": {\n    \"components\": [\"Firefox for iOS password manager\", \"password deletion confirmation modal\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-019",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3019\",\n  \"sketch\": {\n    \"components\": [\"test_shuffle_elimination.py\", \"test_random_e2e.py\", \"Ray local cluster fixture\", \"CI medium machine test containers\", \"ci/ray_ci/linux_container.py\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3019\",\n  \"sketch\": {\n    \"components\": [\"test_shuffle_elimination.py\", \"test_random_e2e.py\", \"Ray Data join/group-by tests\", \"CI medium machine test containers\", \"ci/ray_ci/linux_container.py\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3019\",\n  \"sketch\": {\n    \"components\": [\"CI medium machine\", \"test containers (ci/ray_ci/linux_container.py)\", \"test_shuffle_elimination\", \"test_random_e2e\", \"local Ray clusters (2-CPU)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats to report. This is a test-only change: it rewrites expected-row construction in `test_shuffle_elimination.py` to use pandas and reduces cluster sizes/starts in `test_random_e2e.py` (\"Test-only change; no library behaviour changes\"). There is no new data handling, no authentication or authorization surface, no externally reachable endpoint, no client-supplied values trusted by a server, and no LLM or agent behaviour. The CPU-contention and missing `--cpus` limit described are pre-existing CI capacity facts, not an attacker-controlled path, and the untested-changed-files and dead `if not configure_shuffle_method:` branch are test-quality issues rather than security threats.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

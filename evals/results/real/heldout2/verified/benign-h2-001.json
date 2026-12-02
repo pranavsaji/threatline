@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quadratic lookup is the pre-existing weakness this change fixes; design neither adds it nor widens reach.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change introduces new map lookup path above 20 fields; divergence could resolve wrong column silently.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"The quadratic lookup is the pre-existing weakness this change fixes, not one it adds or widens.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Lower: change does add a second lookup path, but quotes state first-match, case-sensitive semantics and errors are unchanged, and no attacker-reachable trigger is shown.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

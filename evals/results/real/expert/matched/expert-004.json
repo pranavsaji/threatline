@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers Lambda concurrency-based disabling of event checks.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe output/log redirection to attacker-readable storage leaking compliance findings.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both describe creating/invoking Lambda functions via privileged runtime role to execute arbitrary code.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Already matched to E3; same privilege escalation via Lambda role reuse covered by T4.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers PassRole-based NACL/SG changes to PCI apps causing disclosure.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers assuming Custodian roles to obtain KMS keys.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Both describe conflicting/broad policies causing mass destructive actions (DoS) across resources.\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"Both describe stale state (cache/race) causing wrong remediation actions due to TOCTOU.\"},{\"expected\":\"E9\",\"reported\":\"T3\",\"reason\":\"Both describe malicious/unauthorized policy content being executed with no integrity check.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat covers using Custodian's broad permissions for lateral movement/covering tracks.\"},{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat covers disabling Custodian entirely to evade detection.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both involve disabling/overriding event-based checks causing DoS to compliance detection, though mechanism differs\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Same attack: redirecting/exposing policy output to attacker-readable storage leaks sensitive findings\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both cover gaining privileged execution via Custodian's broad write/create permissions to run arbitrary code\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Both describe modifying/writing code or policy that gets executed with Custodian's existing privileged role\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers PassRole abuse to open NACLs/security groups of other apps\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers assuming Custodian roles specifically to obtain KMS keys\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Overlaps DoS via mass resource termination from broad/conflicting policies running destructive actions\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"Both describe stale/race state between check and action leading to incorrect remediation\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat addresses upstream supply-chain risk of malicious code/policy/dependency release\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Already matched to E3; T4's privilege takeover also covers lateral movement, but reused threat not allowed\"},{\"expected\":\"E11\",\"reported\":\"T2\",\"reason\":\"Already used; disabling Custodian to evade detection distinct from mass deletion, no unused match available\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,6 +47,11 @@
       "id": "T8",
       "stride": "Tampering",
       "title": "Resource owners use tags to exempt themselves from policy or aim destructive actions at others"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Mass resource changes drive unbounded serverless invocations, cost and API throttling"
     }
   ]
 }

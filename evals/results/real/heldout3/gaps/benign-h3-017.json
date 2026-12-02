@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the change is a client-side UI state fix that \"re-enable Add button when hetero-list item is deleted\", limited to `src/main/js/components/dropdowns/hetero-list.js`, altering only when a button appears enabled.\n\n- Automated abuse of a reachable entry point: no sign-in, form, email/SMS or data-returning API in the design; it is \"a DOM-timing behavior driven by a CSS transition and a `MutationObserver`\" — not applicable.\n- Staff/admin screens showing other people's content: none; the screen is a job's own \"post-build actions in a Freestyle job\" configuration form — not applicable.\n- Delete/moderate/approve/role/money actions without a record: deletion here is removing a list entry in an unsaved config form, \"Deleted elements receive the `fade-out` class\" — no privileged action or money, not applicable.\n- Personal/financial documents cacheable by browsers/proxies/CDNs: no documents or personal data; signals say `\"dataClasses\":[]` — not applicable.\n- Attacker-controlled text reaching logs, exports, emails, headers: design describes only counting of `.repeated-chunk` elements — not applicable.\n- Single-reviewer threat (client-side \"one each\" limit exceeded during fade-out): the design states only `toggleButtonState()` counts `.repeated-chunk` elements to decide whether the list is full — a client-side button state, with no statement of any server-side check or security decision it protects; not a real gap.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3017\",\n  \"sketch\": {\n    \"components\": [\"hetero-list.js\", \"Freestyle job config UI\", \"MutationObserver\", \"toggleButtonState\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

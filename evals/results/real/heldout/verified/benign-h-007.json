@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is UI keyboard layout text; design does not add or change authentication surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a passing mention of requesting a Copilot review, not an AI agent feature in this design.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about keyboard/viewport layout of a login field; design does not add or change authentication surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote only mentions requesting a Copilot review in passing; design adds no AI agent reading untrusted text.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

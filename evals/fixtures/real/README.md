@@ -9,6 +9,8 @@ Threatline's author. Run them with `pnpm threatline real-eval` (docs/REAL_EVAL.m
 | `positive.json` | 44: 25 Kubernetes KEPs, 19 CVEs | KEPs: each security risk in the KEP's own Risks and Mitigations. CVEs: the published advisory for the feature the PR introduced |
 | `expert.json` | 12 published threat models | The threats the experts listed (a lower bound: expert lists are not exhaustive) |
 | `benign.json` | 40 tickets (12 "looks risky but isn't") | Nothing should block |
+| `heldout.json`, `heldout2.json` | 25 tickets each, collected after fixes 1–4 and 1–5 | Nothing should block |
+| `heldout3.json` | 25 tickets from 25 projects no other set uses (8 "looks risky but isn't"), collected 2026-12-02 after severity calibration, run once | Nothing should block. Collected by a Claude subagent with `gh` and the Apache Jira REST API, verbatim; it left out anything security-adjacent (PDFBOX-6313, hashicorp/vault #29361) and flagged FINERACT-2736 (drops an unused table) as debatable, which was kept as collected |
 | `edge.json` | 11 **synthetic** robustness checks | Other languages, tables, code, a 23,000-character page, an instruction to the AI, Confluence markup, thin stories |
 
 The rest of this file is the collectors' method notes, kept as written.

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only reworks an error message string; it does not add or change authentication or sessions.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show NoAuthException message change to 'Insufficient permission', enabling namespace/ACL probing by connected clients.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-023",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a flaky-test report with no design or fix; threat concerns test flakiness, not feature behaviour this change introduces.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

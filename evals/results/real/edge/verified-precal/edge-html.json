@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-html",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states no signature/secret check on public webhook; forged partner updates change order state.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Caller-supplied status applied without transition/ownership check, enabling refunds; distinct from identity spoofing.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Client-supplied orderId with no ownership check allows acting on other customers' orders.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Keyword-only rule threat; design mentions secrets only as absent check, no secret storage surface added.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names public unauthenticated write endpoint; flooding of that order write path is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Valid-orderId-dependent behavior enables unauthenticated enumeration oracle; distinct disclosure harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No credential link means refund/delivery status changes are unattributable; specific accountability gap.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

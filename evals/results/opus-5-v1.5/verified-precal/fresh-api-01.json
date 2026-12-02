@@ -1,0 +1,10 @@
+{
+  "caseId": "fresh-api-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states client-supplied merchantId and partners serve several merchants; cross-merchant billing attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"API key is the only credential per design; leaked key creates billable shipments.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Internet-facing billable creation endpoint with no volume limit; concrete cost-inflation attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Declared value supplied by partner and drives automatic billing; tampering attack is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names automatic merchant billing by third-party partners; missing partner attribution is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Caller-supplied merchantId enables enumeration of merchant existence and relationships; distinct harm from T1.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

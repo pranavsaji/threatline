@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-014",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote mentions a downstream agent only in passing about traversal cost; no AI feature reading untrusted text shown in this design.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

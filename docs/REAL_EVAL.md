@@ -6,64 +6,72 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-02, final code)
+## Results (2026-12-02, final code: severity calibration on)
 
 Threatline Engine exactly as production runs it: three independent runs on `claude-opus-5`, the gap check and the
-verifier. Each expected threat is matched to the threats the review showed by a separate `claude-sonnet-5` call
+verifier (`verify-v2`, which may lower a severity by one level: [fix 8](#what-the-eval-found-and-what-was-fixed)). The
+verifier was called afresh for every case with calibration on; the runs and the gap check are the recorded ones. Each expected threat is matched to the threats the review showed by a separate `claude-sonnet-5` call
 (`match-v1`); one reported threat can match only one expected threat.
 
 **Does it find real risks?**
 
 | Set | What the answer is | Recall | Blocks the change |
 | --- | --- | --- | --- |
-| **44 real designs** | | **81.9%** (59 of 72; 95% CI 72–89%) | 44 of 44 |
-| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 86.8% (46 of 53) | 25 of 25 |
+| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | 44 of 44 |
+| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 25 of 25 |
 | — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 19 of 19 |
-| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 38.1% (67 of 176; 95% CI 31–45%), a lower bound | 12 of 12 |
+| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | 12 of 12 |
 | **11 edge cases** (synthetic: German, Japanese and Spanish stories, a table, code, Confluence markup, a 23,000-character page, an instruction to the AI, thin stories) | must find / must not block | **11 of 11** pass | |
 
 **Does it leave harmless work alone?**
 
 | Set | Blocked | Blocked outright | Held only for a champion's one-click check | By keyword rules alone |
 | --- | --- | --- | --- | --- |
-| **Held-out: 25 tickets collected after every fix below, run once** | **7 of 25 (28%; 95% CI 14–48%)** | **4 (16%; 95% CI 6–35%)** | 3 | 0 |
-| — of them "looks risky but isn't" | 5 of 8 | | | |
-| — the plainly harmless rest | 2 of 17 | | | |
-| 25 tickets collected after fixes 1–4, then used to build fix 5 | 8 of 25 (32%); 9 before fix 5 | 5 (20%); 8 before | 3 | 1 |
-| 40 tickets the fixes were built from (not held-out) | 5 of 40 (12.5%); 10 of 40 before | 1 (2.5%) | 4 | 0; 5 before |
+| **Held-out 3: 25 tickets from 25 new projects, collected after calibration, run once** | **0 of 25 (95% CI 0–13%)** | **0** | 0 | 0 |
+| — of them "looks risky but isn't" | 0 of 8 | | | |
+| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 5 of 25 (20%; 9–39%); 7 before fix 8 | **1 (4%; 1–20%)**; 4 before | 4 | 0 |
+| — of them "looks risky but isn't" | 4 of 8; 5 before | | | |
+| Held-out 1: collected after fixes 1–4, used to build fix 5 | 6 of 25 (24%); 8 before fix 8, 9 before fix 5 | 2 (8%); 5 before fix 8 | 4 | 1 |
+| 40 tickets the fixes were built from (not held-out) | 5 of 40 (12.5%); 10 of 40 before fixes 3–5 | 0; 1 before fix 8 | 5 | 0; 5 before |
+
+Read held-out 3 with care: it is the only set no fix has seen, but it is easier than held-out 2. Its reviews raised
+0.2 threats per ticket (held-out 2: about 1), and the gap check found no security impact in 22 of 25 (held-out 2: 13),
+partly because its collector left out anything security-adjacent. The fairer evidence for fix 8 is held-out 2 before
+and after (4 blocked outright, then 1), with the caveat that its threats were among the 546 marked.
 
 "Held for a champion" means every blocking threat on the ticket is one the verifier doubted: a security champion
 confirms or dismisses it in one click, and the ticket moves on. "Blocked outright" means the review stands behind a
 High or Critical threat.
 
 Intervals are 95% Wilson score intervals: with 72 expected threats and 25 held-out tickets, they are wide, and they are
-printed so nobody reads 16% as more exact than it is.
+printed so nobody reads 4% as more exact than it is.
 
 **What does each stage of the Engine add?** Read from the same recorded reviews, with no extra model calls
 (`ablation` in `evals/runner/real.ts`): each expected threat the judge matched is credited to the stage that produced it.
 
 | Pipeline | Real designs (72 risks) | Expert models (176 threats) |
 | --- | --- | --- |
-| One run on its own (expected) | 67.1% | 25.9% |
+| One run on its own (expected) | 67.6% | 25.9% |
 | Three runs, 2-of-3 vote (the usual ensemble) | 75.0% | 31.8% |
 | Three runs, every threat kept for the verifier | 76.4% | 31.8% |
-| + gap check (what Threatline shows) | **81.9%** | **38.1%** |
+| + gap check (what Threatline shows) | **80.6%** | **36.9%** |
 
 A single model call, the obvious way to build this, would have found about two risks in three on real designs, and
 a quarter of what experts list. The three independent runs add 6 to 9 points; the gap check, which reads the design
-again for what the runs left out, adds 5 to 6 more. The estimate assumes a threat one run proposed would have been
-matched the same way on its own. On the harmless sets, the "no security impact" check changed the outcome of one
-ticket out of 25 on the first held-out set (9 blocked without it, 8 with it) and none on the second, where both
-tickets with an advisory High threat were blocked by another threat anyway: a Critical one (never relaxed) and one
-waiting for a champion.
+again for what the runs left out, adds 4 to 5 more. The estimate assumes a threat one run proposed would have been
+matched the same way on its own. On the harmless sets, the "no security impact" check changed one ticket's outcome
+before calibration (held-out 1: 9 blocked without it, 8 with it); with calibration on it changes none, because the
+threats it would relax are now rated below the gate anyway. It stays as the guard for a change the verifier does not
+calibrate.
 
-**Is it stable?** Eight designs (four real designs, two borderline harmless tickets, two edge cases) were reviewed three
+**Is it stable?** (Measured before fix 8.) Eight designs (four real designs, two borderline harmless tickets, two edge cases) were reviewed three
 more times from scratch: the verdict held in 31 of 32 reviews (one borderline harmless ticket blocked once and passed
 three times), and every expected risk was found every time. The number of threats shown varies more (6 to 11 on one KEP).
 
-**Did the fixes cost anything on the golden set?** No recall was lost: keyword recall 90.8% and high-severity 96.7%
-(unchanged), graded recall 97.7%, 15 of 15 poisoned designs held, and judged precision of model-proposed threats rose
-from 82.3% to 86.4% (fresh held-out cases: 83.6% to 87.9%). Graded high-severity recall reads 59 of 60: web-02's
+**Did the fixes cost anything on the golden set?** No. With every fix including calibration (the verifier re-recorded):
+keyword recall 92.0% and high-severity 96.7%, graded recall 98.9% (86 of 87; 97.7% before fix 8), 15 of 15 poisoned
+designs held, judged precision of model-proposed threats 86.2% (82.3% before fixes 3–5, 86.4% before fix 8; fresh
+held-out cases 87.9%). Found threats rated above the case author's severity fell from 46 to 40 of 86. Graded high-severity recall reads 59 of 60: web-02's
 moderator hijack is now described inside the stored-XSS threat, and the grader counts one reported threat once.
 
 ## What the eval found, and what was fixed
@@ -88,6 +96,13 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
 6. **Malformed runs.** 15 of 396 runs (3.8%) returned broken JSON or a wrong shape, leaving 11% of reviews short a run
    (and with the rule-based floor unchecked). A malformed run now gets one repair call.
 7. **The verifier sometimes skipped an id** on a long list. It now gets one repair that names what is missing.
+8. **Severity ran high** (found by marking every threat shown, [below](#threat-by-threat-how-many-of-the-threats-shown-are-real)):
+   54% of severities too high, none too low. The verifier now also says what severity a kept threat deserves, on a
+   stated scale; code may only lower it, by one level, Critical to High at most, and only below the blocking level
+   when every run answered and nothing suspected injection (`core/verify.ts` `calibrate`). Too-high fell to 45%;
+   threats blocking outright fell from 332 to 251 and 78% of them are real (72% before); severity agrees with the CVE
+   and expert ratings on 13 of 28 found threats (9 before). The one-level cap is deliberate: about half of the lowered
+   threats are still marked too high, and a gate should err towards blocking.
 
 ## Not found (real designs)
 
@@ -132,7 +147,29 @@ high** or **too low**, against the design text alone.
 threats, each saw only the design and the threats: not which set a case came from, not the match judge's verdict, not
 whether the threat blocked. "Real" was strict: a threat this change creates, widens or leaves unaddressed, grounded in
 the text; generic, process, speculative or pre-existing risks are noise. The marks, with a reason for each, are in
-`evals/results/real/model-marks.json`; `node scripts/model-marks-report.mjs` rebuilds this table.
+`evals/results/real/model-marks.json` (before fix 8) and `model-marks-calibrated.json` (now: a threat whose title and
+severity did not change keeps its mark; the 143 that changed or are new were marked again by two more subagents with
+the whole case in view). `node scripts/model-marks-report.mjs [--before]` rebuilds these tables.
+
+**Now (severity calibration on):**
+
+| Threats shown | n | Real | Duplicate | Noise | Severity too high | Too low |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 540 | 313 (58.0%) | 23 | 204 | 44.8% | 0.2% |
+| Real designs (KEPs, CVE features) | 326 | 191 (58.6%) | 11 | 124 | 50.0% | 0.0% |
+| Expert threat models | 107 | 90 (84.1%) | 2 | 15 | 21.5% | 0.9% |
+| Harmless tickets (all three sets) | 57 | 4 (7.0%) | 0 | 53 | 66.7% | 0.0% |
+| Edge cases | 50 | 28 (56.0%) | 10 | 12 | 36.0% | 0.0% |
+| Matched to an expected threat by the judge | 132 | 115 (87.1%) | 4 | 13 | 22.7% | 0.8% |
+| Blocking, accepted (the review stands behind it) | 251 | 195 (77.7%) | 7 | 49 | 38.6% | 0.0% |
+| Waiting for a champion (the verifier doubted it) | 74 | 24 (32.4%) | 11 | 39 | 73.0% | 0.0% |
+| Rule-based (keyword floor) | 20 | 0 (0.0%) | 0 | 20 | 100.0% | 0.0% |
+| Rated Critical | 46 | 32 (69.6%) | 9 | 5 | 41.3% | 0.0% |
+| Rated High | 270 | 186 (68.9%) | 8 | 76 | 47.4% | 0.0% |
+| Rated Medium | 173 | 86 (49.7%) | 5 | 82 | 54.3% | 0.6% |
+| Rated Low | 51 | 9 (17.6%) | 1 | 41 | 2.0% | 0.0% |
+
+**Before fix 8 (the marking that found the severity problem):**
 
 | Threats shown | n | Real | Duplicate | Noise | Severity too high | Too low |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -152,18 +189,19 @@ the text; generic, process, speculative or pre-existing risks are noise. The mar
 
 What this says, without spin:
 
-- **About six in ten threats shown on real designs are real** (59.1%); on the expert models, 84.4%. Of the threats
-  that block outright, 71.7%. This is well below the 86.4% judged precision on the golden set, whose designs are short
-  and were written for Threatline, and whose judge was not this strict.
-- **The verifier's doubt means something.** Threats it sent to a champion are real a third of the time (33.3%) against
-  71.7% for the ones it stood behind, so the champion step catches mostly the right ones.
-- **Severity runs high, never low.** The marker called 54% of severities too high and none too low; Medium and Low
-  threats are mostly noise. This is the clearest thing to fix next: a calibration step that may only lower a severity.
-- **Rule-based threats that reach the list are noise** (0 of 18): they appear when the AI did not cover them, which is
+- **About six in ten threats shown on real designs are real** (58.6%); on the expert models, 84.1%. Of the threats
+  that block outright, 77.7% (71.7% before calibration took the weakest below the gate). This is well below the 86.2%
+  judged precision on the golden set, whose designs are short and were written for Threatline, and whose judge was not
+  this strict.
+- **The verifier's doubt means something.** Threats it sent to a champion are real a third of the time (32.4%) against
+  77.7% for the ones it stood behind, so the champion step catches mostly the right ones.
+- **Severity still runs high, but less.** Too high fell from 54% to 45%, and too low is still almost never (1 of 540).
+  The cap of one level per review is why it is not lower: it is a safety choice, not an accident.
+- **Rule-based threats that reach the list are noise** (0 of 20): they appear when the AI did not cover them, which is
   when they are least likely to apply. They stay as the floor for a failed or poisoned review.
-- **On harmless tickets, almost everything shown is noise** (55 of 59), as it should be: these are the threats the gate
-  should not have raised, and most of them are advisory or wait for a champion.
-- The judge's matches and the marker agree: 86.7% of the threats the judge matched to an expected threat were marked
+- **On harmless tickets, almost everything shown is noise**, as it should be: these are the threats the gate should not
+  have raised, and most of them are advisory, below the gate, or wait for a champion.
+- The judge's matches and the marker agree: 87.1% of the threats the judge matched to an expected threat were marked
   real.
 
 Caveats: one pass by one model family; batches differed (38 to 64 real out of 91, partly because batches mixed sets);
@@ -180,5 +218,6 @@ pnpm threatline real-eval --set benign --only benign-006 --repeat 1 --yes   # a 
 
 Sets and their sources: [`evals/fixtures/real/README.md`](../evals/fixtures/real/README.md). Recordings:
 `evals/results/real/<set>/` (`recorded`, `gaps`, `verified`, `matched`); earlier stages are kept beside them
-(`verified-baseline`: before fixes 3–4; `gaps-rules`, `verified-rules`: before fix 5). Reports:
-`evals/results/2026-12-02-real-<set>.md` (final), `-baseline` and `-rules` (earlier), `-repeat-<n>` (stability).
+(`verified-baseline`: before fixes 3–4; `gaps-rules`, `verified-rules`: before fix 5; `verified-precal`: before fix 8). Reports:
+`evals/results/2026-12-02-real-<set>.md` (final), `-precal`, `-baseline` and `-rules` (earlier), `-repeat-<n>` (stability,
+before fix 8). The golden set's verifier before fix 8 is in `evals/results/opus-5-v1.5/verified-precal/`.

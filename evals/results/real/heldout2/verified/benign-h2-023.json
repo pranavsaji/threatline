@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm quadratic frame-selection work and nested-group handling; concrete hang/data-loss attack via crafted deeply nested drawing.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm quadratic selection work on large nested groups in shared scenes; crafted scene hangs victim's editor.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

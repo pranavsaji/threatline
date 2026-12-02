@@ -1,0 +1,10 @@
+{
+  "caseId": "data-01",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants all analysts read access to copied PII table; concrete insider over-access attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design copies full customers table unminimised; distinct from access-model threat, attacks the duplication itself.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Job needs standing production read credential; credential reuse to dump live table is a distinct attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names warehouse load path with no write authentication; tampering with exported customer rows corrupts reports.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Specific: no query/export logging for a full-customer PII dataset readable by all analysts.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Nightly recopy with no retention or deletion propagation; specific to this export of personal data.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states nightly whole-table production read; heavy/re-triggered read degrading production is concrete.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

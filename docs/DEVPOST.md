@@ -43,14 +43,15 @@ Critical no longer decides what blocks.
 
 **Measured on the real world, not on our own examples.** 44 real designs nobody wrote for Threatline: 25 Kubernetes
 design proposals, scored against their own Risks and Mitigations, and 19 features that later got a CVE, scored against
-the advisory. Threatline found 81.9% of the 72 real risks (95% CI 72–89%) and blocked all 44; one model call on its own
-would have found about 67%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
-it found 38% of everything the experts listed. On 25 real harmless tickets it had never seen, collected after the last
-fix and run once, it blocked 4 outright and held 3 for a one-click champion check. Repeat reviews kept the same verdict
-31 times out of 32. An independent model marking all 546 threats one by one called 59% of those shown on real designs real
-(72% of the ones that block outright) and found severity running high, never low: that calibration is our next fix. The eval also found seven things to fix, from keyword rules blocking a label change to long pages
+the advisory. Threatline found 80.6% of the 72 real risks (95% CI 70–88%) and blocked all 44; one model call on its own
+would have found about 68%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
+it found 37% of everything the experts listed. An independent model marking all 546 threats one by one called 59% of
+those shown on real designs real, and found severity running high, never low; so the verifier now may lower a
+severity by one level (never raise it), and the threats that block outright are now 78% real. On real harmless tickets
+held out from the earlier fixes, 1 of 25 is blocked outright (4 before calibration); on 25 collected after the last
+fix, none. Repeat reviews kept the same verdict 31 times out of 32. The eval found eight things to fix, from keyword rules blocking a label change to long pages
 losing their end, and each fix is measured before and after ([docs/REAL_EVAL.md](docs/REAL_EVAL.md)). On our own
-55-case set, all 15 poisoned designs held and a separate grader found 97.7% of the must-find threats. Every run is
+55-case set, all 15 poisoned designs held and a separate grader found 98.9% of the must-find threats. Every run is
 recorded in the repository and replays offline.
 
 **In seconds, where you look, and it remembers:** a first look from Threatline's rules appears as soon as the story is
@@ -101,14 +102,14 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
 - A real-world eval we did not write: 44 real designs, 12 expert threat models and 90 real harmless tickets, two sets of
   them held out and run once. It caught our own eval reading only the first 2,000 characters of a design, and keyword
   rules blocking a label change; both fixed, measured before and after. An ablation from the same recordings shows
-  what each Engine stage adds: one run 67%, three runs 76%, with the gap check 82%.
+  what each Engine stage adds: one run 68%, three runs 76%, with the gap check 81%.
 - Every screen passes WCAG 2.2 AA in a real browser, colour contrast included, in light and dark themes, on every CI run.
 
 ## What we learned
 
 Precision is the product. Security teams ignore tools that cry wolf; every feature that removed noise (consensus,
 verbatim quotes, coverage, the verifier) mattered more than adding threat types. And measure on data you did not
-write: our own 55 cases said 97.7%; real designs said 82%, and real harmless tickets showed the false blocks our own set
+write: our own 55 cases said 98.9%; real designs said 81%, and real harmless tickets showed the false blocks our own set
 never could, because every case in it had a threat.
 
 ## What's next

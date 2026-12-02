@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design only changes message/redraw timing in an editor: \"Treat a deferred prompt like an active one: postpone redrawing until the prompt is dismissed\", with no entry point, permission, data or secret change.\n\nAutomated abuse of a reachable endpoint: none — the design's only invocation is a local editor command, \"nvim --clean +'normal! ix' +'enew | au BufUnload redrawstatus'\"; not applicable.\nStaff/admin screens showing user-supplied content: none — no such screen; the only display is the editor's own \"E37/E162 errors\"; not applicable.\nDelete/moderate/refund/approve/role/money actions without a record: none — the described actions are \":redrawstatus, nvim__redraw(), :s///c\"; not applicable.\nPersonal/financial documents cacheable by browsers or CDNs: none — no HTTP response or document; not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers or another interpreter: none — messages stay in the local message area, \":redraw still drops the pending prompt\"; not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3021\",\n  \"sketch\": {\n    \"components\": [\"Neovim message/hit-enter prompt handling\", \"redraw path (ex_redraw, nvim__redraw)\", \"TUI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

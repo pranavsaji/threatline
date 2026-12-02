@@ -2,6 +2,7 @@ import { severityRank, type Result, type Severity, type Threat } from '@threatli
 import { FittedVerifySchema, verifyPrompt } from '@threatline/prompts';
 import { appError, err, ok } from '@threatline/shared';
 import { callStage, type PipelineDeps, type Usage } from './pipeline.js';
+import { severityOf } from './threats/severity.js';
 
 export interface Verdict4 {
   threatId: string;
@@ -9,6 +10,41 @@ export interface Verdict4 {
   reason: string;
   /** The threat (by id) this one repeats, when the verifier says so. */
   duplicateOf?: string;
+  /** The severity the verifier says a kept threat deserves; only ever used to lower it (`calibrate`). */
+  severity?: Severity;
+}
+
+const SEVERITY_BY_RANK: readonly Severity[] = ['Low', 'Medium', 'High', 'Critical'];
+
+/**
+ * Severity calibration (docs/REAL_EVAL.md): the verifier's severity for a threat it kept may LOWER the threat's
+ * severity, by one level at most, and never raise it. An independent marking of 546 real-world threats found 54% rated
+ * too high and none too low. A drop that would take the threat below the site's blocking level (so it stops gating
+ * Done or merge) is allowed only with `rules`: every run answered and nothing suspected injection, the same guard the
+ * "no security impact" relaxation uses; otherwise the threat stays at the blocking level. Nothing resting on a flagged
+ * source is lowered. Likelihood and impact are lowered with it, so a champion's later edit (which recomputes severity
+ * from them) does not silently undo it, and can raise it back. Pure; idempotent (it starts from `calibration.from`).
+ */
+export function calibrate(t: Threat, proposed: Severity | undefined, opts: { rules: boolean; blockAtOrAbove: Severity; tainted: boolean }): Threat {
+  const { calibration: before, ...plain } = t;
+  const base: Threat = before ? { ...plain, severity: before.from, likelihood: before.likelihood, impact: before.impact } : t;
+  if (!proposed || opts.tainted || severityRank(proposed) >= severityRank(base.severity)) return base;
+  let target = Math.max(severityRank(proposed), severityRank(base.severity) - 1);
+  const block = severityRank(opts.blockAtOrAbove);
+  if (severityRank(base.severity) >= block && target < block && !opts.rules) target = block;
+  if (target >= severityRank(base.severity)) return base;
+  let { likelihood, impact } = base;
+  while (severityRank(severityOf(likelihood, impact)) > target && (impact > 1 || likelihood > 1)) {
+    if (impact > 1) impact--;
+    else likelihood--;
+  }
+  return {
+    ...base,
+    likelihood,
+    impact,
+    severity: SEVERITY_BY_RANK[target]!,
+    calibration: { from: base.severity, likelihood: base.likelihood, impact: base.impact, reason: (t.verification?.reason ?? '').slice(0, 300) },
+  };
 }
 
 /** A gap-check threat still waiting for the verifier: hidden (dismissed, `unconfirmed`) and never verified. */
@@ -65,7 +101,7 @@ export async function engineVerify(deps: Pick<PipelineDeps, 'llm' | 'policy'>, t
     items.map((t, n) => {
       const v = byId.get(ids[n]!)!;
       const dup = v.duplicateOf ? items[Number(v.duplicateOf.slice(1)) - 1] : undefined;
-      return { threatId: t.id, keep: v.keep, reason: named(v.reason), ...(dup && dup.id !== t.id ? { duplicateOf: dup.id } : {}) };
+      return { threatId: t.id, keep: v.keep, reason: named(v.reason), ...(dup && dup.id !== t.id ? { duplicateOf: dup.id } : {}), ...(v.keep && v.severity ? { severity: v.severity } : {}) };
     }),
   );
 }
@@ -122,6 +158,11 @@ export function applyVerification(
     else if (cover && byId.get(cover.id)?.keep === true && cover.state === 'accepted' && severityRank(cover.severity) >= severityRank(t.severity) && !cover.citations.some((c) => opts.taintedFacts?.has(c.factId)))
       u = { ...t, state: 'covered', coveredBy: cover.id, verification };
     else u = { ...t, state: 'dismissed', dismissReason: 'false_positive', verification };
+    // A threat the verifier kept and that is in force may have its severity lowered (never raised).
+    if (v.keep && u.state === 'accepted') {
+      const tainted = u.citations.some((c) => opts.taintedFacts?.has(c.factId));
+      u = calibrate(u, v.severity, { rules, blockAtOrAbove: opts.blockAtOrAbove ?? 'High', tainted });
+    }
     changed.set(u.id, u);
     return u;
   });

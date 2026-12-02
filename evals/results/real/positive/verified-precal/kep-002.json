@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states abstract socket allows any unix user to connect; concrete token-minting escalation attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Generic keyword-rule secrets threat; design does not add new secret storage surface, quote only mentions key lifetime.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names root init container and weakened pod isolation; concrete pivot into control plane.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design offers legacy static-key option; concrete exfiltration of key to mint non-expiring tokens.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design lacks signer authentication; socket squatting to serve rogue signer is concrete and distinct.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design introduces public key cache and rotation motivation; stale key acceptance is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design delegates token generation with no validation; forged claims from signer is distinct attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design makes all token issuance depend on single out-of-process signer socket; DoS concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design pushes access control into plugin with no attribution contract; signing requests untraceable.\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Same rogue-key publication via ExternalPublicKeysGetter/OIDC JWKS already covered.\",\"duplicateOf\":\"T5\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

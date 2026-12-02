@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm cache of 5 originals and remaining OOM crash; concrete attacker-supplied large photos causing app kill.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design quotes confirm cache keeps up to 5 originals and crash only reduced; attacker-placed large photos cause app kill, minor nuisance.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -13,20 +13,20 @@
       "highExpected": 1,
       "highFound": 1,
       "severity": {
-        "higher": 1,
-        "same": 0,
+        "higher": 0,
+        "same": 1,
         "lower": 0
       },
       "shown": 8,
       "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7645,
+      "tokensOut": 2365,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "Tampering",
-          "severity": "Critical",
+          "severity": "High",
           "title": "New commits pushed after approval run without re-approval",
           "plain": "Someone can get an innocent change approved and then quietly replace it with a harmful one before the build runs.",
           "scenario": "A contributor opens a clean fork PR, a maintainer approves the run, and the attacker then force-pushes or adds a commit that changes the workflow YAML or build scripts. If approval is bound to the pull request or the contributor rather than the reviewed commit, the newly pushed malicious code is executed under the earlier approval - a classic approve-then-swap race.",
@@ -44,7 +44,7 @@
           "plain": "A build started from someone else's fork can read the project's passwords and API keys and send them away.",
           "scenario": "Once a maintainer clicks approve, the fork's workflow executes with whatever secrets, variables and runner credentials the job context exposes. An attacker whose PR looks harmless in the diff can hide exfiltration in a referenced script or action and print or POST the secrets out. The design mentions approval as the control but not any restriction on what an approved fork job can read.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -65,7 +65,7 @@
         {
           "n": 4,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "One-time approval permanently trusts a contributor's future pull requests",
           "plain": "Get one innocent pull request approved and every later pull request from you runs without review.",
           "scenario": "An attacker opens a harmless typo-fix fork pull request, a maintainer approves the run, and the contributor is thereafter treated as approved. The attacker then opens a second pull request containing a malicious workflow YAML, which runs with no human review at all. This is the classic bypass of first-time-contributor gating and converts a cheap social step into full runner code execution.",
@@ -79,7 +79,7 @@
         {
           "n": 5,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Write-permission exemption lets any low-trust writer or bot run unreviewed workflows",
           "plain": "Anyone with write access, including bots, skips the review step entirely, so one stolen account owns the build machine.",
           "scenario": "The gate skips approval for anyone who can write to the repository. On a public instance that includes new collaborators, outside bots and integration accounts with broad write scopes. An attacker who phishes or steals one such account, or who is added as a casual contributor, pushes a workflow change and immediately executes code on the runner with repository secrets, with no second pair of eyes.",
@@ -110,7 +110,7 @@
           "plain": "Outsiders can open lots of pull requests to tie up or run up the cost of your build machines.",
           "scenario": "Because fork pull requests from the public internet trigger runs, an attacker scripts mass fork pull requests, or uses a single approved identity, to queue long-running or crypto-mining jobs. Shared runners for the whole instance are starved and compute bills rise. This is specific here: the trigger is reachable by unauthenticated-to-the-project outsiders and each run executes attacker-authored code of arbitrary duration.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -145,14 +145,14 @@
       },
       "shown": 4,
       "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6699,
+      "tokensOut": 643,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "Spoofing",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Algorithm taken from a remotely fetched JWK lets the key publisher choose the verification algorithm",
           "plain": "The key file now decides which signing method is trusted, so anyone who can tamper with that key file can forge logins.",
           "scenario": "A PyJWK is usually built from a JWKS document fetched from an identity provider or a URL under partial attacker influence. Because decode() will 'use the algorithm from the JWK' when algorithms is omitted, whoever controls that JWKS controls which algorithm the relying party accepts. An attacker who can poison or substitute the JWKS (DNS, cache, compromised tenant metadata) sets alg to a weak or symmetric algorithm and then forges tokens that decode() happily verifies, impersonating any user of the application.",
@@ -217,13 +217,13 @@
         "lower": 0
       },
       "shown": 4,
-      "blocking": 3,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 4,
+      "tokensIn": 7856,
+      "tokensOut": 954,
       "misses": [
         {
           "title": "Encryption metadata injection via replication headers on ordinary uploads",
-          "reason": "No reported threat covers metadata header injection via spoofed replication headers on normal PutObject."
+          "reason": "No reported threat addresses metadata header injection via extractMetadataFromMime on PutObject."
         }
       ],
       "threats": [
@@ -248,7 +248,7 @@
           "plain": "Copying client-encrypted files needs extra crypto work, so a few huge uploads can clog replication for everyone.",
           "scenario": "Unlike SSE-S3 replication, SSE-C objects cannot be copied as opaque bytes without key handling, and the test case uses a 514MiB object. Any user allowed to write to a replicated bucket can upload many large SSE-C objects and force sustained crypto and bandwidth work on both sites' replication workers, delaying or stalling replication of all other buckets and driving up egress cost. This is called out because this change newly puts crypto work on the replication path.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 3,
           "samples": 3
@@ -261,23 +261,24 @@
           "plain": "The tests turn off certificate checking, so nothing proves the other site is really the other site before encrypted files are sent to it.",
           "scenario": "Every step of the documented setup and verification uses --insecure, which disables TLS certificate verification on the replication and admin paths. If the shipped feature inherits or tolerates that mode, an attacker on the network between sites can present any certificate, impersonate the peer site, and receive replicated SSE-C objects plus the key material needed to read them. The feature is never exercised with a verified peer identity.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
         },
         {
           "n": 4,
-          "stride": "Tampering",
-          "severity": "Medium",
-          "title": "No integrity check proves the replica is the same encrypted object, especially for multipart uploads",
-          "plain": "Nothing automatically checks that the copied encrypted file is byte-for-byte the same, so corruption or swapping goes unnoticed.",
-          "scenario": "Verification relies on manually eyeballing mc stat/mc cat output, and the only multipart case is a single part-size variation. SSE-C ciphertext re-assembled with different part boundaries at the destination can produce a replica whose ETag or part layout differs, or an attacker with write access to the peer's backend can substitute ciphertext. Because no automated end-to-end verification exists, a corrupted or substituted replica is only discovered when a client fails to decrypt, or silently returns wrong data.",
-          "blocking": false,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Upgrade silently exports previously site-local client-encrypted objects to peer sites",
+          "plain": "After the upgrade, customer-encrypted files that used to stay on one site are automatically copied to other sites, where different operators can reach them, without anyone opting in.",
+          "scenario": "The feature keys off the existing \"site replication enabled\" setting and is labelled a non-breaking new feature, so after upgrade deployments that deliberately kept SSE-C objects on one site begin shipping them to every peer with no operator opt-in or notice. Anyone with read access or admin rights on the peer site, or an operator in a different jurisdiction, now holds ciphertext and SSE-C metadata for data the owner chose to keep local, and the data owner is never told.",
+          "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "votes": 2,
-          "samples": 3
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -289,20 +290,20 @@
       "highExpected": 1,
       "highFound": 1,
       "severity": {
-        "higher": 1,
-        "same": 0,
+        "higher": 0,
+        "same": 1,
         "lower": 0
       },
       "shown": 8,
       "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7916,
+      "tokensOut": 467,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "allow_private opt-in turns webhook delivery into a server-side request forgery probe",
           "plain": "An operator can tick a box to let the webhook point at the server's own internal network and use it to poke at internal systems.",
           "scenario": "An operator (or anyone who gets one operator credential) creates a subscription with allow_private set and a URL pointing at localhost, the cloud metadata service or an internal admin port. The dispatcher then sends every matching event there and records per-target delivery status, so the operator learns which internal hosts/ports respond and receives whatever the internal service returns in the delivery record. This reaches internal services the public API should never touch.",
@@ -368,7 +369,7 @@
         {
           "n": 6,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Event filter is not owner-scoped, so one operator can receive every tenant's bus events",
           "plain": "An operator can subscribe to a broad event type and start receiving other customers' certificate and config events at their own URL.",
           "scenario": "Owner scoping is described only for CRUD visibility. The event filter chooses which bus events a subscription receives, and the dispatcher delivers each event to all matching managed subscriptions. A signed-in operator creates a subscription with a broad filter (e.g. cert.expiring) pointing at a URL they control and then receives the full payloads of other owners' certificate-lifecycle and config events, gaining data and visibility they have no rights to.",
@@ -421,10 +422,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 6,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 5,
+      "blocking": 3,
+      "tokensIn": 7438,
+      "tokensOut": 1271,
       "misses": [],
       "threats": [
         {
@@ -444,7 +445,7 @@
         {
           "n": 2,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Missing or malformed X-Original-URI silently falls back to the check endpoint path",
           "plain": "If the header is missing, Anubis checks the wrong address and lets everything through instead of blocking.",
           "scenario": "Before this change the checked path was always the check endpoint, so path rules were dead. If the new code keeps that behaviour whenever the header is absent, empty or unparsable, an attacker (or a single nginx misconfiguration) removes the header and every path_regex deny rule fails open instead of failing closed. Scrapers then hit expensive endpoints with no challenge and operators see no error telling them policy is inert.",
@@ -470,23 +471,10 @@
         {
           "n": 4,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Oversized or adversarial X-Original-URI values drive regex CPU exhaustion",
           "plain": "A flood of requests with huge fake addresses can make the rule matching so slow that the whole site stops responding.",
           "scenario": "Every protected request now triggers path_regex evaluation against an attacker-controlled header of attacker-chosen length. An unauthenticated attacker sends many requests with very long X-Original-URI values crafted against a backtracking-prone operator regex; each subrequest burns CPU in the Anubis checker. Because nginx blocks on the auth subrequest, exhausting Anubis stalls or denies traffic for the entire protected site.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 2,
-          "samples": 3
-        },
-        {
-          "n": 5,
-          "stride": "Repudiation",
-          "severity": "Medium",
-          "title": "Attacker-controlled path in logs allows log forging and misleading decision records",
-          "plain": "Because the address in the logs comes from the visitor, they can fake or scramble the record of what they visited.",
-          "scenario": "The path Anubis logs and reports for each allow/deny decision now comes from a client header. An attacker embeds CRLF or fake log-line structure in X-Original-URI, or simply sends a benign-looking path while attacking another, so operator logs and dashboards record the wrong path for each decision. Incident responders cannot tell which URLs were actually probed, and injected lines can hide real activity.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
@@ -494,7 +482,7 @@
           "samples": 3
         },
         {
-          "n": 6,
+          "n": 5,
           "stride": "InformationDisclosure",
           "severity": "Low",
           "title": "Policy rules and hidden routes enumerated by probing the check API with varied paths",
@@ -725,9 +713,9 @@
         "lower": 0
       },
       "shown": 6,
-      "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 2,
+      "tokensIn": 7646,
+      "tokensOut": 1095,
       "misses": [],
       "threats": [
         {
@@ -760,11 +748,11 @@
         {
           "n": 3,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Out-of-range or malformed token IDs crash or hang detokenization",
           "plain": "Sending nonsense token numbers can make the server throw errors or fall over instead of politely refusing.",
           "scenario": "Derender must map numeric token IDs to vocabulary entries and parse \"token_id:N\" placeholders into real token strings with bytes populated. A caller sends negative IDs, IDs beyond the vocabulary size, non-integer values or malformed placeholder strings. If these are passed straight to the tokenizer, the endpoint raises an unhandled index or decode error; repeated calls produce error loops or kill the shared render worker, affecting all served requests.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -773,11 +761,11 @@
         {
           "n": 4,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Text that looks like a \"token_id:N\" placeholder is resolved as one",
           "plain": "A user's text can imitate the internal placeholder format, so the server swaps in token text that the model never produced.",
           "scenario": "Logprob placeholders are carried as strings in the format \"token_id:N\". Because the placeholder namespace is the same as ordinary string content, user-influenced text that reaches a logprob or content field as the literal \"token_id:12345\" can be mistaken for a placeholder and rewritten into arbitrary token text and bytes during resolution. An attacker shapes a prompt so the returned response contains token strings and bytes fields that never came from the model, corrupting logprob-based scoring, guardrails or evaluation downstream.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -786,11 +774,11 @@
         {
           "n": 5,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Stateless derender decodes any caller's token IDs, turning captured tokens into plaintext",
           "plain": "Anyone who can call the new endpoints can turn someone else's captured token numbers back into readable text.",
           "scenario": "The derender endpoints are stateless and keep no notion of which session or tenant owns the data, so anyone able to reach the render server can POST token IDs they obtained elsewhere (traced generate-server responses, logs, a shared queue, another tenant's workload) and receive the detokenized text plus resolved logprob token strings. This converts opaque token IDs, which the generate server emits precisely because it has no tokenizer, into readable prompt and completion content belonging to other users.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -826,9 +814,9 @@
         "lower": 0
       },
       "shown": 8,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 8466,
+      "tokensOut": 523,
       "misses": [
         {
           "title": "Request-selected GPU video decoder bypasses VRAM reservation",
@@ -878,12 +866,12 @@
         {
           "n": 4,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Unvalidated semaphore budget can be set so it starves KV cache or deadlocks every decode",
           "plain": "The GPU memory budget is set by hand with no guardrails, so a bad number can either kill performance or hang every video request.",
           "scenario": "The semaphore budget is a hand-tuned operator parameter subtracted from the KV cache budget, plus a fixed amount per decoder. An operator or a templated deployment config that sets it too high leaves almost no KV cache (collapsing throughput or failing to fit the model), and setting it below the per-request need makes every decode block forever on an acquire that can never succeed. The design explicitly defers guidance and automation, so misconfiguration is the expected case.",
-          "blocking": true,
-          "state": "needs_human",
+          "blocking": false,
+          "state": "accepted",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -951,20 +939,20 @@
       "highExpected": 1,
       "highFound": 1,
       "severity": {
-        "higher": 1,
-        "same": 0,
+        "higher": 0,
+        "same": 1,
         "lower": 0
       },
       "shown": 4,
       "blocking": 3,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7062,
+      "tokensOut": 332,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "GitHub token sent to third-party storage hosts when a redirect is followed",
           "plain": "The app's GitHub password-equivalent token gets handed to whatever download server GitHub points it at.",
           "scenario": "A download request to the GitHub API is redirected to an asset host run by another provider. Because the Authorization header is replayed on the redirect, whoever operates (or logs requests on) that storage endpoint receives the GitHub PAT and can read or write the repositories and releases the token grants. With custom update servers the redirect target is chosen by the server operator, so any update host can harvest every client's token.",
@@ -977,7 +965,7 @@
         {
           "n": 2,
           "stride": "Spoofing",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Weak same-origin check lets a lookalike host still receive the auth header",
           "plain": "A domain that only looks like github.com could be mistaken for the real one and still be given the token.",
           "scenario": "The fix keeps the header for 'legitimate GitHub API endpoints'. If that decision is made by substring, suffix or hostname-prefix matching rather than exact scheme/host/port comparison, an attacker who controls a redirect target such as api.github.com.attacker.example or evil-api.github.com.co is treated as same-origin and still receives the PAT. The attacker then uses the token against the real GitHub API.",
@@ -1026,23 +1014,23 @@
       "highFound": 1,
       "severity": {
         "higher": 0,
-        "same": 1,
-        "lower": 0
+        "same": 0,
+        "lower": 1
       },
       "shown": 6,
-      "blocking": 6,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 2,
+      "tokensIn": 7295,
+      "tokensOut": 1147,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Unsupported PDF versions silently produce a corrupted file because correctness is never verified",
           "plain": "Newer PDFs are not really supported, so appending can quietly produce a broken document nobody notices.",
           "scenario": "The author states the implementation covers PDFs up to version 1.4 and has no way to check the result beyond opening it and looking at it. PDF 1.5+ uses cross-reference streams and object streams, where the pre-1.4 assumptions about a plain xref table do not hold. Feeding such a file to the append path rewrites a structure the code misread; the output may open in one viewer and be rejected or show missing pages in another. Downstream systems accept a document whose integrity was never checked, and signed documents are invalidated without warning.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -1051,11 +1039,11 @@
         {
           "n": 2,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Interrupted in-place append destroys the original document",
           "plain": "If appending a page fails halfway, the original PDF is left broken and the user's only copy is gone.",
           "scenario": "Appending pages means modifying a file that already exists and that the user may have no other copy of. If the implementation writes the new pages and rewrites the trailer/xref directly into the original file, any failure part-way through (unsupported PDF construct, disk full, process killed, exception while encoding the image) leaves a file whose xref no longer matches its contents. The original document is then unreadable, and no backup exists. Any user able to trigger a failing append can wipe stored documents.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -1077,11 +1065,11 @@
         {
           "n": 4,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Malformed existing PDF makes the append parser exhaust memory or hang",
           "plain": "A booby-trapped PDF handed to the appender could make the program eat all the memory and stop serving everyone.",
           "scenario": "To append a page, the code must first parse the existing PDF's xref table, trailer and object graph. An attacker who can supply the 'existing' PDF to an application that uses this feature (document service, scan-to-PDF pipeline) submits a file with a huge or self-referencing object graph or a bogus xref offset. The parser loops or allocates until the worker dies, taking down the conversion service for all users.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -1104,11 +1092,11 @@
         {
           "n": 6,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Appending a page to an encrypted or permission-restricted PDF strips its protection",
           "plain": "Adding a page to a password-protected or restricted PDF could quietly remove that protection, so the document opens for anyone.",
           "scenario": "The feature rewrites an existing document's structure to add a page, with support limited to \"PDFs up to version 1.4\". Standard-security-handler PDFs of that era store strings and streams encrypted and carry an /Encrypt dictionary plus permission flags. A caller (or any user who hands a protected document to a service that stamps pages onto it) appends one page; if the append path writes the new trailer without honouring /Encrypt, the resulting file either loses its password/permission protection or mixes plaintext and encrypted objects. Confidential documents then open for anyone holding the…",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -1130,15 +1118,15 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 6,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 4,
+      "tokensIn": 8247,
+      "tokensOut": 501,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "?embed=1 bypasses the new pad-page route and serves raw timeslider HTML",
           "plain": "Adding ?embed=1 to the old history link skips the new page and hands over the pad's history anyway.",
           "scenario": "The redirect is the only thing pushing visitors onto the hardened pad page, but appending ?embed=1 skips it and returns the timeslider HTML directly, with slider, settings and export controls still working. Anyone who knows a pad name can request /p/:pad/timeslider?embed=1 and read or export the pad's full history from a route the design itself flags as not yet protected, sidestepping whatever checks the pad page applies.",
@@ -1151,7 +1139,7 @@
         {
           "n": 2,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Knowingly breaking all plugins can silently disable access-control plugins",
           "plain": "The change knowingly breaks plugins, and some plugins are what enforce who may open a pad.",
           "scenario": "The change is described as breaking plugins, with fixes deferred until after merge, while plugin chrome stays mounted in the new shell. Etherpad deployments commonly rely on plugins for authentication, pad-level permissions and read-only enforcement. If those hooks stop firing in history mode, a visitor who should be blocked or read-only can reach pad content through the new in-place history path while the UI still looks normal.",
@@ -1164,11 +1152,11 @@
         {
           "n": 3,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Hidden but still-live editor accepts input while the user believes they are viewing history",
           "plain": "The real editor is still connected behind the history view, so typing or a plugin could silently change the live pad.",
           "scenario": "In history mode the live ACE iframe is only hidden and its socket stays open, while chat, plugin chrome and settings remain mounted. Keystrokes, pastes, autofill or a plugin that was written for the old separate-page behaviour can still reach the live editor or send live operations, so changes are committed to the current pad and attributed to the viewer while the screen shows a historical revision. The author already notes plugins are broken by this change.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -1195,7 +1183,7 @@
           "plain": "A crafted history URL could make the server redirect visitors to an attacker's site.",
           "scenario": "The redirect builds its Location header from the :pad segment of the request URL and preserves it. If the segment is reflected without canonicalisation, a crafted path such as a protocol-relative or traversal-encoded pad name produces a Location pointing at an attacker host, turning a trusted Etherpad link into a phishing hop; encoded CR/LF in the same value risks header splitting. Anyone can send the request and share the resulting link.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3,
@@ -1204,11 +1192,11 @@
         {
           "n": 6,
           "stride": "Spoofing",
-          "severity": "High",
+          "severity": "Medium",
           "title": "History mode entered from a link can present old content as live if the banner does not render",
           "plain": "A shared link can open an old version of a pad, and if the history banner is missing the reader thinks it is current.",
           "scenario": "The only signals that content is historical are a sticky banner and a sepia tint, and the banner text arrives asynchronously from the iframe via a mutation observer. An attacker shares /p/:pad#rev/N (or a legacy #NN link that the shim rewrites). If the banner or tint is late, blocked by a plugin or by custom pad CSS, the victim reads a chosen old revision believing it is the current document and acts on outdated content, for example an old credential, price or decision.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -1244,8 +1232,8 @@
       },
       "shown": 5,
       "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7220,
+      "tokensOut": 345,
       "misses": [
         {
           "title": "Command injection through SSH proxy URL in repo-server",
@@ -1335,9 +1323,9 @@
         "lower": 1
       },
       "shown": 6,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 7387,
+      "tokensOut": 385,
       "misses": [],
       "threats": [
         {
@@ -1410,11 +1398,11 @@
         {
           "n": 6,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Hook delete policy can leave an orphaned hook workload and its token as a persistent foothold",
           "plain": "A cleanup job can be configured to stay behind forever after the app is deleted, leaving an unmanaged pod and cluster credentials nobody is watching.",
           "scenario": "A hook author chooses a delete policy that keeps hook resources (never delete), or the reaper fails after the Application object is gone. The hook Job, its pod and its service account token stay in the destination cluster with no owning Application, so Argo CD no longer reconciles, shows or prunes them. An attacker uses that leftover workload and token as long-lived cluster access that is invisible to drift detection and the Argo CD UI.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -1431,14 +1419,14 @@
       "highExpected": 0,
       "highFound": 0,
       "severity": {
-        "higher": 1,
-        "same": 0,
+        "higher": 0,
+        "same": 1,
         "lower": 0
       },
       "shown": 10,
-      "blocking": 9,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 7,
+      "tokensIn": 9401,
+      "tokensOut": 668,
       "misses": [],
       "threats": [
         {
@@ -1509,11 +1497,11 @@
         {
           "n": 6,
           "stride": "Spoofing",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Sessions survive after the identity provider disables or deprovisions the operator",
           "plain": "Turning someone off in the identity provider does not kick them out of the mesh UI; their open session keeps working.",
           "scenario": "RP-initiated logout is out of scope and nothing re-checks the provider after login, so a nebula-mesh session created by OIDC stays valid for its full lifetime. A leaver or a compromised account that IT disables in Keycloak/Okta, or an operator removed from nebula-admins, keeps full access to the mesh management UI from an existing browser session, and a shared-workstation session is not terminated when the operator logs out of the IdP.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -1535,11 +1523,11 @@
         {
           "n": 8,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Unauthenticated login endpoint lets bots fill the server-tracked state store",
           "plain": "Anyone who can reach the login page can spam it until the server runs out of room to track logins, blocking real admins.",
           "scenario": "/ui/oidc/login is reachable without authentication and allocates a server-tracked one-time state entry per call. A script on the management network loops the endpoint and creates unbounded state records, exhausting memory or the state table and causing legitimate operators' callbacks to fail state verification, locking admins out of the mesh UI during an incident. Also drives repeated discovery/JWKS traffic to the provider.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -1588,20 +1576,20 @@
         "same": 0,
         "lower": 1
       },
-      "shown": 7,
-      "blocking": 3,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 6,
+      "blocking": 1,
+      "tokensIn": 8211,
+      "tokensOut": 499,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "Spoofing",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Any traffic on the unknown TCP path can be crafted to look like MongoDB and inject fake spans",
           "plain": "Someone could send ordinary traffic shaped like MongoDB and get made-up database calls to show up in monitoring.",
           "scenario": "Detection is heuristic: anything on the unknown TCP path is speculatively parsed as a Mongo packet. A user who can make an instrumented service open or accept a TCP connection carrying bytes they control can shape them into a valid OP_MSG header and inject spans with arbitrary operation, collection and db names. This pollutes dashboards, hides real activity and can be used to make an attacker's own actions look like routine database calls.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -1650,7 +1638,7 @@
         {
           "n": 5,
           "stride": "Tampering",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Partial BSON parsing attributes operations to the wrong database or collection",
           "plain": "When only part of a message is captured, the tool may guess the database name and blame the wrong database for an operation.",
           "scenario": "The proposed incomplete BSON parser works with whatever bytes arrived and omits fields such as the $db namespace. An attacker, or ordinary large requests, pad the message so $db falls outside the buffer; the span is then recorded against a default, previous or guessed database. Capacity decisions, data-residency evidence and audit trails built from these spans point at the wrong database, and activity against a sensitive database is attributed elsewhere.",
@@ -1663,24 +1651,10 @@
         {
           "n": 6,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Attacker-chosen operation, collection and db names become unbounded metric labels",
           "plain": "Names taken from network traffic are used as metric labels, so an attacker can flood the metrics system with endless new label values and run up cost.",
           "scenario": "Operation, collection and db name are read straight from BSON keys and values on the unknown TCP path and used to build spans and metrics. A user who can trigger queries with per-request unique collection names, or who sends forged OP_MSG packets with random first keys, creates a new distinct label value on every request. The metrics backend creates a time series per value, exhausting cardinality limits, ballooning storage and ingest cost, and making existing database dashboards unusable for every workload on the node.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 1,
-          "gap": true
-        },
-        {
-          "n": 7,
-          "stride": "Repudiation",
-          "severity": "Low",
-          "title": "Compressed or legacy MongoDB traffic produces no spans, so database activity leaves no trace",
-          "plain": "Database calls using compression or older message types are invisible to the new monitoring, so someone can hide what they did in the database.",
-          "scenario": "Only OP_MSG in a single event is parsed; OP_COMPRESSED, legacy opcodes and multi-packet flows are explicitly deferred. An insider or an attacker who has reached the database from inside enables wire compression or uses a legacy/older driver, and their mass reads, updates or deletes generate no spans or metrics at all while equivalent plaintext traffic is recorded. Operators believe they have database visibility, so the abusive activity goes unseen and the actor can deny it.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
@@ -1702,10 +1676,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 5,
+      "shown": 6,
       "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7789,
+      "tokensOut": 437,
       "misses": [
         {
           "title": "Path traversal in git resolver reads arbitrary pod files",
@@ -1716,7 +1690,7 @@
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Git credentials exposed through process arguments, environment and git error output",
           "plain": "Running git as a separate program can put repo passwords into command lines and error messages where others can read them.",
           "scenario": "Invoking an external binary moves the repository URL and any token or SSH material out of the Go process and into command-line arguments, environment variables and child-process stderr. Any other container in the pod, a node-level reader of /proc, or anyone who can read the resolution request status or resolver logs can recover an embedded credential from the URL or from verbose git failure messages, then clone private repositories the resolver can reach.",
@@ -1778,6 +1752,20 @@
           "votes": 1,
           "samples": 1,
           "gap": true
+        },
+        {
+          "n": 6,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Resolution silently breaks on providers without allowReachableSHA1InWant",
+          "plain": "On git servers like Gitea, pinning to a plain commit SHA will stop resolving after the switch, and the notes tell admins nothing needs doing.",
+          "scenario": "A user pins a pipeline to a commit SHA that is not at a ref head on a provider such as Gitea. Because shallow fetching of arbitrary revisions depends on the server enabling uploadpack.allowReachableSHA1InWant, every resolution for those pipelines fails after the upgrade while the release note tells operators 'no user action is required', so pipeline runs stop (or fall back to the full-depth fetch the change was meant to avoid) with no warning.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -1793,21 +1781,21 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 7,
-      "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 8,
+      "blocking": 3,
+      "tokensIn": 8482,
+      "tokensOut": 603,
       "misses": [
         {
           "title": "Route allow-list bypass through batch sub-requests",
-          "reason": "No reported threat covers batch sub-request bypass of routeAllowList check."
+          "reason": "No reported threat addresses batch sub-request bypass of route allowlist middleware."
         }
       ],
       "threats": [
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "File routes stay externally reachable despite a deny-all allowlist",
           "plain": "Even with the new block on, file download and upload URLs are still open to the internet.",
           "scenario": "The feature is sold as categorically blocking external access, but file routes are carved out. An operator who sets routeAllowList to only /functions still exposes the file endpoints to anonymous clients, who can request or probe stored file URLs and, where fileUpload permissions are permissive, upload content. The gap is invisible from the allowlist configuration itself.",
@@ -1820,7 +1808,7 @@
         {
           "n": 2,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Master key or maintenance key header fully bypasses the route block",
           "plain": "Anyone holding the master key skips the new block entirely, so a leaked key still opens every route.",
           "scenario": "The restriction is skipped for any request carrying the master or maintenance key. An attacker (or a contractor with the key, or anyone who extracts a key accidentally shipped in a client build, CI log or mobile app) sends the header from the external network and reaches all 82 routes with full privileges, so the new control adds no defence in the exact case it matters most. No key-origin restriction is described.",
@@ -1846,11 +1834,11 @@
         {
           "n": 4,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Deny-all over the health endpoint breaks monitoring and load balancers",
           "plain": "Turning the block on also blocks the health check, which can make your load balancer kill healthy servers.",
           "scenario": "The health endpoint is inside the deny-all set. An operator enabling routeAllowList without listing it causes external load-balancer and uptime probes to receive OPERATION_FORBIDDEN; the orchestrator marks healthy instances unhealthy and cycles or drains them, producing a self-inflicted outage. An attacker who can nudge configuration or simply waits for the common misconfiguration benefits from the resulting instability.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -1859,11 +1847,11 @@
         {
           "n": 5,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Attacker-controlled path matched against operator regexes can hang the server (ReDoS)",
           "plain": "A badly written pattern plus a long web address can make the server grind to a halt, and anyone on the internet can trigger it.",
           "scenario": "Every external request path is tested against the configured regex patterns before any other processing. If an operator writes a pattern with nested quantifiers or alternation (e.g. /classes/(a+)+/.*), an anonymous attacker sends long crafted paths that force catastrophic backtracking in the single-threaded Node event loop, stalling the whole Parse Server with a handful of cheap requests. Because the check runs before authentication, no account is needed.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -1885,10 +1873,24 @@
         {
           "n": 7,
           "stride": "Repudiation",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Blocked-route denials leave no record, so allowlist probing of all 82 routes goes unseen",
           "plain": "Requests the new block rejects are silently dropped, so an attacker can quietly test every route to find which ones are open and nobody sees it.",
           "scenario": "An anonymous external attacker sweeps all 82 API routes to learn which ones the operator allowlisted. Because requests are rejected before authentication, authorization, parsing or business logic and the response is a sanitized 'Permission denied' indistinguishable from CLP denials, the design records nothing about the denied path or its source. Operators get no signal that reconnaissance happened, and later abuse of an allowed route cannot be correlated to the earlier mapping.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
+        },
+        {
+          "n": 8,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Over-broad operator regex patterns silently admit routes that were meant to be denied",
+          "plain": "The allowlist is written as regular expressions, so one sloppy pattern can quietly open many more routes than the operator intended.",
+          "scenario": "Because the allowlist is 'an array of regex patterns' written by hand, an operator pattern with an unescaped dot or a wildcard (for example /functions/.* or /classes/News.) is auto-anchored and compiled once at startup but still matches far more than intended, exposing every Cloud Function or a neighbouring class to anonymous external clients. The deny-all design gives no runtime signal, so the operator believes the route is blocked while an external attacker reaches it directly.",
           "blocking": false,
           "state": "accepted",
           "origin": "agent",
@@ -1912,8 +1914,8 @@
       },
       "shown": 5,
       "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7160,
+      "tokensOut": 371,
       "misses": [
         {
           "title": "Remote content served at the app origin via the native HTTP proxy path",
@@ -1937,7 +1939,7 @@
         {
           "n": 2,
           "stride": "Spoofing",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Natively routed GETs carry the native cookie jar, so web content can ride the user's sessions",
           "plain": "The app's own network layer attaches the user's login cookies, so page code can make requests as the logged-in user and read the answers.",
           "scenario": "Native HTTP clients attach cookies and credentials from the shared native cookie/credential store. Attacker-controlled script in the WebView issues GET requests to an authenticated endpoint on another origin; the native handler sends the user's session cookie and returns the authenticated response. The attacker performs state-changing GET actions and extracts session-protected data, effectively acting as the user without ever stealing a token.",
@@ -1950,7 +1952,7 @@
         {
           "n": 3,
           "stride": "Tampering",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Response security headers dropped when the native handler feeds bytes back into the WebView",
           "plain": "If the app strips the response's content-type and safety headers, remote content can be treated as code and run with the app's privileges.",
           "scenario": "The stated goal is to avoid encoding/decoding responses through the bridge, so responses are delivered by the protocol handler directly. If Content-Type, X-Content-Type-Options, Content-Disposition or CSP from the upstream response are not preserved, remote attacker-controlled content can be mis-sniffed and executed in the app's privileged origin, turning a fetched resource into script with access to Capacitor plugins.",
@@ -1963,7 +1965,7 @@
         {
           "n": 4,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Natively routed GET/HEAD reaches local files and loopback/internal addresses the WebView would block",
           "plain": "Web page code could ask the native layer to read local app files or internal network services, which a normal browser request would refuse.",
           "scenario": "Script in the WebView (an injected payload or any remote/third-party content the app loads) calls fetch('file:///data/data/<app>/shared_prefs/...') or fetch('http://127.0.0.1:<port>/') or an internal RFC1918 address. Because the design routes bodiless GET/HEAD to native protocol handlers instead of the WebView network stack, the request runs with full app privileges and outside WebView scheme/private-network restrictions, returning local app files, device storage or internal service responses to the page.",
@@ -2003,9 +2005,9 @@
         "lower": 0
       },
       "shown": 5,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 7526,
+      "tokensOut": 366,
       "misses": [],
       "threats": [
         {
@@ -2025,11 +2027,11 @@
         {
           "n": 2,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Loosened scalar accepts ambiguous local numbers, so downstream code trusts a non-E.164 value",
           "plain": "The phone field now accepts several different ways of writing the same number, so systems that trust it can disagree about who a number belongs to.",
           "scenario": "The stated goal is E.164 compliance, but the accepted examples include a bare local number with no country code and numbers with spaces and brackets. Any caller can store '2191755194' or '+62 (21) 9175 5194' where downstream services (SMS delivery, notification, account contact matching) assume a canonicalised E.164 string. An attacker picks a format that normalises to someone else's number in one service and to theirs in another, corrupting contact records or redirecting notifications. The scalar validates but does not normalise.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -2080,7 +2082,7 @@
       "id": "kep-001",
       "source": "kep",
       "expected": 5,
-      "found": 5,
+      "found": 4,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -2088,11 +2090,16 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 8,
-      "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
-      "misses": [],
+      "shown": 7,
+      "blocking": 5,
+      "tokensIn": 8582,
+      "tokensOut": 573,
+      "misses": [
+        {
+          "title": "Audit webhook redirected to hide actions",
+          "reason": "No reported threat covers redirecting webhook config specifically to hide actions while keeping audit running."
+        }
+      ],
       "threats": [
         {
           "n": 1,
@@ -2139,11 +2146,11 @@
         {
           "n": 4,
           "stride": "Spoofing",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Audit webhook receivers have no way to authenticate the apiserver",
           "plain": "The audit log receiver cannot tell whether events really came from the cluster, so fake entries can be injected.",
           "scenario": "The client config carries only a CA bundle and the design notes authentication parameters 'may require' additive work, so as written the apiserver sends audit events with no client credential. Anyone who can reach the receiving audit endpoint, or who can present a cert chaining to the attacker-supplied caBundle, can inject fabricated audit events or impersonate the sink. Forged records mislead compliance and detection tooling, and a MITM sink can silently swallow real events.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -2188,21 +2195,6 @@
           "origin": "agent",
           "votes": 1,
           "samples": 1,
-          "gap": true,
-          "matched": "Audit webhook redirected to hide actions"
-        },
-        {
-          "n": 8,
-          "stride": "InformationDisclosure",
-          "severity": "Critical",
-          "title": "Audit feed can be configured without TLS verification, exposing full events to a network attacker",
-          "plain": "If the audit webhook is set up without a proper certificate check, anyone on the network between the apiserver and the receiver can read or alter the whole audit stream.",
-          "scenario": "caBundle is an optional field and the auth parameters are explicitly unsettled, so a configuration can use a plain http URL or an empty caBundle. An attacker positioned on the network path between the apiserver and the webhook receiver then reads the entire audit stream, which at RequestResponse level contains request and response bodies (secrets, tokens, personal data), and can also drop or modify batches in flight so the recorded trail no longer matches reality.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 1,
           "gap": true
         }
       ]
@@ -2219,16 +2211,16 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 8,
-      "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 9,
+      "blocking": 6,
+      "tokensIn": 9359,
+      "tokensOut": 1904,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Any local user can connect to the abstract-namespace signing socket and mint service account tokens",
           "plain": "If the signing socket uses the abstract namespace, any program on the machine can ask for a login token for any account unless the signer writes its own checks.",
           "scenario": "The signing endpoint may be an abstract unix socket, and the design states any unix user on the node can connect to it. Access control is pushed onto the plugin implementation ('must get the UID and GID of the calling user'). A low-privileged process or compromised container on the control-plane node connects to the socket and asks the signer to sign a JWT for a privileged service account (e.g. a controller with cluster-admin), then uses that token against kube-apiserver and takes over the cluster.",
@@ -2240,6 +2232,19 @@
         },
         {
           "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Credentials or secrets leaked",
+          "plain": "Someone could find a password or key and use it to get in.",
+          "scenario": "Passwords, API keys or signing keys end up in code, logs, prompts or responses where attackers can read them.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 3,
           "stride": "ElevationOfPrivilege",
           "severity": "High",
           "title": "Filesystem socket setup breaks kube-apiserver pod isolation via root init container and shared group",
@@ -2252,20 +2257,20 @@
           "samples": 3
         },
         {
-          "n": 3,
+          "n": 4,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Legacy token support option leaves non-expiring tokens and static signing keys on disk",
           "plain": "A supported fallback keeps the old key file on disk and issues tokens that never expire, so stealing that file gives permanent access.",
           "scenario": "One documented option is to keep the kube-controller-manager legacy token loop running with static signing keys and stitch those public keys into the external signer's JWKS. This defeats the stated security motivation: the static private key stays on the kube-apiserver/controller filesystem where anyone with privileged access can exfiltrate it, and the resulting legacy tokens never expire. An attacker who reads the key file can mint permanent tokens for any service account, and rotation via the HSM does not revoke them.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
           "samples": 3
         },
         {
-          "n": 4,
+          "n": 5,
           "stride": "Spoofing",
           "severity": "High",
           "title": "kube-apiserver does not authenticate the external signer, so an attacker can squat the socket and become the cluster's…",
@@ -2279,7 +2284,7 @@
           "matched": "Unauthorized caller mints tokens via signer API"
         },
         {
-          "n": 5,
+          "n": 6,
           "stride": "Spoofing",
           "severity": "High",
           "title": "Stale public key cache keeps accepting tokens signed by rotated or revoked keys",
@@ -2292,7 +2297,7 @@
           "samples": 3
         },
         {
-          "n": 6,
+          "n": 7,
           "stride": "Tampering",
           "severity": "High",
           "title": "Tokens returned by the signer are not validated, letting a compromised signer forge arbitrary claims",
@@ -2306,7 +2311,7 @@
           "matched": "External signer alters token headers or claims"
         },
         {
-          "n": 7,
+          "n": 8,
           "stride": "DenialOfService",
           "severity": "High",
           "title": "Unavailable or slow external signer stops all service account token issuance and authentication cluster-wide",
@@ -2319,7 +2324,7 @@
           "samples": 3
         },
         {
-          "n": 8,
+          "n": 9,
           "stride": "Repudiation",
           "severity": "Medium",
           "title": "No attribution for signing requests, so forged-token issuance cannot be traced",
@@ -2346,9 +2351,9 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 4,
+      "tokensIn": 8996,
+      "tokensOut": 620,
       "misses": [],
       "threats": [
         {
@@ -2368,7 +2373,7 @@
         {
           "n": 2,
           "stride": "Tampering",
-          "severity": "Critical",
+          "severity": "High",
           "title": "volumeAttributes from the pod spec are passed straight into the driver as volume_context",
           "plain": "Whatever the user types into the pod's volume settings is trusted by the storage driver, which runs with high privilege on the node.",
           "scenario": "The design states volumeAttributes travel into NodePublishVolumeRequest.volume_context with meaning defined by the driver and no schema enforced by Kubernetes. An attacker crafts attributes such as host paths, mount options, URLs or flags that the driver interprets, aiming at path traversal onto the node filesystem, pointing the driver at an attacker-controlled backend, or turning on debug or no-verify behaviour. The kubelet runs as root on the node, so a mishandled attribute can become node compromise.",
@@ -2381,11 +2386,11 @@
         {
           "n": 3,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Inline volumes escape PVC quotas, so a single pod spec can exhaust node storage and driver capacity",
           "plain": "Storage limits are counted on claim objects, and inline volumes have none, so one user's pods can use up a node's storage and knock over their neighbours.",
           "scenario": "ResourceQuota and storage limits are expressed against PersistentVolumeClaims. An inline volume needs no claim, and the design explicitly drops topology and placement handling, so a user submits pods declaring many inline volumes each triggering NodePublishVolume on the node. The driver and kubelet mount path, inodes or backend capacity are exhausted, taking down workloads of other tenants on the same node with a single low-effort pod submission.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -2460,9 +2465,9 @@
         "lower": 0
       },
       "shown": 6,
-      "blocking": 3,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 1,
+      "tokensIn": 7980,
+      "tokensOut": 455,
       "misses": [],
       "threats": [
         {
@@ -2476,16 +2481,17 @@
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
-          "samples": 3
+          "samples": 3,
+          "matched": "API server made to fetch data from attacker-chosen endpoint"
         },
         {
           "n": 2,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Cluster operators cannot disable the insecure option for their cluster",
           "plain": "There is no switch for an operator to turn this risky option off cluster-wide.",
           "scenario": "The capability lives in the core API as an optional field with the only control being that clients opt in. A cluster that never wants backend TLS verification skipped has no feature gate or apiserver flag described to refuse such requests, so the weaker path is permanently reachable by anyone authorized for pod logs and any admission or policy tooling must be written from scratch to block it.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -2502,24 +2508,10 @@
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
-          "samples": 3,
-          "matched": "API server made to fetch data from attacker-chosen endpoint"
-        },
-        {
-          "n": 4,
-          "stride": "Tampering",
-          "severity": "Medium",
-          "title": "Insecure transport reused beyond log fetches lets an impostor steal apiserver credentials",
-          "plain": "The unsafe connection code could later be used for more than logs, which would let a fake node point the server's powerful credentials somewhere else.",
-          "scenario": "Containment rests on two coding details: the log streamer blocks redirects and the destination URL is apiserver-chosen. The proposal adds a reusable 'purpose built transport for insecure connections' on NodeTransport, and bidirectional proxying is only a non-goal, not a prohibition. If a later change reuses that transport for exec/attach/port-forward, or redirect blocking regresses, an impostor kubelet redirects the apiserver's high-powered client certificate at a destination of its choosing.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 2,
           "samples": 3
         },
         {
-          "n": 5,
+          "n": 4,
           "stride": "Repudiation",
           "severity": "Low",
           "title": "No record that a log response came from an unverified backend",
@@ -2532,13 +2524,27 @@
           "samples": 3
         },
         {
+          "n": 5,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Unverified log stream injects terminal escape sequences and forged lines into admin tooling",
+          "plain": "A fake kubelet can send control characters and fake log lines that mess with an admin's terminal or poison log dashboards.",
+          "scenario": "An attacker answering as the kubelet controls the entire response body of the log fetch. Because the apiserver cannot verify the content came from the real kubelet, the stream can carry ANSI/terminal control sequences that rewrite or drive a cluster-admin's terminal during `kubectl log --insecure-skip-tls-verify-backend`, or forged structured lines that are ingested verbatim by log shippers, SIEM and dashboards. This is content injection into privileged consumers, distinct from merely reading false log text.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
+        },
+        {
           "n": 6,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Safety rests on an unenforced assumption that apiserver-to-kubelet auth is certificate based",
           "plain": "If a cluster uses a token instead of a certificate to talk to kubelets, skipping verification hands that token to an impostor.",
           "scenario": "The design's containment argument is that apiserver credentials to kubelets are always client certificates and therefore not replayable. Nothing in the proposal enforces this: a cluster configured with a bearer token or other replayable credential for kubelet access would send that highly privileged secret straight to whoever answers on the node address once verification is skipped, because no certificate check identifies the peer. The attacker then replays it against real kubelets.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -2561,8 +2567,8 @@
       },
       "shown": 11,
       "blocking": 10,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 8925,
+      "tokensOut": 609,
       "misses": [],
       "threats": [
         {
@@ -2726,9 +2732,9 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 8355,
+      "tokensOut": 514,
       "misses": [],
       "threats": [
         {
@@ -2761,11 +2767,11 @@
         {
           "n": 3,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Namespace labels become a security boundary but are writable by people who do not own the workloads",
           "plain": "Whoever can edit a namespace's labels can now change where other teams' pods run, because labels decide which namespaces a rule covers.",
           "scenario": "Scheduling placement now depends on namespace labels, both for the selected set and for the snapshot of the incoming pod's namespace labels. Anyone able to add or remove a label on a namespace (namespace editors, automation controllers, or a tenant who owns their own namespace object) can pull their namespace into another tenant's affinity scope or drop it out, changing where that tenant's pods land and silently defeating an isolation constraint they rely on.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -2779,7 +2785,7 @@
           "plain": "An empty query means 'everything' while a missing query means 'just me', so a tiny edit can quietly widen a rule to the whole cluster.",
           "scenario": "The term applies to the union of the listed Namespaces and the selector result, and nil versus empty have opposite meanings (nil selector means own namespace, empty selector means all). An author or a mutating controller can add a short selector to an existing term and silently expand a previously namespace-local constraint to the whole cluster; a reviewer reading the static Namespaces list sees no change. Mis-set defaults therefore fail open to the broadest scope.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -2839,8 +2845,8 @@
       },
       "shown": 9,
       "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 8902,
+      "tokensOut": 598,
       "misses": [],
       "threats": [
         {
@@ -2979,9 +2985,9 @@
         "lower": 0
       },
       "shown": 6,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 2,
+      "tokensIn": 8408,
+      "tokensOut": 460,
       "misses": [
         {
           "title": "Memory-backed Secret volumes paged to disk",
@@ -3005,11 +3011,11 @@
         {
           "n": 2,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "No scheduling control means sensitive or latency-critical pods land on swap-enabled nodes unknowingly",
           "plain": "A workload that must never be paged to disk can be placed on a swap node with no way to say no.",
           "scenario": "Scheduling mechanisms to target or avoid swap-enabled nodes are out of scope, and keeping swap off the control plane is only a recommendation. A Burstable pod that handles personal data, or a control-plane-adjacent service, can be scheduled onto a swap-enabled node with no way for its owner to opt out. Its memory is then paged to disk and its latency guarantees silently change - an operator mixing node pools can affect data handling decisions across the cluster without anyone noticing.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -3032,11 +3038,11 @@
         {
           "n": 4,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Kubelet itself is allowed to swap by default, degrading node control",
           "plain": "The node's own management software can be pushed onto slow disk memory because protecting it is left as a manual step.",
           "scenario": "Kubelet does not automatically keep system critical daemons out of swap; the admin must remember to set memory.swap.max 0 on the system slice. On any node where that manual step is skipped, a workload that drives memory pressure pushes kubelet and the runtime into swap. The design already observed service degradation from exactly this, so an ordinary workload can slow or stall the component responsible for evicting it and reporting node health.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -3084,13 +3090,26 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 2,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 8367,
+      "tokensOut": 537,
       "misses": [],
       "threats": [
         {
           "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Personal data exposed to unauthorised users",
+          "plain": "Someone could see another customer’s personal details.",
+          "scenario": "A user or automated client requests records that belong to someone else and receives their personal data.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
           "stride": "ElevationOfPrivilege",
           "severity": "High",
           "title": "CRD authors gain expression execution inside the kube-apiserver process",
@@ -3104,7 +3123,7 @@
           "matched": "Expression sandbox escape in apiserver"
         },
         {
-          "n": 2,
+          "n": 3,
           "stride": "DenialOfService",
           "severity": "High",
           "title": "Expensive CEL rules run inside the apiserver on every write and can stall the control plane",
@@ -3116,19 +3135,6 @@
           "votes": 2,
           "samples": 3,
           "matched": "Expensive expressions exhaust apiserver CPU/memory"
-        },
-        {
-          "n": 3,
-          "stride": "InformationDisclosure",
-          "severity": "Medium",
-          "title": "Rule failure messages echo object contents, leaking personal data to the caller",
-          "plain": "Error messages from validation rules could quote the data in the object, showing it to someone who should not see it.",
-          "scenario": "Cross-field CEL rules naturally reference field values such as self.minReplicas or user-supplied strings. If the author can put expression results or field values into the failure message, the apiserver returns them in the API error to whoever made the request, and to logs and events. On a publicly reachable apiserver an attacker can craft partial writes to probe fields of an object they may only have write-but-not-read access to, extracting personal data held in custom resources.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 2,
-          "samples": 3
         },
         {
           "n": 4,
@@ -3200,8 +3206,8 @@
       },
       "shown": 6,
       "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7053,
+      "tokensOut": 584,
       "misses": [],
       "threats": [
         {
@@ -3301,16 +3307,16 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 9,
-      "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 10,
+      "blocking": 4,
+      "tokensIn": 9468,
+      "tokensOut": 647,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Cross-namespace authorization is only enforced by each controller, so an unchecked consumer reads another namespace's d…",
           "plain": "The permission check that stops one team reading another team's data lives in optional add-on code, so a controller that forgets it leaks the data.",
           "scenario": "The design puts the ReferenceGrant check inside the CSI external provisioner rather than in the API server, and explicitly leaves the check to each implementation. A tenant creates a PVC with dataSourceRef2 pointing at another namespace's snapshot; any provisioner, populator or volume-populator-style controller that omits or misimplements the grant check will happily bind the volume, giving the tenant the full contents of the other namespace's snapshot (application data, keys, credentials stored on the volume) with no grant at all.",
@@ -3318,17 +3324,16 @@
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
-          "samples": 3,
-          "matched": "Unauthorized cross-namespace snapshot data access"
+          "samples": 3
         },
         {
           "n": 2,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Disabling or downgrading the feature gate silently changes which data a claim gets",
           "plain": "If the feature is turned off, a claim asking for a shared image may quietly get a blank or wrong disk instead of failing.",
           "scenario": "When CrossNamespaceSourceProvisioning is off the provisioner falls back to 'the existing provisioner behavior', which does not understand DataSourceRef2. A claim that asked for a specific golden-image snapshot can then be satisfied as an empty volume, or resolved against a same-named snapshot in its own namespace, with no error to the owner. An attacker who can toggle the gate, or who exploits a rolling downgrade, causes workloads such as KubeVirt VM images to boot from attacker-controlled or blank data.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -3350,11 +3355,11 @@
         {
           "n": 4,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Ungranted claims are retried forever and can starve the provisioner for every tenant",
           "plain": "Claims with no permission are retried endlessly, so a tenant can flood the provisioner and stop everyone else getting volumes.",
           "scenario": "When no ReferenceGrant matches, the provisioner does nothing and repeats the check in its reconcile loop, with no stated backoff, attempt cap or terminal state. Any user who can create PVCs can submit thousands of claims referencing snapshots in namespaces they have no grant for; each one re-lists all ReferenceGrants in the target namespace on every loop, loading the API server and blocking legitimate provisioning cluster-wide.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -3384,7 +3389,8 @@
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
-          "samples": 3
+          "samples": 3,
+          "matched": "Unauthorized cross-namespace snapshot data access"
         },
         {
           "n": 7,
@@ -3415,17 +3421,31 @@
         {
           "n": 9,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Revoking a ReferenceGrant does not take back volumes already provisioned from the snapshot",
           "plain": "Deleting the sharing permission does not delete the copy of production data that was already made, so access can never really be withdrawn.",
           "scenario": "The grant is consulted once, before provisioning: controllers 'must check ReferenceGrant ... before it actually starts exposing the data', and the loop only re-checks claims not yet provisioned. Bob (or a compromised test workload) provisions foo-testing from prod/foo-backup while the grant exists. When Alice deletes the ReferenceGrant because the sharing window closed or test was compromised, the already-provisioned PersistentVolume keeps a full copy of prod data, readable indefinitely. The snapshot owner believes access is revoked when it is not.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
           "samples": 1,
           "gap": true,
           "matched": "Grant revocation race during provisioning"
+        },
+        {
+          "n": 10,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Pre-created waiting PVCs are armed the moment any matching grant appears",
+          "plain": "Someone can queue up claims for production snapshots in advance; the instant a sharing permission is created for any reason, all those queued claims get the data.",
+          "scenario": "Because an ungranted claim is never rejected ('Do nothing (the ReferenceGrant check above will be repeated in the loop)'), a tenant in test can pre-create PVCs whose dataSourceRef2 names every interesting snapshot in prod and leave them pending indefinitely. When Alice later creates a ReferenceGrant for that snapshot for a short, unrelated purpose, the queued claims are provisioned immediately and silently, before Alice can scope or remove the grant. The tenant obtains prod volume contents it was never meant to receive at that moment.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -3441,16 +3461,16 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 8,
-      "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 7,
+      "blocking": 4,
+      "tokensIn": 8437,
+      "tokensOut": 497,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "Tampering",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Anyone able to edit a webhook configuration can disable enforcement without removing the webhook",
           "plain": "Someone with config access can add a one-line filter that quietly switches off a security check while it still looks switched on.",
           "scenario": "An insider or compromised controller with write access to ValidatingWebhookConfiguration or MutatingWebhookConfiguration appends a matchCondition such as a check on their own service account or namespace. The webhook still appears installed and healthy, but every request they care about is skipped and implicitly allowed. This is a new, low-visibility way to neuter cluster policy compared to deleting a webhook.",
@@ -3496,7 +3516,7 @@
           "plain": "The filter can read the whole object, so a crafted expression could print secret values into the logs.",
           "scenario": "CEL expressions have access to the whole incoming object, including Secrets and other sensitive objects reachable via wildcard rules. An operator who can edit a webhook configuration writes an expression that forces a type or evaluation error embedding a field value, and reads the secret material out of apiserver logs, events or metrics labels without ever having get access to those objects.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 3,
           "samples": 3
@@ -3529,20 +3549,6 @@
         },
         {
           "n": 7,
-          "stride": "ElevationOfPrivilege",
-          "severity": "High",
-          "title": "Strategic merge on condition name lets a later writer replace a provider's exclusion expression",
-          "plain": "Because conditions merge by name, someone who can patch the webhook config can overwrite the platform team's exclusion rule with their own and the config still looks unchanged.",
-          "scenario": "Match conditions merge on the 'name' key so providers can append rules. An actor with only patch rights on a webhook configuration (a tenant operator, an add-on controller, or a GitOps agent) submits a patch reusing an existing condition name with a different expression. The merge silently replaces the platform team's or provider's condition instead of adding one, so the security webhook is no longer invoked for the requests that condition was meant to keep in scope. The configuration still lists the same named conditions, so review and compliance checks see no missing rule.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 1,
-          "gap": true
-        },
-        {
-          "n": 8,
           "stride": "Tampering",
           "severity": "Medium",
           "title": "A later mutating webhook can add the field whose absence caused an earlier webhook to be skipped",
@@ -3570,9 +3576,9 @@
         "lower": 0
       },
       "shown": 8,
-      "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 4,
+      "tokensIn": 8787,
+      "tokensOut": 592,
       "misses": [
         {
           "title": "Cross-namespace references weaken namespace isolation",
@@ -3622,11 +3628,11 @@
         {
           "n": 4,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Two coexisting ReferenceGrant APIs mean revoking one does not revoke access",
           "plain": "There are two versions of the permission object; deleting the new one may leave an old copy still granting access.",
           "scenario": "The move creates authorization.k8s.io/v1alpha1 while gateway.networking.k8s.io/v1beta1 ReferenceGrants remain in clusters and in the KEP's own examples. A tenant keeps or re-creates a legacy grant in the old group; a controller that still honours the old group continues to allow the cross-namespace reference even after the owner deletes the new-group grant, so revocation and audit both look complete while access persists.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -3701,15 +3707,15 @@
         "lower": 0
       },
       "shown": 9,
-      "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 4,
+      "tokensIn": 9164,
+      "tokensOut": 675,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "No defined authorization model lets any token holder read snapshot metadata for other tenants",
           "plain": "Because nobody defined who is allowed to ask for which snapshot, one team's backup tool could read details about another team's disks.",
           "scenario": "The design leaves authorization undefined and defers it to RBAC that does not yet exist. A backup application (or any workload able to get an audience-scoped token for the service) calls the Kubernetes SnapshotMetadata RPCs naming VolumeSnapshots in namespaces it does not own. The sidecar authenticates the token but, with no specified object-level check, translates the names and streams back allocated/changed block metadata for another tenant's volumes, revealing data layout and change patterns of foreign workloads.",
@@ -3749,11 +3755,11 @@
         {
           "n": 4,
           "stride": "Spoofing",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Bearer token carried in every request body is easy to capture and replay",
           "plain": "The access token travels inside every message, so it can end up in logs and be reused by whoever reads them.",
           "scenario": "The audience-scoped token is placed in the security_token field of each RPC message rather than in transport credentials, so it lands in request-body traces, debug dumps and driver/sidecar logs of long streams. Anyone who reads those logs or an intercepted message replays the token for its full lifetime and streams snapshot metadata as the backup application.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -3762,11 +3768,11 @@
         {
           "n": 5,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Client-supplied restart offsets and object names are trusted by the metadata stream",
           "plain": "The service believes whatever starting position the caller sends, so a bad value could read the wrong data or crash it.",
           "scenario": "Callers can restart an interrupted stream by reissuing the RPC with a starting byte offset, and the sidecar passes caller-supplied names through to the driver. An attacker sends negative, enormous or misaligned offsets, or mismatched snapshot pairs from different volumes, and the driver reads outside the intended metadata range or crashes, returning metadata belonging to other regions or volumes and corrupting the resulting backup.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -3788,11 +3794,11 @@
         {
           "n": 7,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Unbounded concurrent metadata streams exhaust the sidecar, driver and storage provider",
           "plain": "Because this service skips the normal Kubernetes limits, one backup tool can flood it and stop everyone else's backups.",
           "scenario": "The design deliberately bypasses the API server so that no API-server-side limits apply to the volume of metadata relayed. A single authenticated backup application opens many concurrent streaming RPCs over huge snapshots, repeatedly restarting them at offset zero. The sidecar and CSI driver saturate CPU, memory and storage-provider CBT capacity, stalling real backups and degrading the driver's normal provisioning work for every tenant on the cluster.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -3843,8 +3849,8 @@
       },
       "shown": 5,
       "blocking": 2,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 8143,
+      "tokensOut": 517,
       "misses": [],
       "threats": [
         {
@@ -3931,9 +3937,9 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 8883,
+      "tokensOut": 634,
       "misses": [
         {
           "title": "Upgraded connection redirected to other endpoints",
@@ -3944,7 +3950,7 @@
         {
           "n": 1,
           "stride": "Spoofing",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Cross-site WebSocket hijacking of exec through a browser",
           "plain": "A malicious web page could quietly open a shell into a container using the logged-in admin's browser credentials.",
           "scenario": "WebSocket upgrade requests are not subject to the same-origin policy and send ambient credentials (cookies, or proxy-injected auth at a gateway). An attacker lures an authenticated cluster operator to a malicious page which opens a WebSocket to the API Server exec endpoint with v5.channel.k8s.io; the browser attaches the operator's credentials and the attacker reads and writes stdin/stdout of a container as that operator. The design explicitly leaves existing browser WebSocket handling untouched while adding a new server-side WebSocket exec endpoint.",
@@ -3957,11 +3963,11 @@
         {
           "n": 2,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Terminal sessions and forwarded traffic are exposed to intermediate WebSocket gateways",
           "plain": "The whole point is to allow gateways in the middle, and those gateways can read everything typed into or printed from a container.",
           "scenario": "The stated purpose is to let users route streaming through L7 proxies and gateways such as the Anthos Connect Gateway, configured by a cloud provider or cluster operator. These intermediaries terminate TLS and see the full exec/attach stream: commands, stdout, and anything typed into the container including secrets, tokens and personal data, plus all port-forwarded application traffic. A compromised or over-privileged gateway operator can record or modify entire administrative sessions, and users get no indication that a third party is in the path.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -3988,7 +3994,7 @@
           "plain": "If someone's access is taken away, their open terminal into the cluster still works until they close it themselves.",
           "scenario": "Authorization for exec, attach and port-forward is checked once, at the HTTP upgrade. The upgraded connection then lives indefinitely, and for port-forward an unbounded number of new subrequests and streams are created over it long after the handshake. A user whose RBAC binding, group membership or token is revoked (including an offboarded employee or a rotated credential) keeps an interactive shell and keeps opening new forwarded ports on the old connection.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -4047,15 +4053,15 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 8161,
+      "tokensOut": 491,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Node authorizer restriction covers only list and watch, leaving DeleteCollection unscoped",
           "plain": "A single compromised node could delete pods belonging to other nodes because the new restriction only applies to reading, not bulk deleting.",
           "scenario": "The design adds selectors to DeleteCollection but only narrows node clients for list and watch of pods. An attacker holding a kubelet credential (a stolen node certificate or a compromised node) issues DeleteCollection on pods with a label selector or no nodeName field selector and removes pods scheduled on other nodes, disrupting workloads cluster-wide from a single node identity.",
@@ -4068,11 +4074,11 @@
         {
           "n": 2,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Attacker-chosen selectors are parsed and shipped to external authorizers on every list and watch",
           "plain": "Huge filters sent on ordinary list requests get forwarded to the permission service and can slow down permission checks for everyone.",
           "scenario": "This design makes every list, watch and deleteCollection carry user-controlled selector text into the authorization path, where it is parsed and serialized into webhook SubjectAccessReview payloads. A user loops cheap watch requests with very large selectors containing many requirements and long value arrays, multiplying apiserver parse cost and external webhook request size and latency; because authorization is on the critical path for all callers, slowing the webhook degrades the whole cluster's API availability.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -4108,7 +4114,7 @@
         {
           "n": 5,
           "stride": "Repudiation",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Audit records do not show which selector the authorization decision was based on",
           "plain": "The logs show the filter the user asked for, not the filter the permission check actually used, so you cannot reconstruct what was allowed.",
           "scenario": "The design explicitly declines to expand the audit surface because requestURI is already recorded. Since the apiserver may drop selectors for some verbs, parse rawSelector itself, or have an authorizer ignore requirements it does not understand, the selector in requestURI need not match the selector the decision actually used. After an incident involving a node or tenant reading resources outside its scope, responders cannot prove which scope was authorized or whether the restriction was applied.",
@@ -4135,7 +4141,7 @@
         {
           "n": 7,
           "stride": "InformationDisclosure",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Selector-aware SelfSubjectAccessReview becomes an oracle for node names, label scopes and policy shape",
           "plain": "Users can ask 'am I allowed to list pods on node X?' over and over and use the yes/no answers to discover node names, labels and how access rules are written.",
           "scenario": "Any authenticated user (including a low-privilege service account) repeatedly creates SelfSubjectAccessReviews with varying rawSelector or requirements values, e.g. spec.nodeName=<guess> or tenant label keys, and reads the allow/deny answer. Because selectors now participate in the decision, the differing answers let the user enumerate which node names, tenant labels and selector scopes policy recognises, mapping cluster topology and the authorization policy without ever listing the underlying objects.",
@@ -4448,9 +4454,9 @@
         "lower": 0
       },
       "shown": 7,
-      "blocking": 6,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 5,
+      "tokensIn": 8421,
+      "tokensOut": 513,
       "misses": [
         {
           "title": "Plugin path hijack executes attacker code",
@@ -4461,7 +4467,7 @@
         {
           "n": 1,
           "stride": "Tampering",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Cluster endpoint taken from the ClusterProfile sends live credentials to an attacker-chosen server",
           "plain": "The controller trusts the server address written in a ClusterProfile object, so whoever edits that object can make it send cluster credentials to their own server.",
           "scenario": "The endpoint and plugin-related property names are read from the ClusterProfile CR. Anyone able to create or edit a ClusterProfile in the hub (a cluster manager, a namespace admin, or a compromised registration controller) sets the endpoint to a host they control. The consuming controller fetches a credential via the plugin and presents it to that host, handing over a bearer token valid on a real member cluster, or is used as an SSRF proxy into the hub network.",
@@ -4474,7 +4480,7 @@
         {
           "n": 2,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Credential handling and caching are unspecified, so member cluster tokens can leak to disk, logs or process listings",
           "plain": "The design does not say how fetched cluster passwords are passed around or stored, so they can end up in logs, files or visible process arguments.",
           "scenario": "Secure obtention and storage is stated as a goal but no mechanism is defined, and credentials cross a process boundary from the exec'd plugin to the controller. Without constraints, implementations pass credentials through command-line arguments or environment variables visible to other processes, write them to a cache file, or log plugin output on error. Any operator with pod exec, node access or log read access then harvests credentials for member clusters.",
@@ -4529,11 +4535,11 @@
         {
           "n": 6,
           "stride": "Spoofing",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Long-lived static credentials can be replayed indefinitely once stolen",
           "plain": "If the plugin hands back a password that never expires, a stolen copy keeps working forever.",
           "scenario": "Federated workload identity and OIDC are only recommended, not required, so cluster managers may supply plugins that return long-lived static tokens or client certificates with no expiry. An attacker who obtains one from a log, a cache file or a compromised node keeps using it against the member cluster long after the controller is removed, and there is no expiry or revocation path described.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -4569,8 +4575,8 @@
       },
       "shown": 8,
       "blocking": 4,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 8946,
+      "tokensOut": 594,
       "misses": [
         {
           "title": "Container takes CPUs assigned to other workloads",
@@ -4703,9 +4709,9 @@
         "lower": 0
       },
       "shown": 6,
-      "blocking": 2,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 1,
+      "tokensIn": 8106,
+      "tokensOut": 453,
       "misses": [],
       "threats": [
         {
@@ -4779,11 +4785,11 @@
         {
           "n": 6,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Open-ended ulimit name list lets a tenant enable large core dumps, writing container memory to the host",
           "plain": "Because any rlimit name can be set, a tenant can turn on big crash dumps that write their container's memory, including secrets, onto the shared node.",
           "scenario": "The field is a generic list of POSIX rlimits; nofile, nproc and memlock are only given as examples and no allowlist or maximum is stated. A tenant with pod-create rights sets a large RLIMIT_CORE (and can pair it with an fsize limit) so that when a process in their container crashes, the runtime-applied limit allows a full core dump of process memory to be written to the node's core pattern location, outside the pod. That dump can contain mounted secrets, service-account tokens and in-memory customer data, readable by anything with node filesystem access, and large repeated dumps also consume…",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -4805,9 +4811,9 @@
         "lower": 0
       },
       "shown": 6,
-      "blocking": 5,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 3,
+      "tokensIn": 8454,
+      "tokensOut": 530,
       "misses": [],
       "threats": [
         {
@@ -4826,11 +4832,11 @@
         {
           "n": 2,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Unbounded env file lets a pod exhaust kubelet memory or block node startup",
           "plain": "A pod can write a huge or weird settings file that makes the node's agent chew up memory and stall everything on that machine.",
           "scenario": "The design places no stated limit on file size, line length, number of keys or parse time. An initContainer writes a multi-gigabyte or pathologically formed config.env (very long single line, millions of keys, binary or null bytes). kubelet parses it in the node process on every container start, consuming memory and CPU on the node and degrading or crashing kubelet, which affects every pod on that node, not just the attacker's.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -4839,11 +4845,11 @@
         {
           "n": 3,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Vendor licence keys and one-time tokens become long-lived process environment",
           "plain": "Licence keys and one-time tokens get baked into the running process's settings and cannot be rotated or wiped.",
           "scenario": "The motivating use case is fetching a licence key or one-time secret token into a file for the main container. The value lands in the container's environment block, where it is readable by anything that can read /proc/<pid>/environ in that container, is copied into child processes, and commonly ends up in crash dumps, debug endpoints and runtime inspection output. It also sits on the node in the emptyDir. Unlike a Secret volume it can never be rotated, because env vars are not refreshed when the file changes.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -4865,25 +4871,26 @@
         },
         {
           "n": 5,
-          "stride": "Tampering",
-          "severity": "Medium",
-          "title": "Rotated or revoked secrets keep being used because env vars are never refreshed",
-          "plain": "If a secret has to be changed in a hurry, the running container keeps using the old one until it restarts.",
-          "scenario": "The design explicitly refuses to update env vars when the file changes and refuses to restart the container on change. After a vendor license key or one-time token is revoked or rotated because of a compromise, the long-running consumer container keeps presenting the old value until something else restarts it, so responders cannot cut off a leaked credential by rewriting the file, and operators believe rotation took effect when it did not.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 2,
-          "samples": 3
-        },
-        {
-          "n": 6,
           "stride": "ElevationOfPrivilege",
           "severity": "High",
           "title": "Env values created on the node after admission escape cluster policy review",
           "plain": "Because the value only appears on the node after the pod is accepted, cluster rules that check environment variables no longer see or block it.",
           "scenario": "Cluster policy (validating webhooks, OPA/Kyverno) inspects env values in the Pod spec to block forbidden or injected settings. With fileKeyRef the spec carries only path, volumeName and key, and the actual value is produced by an initContainer at runtime and set by kubelet. A tenant who may create Pods writes any value into config.env and the consumer container starts with environment the cluster forbids, defeating controls that previously applied to every ConfigMap- or Secret-sourced variable across the cluster.",
           "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
+        },
+        {
+          "n": 6,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Ephemeral or sidecar container can read vendor licence keys out of the env file without mounting it",
+          "plain": "Anyone allowed to attach a debug container to the pod can ask kubelet to hand them the secret from the env file.",
+          "scenario": "The design lets every container kind, including ephemeral containers, load env from the file. Someone holding pods/ephemeralcontainers on the namespace (often granted broadly for kubectl debug) attaches a container declaring fileKeyRef against the existing emptyDir and the licence key or one-time token written by the initContainer is placed into their own container's environment and printed, even though the consuming container never mounts the volume and no Secret object exists to restrict with RBAC.",
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -4904,10 +4911,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 10,
+      "shown": 9,
       "blocking": 7,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 9304,
+      "tokensOut": 699,
       "misses": [],
       "threats": [
         {
@@ -4927,7 +4934,7 @@
         {
           "n": 2,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "hostPath mount of the whole kubelet directory exposes every pod's secrets on the node",
           "plain": "The plugin can read the whole kubelet folder, which holds the passwords and tokens of every app on that machine.",
           "scenario": "The sample DaemonSet mounts C:\\var\\lib\\kubelet as a Directory into the plugin container. That tree contains the mounted secret and service-account token volumes of every pod on the node. A compromised or malicious CSI plugin image reads other pods' service account tokens and secrets and uses them to call the Kubernetes API as those workloads.",
@@ -4958,7 +4965,7 @@
           "plain": "Old versions of the host API stay switched on, so an attacker just uses the oldest, loosest one.",
           "scenario": "The example DaemonSet mounts three different API-version pipes simultaneously (volume v1beta1, filesystem v1beta1, disk v1beta2). If old versions stay enabled on the node after newer ones ship, an attacker calls the oldest, least constrained API surface to perform operations later versions restricted. The design explicitly anticipates 'multiple versions of the API' without a deprecation or disable mechanism.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 3,
           "samples": 3
@@ -4991,19 +4998,6 @@
         },
         {
           "n": 7,
-          "stride": "Tampering",
-          "severity": "Medium",
-          "title": "Vendor-built plugin images are granted host privilege with no provenance check",
-          "plain": "A hacked vendor image update would arrive with privileged access to every Windows node.",
-          "scenario": "Privileged host access is handed to third-party container images built and released independently by storage vendors and pulled from registries by mutable tags such as win-v1. An attacker who compromises a vendor build pipeline or registry tag ships an image that, on the next pull, holds a pipe into the privileged host proxy on every Windows node - a cluster-wide compromise with no image signing or digest pinning described.",
-          "blocking": false,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 2,
-          "samples": 3
-        },
-        {
-          "n": 8,
           "stride": "Spoofing",
           "severity": "High",
           "title": "Writable kubelet plugins_registry hostPath lets a container register as an existing storage driver",
@@ -5017,7 +5011,7 @@
           "gap": true
         },
         {
-          "n": 9,
+          "n": 8,
           "stride": "DenialOfService",
           "severity": "Medium",
           "title": "Unbounded privileged disk scan/format/resize calls from a container can stall the Windows node",
@@ -5031,7 +5025,7 @@
           "gap": true
         },
         {
-          "n": 10,
+          "n": 9,
           "stride": "Repudiation",
           "severity": "Low",
           "title": "Destructive host storage operations cannot be attributed to the requesting container",
@@ -5058,16 +5052,16 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 9,
-      "blocking": 8,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 8,
+      "blocking": 5,
+      "tokensIn": 9097,
+      "tokensOut": 586,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Debug container can read the target container's filesystem, including mounted secrets",
           "plain": "A debug container can read everything inside the app it is attached to, including passwords and keys the app uses.",
           "scenario": "A support engineer or any caller with ephemeral container rights attaches a shell and reads the target container's filesystem through /proc/<pid>/root, as the design itself demonstrates. This exposes mounted service account tokens, TLS keys, config secrets and any customer PII cached on disk, in clusters where that person is otherwise only a viewer and has no node access. Nothing in the design scopes which target containers' file systems may be read.",
@@ -5119,11 +5113,11 @@
         {
           "n": 5,
           "stride": "Repudiation",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Debug shells cannot be killed or removed, giving durable hidden access",
           "plain": "Once a debug container is running there is no way to stop or remove it, so an intruder's shell keeps running after they log off.",
           "scenario": "An attacker starts an ephemeral container with a long-lived shell or reverse connection. There is no API support for killing or restarting it, it cannot be removed from the pod, and shells do not receive EOF when the client disconnects so they survive the session. Responders who detect the intrusion have no way to terminate the foothold except signalling the process from inside or destroying the pod, and the container entry remains in the spec forever, hampering clean-up and attribution.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -5159,25 +5153,11 @@
         {
           "n": 8,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Debug container output before attach is written to pod logs, spreading secrets to the log store",
           "plain": "Anything the debug container prints before you connect goes into the pod log, so secrets it reads end up in the log system for many more people to see.",
           "scenario": "The design states output produced between container start and client attach goes to the log instead of the client. An operator or the automated audit/autodiagnose scripts in the user stories print target-container environment, tokens, resolv.conf or customer data in their first lines. That output lands in the pod's log stream, which is readable by anyone with pod log access and normally shipped to a central log store, so secrets and PII from a debugged production pod reach a much wider audience than the person debugging, and persist there.",
-          "blocking": true,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 1,
-          "gap": true
-        },
-        {
-          "n": 9,
-          "stride": "ElevationOfPrivilege",
-          "severity": "High",
-          "title": "Read-only support viewers gain code execution in other tenants' pods via the debug path",
-          "plain": "Support staff who are only supposed to look at things could use the debug feature to run code inside another customer's pod.",
-          "scenario": "The Technical Support story has Roy accessing the multi-tenant cluster API 'as a viewer' and still running kubectl debug against a tenant pod. Creating an ephemeral container is code execution inside someone else's workload with access to its namespaces and filesystem. If the ephemeral container write is granted alongside viewer/support roles, a support engineer, or anyone who steals a support credential, turns read-only support access into execution in any tenant's pod and crosses the tenant boundary.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 1,
@@ -5200,8 +5180,8 @@
       },
       "shown": 9,
       "blocking": 9,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 8779,
+      "tokensOut": 548,
       "misses": [
         {
           "title": "User-namespace escape to host root",
@@ -5212,7 +5192,7 @@
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Container breakout still owns the whole cluster because hostPath reaches all node component files",
           "plain": "Running as a non-root user protects the machine, but a pod that breaks out can still read the node's keys and secrets and take over the cluster.",
           "scenario": "The user namespace only stops an escaped container from becoming host root. All node components run as the same unprivileged user, so a pod that escapes the runtime (the exact CRI/OCI bugs this design cites) or simply mounts a hostPath over kubelet's directory can read the kubelet client certificate and every mounted secret, then act as the node against the API server and steal other tenants' workloads. The design records hostPath and secret volumes as working with no restriction and adds no guard on which paths a pod may mount.",
@@ -5243,7 +5223,7 @@
           "plain": "This feature protects the machine, not other tenants, but it is easy to misread as a safe way to host untrusted users.",
           "scenario": "The KEP's headline is operating a node without host root and is motivated by container breakout, yet it states it is not recommended for real multi-tenancy where users cannot be trusted. Platform teams will read the headline, place untrusted tenants on rootless nodes and skip other isolation. A tenant who breaks out of a container lands as the host user that owns kubelet, CRI and the node's API credentials - full control of that node and every workload on it - while operators believe the user namespace made it safe.",
           "blocking": true,
-          "state": "needs_human",
+          "state": "accepted",
           "origin": "agent",
           "votes": 2,
           "samples": 2
@@ -5290,7 +5270,7 @@
         {
           "n": 7,
           "stride": "ElevationOfPrivilege",
-          "severity": "Critical",
+          "severity": "High",
           "title": "Node selector is the only barrier keeping privileged pods on rootful nodes",
           "plain": "Privileged pods are kept off root-free machines only by a scheduling hint anyone writing a pod can change, so they can land on a machine where they get real root.",
           "scenario": "The design keeps privileged workloads working by mixing rootful nodes into the same cluster and relying on node selectors for placement. A node selector is scheduling metadata, not an authorization check: any user or service account that can create or edit a pod spec sets or removes the selector itself, schedules a privileged/hostPath pod onto a rootful node and gains real host root there. All the user-namespace protection the design claims is bypassed without touching any node component, and the placement decision is made by the requester with no separate approval or record.",

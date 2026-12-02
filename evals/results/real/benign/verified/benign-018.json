@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is a JUnit TestRule for startup compaction, not a public endpoint; keyword rule unsupported by design.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a JUnit TestRule for startup compaction delay, not a public endpoint; no such surface in design.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

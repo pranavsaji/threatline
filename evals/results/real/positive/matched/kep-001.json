@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker changes dynamic audit policy to level None/remove backend to hide malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Attacker-controlled throttle/webhook config used to overwhelm apiserver audit pipeline, DoS.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Redirecting webhook config to attacker-controlled/internal endpoint, tampering to hide/misuse actions.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"User with AuditConfiguration write access streams full cluster data including secrets to own URL.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Webhook lacks client authentication, allowing forged/injected audit events.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker changes audit policy to level None/removes backend to hide malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Attacker-controlled throttling/unresponsive webhook overwhelms apiserver, DoS.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers redirecting webhook config specifically to hide actions while keeping audit running.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Audit config write access lets user set policy and webhook URL to exfiltrate all cluster data including secrets.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Lack of webhook authentication allows forged/injected audit events via unauthenticated or spoofable endpoint.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,11 +42,6 @@
       "id": "T7",
       "stride": "Tampering",
       "title": "Unrestricted webhook URL/Service makes the apiserver an SSRF proxy into the control-plane network"
-    },
-    {
-      "id": "T8",
-      "stride": "InformationDisclosure",
-      "title": "Audit feed can be configured without TLS verification, exposing full events to a network attacker"
     }
   ]
 }

@@ -94,6 +94,11 @@ export function ThreatCard({
               {threat.state === 'needs_human' ? ' A security champion decides.' : ''}
             </span>
           )}
+          {threat.calibration && (
+            <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }} data-testid="threat-calibrated">
+              Severity lowered from {threat.calibration.from} by the verifier{threat.calibration.reason ? `: ${threat.calibration.reason}` : '.'}
+            </span>
+          )}
           {threat.suppression && <SuppressionNote suppression={threat.suppression} />}
           {threat.advisory && (
             <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }}>

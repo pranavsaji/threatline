@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show public API building SQL from client filter via string templates; concrete injection attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: filtering on non-public columns to infer hidden data via free-text filter syntax.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states public API with unlimited paging; bulk scraping of catalogue is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct harm: resource exhaustion via expensive filters and deep paging on public endpoint.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states client filter string templated into SQL on a public API; injection is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Free-text filter over templated query lets anonymous callers filter on non-public columns, inferring hidden data.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names public API and unlimited paging at 500 records; bulk scraping of catalogue is concrete.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unlimited deep paging plus arbitrary filters on a public endpoint enables database exhaustion; distinct harm from T3.\",\"severity\":\"High\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only renames sign-in labels; no auth mechanism added or altered. Keyword appears in passing UI text.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change is only a label/button text rename on sign-in; no authentication surface created or altered.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

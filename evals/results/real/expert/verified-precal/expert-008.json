@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Rule-based; design only mentions authentication as a goal in passing, change adds no sign-in surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Rule-based; no personal data handling in quotes, keyword absent entirely.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design includes mutating webhook and sidecar injection; concrete cross-namespace container injection attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm single binary with cluster-wide reach; concrete privilege aggregation attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names per-node image pre-download; concrete resource exhaustion across cluster.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes describe in-place image update path; concrete malicious image swap attack.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states apiserver fails requests when webhook fails; concrete cluster-wide DoS.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names kruise-daemon on every node restarting containers; concrete node-wide privilege escalation.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names kubectl-kruise command path executed by privileged components; traceability gap is specific.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Distinct attack: impersonating webhook endpoint to forge admission decisions, not creating a SidecarSet.\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Design names High-availability Protection and no added security; concrete guardrail removal attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

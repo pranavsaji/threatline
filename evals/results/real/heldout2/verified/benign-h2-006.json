@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm endless refresh loop triggered via page parameters; concrete resource-exhaustion attack on this feature.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show server-side WARN log only, not disclosure to attacker; no response exposure in design.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names the WARN logging per loop iteration; log flooding/evidence loss is specific to this behaviour.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns maintainer reproduction/build process, not what the feature does.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm endless ~10s refresh loop triggerable via page parameters; attacker-driven sessions cause unbounded server render load.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show only server-side WARN log output; design never exposes stack traces or class names to clients.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names per-iteration WARN logging driven by a visitor-triggerable self-sustaining loop; harm is log noise only, so Low.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns the maintainer's reproduction/development process, not what the feature does.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

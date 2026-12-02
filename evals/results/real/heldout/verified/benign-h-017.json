@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the per-cell cost is a pre-existing regression this change fixes, not a surface the feature adds or widens.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the per-cell cost regression already exists from a prior commit; this change addresses it rather than adding or widening the surface. Normal query load, not an attack.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

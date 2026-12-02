@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating ESO itself to external systems.\"},\n{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers a counterfeit/fake external secret store deceiving ESO.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses supply-chain compromise of ESO source/build/dependencies.\"},\n{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers tampering with ESO's own configuration files.\"},\n{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Lack of audit trail means user actions on secrets can't be attributed, enabling denial.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat addresses disputes over synchronization timing specifically.\"},\n{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Same attack: compromised operator SA token/pod exposes all cluster secrets, cluster takeover.\"},\n{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Webhook unavailability/overload stops secret delivery and impacts core controller, same DoS.\"},\n{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat covers MITM hijack of webhook pod to manipulate conversion data.\"},\n{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat describes generic software vulnerability exploitation for privilege escalation.\"},\n{\"expected\":\"E11\",\"reported\":\"T1\",\"reason\":\"Overly permissive namespace RBAC lets tenants escalate access to others' secrets via operator.\"}\n]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating ESO itself to external systems.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers ESO being deceived into trusting a fake/spoofed secret store.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses supply chain/build/dependency compromise of ESO.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers tampering with ESO's own configuration files.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Both cover inability to attribute/deny unauthorized secret modification due to lack of auditing.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat addresses disputes over sync timing/logs.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Both describe compromising ESO's service account/pod leading to unauthorized cluster secret access.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Both involve webhook unavailability/certificate issues causing DoS or bypassed admission.\"},{\"expected\":\"E9\",\"reported\":\"T8\",\"reason\":\"Covers webhook compromise affecting conversion/validation similarly; closest match available.\"},{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Exploiting ESO vulnerabilities (generator abuse) to gain elevated cloud/provider privileges.\"},{\"expected\":\"E11\",\"reported\":\"T1\",\"reason\":\"Overly permissive RBAC lets tenants trigger operator to fetch secrets beyond their rights.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -57,11 +57,6 @@
       "id": "T10",
       "stride": "Tampering",
       "title": "ExternalSecret can target the name of a Secret another workload already trusts, hijacking that workload"
-    },
-    {
-      "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "User-supplied templates relabel fetched secrets into keys, types or annotations other controllers consume"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds per-node component type to lineage graphs; repeated expansion driving heavy repository reads is a concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacks the new component-type label source, misleading investigators debugging provenance; grounded in quoted feature.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New field exposed per lineage node could leak component details across authorization boundaries; distinct harm from T1/T2.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only displaying component type; the per-node repository lookup is an assumed implementation detail, not in design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds component type label sourced from event records; misleading label can mislead investigators.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New per-node field in lineage response could expose component details across flows user cannot read.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

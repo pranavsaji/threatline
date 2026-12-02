@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-018",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is a JUnit TestRule for startup compaction, not a public endpoint; keyword rule unsupported by design.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

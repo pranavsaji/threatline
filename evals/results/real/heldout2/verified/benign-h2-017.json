@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only an incidental agent/model id fragment; no design text shows an AI feature reading untrusted text in this change.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only an agent id/model string in passing; no design text shows this change adds or alters an AI input surface.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

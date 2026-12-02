@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Precision of the real-world reviews as an independent model marker judged them (evals/results/real/model-marks.json),
 // broken down by set, gate state, origin and severity. Node built-ins only:
-//   node scripts/model-marks-report.mjs
+//   node scripts/model-marks-report.mjs            the reviews as they are now (after severity calibration)
+//   node scripts/model-marks-report.mjs --before   the reviews before it (the -precal reports)
 import { readFileSync } from 'node:fs';
 
-const { marks } = JSON.parse(readFileSync('evals/results/real/model-marks.json', 'utf8'));
+const before = process.argv.includes('--before');
+const { marks } = JSON.parse(readFileSync(before ? 'evals/results/real/model-marks.json' : 'evals/results/real/model-marks-calibrated.json', 'utf8'));
 const byKey = new Map(marks.map((m) => [m.key, m]));
 const shown = new Map();
 for (const set of ['positive', 'expert', 'benign', 'heldout', 'heldout2', 'edge']) {
-  const r = JSON.parse(readFileSync(`evals/results/2026-12-02-real-${set}.json`, 'utf8'));
+  const r = JSON.parse(readFileSync(`evals/results/2026-12-02-real-${set}${before ? '-precal' : ''}.json`, 'utf8'));
   for (const c of r.results) for (const t of c.threats ?? []) shown.set(`${c.id}~T${t.n}`, { set, ...t });
 }
 const missing = marks.filter((m) => !shown.has(m.key)).map((m) => m.key);

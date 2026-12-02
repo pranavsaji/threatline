@@ -59,3 +59,11 @@ describe('shipped to production while the gate was closed', () => {
 it('fixtures keep the shape these tests rely on', () => {
   expect(FIXTURES.ready!.verdict!.reasons.map((r) => r.code)).toEqual(['open_requirement']);
 });
+
+describe('a severity the verifier lowered', () => {
+  it('shows the new severity and says what it was and why', async () => {
+    render(<IssuePanel api={mockApi('calibrated')} />);
+    const note = await screen.findByTestId('threat-calibrated');
+    expect(note.textContent).toBe('Severity lowered from Medium by the verifier: Only says whether an address has an account; the reset page sends nothing else, so the harm is small.');
+  });
+});

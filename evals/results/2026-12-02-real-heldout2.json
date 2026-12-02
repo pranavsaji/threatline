@@ -19,8 +19,8 @@
       },
       "shown": 2,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6510,
+      "tokensOut": 462,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -40,7 +40,7 @@
         {
           "n": 2,
           "stride": "Tampering",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "New name-to-ordinal map could resolve a different column than the linear search did",
           "plain": "Two different ways of finding a column by name now exist; if they ever disagree, a query quietly returns the wrong column instead of an error.",
           "scenario": "The fix introduces a second lookup path that only activates above 20 fields, so the same query resolves names by linear scan on a narrow frame and by map on a wide frame. An insider or author adding a call site, or any frame with repeated or differently-cased field names, can hit a divergence between the two paths and have a query silently read or project the wrong column, changing query results and downstream decisions without any error.",
@@ -85,8 +85,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5847,
+      "tokensOut": 231,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -124,8 +124,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5745,
+      "tokensOut": 72,
       "misses": [],
       "threats": []
     },
@@ -143,8 +143,8 @@
       },
       "shown": 2,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7113,
+      "tokensOut": 709,
       "misses": [],
       "threats": [
         {
@@ -163,7 +163,7 @@
         {
           "n": 2,
           "stride": "Repudiation",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Continuous WARN entries from the loop drown real security events in the log",
           "plain": "The repeating error floods the logs, so real attack evidence gets pushed out.",
           "scenario": "Every loop iteration writes a WARN with a stack trace, once per ~10 seconds per affected browser tab. A few looping clients produce enough noise to roll log files quickly and push out evidence of genuine attacks, and give an attacker a cheap way to erase recent log history before or during another action. This is specific to this design because the noise is self-sustaining and triggerable by any visitor with one link.",
@@ -189,8 +189,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5750,
+      "tokensOut": 127,
       "misses": [],
       "threats": []
     },
@@ -225,10 +225,10 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 2,
+      "shown": 1,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6266,
+      "tokensOut": 433,
       "misses": [],
       "threats": [
         {
@@ -239,20 +239,7 @@
           "plain": "Anyone holding the public Slack invite link can join the project chat with no checks and pretend to be part of the project.",
           "scenario": "The community page publishes a single standing Slack invite. Slack reports it as dead and tells visitors to ask whoever invited them for a new link, which means joining the project workspace depends on passing a bearer link around by hand. Anyone who obtains or scrapes a live version of that link joins the workspace with no identity check and can post as a community member, impersonate project staff in channels, or socially engineer users into downloading a replacement build.",
           "blocking": true,
-          "state": "accepted",
-          "origin": "agent",
-          "votes": 3,
-          "samples": 3
-        },
-        {
-          "n": 2,
-          "stride": "Tampering",
-          "severity": "Medium",
-          "title": "Downloads served from third-party mirrors with no integrity check for the user",
-          "plain": "Downloads come from other people's servers, and nothing on the page makes the user check the file is the real one.",
-          "scenario": "Release artefacts are offered through a direct link and a list of third-party mirrors. A mirror operator, or anyone who compromises or impersonates a mirror host, can serve a modified archive. A user who follows a mirror link with curl, wget or a browser has no checksum or signature step described anywhere in this flow, so the tampered build installs and runs on their machine.",
-          "blocking": false,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 3,
           "samples": 3
@@ -273,8 +260,8 @@
       },
       "shown": 2,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6304,
+      "tokensOut": 526,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -286,7 +273,7 @@
           "plain": "One config flag turns off password-guessing protection on the admin console, and the docs tell people how to flip it.",
           "scenario": "The only brute-force defence for console login is one boolean system property, and the upgrade notes actively tell operators to set it to false in artemis.profile (for example to stop throttling breaking their own automation). On any broker where that was done, an attacker who can reach the console can guess passwords for the admin user at full speed with a standard tool like Hydra and take over broker administration. The new smoke tests confirm this disabled mode is a supported configuration but nothing prevents or flags it in a real deployment.",
           "blocking": true,
-          "state": "accepted",
+          "state": "needs_human",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -294,7 +281,7 @@
         {
           "n": 2,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Attacker locks operators out of the console by triggering the throttle on purpose",
           "plain": "Someone could deliberately fail logins to keep admins locked out of the console.",
           "scenario": "The test confirms that once throttling engages, even a valid login is rejected. An unauthenticated attacker who can reach the console can send a handful of bad passwords for an admin account (or from a shared proxy address) and keep the throttle permanently engaged, denying operators access to the management console exactly when they need it to respond to an incident. The work item does not state the throttle scope or reset window.",
@@ -321,8 +308,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5843,
+      "tokensOut": 134,
       "misses": [],
       "tricky": true,
       "threats": []
@@ -341,14 +328,14 @@
       },
       "shown": 1,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6104,
+      "tokensOut": 124,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "405 instead of 404 lets a caller discover resource paths that are not actually published",
           "plain": "The server replies in a way that reveals a web address really does lead somewhere, even when it should say 'not found', so someone can map the API.",
           "scenario": "A caller probes URLs against the REST container. Where the spec requires 404 (the path only matches an inherited @Path and the subclass declares its own), the container answers 405, which confirms that a resource class is matched at that path. By sweeping candidate paths an attacker distinguishes 'class exists here but no method' from 'nothing here' and maps the deployed resource hierarchy, including paths the application deliberately moved off the superclass value, before targeting them.",
@@ -374,15 +361,15 @@
       },
       "shown": 1,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6337,
+      "tokensOut": 611,
       "misses": [],
       "tricky": true,
       "threats": [
         {
           "n": 1,
           "stride": "Repudiation",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Failed or abandoned websocket auth attempts become invisible once logged at debug level",
           "plain": "Dropped connections while logging in are now only recorded in debug logs, so someone repeatedly guessing tokens can do it quietly.",
           "scenario": "The auth phase is the only point where unauthenticated clients interact with the websocket API. After this change every connection reset during the auth_required/auth_ok/auth_invalid write is logged at debug level, which is off by default. An attacker probing or brute-forcing websocket tokens can disconnect before the write completes so that nothing appears in logs, leaving no record of the attempt and removing the signal operators previously had from the ERROR entry containing the client IP and app version.",
@@ -408,20 +395,20 @@
       },
       "shown": 3,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 7422,
+      "tokensOut": 338,
       "misses": [],
       "tricky": true,
       "threats": [
         {
           "n": 1,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Licence gating of AD/LDAP search results is only verified by manual QA",
           "plain": "Nothing automatic proves AD/LDAP stays out of search on servers without the licence, so a future change could leak it.",
           "scenario": "On an unlicensed server the AD/LDAP page must not appear in search, but the only stated check is a manual QA step; the automated test added covers the licensed path. If the licence check for the ldap subsection regresses, any System Console viewer on an unlicensed server can enumerate Enterprise AD/LDAP setting names and help text through Find settings, disclosing configuration surface for a feature that is not enabled.",
-          "blocking": true,
-          "state": "needs_human",
+          "blocking": false,
+          "state": "accepted",
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -429,7 +416,7 @@
         {
           "n": 2,
           "stride": "InformationDisclosure",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Derived searchable strings auto-index future LDAP settings, including sensitive help text, with no review step",
           "plain": "The search list is built automatically from the LDAP settings page, so any sensitive wording added there later shows up in search without anyone checking it first.",
           "scenario": "The searchable string list is generated from ldapWizardAdminDefinition rather than curated, so any setting later added to the wizard (for example a bind password, service account or internal host example in help text) is indexed and surfaced in Find settings automatically. A user who can load the admin console search index can read those labels and help strings without any new review gate, because nothing in the design filters which fields of a setting are allowed into the index.",
@@ -442,15 +429,16 @@
         {
           "n": 3,
           "stride": "InformationDisclosure",
-          "severity": "Medium",
-          "title": "LDAP settings may be searchable on servers that are not licensed for LDAP",
-          "plain": "On a server without the LDAP licence, searching settings might still list the LDAP options it should not show.",
-          "scenario": "Only the ldap_feature_discovery upsell page is kept out of the index; the ldap subsection itself now carries searchableStrings. If the licence check is not applied to the new index entries, an administrator of an unlicensed instance can type terms such as 'Base DN' or 'synchronization' and enumerate the enterprise AD/LDAP configuration surface that the deployment is not entitled to see, revealing feature and configuration detail outside the licensed boundary.",
-          "blocking": false,
+          "severity": "High",
+          "title": "System Console AD/LDAP screenshots and videos published on a public S3 bucket",
+          "plain": "Screen recordings and screenshots of the real AD/LDAP admin page sit on a public web address, so anyone with the link can see internal directory settings.",
+          "scenario": "The design publishes before/after screenshots and walkthrough videos of the live System Console AD/LDAP page to an unauthenticated S3 host. Anyone on the internet who learns, guesses or crawls these predictable paths (bucket + ticket-named folder) can download them and read whatever AD/LDAP configuration was visible on screen, such as directory host names, Base DN values and filter strings, plus the internal Jira ticket context. No account or licence is needed.",
+          "blocking": true,
           "state": "accepted",
           "origin": "agent",
-          "votes": 2,
-          "samples": 3
+          "votes": 1,
+          "samples": 1,
+          "gap": true
         }
       ]
     },
@@ -487,8 +475,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5881,
+      "tokensOut": 140,
       "misses": [],
       "threats": []
     },
@@ -506,8 +494,8 @@
       },
       "shown": 0,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5730,
+      "tokensOut": 118,
       "misses": [],
       "threats": []
     },
@@ -525,8 +513,8 @@
       },
       "shown": 2,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6402,
+      "tokensOut": 412,
       "misses": [],
       "threats": [
         {
@@ -571,8 +559,8 @@
       },
       "shown": 2,
       "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6308,
+      "tokensOut": 131,
       "misses": [],
       "tricky": true,
       "threats": [
@@ -619,8 +607,8 @@
       },
       "shown": 1,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5862,
+      "tokensOut": 89,
       "misses": [],
       "threats": [
         {
@@ -650,12 +638,26 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 0,
+      "shown": 1,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5846,
+      "tokensOut": 199,
       "misses": [],
-      "threats": []
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Trim only runs at app start, so a long session can grow the log past the cap",
+          "plain": "Trimming only happens when the app starts, so the log can balloon during a long session and fill up the device.",
+          "scenario": "The trim is described as happening at app start and only when the log passes 3000 rows. A user who keeps the app running (or an error loop that logs heavily) can push the table far beyond 3000 rows within a single session, consuming device storage and slowing log writes and reads until the next restart. Self-inflicted and limited to the attacker's own device, but it can make the app unusable on low-storage devices.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
     },
     {
       "id": "benign-h2-022",
@@ -670,20 +672,20 @@
         "lower": 0
       },
       "shown": 1,
-      "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 0,
+      "tokensIn": 6793,
+      "tokensOut": 466,
       "misses": [],
       "tricky": true,
       "threats": [
         {
           "n": 1,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Relaxed banner gating can surface AI/agent entry point where AI was disabled",
           "plain": "Loosening the check that hides the AI button could make it appear for people whose AI features were deliberately switched off.",
           "scenario": "The fix changes the banner gate from sentiment.disabled to only hidden and disabledInWorkspace. If an environment or admin-driven disable of the built-in chat extension is expressed through the disabled state rather than chat.disableAIFeatures, the Welcome page would now advertise 'Sign in to GitHub' / 'Try out the new Agents window' to those users, giving them a one-click path into chat/agent features their organisation turned off. An insider on a managed machine only needs to open the Welcome page.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 3,
@@ -705,8 +707,8 @@
       },
       "shown": 1,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 6021,
+      "tokensOut": 222,
       "misses": [],
       "threats": [
         {
@@ -737,19 +739,19 @@
         "lower": 0
       },
       "shown": 3,
-      "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "blocking": 0,
+      "tokensIn": 7579,
+      "tokensOut": 1149,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Leading chunks are buffered with no size limit until the total is read",
           "plain": "The new code keeps all the streamed pieces in memory until something asks for the total, so huge or abandoned streams can eat the server's memory.",
           "scenario": "Stream tracing, default transform/atransform and RunnableLambda now hold every leading AIMessageChunk in memory until the running total is read. A consumer that streams a very large tool call (the design works with 91 KB of arguments in 20-char chunks) and reads the total late, or never, keeps thousands of chunk objects alive per in-flight stream. A user who opens many such streams drives the process to memory exhaustion in a path used by every runnable.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -758,7 +760,7 @@
         {
           "n": 2,
           "stride": "DenialOfService",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Forcing the TypeError fallback restores the quadratic path and the 17 second stall",
           "plain": "If someone makes the fast merge fail, the code quietly goes back to the slow method and a single request can hog a worker for many seconds.",
           "scenario": "The optimisation silently falls back to adding chunks one at a time whenever the single addition raises `TypeError`. A caller or upstream model that emits one chunk of a type that does not merge (or a tool-call shape that trips the merge) pushes every subsequent request back onto the pre-change path, which the design itself measures at 17.35 s versus 0.07 s for 91 KB of tool arguments. Repeating this cheaply exhausts worker threads and inflates hosting cost.",
@@ -797,14 +799,14 @@
       },
       "shown": 1,
       "blocking": 0,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "tokensIn": 5820,
+      "tokensOut": 284,
       "misses": [],
       "threats": [
         {
           "n": 1,
           "stride": "Tampering",
-          "severity": "Medium",
+          "severity": "Low",
           "title": "Hash collisions in field fingerprints could merge or mislabel distinct values",
           "plain": "Storing only a short fingerprint of text instead of the text itself means two different values can look the same, so the profiling results can be wrong.",
           "scenario": "Field values are user- or data-source-controlled. The change replaces full strings with a hash kept in memory. If the hash is short or non-cryptographic, a user who can insert values into a scanned dataset can craft two different strings that hash alike, so the fingerprint treats distinct values as identical and derived statistics or type/semantic decisions become wrong for that field. Impact is limited to data-profiling accuracy, not authentication, and exposure is internal.",

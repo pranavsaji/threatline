@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms agent is sole path, no DaemonSet self-heal; concrete node isolation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show unauthenticated local listener forwarding into Master Network; concrete workload abuse.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show undefined destination allow-list in DIAL_REQ; concrete SSRF pivot into master network.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm kubeconfig/endpoints point at local IP; concrete local impersonation and token theft.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quote shows SNI-based routing to per-cluster KAS; concrete cross-tenant pivot attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes show transparent forwarding and new server-side connection; attribution loss specific to this design.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes show file-system provisioned credential with rotation out of scope; concrete impersonation attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes show per-connection DIAL_REQ with no limits; resource exhaustion of shared server affecting other nodes.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

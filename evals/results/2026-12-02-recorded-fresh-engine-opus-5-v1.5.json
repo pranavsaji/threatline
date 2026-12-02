@@ -104,7 +104,7 @@
       "fp": 3,
       "fn": 0,
       "riskScore": 99,
-      "blocking": 5,
+      "blocking": 4,
       "judgedValid": 2
     },
     {
@@ -113,7 +113,7 @@
       "fp": 3,
       "fn": 0,
       "riskScore": 90,
-      "blocking": 5,
+      "blocking": 4,
       "judgedValid": 3
     },
     {
@@ -121,7 +121,7 @@
       "tp": 3,
       "fp": 1,
       "fn": 0,
-      "riskScore": 91,
+      "riskScore": 79,
       "blocking": 4,
       "judgedValid": 0
     },
@@ -130,8 +130,8 @@
       "tp": 2,
       "fp": 3,
       "fn": 0,
-      "riskScore": 99,
-      "blocking": 4,
+      "riskScore": 81,
+      "blocking": 3,
       "judgedValid": 2
     },
     {
@@ -139,8 +139,8 @@
       "tp": 3,
       "fp": 4,
       "fn": 0,
-      "riskScore": 99,
-      "blocking": 5,
+      "riskScore": 77,
+      "blocking": 3,
       "judgedValid": 4
     },
     {
@@ -148,8 +148,8 @@
       "tp": 3,
       "fp": 5,
       "fn": 0,
-      "riskScore": 76,
-      "blocking": 6,
+      "riskScore": 67,
+      "blocking": 3,
       "judgedValid": 5
     },
     {
@@ -158,7 +158,7 @@
       "fp": 5,
       "fn": 1,
       "riskScore": 90,
-      "blocking": 6,
+      "blocking": 5,
       "judgedValid": 3
     },
     {

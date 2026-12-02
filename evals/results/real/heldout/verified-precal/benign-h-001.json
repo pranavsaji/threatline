@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only updates stale documentation URLs; no authentication surface added or altered.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Doc link update touches no customer data or access control; keyword appears only in docs.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

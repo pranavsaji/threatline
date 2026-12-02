@@ -5,12 +5,12 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 
 | Metric | Value |
 | --- | --- |
-| Recall (judged) | 38.1% (67 of 176; 95% CI 31–45%) |
-| — expert | 38.1% (67 of 176) over 12 cases; blocked 12 |
-| High-severity recall (source-rated) | 25.8% (8 of 31) |
-| Severity vs source (found, rated) | 9 higher, 7 same, 1 lower |
+| Recall (judged) | 36.9% (65 of 176; 95% CI 30–44%) |
+| — expert | 36.9% (65 of 176) over 12 cases; blocked 12 |
+| High-severity recall (source-rated) | 29.0% (9 of 31) |
+| Severity vs source (found, rated) | 4 higher, 8 same, 3 lower |
 | Would block the change | 12 of 12 |
-| Threats shown per case | 9.08 |
+| Threats shown per case | 8.92 |
 
 What each stage adds (same recorded reviews, no extra model calls; see `ablation` in evals/runner/real.ts):
 
@@ -19,8 +19,8 @@ What each stage adds (same recorded reviews, no extra model calls; see `ablation
 | One run on its own (expected) | 45.7 | 25.9% |
 | Three runs, 2-of-3 vote | 56 | 31.8% |
 | Three runs, every threat kept for the verifier | 56 | 31.8% |
-| + gap check | 67 | 38.1% |
-| + rule-based floor (what the review showed) | 67 | 38.1% |
+| + gap check | 65 | 36.9% |
+| + rule-based floor (what the review showed) | 65 | 36.9% |
 
 Per case:
 
@@ -28,16 +28,16 @@ Per case:
 | --- | --- | --- | --- | --- |
 | expert-001 | 8/22 | 8 | 7 | — |
 | expert-002 | 6/18 | 7 | 6 | — |
-| expert-003 | 3/13 | 8 | 5 | — |
-| expert-004 | 5/11 | 8 | 5 | — |
-| expert-005 | 4/11 | 11 | 10 | — |
-| expert-006 | 7/9 | 10 | 8 | — |
-| expert-007 | 8/12 | 10 | 8 | — |
-| expert-008 | 4/6 | 9 | 3 | — |
+| expert-003 | 3/13 | 8 | 4 | — |
+| expert-004 | 5/11 | 9 | 5 | — |
+| expert-005 | 5/11 | 10 | 7 | — |
+| expert-006 | 7/9 | 10 | 5 | — |
+| expert-007 | 7/12 | 9 | 6 | — |
+| expert-008 | 4/6 | 9 | 2 | — |
 | expert-009 | 4/7 | 10 | 8 | — |
-| expert-010 | 7/37 | 10 | 9 | — |
-| expert-011 | 7/20 | 9 | 6 | — |
-| expert-012 | 4/10 | 9 | 8 | — |
+| expert-010 | 7/37 | 10 | 7 | — |
+| expert-011 | 5/20 | 8 | 3 | — |
+| expert-012 | 4/10 | 9 | 6 | — |
 
 Not found:
 
@@ -79,25 +79,25 @@ Not found:
 | expert-003 | PII stored in relationship tuples | No reported threat covers PII stored in tuples disclosure. |
 | expert-003 | Tuple ordering and id collision attacks | No reported threat covers tuple ordering/id collision crypto evaluation issues. |
 | expert-003 | Key derivation for AES-GCM vulnerable to side channels | No reported threat covers AES-GCM key derivation side-channel vulnerability. |
-| expert-004 | Disable event-based checks via Lambda concurrency 0 | No reported threat covers Lambda concurrency-based disabling of event checks. |
-| expert-004 | Update existing function code to reuse its IAM role | Already matched to E3; same privilege escalation via Lambda role reuse covered by T4. |
-| expert-004 | Open network ACLs of sensitive applications via PassRole | No reported threat covers PassRole-based NACL/SG changes to PCI apps causing disclosure. |
-| expert-004 | Assume Custodian roles to obtain KMS keys | No reported threat covers assuming Custodian roles to obtain KMS keys. |
-| expert-004 | Use of Custodian's broad permissions for lateral movement | No reported threat covers using Custodian's broad permissions for lateral movement/covering tracks. |
-| expert-004 | Disabling Custodian to evade detection | No reported threat covers disabling Custodian entirely to evade detection. |
+| expert-004 | Open network ACLs of sensitive applications via PassRole | No reported threat covers PassRole abuse to open NACLs/security groups of other apps |
+| expert-004 | Assume Custodian roles to obtain KMS keys | No reported threat covers assuming Custodian roles specifically to obtain KMS keys |
+| expert-004 | Conflicting remediation policies terminate all instances | Overlaps DoS via mass resource termination from broad/conflicting policies running destructive actions |
+| expert-004 | Malicious code, policy or dependency released upstream | No reported threat addresses upstream supply-chain risk of malicious code/policy/dependency release |
+| expert-004 | Use of Custodian's broad permissions for lateral movement | Already matched to E3; T4's privilege takeover also covers lateral movement, but reused threat not allowed |
+| expert-004 | Disabling Custodian to evade detection | Already used; disabling Custodian to evade detection distinct from mass deletion, no unused match available |
 | expert-005 | Spoofing of External Secrets Operator | No reported threat covers impersonating ESO itself to external systems. |
-| expert-005 | Spoofing of External Secrets | No reported threat covers a counterfeit/fake external secret store deceiving ESO. |
-| expert-005 | Supply Chain Attacks | No reported threat addresses supply-chain compromise of ESO source/build/dependencies. |
+| expert-005 | Spoofing of External Secrets | No reported threat covers ESO being deceived into trusting a fake/spoofed secret store. |
+| expert-005 | Supply Chain Attacks | No reported threat addresses supply chain/build/dependency compromise of ESO. |
 | expert-005 | Tampering with ESO configuration files | No reported threat covers tampering with ESO's own configuration files. |
-| expert-005 | Disputing Synchronization | No reported threat addresses disputes over synchronization timing specifically. |
-| expert-005 | Man-in-the-Middle (MITM) attack | No reported threat covers MITM hijack of webhook pod to manipulate conversion data. |
-| expert-005 | Exploiting Vulnerabilities for Higher Privileges | No reported threat describes generic software vulnerability exploitation for privilege escalation. |
+| expert-005 | Disputing Synchronization | No reported threat addresses disputes over sync timing/logs. |
+| expert-005 | Man-in-the-Middle (MITM) attack | Covers webhook compromise affecting conversion/validation similarly; closest match available. |
 | expert-006 | Tampering of Communication to Karmada Worker Cluster | No reported threat addresses in-transit tampering of control-plane-to-worker communication. |
 | expert-006 | Exposure of communication between Karmada Control Plane and Karmada Worker Cluster | No reported threat covers eavesdropping/snooping on control plane-worker communication. |
-| expert-007 | Impersonation of Longhorn components or services | No reported threat covers impersonation of Longhorn components/services specifically. |
-| expert-007 | Tampering with Longhorn configuration or codebase | No reported threat addresses tampering with Longhorn configuration or codebase. |
-| expert-007 | Lack of auditing trails for critical operations | Lack of reliable audit trail for destructive ops matches missing auditing. |
-| expert-007 | Exposure of internal configuration or metadata | No reported threat covers exposure of internal configuration/metadata specifically. |
+| expert-007 | Impersonation of Longhorn components or services | No reported threat covers impersonation of Longhorn components/services. |
+| expert-007 | Tampering with Longhorn configuration or codebase | No threat addresses tampering with Longhorn configuration or codebase. |
+| expert-007 | Lack of auditing trails for critical operations | No distinct threat about lack of audit trails generally (T7 is about attribution, not logging gap). |
+| expert-007 | Exposure of internal configuration or metadata | No reported threat on exposure of internal configuration/metadata. |
+| expert-007 | Exploiting vulnerabilities to crash the system or degrade performance | No distinct threat on exploiting vulnerabilities to crash/degrade performance. |
 | expert-008 | Impersonating an Administrator | No reported threat covers admin impersonation to access code/data/contributions. |
 | expert-008 | Vulnerability Exploitation Through User Reports | No reported threat addresses vulnerability report disclosure via Gmail/GitHub. |
 | expert-009 | Secrets exposed through environment variables | No reported threat mentions secrets exposure via environment variables. |
@@ -133,19 +133,21 @@ Not found:
 | expert-010 | Introducing backdoors or harmful behaviors when the adapter is integrated | No LoRA adapter supply-chain threat reported. |
 | expert-010 | Distribution of compromised models through legitimate channels | No model merge/conversion supply-chain threat reported. |
 | expert-010 | Replicating model functionality through distillation | No model distillation/extraction-via-queries threat reported. |
-| expert-011 | Read or modify locally stored user input | No reported threat covers person-in-browser read/modify of stored input specifically. |
-| expert-011 | The distribution serving content from an origin that is unexpected or contains... | No reported threat covers privileged IAM principal altering CloudFront origin. |
-| expert-011 | To the web tool being unresponsive to callers | No DDoS-against-CloudFront availability threat reported. |
-| expert-011 | Unnecessary and/or excessive costs | No cost-based DoS threat reported. |
-| expert-011 | Untrusted code running in a users browser | Supply-chain/dependency compromise injecting malicious code into CI/CD, same mechanism. |
-| expert-011 | To them finding and demonstrating an XSS vulnerability which they make public via... | No threat about researcher publicizing XSS vulnerability via social media. |
-| expert-011 | Merging malicious code that exfiltrates user-supplied input to an end-point that they... | No reported threat about malicious PR merge into repo source. |
-| expert-011 | Take advantage of security vulnerability within a 3rd party package used by Threat... | No threat about vulnerable 3rd party package itself (distinct from T1's CI compromise). |
-| expert-011 | Discovery of the additional data by an adversary | No threat about forked deployment with added data exposed without auth. |
-| expert-011 | Can input a datatype not expected by the code | No DOM-based unexpected datatype input threat reported. |
-| expert-011 | Allowing them to demonstrate a Cross-site Script (XSS) vulnerability | No threat about disabling client-side validation regex via DevTools to demo XSS. |
-| expert-011 | Exfiltration the contents of local storage to and end-point controlled by the actor | Malicious JSON import causing exfiltration via embedded malicious content, same vector. |
-| expert-011 | The exfiltration of the contents of browser storage via XSS due to the extension... | No threat about benign extension bypassing import validation via XSS. |
+| expert-011 | To exfiltrating user-specified input to an attacker controlled endpoint | No reported threat describes network PITM tampering with downloaded client code. |
+| expert-011 | The distribution serving content from an origin that is unexpected or contains... | No reported threat covers IAM principal reconfiguring CloudFront origin. |
+| expert-011 | Trick our users into interacting with an illegitimate endpoint | No reported threat addresses domain-spoofing to lure users to illegitimate endpoint. |
+| expert-011 | To the web tool being unresponsive to callers | No reported threat covers network DDoS against CloudFront causing unavailability. |
+| expert-011 | Unnecessary and/or excessive costs | No reported threat covers cost-based DoS via excessive CloudFront requests. |
+| expert-011 | To them finding and demonstrating an XSS vulnerability which they make public via... | No reported threat covers researcher publicly disclosing an XSS PoC via social media. |
+| expert-011 | Merging malicious code that exfiltrates user-supplied input to an end-point that they... | No reported threat specifically covers malicious PR merge exfiltrating data via GitHub repo. |
+| expert-011 | Take advantage of security vulnerability within a 3rd party package used by Threat... | No reported threat covers exploiting a known vulnerability in a third-party package. |
+| expert-011 | Discovery of the additional data by an adversary | No reported threat covers forked deployment lacking auth exposing added custom data. |
+| expert-011 | Can input a datatype not expected by the code | No reported threat covers unexpected datatype input via DOM causing crashes. |
+| expert-011 | Allowing them to demonstrate a Cross-site Script (XSS) vulnerability | No reported threat covers disabling client-side validation regex via DevTools to demo XSS. |
+| expert-011 | The user being unable to use the tool, until they clear the local data (or use a... | No reported threat covers malformed JSON schema breaking the tool until data is cleared. |
+| expert-011 | Exfiltration the contents of local storage to and end-point controlled by the actor | No reported threat covers malicious BASE64 image exploiting browser render vulnerability. |
+| expert-011 | The exfiltration of the contents of browser storage via XSS due to the extension... | No reported threat covers userscript extension bypassing import sanitisation for XSS. |
+| expert-011 | The exfiltration of the contents of browser storage to an endpoint controlled by the actor | Malicious extension only mentioned in passing in T8, not a dedicated threat on this vector. |
 | expert-012 | Interception of valid API requests | No reported threat addresses domain spoofing/fake endpoint interception of API traffic. |
 | expert-012 | Access sensitive data | No reported threat covers direct DynamoDB table access disclosure outside the API. |
 | expert-012 | Read or modify that data | No reported threat covers in-transit interception/tampering between user and S3. |

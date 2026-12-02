@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only a documentation link mention of Kafka SASL/SCRAM; design does not add or change authentication surface.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a passing documentation link to Kafka SASL/SCRAM auth; design does not add or change authentication.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "caseId": "api-08",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states handler copies every field including role; concrete privilege escalation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows {id} path with no ownership check; distinct attack editing other users' records.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"accountStatus named in design; distinct harm of bypassing suspension/locking accounts.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Mass-assignment of identity fields enabling takeover via password reset is a distinct attack path.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names role/accountStatus changes via this handler; missing record of privilege change is specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

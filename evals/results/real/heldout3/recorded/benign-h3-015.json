@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-h3-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3015\",\n  \"sketch\": {\n    \"components\": [\"Oak query engine (ORDER BY)\", \"Lucene ordered property index\", \"Oak documentation\", \"Index integration tests\"],\n    \"dataStores\": [\"Oak node store\", \"Lucene index\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not submit this review — the `get-review-context` result for EVAL-3015 did not include a `submissionToken`, and I will not submit without the token for this work item.\n\nSummary of the review: EVAL-3015 is a documentation-and-tests work item recording that \"An ordered Lucene property index declared with type=Date only works if every value is a valid ISO-8601 date.\" The deterministic signals show no auth, no payment, no file upload, no secrets, no third parties, no LLM features, and internal exposure only. The described issue is a query-correctness defect (wrong ordering, or no results when the query relies on that property for selection) in an internal indexing layer, with no attacker-reachable surface, no trust boundary crossed and no data class at risk. I found no threat a security reviewer would require a change for, so the threats list is empty rather than padded with generic hygiene items.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3015\",\n  \"sketch\": {\n    \"components\": [\"Oak documentation\", \"Oak integration tests\", \"Lucene ordered property index\"],\n    \"dataStores\": [\"Lucene property index\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3015\",\n  \"sketch\": {\n    \"components\": [\"Oak query engine\", \"Lucene ordered property index\", \"Documentation and index tests\"],\n    \"dataStores\": [\"Oak repository node store\", \"Lucene index\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo submissionToken was returned for EVAL-3015, so I could not call `submit-threat-model`; the JSON object is above.\n\nSummary: this work item is documentation plus tests describing that an ordered Lucene property index declared `type=Date` only sorts correctly when every value is a valid ISO-8601 date (\"ORDER BY on the property either returns the wrong order or ... no results at all\"). It is a correctness/ordering concern in an internal indexing layer with no data classes, no authentication or authorization decision, no external exposure and no LLM features. Wrong sort order or an empty result set here is a documented query-correctness limitation, not an attacker-reachable integrity or availability flaw, so there is no threat a security reviewer would require a change for. Verdicts and requirement statuses are unchanged — only people or Threatline's own code can set those, in the Threatline panel.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

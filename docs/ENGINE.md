@@ -49,6 +49,15 @@ Code decides what a verifier verdict does:
   relaxed: a Critical threat, a rule-based one (the verifier already decided those), one waiting for a champion, and a
   champion's earlier decisions. The verdict is read only from the first line of the gap check's reply, so design text a
   model echoes cannot supply it. A champion can make any advisory threat blocking again (triage accept, ledgered). Measured on real harmless tickets in [REAL_EVAL.md](REAL_EVAL.md).
+- **Severity calibration** (`verify-v2`, `core/verify.ts` `calibrate`). For each threat it keeps, the verifier also
+  says what severity the threat deserves, on a stated scale (who can attack, with what effort, what is harmed, how
+  widely). Code may only **lower** a severity, by **one level** at most, and never raise one: Critical comes down to
+  High at most, so it still blocks. A drop that would take a threat below the blocking level needs the same guard as
+  "no security impact" (every run answered, nothing suspected injection); otherwise the threat stays at the blocking
+  level. Nothing citing a flagged source is lowered. Likelihood and impact are lowered with it, the old values are
+  recorded, the card says "Severity lowered from High by the verifier: …", the open requirement takes the new
+  severity, and a champion can set it back by editing likelihood or impact. Why: an independent marking of 546
+  real-world threats found severity too high on 54% and never too low ([REAL_EVAL.md](REAL_EVAL.md)).
 - A gap-check candidate becomes active (with its requirement) only when the verifier keeps it; otherwise it stays
   hidden with the verifier's reason. So the gap check alone never changes what gates Done, and a candidate citing a
   flagged source is never made active.

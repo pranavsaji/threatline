@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-039",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only describes refactoring a test for the reset-email flow; no personal-data handling or access surface added or changed.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

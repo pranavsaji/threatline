@@ -95,6 +95,15 @@ export const FIXTURES: Record<string, PanelDto> = {
     threats: THREATS.filter((t) => t.origin === 'agent' && t.state === 'accepted' && t.severity !== 'Critical').map((t) => ({ ...t, advisory: { reason: 'No security impact found in this change: "rename the Password field label" only changes on-screen text.' } })),
     threatsTotal: 2,
   },
+  // The verifier lowered a threat's severity by one level (core/verify.ts `calibrate`): it says so, and why.
+  calibrated: {
+    ...base,
+    threats: THREATS.map((t) =>
+      t.severity === 'Medium' && t.origin === 'agent'
+        ? { ...t, severity: 'Low' as const, impact: 2, calibration: { from: 'Medium' as const, likelihood: t.likelihood, impact: t.impact, reason: 'Only says whether an address has an account; the reset page sends nothing else, so the harm is small.' } }
+        : t,
+    ),
+  },
   // A threat the verifier called a repeat of thr_1: folded under it, one click merges it (panel/fold-repeats.ts).
   repeats: {
     ...base,

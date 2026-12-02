@@ -1,0 +1,252 @@
+[
+ {
+  "id": "benign-h3-001",
+  "source_url": "https://github.com/keepassxreboot/keepassxc/pull/14088",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "platform",
+  "summary": "KeePassXC reports, preview panel and Health Check show stored UTC timestamps in local time",
+  "input": "Show stored times in local time in reports, preview and health check\n\nDatabase Reports and `keepassxc-cli db-info` show \"Database created\" in UTC, while \"Last saved\" next to it is shown in local time. The root group's creation time is stored in UTC (`src/core/TimeInfo.cpp`) and `Clock::toString` formats whatever it is given, so both display sites now call `.toLocalTime()` first, the same way `src/gui/entry/EntryModel.cpp` and `src/gui/EditWidgetProperties.cpp` already do. The same conversion was missing for the group expiry in the preview panel (`src/gui/EntryPreviewWidget.cpp`, where the entry expiry a few lines above already converts) and for the \"Password expiry was\" / \"Password expires on\" text in Health Check (`src/core/PasswordHealth.cpp`), so those three spots are fixed too. Stored timestamps, CSV/XML export and the merge conflict messages are unchanged.\n\nFixes #12017\n\nGenerative AI disclosure: the fix was written with AI assistance (OpenAI Codex, GPT-6.1), and the review and this description with Claude Code (Claude Opus 5.5); it was also reviewed with GitHub Copilot.\n\n## Screenshots\n\nN/A, the layout is unchanged; only the shown times move to local time.\n\n## Testing strategy\n\n- Built on macOS arm64 with Qt 6.12.0 (`cmake --build build`).\n- Ran `keepassxc-cli db-info tests/data/NewDatabase.kdbx` (fixture password `a`): with `TZ=Europe/Zagreb` \"Database created\" changed from 8:28 PM before the fix to 10:28 PM after it; with `TZ=UTC` it stayed 8:28 PM.\n- For the preview panel group expiry and both Health Check strings, temporary assertions showed the UTC time before the fix and the local time after it under `TZ=Europe/Zagreb` (winter, summer and a midnight rollover), and the same value both ways under `TZ=UTC`.\n- Temporary QTest assertions (not included) for `testcli testInfo` and the report widget failed before the fix and passed after it under `TZ=Europe/Zagreb`, and passed both ways under `TZ=UTC`. They are left out because the test suite has no existing way to set the time zone inside a test, and an assertion that depends on the host zone would pass on UTC CI either way; one can be added if you have a preferred approach.\n- `ctest -R '^(testcli|testgui.*|testentrymodel|testpasswordhealth)$'` gave the same results before and after the change (one clipboard failure in `testcli` and two GUI suites crashing in their first test on this macOS setup, identical on `develop`).\n- clang-format on the changed lines and `git diff --check` are clean. Not tested on Windows or Linux.\n\n## Type of change\n\n- ✅ Bug fix (non-breaking change that fixes an issue)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+  "why_benign": "Converts already-stored timestamps to local time before display in reports and the password Health Check text; no stored data, crypto or database handling changes.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-002",
+  "source_url": "https://github.com/bitwarden/clients/pull/25142",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Bitwarden managed-credentials row menu shows a \"Rotating\" status header while a rotation is in progress",
+  "input": "[PAM-646] fix: Show Rotating status at the top of the managed credentials row menu\n\n## 🎟️ Tracking\n\n[PAM-646](https://bitwarden.atlassian.net/browse/PAM-646)\n\n## 📔 Objective\n\nWhile a managed credential is Rotating, its row menu now opens with the Rotating status and a divider, as in the design.\n\nThe explanatory text under the unavailable items was already on main, so only the status header is new:\n\n- Rotate now shows \"A rotation is in progress.\"\n- Remove from rotation shows \"Available when the rotation finishes.\"\n- Both items use `aria-disabled` rather than `disabled`, so they stay keyboard-focusable, and the text is tied to each item with `aria-describedby`.\n- Pause rotation, Edit rotation settings and View rotation history stay available.\n\nThe header shows only for Rotating credentials. The text is visible without hovering and disappears with the Rotating state.\n\nAdded two specs: the header shows only while rotating, and it is absent otherwise.\n\n## 📸 Screenshots\n\n<img width=\"885\" height=\"418\" alt=\"menu-paused\" src=\"https://github.com/user-attachments/assets/c73205d5-62e9-48ea-8536-7a70a10d2a5e\" />\n<img width=\"917\" height=\"491\" alt=\"menu-rotating1\" src=\"https://github.com/user-attachments/assets/c349b39e-a6db-40c8-b934-4dcc78ac8989\" />\n<img width=\"917\" height=\"491\" alt=\"menu-rotating2\" src=\"https://github.com/user-attachments/assets/84b6729f-8412-4692-aa1a-a849784d7987\" />\n\n[PAM-646]: https://bitwarden.atlassian.net/browse/PAM-646?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ",
+  "why_benign": "Adds a status header and explanatory text to an existing menu for credentials being rotated; display only, the rotation actions and their availability are unchanged.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-003",
+  "source_url": "https://issues.apache.org/jira/browse/RANGER-5880",
+  "license": "Apache JIRA, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Ranger Admin UI listing tables let users resize the User Name column",
+  "input": "Enable column resizing for  User Name columns across Ranger UI tables\n\nProblem Statement\nCurrently, columns in several listing tables rendered in the Apache Ranger UI (such as Audit Listing and User Listing) cannot be resized. When fields like *User Name*  contain long text values, the text gets truncated or wraps awkwardly, making the page difficult to read and use.\n\nProposed Solution\nEnable column resizing in Ranger UI listing tables—starting with *User Name*  columns across all tables (along with any additional columns identified)—so users can adjust column widths to view long text clearly.\n\nSteps to Reproduce\n # Log in to the Ranger Admin UI.\n # Navigate to *Audit* (Access Audits) or *Settings -> Users/Groups/Roles* (User Listing).\n # Observe records with long *User Name* Values and attempt to resize the column header.\n\nAcceptance Criteria\n * Users can drag and resize *User Name* columns across Ranger UI listing tables (e.g., Audit Listing, User Listing).\n * Resizing a column adjusts its width smoothly without breaking table alignment, horizontal scrolling, or pagination controls.\n * Long text values become fully readable when the column width is expanded.",
+  "why_benign": "Makes table columns resizable in the Ranger admin UI so long user names are readable; a layout change with no effect on policies, audit data or access.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-004",
+  "source_url": "https://github.com/mozilla-mobile/firefox-ios/pull/36643",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "mobile",
+  "summary": "Firefox for iOS password deletion confirmation gets new title, button and synced-devices message copy",
+  "input": "Localize FXIOS-17364 [Sync] Update password deletion modal copy\n\n## :scroll: Tickets\n[Jira ticket](https://mozilla-hub.atlassian.net/browse/FXIOS-17364)\n\n## :bulb: Description\nChanges the confirmation title to “Delete Password?” and the destructive action to “Delete”. For synced passwords, the message becomes “This will delete the password from Firefox on all of your synced devices.”\n\n## :movie_camera: Demos\n| Before | After |\n| - | - |\n|<img width=\"1206\" height=\"2622\" alt=\"FXIOS-17364-password-before\" src=\"https://github.com/user-attachments/assets/e1989755-e94f-4ea5-8d33-5b52ebd08fe9\" />|<img width=\"1206\" height=\"2622\" alt=\"FXIOS-17364-password-after\" src=\"https://github.com/user-attachments/assets/3b4c2d54-5af3-4ce8-a731-4a217a917d98\" />|\n## :pencil: Checklist\n- [x] I filled in the ticket numbers and a description of my work\n- [x] I updated the PR name to follow our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)\n- [ ] I ensured unit tests pass and wrote tests for new code\n- [ ] If working on UI, I checked and implemented accessibility (Dynamic Text and VoiceOver)\n- [ ] If adding telemetry, I read the [data stewardship requirements](https://mozilla-hub.atlassian.net/wiki/x/A4Aykg) and will request a data review\n- [x] If adding or modifying strings, I read the [guidelines](https://mozilla-hub.atlassian.net/wiki/x/IQDFog) and will request a string review from l10n\n- [ ] If needed, I updated documentation and added comments to complex code",
+  "why_benign": "Changes the wording of an existing confirmation dialog for deleting a saved password; the deletion and sync behaviour are untouched.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-005",
+  "source_url": "https://github.com/prometheus/prometheus/pull/13613",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "platform",
+  "summary": "Prometheus docs: describe how to set up the OAuth2 password grant type",
+  "input": "Documentation: Add description for OAuth2 password grant type setup\n\nSince it is possible to use 'password' grant type for OAuth2, it is beneficial to update the documentation to reflect this.\nThis was tested and works, the idea stems from this comment:\nhttps://github.com/prometheus/blackbox_exporter/issues/829\n\nThe corresponding issue is:\nhttps://github.com/prometheus/prometheus/issues/13603",
+  "why_benign": "Documentation only: describes an OAuth2 client option that already works in Prometheus; no code or default changes.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-006",
+  "source_url": "https://issues.apache.org/jira/browse/FINERACT-2736",
+  "license": "Apache JIRA, quoted for evaluation with attribution",
+  "domain": "api",
+  "summary": "Fineract removes the dead FineractEntityAccess write-service methods, domain classes and their unused table",
+  "input": "Remove unused FineractEntityAccess (createEntityAccess/addNewEntityAccess dead since 2014/2016, no callers, no test coverage)\n\n*What is being removed*\n\n{{{}FineractEntityAccessWriteServiceImpl{}}}, at {{{}fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/service/{}}}, has two methods with no live callers.\n\n{{createEntityAccess(JsonCommand command)}} has been an empty stub returning null since the file was first created in commit {{9d11434ee7}} (Dec 6 2014). There is no API route, {{CommandWrapperBuilder}} method, permission record, or command handler for it anywhere in the codebase, and there never has been.\n\n{{addNewEntityAccess(...)}} was implemented from the start and did have one caller, {{{}FineractEntityAccessUtil.checkConfigurationAndAddProductResrictionsForUserOffice(...){}}}. That changed in commit {{66f8d7ce43}} (June 9 2016), which rewrote the caller to call {{fineractEntityToEntityMappingRepository.save(...)}} directly instead, bypassing the write service entirely. Since then {{addNewEntityAccess}} has had zero callers.\n\nAlongside these two methods, the underlying {{FineractEntityAccess}} domain object, its repository, its repository wrapper, and the {{m_entity_to_entity_access}} table are only ever referenced from inside these two dead methods. Nothing else touches them.\n\n*Why it's dead code*\n\nThe live access control path is {{{}FineractEntityAccessUtil{}}}, used by Charges, Loan Products, and Savings Products, which reads from {{m_entity_to_entity_mapping}} via {{{}FineractEntityAccessReadServiceImpl{}}}. This is a separate table from {{{}m_entity_to_entity_access{}}}. {{{}createEntityToEntityMapping{}}}, {{{}updateEntityToEntityMapping{}}}, and {{deleteEntityToEntityMapping}} stay exactly as they are and are not touched by this change.\n\n{{m_entity_to_entity_access}} has 0 rows in {{load_sample_data.sql}} and the project's generated schema docs list it at 0 rows as well.\n\n*Changes made*\n * Deleted {{FineractEntityAccess.java}} (domain)\n * Deleted {{FineractEntityAccessRepository.java}}\n * Deleted {{FineractEntityAccessRepositoryWrapper.java}}\n * Deleted {{FineractEntityAccessData.java}}\n * Deleted {{FineractEntityAccessConstants.java}}\n * Deleted {{FineractEntityAccessConfigurationException.java}}\n * Removed {{createEntityAccess}} and {{addNewEntityAccess}} from {{FineractEntityAccessWriteService.java}} and {{{}FineractEntityAccessWriteServiceImpl.java{}}}, along with the now-unused {{entityAccessRepository}} field, constructor param, and dead imports\n * Removed the commented-out {{{}updateEntityAccess{}}}/{{{}removeEntityAccess{}}} stubs from the interface\n * Added {{{}0243_remove_unused_entity_access.xml{}}}, a Liquibase changeset that drops {{m_entity_to_entity_access}}\n * Removed the {{m_entity_to_entity_access}} table definition and sample data block from {{barebones_db.sql}} and {{{}load_sample_data.sql{}}}{{{}{}}}\n\n*Verification*\n * Full-repo grep across {{{}.java{}}}, {{{}.xml{}}}, {{.sql}} for {{{}FineractEntityAccess{}}}, {{{}FineractEntityAccessRepository{}}}, {{{}FineractEntityAccessRepositoryWrapper{}}}, {{{}FineractEntityAccessData{}}}, {{{}FineractEntityAccessConfigurationException{}}}, and {{{}FineractEntityAccessConstants{}}}. No stragglers, all hits excluded as still-live ({{{}FineractEntityAccessType{}}}, {{{}FineractEntityAccessNotFoundException{}}}, {{{}FineractEntityAccessUtil{}}}, {{{}FineractEntityAccessReadService{}}}).\n * No reference to either method in {{fineract-client}} or {{{}fineract-client-feign{}}}, no OpenAPI/swagger entry for {{{}createEntityAccess{}}}.\n * Test file grep across the repo. No results, no test references either method or class.{{{}{}}}",
+  "why_benign": "Deletes code with no callers and an empty, unreferenced table; the live entity-access check path and its mapping table are explicitly untouched.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-007",
+  "source_url": "https://github.com/keycloak/keycloak/pull/53198",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Keycloak admin console: clearing an execution config resets the modal form and right-aligns the Clear button",
+  "input": "Reset execution config form on clear and right-align the Clear button\n\nCloses #53197\n\n## Description\n\nClicking \"Clear\" in an execution's config modal deleted the config on the server, but the old alias and config values stayed in the form. Reopening the modal showed them, with the alias field enabled, until the page was reloaded.\n\nThe \"Clear\" button was also placed with a fixed left margin after \"Cancel\", so it sat in the middle of the modal footer instead of at the right edge.\n\n## Changes\n\n- `ExecutionConfigModal.tsx`: call `reset()` from react-hook-form after the config is deleted. The reset also drops the registered fields, so the config fields take their default values again when the modal reopens.\n- `ExecutionConfigModal.tsx`: wrap \"Save\" and \"Cancel\" in a `div` next to \"Clear\", inside a `Flex` with `justifyContentSpaceBetween`, so \"Clear\" sits at the right edge of the footer. `pf-v5-u-mr-md` on \"Save\" keeps the previous 16px spacing between \"Save\" and \"Cancel\".\n- `flows.spec.ts`: new Playwright test that saves a config on the \"Identity Provider Redirector\" execution, clears it, reopens the modal and checks that the alias and Authenticator Reference fields are empty.\n\n## Testing\n\n- `npx playwright test test/autentication/flows.spec.ts --project=chromium` against the nightly server: 26 passed.\n- Without the fix, the new test fails with `Expected: \"\" Received: \"redirector-config\"` on the alias field.\n- Footer layout checked in Chromium: the right edge of \"Clear\" now matches the right edge of the form fields (it ended 170px short before). \"Save\" and \"Cancel\" keep their position and spacing.\n\n## AI assistance\n\nThis change was prepared with the help of an AI coding agent.",
+  "why_benign": "Resets a react-hook-form after an existing delete call and moves a button in the admin console footer, plus a Playwright test; no authentication flow logic changes.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-008",
+  "source_url": "https://github.com/hashicorp/terraform/pull/39526",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "platform",
+  "summary": "Terraform plan renderer stops unmarshalling the same values twice",
+  "input": "rendering: remove duplicate unmarshalling\n\nRemove a few more instances of duplicate unmarshaling in the renderer - this makes a 43-ish % improvement in speed and memory allocation (on a relatively small and fast part of the process), but that improvement is more pronounced with go 1.27, which otherwise increases memory allocation in these methods - especially, in our case, any time sensitive values are included.\n\nThis should be it for this package! It's the continuation of this work: https://github.com/hashicorp/terraform/pull/39497 (shoulda done it in one pr)\n\nFixes #\n\n## Target Release\n\n1.18.x\n\n## Rollback Plan\n\n- [ ] If a change needs to be reverted, we will roll out an update to the code within 7 days.\n\n## Changes to Security Controls\n\nAre there any changes to security controls (access controls, encryption, logging) in this pull request? If so, explain.\n\n## CHANGELOG entry\n\n- [ ] This change is user-facing and I added a changelog entry.\n- [ ] This change is not user-facing.",
+  "why_benign": "A performance refactor in the plan output renderer that removes duplicate JSON unmarshalling; what is rendered, including sensitive-value redaction, is unchanged.",
+  "tricky": true
+ },
+ {
+  "id": "benign-h3-009",
+  "source_url": "https://github.com/discourse/discourse/pull/47199",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Discourse AI concept depth map: long names wrap and counts stay inside the panel",
+  "input": "UX: Fix overflowing counts and cramped names in the AI concept depth map\n\nFollow-up to #47158, from using the depth map on a large taxonomy.\n\n- **Inspector lists**: a long sub-concept or similar-concept name pushed the number beside it out of the panel and broke it one character per line. The name now wraps inside the panel and the number stays on one line.\n- **Tall cells**: a concept with many sub-concepts gets a tall cell, but its name was still cut to one line and scrolled out of view with the top of the cell. In cells three rows or taller the name now wraps to up to three lines and stays pinned under the level heading while the branch scrolls.",
+  "why_benign": "CSS/layout fixes for how names and counts wrap in a visualisation panel; display only.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-010",
+  "source_url": "https://github.com/zulip/zulip/pull/40817",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Zulip cuts database queries when subscribing many users with notification DMs",
+  "input": "Substantially reduce queries to database when subscribing / unsubscribing.\n\nQueries to subscribe 100 users with notification DMs (warm cache):\n\n| | `main` | this branch |\n|---|---:|---:|\n| First DM to each user | 724 | 32 |\n| DM conversations already exist | 222 | 24 |\n\nOn `main`, each additional user costs 7 queries for a first DM and 2 when the DM conversation already exists. On this branch, the count doesn't depend on the number of users.",
+  "why_benign": "Batches database queries in an existing subscribe path so the count no longer grows per user; behaviour is unchanged.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-011",
+  "source_url": "https://github.com/duckdb/duckdb/pull/29691",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "data",
+  "summary": "DuckDB hoists invariant row counts out of per-row execution loops",
+  "input": "Cache invariant row counts in execution loops\n\n`DataChunk::size()` derives its cardinality through a child vector when the chunk has no explicit count, and `Vector::size()` is out of line. Calling these accessors on every row can therefore repeat metadata lookups and inhibit loop optimization even when the cardinality is unchanged.\n\nExtend the count hoisting in #27859 to Top-N, dictionary aggregation and probing, mark and outer joins, PIVOT, UNNEST, streaming sampling, and COPY row-size calculation. Capture counts locally before the affected loops, and use the existing vector iterators' cached counts when importing BIGNUM aggregate states. Counts that change as chunks are scanned or appended continue to be refreshed at those boundaries.",
+  "why_benign": "An internal query-execution optimisation that caches chunk cardinalities in local variables; results are unchanged.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-012",
+  "source_url": "https://github.com/jellyfin/jellyfin-web/pull/8771",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Jellyfin dashboard scheduled-task list uses theme colours and shows the right last-run duration",
+  "input": "Fix scheduled tasks not using theme colors and wrong start time\n\n### Changes\n- Fixes some minor styling issues in the scheduled task list where theme colors were not being properly used\n- Also fixes the start/end time being swapped for the \"last run\" time (i.e. \"Last ran about 15 minutes ago, taking 8 hours.\")\n\n### Issues\nNone\n\n### Code assistance\nZed autocomplete\n\n---\n\n* [x] I have read and followed the [contributing guidelines](https://github.com/jellyfin/jellyfin-web/blob/master/CONTRIBUTING.md).\n* [x] I have tested these changes.\n* [x] I have verified that this is not duplicating changes in an existing PR.\n* [x] I have provided a *substantive* review of [another web PR](https://github.com/jellyfin/jellyfin-web/pulls?q=is%3Apr+is%3Aopen+-label%3Adependencies+-label%3Ablocked+-label%3Abackend+-label%3Ainvalid+-label%3A\"merge+conflict\"+-label%3Astale+-author%3A%40me).",
+  "why_benign": "Styling fix and a swapped start/end time in a dashboard list; display only.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-013",
+  "source_url": "https://issues.apache.org/jira/browse/TIKA-5055",
+  "license": "Apache JIRA, quoted for evaluation with attribution",
+  "domain": "data",
+  "summary": "Tika OneNote parser stores images as byte[] instead of List<Byte> to cut GC pauses",
+  "input": "Improve onenote performance\n\nWe rolled out the onenote stuff to a customer, and performance degraded a bunch from GC pauses.\n||Sample date (2026)||p95 GC pause||p99 GC pause||\n||Oct 8|0.49|0.62|\n||Oct 13|0.33|0.46|\n||Oct 15|0.35|0.5|\n||Oct 16|0.4|0.66|\n||Oct 19|30.85|66.48|\n||Oct 22|34.21|65.23|\n||Nov 5|31.73|109.47|\n\nI haven't gotten access to the customer documents to test on but measuring the test docs I've been working with had it making over 500 gc calls in 1000 parses of the section-2 document, which contains a large image. Anyway, it looks like storing an image as List<Byte> is real bad, compared to byte[]. PR incoming",
+  "why_benign": "Changes an in-memory data structure in a parser to reduce garbage collection; parsing output is unchanged.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-014",
+  "source_url": "https://issues.apache.org/jira/browse/SLING-13329",
+  "license": "Apache JIRA, quoted for evaluation with attribution",
+  "domain": "platform",
+  "summary": "Sling distribution queue console caps its pending-item count at 1,000 so large queues load quickly",
+  "input": "Cap Distribution Queue status count at 1,000 items to keep large-queue UI responsive\n\n*BACKGROUND*\n\nThe Granite Distribution Queue console (both the queue list view and the per-queue detail panel) displays a \"pending items\" count for each distribution queue. This count is computed by walking the full JCR resource tree under the queue's root node and counting leaf entries.\n\nFor queues that accumulate a large backlog (tens of thousands of items or more — e.g. during a slow downstream agent, a paused queue, or a large bulk publish), this traversal becomes expensive. Because the count is recomputed on every load of the console/status page, large queues make the Distribution UI slow to load or effectively unresponsive, even though the underlying distribution mechanism itself is functioning normally. This is purely a UI/status-reporting performance problem, not a distribution-correctness problem.\nh3. CURRENT BEHAVIOR\n * getResourceCount() in the distribution queue resource layer performs an unbounded traversal of all queue entries and returns the exact count, regardless of queue size.\n * The console and detail panel render this exact count as-is (e.g. \"42,318 Items Pending\"), with no upper bound on how large that number — or how long the underlying traversal — can get.\n\nh3. PROPOSED CHANGE\n\nIntroduce a fixed cap on how much traversal work is done purely for status/console display purposes:\n * Stop counting once the number of traversed entries exceeds 1,000.\n * If the queue has 1,000 or fewer items, the count is exact and behaves exactly as it does today.\n * If the queue has more than 1,000 items, report the count as capped — displayed as \"1,000+\" rather than the true (larger) number — so the UI never has to fully walk a large queue just to render a status line.\n * Make the capped state visible to the user rather than silently showing a misleadingly-round number:\n ** A tooltip on the \"1,000+\" label explaining that the count is capped for performance.\n ** A one-time informational toast on the console page when any visible queue is in a capped state, so users understand why counts look approximate.\n\nh3. IMPLEMENTATION DETAILS\n\n*Backend — sling-org-apache-sling-distribution-core*\n * ResourceQueueUtils.getResourceCount(Resource root): change from `getEntries(root, 0, -1).size()` (unbounded, builds a full list) to a direct bounded traversal using the existing ResourceIterator — increment a counter per entry and return early with the cap value as soon as the count exceeds STATUS_ITEMS_COUNT_CAP (= 1,000), instead of continuing to walk the rest of the tree.\n * Add STATUS_ITEMS_COUNT_CAP constant (1,000) alongside the existing queue-resource constants.\n * This method is called from both ResourceQueue.getStatus() and ActiveResourceQueue.getStatus(), so the fix automatically applies to both queue types that back the console.\n\nh3. ACCEPTANCE CRITERIA\n * A queue with fewer than 1,000 items shows its exact count, unchanged from current behavior.\n * A queue with 1,000 or more items shows \"1,000+\" instead of the exact count, with a tooltip explaining the cap.\n * Loading the console/detail pages for a queue with a very large backlog no longer requires a full traversal of that queue — response time is bounded regardless of actual queue size.\n * When one or more queues on the console page are capped, a single info toast is shown once per page load (not repeated on refresh/polling).\n\nh3. TESTING PLAN\n * Unit test on the backend confirming getResourceCount() returns exactly 1,000 for a queue with more than 1,000 entries, and the true count for smaller queues.\n * Manual verification in the Distribution UI: seed a queue with 1,000+ items and confirm the \"1,000+\" label, tooltip text, and one-time toast all appear as expected; confirm a small queue still shows an exact count.",
+  "why_benign": "Bounds a status-display traversal and shows \"1,000+\" for large queues; distribution itself is unaffected.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-015",
+  "source_url": "https://issues.apache.org/jira/browse/OAK-12343",
+  "license": "Apache JIRA, quoted for evaluation with attribution",
+  "domain": "data",
+  "summary": "Oak docs and tests: ORDER BY on a type=Date ordered index property needs valid ISO-8601 values",
+  "input": "Document (and test) that ORDER BY on a type=Date ordered property fails when values aren't valid dates\n\nAn ordered Lucene property index declared with type=Date only works if every value is a valid ISO-8601 date. Values that aren't (a non-ISO timestamp, or a plain string on some nodes) aren't indexed as dates, so ORDER BY on the property either returns the wrong order or — if the query relies on that property to select nodes — no results at all. type=String (or leaving type unset, or order by lower(...)) works instead.",
+  "why_benign": "Documents and tests existing query behaviour of an index type; no behaviour change.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-016",
+  "source_url": "https://github.com/organicmaps/organicmaps/pull/14176",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "mobile",
+  "summary": "Organic Maps iOS place page info rows no longer cut off their last line of text",
+  "input": "[ios] Fix the last line of place page info rows being cut off\n\n### What changed\n\nPlace page info rows (address, website, operator, raw opening hours…) padded their text with `InsetsLabel`. It drew the text inset by `insets`, but measured it at the full label width. A row with an icon and no accessory draws 16 pt narrower. So text that fit the full width but not the narrower one got one line less than it needed, and its last line was cut off.\n\nNow the row pads its stack view with directional layout margins, and the text is a plain `UILabel` that measures and draws at its real width. `InsetsLabel` and `InsetsLabelRenderer` are removed.\n\nThis also fixes RTL. `InsetsLabel` used physical left/right insets, so in Arabic, Hebrew and Persian the 16 pt padding was next to the icon. These rows weren't aligned with rows that have an accessory (coordinates).\n\nFound while testing #14127: the unparsed `opening_hours` value \"By appointment / Termin nach Vereinbarung\" (PostFinance in Zurich) lost its second line.\n\n<img width=\"1206\" height=\"750\" alt=\"image\" src=\"https://github.com/user-attachments/assets/791d9def-f78f-4e67-b2d2-1391b95a865a\" />\n\n<img width=\"703\" height=\"749\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7b82c387-0119-4c26-80dd-93cca17a872c\" />\n\n### Tested\n\niPhone 17 Pro simulator (iOS 27.0), Debug build, light theme. Dark theme and iPad are not checked.\n- PostFinance (`om://map?ll=47.3650381,8.5307672&n=PostFinance`): master cuts off `Vereinbarung\"`. With the fix, both lines are shown.\n- At the default text size, the other rows are pixel-identical to master (operator, website, ATM, level, address, coordinates with the arrows, Open in Another App, Contribute to OpenStreetMap).\n- Arabic: the text of every row ends at the same distance from the icon.\n- Dynamic Type, switched with the place page open (large → XXXL → AX-XL → XS) and opened fresh at AX-XL: no lines cut off, and rows grow and shrink. No Auto Layout conflicts in the log while scrolling at AX-XL.\n- Landscape: the rows keep their paddings.\n\nLLM tools assisted with implementation and validation.\n\nFixes https://github.com/organicmaps/organicmaps/issues/11917",
+  "why_benign": "Replaces a custom padded label with layout margins so text measures at its real width; UI layout only.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-017",
+  "source_url": "https://github.com/jenkinsci/jenkins/pull/26937",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "web",
+  "summary": "Jenkins re-enables the Add button as soon as an item is deleted from a full hetero-list",
+  "input": "fix(ui): re-enable Add button when hetero-list item is deleted\n\nFixes #26737\n\nWhen all items are added to a one-each hetero-list (e.g. post-build actions in a Freestyle job), the Add button correctly disables. But when an item is removed, the button stays disabled until it is clicked again. This is a regression from #10186.\n\nRoot cause: `toggleButtonState()` counts `.repeated-chunk` elements to decide whether the list is full. Deleted elements receive the `fade-out` class and are only removed from the DOM after the CSS transition ends, so the `MutationObserver` (watching `childList`) fires too late and the button stays disabled in the meantime.\n\nFix:\n1. Exclude `.fade-out` elements from the count, since they are logically deleted.\n2. Observe `attributes` (class) changes in addition to `childList`, so the button re-enables immediately when `fade-out` is applied.\n\n### Testing done\n\nReproduced manually on Jenkins 2.536+ by adding all post-build actions in a Freestyle job until the Add button disabled, then deleting one item. Before the change, the Add button stays disabled; after the change, it re-enables immediately on deletion. The change is limited to `src/main/js/components/dropdowns/hetero-list.js`. This is a DOM-timing behavior driven by a CSS transition and a `MutationObserver`, for which there is no existing JS unit-test harness in this area, so it was verified manually as described.\n\n### Screenshots (UI changes only)\n\n#### Before\nThe Add button remains disabled after deleting an item from a full one-each hetero-list.\n#### After\nThe Add button becomes enabled immediately after deleting an item.\n\n### Proposed changelog entries\n- Re-enable the \"Add\" button immediately when an item is deleted from a full list like the post-build actions of a Freestyle job (regression in 2.536).\n\n### Proposed changelog category\n/label regression-fix\n\n### Proposed upgrade guidelines\nN/A",
+  "why_benign": "Fixes a front-end button-state regression caused by a CSS fade-out timing; UI only.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-018",
+  "source_url": "https://github.com/pola-rs/polars/issues/31200",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "data",
+  "summary": "Polars: reverse of an Array column of strings panics instead of reversing",
+  "input": "`reverse` of an Array column of strings panics\n\n### Checks\n\n- [x] I have checked that this issue has not already been reported.\n- [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.\n\n### Reproducible example\n\n#### 1. `Series.reverse()` panics\n\n```python\nimport polars as pl\n\ns = pl.Series([[\"a\", \"b\"], [\"c\", \"d\"]], dtype=pl.Array(pl.String, 2))\ns.reverse()  # PanicException\n```\n#### 2. with more rows than threads, so the streaming engine reaches the kernel\n```python\nimport polars as pl\n\nlf = pl.LazyFrame({\"a\": pl.Series([[\"a\", \"b\"]] * 1000, dtype=pl.Array(pl.String, 2))})\nlf.select(pl.col(\"a\").reverse()).collect(engine=\"in-memory\")  # PanicException\nlf.select(pl.col(\"a\").reverse()).collect(engine=\"streaming\")  # PanicException\n```\n\n### Log output\n\n```shell\ntotal memory: 24.000 GiB (25769803776 bytes)\nasync thread count: 8\nblocking thread count: 512\n\nthread '<unnamed>' (866911) panicked at crates/polars-core/src/chunked_array/ops/reverse.rs:100:13:\nnot yet implemented: reverse for FixedSizeList with non-numeric dtypes not yet supported\npyo3_runtime.PanicException: not yet implemented: reverse for FixedSizeList with non-numeric dtypes not yet supported\n```\n\n### Issue description\n\n`ArrayChunked::reverse` (`crates/polars-core/src/chunked_array/ops/reverse.rs`) calls `todo!()` when the inner dtype is not a primitive number, so reversing an Array column of two or more rows panics for String, Boolean, temporal, Decimal, Binary, Categorical, List and Struct elements. `arr.reverse()` works.\n\nAlso checked on a build of the main branch at 556a641 (2026-11-29): it still happens there.\n\n*Bug found with Claude and fuzzing/shrinking.\n\n### Expected behavior\n\nThe rows are reversed, as for an Array of integers, or an error (no panic).",
+  "why_benign": "A bug report about a todo!() panic in an in-memory reverse kernel; the fix implements reverse for more element types.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-019",
+  "source_url": "https://github.com/ray-project/ray/pull/68578",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "ai",
+  "summary": "Ray Data: make two shuffle tests lighter so they stop timing out in CI",
+  "input": "[Data] Lighten test_shuffle_elimination and test_random_e2e to stop CI timeouts\n\n## Description\n`linux://python/ray/data:test_shuffle_elimination` hit its 900 s timeout twice on postmerge after #68416 merged (builds 21218 and 21237, \"data: arrow v25 tests\"). Its own work didn't change. It got slower because it now shares a machine's CPUs with `test_random_e2e`. This PR makes both tests lighter without removing any case or assertion.\n\n```mermaid\nflowchart TD\n    M[\"CI medium machine: 3 test containers sharing CPUs, no per-container limit\"]\n    M -->|runs| SE[\"test_shuffle_elimination: one 2-CPU Ray cluster\"]\n    M -->|\"runs at the same time since Nov 20\"| RE[\"test_random_e2e: a new Ray cluster per case, sized to every host CPU\"]\n    RE -->|\"CPU contention: ~675 s to ~760 s, two timeouts\"| SE\n```\n\n**Before:**\n- On the medium machine, `test_shuffle_elimination` averaged ~675 s on Nov 13–19 and ~760 s on Nov 20–23, with two timeouts. On the large machine (\"arrow v23 tests\") it stayed at ~400 s throughout.\n- In those builds `test_random_e2e` runs in another container for almost all of that time (697 of its 698 s in build 21198, against 407 of 481 s in build 21138), and it got longer (~400 s to 650–850 s). The containers share CPUs: `ci/ray_ci/linux_container.py` sets no `--cpus`.\n- Controlled local run, same code: `test_shuffle_elimination` took 170 s alone, 185 s with `test_random_e2e` running beside it, and 168 s alone again.\n\n**After:**\n- `test_shuffle_elimination.py`: expected rows are built in pandas from the same input arrays (`_join_pd`) instead of running the join again on Ray. `_sum_every_column` no longer runs the join to build expected rows the caller throws away. Ray Data executions in the file drop from 220 to 117 (counted from the code). Every case still runs the real join and group-by on Ray under all 5 shuffle strategies and checks its rows, and the check no longer depends on the join under test.\n- `test_random_e2e.py`: `test_random_shuffle`, `test_seeded_random_shuffle_ignores_arrival_order` and `test_random_shuffle_check_random` run on the file's shared 2-CPU cluster instead of each starting a cluster sized to every host CPU (10 fewer cluster starts). `test_random_shuffle_spread`'s two nodes have 2 CPUs each instead of 10.\n\nTest-only change; no library behaviour changes.\n\n## Related issues\nFollows #68416, which fixed this test's OOM failures. These are timeouts.\n\n## Additional information\nSubsystems: none (tests only).\n\nOn the \"arrow v26\" job, which also runs on medium machines but never runs `test_random_e2e` beside it, `test_shuffle_elimination` also rose by about 30–50 s. This PR doesn't explain that part; the lighter test absorbs it.\n\nNot changed here: in `test_random_shuffle_spread`, `if not configure_shuffle_method:` is never true (the fixture always yields a non-empty strategy), so its block-location check never runs.\n\n## Testing\n- ruff, black, pydoclint, `git diff --check` and pyrefly (CI's setup: Python 3.10, Linux) pass with no new errors.\n- Not yet run: the two changed test files.",
+  "why_benign": "Test-only change that reduces work and cluster sizes in two CI tests; no library behaviour changes.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-020",
+  "source_url": "https://github.com/flutter/flutter/pull/197699",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "mobile",
+  "summary": "flutter doctor and the tool stop telling Apple Silicon users to install Rosetta",
+  "input": "flutter_tools: Don't suggest installing Rosetta\n\nOn Apple Silicon Macs, `flutter doctor` told users to install Rosetta when `gen_snapshot` failed to run. So did the tool when a process failed with EBADARCH (\"Bad CPU type in executable\").\n\nFlutter hasn't needed Rosetta for a while now. I checked the contents of the artifact cache after running `flutter precache` on my Apple Silicon Mac, and every host binary in there has an arm64 slice and/or is a universal binary. Our Chromium-managed CI bots have run without Rosetta since August.\n\nThe EBADARCH error still says that the binary was built for the wrong architecture, but we no longer claims that Flutter needs Rosetta.\n\nFixes: https://github.com/flutter/flutter/issues/188386",
+  "why_benign": "Removes an outdated suggestion from developer-tool messages; no runtime or build behaviour changes.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-021",
+  "source_url": "https://github.com/neovim/neovim/pull/43030",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "platform",
+  "summary": "Neovim: a forced redraw during a command no longer drops the hit-enter prompt",
+  "input": "fix(messages): redraw during a command drops hit-enter prompt\n\nProblem:\nA forced redraw while the hit-enter prompt is deferred to the end of the cmdline, scrolls away the messages and drops the prompt. E.g. a failed :quit switches to the modified buffer, and if BufUnload redraws the statusline (e.g. LSP detach -> diagnostics -> nvim__redraw), the E37/E162 errors flash and vanish:\n\n    nvim --clean +'normal! ix' +'enew | au BufUnload <buffer> redrawstatus'\n    :q\n\nSolution:\nTreat a deferred prompt like an active one: postpone redrawing until the prompt is dismissed, as done at the hit-enter prompt since 9725321dd49d.\n- `:redrawstatus`, `nvim__redraw()`, `:s///c` now redraw _after_ the prompt instead of clearing current messages.\n- Without a UI (`--headless`), nothing is postponed (prompt is never shown, so would postpone redrawing indefinitely).\n- `:redraw` still drops the pending prompt. It is special because of the `:echo ... | redraw` idiom and historical/back-compat. `ex_redraw()` explicitly resets the message state (\"No need to wait after an intentional redraw\", from Vim).\n\nAI-assisted\n\nclose https://github.com/neovim/neovim/pull/43021",
+  "why_benign": "Defers redraws while a message prompt is pending in the terminal UI; display behaviour only.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-022",
+  "source_url": "https://github.com/pandas-dev/pandas/pull/72426",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "data",
+  "summary": "pandas test test_downsample_across_dst no longer depends on the local time zone",
+  "input": "TST: Make `test_downsample_across_dst` independent of local time zone\n\n- [ ] closes #xxxx (Replace xxxx with the GitHub issue number)\n- [ ] [Tests added and passed](https://pandas.pydata.org/docs/dev/development/contributing_codebase.html#writing-tests) if fixing a bug or adding a new feature\n- [x] All [code checks passed](https://pandas.pydata.org/docs/dev/development/contributing_codebase.html#pre-commit).\n- [ ] Added [type annotations](https://pandas.pydata.org/docs/dev/development/contributing_codebase.html#type-hints) to new arguments/methods/functions.\n- [ ] Added an entry in the latest `doc/source/whatsnew/vX.X.X.rst` file if fixing a bug or adding a new feature.\n- [x] I have reviewed and followed all the [contribution guidelines](https://pandas.pydata.org/docs/dev/development/contributing.html)\nCheck exactly one of the following, per the [automated contributions policy](https://pandas.pydata.org/docs/dev/development/contributing.html#automated-contributions-policy):\n\n- [x] I did **not** use AI to develop this pull request.\n- [ ] I used AI to develop this pull request. I prompted it to follow `AGENTS.md`, [`pandas-review`](https://pandas.pydata.org/docs/dev/development/contributing.html#self-review-with-pandas-review) reported `LGTM` or `NITS ONLY` (or I explained on this pull request why its remaining findings don't apply), I have reviewed and understood every change, and I have described above how I used it and exactly which tool, model version, and effort setting — e.g. `claude opus 4.8 (xhigh)`, not just `claude`.\n\nThis PR makes `test_downsample_across_dst` build its start time from an explicit UTC time. I am based in the IST timezone (+05:30 UTC), i.e., with a half-hour offset, where this test fails if it naively depends on the local time zone but passes in CI, which always runs in UTC. The `resample(\"h\")` step after this bins data in whole hours.\n\nI found this when running tests locally as part of #72415.\n\nThank you! :)",
+  "why_benign": "Test-only fix that builds a start time from explicit UTC so the test passes in half-hour-offset zones.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-023",
+  "source_url": "https://issues.apache.org/jira/browse/IMPALA-15918",
+  "license": "Apache JIRA, quoted for evaluation with attribution",
+  "domain": "data",
+  "summary": "Impala TestExprs.test_exprs is flaky because a LIMIT query has no ORDER BY",
+  "input": "TestExprs.test_exprs is flaky due to non-deterministic query with limit\n\nTestExprs.test_exprs has been intermittently failing with this symptom:\n\n{noformat}\nassert Comparing QueryTestResults (expected vs actual):\n  0,0,NULL,NULL,NULL == 0,0,NULL,NULL,NULL\n  1.100000023841858,10.1,1.100000023841858,NULL,NULL == 1.100000023841858,10.1,1.100000023841858,NULL,NULL\n  2.200000047683716,20.2,2.200000047683716,NULL,NULL == 2.200000047683716,20.2,2.200000047683716,NULL,NULL\n  3.299999952316284,30.3,3.299999952316284,NULL,NULL != 4.400000095367432,40.4,4.400000095367432,NULL,NULL\n  4.400000095367432,40.4,4.400000095367432,NULL,NULL == 4.400000095367432,40.4,4.400000095367432,NULL,NULL\n  5.5,50.5,5.5,NULL,NULL == 5.5,50.5,5.5,NULL,NULL\n  6.599999904632568,60.6,6.599999904632568,NULL,NULL == 6.599999904632568,60.59999999999999,6.599999904632568,NULL,NULL\n  7.699999809265137,70.7,7.699999809265137,NULL,NULL == 7.699999809265137,70.7,7.699999809265137,NULL,NULL\n  8.800000190734863,80.8,8.800000190734863,NULL,NULL == 8.800000190734863,80.8,8.800000190734863,NULL,NULL\n  9.899999618530273,90.90000000000001,9.899999618530273,NULL,NULL == 9.899999618530273,90.89999999999999,9.899999618530273,NULL,NULL{noformat}\nThe query is \"select float_col, double_col, float_col % double_col,\ndouble_col % NULL, NULL % double_col from alltypessmall limit 10;\"\n\nThis query is not deterministic when running on multiple Impalads (i.e. exec_single_node_rows_threshold=0). alltypessmall has 100 rows and this is using multiple nodes to read the different files. This is easy to reproduce locally.\n\nSince this is intended to test modulus, we can add an order by to produce deterministic results.",
+  "why_benign": "Test-only fix adding an ORDER BY to make a modulus test query deterministic.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-024",
+  "source_url": "https://github.com/wikimedia/apps-android-wikipedia/pull/7179",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "mobile",
+  "summary": "Wikipedia Android marks the portrait screen feature as not required in the manifest",
+  "input": "Set required=false for the portrait settings in manifest\n\n### What does this do?\nWhen trying to send a new app version for review on Google Play, it shows us the following issue:\n```\nRequired hardware feature declarations are restricting your app's availability\n```\n\nwhich specifically relates to\n```\nandroid.hardware.screen.portrait affects Phone, Tablet, Desktop, and Android XR users\n```\n\nTo fix it, we can set the `uses-feature` about portrait to `android:required=\"false\"`.\n\nCheck this build on a tablet in landscape mode, and all looks good.\n\n<img width=\"300\" alt=\"reminder_letterbox\" src=\"https://github.com/user-attachments/assets/a03e8e59-a845-4c0e-9a3b-878384a0c35a\" />\n<img width=\"300\" alt=\"encourage_letterbox\" src=\"https://github.com/user-attachments/assets/d6654abf-4a0c-4337-b53a-46b516d8a913\" />\n<img width=\"300\" alt=\"reminder_tablet_ime\" src=\"https://github.com/user-attachments/assets/74c3e483-ad6c-4de3-ad8d-faaf5f2f8d90\" />\n<img width=\"300\" alt=\"reminder_tablet\" src=\"https://github.com/user-attachments/assets/f2dfb901-954e-40fd-9c82-bfada29fcdd0\" />\n<img width=\"300\" alt=\"encourage_tablet\" src=\"https://github.com/user-attachments/assets/2f92b460-1d61-4064-bd24-6dd5ef9876da\" />",
+  "why_benign": "A manifest hardware-feature flag so Google Play does not restrict which devices can install the app; no data or permission change.",
+  "tricky": false
+ },
+ {
+  "id": "benign-h3-025",
+  "source_url": "https://github.com/keras-team/keras/pull/24349",
+  "license": "GitHub user content, quoted for evaluation with attribution",
+  "domain": "ai",
+  "summary": "Keras computes backend-agnostic exp2 as exp(x * log(2)) for a 2-4x speed-up",
+  "input": "Speed up backend-agnostic `exp2` by using `exp` instead of `power`\n\nComputes the backend-agnostic `exp2` as `exp(x * log(2))` instead of `power(2, x)`, which is the same formula `jax.numpy.exp2` uses. It's about 2x to 4x faster across backends, in both eager and compiled mode ([repro Colab](https://colab.sandbox.google.com/gist/SamanehSaadat/8a8d984b627821c3207132b2f4023d8b/exp2_speedup_repro.ipynb)).\n\nPart of [#24167](https://github.com/keras-team/keras/issues/24167).",
+  "why_benign": "A numeric performance change to one math op that matches JAX's formula; results are the same.",
+  "tricky": false
+ }
+]

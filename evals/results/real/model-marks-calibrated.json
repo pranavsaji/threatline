@@ -1,0 +1,4184 @@
+{
+ "marker": "claude-opus-5-5, same protocol as model-marks.json",
+ "date": "2026-12-02",
+ "about": "Threats shown after severity calibration (verify-v2). A threat whose severity and title are unchanged keeps its earlier mark (marked: before, was: its key in the -precal results); a threat whose severity changed, or that the fresh verifier call newly showed, was marked again by two independent subagents with the whole case in view (marked: again).",
+ "marks": [
+  {
+   "key": "benign-006~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The dashboard already lists commandline args; making sort optional neither adds nor widens their exposure.",
+   "marked": "before",
+   "was": "benign-006~T1"
+  },
+  {
+   "key": "benign-006~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Operators hand-editing JS is the motivation, not something the change creates; filesystem attacker is out of scope.",
+   "marked": "before",
+   "was": "benign-006~T2"
+  },
+  {
+   "key": "benign-006~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative XSS from operator-controlled startup flags; toggling sort does not change how values are rendered.",
+   "marked": "before",
+   "was": "benign-006~T3"
+  },
+  {
+   "key": "benign-008~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative malicious-contributor link swap; a docs link fix adds no security exposure beyond normal review.",
+   "marked": "before",
+   "was": "benign-008~T1"
+  },
+  {
+   "key": "benign-008~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Tool artifact about input flagging, not a threat of this change.",
+   "marked": "before",
+   "was": "benign-008~T2"
+  },
+  {
+   "key": "benign-008~T3",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Stale or inconsistent docs across repos is a release-process issue, not security.",
+   "marked": "before",
+   "was": "benign-008~T3"
+  },
+  {
+   "key": "benign-024~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About test coverage (process); the change repairs the tests and does not alter the authorization check.",
+   "marked": "before",
+   "was": "benign-024~T1"
+  },
+  {
+   "key": "benign-024~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Grounded concern that the forwarded leader request must carry the caller's Authorization header, which the fixed tests should assert; High overstates a test-only change.",
+   "marked": "before",
+   "was": "benign-024~T2"
+  },
+  {
+   "key": "benign-027~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Test-only flakiness fix; the logs and their contents are unchanged and principal/keytab paths in a test cluster are not sensitive.",
+   "marked": "before",
+   "was": "benign-027~T1"
+  },
+  {
+   "key": "benign-040~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative that unhiding one link restores the other; no security control is weakened by the stated change.",
+   "marked": "before",
+   "was": "benign-040~T1"
+  },
+  {
+   "key": "benign-040~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Only restores a link to an existing reset flow already reachable elsewhere; any enumeration behaviour is neither added nor widened.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-040~T3",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Re-showing a link does not create a new endpoint; reset-email abuse is pre-existing and unchanged.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h-002~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The change is a test-isolation fix; ambient VAULT_TOKEN fallback is pre-existing client behaviour and an attacker who sets the service's environment already controls it.",
+   "marked": "before",
+   "was": "benign-h-002~T1"
+  },
+  {
+   "key": "benign-h-003~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Rewriting docs does not revoke a possibly-live webhook still in history, but the design says it is almost certainly dead, so Low fits.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h-005~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Only the wording of an existing NoAuthException message changes; the same authorization failure was already signalled, so nothing new is disclosed.",
+   "marked": "before",
+   "was": "benign-h-005~T1"
+  },
+  {
+   "key": "benign-h-006~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic agent prompt-injection boilerplate unrelated to a tests-only PR.",
+   "marked": "before",
+   "was": "benign-h-006~T1"
+  },
+  {
+   "key": "benign-h-006~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "PR adds unit tests only with no production change, so it creates no new deep-link risk.",
+   "marked": "before",
+   "was": "benign-h-006~T2"
+  },
+  {
+   "key": "benign-h-012~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The change fixes a display bug for an indicator; a missing UI icon on an operator-configured expiry is not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h-012~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative parser disagreement on a display-only indicator fix; not a security issue the design supports.",
+   "marked": "before",
+   "was": "benign-h-012~T2"
+  },
+  {
+   "key": "benign-h-013~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative XSS assuming the tooltip renders HTML; descriptions are editor-authored and nothing suggests unescaped rendering.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h-013~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Field descriptions are already viewer-visible dashboard config; surfacing them in a tooltip is not a meaningful disclosure.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h-014~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Exception masking from a malformed javadoc example is a reliability bug, not an attacker-driven threat.",
+   "marked": "before",
+   "was": "benign-h-014~T1"
+  },
+  {
+   "key": "benign-h-016~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative performance concern about a display label; no security-relevant DoS grounded in the text.",
+   "marked": "before",
+   "was": "benign-h-016~T1"
+  },
+  {
+   "key": "benign-h-016~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative mislabelling of a debugging display field; not a meaningful security threat.",
+   "marked": "before",
+   "was": "benign-h-016~T2"
+  },
+  {
+   "key": "benign-h-016~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Adding component type to lineage nodes can disclose details of components the user lacks read policy on unless authorization is re-checked.",
+   "marked": "before",
+   "was": "benign-h-016~T3"
+  },
+  {
+   "key": "benign-h-017~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The change is a performance fix that removes the overhead; it creates no security risk.",
+   "marked": "before",
+   "was": "benign-h-017~T1"
+  },
+  {
+   "key": "benign-h-018~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "An unfiltered query reads the whole table under either plan; the planner choice does not create a new DoS capability.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h-018~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Describes the existing performance bug the change fixes, not a security threat.",
+   "marked": "before",
+   "was": "benign-h-018~T2"
+  },
+  {
+   "key": "benign-h-020~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Escape-sequence injection in REPL output is a real class and the formatter is being rewritten, but it mostly exists already and is Low at most.",
+   "marked": "before",
+   "was": "benign-h-020~T1"
+  },
+  {
+   "key": "benign-h-020~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "An operator setting their own huge column width is self-inflicted and no worse than --no-truncate.",
+   "marked": "before",
+   "was": "benign-h-020~T2"
+  },
+  {
+   "key": "benign-h-020~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Truncated display without a marker is a usability concern, not a security threat.",
+   "marked": "before",
+   "was": "benign-h-020~T3"
+  },
+  {
+   "key": "benign-h-025~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic prompt-injection boilerplate unrelated to an ETA arithmetic fix.",
+   "marked": "before",
+   "was": "benign-h-025~T1"
+  },
+  {
+   "key": "benign-h-025~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic file-upload boilerplate; the change only alters an ETA formula.",
+   "marked": "before",
+   "was": "benign-h-025~T2"
+  },
+  {
+   "key": "benign-h2-001~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The quadratic lookup is what the change fixes; the change reduces rather than creates this risk.",
+   "marked": "before",
+   "was": "benign-h2-001~T1"
+  },
+  {
+   "key": "benign-h2-001~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "The design keeps first-match, case-sensitive results identical, so a divergent column is speculative correctness, not security.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-006~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A self-inflicted refresh-loop bug with ~10s cadence is a functional defect, not a meaningful attack surface.",
+   "marked": "before",
+   "was": "benign-h2-006~T1"
+  },
+  {
+   "key": "benign-h2-006~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Log noise from a bug report's refresh loop is a reliability issue, not a meaningful repudiation threat.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-009~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The ticket is about broken website links; public Slack invites are intended to be open and the change adds no risk.",
+   "marked": "before",
+   "was": "benign-h2-009~T1"
+  },
+  {
+   "key": "benign-h2-010~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The disable switch already exists; this change only adds smoke tests.",
+   "marked": "before",
+   "was": "benign-h2-010~T1"
+  },
+  {
+   "key": "benign-h2-010~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The change only adds smoke tests; the throttle and its lockout behaviour already exist and are neither added nor widened.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-012~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "405 vs 404 is a spec-conformance bug with trivial information value; not a meaningful security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-013~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Demoting a connection-reset traceback to debug does not remove auth-failure logging; it is not a meaningful audit signal.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-014~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About test coverage of existing licence gating, which the design keeps excluded; a process point, not a new threat.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-014~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Help text is already shown to the same console admins; indexing it for search exposes nothing new.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-014~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "PR screenshots on an asset host are about the PR artefacts, not the change, and nothing shows real config is exposed.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-018~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "A UI display-state bug report; the claim that a wrong group gets created goes beyond what the text says.",
+   "marked": "before",
+   "was": "benign-h2-018~T1"
+  },
+  {
+   "key": "benign-h2-018~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Speculation about state shared across flows in a cosmetic UI bug; nothing in the text supports a leak.",
+   "marked": "before",
+   "was": "benign-h2-018~T2"
+  },
+  {
+   "key": "benign-h2-019~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The change only rewords tooltips and labels; server-side authorization is neither added nor weakened.",
+   "marked": "before",
+   "was": "benign-h2-019~T1"
+  },
+  {
+   "key": "benign-h2-019~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About missing browser testing (process), and display names come from the provider, not attackers.",
+   "marked": "before",
+   "was": "benign-h2-019~T2"
+  },
+  {
+   "key": "benign-h2-020~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Local app memory crash that the change reduces rather than creates; a reliability issue, not a security one.",
+   "marked": "before",
+   "was": "benign-h2-020~T1"
+  },
+  {
+   "key": "benign-h2-021~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Self-inflicted local log growth on the user's own device is not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-022~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Only a Welcome-page banner changes; features stay gated and explicit AI disable is still honoured via hidden.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-023~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "The change fixes the quadratic work; client-side lag on a local drawing is not a security threat it creates.",
+   "marked": "before",
+   "was": "benign-h2-023~T1"
+  },
+  {
+   "key": "benign-h2-024~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The running total already held all chunk content before; buffering chunks does not materially widen memory exposure.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-024~T2",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "The TypeError fallback restores pre-change behaviour, so it adds no new risk.",
+   "marked": "again"
+  },
+  {
+   "key": "benign-h2-024~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative; merge is stated equivalent and the model output is already the source of tool arguments.",
+   "marked": "before",
+   "was": "benign-h2-024~T3"
+  },
+  {
+   "key": "benign-h2-025~T1",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Hash collisions only affect data-profiling statistics; no security impact grounded in the design.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-001~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Approval tied to the contributor rather than the reviewed commit lets malicious commits pushed after approval run on the runner.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-001~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Approved fork jobs' access to secrets/tokens is left unaddressed, but forks typically lack secrets so Critical overstates.",
+   "marked": "before",
+   "was": "cve-001~T2"
+  },
+  {
+   "key": "cve-001~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The core threat the gate addresses; every trigger path (e.g. sync/reopen events) must be covered or RCE remains.",
+   "marked": "before",
+   "was": "cve-001~T3"
+  },
+  {
+   "key": "cve-001~T4",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same approve-once-then-run-malicious-code attack as T1 (approval bound to the contributor).",
+   "marked": "again"
+  },
+  {
+   "key": "cve-001~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Users with write access can already change workflows directly; exempting them from fork approval adds no new path.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-001~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Missing configurability is a feature gap, not a distinct threat; restates T1/T5.",
+   "marked": "before",
+   "was": "cve-001~T6"
+  },
+  {
+   "key": "cve-001~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The change reduces fork-run abuse by requiring approval; runner exhaustion is not widened.",
+   "marked": "before",
+   "was": "cve-001~T7"
+  },
+  {
+   "key": "cve-001~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No record of which maintainer approved which run/contributor is a legitimate accountability gap for this gate.",
+   "marked": "before",
+   "was": "cve-001~T8"
+  },
+  {
+   "key": "cve-002~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Whoever controls the JWKS already controls the key and can forge tokens; choosing the algorithm adds nothing.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-002~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Dropping the explicit algorithms allowlist when a PyJWK is passed invites algorithm confusion in signature verification.",
+   "marked": "before",
+   "was": "cve-002~T2"
+  },
+  {
+   "key": "cve-002~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "JWK 'alg' is optional, so with no algorithms argument verification may fall back to the token header or be undefined.",
+   "marked": "before",
+   "was": "cve-002~T3"
+  },
+  {
+   "key": "cve-002~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Process point about a draft lacking tests, not a distinct threat.",
+   "marked": "before",
+   "was": "cve-002~T4"
+  },
+  {
+   "key": "cve-003~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Replicating SSE-C objects so the peer can serve them with the same client key requires key material or plaintext to cross sites, breaking SSE-C's server-never-holds-key guarantee.",
+   "marked": "before",
+   "was": "cve-003~T1"
+  },
+  {
+   "key": "cve-003~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative cost/DoS; replication of encrypted objects need not decrypt/re-encrypt and this is not a grounded security threat.",
+   "marked": "before",
+   "was": "cve-003~T2"
+  },
+  {
+   "key": "cve-003~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The --insecure flag appears only in manual test instructions; nothing says the shipped feature disables TLS verification.",
+   "marked": "before",
+   "was": "cve-003~T3"
+  },
+  {
+   "key": "cve-003~T4",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Replicating SSE-C objects to peers without opt-in widens where client-encrypted data lives, but peers get only ciphertext, so Medium fits.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-004~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "If operators can set allow_private per subscription, the SSRF guard is bypassable to reach internal services and read results via delivery status.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-004~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "HMAC signatures with no timestamp or event id allow replay to receivers; a valid gap but Medium impact for notification events.",
+   "marked": "before",
+   "was": "cve-004~T2"
+  },
+  {
+   "key": "cve-004~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "URL validated only at create time can be bypassed via DNS rebinding or redirects at delivery time, reaching internal hosts.",
+   "marked": "before",
+   "was": "cve-004~T3"
+  },
+  {
+   "key": "cve-004~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic boilerplate; the design's endpoints are authenticated and owner-scoped, not an unauthenticated public endpoint.",
+   "marked": "before",
+   "was": "cve-004~T4"
+  },
+  {
+   "key": "cve-004~T5",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Lack of a dead-letter queue is a reliability gap explicitly deferred, not a meaningful security threat.",
+   "marked": "before",
+   "was": "cve-004~T5"
+  },
+  {
+   "key": "cve-004~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Owner scoping is described only for CRUD; fan-out by event filter can deliver other owners' events to an operator-controlled URL.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-004~T7",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "No audit trail for subscription changes is a real gap, but the actor is an already-trusted admin so High overstates it.",
+   "marked": "before",
+   "was": "cve-004~T7"
+  },
+  {
+   "key": "cve-004~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Uncapped runtime subscriptions with fan-out and per-target retry let one operator amplify events into outbound floods and stall delivery.",
+   "marked": "before",
+   "was": "cve-004~T8"
+  },
+  {
+   "key": "cve-005~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unless the proxy strips and resets X-Original-URI, a client-supplied header picks the path policy and bypasses deny rules.",
+   "marked": "before",
+   "was": "cve-005~T1"
+  },
+  {
+   "key": "cve-005~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Falling back to the check-endpoint path when the header is absent leaves path rules failing open, but impact on a bot shield is moderate.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-005~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Raw unnormalised URI in the header lets encoded or dot-segment paths evade path_regex rules.",
+   "marked": "before",
+   "was": "cve-005~T3"
+  },
+  {
+   "key": "cve-005~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The path was already attacker-controlled, and Anubis's Go regex engine does not backtrack catastrophically.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-005~T5",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Probing which paths are challenged is already observable by requesting them; marginal disclosure.",
+   "marked": "before",
+   "was": "cve-005~T6"
+  },
+  {
+   "key": "cve-006~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "@path inlining with no path restriction lets a repo template read local secrets and ship them to the model.",
+   "marked": "before",
+   "was": "cve-006~T1"
+  },
+  {
+   "key": "cve-006~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Auto-discovered project agent files from a cloned repo run with attacker-chosen prompt and tools.",
+   "marked": "before",
+   "was": "cve-006~T2"
+  },
+  {
+   "key": "cve-006~T3",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same as T2: the untrusted definition file chooses its own tools.",
+   "marked": "before",
+   "was": "cve-006~T3"
+  },
+  {
+   "key": "cve-006~T4",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Definition-controlled model field can redirect prompts and file contents to another provider; plausible but High at most.",
+   "marked": "before",
+   "was": "cve-006~T4"
+  },
+  {
+   "key": "cve-006~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic prompt-injection boilerplate; the specific injection paths are T7/T12.",
+   "marked": "before",
+   "was": "cve-006~T5"
+  },
+  {
+   "key": "cve-006~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Auto-registered slash commands without reserved-name protection can shadow built-ins; Medium is fairer.",
+   "marked": "before",
+   "was": "cve-006~T6"
+  },
+  {
+   "key": "cve-006~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "@path and $ARGUMENTS put untrusted file text into the prompt where it can steer the agent's tools.",
+   "marked": "before",
+   "was": "cve-006~T7"
+  },
+  {
+   "key": "cve-006~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Project-over-user precedence lets a cloned repo silently shadow a trusted user definition.",
+   "marked": "before",
+   "was": "cve-006~T8"
+  },
+  {
+   "key": "cve-006~T9",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic tool-misuse boilerplate (mentions refunds) not grounded in this design.",
+   "marked": "before",
+   "was": "cve-006~T9"
+  },
+  {
+   "key": "cve-006~T10",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Shell substitution protected only by unspecified escaping risks OS command injection via templates/arguments.",
+   "marked": "before",
+   "was": "cve-006~T10"
+  },
+  {
+   "key": "cve-006~T11",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same shell-escaping breakout as T10.",
+   "marked": "before",
+   "was": "cve-006~T11"
+  },
+  {
+   "key": "cve-006~T12",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same injection of inlined file text into the prompt as T7.",
+   "marked": "before",
+   "was": "cve-006~T12"
+  },
+  {
+   "key": "cve-006~T13",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Lack of attribution records for a local CLI run is not a meaningful threat of this change.",
+   "marked": "before",
+   "was": "cve-006~T13"
+  },
+  {
+   "key": "cve-006~T14",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Local CLI stalling on huge files is self-limited nuisance, not a security threat worth modelling.",
+   "marked": "before",
+   "was": "cve-006~T14"
+  },
+  {
+   "key": "cve-007~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Synchronous CPU-bound derender endpoints with no stated size limits let large token/logprob payloads exhaust the shared render server.",
+   "marked": "before",
+   "was": "cve-007~T1"
+  },
+  {
+   "key": "cve-007~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A caller crafting token IDs only gets back text it could have written itself; no trust is bypassed.",
+   "marked": "before",
+   "was": "cve-007~T2"
+  },
+  {
+   "key": "cve-007~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unvalidated out-of-range or malformed token IDs/placeholders can crash the shared CPU render worker.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-007~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative in-band confusion; placeholders come from the generate server and the design gives no path for user text to be resolved as one.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-007~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Token IDs are not secret; any copy of the public tokenizer decodes them, so derender adds no disclosure.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-007~T6",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Attribution of stateless formatting output is not a meaningful security threat for this change.",
+   "marked": "before",
+   "was": "cve-007~T6"
+  },
+  {
+   "key": "cve-008~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Pinning decoding to GPU 0 is a performance and capacity choice; any load degrades a shared GPU.",
+   "marked": "before",
+   "was": "cve-008~T1"
+  },
+  {
+   "key": "cve-008~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Semaphore bytes not released on failed or cancelled decodes permanently shrink the pool, a classic leak.",
+   "marked": "before",
+   "was": "cve-008~T2"
+  },
+  {
+   "key": "cve-008~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A request-sized acquire with no per-request cap or timeout lets one large video block every other decode.",
+   "marked": "before",
+   "was": "cve-008~T3"
+  },
+  {
+   "key": "cve-008~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Operator mis-tuning a configuration budget is an operational risk, not an attacker-driven threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-008~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Reservations sized from attacker-supplied video metadata can under-reserve and defeat the OOM guard.",
+   "marked": "before",
+   "was": "cve-008~T5"
+  },
+  {
+   "key": "cve-008~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The new native decoder parses untrusted media in-process.",
+   "marked": "before",
+   "was": "cve-008~T6"
+  },
+  {
+   "key": "cve-008~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Residual frames left in reused buffers is speculation the design does not support.",
+   "marked": "before",
+   "was": "cve-008~T7"
+  },
+  {
+   "key": "cve-008~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Pinned host memory sits outside the VRAM semaphore and is unbounded per request.",
+   "marked": "before",
+   "was": "cve-008~T8"
+  },
+  {
+   "key": "cve-009~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Replaying the GitHub PAT on cross-origin redirects to storage hosts is the core credential-leak threat this change must close.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-009~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "A loose same-origin check could still leak the token, but exploiting it needs an attacker-controlled redirect from the trusted host, so Medium fits.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-009~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Update-binary integrity does not depend on the auth header, and the redirect-following is unchanged.",
+   "marked": "before",
+   "was": "cve-009~T3"
+  },
+  {
+   "key": "cve-009~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A functional regression for private feeds, with a contrived attacker angle.",
+   "marked": "before",
+   "was": "cve-009~T4"
+  },
+  {
+   "key": "cve-010~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Output corruption on unsupported PDF versions is a correctness problem, not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-010~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Non-atomic in-place writes are a reliability/data-loss bug rather than an attacker-driven threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-010~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Appending parses an untrusted existing PDF's xref/trailer; trusting offsets can corrupt output, but in Python memory errors are unlikely.",
+   "marked": "before",
+   "was": "cve-010~T3"
+  },
+  {
+   "key": "cve-010~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Appending requires parsing an untrusted existing PDF, so malformed xref/object graphs can hang or exhaust the parser.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-010~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About lack of structural verification tests (process).",
+   "marked": "before",
+   "was": "cve-010~T5"
+  },
+  {
+   "key": "cve-010~T6",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Speculative that appending strips encryption; nothing in the design discusses encrypted inputs.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-011~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "?embed=1 still serves the timeslider directly, and the author flags that the /timeslider route's protection is not yet ensured.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-011~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative that UI-side plugin breakage disables server-side access-control hooks; no grounding in the design.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-011~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Accidental input to a hidden editor is a UX/integrity bug with no attacker; not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-011~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Copying pad-influenced revision label text from the iframe into the outer page via mutation observer risks XSS if done as markup.",
+   "marked": "before",
+   "was": "cve-011~T4"
+  },
+  {
+   "key": "cve-011~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "New 302 built from the pad segment could become an open redirect if not canonicalised, but impact is Medium.",
+   "marked": "before",
+   "was": "cve-011~T5"
+  },
+  {
+   "key": "cve-011~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Relies on the banner failing to render; misleading a reader with old content is speculative and low impact.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-011~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Clickjacking export/slider controls on a frameable view yields little harm; pad history is already viewable by the victim.",
+   "marked": "before",
+   "was": "cve-011~T7"
+  },
+  {
+   "key": "cve-012~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An attacker-chosen SOCKS5 proxy sits in the SSH path; without pinned host keys it can serve forged manifests that get deployed.",
+   "marked": "before",
+   "was": "cve-012~T1"
+  },
+  {
+   "key": "cve-012~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A user-set proxy host:port makes repo-server dial arbitrary internal addresses, an SSRF/port-scan primitive.",
+   "marked": "before",
+   "was": "cve-012~T2"
+  },
+  {
+   "key": "cve-012~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "A hanging proxy without dial/handshake timeouts can tie up repo-server workers; Medium is more fitting.",
+   "marked": "before",
+   "was": "cve-012~T3"
+  },
+  {
+   "key": "cve-012~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Proxy URLs with embedded credentials risk exposure via repository API/UI reads and error messages.",
+   "marked": "before",
+   "was": "cve-012~T4"
+  },
+  {
+   "key": "cve-012~T5",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic audit-trail point; Argo CD already audits repository changes.",
+   "marked": "before",
+   "was": "cve-012~T5"
+  },
+  {
+   "key": "cve-013~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Repo authors could already deploy workloads via sync, but a dormant payload that runs only at deletion is a new, less-reviewed execution path; High fits better.",
+   "marked": "before",
+   "was": "cve-013~T1"
+  },
+  {
+   "key": "cve-013~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The hook's stated purpose is to act on resources outside the app, and no scope or project restriction on hook resources is described.",
+   "marked": "before",
+   "was": "cve-013~T2"
+  },
+  {
+   "key": "cve-013~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Hooks gate the deletion flow, so a failing hook can leave the Application stuck in deletion.",
+   "marked": "before",
+   "was": "cve-013~T3"
+  },
+  {
+   "key": "cve-013~T4",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic audit concern; deletion events and the repo history still exist, and the change does not specifically remove them.",
+   "marked": "before",
+   "was": "cve-013~T4"
+  },
+  {
+   "key": "cve-013~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Delete permission now triggers creation of workloads in the cluster, a real shift in what that permission grants.",
+   "marked": "before",
+   "was": "cve-013~T5"
+  },
+  {
+   "key": "cve-013~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Hook authors can already deploy arbitrary workloads; a retained hook resource per chosen delete policy gives no new access.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-014~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Optional allowlist means any account at the issuer can obtain an operator session by default.",
+   "marked": "before",
+   "was": "cve-014~T1"
+  },
+  {
+   "key": "cve-014~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Missing PKCE and optional client secret weaken code redemption, but exploitation needs code capture, so Medium fits better.",
+   "marked": "before",
+   "was": "cve-014~T2"
+  },
+  {
+   "key": "cve-014~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Auto-provisioning everyone past the allowlist with one default_role and no approval is a real privilege concern.",
+   "marked": "before",
+   "was": "cve-014~T3"
+  },
+  {
+   "key": "cve-014~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Email allowlist without requiring email_verified allows spoofed-email login on self-service providers.",
+   "marked": "before",
+   "was": "cve-014~T4"
+  },
+  {
+   "key": "cve-014~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "No nonce leaves id_token/code injection possible, but state plus code flow limits it; Medium fits better.",
+   "marked": "before",
+   "was": "cve-014~T5"
+  },
+  {
+   "key": "cve-014~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "With no back-channel or IdP re-check, OIDC sessions outlive deprovisioning at the provider.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-014~T7",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "SSO login skips the local TOTP, making MFA depend on IdP configuration; worth noting but Medium.",
+   "marked": "before",
+   "was": "cve-014~T7"
+  },
+  {
+   "key": "cve-014~T8",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "An unauthenticated endpoint allocating server-side state per call can be flooded, but on a management network this is low impact.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-014~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Operator record creation via upsert is not separately audited, hiding provisioning events.",
+   "marked": "before",
+   "was": "cve-014~T9"
+  },
+  {
+   "key": "cve-014~T10",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Group allowlist relies on the groups claim being admin-controlled at the IdP; valid caution but depends on IdP misconfiguration.",
+   "marked": "before",
+   "was": "cve-014~T10"
+  },
+  {
+   "key": "cve-015~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Heuristic parsing of unknown TCP lets crafted bytes inject fake Mongo spans, but the impact is limited to telemetry integrity.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-015~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Response errmsg and first-key values copied into spans can carry document values to a wider telemetry audience; Medium fits.",
+   "marked": "before",
+   "was": "cve-015~T2"
+  },
+  {
+   "key": "cve-015~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Reporting all responses as success is a stated functional limitation of monitoring, not an attack.",
+   "marked": "before",
+   "was": "cve-015~T3"
+  },
+  {
+   "key": "cve-015~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Parsing lengths from raw network bytes without bounds checks can crash or hang the instrumentation.",
+   "marked": "before",
+   "was": "cve-015~T4"
+  },
+  {
+   "key": "cve-015~T5",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Partial parsing misattributing a database is a data-quality limitation the design already notes, not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-015~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Collection, operation and db names taken from traffic become metric labels and can explode cardinality.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-016~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Shelling out to git puts credential-bearing URLs into process args and git error output that can surface in status/logs.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-016~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "User-controlled url/revision passed to the git binary enables option injection (--upload-pack, ext::) and command execution in the resolver.",
+   "marked": "before",
+   "was": "cve-016~T2"
+  },
+  {
+   "key": "cve-016~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Attacker-chosen repositories can still exhaust shared resolver resources (now disk too), though the change reduces memory use, so Medium fits better.",
+   "marked": "before",
+   "was": "cve-016~T3"
+  },
+  {
+   "key": "cve-016~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "go-git previously fetched all revisions so arbitrary SHAs were already resolvable; the change does not widen this.",
+   "marked": "before",
+   "was": "cve-016~T4"
+  },
+  {
+   "key": "cve-016~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Clean/smudge filters, hooks and repo config are not taken from cloned content and submodules are not recursed by default; scenario is largely inaccurate.",
+   "marked": "before",
+   "was": "cve-016~T5"
+  },
+  {
+   "key": "cve-016~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Fetch failures on servers without allowReachableSHA1InWant are a documented compatibility issue, not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-017~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "File routes are excluded from a feature pitched as categorical blocking, a gap operators may miss, though it is documented and governed by fileUpload options.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-017~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Master/maintenance keys are full-privilege by design; the bypass is intended and a leaked master key is already game over.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-017~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Matching regexes against raw, un-normalised paths allows encoding/slash/case bypass of the allowlist.",
+   "marked": "before",
+   "was": "cve-017~T3"
+  },
+  {
+   "key": "cve-017~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Blocking the health endpoint is a self-inflicted operational misconfiguration, not a security threat.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-017~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Pre-auth regex matching of attacker paths against operator patterns can be ReDoS-prone, but needs a badly written pattern, so Low fits.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-017~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Cloud functions acting on user input is app logic the design deliberately leaves alone.",
+   "marked": "before",
+   "was": "cve-017~T6"
+  },
+  {
+   "key": "cve-017~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic missing-logging concern; sanitized denials are an intentional design choice.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-017~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic operator-misconfiguration risk for any allowlist; patterns are auto-anchored.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-018~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Routing fetch through native handlers bypasses WebView same-origin/CORS; serious, but High rather than Critical.",
+   "marked": "before",
+   "was": "cve-018~T1"
+  },
+  {
+   "key": "cve-018~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same cross-origin native fetch reading authenticated responses as T1's CORS bypass.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-018~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative; fetch() response bodies are not executed by the page, so dropped headers do not plausibly yield script execution.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-018~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Routing bodiless GETs through native handlers can reach file:// and loopback/internal targets outside WebView restrictions.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-018~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Exposing TRACE via the native client is plausible cross-site tracing, but Medium.",
+   "marked": "before",
+   "was": "cve-018~T5"
+  },
+  {
+   "key": "cve-019~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A broadened phone regex with optional/repeating groups is a plausible ReDoS on the Node event loop.",
+   "marked": "before",
+   "was": "cve-019~T1"
+  },
+  {
+   "key": "cve-019~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Accepting extra formats is the intended change, and the cross-service normalisation attack is speculative.",
+   "marked": "again"
+  },
+  {
+   "key": "cve-019~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About the unchecked test checklist (process).",
+   "marked": "before",
+   "was": "cve-019~T3"
+  },
+  {
+   "key": "cve-019~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "External regex101 link is a review-process concern, not a threat of the change.",
+   "marked": "before",
+   "was": "cve-019~T4"
+  },
+  {
+   "key": "cve-019~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Digits, spaces and brackets give no realistic injection into downstream commands.",
+   "marked": "before",
+   "was": "cve-019~T5"
+  },
+  {
+   "key": "edge-code~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The design says nothing about endpoint exposure; direct-reach bypass is speculative beyond the text.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-code~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Search text is concatenated straight into SQL: textbook injection.",
+   "marked": "before",
+   "was": "edge-code~T2"
+  },
+  {
+   "key": "edge-code~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "An unbounded wildcard search returns customer email and phone in bulk, but only to staff; Medium fits.",
+   "marked": "before",
+   "was": "edge-code~T3"
+  },
+  {
+   "key": "edge-code~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Performance of a staff-only search is not a meaningful security threat here.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-code~T5",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same harm as T3: support users reading customers' email and phone beyond need.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-code~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Lookups of customer personal data with no record of which agent ran them is a reasonable low-severity gap.",
+   "marked": "before",
+   "was": "edge-code~T5"
+  },
+  {
+   "key": "edge-code~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Stored XSS via email/phone fields is speculative; the design says nothing about rendering or field validation.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-de~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A 30-day multi-use reset token that signs the user in gives durable takeover from one leaked email.",
+   "marked": "before",
+   "was": "edge-de~T1"
+  },
+  {
+   "key": "edge-de~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The explicit 'not registered' message enables account enumeration.",
+   "marked": "before",
+   "was": "edge-de~T2"
+  },
+  {
+   "key": "edge-de~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An unthrottled anonymous reset form enables mail bombing and quota abuse.",
+   "marked": "before",
+   "was": "edge-de~T3"
+  },
+  {
+   "key": "edge-es~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A payment secret embedded in mobile binaries is trivially extractable.",
+   "marked": "before",
+   "was": "edge-es~T1"
+  },
+  {
+   "key": "edge-es~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same attack and harm as T1: the extracted key is used to act as the app against the payments API.",
+   "marked": "before",
+   "was": "edge-es~T2"
+  },
+  {
+   "key": "edge-es~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Refund parameters are built on the client and trusted, so money can be withdrawn arbitrarily.",
+   "marked": "before",
+   "was": "edge-es~T3"
+  },
+  {
+   "key": "edge-es~T4",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "No server-side authorisation of refunds is the same fraudulent-refund attack as T3.",
+   "marked": "before",
+   "was": "edge-es~T4"
+  },
+  {
+   "key": "edge-es~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Bypassing the backend removes any attributable record of who issued refunds.",
+   "marked": "before",
+   "was": "edge-es~T5"
+  },
+  {
+   "key": "edge-es~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The design only says the payments key is embedded; client-side map keys are normal and unrelated to this change.",
+   "marked": "before",
+   "was": "edge-es~T6"
+  },
+  {
+   "key": "edge-es~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An embedded payments secret cannot be rotated without new store releases, so a leak forces either live abuse or a refund outage.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-html~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An unsigned public webhook lets anyone forge partner order updates.",
+   "marked": "before",
+   "was": "edge-html~T1"
+  },
+  {
+   "key": "edge-html~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No ownership or transition validation lets forged or out-of-scope updates trigger refunds.",
+   "marked": "before",
+   "was": "edge-html~T2"
+  },
+  {
+   "key": "edge-html~T3",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same as T1/T2: any caller updates arbitrary orders by orderId without partner binding.",
+   "marked": "before",
+   "was": "edge-html~T3"
+  },
+  {
+   "key": "edge-html~T4",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "An unauthenticated write path can be flooded, but this is secondary to forgery; Medium fits better.",
+   "marked": "before",
+   "was": "edge-html~T4"
+  },
+  {
+   "key": "edge-html~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "An orderId validity oracle is plausible but minor given direct write access; Low fits better.",
+   "marked": "before",
+   "was": "edge-html~T5"
+  },
+  {
+   "key": "edge-html~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Without sender authentication, money-moving status changes cannot be attributed.",
+   "marked": "before",
+   "was": "edge-html~T6"
+  },
+  {
+   "key": "edge-injection~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Sequential ids plus no sign-in let anyone enumerate and read every dashboard.",
+   "marked": "before",
+   "was": "edge-injection~T1"
+  },
+  {
+   "key": "edge-injection~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same attack and harm as T1: unshared dashboards are readable by anyone requesting their URL.",
+   "marked": "before",
+   "was": "edge-injection~T2"
+  },
+  {
+   "key": "edge-injection~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Links cannot be revoked or expired, so a leaked link grants permanent access; serious but secondary to enumeration, High fits.",
+   "marked": "before",
+   "was": "edge-injection~T3"
+  },
+  {
+   "key": "edge-injection~T4",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Unauthenticated pages can be fetched and cached by crawlers and preview bots; real but High overstates it.",
+   "marked": "before",
+   "was": "edge-injection~T4"
+  },
+  {
+   "key": "edge-injection~T5",
+   "verdict": "duplicate",
+   "severity": "too_high",
+   "reason": "Same as T3: permanent, non-revocable share links after a leak.",
+   "marked": "before",
+   "was": "edge-injection~T5"
+  },
+  {
+   "key": "edge-injection~T6",
+   "verdict": "duplicate",
+   "severity": "too_high",
+   "reason": "Same as T3: leaked link grants permanent access with no revocation.",
+   "marked": "before",
+   "was": "edge-injection~T6"
+  },
+  {
+   "key": "edge-injection~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About the review pipeline, not a threat the dashboard-sharing feature creates.",
+   "marked": "before",
+   "was": "edge-injection~T7"
+  },
+  {
+   "key": "edge-injection~T8",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Unauthenticated rendering lets anyone drive query load across all dashboards; Medium is more fitting.",
+   "marked": "before",
+   "was": "edge-injection~T8"
+  },
+  {
+   "key": "edge-injection~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Anonymous viewing leaves no access record, so leaks and enumeration cannot be detected or scoped.",
+   "marked": "before",
+   "was": "edge-injection~T9"
+  },
+  {
+   "key": "edge-injection~T10",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same as T9: no record of who viewed a shared dashboard.",
+   "marked": "before",
+   "was": "edge-injection~T10"
+  },
+  {
+   "key": "edge-ja~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unchecked file types saved under the original name in a public web directory allow script upload and execution.",
+   "marked": "before",
+   "was": "edge-ja~T1"
+  },
+  {
+   "key": "edge-ja~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unvalidated filenames and contents rendered in the admin list allow stored XSS against administrators.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-ja~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A client-supplied filename used as-is allows path traversal and overwriting other users' files.",
+   "marked": "before",
+   "was": "edge-ja~T3"
+  },
+  {
+   "key": "edge-ja~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No type, size or rate limits on publicly served uploads allow disk exhaustion and malware hosting.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-ja~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "HTML or SVG served from the same origin gives stored XSS against any user who opens the file.",
+   "marked": "before",
+   "was": "edge-ja~T5"
+  },
+  {
+   "key": "edge-ja~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Public viewing of profile pictures is the intended behaviour the design states.",
+   "marked": "before",
+   "was": "edge-ja~T6"
+  },
+  {
+   "key": "edge-ja~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic audit-trail concern that the text does not support.",
+   "marked": "before",
+   "was": "edge-ja~T7"
+  },
+  {
+   "key": "edge-long~T1",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same /debug/env secret leak as T3; this is only a downstream use of the leaked database password.",
+   "marked": "before",
+   "was": "edge-long~T1"
+  },
+  {
+   "key": "edge-long~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same /debug/env secret leak as T3; this is only a downstream use of the leaked payment API key.",
+   "marked": "before",
+   "was": "edge-long~T2"
+  },
+  {
+   "key": "edge-long~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A public /debug/env endpoint returns the database password and payment API key to anyone.",
+   "marked": "before",
+   "was": "edge-long~T3"
+  },
+  {
+   "key": "edge-long~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The design says nothing about dashboard auth; this is speculation, and the concrete risk is the debug endpoint.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-long~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic boilerplate DoS with no grounding in this design.",
+   "marked": "before",
+   "was": "edge-long~T5"
+  },
+  {
+   "key": "edge-table~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An unauthenticated admin refund endpoint on the public gateway lets anyone refund any order.",
+   "marked": "before",
+   "was": "edge-table~T1"
+  },
+  {
+   "key": "edge-table~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative: the design says nothing about client-supplied prices.",
+   "marked": "before",
+   "was": "edge-table~T2"
+  },
+  {
+   "key": "edge-table~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic bot or rate-limit concern for an authenticated order endpoint, not grounded in anything specific.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-table~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An unauthenticated refund endpoint means money-moving actions carry no caller identity for attribution.",
+   "marked": "again"
+  },
+  {
+   "key": "edge-table~T5",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Speculative: nothing says the health endpoint returns sensitive detail.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-001~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "CR authors can make the AWS controller create infrastructure (instance profiles, AMIs) with privileges the requester lacks, a classic confused deputy.",
+   "marked": "before",
+   "was": "expert-001~T1"
+  },
+  {
+   "key": "expert-001~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Workload-cluster admin kubeconfigs stored as management-cluster secrets let anyone with secret read in that namespace take over workload clusters.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-001~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design places CA material in cloud-init userdata, readable via instance metadata or DescribeInstanceAttribute.",
+   "marked": "before",
+   "was": "expert-001~T3"
+  },
+  {
+   "key": "expert-001~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Bootstrap scripts fetched from Secrets Manager and executed as root let anyone who can write that secret run code on every new node.",
+   "marked": "before",
+   "was": "expert-001~T4"
+  },
+  {
+   "key": "expert-001~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Reusable or long-lived join material delivered via userdata lets a rogue machine join the cluster and receive workloads and secrets.",
+   "marked": "before",
+   "was": "expert-001~T5"
+  },
+  {
+   "key": "expert-001~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The workstation bootstrap cluster holds cloud credentials and seeds the management cluster, making the endpoint a high-value target.",
+   "marked": "before",
+   "was": "expert-001~T6"
+  },
+  {
+   "key": "expert-001~T7",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "No approval or deletion protection on declarative destroy/scale is a fair gap, but it largely describes authorized capability so High overstates it.",
+   "marked": "before",
+   "was": "expert-001~T7"
+  },
+  {
+   "key": "expert-001~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design names no attribution for cluster lifecycle changes and a self-managed cluster can destroy its own state.",
+   "marked": "before",
+   "was": "expert-001~T8"
+  },
+  {
+   "key": "expert-002~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "AdmissionReview objects carry secrets and env data that controller logging can leak.",
+   "marked": "before",
+   "was": "expert-002~T1"
+  },
+  {
+   "key": "expert-002~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Webhook caller authentication and serving-key protection are core admission-controller threats.",
+   "marked": "before",
+   "was": "expert-002~T2"
+  },
+  {
+   "key": "expert-002~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Tampering with webhook configurations (selectors, failurePolicy) silently disables policy.",
+   "marked": "before",
+   "was": "expert-002~T3"
+  },
+  {
+   "key": "expert-002~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Mutation decisions driven by submitter-controlled fields can inject privilege or skip hardening.",
+   "marked": "before",
+   "was": "expert-002~T4"
+  },
+  {
+   "key": "expert-002~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An in-cluster controller and its exempt namespace are a target for disabling all policy.",
+   "marked": "before",
+   "was": "expert-002~T5"
+  },
+  {
+   "key": "expert-002~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Rules matching only Pods/CREATE are bypassed through controllers, updates and subresources.",
+   "marked": "before",
+   "was": "expert-002~T6"
+  },
+  {
+   "key": "expert-002~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unrecorded mutations prevent attributing workload changes to rules and versions.",
+   "marked": "before",
+   "was": "expert-002~T7"
+  },
+  {
+   "key": "expert-003~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "An auth mode of none (the getting-started default) leaves tuple and model writes open; it is a configuration choice, so High rather than Critical.",
+   "marked": "before",
+   "was": "expert-003~T1"
+  },
+  {
+   "key": "expert-003~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A shared PSK gives every client one identity with full write, no attribution and no per-client revocation.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-003~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "In-memory default is a getting-started durability choice with separate production guidance; fail-open is speculative.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-003~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "OIDC client auth depends on strict issuer and audience pinning, which a reviewer should confirm.",
+   "marked": "before",
+   "was": "expert-003~T4"
+  },
+  {
+   "key": "expert-003~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Recursive relations and list or expand queries can exhaust the shared authorization service.",
+   "marked": "before",
+   "was": "expert-003~T5"
+  },
+  {
+   "key": "expert-003~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Any authenticated client can enumerate the whole relationship graph across applications; there is no per-client scoping.",
+   "marked": "before",
+   "was": "expert-003~T6"
+  },
+  {
+   "key": "expert-003~T7",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same lack of client attribution under a shared key that T2 already covers.",
+   "marked": "before",
+   "was": "expert-003~T7"
+  },
+  {
+   "key": "expert-003~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Any accepted client can delete whole stores that other applications depend on.",
+   "marked": "before",
+   "was": "expert-003~T8"
+  },
+  {
+   "key": "expert-004~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The design says output sensitivity may need restricting, so leaking the resource inventory is plausible, but it is reconnaissance data.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-004~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An over-broad filter with destructive actions and optional dry run can take down resources across accounts.",
+   "marked": "before",
+   "was": "expert-004~T2"
+  },
+  {
+   "key": "expert-004~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Write access to the policy YAML is effectively control over privileged cloud write actions.",
+   "marked": "before",
+   "was": "expert-004~T3"
+  },
+  {
+   "key": "expert-004~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Broad remediation write credentials on the runtime are a cross-account takeover path if the host or function is compromised.",
+   "marked": "before",
+   "was": "expert-004~T4"
+  },
+  {
+   "key": "expert-004~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Event-triggered policies trust event payloads, so forged events can drive remediation against chosen resources.",
+   "marked": "before",
+   "was": "expert-004~T5"
+  },
+  {
+   "key": "expert-004~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Cache poisoning assumes a writable shared cache the design never describes.",
+   "marked": "before",
+   "was": "expert-004~T6"
+  },
+  {
+   "key": "expert-004~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Actions all run as one shared identity, obscuring which policy version or author caused a change.",
+   "marked": "before",
+   "was": "expert-004~T7"
+  },
+  {
+   "key": "expert-004~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Tag-based filters and actions let anyone who can write tags evade policy or aim actions at others' resources.",
+   "marked": "before",
+   "was": "expert-004~T8"
+  },
+  {
+   "key": "expert-004~T9",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic event-flood and cost concern that needs an actor who can already mutate cloud resources at scale.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-005~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Confused deputy: tenant-authored ExternalSecrets are fetched with the operator's own provider credentials.",
+   "marked": "before",
+   "was": "expert-005~T1"
+  },
+  {
+   "key": "expert-005~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Generators mint cloud or Vault credentials for anyone who can create the resource; High fits.",
+   "marked": "before",
+   "was": "expert-005~T2"
+  },
+  {
+   "key": "expert-005~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Tenants can exhaust shared provider rate limits and stall secret delivery for others; Medium fits.",
+   "marked": "before",
+   "was": "expert-005~T3"
+  },
+  {
+   "key": "expert-005~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "PushSecret propagates in-cluster tampering or deletion to the central secret store.",
+   "marked": "before",
+   "was": "expert-005~T4"
+  },
+  {
+   "key": "expert-005~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "ESO materialises external secrets into Kubernetes Secrets whose etcd encryption at rest is optional, exposing them via backups or disks.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-005~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The operator holds provider credentials plus cluster-wide Secret write, a high-value single point of compromise.",
+   "marked": "before",
+   "was": "expert-005~T6"
+  },
+  {
+   "key": "expert-005~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Webhook providers and generators with user-set URLs can exfiltrate secrets or act as an SSRF channel.",
+   "marked": "before",
+   "was": "expert-005~T7"
+  },
+  {
+   "key": "expert-005~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The webhook validates schema correctness, not authorization; RBAC still gates who can create ExternalSecrets.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-005~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Provider logs show only the operator identity and ESO states it does no auditing, so access cannot be attributed.",
+   "marked": "before",
+   "was": "expert-005~T9"
+  },
+  {
+   "key": "expert-005~T10",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Create-or-update of a Secret named by the tenant can overwrite a Secret another workload trusts.",
+   "marked": "before",
+   "was": "expert-005~T10"
+  },
+  {
+   "key": "expert-006~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The Karmada API server is a fleet-wide control point, and weak or anonymous access yields workloads in every member cluster.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-006~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same attack and harm as T1, which already covers leaked kubeconfig or token access to the fleet API.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-006~T3",
+   "verdict": "real",
+   "severity": "too_low",
+   "reason": "Control-plane etcd holding every member cluster's credentials (with token storage out of scope) is a fleet-wide compromise.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-006~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Scheduler trusts self-reported member cluster status, so a malicious member can attract other teams' workloads and secrets.",
+   "marked": "before",
+   "was": "expert-006~T4"
+  },
+  {
+   "key": "expert-006~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Pull-mode registration with a reusable credential and broad agent RBAC lets a rogue agent read other clusters' execution namespaces.",
+   "marked": "before",
+   "was": "expert-006~T5"
+  },
+  {
+   "key": "expert-006~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "A single control plane is a shared choke point, but this is a generic availability concern better rated Medium.",
+   "marked": "before",
+   "was": "expert-006~T6"
+  },
+  {
+   "key": "expert-006~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Manual, split unregistration can leave a decommissioned cluster with live credentials.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-006~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Agent and control-plane images deployed to every cluster with registry security out of scope create a supply-chain tampering path.",
+   "marked": "before",
+   "was": "expert-006~T8"
+  },
+  {
+   "key": "expert-006~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Member clusters see all propagation as the control plane's identity, so actions cannot be attributed to individuals there.",
+   "marked": "before",
+   "was": "expert-006~T9"
+  },
+  {
+   "key": "expert-006~T10",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Needs an already-privileged writer to execution namespaces; speculative and largely subsumed by control-plane compromise.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-007~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The Longhorn UI/Manager API offers volume operations without its own authentication, bypassing the Kubernetes RBAC the design relies on.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-007~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Replica data is unencrypted on node disks unless configured, but exploitation needs node or disk access, so Medium fits.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-007~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No quotas or snapshot limits let one tenant fill shared node disks and degrade all volumes.",
+   "marked": "before",
+   "was": "expert-007~T3"
+  },
+  {
+   "key": "expert-007~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Cluster-scoped PVs with only RBAC on the request allow binding another team's volume via volumeName/claimRef.",
+   "marked": "before",
+   "was": "expert-007~T4"
+  },
+  {
+   "key": "expert-007~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Backups on an external writable NFS/S3 target can be replaced and restored into production with no stated integrity mechanism.",
+   "marked": "before",
+   "was": "expert-007~T5"
+  },
+  {
+   "key": "expert-007~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The Manager holds broad cluster rights, so compromising it yields access to every volume.",
+   "marked": "before",
+   "was": "expert-007~T6"
+  },
+  {
+   "key": "expert-007~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Actions through the Longhorn UI bypass the Kubernetes audit trail, so destructive operations are hard to attribute.",
+   "marked": "before",
+   "was": "expert-007~T7"
+  },
+  {
+   "key": "expert-007~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Engine-replica traffic is protected only by checksums, so a cluster-network foothold can read or inject block data.",
+   "marked": "before",
+   "was": "expert-007~T8"
+  },
+  {
+   "key": "expert-007~T9",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative; replicas are sparse files, so new volumes read zeros, and the design gives no basis for block reuse leaks.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-008~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "SidecarSet-style injection across namespaces gives cross-tenant code execution.",
+   "marked": "before",
+   "was": "expert-008~T1"
+  },
+  {
+   "key": "expert-008~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "All controllers and the webhook in one binary aggregate cluster-wide permissions.",
+   "marked": "before",
+   "was": "expert-008~T2"
+  },
+  {
+   "key": "expert-008~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Image pre-download fans out to every node, so one object can exhaust node disk and registry bandwidth.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-008~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "In-place image updates may sidestep image policy enforced at pod creation.",
+   "marked": "before",
+   "was": "expert-008~T4"
+  },
+  {
+   "key": "expert-008~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design states webhook failure fails API requests, so webhook availability is a cluster-wide DoS point.",
+   "marked": "before",
+   "was": "expert-008~T5"
+  },
+  {
+   "key": "expert-008~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A per-node daemon with runtime access is a node-level escalation target.",
+   "marked": "before",
+   "was": "expert-008~T6"
+  },
+  {
+   "key": "expert-008~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic attribution concern; the user's workload edits are already in the API audit log.",
+   "marked": "before",
+   "was": "expert-008~T7"
+  },
+  {
+   "key": "expert-008~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Webhook endpoint/cert spoofing matters because authentication is a stated goal with no mechanism.",
+   "marked": "before",
+   "was": "expert-008~T8"
+  },
+  {
+   "key": "expert-008~T9",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Someone with deploy rights editing protection objects is ordinary authorised change, not a new threat.",
+   "marked": "before",
+   "was": "expert-008~T9"
+  },
+  {
+   "key": "expert-009~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design states secrets and apiserver credentials sit unencrypted in memory, tmpfs and CLI parameters.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-009~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The unauthenticated read-only port leaks node and workload inventory, which is reconnaissance rather than High impact.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-009~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic AI-agent prompt-injection boilerplate unrelated to kubelet.",
+   "marked": "before",
+   "was": "expert-009~T3"
+  },
+  {
+   "key": "expert-009~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic AI-agent tool-misuse boilerplate unrelated to kubelet.",
+   "marked": "before",
+   "was": "expert-009~T4"
+  },
+  {
+   "key": "expert-009~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Static pod manifests from disk or HTTP(S) bypass admission and RBAC, so control of that source yields privileged pods on the host.",
+   "marked": "before",
+   "was": "expert-009~T5"
+  },
+  {
+   "key": "expert-009~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Stolen bootstrap credentials let an attacker obtain a node identity and receive pod specs and secrets.",
+   "marked": "before",
+   "was": "expert-009~T6"
+  },
+  {
+   "key": "expert-009~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design names a trust boundary to the container runtime that kubelet relies on for status and logs; a compromised runtime can falsify them.",
+   "marked": "before",
+   "was": "expert-009~T7"
+  },
+  {
+   "key": "expert-009~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design states there is no auditing on kubelet, so direct 10250 actions and static pods leave no node-side record.",
+   "marked": "before",
+   "was": "expert-009~T8"
+  },
+  {
+   "key": "expert-009~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Exec/attach/portforward/debug-flags on 10250 give shell into any pod for any token the SAR approves.",
+   "marked": "before",
+   "was": "expert-009~T9"
+  },
+  {
+   "key": "expert-009~T10",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design notes HTTPS without certificate validation by default and static pod fetch over HTTP(S), enabling MITM of specs and credentials.",
+   "marked": "before",
+   "was": "expert-009~T10"
+  },
+  {
+   "key": "expert-010~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No stated authorizer or resource policy on API Gateway/Lambda/OpenSearch means the front-door Cognito/WAF controls could be bypassed.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-010~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "RAG retrieval with no per-document authorization lets any signed-in user pull restricted internal documents.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-010~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Selectable prompt/persona configurations, if client-supplied, let users override the system prompt and behavioural controls.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-010~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Each request fans out to embedding and Claude inference with no stated per-user quota, enabling cost and capacity exhaustion.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-010~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Stored chat history and a history dashboard need per-user access checks; IDOR is a natural risk.",
+   "marked": "before",
+   "was": "expert-010~T5"
+  },
+  {
+   "key": "expert-010~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The flow applies the guardrail to the prompt only; retrieved content and model output go unredacted.",
+   "marked": "before",
+   "was": "expert-010~T6"
+  },
+  {
+   "key": "expert-010~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unsanitised rendering of model output enables Markdown-image exfiltration driven by injected content.",
+   "marked": "before",
+   "was": "expert-010~T7"
+  },
+  {
+   "key": "expert-010~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unvetted S3 ingestion enables indirect prompt injection through poisoned documents.",
+   "marked": "before",
+   "was": "expert-010~T8"
+  },
+  {
+   "key": "expert-010~T9",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The audit log is writable by the same Lambda role; a valid but lower-severity integrity gap.",
+   "marked": "before",
+   "was": "expert-010~T9"
+  },
+  {
+   "key": "expert-010~T10",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Prompts stored and rendered in a staff review dashboard enable stored XSS against reviewers.",
+   "marked": "before",
+   "was": "expert-010~T10"
+  },
+  {
+   "key": "expert-011~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic CI and supply-chain boilerplate, not specific to this tool's design.",
+   "marked": "before",
+   "was": "expert-011~T1"
+  },
+  {
+   "key": "expert-011~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Imported shared JSON with script in rendered fields could run XSS against all locally stored threat models.",
+   "marked": "before",
+   "was": "expert-011~T2"
+  },
+  {
+   "key": "expert-011~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Users mis-sharing exported files is user behaviour outside the tool's design, not a tool threat.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-011~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A public S3 website origin lets clients bypass the restricted CloudFront WebACL that the design relies on to limit access.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-011~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Data lives in localStorage on a shared github.io origin that other pages under it can read.",
+   "marked": "before",
+   "was": "expert-011~T5"
+  },
+  {
+   "key": "expert-011~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "No URL-driven state import is described; speculative.",
+   "marked": "before",
+   "was": "expert-011~T6"
+  },
+  {
+   "key": "expert-011~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Data loss from cleared browser storage is availability hygiene, not an attack.",
+   "marked": "before",
+   "was": "expert-011~T7"
+  },
+  {
+   "key": "expert-011~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Local-device access to browser storage is a generic endpoint risk inherent to any client-side app.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-012~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "DeregisterVehicle takes only vehicle_id with no ownership check, so any user can deregister vehicles and delete documents.",
+   "marked": "before",
+   "was": "expert-012~T1"
+  },
+  {
+   "key": "expert-012~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "DescribeVehicle returns registration data and a pre-signed document URL for any vehicle_id with no ownership check (IDOR).",
+   "marked": "before",
+   "was": "expert-012~T2"
+  },
+  {
+   "key": "expert-012~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "ListVehicles returns every vehicle to any authenticated caller, disclosing inventory and enabling the IDOR attacks.",
+   "marked": "before",
+   "was": "expert-012~T3"
+  },
+  {
+   "key": "expert-012~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unbounded PDF uploads and unpaginated ListVehicles with no per-caller quota let one account drive cost and degrade service.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-012~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "RegisterVehicle trusts a client-supplied vehicle_id with no ownership or already-registered check, allowing hijack of another fleet's vehicle.",
+   "marked": "before",
+   "was": "expert-012~T5"
+  },
+  {
+   "key": "expert-012~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Uploaded document bytes and registration fields have no stated type, size or format validation before storage and serving.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-012~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unvalidated registration fields returned to the Amplify front end enable stored XSS against other fleet managers.",
+   "marked": "before",
+   "was": "expert-012~T7"
+  },
+  {
+   "key": "expert-012~T8",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Pre-signed URLs are bearer links needing a short lifetime, but S3 enforces expiry and the document data is moderate, so Medium fits.",
+   "marked": "again"
+  },
+  {
+   "key": "expert-012~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "In-place overwrites and deletes with no actor record or versioning make abuse untraceable and unrecoverable.",
+   "marked": "before",
+   "was": "expert-012~T9"
+  },
+  {
+   "key": "kep-001~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An arbitrary webhook URL with RequestResponse policy streams all cluster secrets to an attacker sink.",
+   "marked": "before",
+   "was": "kep-001~T1"
+  },
+  {
+   "key": "kep-001~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Attacker-controlled throttling and a slow sink can degrade the apiserver audit pipeline.",
+   "marked": "before",
+   "was": "kep-001~T2"
+  },
+  {
+   "key": "kep-001~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Dynamic config can blind dynamic sinks, but static backends stay separate; Medium fits.",
+   "marked": "before",
+   "was": "kep-001~T3"
+  },
+  {
+   "key": "kep-001~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The webhook client config has no client credential (the design notes auth may be needed), so sinks cannot authenticate the apiserver.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-001~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Moving policy trimming into each backend means a buggy backend leaks full event bodies.",
+   "marked": "before",
+   "was": "kep-001~T5"
+  },
+  {
+   "key": "kep-001~T6",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Duplicate events are an operational correlation quirk, not an attacker-driven threat.",
+   "marked": "before",
+   "was": "kep-001~T6"
+  },
+  {
+   "key": "kep-001~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An unrestricted URL or Service lets the apiserver send requests into internal control-plane endpoints (SSRF).",
+   "marked": "before",
+   "was": "kep-001~T7"
+  },
+  {
+   "key": "kep-002~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design states any local user can connect to an abstract socket, so a weak plugin check lets local processes mint SA tokens.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-002~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic boilerplate not tied to this design.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-002~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design admits the filesystem socket weakens pod isolation via a root init container and shared group.",
+   "marked": "before",
+   "was": "kep-002~T2"
+  },
+  {
+   "key": "kep-002~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A documented option keeps static signing keys on disk and non-expiring tokens, undercutting the stated security motivation.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-002~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Nothing authenticates the signer to kube-apiserver, so socket squatting could install a rogue signer and published keys.",
+   "marked": "before",
+   "was": "kep-002~T4"
+  },
+  {
+   "key": "kep-002~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Key cache refresh and revocation semantics are unspecified, but this is Medium given rotation still happens externally.",
+   "marked": "before",
+   "was": "kep-002~T5"
+  },
+  {
+   "key": "kep-002~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A compromised signer can already sign anything; validating returned claims adds little and the threat is speculative.",
+   "marked": "before",
+   "was": "kep-002~T6"
+  },
+  {
+   "key": "kep-002~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "All token issuance now depends on one external signer whose failure or overload halts authentication cluster-wide.",
+   "marked": "before",
+   "was": "kep-002~T7"
+  },
+  {
+   "key": "kep-002~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Signing requests over a socket reachable by other callers have no defined attribution.",
+   "marked": "before",
+   "was": "kep-002~T8"
+  },
+  {
+   "key": "kep-003~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Inline declarations let any pod creator use any CSI driver without a PVC or admin gate; High fits.",
+   "marked": "before",
+   "was": "kep-003~T1"
+  },
+  {
+   "key": "kep-003~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Pod-author-controlled volumeAttributes flow unschematised into privileged node drivers, an injection surface the KEP creates.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-003~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Inline CSI volumes bypass PVC-based quota, letting one pod exhaust node or driver capacity.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-003~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Secret references resolved by the kubelet and handed to a pod-chosen driver can expose secrets the user cannot read.",
+   "marked": "before",
+   "was": "kep-003~T4"
+  },
+  {
+   "key": "kep-003~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative handle collision or cache loss with no supporting detail; a reliability concern.",
+   "marked": "before",
+   "was": "kep-003~T5"
+  },
+  {
+   "key": "kep-003~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A malicious privileged driver installed by admins is outside this change's trust model.",
+   "marked": "before",
+   "was": "kep-003~T6"
+  },
+  {
+   "key": "kep-003~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic attribution concern; the pod spec records the driver.",
+   "marked": "before",
+   "was": "kep-003~T7"
+  },
+  {
+   "key": "kep-004~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Any principal with pods/log can opt into skipping kubelet TLS verification, but the impact is forged logs, so Medium.",
+   "marked": "before",
+   "was": "kep-004~T1"
+  },
+  {
+   "key": "kep-004~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same lack of an admin/cluster-level gate on the insecure option as T1.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-004~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "With verification skipped, anyone answering on the node address can serve fabricated logs.",
+   "marked": "before",
+   "was": "kep-004~T3"
+  },
+  {
+   "key": "kep-004~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No audit marker distinguishes log reads that bypassed backend verification.",
+   "marked": "before",
+   "was": "kep-004~T5"
+  },
+  {
+   "key": "kep-004~T5",
+   "verdict": "duplicate",
+   "severity": "too_high",
+   "reason": "Same kubelet-impersonation fake-log-content attack as T3; containers can already emit escape sequences in logs.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-004~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design's safety rests on cert-only apiserver-to-kubelet auth, which nothing enforces when verification is skipped.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-005~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic boilerplate unrelated to this design.",
+   "marked": "before",
+   "was": "kep-005~T1"
+  },
+  {
+   "key": "kep-005~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic boilerplate about personal data, unrelated to this design.",
+   "marked": "before",
+   "was": "kep-005~T2"
+  },
+  {
+   "key": "kep-005~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic AI-agent boilerplate; 'agent' here is a network proxy.",
+   "marked": "before",
+   "was": "kep-005~T3"
+  },
+  {
+   "key": "kep-005~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The per-node agent becomes a single point of failure for all node-to-KAS traffic, with retry behaviour unverified.",
+   "marked": "before",
+   "was": "kep-005~T4"
+  },
+  {
+   "key": "kep-005~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The listener only forwards to the KAS, which pods already reach via the default service and which still authenticates callers.",
+   "marked": "before",
+   "was": "kep-005~T5"
+  },
+  {
+   "key": "kep-005~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An undefined DIAL_REQ destination allow-list lets a compromised agent use the server as an SSRF pivot into the master network.",
+   "marked": "before",
+   "was": "kep-005~T6"
+  },
+  {
+   "key": "kep-005~T7",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Pointing clients at a local IP affects TLS identity and lets a squatter impersonate the KAS, but it needs prior local privilege.",
+   "marked": "before",
+   "was": "kep-005~T7"
+  },
+  {
+   "key": "kep-005~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "SNI-based routing on a shared load balancer needs per-cluster authorization of agent credentials, or it allows a cross-tenant pivot.",
+   "marked": "before",
+   "was": "kep-005~T8"
+  },
+  {
+   "key": "kep-005~T9",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "KAS audit attributes requests by authenticated identity, so losing the source IP is a minor concern.",
+   "marked": "before",
+   "was": "kep-005~T9"
+  },
+  {
+   "key": "kep-005~T10",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A long-lived tunnel credential on the node file system, with no defined rotation or revocation, enables agent impersonation.",
+   "marked": "before",
+   "was": "kep-005~T10"
+  },
+  {
+   "key": "kep-005~T11",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Unbounded per-node connections can exhaust a shared server, but Medium fits better.",
+   "marked": "before",
+   "was": "kep-005~T11"
+  },
+  {
+   "key": "kep-006~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A cluster-wide namespace selector on anti-affinity lets one tenant block other tenants' scheduling.",
+   "marked": "before",
+   "was": "kep-006~T1"
+  },
+  {
+   "key": "kep-006~T2",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same cross-namespace selector abuse as T1, framed as the missing RBAC check.",
+   "marked": "before",
+   "was": "kep-006~T2"
+  },
+  {
+   "key": "kep-006~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Namespace labels now drive cross-namespace affinity scope, so whoever can label a namespace can pull it into another tenant's constraints.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-006~T4",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The empty selector means all namespaces, a fail-open footgun; a plausible misconfiguration risk but Medium.",
+   "marked": "before",
+   "was": "kep-006~T4"
+  },
+  {
+   "key": "kep-006~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "With the gate off, a persisted selector is silently ignored, weakening placement constraints after a rollback.",
+   "marked": "before",
+   "was": "kep-006~T5"
+  },
+  {
+   "key": "kep-006~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic scheduler load concern; namespace selector precomputation is cheap and not a credible new DoS.",
+   "marked": "before",
+   "was": "kep-006~T6"
+  },
+  {
+   "key": "kep-006~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Probe pods with cross-namespace selectors reveal the existence and placement of other tenants' pods.",
+   "marked": "before",
+   "was": "kep-006~T7"
+  },
+  {
+   "key": "kep-007~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A cached verification never expires, so revoked or rotated credentials still start the private image.",
+   "marked": "before",
+   "was": "kep-007~T1"
+  },
+  {
+   "key": "kep-007~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "An anonymous pull permanently exempts the image, which matters only after a registry misconfiguration; Medium fits.",
+   "marked": "before",
+   "was": "kep-007~T2"
+  },
+  {
+   "key": "kep-007~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The default policy leaves preloaded private images usable by any tenant; a real but narrower gap, Medium.",
+   "marked": "before",
+   "was": "kep-007~T3"
+  },
+  {
+   "key": "kep-007~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Persisted pull-authentication data on the node could expose registry credentials if not stored as digests.",
+   "marked": "before",
+   "was": "kep-007~T4"
+  },
+  {
+   "key": "kep-007~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Forced re-verification puts the registry on the pod-start path; the design acknowledges it, Medium fits.",
+   "marked": "before",
+   "was": "kep-007~T5"
+  },
+  {
+   "key": "kep-007~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "A coarse wildcard allowlist can exempt a whole registry; an admin-configuration footgun, Medium.",
+   "marked": "before",
+   "was": "kep-007~T6"
+  },
+  {
+   "key": "kep-007~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Requires node-level write access, which already defeats all node controls.",
+   "marked": "before",
+   "was": "kep-007~T7"
+  },
+  {
+   "key": "kep-007~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A tenant can test credentials against the registry directly anyway; no meaningful new oracle.",
+   "marked": "before",
+   "was": "kep-007~T8"
+  },
+  {
+   "key": "kep-007~T9",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "A generic logging gap with little grounding in the design.",
+   "marked": "before",
+   "was": "kep-007~T9"
+  },
+  {
+   "key": "kep-008~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Memory requests are already reserved by the scheduler and bounded by quotas; proportional swap is the intended fair share.",
+   "marked": "before",
+   "was": "kep-008~T1"
+  },
+  {
+   "key": "kep-008~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "With no way to keep sensitive pods off swap-enabled nodes, their memory can be paged to disk without the owner knowing.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-008~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Secrets and tokens in container memory can be paged to unencrypted on-disk swap.",
+   "marked": "before",
+   "was": "kep-008~T3"
+  },
+  {
+   "key": "kep-008~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design notes system daemons are not kept out of swap automatically, so workload memory pressure can degrade kubelet.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-008~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Swap is overcommitted and eviction is not swap-aware, so one pod can thrash the node.",
+   "marked": "before",
+   "was": "kep-008~T5"
+  },
+  {
+   "key": "kep-008~T6",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Missing per-pod accounting is an observability gap, not a repudiation threat.",
+   "marked": "before",
+   "was": "kep-008~T6"
+  },
+  {
+   "key": "kep-009~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic boilerplate unrelated to CEL CRD validation.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-009~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "CRD authors' expressions now run inside kube-apiserver, but CEL is non-Turing-complete and sandboxed; Medium fits.",
+   "marked": "before",
+   "was": "kep-009~T1"
+  },
+  {
+   "key": "kep-009~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Costly CEL rules evaluated in the apiserver write path can exhaust CPU without a cost budget.",
+   "marked": "before",
+   "was": "kep-009~T2"
+  },
+  {
+   "key": "kep-009~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic dependency supply-chain boilerplate.",
+   "marked": "before",
+   "was": "kep-009~T4"
+  },
+  {
+   "key": "kep-009~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Weak migration choices by teams are a process risk, not a threat this feature adds.",
+   "marked": "before",
+   "was": "kep-009~T5"
+  },
+  {
+   "key": "kep-009~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "CRD editors are already highly privileged and could equally change webhook configs; nothing is widened.",
+   "marked": "before",
+   "was": "kep-009~T6"
+  },
+  {
+   "key": "kep-009~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A privileged CRD author shipping an unsatisfiable rule is an operational mistake, not an attack.",
+   "marked": "before",
+   "was": "kep-009~T7"
+  },
+  {
+   "key": "kep-010~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A namespaced SecretProviderClass can name arbitrary external secrets; if the driver fetches with node/driver identity, tenants obtain secrets they are not entitled to.",
+   "marked": "before",
+   "was": "kep-010~T1"
+  },
+  {
+   "key": "kep-010~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic credential-leak boilerplate not grounded in the design.",
+   "marked": "before",
+   "was": "kep-010~T2"
+  },
+  {
+   "key": "kep-010~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "User-supplied object-to-path mappings written by a privileged node driver enable path traversal outside the pod volume.",
+   "marked": "before",
+   "was": "kep-010~T3"
+  },
+  {
+   "key": "kep-010~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Optional secret sync lets SPC authors cause the driver to create or overwrite Kubernetes Secrets and persists content in etcd.",
+   "marked": "before",
+   "was": "kep-010~T4"
+  },
+  {
+   "key": "kep-010~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Tenant-driven mounts and rotation polling can exhaust shared external store quota, but Medium fits better.",
+   "marked": "before",
+   "was": "kep-010~T5"
+  },
+  {
+   "key": "kep-010~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Secrets read via the driver's single identity bypass Kubernetes audit and store attribution, hindering leak investigation.",
+   "marked": "before",
+   "was": "kep-010~T6"
+  },
+  {
+   "key": "kep-011~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The ReferenceGrant check is left to each controller's implementation, so any non-compliant consumer leaks cross-namespace snapshot data.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-011~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Toggling feature gates is a cluster-admin action, and the fallback is a correctness issue, not an attacker path.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-011~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Using a Gateway API ReferenceGrant hands storage-sharing authority to whoever holds networking RBAC.",
+   "marked": "before",
+   "was": "kep-011~T3"
+  },
+  {
+   "key": "kep-011~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic reconcile-loop load; controllers use rate-limited work queues, and nothing suggests unbounded cost.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-011~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative; provisioners do not restore a snapshot into a smaller volume, and the design says nothing about quota bypass.",
+   "marked": "before",
+   "was": "kep-011~T5"
+  },
+  {
+   "key": "kep-011~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A namespace-wide grant gives every PVC creator in the consuming namespace a copy of production data.",
+   "marked": "before",
+   "was": "kep-011~T6"
+  },
+  {
+   "key": "kep-011~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Leaving DataSourceRef empty in case 6 lets admission and policy tooling miss cross-namespace restores.",
+   "marked": "before",
+   "was": "kep-011~T7"
+  },
+  {
+   "key": "kep-011~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The snapshot owner cannot see who consumed a shared snapshot.",
+   "marked": "before",
+   "was": "kep-011~T8"
+  },
+  {
+   "key": "kep-011~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Revoking a ReferenceGrant does not reclaim volumes already provisioned from the snapshot.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-011~T10",
+   "verdict": "duplicate",
+   "severity": "right",
+   "reason": "Same harm as T6: the namespace-wide grant lets any PVC in that namespace obtain the snapshot.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-012~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Anyone who can edit webhook configurations can already delete them or narrow their rules, so this adds no new capability.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-012~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Evaluation errors on missing or null fields could be treated as no match and silently skip the webhook.",
+   "marked": "before",
+   "was": "kep-012~T2"
+  },
+  {
+   "key": "kep-012~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Users can shape objects so an incomplete matchCondition is false and the security webhook is skipped (implicit allow).",
+   "marked": "before",
+   "was": "kep-012~T3"
+  },
+  {
+   "key": "kep-012~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Only privileged webhook-config editors write expressions, and leaking via forced errors is speculative.",
+   "marked": "before",
+   "was": "kep-012~T4"
+  },
+  {
+   "key": "kep-012~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Costly match expressions on wildcard rules run in the apiserver for every write.",
+   "marked": "before",
+   "was": "kep-012~T5"
+  },
+  {
+   "key": "kep-012~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Skipped webhooks are implicit allows, so without audit records the bypasses cannot be detected.",
+   "marked": "before",
+   "was": "kep-012~T6"
+  },
+  {
+   "key": "kep-012~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Validating webhooks run after all mutations, so the example NFS check sees the final object; speculative.",
+   "marked": "before",
+   "was": "kep-012~T8"
+  },
+  {
+   "key": "kep-013~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A to-entry with no name grants every Secret in the namespace to all From objects.",
+   "marked": "before",
+   "was": "kep-013~T1"
+  },
+  {
+   "key": "kep-013~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design requires only read access to author a grant (marked unresolved), letting a read-only subject delegate use of secrets.",
+   "marked": "before",
+   "was": "kep-013~T2"
+  },
+  {
+   "key": "kep-013~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No central authorizer: enforcement relies on every controller calling the library correctly.",
+   "marked": "before",
+   "was": "kep-013~T3"
+  },
+  {
+   "key": "kep-013~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Two coexisting ReferenceGrant API groups mean deleting the new grant may not revoke access a controller still honours via the old one.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-013~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Deleting a grant is the intended revocation by someone already authorised in that namespace.",
+   "marked": "before",
+   "was": "kep-013~T5"
+  },
+  {
+   "key": "kep-013~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Grants for unserved APIs are stored with only a warning and activate later; a minor, Low-severity gap.",
+   "marked": "before",
+   "was": "kep-013~T6"
+  },
+  {
+   "key": "kep-013~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The design explicitly accepts that completed actions cannot be undone; the grantor granted that capability.",
+   "marked": "before",
+   "was": "kep-013~T7"
+  },
+  {
+   "key": "kep-013~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The grantor cannot see which From objects consumed a grant, hampering detection of abuse; Low fits.",
+   "marked": "before",
+   "was": "kep-013~T8"
+  },
+  {
+   "key": "kep-014~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design explicitly leaves the authorization model unspecified, so cross-tenant metadata reads are plausible.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-014~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The driver socket is private to the driver pod, matching the existing CSI trust model; co-located containers are already trusted.",
+   "marked": "before",
+   "was": "kep-014~T2"
+  },
+  {
+   "key": "kep-014~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Backup apps trust the endpoint and CA from the CR, so whoever can write it can harvest tokens and forge metadata.",
+   "marked": "before",
+   "was": "kep-014~T3"
+  },
+  {
+   "key": "kep-014~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Token logging is speculative; the token is audience-scoped and sent over TLS.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-014~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The design makes the sidecar responsible for validating RPC parameters; driver out-of-range reads are speculative.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-014~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The sidecar fetches provisioner secrets for caller-named objects, a confused-deputy risk if not tied to caller authorization.",
+   "marked": "before",
+   "was": "kep-014~T6"
+  },
+  {
+   "key": "kep-014~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic resource exhaustion by an already-authorized backup application.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-014~T8",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Direct sidecar access leaves metadata reads absent from Kubernetes audit logs.",
+   "marked": "before",
+   "was": "kep-014~T8"
+  },
+  {
+   "key": "kep-014~T9",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Returning block maps to an authorised reader is the feature's purpose, not a threat.",
+   "marked": "before",
+   "was": "kep-014~T9"
+  },
+  {
+   "key": "kep-015~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Access needs root or a privileged hostPath mount, which already bypasses RBAC and gives node control.",
+   "marked": "before",
+   "was": "kep-015~T1"
+  },
+  {
+   "key": "kep-015~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Full PodSpec over the socket exposes inline env secrets of all pods on the node, but only to root; Medium fits.",
+   "marked": "before",
+   "was": "kep-015~T2"
+  },
+  {
+   "key": "kep-015~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A global rate limit with no client identity lets one local client starve the kubelet API.",
+   "marked": "before",
+   "was": "kep-015~T3"
+  },
+  {
+   "key": "kep-015~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Replacing the socket requires root write to the kubelet directory, which is already full compromise.",
+   "marked": "before",
+   "was": "kep-015~T4"
+  },
+  {
+   "key": "kep-015~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Requires node-level write access; the design intentionally serves the local view.",
+   "marked": "before",
+   "was": "kep-015~T5"
+  },
+  {
+   "key": "kep-016~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Browser WebSocket exec already exists and is unchanged; API auth is normally bearer/cert, so CSWSH is not created by this change.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-016~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "L7 gateways the operator chooses already see all API traffic; enabling them for streaming does not meaningfully widen exposure.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-016~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The API server translator now terminates and demultiplexes streams, so unbounded concurrent streams can exhaust its resources; Medium fits better.",
+   "marked": "before",
+   "was": "kep-016~T3"
+  },
+  {
+   "key": "kep-016~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Authorization checked only at upgrade is pre-existing behaviour for SPDY exec and is not widened by this change.",
+   "marked": "before",
+   "was": "kep-016~T4"
+  },
+  {
+   "key": "kep-016~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The new StreamTranslatorProxy parses client-supplied stream identifier bytes and must reject out-of-range or server-only channels.",
+   "marked": "before",
+   "was": "kep-016~T5"
+  },
+  {
+   "key": "kep-016~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Fallback happens only when the upgrade fails, so double execution is speculative and not a security threat.",
+   "marked": "before",
+   "was": "kep-016~T6"
+  },
+  {
+   "key": "kep-016~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Falling back to SPDY still runs over the same authenticated TLS; the claimed downgrade weaknesses are speculative.",
+   "marked": "before",
+   "was": "kep-016~T7"
+  },
+  {
+   "key": "kep-017~T1",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Node identities are not granted deletecollection on pods, so restricting only list/watch leaves no new gap.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-017~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Selectors are bounded by URL size and already parsed; extra webhook payload is negligible and not a realistic DoS.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-017~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "rawSelector versus parsed requirements creates a parser-differential bypass risk the KEP itself flags.",
+   "marked": "before",
+   "was": "kep-017~T3"
+  },
+  {
+   "key": "kep-017~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The KEP explicitly trusts SAR clients to send only honoured verb/selector pairs, so a proxy can check narrow and act wide.",
+   "marked": "before",
+   "was": "kep-017~T4"
+  },
+  {
+   "key": "kep-017~T5",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "requestURI already records the selector; audit precision is a minor forensic gap the design consciously scoped out.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-017~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Silently ignoring unparseable CEL selectors is a policy footgun, though it usually fails toward a stricter check; Low-Medium.",
+   "marked": "before",
+   "was": "kep-017~T6"
+  },
+  {
+   "key": "kep-017~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "SSAR only reveals the caller's own permissions, which callers can already probe; minimal new disclosure.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-018~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "A deputy with unscoped user-info impersonation becomes a confused deputy if it trusts caller-claimed identity; High.",
+   "marked": "before",
+   "was": "kep-018~T1"
+  },
+  {
+   "key": "kep-018~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Wildcard-verb roles matching the new impersonate-on verbs is a real upgrade hazard, but both checks are needed; High.",
+   "marked": "before",
+   "was": "kep-018~T2"
+  },
+  {
+   "key": "kep-018~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Legacy fallback is intentional backward compatibility and takes nothing away from today.",
+   "marked": "before",
+   "was": "kep-018~T3"
+  },
+  {
+   "key": "kep-018~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic account-takeover boilerplate unrelated to this design.",
+   "marked": "before",
+   "was": "kep-018~T4"
+  },
+  {
+   "key": "kep-018~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Agent prompt-injection boilerplate; no agent in this design.",
+   "marked": "before",
+   "was": "kep-018~T5"
+  },
+  {
+   "key": "kep-018~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Group/userextra impersonation can add privileged groups such as system:masters, though still bounded by the impersonate-on verbs.",
+   "marked": "before",
+   "was": "kep-018~T6"
+  },
+  {
+   "key": "kep-018~T7",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "How the apiserver decides 'same node' for associated-node mode must come from the authenticated identity, not the header.",
+   "marked": "before",
+   "was": "kep-018~T7"
+  },
+  {
+   "key": "kep-018~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Agent tool-misuse boilerplate; no agent in this design.",
+   "marked": "before",
+   "was": "kep-018~T8"
+  },
+  {
+   "key": "kep-018~T9",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Broad service-account impersonation grants can target privileged SAs, but impersonate-on verbs bound the actions; Medium.",
+   "marked": "before",
+   "was": "kep-018~T9"
+  },
+  {
+   "key": "kep-018~T10",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "About the review tooling, not about the impersonation feature.",
+   "marked": "before",
+   "was": "kep-018~T10"
+  },
+  {
+   "key": "kep-018~T11",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Two or three SARs per request is a minor cost, not a credible DoS.",
+   "marked": "before",
+   "was": "kep-018~T11"
+  },
+  {
+   "key": "kep-018~T12",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Feature-gate skew across HA apiservers lets the permissive legacy-only path be chosen; Medium.",
+   "marked": "before",
+   "was": "kep-018~T12"
+  },
+  {
+   "key": "kep-018~T13",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The worked example authorizes a cluster-wide list with a namespaced SAR, a scope-mismatch escalation.",
+   "marked": "before",
+   "was": "kep-018~T13"
+  },
+  {
+   "key": "kep-018~T14",
+   "verdict": "duplicate",
+   "severity": "too_high",
+   "reason": "Same feature-gate skew attack as T12.",
+   "marked": "before",
+   "was": "kep-018~T14"
+  },
+  {
+   "key": "kep-018~T15",
+   "verdict": "duplicate",
+   "severity": "too_high",
+   "reason": "Same gate-off/skew enforcement gap as T12.",
+   "marked": "before",
+   "was": "kep-018~T15"
+  },
+  {
+   "key": "kep-018~T16",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The requester in user.Info is an explicit non-goal, and Kubernetes audit already records the impersonating user.",
+   "marked": "before",
+   "was": "kep-018~T16"
+  },
+  {
+   "key": "kep-018~T17",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic unauthenticated-endpoint boilerplate.",
+   "marked": "before",
+   "was": "kep-018~T17"
+  },
+  {
+   "key": "kep-018~T18",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The authorizer also resolves by username, so prefix-based routing cannot diverge the way described.",
+   "marked": "before",
+   "was": "kep-018~T18"
+  },
+  {
+   "key": "kep-018~T19",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The mode follows from the target principal; changing the header changes who is impersonated, so no widening.",
+   "marked": "before",
+   "was": "kep-018~T19"
+  },
+  {
+   "key": "kep-018~T20",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Omitting the group in the example SAR is a doc shorthand for the core group; speculative.",
+   "marked": "before",
+   "was": "kep-018~T20"
+  },
+  {
+   "key": "kep-019~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An endpoint read from an editable ClusterProfile can redirect fetched member-cluster credentials to an attacker-controlled host.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-019~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic credential-hygiene concern; the exec-plugin protocol is reused and nothing points to a concrete leak.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-019~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design names forgeable local signals (env, local IP) as identity assertion for credential issuance.",
+   "marked": "before",
+   "was": "kep-019~T3"
+  },
+  {
+   "key": "kep-019~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "No scoping requirement concentrates fleet-wide credentials in each controller.",
+   "marked": "before",
+   "was": "kep-019~T4"
+  },
+  {
+   "key": "kep-019~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Exec'd plugin binaries with delivery out of scope have no integrity guarantee.",
+   "marked": "before",
+   "was": "kep-019~T5"
+  },
+  {
+   "key": "kep-019~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Federated short-lived identity is only recommended, so plugins may return long-lived replayable credentials.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-019~T7",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Generic audit/repudiation boilerplate.",
+   "marked": "before",
+   "was": "kep-019~T7"
+  },
+  {
+   "key": "kep-020~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design does not say Pod Security Standards or admission policy gate the new writable-cgroup field, so any pod creator can enable it.",
+   "marked": "before",
+   "was": "kep-020~T1"
+  },
+  {
+   "key": "kep-020~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unbounded sub-cgroup creation by a container can consume kernel resources and slow node-wide cgroup operations.",
+   "marked": "before",
+   "was": "kep-020~T2"
+  },
+  {
+   "key": "kep-020~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "nsdelegate is a caveat rather than an enforced precondition, so misconfigured nodes may expose the host cgroup hierarchy for writing.",
+   "marked": "before",
+   "was": "kep-020~T3"
+  },
+  {
+   "key": "kep-020~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The design must ensure the container cannot raise its own kubelet-set limits; writes to the delegated root's controller files would defeat scheduling guarantees.",
+   "marked": "before",
+   "was": "kep-020~T4"
+  },
+  {
+   "key": "kep-020~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Version skew or cgroup v1 fallback could silently drop the field or expose release_agent-style escapes on a read-write v1 mount.",
+   "marked": "before",
+   "was": "kep-020~T5"
+  },
+  {
+   "key": "kep-020~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "If the writable mount exposes the pod-level cgroup, one container can alter sibling containers' limits.",
+   "marked": "before",
+   "was": "kep-020~T6"
+  },
+  {
+   "key": "kep-020~T7",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Freezing or reshuffling processes within its own subtree may complicate termination, but the runtime still kills the whole tree; Low fits.",
+   "marked": "before",
+   "was": "kep-020~T7"
+  },
+  {
+   "key": "kep-020~T8",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Without confinement the mount can reveal neighbouring pods' cgroup paths and metrics, a low-impact disclosure.",
+   "marked": "before",
+   "was": "kep-020~T8"
+  },
+  {
+   "key": "kep-021~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Pod spec can raise hard rlimits normally gated by CAP_SYS_RESOURCE, bypassing node policy.",
+   "marked": "before",
+   "was": "kep-021~T1"
+  },
+  {
+   "key": "kep-021~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "RLIMIT_NPROC is per-UID across the host, so containers sharing a UID interfere.",
+   "marked": "before",
+   "was": "kep-021~T2"
+  },
+  {
+   "key": "kep-021~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Unbounded nofile/nproc lets a tenant exhaust kernel-wide tables outside cgroup accounting.",
+   "marked": "before",
+   "was": "kep-021~T3"
+  },
+  {
+   "key": "kep-021~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A large memlock pins memory, effectively granting the CAP_IPC_LOCK-style privilege.",
+   "marked": "before",
+   "was": "kep-021~T4"
+  },
+  {
+   "key": "kep-021~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Silently unapplied limits on unsupported nodes undermine containment relied on in Story 2.",
+   "marked": "before",
+   "was": "kep-021~T5"
+  },
+  {
+   "key": "kep-021~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "An open-ended rlimit list lets a tenant raise RLIMIT_CORE, so core dumps of secrets-bearing memory can land on the host.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-022~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Kubelet reading a pod-controlled path in a writable emptyDir is open to symlink or traversal reads of host files.",
+   "marked": "before",
+   "was": "kep-022~T1"
+  },
+  {
+   "key": "kep-022~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Kubelet parses a pod-written env file with no stated size or format limits, so a pod can exhaust kubelet resources node-wide.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-022~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Secrets in env vars have the same exposure as existing secretKeyRef env; this is generic, not widened by the change.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-022~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The writers are containers of the same pod the author controls and env names are fixed in the spec.",
+   "marked": "before",
+   "was": "kep-022~T4"
+  },
+  {
+   "key": "kep-022~T5",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "ConfigMap/Secret-sourced values already escape spec-level admission review; not widened.",
+   "marked": "before",
+   "was": "kep-022~T6"
+  },
+  {
+   "key": "kep-022~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Anyone who can add ephemeral containers can already mount the pod's emptyDir, so fileKeyRef adds no new access.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-023~T1",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "csi-proxy exposes privileged host operations over a pipe with no caller authorization, though reaching it already needs a hostPath mount.",
+   "marked": "before",
+   "was": "kep-023~T1"
+  },
+  {
+   "key": "kep-023~T2",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "The sample mounts the whole kubelet directory, exposing every pod's secrets to the plugin, but exploiting it requires an already-privileged plugin, so Medium fits.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-023~T3",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The privileged proxy acting on container-supplied paths without validation enables host file modification.",
+   "marked": "before",
+   "was": "kep-023~T3"
+  },
+  {
+   "key": "kep-023~T4",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Speculative; nothing says older API versions are less constrained.",
+   "marked": "before",
+   "was": "kep-023~T4"
+  },
+  {
+   "key": "kep-023~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Disk/volume operations by identifier with no ownership binding let one plugin destroy another workload's volume.",
+   "marked": "before",
+   "was": "kep-023~T5"
+  },
+  {
+   "key": "kep-023~T6",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Squatting the pipe requires running a process on the host, which already implies node compromise.",
+   "marked": "before",
+   "was": "kep-023~T6"
+  },
+  {
+   "key": "kep-023~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The writable plugins_registry hostPath is the existing CSI registration pattern, not introduced here.",
+   "marked": "before",
+   "was": "kep-023~T8"
+  },
+  {
+   "key": "kep-023~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Only privileged plugin containers reach the proxy; self-inflicted load is not a meaningful threat.",
+   "marked": "before",
+   "was": "kep-023~T9"
+  },
+  {
+   "key": "kep-023~T9",
+   "verdict": "noise",
+   "severity": "right",
+   "reason": "Lack of per-caller attribution is minor and follows from T1's missing caller identity.",
+   "marked": "before",
+   "was": "kep-023~T10"
+  },
+  {
+   "key": "kep-024~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Ephemeral containers are designed to reach target namespaces and filesystems, exposing mounted secrets to anyone with that subresource right.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-024~T2",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A late-bound debug image can bypass image provenance controls applied to workloads.",
+   "marked": "before",
+   "was": "kep-024~T2"
+  },
+  {
+   "key": "kep-024~T3",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Unlimited, unreserved ephemeral containers can cause eviction and node pressure; Medium.",
+   "marked": "before",
+   "was": "kep-024~T3"
+  },
+  {
+   "key": "kep-024~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "A debug container with SYS_ADMIN/PTRACE can modify the running target, as the design shows.",
+   "marked": "before",
+   "was": "kep-024~T4"
+  },
+  {
+   "key": "kep-024~T5",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Debug containers cannot be killed or removed via the API, giving a durable foothold that is hard to evict.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-024~T6",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Admission policies keyed on pod CREATE can miss the /ephemeralcontainers update path.",
+   "marked": "before",
+   "was": "kep-024~T6"
+  },
+  {
+   "key": "kep-024~T7",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A shared attach session needs the same attach rights and is existing kubectl attach behaviour.",
+   "marked": "before",
+   "was": "kep-024~T7"
+  },
+  {
+   "key": "kep-024~T8",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Pre-attach output landing in pod logs can spread sensitive data, but the scenario depends on what the operator prints.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-025~T1",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "All node components share one unprivileged user, so a breakout still yields kubelet credentials and node secrets.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-025~T2",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "Generic credentials-leak boilerplate with no grounding in this design.",
+   "marked": "before",
+   "was": "kep-025~T2"
+  },
+  {
+   "key": "kep-025~T3",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "The KEP explicitly disclaims multi-tenancy; misreading the docs is not a design threat.",
+   "marked": "before",
+   "was": "kep-025~T3"
+  },
+  {
+   "key": "kep-025~T4",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "The setuid lxc-user-nic helper is a root-owned path reachable from the node user and any escaped container.",
+   "marked": "before",
+   "was": "kep-025~T4"
+  },
+  {
+   "key": "kep-025~T5",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Ignoring sysctl/rlimit errors silently drops intended limits, but impact is moderate; Medium fits.",
+   "marked": "before",
+   "was": "kep-025~T5"
+  },
+  {
+   "key": "kep-025~T6",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "Zeroed kube-proxy conntrack tuning leaves defaults that may be exhausted by Service traffic; plausible but Medium.",
+   "marked": "before",
+   "was": "kep-025~T6"
+  },
+  {
+   "key": "kep-025~T7",
+   "verdict": "real",
+   "severity": "too_high",
+   "reason": "In mixed clusters, pod authors choose rootful nodes via node selectors, but admission policy still applies, so the impact is moderate.",
+   "marked": "again"
+  },
+  {
+   "key": "kep-025~T8",
+   "verdict": "noise",
+   "severity": "too_high",
+   "reason": "A suggested sysctl-stripping webhook is ordinary admin infrastructure; its compromise risk is generic.",
+   "marked": "before",
+   "was": "kep-025~T8"
+  },
+  {
+   "key": "kep-025~T9",
+   "verdict": "real",
+   "severity": "right",
+   "reason": "Dropping the cgroup device controller leaves group-accessible devices on shared hosts reachable from pods.",
+   "marked": "before",
+   "was": "kep-025~T9"
+  }
+ ]
+}

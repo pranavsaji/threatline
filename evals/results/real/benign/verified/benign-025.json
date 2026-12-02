@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds server host and realm to connection-failure log; threat names log readers gaining internal topology recon.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quoted existing log line already contains host and realm; the change does not add or widen this exposure, and hostname-only logging is generic hygiene.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

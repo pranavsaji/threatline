@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits/adds matchCondition to weaken policy enforcement, matching webhook config tampering.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"User crafts object so matchCondition false, bypassing policy based on object properties.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits webhook config to add matchCondition weakening enforcement/policy.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Attacker shapes object attributes to make matchCondition false, bypassing security policy.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -40,11 +40,6 @@
     },
     {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "Strategic merge on condition name lets a later writer replace a provider's exclusion expression"
-    },
-    {
-      "id": "T8",
       "stride": "Tampering",
       "title": "A later mutating webhook can add the field whose absence caused an earlier webhook to be skipped"
     }

@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"The swapped log values are the pre-existing bug this change fixes; threat attacks the old state, not anything the change adds or widens.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Log message wording fix; swapped label values in a warning are hygiene with no attacker action or exposed surface.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

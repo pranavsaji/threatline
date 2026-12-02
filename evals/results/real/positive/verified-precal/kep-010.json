@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design introduces namespaced SecretProviderClass naming external store objects; concrete cross-tenant secret access attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design maps secrets to file paths written by privileged driver; path traversal attack is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design quotes optional Kubernetes Secret sync; overwriting namespace Secrets is a distinct concrete attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design quotes DaemonSet fetching from external APIs and rotation watches; quota exhaustion attack is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design delivers secrets via filesystem bypassing Secret API; missing attribution of named secret reads is specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

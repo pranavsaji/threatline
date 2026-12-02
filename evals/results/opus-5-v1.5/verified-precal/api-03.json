@@ -1,0 +1,10 @@
+{
+  "caseId": "api-03",
+  "promptVersion": "v1.4.0",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Public unauthenticated payment webhook accepting any JSON; concrete forged-paid attack yielding free goods.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same forged/unverified body on same webhook marking orders paid; repeat of T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack: unvalidated status values/illegal transitions reship refunded orders; design says any JSON accepted.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct replay attack on webhook; no idempotency, duplicate fulfilment and reconciliation corruption.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names public endpoint reachable from internet; flooding delays genuine payment callbacks.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Specific: no record of event source for paid status changes on named webhook; disputes untraceable.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct disclosure attack: enumerating order ids via differing responses on public endpoint.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

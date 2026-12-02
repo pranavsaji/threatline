@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about Javadoc wording for closure type checking; no public endpoint or network surface in design.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about Javadoc wording for closure type-checking; design contains no public or unauthenticated endpoint. Keyword rule misfire.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

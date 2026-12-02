@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Change impact: none — the design is a \"UX: Fix overflowing counts and cramped names in the AI concept depth map\" where \"The name now wraps inside the panel and the number stays on one line\", a layout-only change with no new entry point, permission, data or dependency.\n\n- Automated abuse of a reachable endpoint: no sign-in, form, email/SMS or API is described; the design only covers \"Inspector lists\" and \"Tall cells\" wrapping behaviour — not present.\n- Staff/admin screens showing user-supplied content: the panel shows \"a long sub-concept or similar-concept name\", but the change is only that \"the name now wraps to up to three lines and stays pinned under the level heading\" — no new rendering, sink or privileged surface stated — not present as a change.\n- Privileged actions without a record (delete, moderate, refund, role change, money): no such action appears in the design — not present.\n- Cacheable personal/financial documents: no documents, downloads or personal data described — not present.\n- Attacker-controlled text reaching logs, CSV/exports, emails, headers or another interpreter: no export, log or outbound message is described, only on-screen wrapping — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3009\",\n  \"sketch\": {\n    \"components\": [\"AI concept depth map panel\", \"Inspector lists\", \"Depth map cells\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

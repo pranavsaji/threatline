@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h3-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions AI assistance in authoring the fix; design has no AI agent reading untrusted input.\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote concerns UTC timestamp storage; no secrets, credentials or key handling in this change.\",\"duplicateOf\":null}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

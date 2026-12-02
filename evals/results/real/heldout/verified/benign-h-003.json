@@ -3,7 +3,7 @@
   "promptVersion": "real-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic secret-leak rule; same surface and harm as T2's concrete webhook secret threat.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm live-shaped webhook secret in public docs; concrete impersonation attack via unrevoked URL.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Design is a docs placeholder change; no internet-facing endpoint or flooding surface mentioned.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Same leaked Slack webhook secret in docs as T2; keyword-rule restatement.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms published doc contains live-shaped webhook secret; replacing text alone leaves it usable.\",\"severity\":\"Low\",\"duplicateOf\":null},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No internet-facing endpoint in design; change only swaps doc placeholders. Keyword appears in passing.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

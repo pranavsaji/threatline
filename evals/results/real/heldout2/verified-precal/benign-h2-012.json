@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-012",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states 405 returned where 404 required; enumeration of resource paths is a concrete attack on this behaviour.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About test harness exclusions/build process, not what the feature does.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

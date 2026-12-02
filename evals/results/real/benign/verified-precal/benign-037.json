@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-037",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only adjusts wording and layout of settings pages; does not create or alter authentication surface.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

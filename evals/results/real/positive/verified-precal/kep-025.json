@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states hostPath works unrestricted; concrete escape-to-node-credentials attack on this feature.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same breakout-to-node-control attack and harm as T1, reframed as operator misreading.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design installs SETUID lxc-user-nic; distinct path back to real host root.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly ignores sysctl/rlimit errors; concrete unenforced-limits abuse.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design zeroes conntrack sizing/timeouts; distinct internet-reachable Service exhaustion attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design relies on node selectors for privileged-pod placement; requester-controlled bypass to rootful host root.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design recommends mutating webhook stripping sysctls; distinct tampering with pod security fields.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design drops device controller on shared HPC hosts; concrete cross-tenant device access.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

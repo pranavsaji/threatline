@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm endless refresh loop triggered via page parameters; concrete resource-exhaustion attack on this feature.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show server-side WARN log only, not disclosure to attacker; no response exposure in design.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names the WARN logging per loop iteration; log flooding/evidence loss is specific to this behaviour.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns maintainer reproduction/build process, not what the feature does.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
