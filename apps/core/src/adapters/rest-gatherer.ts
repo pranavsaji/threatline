@@ -1,4 +1,4 @@
-import { contextHash, DEFAULT_INCIDENT_POLICY, isIncident, normalizeFacts, type ClockPort, type ContextGatherer, type GatherOptions, type IssueRepo, type RawFact, type ReviewRepo } from '@threatline/core';
+import { contextHash, DEFAULT_INCIDENT_POLICY, isIncident, normalizeFacts, truncatedChars, type ClockPort, type ContextGatherer, type GatherOptions, type IssueRepo, type RawFact, type ReviewRepo } from '@threatline/core';
 import { sha256Hex } from '@threatline/crypto';
 import { ok, type ContextBundle, type ContextFact, type IncidentPolicy, type Result } from '@threatline/shared';
 import type { ConfluenceClient } from './confluence.js';
@@ -277,6 +277,8 @@ export function restGatherer(d: RestGathererDeps): ContextGatherer {
         }
       } else reasons.push('reviews_unavailable');
 
+      // A source longer than the parts a review reads is cut; the review says so instead of silently missing the end.
+      for (const f of facts) if (truncatedChars(f) > 0) reasons.push(`source_truncated:${f.sourceAri}`);
       const normalized: ContextFact[] = [];
       const seen = new Set<string>();
       for (const f of facts.flatMap(normalizeFacts)) {

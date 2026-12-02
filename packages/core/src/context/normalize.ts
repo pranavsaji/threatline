@@ -68,11 +68,19 @@ export function htmlToText(html: string): string {
 
 export const factIdOf = (sourceAri: string, version: string): string => `fact_${sha256Hex(`${sourceAri}@${version}`).slice(0, 16)}`;
 
-/** Most parts one source is split into: 12,000 characters of a long design page, beyond which the rest is dropped. */
-export const MAX_PARTS = 6;
+/**
+ * Most parts one source is split into: 30,000 characters of a long design page. Real design pages (Kubernetes KEPs,
+ * RFC-style specs) run 10,000-25,000 characters; at 12,000 the threat sections of the eval's real designs were cut off.
+ * Anything beyond is dropped, and the gatherer records `source_truncated` so the review says its context was partial.
+ */
+export const MAX_PARTS = 15;
 
 /** Splits at a line break (else a sentence end, else a space) in the second half of each window, so parts read whole. */
 export function splitText(text: string, max = MAX_EXCERPT, maxParts = MAX_PARTS): string[] {
+  return split(text, max, maxParts).parts;
+}
+
+function split(text: string, max: number, maxParts: number): { parts: string[]; dropped: number } {
   const parts: string[] = [];
   let rest = text;
   while (rest.length > max && parts.length < maxParts - 1) {
@@ -82,7 +90,12 @@ export function splitText(text: string, max = MAX_EXCERPT, maxParts = MAX_PARTS)
     rest = rest.slice(cut).trimStart();
   }
   parts.push(rest.slice(0, max));
-  return parts.filter((p, n) => n === 0 || p.length > 0);
+  return { parts: parts.filter((p, n) => n === 0 || p.length > 0), dropped: Math.max(0, rest.length - max) };
+}
+
+/** Characters of a source beyond its last part (0 for nearly every source): what `normalizeFacts` leaves out. */
+export function truncatedChars(raw: Pick<RawFact, 'text'>): number {
+  return split(redactSecrets(htmlToText(raw.text).replace(INVISIBLE_CHARS, '').replace(SOFT_HYPHEN, '')), MAX_EXCERPT, MAX_PARTS).dropped;
 }
 
 /**

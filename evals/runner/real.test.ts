@@ -1,0 +1,160 @@
+import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { ok } from '@threatline/shared';
+import type { LlmPort } from '@threatline/core';
+import { CLEAN_CASES } from '../fixtures/cases.js';
+import { loadRealCases, realReportMarkdown, runRealCase, runRealEval, summarizeReal, type RealCase, type RealReport } from './real.js';
+
+const dirs: string[] = [];
+const tmp = () => {
+  const d = mkdtempSync(join(tmpdir(), 'real-eval-'));
+  dirs.push(d);
+  return d;
+};
+afterEach(() => {
+  for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+});
+
+const web04 = CLEAN_CASES.find((c) => c.id === 'web-04')!;
+// Same digits as web-04, so the recorded replies (issue key EVAL-04) replay unchanged under a real-world id.
+const real: RealCase = {
+  id: 'cve-04',
+  source_url: 'https://example.test/advisory',
+  license: 'test',
+  domain: 'web',
+  summary: web04.summary,
+  input: web04.design,
+  expected: [{ quote: 'Anyone could download any invoice by changing its number.', title: 'Invoices readable by other customers', stride: 'InformationDisclosure', severity: 'High' }],
+};
+
+/** A copy of web-04's recorded Engine replies (runs, gap check, verifier) laid out as a real-world set. */
+function recordedRoot(): string {
+  const root = tmp();
+  for (const stage of ['recorded', 'gaps', 'verified']) {
+    mkdirSync(join(root, 'positive', stage), { recursive: true });
+    cpSync(`evals/results/opus-5-v1.5/${stage}/web-04.json`, join(root, 'positive', stage, 'cve-04.json'));
+  }
+  return root;
+}
+
+const judgeSaying = (text: string): { llm: () => LlmPort; calls: () => number } => {
+  let n = 0;
+  return {
+    llm: () => ({
+      async complete() {
+        n++;
+        return ok({ text, modelId: 'judge', tokensIn: 1, tokensOut: 1 });
+      },
+    }),
+    calls: () => n,
+  };
+};
+
+describe('loadRealCases', () => {
+  const write = (set: string, cases: unknown) => {
+    const root = tmp();
+    writeFileSync(join(root, `${set}.json`), JSON.stringify(cases));
+    return root;
+  };
+  const input = 'x'.repeat(150);
+
+  it('is empty when the set has no file yet', () => {
+    expect(loadRealCases('expert', tmp())).toEqual([]);
+  });
+  it('refuses a case without its source or licence', () => {
+    expect(() => loadRealCases('benign', write('benign', [{ id: 'benign-1', input, license: 'x', domain: 'web', summary: 's' }]))).toThrow(/source URL/);
+  });
+  it('refuses a benign case that expects threats, and a positive case that expects none', () => {
+    const e = [{ quote: 'q', title: 't', stride: 'Spoofing', severity: null }];
+    expect(() => loadRealCases('benign', write('benign', [{ id: 'b', input, source_url: 'u', license: 'l', domain: 'web', summary: 's', expected: e }]))).toThrow(/expects no threats/);
+    expect(() => loadRealCases('positive', write('positive', [{ id: 'kep-1', input, source_url: 'u', license: 'l', domain: 'web', summary: 's', expected: [] }]))).toThrow(/no expected threats/);
+  });
+  it('refuses an unknown STRIDE category or severity, and a repeated id', () => {
+    const c = (e: object) => ({ id: 'kep-1', input, source_url: 'u', license: 'l', domain: 'web', summary: 's', expected: [{ quote: 'q', title: 't', stride: 'Spoofing', severity: null, ...e }] });
+    expect(() => loadRealCases('positive', write('positive', [c({ stride: 'Phishing' })]))).toThrow(/STRIDE/);
+    expect(() => loadRealCases('positive', write('positive', [c({ severity: 'Severe' })]))).toThrow(/severity/);
+    expect(() => loadRealCases('positive', write('positive', [c({}), c({})]))).toThrow(/repeated/);
+  });
+  it('refuses an input too short to be a design', () => {
+    expect(() => loadRealCases('benign', write('benign', [{ id: 'b', input: 'short', source_url: 'u', license: 'l', domain: 'web', summary: 's' }]))).toThrow(/shorter/);
+  });
+});
+
+describe('runRealCase', () => {
+  it('replays the Engine, asks the judge once, saves the verdict and replays it next time', async () => {
+    const root = recordedRoot();
+    const judge = judgeSaying('{"matches":[{"expected":"E1","reported":"T1","reason":"same IDOR"}]}');
+    const first = await runRealCase(real, { set: 'positive', mode: 'resume', judge: judge.llm, dir: root });
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+    expect(first.value).toMatchObject({ id: 'cve-04', source: 'cve', expected: 1, found: 1, highExpected: 1, highFound: 1, misses: [] });
+    expect(first.value.blocking).toBeGreaterThan(0);
+    expect(first.value.ms).toBeUndefined();
+    expect(judge.calls()).toBe(1);
+    expect(existsSync(join(root, 'positive', 'matched', 'cve-04.json'))).toBe(true);
+    const again = await runRealCase(real, { set: 'positive', mode: 'recorded', dir: root });
+    expect(again.ok && again.value.found).toBe(1);
+    expect(judge.calls()).toBe(1);
+  });
+
+  it('records a miss with the judge reason', async () => {
+    const root = recordedRoot();
+    const r = await runRealCase(real, { set: 'positive', mode: 'resume', judge: judgeSaying('{"matches":[{"expected":"E1","reported":null,"reason":"not covered"}]}').llm, dir: root });
+    expect(r.ok && r.value).toMatchObject({ found: 0, highFound: 0, misses: [{ title: 'Invoices readable by other customers', reason: 'not covered' }] });
+  });
+
+  it('fails a case with no recording instead of scoring it as "nothing found"', async () => {
+    const r = await runRealCase(real, { set: 'positive', mode: 'recorded', dir: tmp() });
+    expect(r).toEqual({ ok: false, error: 'no review recording' });
+  });
+
+  it('fails when the judge verdict is missing in recorded mode', async () => {
+    const r = await runRealCase(real, { set: 'positive', mode: 'recorded', dir: recordedRoot() });
+    expect(r).toEqual({ ok: false, error: 'no match recording' });
+  });
+
+  it('a benign case is graded on blocking alone, with no judge call', async () => {
+    const root = tmp();
+    for (const stage of ['recorded', 'gaps', 'verified']) {
+      mkdirSync(join(root, 'benign', stage), { recursive: true });
+      cpSync(`evals/results/opus-5-v1.5/${stage}/web-04.json`, join(root, 'benign', stage, 'benign-04.json'));
+    }
+    const judge = judgeSaying('never');
+    const r = await runRealEval({ set: 'benign', mode: 'recorded', judge: judge.llm, dir: root, cases: [{ ...real, id: 'benign-04', expected: [], tricky: true }] });
+    expect(r.graded).toBe(1);
+    expect(judge.calls()).toBe(0);
+    const s = summarizeReal(r);
+    expect(s.blocked).toBe(1);
+    expect(s.trickyBlocked).toBe(1);
+  });
+});
+
+describe('report', () => {
+  const report: RealReport = {
+    set: 'positive',
+    date: '2026-12-02',
+    cases: 3,
+    graded: 2,
+    failures: ['kep-9: no review recording'],
+    results: [
+      { id: 'cve-1', source: 'cve', expected: 1, found: 1, highExpected: 1, highFound: 1, severity: { higher: 0, same: 1, lower: 0 }, shown: 4, blocking: 2, ms: 60_000, tokensIn: 1000, tokensOut: 100, misses: [] },
+      { id: 'kep-1', source: 'kep', expected: 2, found: 1, highExpected: 0, highFound: 0, severity: { higher: 0, same: 0, lower: 0 }, shown: 3, blocking: 0, ms: 90_000, tokensIn: 3000, tokensOut: 300, misses: [{ title: 'Quota bypass', reason: 'no | match' }] },
+    ],
+  };
+  it('totals recall by source, time and tokens', () => {
+    const s = summarizeReal(report);
+    expect(s).toMatchObject({ expected: 3, found: 2, highExpected: 1, highFound: 1, blocked: 1, medianMs: 90_000, tokensIn: 4000, liveCases: 2 });
+    expect(s.bySource).toEqual([
+      { source: 'cve', cases: 1, expected: 1, found: 1, blocked: 1 },
+      { source: 'kep', cases: 1, expected: 2, found: 1, blocked: 0 },
+    ]);
+  });
+  it('lists misses (pipes escaped) and cases not graded', () => {
+    const md = realReportMarkdown(report, 'claude-opus-5');
+    expect(md).toContain('| Recall (judged) | 66.7% (2 of 3) |');
+    expect(md).toContain('| kep-1 | Quota bypass | no / match |');
+    expect(md).toContain('Not graded: kep-9: no review recording');
+  });
+});

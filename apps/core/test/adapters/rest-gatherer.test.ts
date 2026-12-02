@@ -86,6 +86,15 @@ describe('restGatherer', () => {
     expect(new Set(parts.map((f) => f.id)).size).toBe(parts.length);
   });
 
+  it('a design page longer than a review reads is marked partial with source_truncated:<ari>, never cut silently', async () => {
+    const huge = `<p>${'Background on the refund roadmap and its owners. '.repeat(800)}</p>`;
+    const page = { status: 200, body: JSON.stringify({ id: '98305', title: 'Refund design', spaceId: '4456', version: { number: 3 }, body: { storage: { value: huge, representation: 'storage' } }, _links: { webui: '/spaces/PAY/pages/98305/Refund+design', base: 'https://one-atlas-mefc.atlassian.net/wiki' } }) };
+    const r = await setup({ page }).g.gather('10042', ACTOR);
+    if (!r.ok) throw new Error('gather');
+    expect(r.value.partial).toBe(true);
+    expect(r.value.partialReasons).toContain(`source_truncated:ari:cloud:confluence:${CLOUD}:page/98305`);
+  });
+
   it('Jira sources link to the site with absolute URLs (relative ones break inside the panel iframe), without changing the context hash', async () => {
     const plain = await setup().g.gather('10042', ACTOR);
     const sited = await setup({ siteUrl: async () => 'https://one-atlas-mefc.atlassian.net' }).g.gather('10042', ACTOR);
