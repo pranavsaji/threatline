@@ -14,10 +14,13 @@ import { matchItems, MATCH_VERSION, parseMatch, type MatchItem, type MatchVerdic
  *   (answer: the advisory).
  * - `expert`: published threat models (answers: the threats the experts listed).
  * - `benign`: real tickets with no security surface (answer: nothing should block).
- * Inputs are verbatim; each case keeps its source URL and licence.
+ * - `edge`: synthetic robustness checks, labelled as such (other languages, tables, code, a 23,000-character page,
+ *   an instruction to the AI, Confluence markup, one-line and vague stories). A case with answers must find them; one
+ *   without must not block.
+ * Real inputs are verbatim; each case keeps its source URL and licence.
  */
-export type RealSet = 'positive' | 'expert' | 'benign';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign'];
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge'];
 
 export interface RealExpected {
   quote: string;
@@ -52,8 +55,10 @@ export function loadRealCases(set: RealSet, root = FIXTURES): RealCase[] {
   for (const c of list) {
     if (!c.id || ids.has(c.id)) throw new Error(`${set}: missing or repeated id ${c.id}`);
     ids.add(c.id);
-    if (typeof c.input !== 'string' || c.input.trim().length < 100) throw new Error(`${set}/${c.id}: input is missing or shorter than 100 characters`);
+    // Edge cases include deliberately thin stories; real ones must be a design, not a title.
+    if (typeof c.input !== 'string' || c.input.trim().length < (set === 'edge' ? 1 : 100)) throw new Error(`${set}/${c.id}: input is missing or shorter than 100 characters`);
     if (!c.source_url || !c.license) throw new Error(`${set}/${c.id}: every case needs its source URL and licence`);
+    if (set === 'edge' && !c.expected?.length) continue;
     if (set === 'benign') {
       if (c.expected?.length) throw new Error(`benign/${c.id}: a benign case expects no threats`);
       continue;
@@ -310,8 +315,17 @@ _${r.graded} of ${r.cases} cases graded. Engine path (3 runs, gap check, verifie
 separate match judge (${MATCH_VERSION}). Inputs and answers come from public sources (evals/fixtures/real/${r.set}.json)._
 `;
   const time = s.medianMs !== null ? `| Median review time (live cases) | ${(s.medianMs / 1000).toFixed(0)} s over ${s.liveCases} cases |\n| Tokens per review (live cases) | ${Math.round(s.tokensIn / Math.max(1, s.liveCases)).toLocaleString('en-US')} in, ${Math.round(s.tokensOut / Math.max(1, s.liveCases)).toLocaleString('en-US')} out |\n` : '';
+  const edgeRows = r.results.map((x) => {
+    const pass = x.expected ? x.found === x.expected : x.blocking === 0;
+    return `| ${x.id} | ${x.expected ? `find ${x.expected}` : 'not block'} | ${x.expected ? `found ${x.found}` : `${x.blocking} blocking`} | ${pass ? 'pass' : 'FAIL'} |`;
+  });
   const table =
-    r.set === 'benign'
+    r.set === 'edge'
+      ? `| Case | Must | Got | Result |
+| --- | --- | --- | --- |
+${edgeRows.join('\n')}
+${time}`
+      : r.set === 'benign'
       ? `| Metric | Value |
 | --- | --- |
 | Blocked (at least one blocking threat) | ${s.blocked} of ${r.graded} (${pct(s.blocked, r.graded)}) |

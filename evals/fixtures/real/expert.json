@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "expert-001",
+    "source_url": "https://github.com/kubernetes/sig-security/blob/c27c152673bfe218411a3b6076945b9a6e92655b/sig-security-assessments/cluster-api/self-assessment.md",
+    "license": "Apache-2.0",
+    "domain": "platform",
+    "summary": "Kubernetes Cluster API: declarative provisioning and lifecycle management of Kubernetes clusters via management clusters and cloud providers (AWS).",
+    "input": "## Project Overview\n\nKubernetes Cluster API’s aim is to provide declarative APIs and tooling to\nsimplify the provisioning, upgrading and operating of multiple Kubernetes\nclusters. Cluster API uses Kubernetes-style APIs and patterns to automate\ncluster lifecycle management for platform operators. The supporting\ninfrastructure, like virtual machines, networks, load balancers, and VPCs, as\nwell as the Kubernetes cluster configuration are all defined in the same way\nthat application developers operate deploying and managing their workloads. This\nenables consistent and repeatable cluster deployments across a wide variety of\ninfrastructure environments.\n\n### Project Goals\n\n* To manage the lifecycle (create, scale, upgrade, destroy) of\n  Kubernetes-conformant clusters using a declarative API.\n* To work in different environments, both on-premises and in the cloud.\n* To define common operations, provide a default implementation, and provide the\n  ability to swap out implementations for alternative ones.\n* To reuse and integrate existing ecosystem components rather than duplicating\n  their functionality (e.g. node-problem-detector, cluster autoscaler,\n  SIG-Multi-cluster).\n* To provide a transition path for Kubernetes lifecycle products to adopt\n  Cluster API incrementally. Specifically, existing cluster lifecycle management\n  tools should be able to adopt Cluster API in a staged manner, over the course\n  of multiple releases, or even adopting a subset of Cluster API.\n\n### Project Non-goals\n\n* To add these APIs to Kubernetes core (kubernetes/kubernetes).\n* This API should live in a namespace outside the core and follow the best\n  practices defined by api-reviewers, but is not subject to core-api\n  constraints.\n* To manage the lifecycle of infrastructure unrelated to the running of\n  Kubernetes-conformant clusters.\n* To force all Kubernetes lifecycle products (kops, kubespray, GKE, AKS, EKS,\n  IKS etc.) to support or use these APIs.\n* To manage non-Cluster API provisioned Kubernetes-conformant clusters.\n* To manage a single cluster spanning multiple infrastructure providers.\n* To configure a machine at any time other than create or upgrade.\n* To duplicate functionality that exists or is coming to other tooling, e.g.,\n  updating kubelet configuration (c.f. dynamic kubelet configuration), or\n  updating apiserver, controller-manager, scheduler configuration (c.f.\n  component-config effort) after the cluster is deployed.\n\n### Intended Uses of the Project\n\nCluster API may be used as a standalone tool, using the clusterctl CLI to\ninstall and manage Cluster API components as well as template out clusters.\nCluster API may also be used in whole or in part by Kubernetes distributions.\n\n### Personas\n\n#### Cloud Admin\n\nThe cloud admin operates and manages the infrastructure on top of which\nKubernetes clusters are deployed. They may or may not have specific experience\nwith Kubernetes, but understand the underlying platform. They are responsible\nfor tenancy management, networking, security of the cloud environment, as well\nas capacity planning, policy for usage of the cloud and backup and disaster\nrecovery.\n\n#### Platform Operator\n\nThe platform operator is focused on building a developer platform on top of\nKubernetes. They standardise operations and create policies for the running of\nclusters on different infrastructures. They onboard development teams onto\nKubernetes and build standardised pipelines for software delivery.\n\n#### Workload Operator\n\nThe workload operator is a member of a software development team within a\nspecific line of business. They may have varying levels of experience with\nKubernetes and are interested in automation of software delivery for their LOB.\nThey are also interested in monitoring, backup and restore and the consumption\nof cloud services.\n\n#### Application Developer\n\nThe workload operator is a member of a software development team within a\nspecific line of business. They may have little experience with Kubernetes, and\nmostly care about getting their application running. They will typically work\nonly with the Kubernetes clusters they have been given access to.\n\n### Primary Components\n\n### Types of Clusters\n\nIn Cluster API, we normally refer to two types of clusters: _management\nclusters_ and _workload clusters_.\n\n#### Workload Clusters\n\nClusters managed _by_ Cluster API are called _workload clusters_, and are\nprimarily what workload operators and application developers will interact with.\n\n#### Management Clusters\n\nA management cluster is a cluster that actually runs the Cluster API components,\ncontains the resources representing the cluster and is reaching out to cloud\nprovider services to perform infrastructure operations. We would expect the\nCloud Admin, Platform Operator and to some extent Workload Operators to interact\nwith the Management Cluster, but not typically Application Developers. The\ndiagram below illustrates the relationship between management and workload\nclusters.\n\n![Schematic of relation between management cluster and workload cluster](images/mgmt-and-workload-cluster-relationship.png)\n\n**Figure 1**: Relation between management cluster and workload cluster\n\n##### Self-managed Management Cluster\n\nA self-managed management cluster is a management cluster whose lifecycle is\nbeing managed by Cluster API running on the management cluster itself.\n\n#### Bootstrap Cluster\n\nA bootstrap cluster is typically a Kubernetes “cluster” running on a local\nworkstation - in the Cluster API book, we typically recommend the usage of kind,\nbut any developer Kubernetes distribution is sufficient. This is used to spin up\nan initial cluster with Cluster API which maybe converted _into_ a management\ncluster. This is covered later. (TODO). It is expected that platform operators\nuse a bootstrap cluster to provision the initial management cluster.\n\n##### Cluster API Core Controller\n\nCluster API Core controller provides high level management of basic primitives in Cluster API. It provides a\nblueprint of the cluster and its components like machine deployment, machineset,\nand machines which acts as reference for cloud infrastructure providers to\ncreate infrastructure related components.\n\n##### Cluster API Bootstrap Kubeadm Controller\n\nCluster API Bootstrap Kubeadm Controller is a provider which helps to convert a\nmachine into a kubernetes node and thus bootstrapping the whole cluster and its\nmachines. It uses kubeadm for bootstrapping kubernetes.\n\nIt takes care of initializing control plane nodes and bootstrapping other nodes\nas well.\n\nOnce all the nodes are bootstrapped, the Bootstrap kubeadm Controller then\nattaches the control plane and worker nodes to the cluster with their specific\nroles within the cluster.\n\n##### Cluster API Kubeadm Control Plane Controller\n\nCluster API Kubeadm Control plane controller provides ability to manage a\ncontrol plane, including bootstrapping, scaling and deletion of control plane\nwithout disturbing the whole cluster quorum.\n\nThe general expectation from the control plane controller is to make sure that\nthe control plane node is created with the services like etcd, kubernetes API\nserver, kubernetes controller manager, scheduler, kube-proxy and CoreDNS.\nIt also provides the current status of the control plane to the operators.\n\nKubeadm control plane controller also manages kubeconfig secrets, which can be\nutilized by the operators to access the workload clusters.\n\n##### Cluster API Provider AWS Controller\n\nCluster API Provider AWS Controller is the infrastructure provider which manages\nresources that provides the infrastructure required to run the cluster.\n\nThe general expectation from AWS controllers is to provision the network and\ncompute resources while adhering to the AWS best practices. Once the\ninfrastructure is provisioned, then the EC2 instances are provisioned and form\nthe AWS Kubernetes cluster.\n\n##### Kubeadm\n\nKubeadm is used by the bootstrap controller for bootstrapping Kubernetes\nclusters.\n\n##### Cloud-Init\n\nThe Cluster API bootstrap kubeadm controller generates the cloud-init scripts\nwhich contains userdata to convert a machine into a kubernetes node using\nkubeadm. This userdata is fetched from AWS secrets manager in the form of bash\nscript. This cloud-init script is then stored as secrets in kubeadm config and\nused by the Cluster API Provider AWS controller for bootstrapping and creating\nEC2 instances.\n\nThe userdata also contains the CA certificate which is used by the control\nplane.\n\n### Boundaries and control plane interactions\n\nCluster API components interact across the following boundaries:\n\n* Node boundary\n* VPC boundary\n* Internet boundary\n\nThere are three types of clusters in a typical cluster API environment. For more\ndetails please refer to [Types of Clusters](#types-of-clusters).\n\nWe will limit scope of this assessment, to two point in time states with a\nbeginning and end state:\n\n1. Existing Management cluster creates a control plane node of a workload\n   cluster\n2. Existing Management cluster and Workload cluster control plane add a new\n   worker node\n\n",
+    "expected": [
+      {
+        "quote": "The identity of the Cloud Admin with access to Management Cluster can be spoofed\nby other users via stolen cloud and kubernetes credentials since cloud provider\ncredentials are stored or are able to retrived from the workload cluster.\n\nFor on-prem infrastructures, the Cloud Admin will have provisioned the cluster\nwith wide ranging permissions, including the ability to create and delete VMs,\nadd and remove disks etc... These by default will be written to the CPI\ncredentials file on the disk of the workload control plane instances. A user of\nthe cluster can start a pod with a host mount of /etc, and exfiltrate the cloud\nprovider credentials.\n\nFor hyperscaler environments like AWS, there is the ability to scope short lived\ncredentials to the level of EC2 instances. However, the permissions are still\nbroad for CPI and CSI to function, and a management cluster hosted in AWS will\nhave even more permissions, such as the ability to create and destroy EC2\ninstances. A user of the cluster can start a pod, and scrape the IMDS endpoint\nliving on link-local (`http://169.254.169.254`) and retrieve these credentials.\nThey are short-lived but a confused deputy attack is still possible.\n\nCloud Admin has access to multiple Cloud services like EC2, ELB, Secrets\nManager. Access to the management cluster basically provides this admin access\nto all the managed workload clusters and its workloads as well.",
+        "title": "Spoofing of Cloud Admin",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Cloud provider services like Secrets Manager store sensitive data like cloudinit\nconfiguration files\n(shortlived). Other services like EC2 and ELB API have the ability to sniff\ntraffic destined to the API server of the workload cluster. Successful spoofing\nof a cloud service could result in information disclosure and tampering of in\nflight requests relevant to cluster and machine management.",
+        "title": "Spoofing of cloud provider services",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Description: Machine image for cluster is pre-baked and built by cluster API\nmaintainers. This image could be tampered with to include a cryptominer if the\naccounts of maintainers that have privileges and ownership over the code and\nmachine image built for Nodes in a cluster.",
+        "title": "Spoofing of image-builder maintainer",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "When a worker node is created, a user could somehow interfere with the boot,\ne.g. breaking networking, assigning incorrect security groups. This would\nprevent the encrypted cloud-init data from being deleted. If the user could gain\naccess to the node, they could use the IMDS provided credentials to read the\nbootstrap token from Secrets Manager and attempt to register AS a control plane\nnode, since validation is only done client- side by kubeadm. This can allow the\nattacker to gain access to secrets they should not be able to.",
+        "title": "Spoofing of a control plane node in a workload cluster",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Any attacker controlled machine could claim to be a worker node that needs to\njoin a workload cluster and request user data from Secrets Manager API.",
+        "title": "Spoofing of a worker node in a workload cluster",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Cluster API components (Controllers and CAPI Core) can be tampered during build\ntime, during install",
+        "title": "Tampering of Cluster API component binaries and configuration files",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "Machine images used as Node OS images, can be tampered during build time, during\ninstall time and during runtime",
+        "title": "Tampering of Machine Images",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "Infra Admin has highly privileged access to cloud and cluster resources. Misuse\nof permissions via actions performed by Infra Admin should be detectable and\nlogged for auditing purposes.",
+        "title": "Repudiation of actions performed by Cloud Admin",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "Cloud credentials that are used by the Cluster API components, have highly\nprivileged access to cloud resources. Misuse of these credentials by accidental\nleakage or by cluster admins, should be detectable and logged for audit purposes",
+        "title": "Repudiation of actions performed using cloud credentials",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "Cluster API Provider AWS by default uses the same set of permissions for\nworkload and management control planes, and if a workload cluster is colocated\nin the same AWS account as a management cluster, a user can use the credentials\nin the workload cluster to snapshot the disk of the management cluster, create a\nnew EC2 volume, mount it to a node in the workload cluster, and exfiltrate the\netcd datastore.",
+        "title": "Privilege escalation from workload cluster co-located with management cluster",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Exposure of kubeadm token located on the node or in Cloud resources like Secrets\nManager can lead to full or partial control over one or more clusters, and can\nbe reused to register as the control plane node itself, after which attacker can\nget access to control plane secrets.",
+        "title": "Exposure of kubeadm token credentials",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Exposure of Management Cluster CA private keys and certs on the node or in the\ncloud resources like Secrets Manager can lead to full or partial control over\none or more clusters.",
+        "title": "Exposure of Management and Workload Cluster CA private keys and certs",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Cloud credentials consumed by cluster API components can be leaked or\nexfiltrated to spoof Cluster API components or launch a denial of service attack",
+        "title": "Exposure of Cloud credentials that allow privileged actions",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Cloud credentials can be misused by someone who has access to it by accidentally\nor maliciously creating very large number of cloud resources to exhaust cloud\ncapacity or for financial damage caused due to surprise bills",
+        "title": "Misuse of cloud credentials to create unlimited number of cloud resources",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Infra Admin credentials can be misused by someone who has access to it by\naccidentally or maliciously creating very large number of clusters to exhaust\ncapacity or slow down the operations team or for financial damage caused due to\nsurprise bills",
+        "title": "Misuse of Infra Admin credentials to create unlimited number of clusters",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Infra Admin credentials can be misused by someone who has access to it by\naccidentally or maliciously creating very large number of nodes to exhaust\ncapacity or slow down the operations team or for financial damage caused due to\nsurprise bills",
+        "title": "Misuse of Infra Admin credentials to create unlimited number of Nodes",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Infra Admin credentials can be misused by someone who has access to it by\naccidentally or maliciously creating a very large number of CRD objects in the\nmanagement cluster to exhaust underlying storage of etcd. This could occur as a\nside effect of the previous threat of creating an unlimited number of clusters\nbut can also happen through an unlimited number of nodes and other cluster\nresources being added to one or more clusters.",
+        "title": "Misuse of Infra Admin credentials to create unlimited number of CRDs to exhaust etcd storage",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Elastic Lb instance is the single point of failure in terms of connectivity\nbetween management cluster and workload clusters. If that load balancer instance\nis deleted, all connectivity between management cluster and workload cluster\ncontrol planes is lost",
+        "title": "Deleting ELB instance for API server of workload cluster to disconnect management cluster from workload cluster(s)",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Misuse of cloud resources to accidentally or purposefully create, delete, update\nmachine images or ELB instances could lead to resource exhaustion or surprise\nbills or traffic congestion on cloud API pathways",
+        "title": "Exhausting Cloud resources",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Workload cluster credentials could be used to elevate privileges such that the\nattacker can get full or partial control over management cluster",
+        "title": "Using workload cluster credentials to get access to mgmt. Cluster",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "Someone with create pod permissions can elevate their access by locating the\ncredentials that can give cluster-admin access to the attacker",
+        "title": "Using create pod permission to get cluster admin access to workload cluster",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "Cloud credentials consumed by cluster API components could be used to create\ncloud resources that are unrelated to the lifecycle of the cluster and misused\nby attacker for their own gain",
+        "title": "Use shared cloud credentials to get access to other unrelated cloud resources",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      }
+    ],
+    "notes": "Kubernetes SIG Security self-assessment of Cluster API / CAPA. Input = Project Overview through 'Boundaries and control plane interactions' (data-flow walkthroughs dropped for length). STRIDE category from the source's STRIDE-* ids; quote = full threat description paragraph(s). No severities in source."
+  },
+  {
+    "id": "expert-002",
+    "source_url": "https://github.com/kubernetes/sig-security/blob/c27c152673bfe218411a3b6076945b9a6e92655b/sig-security-docs/papers/admission-control/kubernetes-admission-control-threat-model.md",
+    "license": "Apache-2.0",
+    "domain": "platform",
+    "summary": "Kubernetes admission controller deployed in-cluster as a webhook that validates and mutates workloads against a rule set.",
+    "input": "# Kubernetes Admission Control Threat Model\n\n## Introduction\n\nKubernetes admission control is a key area of security for cluster operators. Admission control can be used to help ensure the consistent security of workloads and other resources deployed to clusters. \n\nThe goal of this threat model is to set out, at a general level, threats which are faced by admission controller designers and operators.\n\n## Target Audience\n\nThere are a number of groups who may find it useful to understand some of the risks and possible mitigations inherent in the use of admission controllers as a Kubernetes security control :-\n\n* Authors of admission controllers. A general threat model could be useful to people who are developing admission controllers, looking at things to think about\n* Organizations deploying admission controllers. Where organizations are using admission controllers for security in their clusters, it could be useful for them to know of common attacks and possible weaknesses, so they can review their own configuration.\n* Security assessors who are responsible for assessing the security of existing and newly deployed Kubernetes clusters that use admission controllers.\n* Kubernetes developers who need to understand updates to, and attacks against admission controllers to proactively avoid things in the future.\n\n## Scope\n\nThis document considers the threats inherent in the use of Kubernetes admission controllers, and the design and implementation of rules used by those admission controllers as part of cluster security.\n\n## Base Architecture\n\nFor the purposes of this threat model, the following base assumptions have been made about the architecture considered:-\n\n* The admission controller is installed as a workload in the cluster that it protects. This is a common installation pattern for Kubernetes admission controllers.\n* The admission controller uses webhooks for connection to the Kubernetes API server. The use of webhooks is the standard integration method for 3rd party admission controllers.\n* The admission controller has a series of logical rules which allow or block workloads in the cluster to implement security controls.\n* The admission controller can mutate workloads to modify their configuration to implement security controls.\n\nEven where all of these assumptions aren’t true for a given environment (e.g. the admission controller is not installed within the cluster it protects) several of the recommended mitigations and threats will still be applicable.",
+    "expected": [
+      {
+        "quote": "An attacker who has access to the Webhook endpoint, at the network level, could send large quantities of traffic, causing an effective denial of service to the admission controller.",
+        "title": "Attacker floods webhook with traffic preventing its operations",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "An attacker, who can access the admission controller at a network level, passes requests to the admission controller which require complex processing, causing timeouts as the admission controller uses compute power to process the workloads",
+        "title": "Attacker passes workloads which require complex processing causing timeouts",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "An attacker, who has rights to create workloads in the cluster, is able to exploit a mis-configuration to bypass the intended security control",
+        "title": "Attacker exploits misconfiguration of webhook to bypass",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker who has Kubernetes API access, has sufficient privileges to delete the webhook object in the cluster.",
+        "title": "Attacker has rights to delete or modify the k8s webhook object",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "An attacker gains access to valid client credentials for the admission controller webhook",
+        "title": "Attacker gets access to valid credentials for the webhook",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "An attacker gains access to a cluster-admin level credential in the Kubernetes cluster.",
+        "title": "Attacker gains access to a cluster admin credential",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker who has access to the container network is able to sniff traffic between the API server and the admission controller webhook.",
+        "title": "Attacker sniffs traffic on the container network",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "An attacker on the container network, who has access to the NET_RAW capability can attempt to use MITM tooling to intercept traffic between the API server and admission controller webhook.",
+        "title": "Attacker carries out a MITM attack on the webhook",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "An attacker is able to redirect traffic from the API server which is intended for the admission controller webhook by spoofing.",
+        "title": "Attacker steals traffic from the webhook via spoofing",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "An attacker is able to cause a mutating admission controller to modify a workload, such that it allows for privileged container creation",
+        "title": "Abusing a mutation rule to create a privileged container",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker is able to deploy workloads to Kubernetes namespaces that are exempt from the admission controller configuration.",
+        "title": "Attacker deploys workloads to namespaces that are exempt from admission control",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker created a workload manifest which uses a feature of the Kubernetes API which is not covered by the admission controller",
+        "title": "Block rule can be bypassed due to missing match (e.g. missing initcontainers)",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker, who has rights to create workloads, bypasses a rule by exploiting bad string matching.",
+        "title": "Attacker exploits bad string matching on a blocklist to bypass rules",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker, with rights to create workloads, uses new features of the Kubernetes API (for example a changed API version) to bypass a rule.",
+        "title": "Attacker uses new/old features of the Kubernetes API which have no rules",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker, who has rights to deploy privileged containers to the cluster, creates a privileged container on the cluster node where the admission controller webhook operates.",
+        "title": "Attacker deploys privileged container to node running Webhook controller",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker, who has rights to deploy hostPath volumes with workloads, creates a volume which allows for access to the admission controller pod’s files.",
+        "title": "Attacker mounts a privileged node hostpath allowing modification of Webhook controller configuration",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "An attacker is able to log into cluster nodes as a privileged user via SSH.",
+        "title": "Attacker has privileged SSH access to cluster node running admission webhook",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "An attacker is able to configure a policy that listens to admission requests and sends sensitive data to an external system.",
+        "title": "Attacker uses policies to send confidential data from admission requests to external systems",
+        "stride": "InformationDisclosure",
+        "severity": null
+      }
+    ],
+    "notes": "Kubernetes SIG Security paper. Input = Introduction, Target Audience, Scope, Base Architecture; one intro sentence naming bypass/misuse removed. Quote = each threat's 'Scenario' text; title = threat heading. Source has no STRIDE labels or severities: STRIDE assigned by curator."
+  },
+  {
+    "id": "expert-003",
+    "source_url": "https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/openfga/joint-assessment.md",
+    "license": "CC-BY-4.0",
+    "domain": "api",
+    "summary": "OpenFGA: a Zanzibar-style relationship-based authorization service with HTTP/gRPC APIs, pluggable datastores and a modelling language.",
+    "input": "## Overview\n\nImplementing access control and authorization is a requirement when developing secure and compliant applications, to explicitly check permissions \nsuch that a subjects can perform authorized actions on specific resources.\n\nOpenFGA is a high performance and flexible authorization/permission engine that can be used to implement fine grained access control in any \napplication component.\n\nDevelopers can use OpenFGA to craft authorization and permission policies based on the resource access and authorization model \nspecific to their own project(s). They can further use the APIs provided by the project to confirm users have the permissions\nrequired to access a given resource.\n\n### Background\n\nOpenFGA is an authorization/permission engine that incorporates Relationship-Based Access Control (ReBAC) and Attribute Based Access Control (ABAC) \nconcepts with a domain-specific language that enables crafting authorizations solutions that can grow and evolve to any use case.\n\nIts inspired on the idea described in the [Google Zanzibar paper](https://research.google/pubs/pub48190).\n\nFine-Grained Authorization refers to individual users having access to specific objects and resources within a system. Google Drive is an example of this, \nas owners of resources can grant different users to have different levels of access to their resources.\n\nOpenFGA makes helps developers make authorization decisions by combining two concepts:\n\n- An Authorization Model, where developers define their authorization policies\n\n- A set of relationship tuples that instantiate the model and OpenFGA uses to answer access control queries.\n\nAn authorization model looks like:\n\n```python\nmodel\n  schema 1.1\n\ntype user\ntype group\n  relations\n    define member: [user]\ntype folder\n  relations\n    define owner: [user]\n    define parent: [folder]\n    define viewer: [user, group#member] or owner or viewer from parent\n\ntype document\n  relations\n    define parent: [folder]\n    define owner: [user]\n    define viewer: [user, group#member] or owner or viewer from parent\n```\n\nRelationship tuples look like:\n\n| Subject | Relation | Object |\n| --- | --- | --- |\n| user:alice | member | group:engineering |\n| folder:root | parent | document:readme |\n| group#engineering:member | viewer | folder:root |\n\nWith this information, OpenFGA can be queried in different ways:\n\n- Using the [/check](https://openfga.dev/api/service#/Relationship%20Queries/Check) endpoint to ask questions like \"Is `user:alice` a `viewer` for `document:readme`?\". With the data provided above, OpenFGA will return `{allowed : \"true\"}`, as Alice is a member of the engineering team, which has viewer access on the 'readme' document's parent folder.\n\n- Using the [/list-objects](https://openfga.dev/api/service#/Relationship%20Queries/ListObjects) endpoint to ask questions like \"What are all the documents for which `user:alice` is a `viewer`. With the data provided above, OpenFGA will return `{object_ids { \"document:readme\" }`\n\n### Goal\n\n- Simplify and standardize authorization processes, making them more consistent across various applications and systems.\n\n- Establish patterns and standards for externalized authorization.\n\n- Create architectural patterns, terminologies, and protocols that enable interoperability among different authorization systems.\n\n- Deliver an authorization service for any application component.\n\n- Enable centralized authorization decisions and permits diverse teams to implement authorization using a shared framework across various application components.\n\n### Non-goals\n\n- Tools for management of groups/roles/permissions not inherently provided to the end-users.\n\n- Does not intend to serve as a comprehensive data repository for non-authorization related data.\n\n- Does not aim to provide a complete authentication and Access Control Solution.\n\n## Intended Use\n\n* Target Users and Use Cases. The key users of this project are users who define authorization models, application developers that integrate the API\n  into their application for externalizing authorization and operators.\n\n    OpenFGA can be used in any environment and has helm charts defined for install on a Kubernetes platform.\n    1. OpenFGA is used by applications to externalize authorization decisions\n    2. The project implements the [Google Zanzibar paper](https://research.google/pubs/pub48190) paper for effective, performant authorization\n    3. Administrators can program authorization models into the system for use by application teams\n\n* Operation.  OpenFGA supports both MySQL and Postgres as its datastore. An in-memory store is implemented as the default.\n\n## Project Design\n\n* Design. OpenFGA provides rich documentation around its core [concepts](https://openfga.dev/docs/concepts) and usage of the project. Some project\n  decisions are documented under the [rfcs repository](https://github.com/openfga/rfcs), however, this does not have a comprehensive list of all\n  project decisions.\n\n### Functions and features\n\nThe list below describes the functionality provided by OpenFGA. This assessment\ndid not segregate these into critical and other levels but focused on the server\ncomponent as a priority.\n\n```yaml\nactions:\n  system.users:\n    - Request access to [system.resources] through [openfga.clients|system.applications]\n\n  system.developers:\n    - Integrate [openfga.sdks] in [openfga.clients|system.applications]\n    - Validate and verify semantically [openfga.authz_models]\n\n  system.operators:\n    - Migrate [openfga.datastore]\n    - Deploy [openfga.server]\n\n  system.external.idp:\n    - Provide [jwks_uri] through oidc /.well-known/openid-configuration\n    - Sign [token] with [rs256] algorithm\n\n  openfga.language:\n    - Provide a domain specific language to describe authorization policies\n    - Describe the authorization model with [types], [relations] and [conditions]\n\n  openfga.datastore:\n    - Store authorization models [openfga.authz_models]\n    - Store authorization data [openfga.relationships.tuples]\n    - Support for [MySQL, Postgres] database\n\n  openfga.clients|system.applications:\n    - Authenticate against [openfga.server] with [openfga.psk] secret or through [external.idp]\n    - Execute authorization checks with [openfga.relationships.queries]\n    - Manage the authorization model [openfga.authz_models]\n\n  openfga.server:\n    - Write authorization model [openfga.authz_models] to [openfga.datastore]\n    - Write authorization data [openfga.relationships.tuples] to [openfga.datastore]\n    - Provide [grpc|http] messaging protocol\n    - Authenticate trusted [openfga.clients] with 3 options [none|psk|oidc]\n    - Validate and verify [payload]\n    - Evaluate access control decisions [openfga.relationships.queries]\n\n  openfga.server.api:\n    stores:\n      - list\n      - create\n      - get\n      - delete\n      - assertions.read\n      - assertions.upsert\n    authz-models:\n      - list\n      - create\n      - get\n    relationships.tuples:\n      - read\n      - write\n      - delete\n      - list.changes\n    relationships.queries:\n      - check\n      - expand\n      - list-objects\n      - streamed-list-objects\n      - list-users\n```\n\n#### Security functions and features\n\nOpenFGA, as an Open-Source project, requires the community to review and evaluate the security implementation per the Principle of Open Design.\n\nOpenFGA models authorization systems by providing authorization methods such as Role-based Access Control, Relationship-based Access Control and Attribute-based Access Control.\n\nOpenFGA was designed for speed in processing secure authorization check call. This swift authorization mechanism not only enhances efficiency \nbut also reinforces the security posture, assuring robust protection for applications and platforms for diverse scales.\n\nOpenFGA provides a wide variety of SDKs, as well as easy API integration for new SDKs.\n\n## Configuration and Set-Up\n\n* Default.  The default configuration of the project is described under the [getting started](https://openfga.dev/docs/getting-started) section of the documentation.\n\n* Secure. The recommended [production configuration](https://openfga.dev/docs/getting-started/running-in-production) of the project is described under a\n  separate part of the documentation.",
+    "expected": [
+      {
+        "quote": "When authenticating using pre-shared keys, these are exposed in container env vars.",
+        "title": "Pre-shared keys exposed in container environment variables",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "Authenticating with shared keys allows keys to be added to the list.",
+        "title": "Shared API keys can be added or brute-forced",
+        "stride": "Spoofing",
+        "severity": "High"
+      },
+      {
+        "quote": "The openfga API endpoint does not support fga, so admins can modify models they may not own.",
+        "title": "Admins can modify authorization models they do not own",
+        "stride": "ElevationOfPrivilege",
+        "severity": "High"
+      },
+      {
+        "quote": "Open playground link - clients can access the playground (enabled by default) without authorization and access openfga models.",
+        "title": "Playground reachable without authorization",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "Helm chart runs containers with higher privilege by default.",
+        "title": "Helm chart runs containers with elevated privilege",
+        "stride": "ElevationOfPrivilege",
+        "severity": "High"
+      },
+      {
+        "quote": "An external dependency to groundnuty/k8s-wait-for is pinned using tag.",
+        "title": "Third-party image dependency pinned by mutable tag",
+        "stride": "Tampering",
+        "severity": "Low"
+      },
+      {
+        "quote": "INFORMATIONAL: Fixed API access tokens are susceptible to brute force attacks.",
+        "title": "Fixed API tokens susceptible to brute force",
+        "stride": "Spoofing",
+        "severity": "High"
+      },
+      {
+        "quote": "INFORMATIONAL: Playground link as well as shape of API identifies the openfga server.",
+        "title": "Server fingerprinting via playground link and API shape",
+        "stride": "InformationDisclosure",
+        "severity": "Low"
+      },
+      {
+        "quote": "INFORMATIONAL: Usage of PII as part of Tuples.",
+        "title": "PII stored in relationship tuples",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "INFORMATIONAL: Turning off audit logs will let an attacker mask operations on the server.",
+        "title": "Audit logs can be turned off",
+        "stride": "Repudiation",
+        "severity": "Medium"
+      },
+      {
+        "quote": "INFORMATIONAL: DDOS attack on openfga server would impact overall application landscape.",
+        "title": "DDoS on authorization server",
+        "stride": "DenialOfService",
+        "severity": "High"
+      },
+      {
+        "quote": "INFORMATIONAL: Further review needed on tuple evaluation and crypto guarantees.",
+        "title": "Tuple ordering and id collision attacks",
+        "stride": "ElevationOfPrivilege",
+        "severity": "High"
+      },
+      {
+        "quote": "INFORMATIONAL: AES and SH256 crypo use is subject to side channel attacks and speculative execution attaks.",
+        "title": "Key derivation for AES-GCM vulnerable to side channels",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      }
+    ],
+    "notes": "CNCF TAG Security joint assessment (project team + TAG reviewers). Input = Overview..Non-goals plus Intended Use, Project Design, Configuration and Set-Up; removed one meta sentence and the sentence 'It is not explicitly secure by default.' (overlaps the secure-defaults findings). Quote = finding 'Summary' cell; severity = the source's Impact rating (Likelihood not used). STRIDE assigned by curator (source uses MITRE ATT&CK)."
+  },
+  {
+    "id": "expert-004",
+    "source_url": "https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/custodian/joint-review.md",
+    "license": "CC-BY-4.0",
+    "domain": "platform",
+    "summary": "Cloud Custodian: a YAML policy-as-code rules engine that audits and remediates cloud resources, optionally deployed as serverless functions.",
+    "input": "## Overview\n\nCloud Custodian is a YAML domain specific language (DSL)-based stateless rules\nengine for cloud auditing, management, and governance.\n\nCloud Custodian’s policy-as-code:\n\n* Enables deployment of detection controls that enforce or report compliance to\n  organizational policies.\n* Supports real-time detection, reporting/notification, and remediation via an\n  API audit trail integration and serverless runtime support.\n* Provides consistent outputs and telemetry (blob, logs, trace, metrics) across\n  policies with outputs to provider native services.\n* Requires minimal installation requirements, and can be used as a CLI\n  query/investigative or operations tool in a compliance-as-code environment.\n\n### Background\n\nCloud Custodian is a YAML DSL-based stateless rules engine operated via a CLI,\neasily triggered from a cloud-resident cron task or containerized workload.  It\nsupports the practice of policy-as-code — policy being expressed as rules that\nthe CLI uses to check cloud configurations.  The code artifacts serve as\ndocumentation of the configuration policies in effect in a given environment.\n\nNOTE: Humans must map written compliance or security documented policies to\nspecific Cloud Custodian YAML first.\n\nAt the moment, Cloud Custodian supports the most common public cloud providers:\nAWS, Azure, and GCP. Executed against these environments, with the\ncorresponding YAML rules, Cloud Custodian can check cloud settings via cloud\nAPIs for encryption and access requirements, tagging policies, cost management,\nremoval of abandoned resources, and automated management of resources during\noff-hours.\n\nCloud Custodian currently has [prototyped Kubernetes cluster support as\ndocumented here](https://github.com/cloud-custodian/cloud-custodian/pull/2760).\n\n### Project Goals\n\nCloud Custodian integrates with the cloud APIs of each provider to provide\nchecks for enforcement of resource provisioning and configuration policy goals.\nIt can be run as a simple cron job on a server to execute against existing\nresources.  Cloud Custodian is essentially a rules engine for managing public\ncloud accounts and resources. It allows users to define custom YAML policies as\ncode.  It fills a gap where someone needs rules to constrain resource\ndeployment and needs to detect and/or remediate unexpected or unauthorized\nresource configuration changes, both in a single cloud or multi-cloud\nenvironment.\n\n### Project Non-goals\n\nCloud Custodian is not a linter, nor a container runtime engine, nor a general\npurpose policy engine, or an inventory database.  It is not very opinionated on\nwhat policies should be defined - only that policy expression is sufficient to\ndefine things like a CIS Benchmark policy, or define remediation policies for\npolicy violations.\n\nWhile it can be used as a security tool, the project itself has asserted it is\nuseful for cost optimization and other non-security purposes. It might be more\naccurately described as a configuration checking tool, where security is just\none type of configuration it can check.\n\nIt is left to the user to understand how to map security policy in human terms\nto configuration checks in machine terms (c7n YAML policies).\n\n## Intended Use Case\n\nThe intended use of Cloud Custodian is cloud management. In particular, Cloud\nCloud Custodian allows users to audit, monitor, and operationalize configuration\nchecks.\n\nRules can be defined in the c7n YAML that define remediation actions when a\nrule is triggered based on configuration checks.\n\n## Target Users\n\nPer the Security TAG user personas, Cloud Custodian serves the needs of:\n\n* Enterprise Operator: Cloud Custodian provides reporting and unified metrics\n  that can be consumed by a variety of dashboard platforms, allowing an\n  enterprise operator to not only survey and manage resources, but use the\n  monitoring tools of their choice. This allows an Enterprise Operator to make\n  administrative decisions and take action according to an organization’s\n  policies.\n* Quota Operator: Because Cloud Custodian leverages the simplicity of YAML and\n  a CLI, a Quota Operator with more of a financial background than an\n  engineering background can still use it. The same Custodian outputs the\n  Enterprise Operator can use to produce a centralized survey of an\n  organization’s resources and resource activity, a Quota Operator can use to\n  determine resource boundaries from the same reports and metrics. When a\n  resource exceeds its quota, Cloud Custodian can be configured to notify a\n  Quota Operator of it.\n* Third-Party Security Product/System: Cloud Custodian’s YAML configuration\n  file enables resource tagging based on filters, and depending on the policy,\n  these tags can be configured to trigger specific actions.\n* Platform Implementer: Since Cloud Custodian enables event-based real-time\n  policy enforcement, a Platform Implementer can use the CLI to serve the\n  intersecting needs of the Enterprise Operator, Quota Operator, Security and\n  Compliance Administrators, and Developers. Event-based and real-time Cloud\n  Custodian policies can output reports and metrics for monitoring, respond to\n  policy changes and tag affected resources, enforce compliance, and prevent\n  development from unintentionally harming an organization’s cloud.\n\n## Operation\n\nCloud Custodian can be bound to serverless event streams across multiple cloud\nproviders that maps to security, operations, and governance use cases.  Cloud\nCustodian adheres to a compliance-as-code principle, to allow validation,\ndry-run, and change control to policies.\n\n## Project Design\n\n### Features\n\n* Support for public cloud services and resources with a library of actions and\n  filters to build policies with.\n* Supports filtering on resources with nested boolean conditions.\n* Dry run any policy to see what it would do.\n* Automatically provisions serverless functions and event sources (AWS\n  CloudWatchEvents, AWS Config Rules, Azure EventGrid, GCP AuditLog & Pub/Sub,\n  etc).\n* Cloud provider native metrics outputs on resources that matched a policy.\n* Structured outputs into cloud native object storage of which resources\n  matched a policy.\n* Cache usage to minimize api calls.\n* Supports multi-account/subscription/project usage.\n\n### Components\n\n|         Name        | Comments |\n|:-------------------:|:-----------------------------:|\n| Policies            | “Simple YAML configuration files that enable users to specify policies on a resource type and are constructed from a vocabulary of filters and actions. “|\n| Cloud Logs          | “Logs enables you to centralize the logs from all of your systems, applications, and services that you use, in a single, highly scalable service.”|\n| Cloud Metrics       | “Metrics can load all the metrics in your account (both AWS resource metrics and application metrics that you provide) for search, graphing, and alarms.  Metric data is kept for 15 months, enabling you to view both up-to-the-minute data and historical data.”|\n| Object Storage      | “Object Storage is storage for the Internet. It is designed to make web-scale computing easier for developers.  Cloud Storage has a simple web services interface that you can use to store and retrieve any amount of data, at any time, from anywhere on the web. It gives any developer access to the same highly scalable, reliable, fast, inexpensive data storage infrastructure that Amazon uses to run its own global network of websites. The service aims to maximize benefits of scale and to pass those benefits on to developers.” |\n| Cloud Functions     | “Serverless Computing is a compute service that lets you run code without provisioning or managing servers. Functions execute your code only when needed and scales automatically, from a few requests per day to thousands per second. You pay only for the compute time you consume - there is no charge when your code is not running. With AWS Lambda, you can run code for virtually any type of application or backend service - all with zero administration.”|\n| Configuration Rules | “Using Configurations, you can assess your resource configurations and resource changes for compliance against the built-in or custom rules.Create your own custom rules in functions as a service that define your internal best practices and guidelines for resource configurations.”|\n\n## Configuration and Set-Up\n\nCloud Custodian requires a cloud provider IAM policy to access the resources\n(via API) that it needs to check.  In remediation cases, it will need write\naccess.  Cloud Custodian needs a policy YAML available to it from the shell.\nLogs may be created (via stdout or specific cloud logging mechanisms) and these\nneed to be configured and provisioned accordingly (including the filtering of\nany sensitive data based on logging verbosity.)  The sensitivity of the\nresultant output (including logging to stdout) depends on the use case and may\nneed to be appropriately restricted.",
+    "expected": [
+      {
+        "quote": "Use `lambda:PutFunctionConcurrency` to set a\n  Lambda Function's concurrency setting to `0` which would disable event based\n  compliance checking.",
+        "title": "Disable event-based checks via Lambda concurrency 0",
+        "stride": "DenialOfService",
+        "severity": null,
+        "source_labels": "Denial of Service, Tampering"
+      },
+      {
+        "quote": "Redirecting Cloud Custodian log output\n  (`logs:CreateLogStream`, `logs:PutLogEvents`, `logs:CreateLogGroup`) to a\n  misconfigured or non-compliant S3 bucket (CLI: `custodian run --output-dir\n  s3://<my-bucket>/<my-prefix> <policyfile>.yml`), revealing to an attacker\n  detailed metadata about the cloud environment as well as positive Cloud\n  Custodian findings on how it is non-compliant (i.e. vulnerable).",
+        "title": "Redirect policy output to an attacker-readable bucket",
+        "stride": "InformationDisclosure",
+        "severity": null,
+        "source_labels": "Information Disclosure"
+      },
+      {
+        "quote": "Use `lambda:CreateFunction` and\n  `lambda:InvokeFunction`, thereby allowing for arbitrary code to be introduced\n  and executed when triggered.",
+        "title": "Arbitrary code via created Lambda functions",
+        "stride": "ElevationOfPrivilege",
+        "severity": null,
+        "source_labels": "Spoofing, Elevation of Privileges"
+      },
+      {
+        "quote": "Alternatively, use `lambda:UpdateFunctionCode` to update code for an existing\n  Lambda Function which would bypass the need for `iam:PassRole`. Then use\n  `lambda:InvokeFunction` to invoke whatever code that you want using the IAM role\n  that the Lambda Function is already attached to.",
+        "title": "Update existing function code to reuse its IAM role",
+        "stride": "ElevationOfPrivilege",
+        "severity": null,
+        "source_labels": "Spoofing, Elevation of Privileges (continuation bullet)"
+      },
+      {
+        "quote": "Attacker uses a Cloud Custodian Lambda function to leverage (`iam:PassRole`) to\n  change Ports on NACLs and Security Groups of PCI Cat 1 applications\n  (potentially leading to Information Disclosure).",
+        "title": "Open network ACLs of sensitive applications via PassRole",
+        "stride": "InformationDisclosure",
+        "severity": null,
+        "source_labels": "Information Disclosure"
+      },
+      {
+        "quote": "User creates a Cloud Custodian Lambda function that assumes IAM\n  roles from Cloud Custodian to gain keys from the key management service.",
+        "title": "Assume Custodian roles to obtain KMS keys",
+        "stride": "Repudiation",
+        "severity": null,
+        "source_labels": "Repudiation"
+      },
+      {
+        "quote": "User creates two Cloud Custodian policies that run in\n  CloudTrail Mode (AWS lambdas are triggered by cloudtrail events to terminate\n  things). Example one policy that terminates instances with encryption turned\n  on and another that kills instances without encryption.",
+        "title": "Conflicting remediation policies terminate all instances",
+        "stride": "DenialOfService",
+        "severity": null,
+        "source_labels": "Denial of Service"
+      },
+      {
+        "quote": "This does open up a TOCTOU attack, however.",
+        "title": "Time-of-check/time-of-use race on resource state",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "With a small community, and even smaller\napprover and project review team, the likelihood that malicious policy content\nor code or dependencies will be released is non-zero.",
+        "title": "Malicious code, policy or dependency released upstream",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "Attackers are likely to use\nCustodian once inside, via other attacks, to move laterally and cover their\ntracks.",
+        "title": "Use of Custodian's broad permissions for lateral movement",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "Probably the largest impact of an attack would be to allow attackers to\neffectively disable Custodian and prevent detection or remediation of their\nother attacks, potentially even providing a false sense of compliance if no\nCustodian alerts are reported.",
+        "title": "Disabling Custodian to evade detection",
+        "stride": "DenialOfService",
+        "severity": null
+      }
+    ],
+    "notes": "CNCF TAG Security joint review. Input = Overview..Non-goals, Intended Use Case, Target Users, Operation, Project Design (Features, Components), Configuration and Set-Up; the long competency table, the 'Security Functions and Features' subsection and one paragraph about undocumented security trade-offs were dropped. Expected = the 7 'Example Attack Scenarios' bullets (source STRIDE labels kept in source_labels; first label used, Spoofing+EoP mapped to EoP) plus 4 threats stated in 'Security Degradation'/'Compensating Mechanisms' (STRIDE by curator). The review's two control recommendations carry 'SEVERITY: Medium' but are controls, so severities are null."
+  },
+  {
+    "id": "expert-005",
+    "source_url": "https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/external-secrets/docs/stride-threat-model.md",
+    "license": "CC-BY-4.0",
+    "domain": "platform",
+    "summary": "External Secrets Operator: a Kubernetes operator that syncs secrets between external secret managers and Kubernetes Secrets.",
+    "input": "## Overview\n\nExternal Secrets Operator (ESO) is a Kubernetes operator that integrates external secret management systems like AWS Secrets Manager, HashiCorp Vault, Google Secrets Manager, Azure Key Vault, IBM Cloud Secrets Manager, CyberArk Conjur and many more. The operator reads information from external APIs and automatically injects the values into a Kubernetes Secret.\n\n![overview](assets/overview.png)\n\n### Background\n\nThe External Secrets Operator (ESO) is a tool designed for Kubernetes, a widely-used system for automating the deployment, scaling, and management of containerized applications. ESO addresses a key challenge in this domain: secure and efficient management of sensitive configuration data, known as \"secrets\" (like passwords, API keys, etc.).\n\nTypically, managing these secrets within Kubernetes can be complex and risky if not handled properly. ESO simplifies this by integrating Kubernetes with external secret management services (such as AWS Secrets Manager or HashiCorp Vault), which specialize in securely storing and managing these secrets. This integration not only enhances security but also streamlines the process of injecting these secrets into Kubernetes applications.\n\n### Actors\n\n#### 1. External Secret Management Systems\n\n* Examples: AWS Secrets Manager, HashiCorp Vault.\n* Technical Details: These systems often employ hardware security modules (HSMs) for hardware-level encryption and secure key management. Utilize OAuth, JWT, or similar token-based authentication mechanisms, which provide robust and revocable access credentials. Feature dynamic secret creation, allowing secrets to be generated on-the-fly and automatically rotated, reducing the lifespan of any single secret.\n* Isolation: Network boundaries and authentication mechanisms separate these from the Kubernetes cluster.\n\n#### 2. Kubernetes Cluster (including ESO)\n\n* Role: ESO bridges Kubernetes and external secret systems.\n* Integration and Communication: ESO uses the Kubernetes API to interact with the cluster, making use of client certificates for authentication or leveraging service account tokens for more granular control.\n* Employs custom resource definitions (CRDs) like ExternalSecret to define how external secrets should be fetched and synchronized.\n* For the External Secrets Operator (ESO), the key actors based on its [architecture](https://external-secrets.io/latest/api/components/), which includes the Core Controller, the Cert Controller, and the Webhook, can be described as follows:\n  * Core Controller: The Core Controller is the primary component of ESO. It watches for `ExternalSecret` objects in Kubernetes and acts upon changes to these objects. It is responsible for fetching the secrets from external secret management systems and synchronizing them with Kubernetes Secrets.\n  * Cert Controller: The Cert Controller is responsible for managing the TLS certificates that are used for secure communication within the Kubernetes cluster, particularly for the webhook service.\n  * Webhook: The Webhook in ESO is used for various purposes, including mutating or validating `ExternalSecrets` and other related custom resources. It plays a critical role in ensuring the integrity and correctness of the `ExternalSecret` resources.\n\n#### 3. Kubernetes Secrets\n\n* Function: Store synchronized secrets within the cluster via ESO.\n* Isolation: Kubernetes namespaces and access policies provide compartmentalization.\n* Storage and Encryption: Kubernetes Secrets are, by default, stored in etcd, a distributed key-value store. Starting from Kubernetes v1.13, etcd data can be encrypted at rest. Integration with external KMS (Key Management Service) for enhanced encryption management of Secrets.\n* Access Control:Secrets are often accessed via environment variables or volume mounts in Kubernetes pods, with access strictly controlled based on the pod's service account permissions.\n\n![component-overview](assets/component-overview.png)\n\n### Actions\n\nThe actions performed by ESO to synchronize secrets from/to external sources from/into Kubernetes can be outlined focusing on security checks, data handling, and interactions:\n\n#### 1. Client Request to External Secret Management System\n\nESO, acting as a client, sends a request to an external secret management system (like AWS Secrets Manager). This request includes authentication and authorization checks to ensure that ESO is permitted to access the requested secrets.\n\n#### 2. Retrieval of Secrets\n\nUpon successful authentication and authorization, the external system sends the requested secrets to ESO. These secrets are transmitted over secure, encrypted channels to ensure their confidentiality and integrity.\n\n#### 3. Validation and Transformation\n\nESO validates the format and integrity of the received secrets. If necessary, it transforms the data to a format compatible with Kubernetes Secrets.\n\n#### 4. Synchronization to Kubernetes Secrets\n\nESO then creates or updates Kubernetes Secret objects with the retrieved data. This step involves interacting with the Kubernetes API server, which includes RBAC checks to ensure that ESO has the necessary permissions to perform these operations.\n\n#### 5. Synchronization to Remote Provider\n\nESO can synchronize secrets back to the provider using PushSecrets. It will keep the remote secret updated based on metadata provided by the user and information about the provider. Based on policy, if the local secret is deleted, remote secrets can either be orphaned or deleted completely.\n\n#### 6. Use by Kubernetes Workloads\n\nApplications or workloads running in Kubernetes can then access these secrets. Access to these secrets within Kubernetes is controlled by namespace-specific policies and RBAC, ensuring that only authorized workloads can retrieve them.\n\nTo outline the actions performed by different components of the External Secrets Operator (ESO) that enable its proper functioning, we can break it down as follows:\n\n#### 1. Core Controller Actions\n\n* Monitoring: Continuously watches for ExternalSecret objects within the Kubernetes cluster.\n* Secret Retrieval: Fetches secrets from external secret management systems (like AWS Secrets Manager, HashiCorp Vault) based on the details specified in ExternalSecret objects.\n* Data Transformation: Converts the fetched secrets into a format compatible with Kubernetes Secrets, if necessary.\n* Secret Synchronization: Creates or updates corresponding Kubernetes Secret objects with the fetched data, ensuring they are in sync with the external source.\n* Secret Push: Updates remote secrets at the provider based on the provided secret, transforming the secret if template data is provided by the user.\n\n#### 2. Cert Controller Actions\n\n* Certificate Generation: Automatically generates and renews TLS certificates needed for the secure functioning of webhooks.\n* Certificate Management: Ensures the validity of certificates and manages their lifecycle, including storage, renewal, and revocation as required.\n\n#### 3. Webhook Actions\n\n* Request Interception: Intercepts requests related to ExternalSecret and other custom resources for validation or mutation before they are processed by the Kubernetes API server.\n* Validation: Checks the integrity and correctness of ExternalSecret objects, ensuring they conform to the expected schema and standards.\n* Mutation: Optionally modifies ExternalSecret objects as per predefined rules or logic to ensure they meet certain criteria or standards before processing.\n\n### Goals\n\n#### 1. Secure Secret Management\n\nESO's primary goal is to securely manage secrets within Kubernetes by leveraging external secret management systems. It ensures that sensitive information like API keys, passwords, and tokens are stored and managed in systems specifically designed for this purpose, offering robust security features.\n\n#### 2. Automated Synchronization\n\nESO automates the synchronization of secrets from these external systems into Kubernetes, ensuring that applications always have access to the latest version of each secret.\n\n#### 3. Automated Synchronization Back to the Provider\n\nUsing PushSecrets, ESO can synchronize secrets FROM the Kubernetes cluster TO the remote provider. This is useful for backing up keys, sharing secrets between multiple clusters, maintaining a central secret manager that operates as a single source of truth.\n\n#### 4. Generate Temporary Secrets for Ephemeral usage\n\nWith Generators it's possible to create temporary credentials for various purposes such as: STS token for AWS, Random Password, ECR access token, vault token, various webhook and more. These can easily be regenerated on a timer or manually.\n\n#### 5. Access Control\n\nBy integrating with external secret managers, ESO inherits and enforces their access control mechanisms. It guarantees that only authorized parties can retrieve or modify the secrets, both in the external systems and when they are injected into Kubernetes.\n\n#### 6. Encryption and Integrity\n\nESO ensures that the transmission of secrets from external systems to Kubernetes is secure, maintaining the confidentiality and integrity of the data throughout the process.\n\n### Non-goals\n\n#### 1. Secret Data Encryption\n\nWhile ESO manages encrypted secrets, it does not provide encryption services itself. The actual encryption and decryption are handled by the external secret management systems.\n\n#### 2. Intrusion Detection or Prevention\n\nESO does not function as an intrusion detection or prevention system. It does not monitor or protect against unauthorized access within the Kubernetes cluster or the external secret systems.\n\n#### 3. Full Lifecycle Management of Secrets\n\nThe primary role of ESO is to synchronize secrets from external systems to Kubernetes. It does not manage the full lifecycle (like creation, rotation, and deletion) of secrets within the external systems.\n\nCaveat: With generators and PushSecrets managing the full lifecycle is possible, given that the external provider allows a mechanism to do that (like with vault dynamic secrets). Example: [True Secrets Auto Rotation with ESO and Vault](https://dev.to/canelasevero/true-secrets-auto-rotation-with-eso-and-vault-1g4o).\n\n#### 4. Direct Security Auditing or Compliance Assurance\n\nESO does not perform security auditing or provide direct compliance assurance. It relies on the security and compliance features of the external secret management systems it integrates with.",
+    "expected": [
+      {
+        "quote": "A malicious actor might attempt to impersonate the External System Operator (ESO) to illicitly access confidential information stored in external systems.",
+        "title": "Spoofing of External Secrets Operator",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "The risk of the External Secrets Operator (ESO) interacting with a fake external secret store represents a significant security threat. In such a scenario, an attacker could set up a counterfeit secret management service, mimicking legitimate services like AWS Secrets Manager or HashiCorp Vault. If ESO is deceived into connecting with this fraudulent service, it could lead to several security breaches, including the leakage of sensitive information, injection of false secrets, or disruption of secret synchronization processes.",
+        "title": "Spoofing of External Secrets",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "An attack can infiltrate the ESO container through various attack vectors. The following are some potential entry points, although this is not an exhaustive list:\n* Source Threats: Unauthorized changes or inclusion of vulnerable code in ESO through code submissions.\n* Build Threats: Creation and distribution of malicious builds of ESO, such as in container registries, Artifact Hub, or Operator Hub.\n* Dependency Threats: Introduction of vulnerable code into ESO dependencies.\n* Deployment and Runtime Threats: Injection of malicious code through compromised deployment processes.",
+        "title": "Supply Chain Attacks",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "The threat of tampering with External Secrets Operator (ESO) configuration files involves unauthorized modifications to the ESO's settings, which can lead to security breaches or malfunctioning of the system.",
+        "title": "Tampering with ESO configuration files",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "An unauthorized user might modify a secret and subsequently deny their involvement.",
+        "title": "Unauthorized Modification Denial",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "There could be discrepancies or disputes regarding when a secret was synchronized from the external store to Kubernetes.",
+        "title": "Disputing Synchronization",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "An attacker can gain unauthorized access to secrets by utilizing the service account token of the ESO core controller Pod or exploiting software vulnerabilities. This unauthorized access allows the attacker to read secrets within the cluster, potentially leading to a cluster takeover.",
+        "title": "Unauthorized access to cluster secrets",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Currently, ESO generates an X.509 certificate for webhook registration without authenticating the kube-apiserver. Consequently, if an attacker gains network access to the webhook Pod, they can overload the webhook server and initiate a DoS attack. As a result, modifications to ESO resources may fail, and the ESO core controller may be impacted due to the unavailability of the conversion webhook.",
+        "title": "Webhook DOS",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "An adversary could launch a Man-in-the-Middle (MITM) attack to hijack the webhook pod, enabling them to manipulate the data of the conversion webhook. This could involve injecting malicious resources or causing a Denial-of-Service (DoS) attack.",
+        "title": "Man-in-the-Middle (MITM) attack",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Attackers might identify and exploit existing vulnerabilities in the External Secrets Operator (ESO) or the Kubernetes environment. These vulnerabilities could range from software bugs to insecure configurations, allowing attackers to gain unauthorized access or control.",
+        "title": "Exploiting Vulnerabilities for Higher Privileges",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "In this scenario, users or attackers exploit overly permissive or poorly configured RBAC (Role-Based Access Control) policies in Kubernetes. This can lead to unauthorized access elevation, potentially giving attackers control over sensitive operations or data.",
+        "title": "Insufficiently Restricted User Roles",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      }
+    ],
+    "notes": "Description from https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/external-secrets/self-assessment.md (Overview..Non-goals); one 'lateral movement in case of a compromise' bullet removed. Threats from the project's STRIDE threat model (submitted with the TAG Security self-assessment); STRIDE letter from threat ids; quote = threat description (Supply-chain threat includes its bullet list). No severities."
+  },
+  {
+    "id": "expert-006",
+    "source_url": "https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/karmada/threatmodeling.md",
+    "license": "CC-BY-4.0",
+    "domain": "platform",
+    "summary": "Karmada: a control plane that manages and schedules workloads across many Kubernetes member clusters in push or pull mode.",
+    "input": "## Overview\n**Karmada (Kubernetes Armada)** <br>\nKarmada is a Kubernetes clusters management system that enables you to run multiple Kubernetes clusters across clouds. It uses Kubernetes-native APIs and provides advanced scheduling capabilitie supports multi-cloud Kubernetes.\n\nKarmada aims to provide turnkey automation for multi-cluster application management in multi-cloud and hybrid cloud scenarios, with key features such as centralized multi-cloud management, high availability, failure recovery, and traffic scheduling.\n\n### Background\nWhen a development team utilizes Kubernetes for cluster deployment, they often encounter limitations on the number of pods that can be effectively deployed and managed. These limitations can be imposed by the cloud platform's constraints or available resources. Consequently, the development team is compelled to set up and manage multiple Kubernetes clusters. These clusters may serve specific purposes, such as catering to different regions, accommodating various application versions, or handling load balancing requirements. There exist numerous motivations for scaling instances both horizontally and vertically. However, this scaling endeavor brings with it a set of challenges and complexities that must be addressed.\n\nKarmada addresses the challenge of managing clusters across diverse platforms. It offers centralized management of Kubernetes clusters deployed across different cloud platforms and regions, streamlining the management process.\n<br>\n<div style=\"text-align:center;\">\n  <img src=\"docs/Karmada-architecture.png\" alt=\"Karmada Architecture\">\n</div>\n<br>\n\n### Actors\n\n<br>\n<div style=\"text-align:center;\">\n  <img src=\"docs/Karmada-components.png\" alt=\"Karmada components\">\n</div>\n<br>\n\nThe following are the different actors found in Karmada project:\n* Host Cluster\n  1. karmada-admin/karmada-operator\n  2. karmada control plane\n     * karmada-apiserver\n     * karmada-aggregated-apiserver\n     * kube-controller-manager\n     * karmada-controller-manager\n     * karmada-scheduler\n     * karmada-webhook\n     * etcd \n* Member Cluster\n  1. karmada-agent\n  2. kube-apiserver\n\n#### Karmada API Server\nThe API server is a component of the Karmada control plane that exposes the Karmada API in addition to the Kubernetes API. The API server is the front end of the Karmada control plane.\n\nKarmada API server directly uses the implementation of kube-apiserver from Kubernetes, which is the reason why Karmada is naturally compatible with Kubernetes API. That makes integration with the Kubernetes ecosystem very simple for Karmada, such as allowing users to use kubectl to operate Karmada, integrating with ArgoCD, integrating with Flux and so on.\n\n#### Karmada Controller Manager\nThe karmada-controller-manager runs various controller processes.\nThe controllers watch Karmada objects and then talk to the underlying clusters' API servers to create regular Kubernetes resources.\nThe controllers are listed at Karmada Controllers.\n\n#### Karmada Agent\nKarmada has two Cluster Registration Mode such as Push and Pull, karmada-agent shall be deployed on each Pull mode member cluster. It can register a specific cluster to the Karmada control plane and sync manifests from the Karmada control plane to the member cluster. In addition, it also syncs the status of member cluster and manifests to the Karmada control plane.\n\n#### Karmada Scheduler\nThe karmada-scheduler is responsible for scheduling k8s native API resource objects (including CRD resources) to member clusters.\nThe scheduler determines which clusters are valid placements for each resource in the scheduling queue according to constraints and available resources. The scheduler then ranks each valid cluster and binds the resource to the most suitable cluster.\n\n### Actions\n\n#### Push Mode\nIn Push mode, the Karmada control plane directly accesses the kube-apiserver of each member cluster to get status and deploy manifests. The karmada-agent is not required.\n\n##### Actors\n* User - Executes Karmada CLI to join/unregister clusters.\n* Karmada CLI - CLI tool that calls Karmada control plane to join/unregister clusters.\n* Karmada control plane - Creates/updates/deletes Cluster object representing the registered cluster.\n* Member cluster - Its kube-apiserver is directly accessed by Karmada control plane (Karmada Controller Manager).\n\n##### Workflow\n1. User executes kubectl-karmada join to register a cluster.\n2. The CLI calls Karmada control plane to create Cluster object.\n3. Within Karmada control plane directly interacts with cluster's kube-apiserver for status and manifest deployment.\n4. User executes kubectl-karmada unjoin to unregister the cluster.\n5. The CLI calls Karmada control plane API to delete Cluster object.\n\nIn summary, Karmada control plane will access member cluster's kube-apiserver directly to get cluster status and deploy manifests.\n\n#### Pull Mode\nIn Pull mode, the Karmada control plane (Karmada Controller Manager) does not directly access the member cluster. Instead, access is delegated to the Karmada Agent component deployed on each cluster.\n\n##### Actors\n* User - Executes Karmada CLI to join/unregister clusters.\n* Karmada CLI - CLI tool that calls Karmada control plane API to register clusters. Also deploys karmada-agent.\n* Karmada Controller Plane - Creates/deletes Cluster object representing registered cluster. Does not directly access cluster.\n* Karmada Agent - Agent deployed on each cluster that handles communication with Karmada.\n* Member Cluster - Its API server is accessed by the karmada-agent, not directly by Karmada.\n\n##### Workflow\n1. User executes karmadactl register to deploy karmada-agent and register a cluster.\n2. CLI calls Karmada API to create Cluster object and deploy karmada-agent.\n3. Agent creates ServiceAccount and RoleBinding for API access.\n4. Agent watches karmada-es namespace and reports status to Karmada.\n5. User executes karmadactl unregister to delete karmada-agent.\n6. User manually deletes Cluster object from Karmada.\n\nIn summary, Karmada control plane will access Karmada Agent component deployed on each cluster to get cluster status and deploy manifests.\n\n### Goals\n\n**General**\n\n* Scalability: Support Horizontoal and vertical scaling of applications smoothly across clusters.\n* Centralized Management: Provide a unified control plane to manage multiple Kubernetes clusters deployed across different platforms like on-prem, public clouds, edge, etc.\n* Open and Neutral: Kubernetes native API compatible and integrates with mainstream cloud providers.\n\n**Security**\n\n* Karmada project elements should be protected and robust against tampering.\n* Authenticating and authorizating access to karmada control plane components.\n* Protect karmada control plane from being compromised.\n* Protect karmada control plane's identity.\n\n### Non-goals\n\n**General**\n\n* Maintaining and montioring the image registry.\n* Managing and montioring Host Server and Host OS services.\n\n**Security**\n* Access control of image registry.\n* Scanning images in image registry for vulnerabilites.\n* Storage and access control of access tokens to karmada control plane.\n* Stop anyone with valid access token from accessing karmada control plane.\n* Address security issues of extensions or tools used with Karmada.",
+    "expected": [
+      {
+        "quote": "The identity of the Karmada Admin with access to Karmada API-Sever can be spoofed\nby other users due to stolen credentials or lack of authentication.",
+        "title": "Spoofing of Karmada Admin",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "When a worker cluster is created, a user could somehow interfere with it and send \n instructions to it as Karmada API-Sever, this can happen through Karmada Agent or \n kube-apiserver (depending push or pull mode). If the user could gain access to the \n Karmada worker cluster, it can allow the user to gain access to secrets they should \n not be able to.",
+        "title": "Spoofing of a Karmada API-Sever",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Karmada components (API Server, Agent, Controller Manager and Scheduler) and configuration \n files (ETCD) can be tampered during build time, installation or runtime.",
+        "title": "Tampering of Karmada",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "The communication from Karmada Control Plane to Karmada Worker Cluster can be tampered \n during transit. This can allow malicious actors to modify the commands sent by the Karmada \n Control Plane to Karmada Agent or kube-apiserver (depending push or pull mode).",
+        "title": "Tampering of Communication to Karmada Worker Cluster",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "Karmada Admin has highly privileged access to cloud and cluster resources. Misuse\nof permissions via actions performed by Karmada Admin should be detectable and\nlogged for auditing purposes.",
+        "title": "Repudiation of actions performed by Karmada Admin",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "A malicious actor can snoop the communication between Karmada Control Plane and Karmada Worker cluster.\nThis allows the malicious actor to get access to any sensitive or secret information passed between them.",
+        "title": "Exposure of communication between Karmada Control Plane and Karmada Worker Cluster",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "A user within the network of Karmada environment can send incessant requests to Karmada worker cluster making it unavailable to Karmada Contorl Plane.",
+        "title": "Exhausting Cloud resources",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "If a Karmada worker cluster is colocated in the same system as a Karmada control plane.\nA user can use the credentials of Karmada worker cluster to snapshot the disk \nof the Karmada control plane, create a new EC2 volume, mount it to a node in the workload \ncluster, and exfiltrate the etcd datastore. The same thing can happen if a Karmada worker cluster\nis compromised or controlled by a malicious actor.",
+        "title": "Using Karmada worker cluster to get access to Karmada Control Plane",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "Someone with create cluster permissions can elevate their access by locating the\ncredentials that can give cluster-admin access to the attacker.",
+        "title": "Using create cluster permission to get cluster admin access",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      }
+    ],
+    "notes": "Description from https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/karmada/self-assessment.md (Overview..Non-goals) with the self-assessment template's instructional paragraphs removed (one of them mentions attacker lateral movement). Threats from the project's STRIDE threat model; parts of it closely mirror the Cluster API threat model (expert-001). No severities."
+  },
+  {
+    "id": "expert-007",
+    "source_url": "https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/longhorn/threat-model.md",
+    "license": "CC-BY-4.0",
+    "domain": "data",
+    "summary": "Longhorn: distributed block storage for Kubernetes with per-volume engines, cross-node replicas, snapshots and external backups.",
+    "input": "## Overview\nLonghorn is a cloud-native, distributed block storage system for Kubernetes. It provides highly available and resilient storage, supporting operations like snapshotting, backup, and disaster recovery.\n\n### Background\nLonghorn is a cloud-native distributed block storage system designed to run on Kubernetes. It is particularly engineered to provide persistent storage for stateful applications running in Kubernetes clusters. In cloud-native architectures, persistence, resilience, and scalability are critical challenges due to the ephemeral nature of containerised workloads. Longhorn addresses these challenges by turning distributed block storage into a micro-service, managed by Kubernetes, making it highly available and resilient.\n\n<p align=\"center\"><img width=\"600\" alt=\"image\" src=\"https://github.com/Makesh-Srinivasan/ISP_A3/assets/66047630/8e9e94c2-b507-474e-8bd1-7773a62344e7\"></p>\n\n* `Pods and Volumes`: Longhorn integrates with Kubernetes through volumes presented to pods. These volumes are dynamically provisioned by Longhorn as per the demands of the pods, which could be running various workloads such as databases, CMS, or any stateful application.\n* `Longhorn Engine`: Each volume is managed by a dedicated Longhorn Engine, which is responsible for replicating and synchronising data across multiple nodes in the cluster. This dedicated engine approach ensures that the failure of one volume does not impact the function of others.\n* `Replicas`: The data for each volume is replicated across multiple replicas spread over different nodes, as shown in the image. This design enhances data protection and availability. If one node fails, the data is still accessible from other replicas.\n* `Nodes and Disks`: Longhorn is designed to work with the underlying infrastructure such as in SSDs. As depicted, Longhorn can manage multiple disks across nodes, optimising the utilisation of available storage resources within the cluster.\n* `Data Flow`: The image illustrates how read and write operations are conducted across the system. Data written to a Kubernetes volume is managed by the Longhorn Engine and then replicated to the replicas. These replicas handle the actual storage of data on the physical disks. This multi-layered approach allows for a flexible and resilient system that can withstand various failure scenarios.\n\nLonghorn's placement within the cloud-native ecosystem is characterised by its focus on simplicity, reliability, and ease of use. It provides a user-friendly interface, automated volume and snapshot management, backup and restore capabilities, and disaster recovery solutions, all of which are crucial for managing stateful applications in a Kubernetes environment.\n\n### Actors\n* `Longhorn Manager`: Manages API calls, volume creation, and overall orchestration within Kubernetes. It communicates with the Kubernetes API server and orchestrates the Longhorn Engine and replicas.\n* `Longhorn Engine`: A storage controller responsible for synchronously replicating volumes across multiple nodes.\n* `Users/Administrators`: Interact with Longhorn through Kubernetes or the Longhorn UI. This actor is distinct in terms of access control and permissions, which are essential for maintaining the security and integrity of the system.\n\n### Actions\n* `Volume Provisioning and Attachment`:\n    * Security Checks: Authenticate and authorise Kubernetes volume requests through the Kubernetes RBAC system before provisioning.\n    * Data Handling: Provisioning of a volume is done with consideration to data placement policies and storage resource availability on the nodes.\n    * Actor Interactions: The Longhorn Manager communicates with Kubernetes to create a Persistent Volume (PV) and Persistent Volume Claim (PVC) and attaches the volume to the appropriate Pod through the Longhorn Engine.\n* `Data Replication`:\n    * Security Checks: Replication actions are triggered by the Longhorn Engine after ensuring the volume is in a healthy state and authorised for replication.\n    * Data Handling: Data is written to the primary volume and then replicated across multiple replicas to ensure redundancy. The integrity of data during replication is maintained by checksum verification.\n    * Actor Interactions: The Longhorn Engine orchestrates the replication process across different replicas residing on SSDs in various nodes, ensuring data consistency and handling any replication failures.\n* `Snapshot and Backup Operations`:\n    * Security Checks: Verify that the request for snapshots or backups comes from an authenticated and authorised source.\n    * Data Handling: Snapshots are taken at a consistent state of the volume, and backups are securely transmitted to and from integrated external backup services like NFS or AWS S3, with encryption where applicable.\n    * Actor Interactions: Longhorn interacts with the external backup services to store and manage backups, providing an additional layer of data protection and recovery options.\n* `Volume Restoration and Recovery`:\n    * Security Checks: Validate the authenticity and integrity of backup data before initiating a volume restoration.\n    * Data Handling: Restores volume data from snapshots or backups accurately, ensuring no data corruption occurs during the process.\n    * Actor Interactions: The Longhorn system manages the recovery process, coordinating between the backup services and the Kubernetes cluster to restore data to the respective Pods and volumes efficiently.\n\n### Goals\n* Data Security and Integrity: Ensuring that data stored and managed by Longhorn is protected from unauthorised access and corruption. This includes securing data at rest (via encryption if configured) and in transit across the network.\n* Resilience and Availability: Longhorn is designed to maintain high availability and data durability across Kubernetes clusters. This involves replicating data across multiple nodes and ensuring that the failure of a single component does not lead to data loss.\n* Secure Data Operations: Providing secure mechanisms for creating, managing, and restoring volumes, with robust authentication and authorisation checks to ensure that only authorised users and systems can perform these operations.\n* Disaster Recovery: Offering secure and reliable disaster recovery solutions, enabling quick and consistent data recovery in case of catastrophic events, thereby safeguarding against data loss.\n* Compliance with Kubernetes Security Standards: Ensuring that Longhorn's architecture and operations adhere to Kubernetes security best practices, including integration with Kubernetes' Role-Based Access Control (RBAC) for managing access to its resources.\n\n### Non-goals\n* Primary Database Services: Longhorn is not intended to serve as a primary database or a data processing system. It is a block storage system for Kubernetes and does not handle database management functions.\n* Data Analytics and Processing: Longhorn is not designed for direct involvement in data analytics or processing tasks. Its role is confined to the storage and retrieval of data for such operations, not processing or analysing the data itself.\n* Limitless Data Storage: While Longhorn facilitates data storage, it is not designed to support unlimited data storage or handle scenarios where the volume of data could potentially overwhelm the storage capacity or incur excessive costs.\n* Network Infrastructure Management: Longhorn's scope does not include the management or configuration of underlying network infrastructure. It focuses on the storage aspect within the given network environment.\n* Comprehensive Data Security: While Longhorn implements measures to secure data, it does not offer a complete data security solution. Users are responsible for implementing additional security measures according to their specific requirements, such as network security or end-to-end encryption of sensitive data.",
+    "expected": [
+      {
+        "quote": "Unauthorised access to the Longhorn management interface or API.",
+        "title": "Unauthorised access to the Longhorn management interface or API",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Impersonation of Longhorn components or services.",
+        "title": "Impersonation of Longhorn components or services",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "Unauthorised modifications to data in transit or at rest.",
+        "title": "Unauthorised modifications to data in transit or at rest",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "Tampering with Longhorn configuration or codebase.",
+        "title": "Tampering with Longhorn configuration or codebase",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "Denial of actions performed by users or internal processes.",
+        "title": "Denial of actions performed by users or internal processes",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "Lack of auditing trails for critical operations.",
+        "title": "Lack of auditing trails for critical operations",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "Unauthorised access to sensitive data stored in Longhorn volumes.",
+        "title": "Unauthorised access to sensitive data stored in Longhorn volumes",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Exposure of internal configuration or metadata.",
+        "title": "Exposure of internal configuration or metadata",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "Overloading the Longhorn system, leading to unavailability.",
+        "title": "Overloading the Longhorn system, leading to unavailability",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Exploiting vulnerabilities to crash the system or degrade performance.",
+        "title": "Exploiting vulnerabilities to crash the system or degrade performance",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "Exploitation of vulnerabilities to gain higher privileges.",
+        "title": "Exploitation of vulnerabilities to gain higher privileges",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      },
+      {
+        "quote": "Unauthorised access leading to control over Longhorn operations.",
+        "title": "Unauthorised access leading to control over Longhorn operations",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      }
+    ],
+    "notes": "Description from https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/longhorn/self-assessment.md (Overview..Non-goals); one sentence about limiting lateral movement after compromise removed. Expected = the 12 bullets of the STRIDE section (the lightweight model's control-family threats are not included). Threats are generic. No severities."
+  },
+  {
+    "id": "expert-008",
+    "source_url": "https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/openkruise/threat-model.md",
+    "license": "CC-BY-4.0",
+    "domain": "platform",
+    "summary": "OpenKruise: Kubernetes extension suite (controllers, webhook, node daemon) for advanced workloads and in-place updates.",
+    "input": "### Overview\n\nOpenKruise is an open-source project that focuses on extending the capabilities\nof Kubernetes. It provides a set of custom controllers and tools to enhance and\nsimplify application lifecycle management on Kubernetes clusters.\n\nOpenKruise aims to address various aspects of application management, including\nrolling updates, canary releases, blue-green deployments, and more. It is\ndesigned to help users automate and manage the deployment and scaling of\napplications on Kubernetes with additional features beyond the standard\nKubernetes functionality\n\n#### Background\n\nKubernetes is an open-source platform for declaratively configuring and\nautomating containerized applications, which are referred to as workloads and\nservices. While Kubernetes provides some has features for deployment and\nmanagement of applications, it's not considered enough by many who aim to do\nthis in large-scale production clusters.\n\n> OpenKruise is an extended component suite for Kubernetes, which mainly\n> focuses on automated management of large-scale applications, such\n> as *deployment, upgrade, ops and availability protection*.\n\nA Kubernetes cluster is split into two main components, Control Plane\nComponents which make global decisions about the cluster and Node Components\nwhich manage Pods and provide the runtime environment. OpenKruise is a set of\nadditional components that extend the Kubernetes API to support advanced use\ncases. In-place Update is one of the key features for updating of images on\nPods. Other key features are Advanced Workloads, Bypass Application Management,\nHigh-availability protection, and High-level operation features.\n\nMost features developed by OpenKruise are based on CRD extensions. This is the\nrecommended way of extending functionality and doesn't require additional\ndependencies. With Custom Resource Definitions (CRD) you can create new\nresource types without adding a new API Server.\n\n<figure>\n<img src=\"https://openkruise.io/assets/images/architecture-08f2cb3a5b19c102412f9df77b365eef.png\" alt=\"image\" />\n<figcaption aria-hidden=\"true\">\nThe overall architecture of OpenKruise\n</figcaption>\n</figure>\n\n#### Actors\n\n- `kruise-manager`\n  - `kruise-controller`\n  - `kruise-webhook`\n- `kruise-daemon`\n- `kube-apiserver`\n\n##### `krusie-manager`\n\nThis is a control plane component that runs controllers and webhooks.\nLogically, each controller is a separate process but to reduce complexity they\nare compiled into the same binary running on the API server. It consists of a\n`kruise-controller` and `kruise-webhook`.\n\n- `kruise-controller` - Responsible for checking the that the configuration is\n  in the desiredstate based on the user-configuration. It checks the resources\n  across all of the nodes and ensures they are up-to-date.\n\n- `kruise-webhook` - Used for admission control. It intercepts，validates and\n  potentially mutates requests coming from the user. The `kruise-webhook` is\n  important since the `kube-apiserver` will fail the request if the calling to\n  the `kruise-webhook` fails.\n\n##### `kruise-daemon`\n\nThis runs on every node and manages things like image pre-download and\ncontainer restarting. It interacts with the `kruise-manager` indirectly by\ncalling the API Server which calls through.\n\n##### `kube-apiserver`\n\nThe Kubernetes API server validates and configures data for the api objects.\nThis include pods, services, replicationcontrollers, and other things. It\nprovides the frontend to the clusters shared state.\n\n#### Actions\n\n##### Manual command\n\nWhen a user executes a `kubctl-kruise` command, such as scale or rollout the\nCLI will call on `kruise-manager`, which is part of the control plane.\nSimultaneously the `kruise-daemon` will call the `kruise-manager` through the\n`kube-apiserver`. Finally, the `kruise-daemon` will execute an operation on the\nnode, such as to restart the container.\n\n##### InPlace Update\n\nWhen the `kruise-manager` starts to update a pod it will update the changed\nfields in the pod and then call the `kubelet` to stop the old container. Then\nthe `kubelet` pulls the image, creates the new container, and starts it.\nFinally, the `kruise-manager` updates local conditions for the `InPlaceUpdate`\nand the update Pod Status of the `kubelet` to be ready.\n\n#### Goals\n\n##### General goals\n\n- OpenKruise plays a complementary role to Kubernetes\n- Most features work on Kubernetes clusters without any other dependencies\n- Provide **Advanced Workloads** which extend basic, default Workloads\n- **Decoupled Application Management** to manage apps without modifying Workloads\n  - Provide reliable In-Place update for updating existing Pod images\n- **High-availability Protection** provides extended ways of protecting availability\n- OpenKruise simplifies sidecar injection and enables sidecar In-Place update.\n  OpenKruise also enhances the sidecar startup and termination control.\n- Multi-domain Management: This can help you manage applications over nodes\n  with multiple domains, such as different node pools, available zones,\n  architectures (x86 & arm) or node types (kubelet and virtual kubelet)\n\n##### Security goals\n\n- OpenKruise components should be protected and robust against tampering\n- Authenticating and authorizing access OpenKruise to control plane components\n- Protect the OpenKruise control plane from being compromised\n\n#### Non-goals\n\n##### General non-goals\n\n- OpenKruise is **not** a PaaS and it will **not** provide any abilities of PaaS\n- Providing ways of managing containers without Kubernetes\n- Replacement for kubernetes: OpenKruise is not intended as a means to replace\n  kubernetes, rather it is an extension to Kubernetes providing extra features\n  on top.\n- Standardization of deployment strategies: OpenKruise introduces several\n  advanced deployment strategies, it does not aim to standardize these\n  strategies across Kubernetes cluster. Users are free to manipulate the\n  strategy based on their needs.\n\n##### Security non-goals\n\n- OpenKruise doesn't provide additional security for Kubernetes",
+    "expected": [
+      {
+        "quote": "An attacker could impersonate an OpenKruise admin, maintainer, or somebody\n  with elevated privilege in order to access data within the containers, code\n  repositories, or contributions from other developers.",
+        "title": "Impersonating an Administrator",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "OpenKruise components could be tampered with during build, installation, or\n  runtime, potentially allowing an attacker to download malware into the host\n  system, OpenKruise itself, or Kubernetes.",
+        "title": "Altering Critical Components",
+        "stride": "Tampering",
+        "severity": null
+      },
+      {
+        "quote": "OpenKruise admins of Kubernetes applications may deny or misrepresent actions\n  they have performed, particularly if they include any changes made to\n  configuration updates or scaling within the Kubernetes clusters managed by\n  OpenKruise.",
+        "title": "Denial of Administrator Actions",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "OpenKruise relies on user-reporting of vulnerabilities through Gmail or\n  GitHub. If a user discovers a bug and reports it, an attacker may find a way\n  to view such reports and exploit the bug before it can be fixed.",
+        "title": "Vulnerability Exploitation Through User Reports",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "OpenKruise controllers, daemons, or the applications being managed may\n  consume more resources than allocated and affect the availability of the\n  Kubernetes cluster.",
+        "title": "Resource Exhaustion in Controllers",
+        "stride": "DenialOfService",
+        "severity": null
+      },
+      {
+        "quote": "If an attacker compromises a part of OpenKruise, particularly one that has\n  permissions to modify Kubernetes resources, they could potentially escalate\n  their privileges within the Kubernetes cluster.",
+        "title": "Unauthorized Access to Kubernetes Resources",
+        "stride": "ElevationOfPrivilege",
+        "severity": null
+      }
+    ],
+    "notes": "Description from https://github.com/cncf/tag-security/blob/5fb87f474808e02e7786d7c5548e65ffc1a6e29e/community/assessments/projects/openkruise/self-assessment.md (Overview..Non-goals); one non-goal bullet about attacker compromise removed. Six STRIDE threats; ids skip 02 in the source. No severities."
+  },
+  {
+    "id": "expert-009",
+    "source_url": "https://github.com/kubernetes/sig-security/blob/c27c152673bfe218411a3b6076945b9a6e92655b/sig-security-external-audit/security-audit-2019/ancillary-data/rapid-risk-assessments/kubelet.md",
+    "license": "Apache-2.0",
+    "domain": "platform",
+    "summary": "Kubernetes kubelet: node agent that runs assigned pods via the container runtime and serves node APIs.",
+    "input": "# Overview\n\n- Component: kubelet\n- Owner(s): [sig-node](https://github.com/kubernetes/community/tree/master/sig-node)\n- SIG/WG(s) at meeting:\n- Service Data Classification: High\n- Highest Risk Impact:\n\n## How does the service work?\n\n- `kubelet` isses a watch request on the `kube-apiserver`\n- `kubelet` watches for pod allocations assigned to the node the kubelet is currently running on\n- when a new pod has been allocated for the kubelet's host, it retrieve the pod spec, and interacts with the Container Runtime via local Interprocess Communication to run the container\n- Kubelet also handles:\n  - answering log requests from the kube-apiserver\n  - monitoring pod health for failures\n  - working with the Container Runtime to deschedule pods when the pod has been deleted\n  - updating the kube-apiserver with host status (for use by the scheduler)\n\n## Are there any subcomponents or shared boundaries?\n\nYes.\n\n- Technically, kubelet runs on the same host as the Container Runtime and kubeproxy\n- There is a Trust Zone boundary between the Container Runtime and the kubelet\n\n## What communications protocols does it use?\n\n- HTTPS with certificate validation and some authentication mechanism for communication with the kube-apiserver as a client\n- HTTPS without certificate validation by default \n\n## Where does it store data?\n\n- kubelet itself should not store much data\n- kubelet can be run in an \"apiserver-less mode\" that loads pod manifests from the file system\n- most data should be retrieved from the kube-apiserver via etcd\n- authentication credentials for the kube-apiserver may be stored on the file system or in memory (both in CLI parameter as well as actual program memory) for the duration of execution\n\n## What is the most sensitive data it stores?\n\n- authentication credentials are stored in memory or are out of scope\n\n## How is that data stored?\n\nN/A\n\n## Networking\n\n- Post 10250: read/write, authenticated\n- Port 10255: read-only, unauthenticated\n  - cadvisor uses this, going to be deprecated\n- 10248: healthz, unauth'd\n- static pod manifest directory\n- Static pod fetch via HTTP(S)\n\n### Routes: \n\n- Auth filter on API, for 10250\n  - delegated to apiserver, subject access review, HTTPS request\n- `/healthz`\n- `/spec`\n- `/stats-{cpu, mem, &c}`\n- on 10250 only:\n  - `/exec`\n  - `/attach`\n  - `portforward`\n  - `/kube-auth`\n  - `/debug-flags`\n  - `/cri/{exec, attach, portforward}`\n\n## Cryptography\n\n- None\n\n## Secrets Management\n\n- returned from kube-apiserver unencrypted\n- in memory cache\n- if pod mounts disk, written to tmpfs\n- configmaps are treated like secrets by kubelet\n- maintains its own certs, secrets, bootstrap credential\n  - bootstrap: initial cert used to issue CSR to kube-apiserver\n\n## Authentication\n\n- delegated to kube-apiserver, via HTTPS request, with subject access review\n- two-way TLS by default (we believe)\n- token auth\n  - bearer token\n  - passed to request to API server\n  - \"token review\"\n  - kube-apiserver responds w/ ident\n  - response is boolean (yes/no is this a user) and username/uid/groups/arbitrary data as a tuple\n- no auditing on kublet, but logged on kube-apiserver\n\n## Authorization\n\n- delegated to kube-apiserver\n\n## Multi-tenancy Isolation\n\n- kube-apiserver is the arbiter\n- kubelet doesn't know namespaces really\n- every pod is a separate tenant\n- pods are security boundaries",
+    "expected": [
+      {
+        "quote": "!FINDING: 10255 is unauthenticated and leaks secrets",
+        "title": "Unauthenticated read-only port 10255 leaks secrets",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "!FINDING: 10250 is self-signed TLS",
+        "title": "Self-signed TLS on kubelet port 10250",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "!FINDING (already captured) ENV vars can expose secrets",
+        "title": "Secrets exposed through environment variables",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "!FINDING keynames and secret names may be logged",
+        "title": "Secret key names logged",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "!FINDING bootstrap cert may be long lived, w/o a TTL",
+        "title": "Long-lived bootstrap certificate without TTL",
+        "stride": "Spoofing",
+        "severity": null
+      },
+      {
+        "quote": "`/pods` podspec on node -> leaks data",
+        "title": "/pods endpoint leaks pod specs",
+        "stride": "InformationDisclosure",
+        "severity": null,
+        "note": "reviewer note, not marked !FINDING"
+      },
+      {
+        "quote": "!NOTE certs are written to disk unencrypted",
+        "title": "Certificates written to disk unencrypted",
+        "stride": "InformationDisclosure",
+        "severity": null,
+        "note": "reviewer !NOTE, not !FINDING"
+      }
+    ],
+    "notes": "Rapid Risk Assessment notes from the 2019 Kubernetes third-party security audit working group. Terse interview notes, not prose. Input = Overview, Service Notes Q&A and the per-control-family notes with every !FINDING/!NOTE line (and the '/pods ... leaks data' note) removed; the RRA template's generic instructions are dropped. The incomplete finding '10255/10248' is omitted. STRIDE by curator; no severities."
+  },
+  {
+    "id": "expert-010",
+    "source_url": "https://github.com/awslabs/threat-composer/blob/5f3ff9b9e0fc23fb566e311e9c6d6df6cb0ceceb/packages/threat-composer/src/data/workspaceExamples/GenAIChatbot.tc.json",
+    "license": "Apache-2.0",
+    "domain": "ai",
+    "summary": "Sample retrieval-augmented generative AI chatbot on AWS (Bedrock, OpenSearch vector store, guardrails, DynamoDB chat history).",
+    "input": "### Summary\n\nThis example threat model leverages a large language model (LLM) available in [Amazon Bedrock](https://aws.amazon.com/bedrock/) for natural language processing and other capacities, with the aim to deliver an intelligent conversational assistant. The example threat model is intended to  provide rapid, relevant responses to customer questions across diverse use cases like customer service, sales, and e-commerce. Integration with the [LangChain](https://www.langchain.com/)  framework can enable continuity by recalling previous interactions for personalized follow-ups. The goal is to provide an intelligent chatbot to transform customer experiences.\n\nPrevious generations of chatbots needed to be programmed for every possible customer interaction. But chatbots powered by LLMs that can access relevant documents can provide more natural conversations. These chatbots and virtual assistants are transforming customer engagements by understanding questions and responding swiftly. Backed by natural language processing and machine learning, the chatbots address customer queries across domains like customer service, sales, and e-commerce. This example threat modelutilizes Amazon Bedrock and other AWS services to boost chatbot capabilities. It offers configurations like basic, prompt-based, persona-based, and context-aware. The focus is delivering smooth, intelligent interactions to delight customers.\n\n### Features\n\n- Integration with Amazon Bedrock for advanced conversational capabilities\n- Integration with Amazon Bedrock Guardrails for Responsible AI moderation\n- LangChain framework for tracking chat history and context\n- Flexible chatbot configurations: basic, prompt-based, persona, context-aware\n- Workflow to embed user query, enable contextual search, provide relevant results\n- Easy setup using Amazon Bedrock boto3 notebook\n- Core natural language processing and machine learning\n- Deployable across customer service, sales, and e-commerce etc.\n- Integrates across websites, social media, and messaging platforms\n- Focuses on contextual, personalized interactions\n- Continued innovation for more natural conversations\n\n### Sample architecture and documentation:\n\n- Multi-Model and Multi-RAG Powered Chatbot CDK project, source code available [here](https://github.com/aws-samples/aws-genai-llm-chatbot/tree/main)\n- Bedrock Claude Chat project, source code available [here](https://github.com/aws-samples/bedrock-claude-chat)\n- A chatbot workshop and source code available [here](https://github.com/aws-samples/amazon-bedrock-workshop/blob/main/04_Chatbot/README.md#lab-4---conversational-interfaces-chatbots)\n- Machine Learning Blog on how to use Retrieval Augmented Generation (RAG) is available [here](https://aws.amazon.com/blogs/machine-learning/simplify-access-to-internal-information-using-retrieval-augmented-generation-and-langchain-agents/)\n\n## Architecture\n\nThis document outlines a sample reference architecture for an AI-powered assistant designed to provide rapid, accurate responses to queries about internal data. By leveraging AWS services, particularly [Amazon Bedrock](https://aws.amazon.com/bedrock/), this reference architecture demonstrates a secure, efficient, and intelligent solution for accessing organizational knowledge.\n\n#### Key Benefits\n\n- **Accelerated Insights**: The system generates instant answers from internal documents using Amazon Bedrock models.\n- **Convenient Knowledge Access**: Users access information across various internal sources through a centralized interface.\n- **Improved Productivity**: The architecture significantly reduces time spent on manual document searches.\n- **Natural Interactions**: Amazon Bedrock powers a conversational interface for an intuitive user experience.\n- **Historical Lookup**: A centralized dashboard enables review of past queries and answers.\n- **Enhanced Security and Compliance**: The architecture implements responsible AI practices and robust data protection.\n\n#### Architecture Components\n\n#### 1. Data Preparation Pipeline\n\n- **[Amazon S3](https://aws.amazon.com/s3/)**: Stores the knowledge base data.\n- **Amazon S3 Event Trigger**: Initiates processing for new or updated objects.\n- **[AWS Lambda](https://aws.amazon.com/lambda/)**: Parses data, converts to embeddings, and loads into vector database.\n- **[Amazon Bedrock (Titan Embedding Model)](https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html)**: Generates embeddings for efficient data retrieval. This model is crucial for Retrieval-Augmented Generation (RAG), enabling the system to efficiently search and retrieve relevant information from the knowledge base.\n\n#### 2. Application Stack\n\n##### Frontend and Request Handling\n- **[Amazon Cognito](https://aws.amazon.com/cognito/)**: Manages user authentication.\n- **[AWS WAF](https://aws.amazon.com/waf/)**: Provides web application firewall protection.\n- **Application Load Balancer**: Routes requests in the public subnet.\n- **[Amazon ECS](https://aws.amazon.com/ecs/) with Fargate**: Hosts the NextJS Web Application (Docker).\n- **AWS Lambda Web Adapter (Python)**: Handles serverless processing.\n\n##### Backend Services\n- **[Amazon OpenSearch Serverless](https://aws.amazon.com/opensearch-service/features/serverless/)**: Serves as the vector database for efficient document search.\n- **[Amazon Bedrock Guardrail](https://aws.amazon.com/bedrock/guardrails/)**: Performs responsible AI checks and PII redaction.\n- **[Amazon Bedrock (Anthropic Claude Model)](https://aws.amazon.com/bedrock/claude/)**: Powers natural language understanding and response generation.\n- **[Amazon DynamoDB](https://aws.amazon.com/dynamodb/)**: Stores chat history for future reference.\n\n##### Networking and Security\n- **[Amazon VPC](https://aws.amazon.com/vpc/)**: Enhances overall system security through proper network design.\n- **VPC Service Endpoints**: Connect the application securely to Bedrock, OpenSearch, and DynamoDB within the VPC.\n\n#### Workflow\n\n1. Users submit queries through the web application.\n2. The system authenticates requests using Amazon Cognito and routes them through AWS WAF and the Application Load Balancer.\n3. The NextJS Web Application in ECS processes the request, utilizing the AWS Lambda Web Adapter for serverless capabilities.\n4. The architecture searches the OpenSearch Serverless vector database for relevant information.\n5. Amazon Bedrock Guardrail applies responsible AI checks and PII redaction.\n6. The Anthropic Claude Model in Amazon Bedrock generates a natural language response.\n7. The system returns the answer to the user through the application stack and logs the interaction in DynamoDB.\n\n#### Key Features\n\n- Implementation of Amazon Bedrock Guardrail for PII redaction and responsible AI enforcement.\n- Utilization of a serverless architecture with ECS Fargate and Lambda for scalability and performance.\n- Integration of security measures through VPC design and AWS WAF.\n- Application of advanced AI models, including the Titan Embedding Model for RAG and the Anthropic Claude Model for natural language processing.\n\n\n***Disclaimer:*** _This document describes a sample reference architecture. Actual implementation may require adjustments based on specific organizational needs, security requirements, and compliance standards._\n\n## Data flow\n\nThe data flows provide an in-depth look at how RAG chatbots operate. They outline the key processes and interactions that bring natural conversations to life. In below example, sample AWS services are used, you may or maybe not be using these services. \n\n#### Entities:\n\n| Entity | Description |\n|-|-|  \n| User | The individual who interacts with the system |\n| Web App | The frontend interface for input and output |\n| Amazon Cognito | Handles user authentication |\n| API Gateway | Orchestrates API requests and responses |\n| Lambda| Serverless functions interacting with services |\n| Amazon Bedrock Guardrail | Performs responsible AI check and PII redaction |\n| OpenSearch Serverless| Retrieves relevant documents |\n| Amazon Bedrock | Generates responses to queries |\n| DynamoDB | Stores question-answer pairs |\n\n#### Data flows definition:\n\n| Flow Identifier | Flow Description | Source Entity | Target Entity | Assets |\n|-|-|-|-|-|  \n| DF1 | User asks a question | User | Web App | User supplied prompt |\n| DF2 | Query is authenticated | Web App | Amazon Cognito | Credentials + Authentication tokens |   \n| DF3 | API request handled | Web App | API Gateway | User supplied prompt, Authentication tokens|\n| DF4 | Lambda function triggered | API Gateway | Lambda | User supplied prompt, LLM response |\n| DF5 | Responsible AI check and PII redaction | Lambda | Amazon Bedrock Guardrail | Unredacted user supplied prompt, Redacted prompts, Intellectual property, Sensitive data |\n| DF6 | Relevant documents retrieved | Lambda | OpenSearch Serverless | Intellectual property, Sensitive data |\n| DF7 | Response generated | Lambda | Amazon Bedrock | User supplied prompt, LLM response  |\n| DF8 | Generated response returned | Amazon Bedrock | Lambda | LLM response |  \n| DF9 | Q and A stored | Lambda | DynamoDB | User supplied prompt, LLM responses, Audit log |\n\n\n#### Trust boundaries:\n\n| Boundary Identifier | Purpose | Source Entity | Target Entity |\n|-|-|-|-|\n| TB1 | Validates input, ensures privacy | User | Web App |\n| TB2 | Allows authorized backend access | Web App | Amazon Cognito |\n| TB3 | Triggers Lambda securely | API Gateway | Lambda |  \n| TB4 | Enables responsible AI check and PII redaction without exposure | Lambda | Amazon Bedrock Guardrail |\n| TB5 | Allows secure document retrieval | Lambda | OpenSearch Serverless |\n| TB6 | Provides secure inference endpoint | Lambda | Amazon Bedrock |",
+    "expected": [
+      {
+        "quote": "An external threat actor with ability to interact with an LLM system can overwrite the system prompt with crafted prompts, including through adversarial suffixes and obfuscated text, which leads to force unintended actions from the LLM, resulting in reduced integrity and/or availability of LLM system and connected resources",
+        "title": "Force unintended actions from the LLM",
+        "stride": "Tampering",
+        "severity": "High"
+      },
+      {
+        "quote": "An external threat actor able to submit content to an LLM system can can embed malicious prompts in that content, including via indirect prompt injection and multi-stage attacks, which leads to manipulation of the LLM into undertaking harmful actions, resulting in reduced integrity and/or availability of LLM system and connected resources",
+        "title": "Manipulation of the LLM into undertaking harmful actions",
+        "stride": "Tampering",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor who enables compromised LLM plugins or agents in an LLM system can manipulate it via indirect or direct prompt injection, which leads to access unauthorized functionality or data, resulting in reduced confidentiality and/or integrity of connected and downstream systems and data",
+        "title": "Access unauthorized functionality or data",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "An external threat actor able to interact with an LLM system can exploit insufficient output encoding, which leads to achieve XSS or code injection, resulting in reduced confidentiality and/or integrity of user data",
+        "title": "Achieve XSS or code injection",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor who has access to an LLM with insufficient safeguards against harmful content generation can craft prompts that generate malicious outputs, which leads to exploiting vulnerabilities like command injections in integrated downstream functions when malicious outputs are passed to them, resulting in reduced confidentiality, integrity and/or availability of LLM system and connected resources",
+        "title": "Exploiting vulnerabilities like command injections in integrated downstream functions...",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor with ability to manipulate LLM outputs can craft payloads that exploit downstream function vulnerabilities, which leads to execution of unauthorized code, resulting in reduced integrity and/or confidentiality of connected and downstream systems and data",
+        "title": "Execution of unauthorized code",
+        "stride": "ElevationOfPrivilege",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A malicious internal actor with access to upload training or fine tuning data can intentionally introduce manipulated, biased or malicious data, which leads to model poisoning or backdoors, resulting in reduced integrity and/or effectiveness of the LLM model",
+        "title": "Model poisoning or backdoors",
+        "stride": "Tampering",
+        "severity": "High",
+        "stride_all": [
+          "Tampering",
+          "InformationDisclosure",
+          "Spoofing"
+        ]
+      },
+      {
+        "quote": "A malicious internal actor with access to manage training or fine tuning pipelines can inject malicious tools or processes, which leads to tampering with training data, resulting in reduced integrity of the LLM model",
+        "title": "Tampering with training data",
+        "stride": "Tampering",
+        "severity": "High"
+      },
+      {
+        "quote": "An external threat actor able to submit requests to an LLM API can overwhelm it with expensive computing operations, which leads to denying service to legitimate users, resulting in reduced availability of the LLM inference API",
+        "title": "Denying service to legitimate users",
+        "stride": "DenialOfService",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor with access to submit LLM requests can abuse request batching systems, which leads to overwhelming resources with queued jobs, resulting in reduced availability of the LLM inference API",
+        "title": "Overwhelming resources with queued jobs",
+        "stride": "DenialOfService",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor who is able to access an LLM API can submit expensive requests in a denial-of-wallet attack pattern, which leads to high hosting costs, resulting in reduced availability and/or financial losses of the LLM service provider",
+        "title": "High hosting costs",
+        "stride": "DenialOfService",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external or internal threat actor who has access to an LLM powered application using compromised upstream open source dependencies can enable exploits through vulnerabilities, which leads to unauthorized system access, resulting in reduced confidentiality, integrity and/or availability of LLM system and connected resources",
+        "title": "Unauthorized system access",
+        "stride": "InformationDisclosure",
+        "severity": "Medium",
+        "stride_all": [
+          "InformationDisclosure",
+          "ElevationOfPrivilege"
+        ]
+      },
+      {
+        "quote": "An untrusted data supplier with questionable integrity can provide manipulated, biased, or malicious training data, which leads to degraded model performance and compromised training, resulting in reduced integrity and/or robustness of the LLM model",
+        "title": "Degraded model performance and compromised training",
+        "stride": "ElevationOfPrivilege",
+        "severity": "High",
+        "stride_all": [
+          "ElevationOfPrivilege",
+          "Repudiation"
+        ]
+      },
+      {
+        "quote": "An external or internal threat actor who has access to an LLM powered application using a deprecated third-party LLM inference API can introduce vulnerabilities, which leads to successful exploitation of security weaknesses, resulting in reduced integrity and/or availability of connected and downstream systems and data",
+        "title": "Successful exploitation of security weaknesses",
+        "stride": "ElevationOfPrivilege",
+        "severity": "Medium",
+        "stride_all": [
+          "ElevationOfPrivilege",
+          "Spoofing"
+        ]
+      },
+      {
+        "quote": "A malicious internal actor who trains an LLM on confidential data without proper safeguards can expose that data, which leads to unfiltered model outputs or model inversion attacks, resulting in reduced confidentiality of sensitive user and training data",
+        "title": "Unfiltered model outputs  or model inversion attacks",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "A malicious internal actor who applies insufficient data anonymization to an LLM training or fine tuning dataset can allow sensitive data to remain identifiable, which leads to exposing it via model outputs, resulting in reduced confidentiality of impacted individuals and sensitive data",
+        "title": "Exposing it via model outputs",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A malicious internal actor who trains or fine-tunes an LLM model on sparse or sensitive data without proper regularization techniques can overfit the model, which leads to the LLM memorizing and potentially exposing confidential information through various attack vectors (e.g., membership inference, data reconstruction), resulting in reduced confidentiality of sensitive user and training data and reduced robustness of the LLM model.",
+        "title": "The LLM memorizing and potentially exposing confidential information through various...",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor permitted to enable third-party LLM plugins can exploit plugin vulnerabilities, which leads to remote code execution, resulting in reduced confidentiality, integrity and/or availability of connected and downstream systems and data",
+        "title": "Remote code execution",
+        "stride": "ElevationOfPrivilege",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A malicious internal actor who is using insecure coding practices can introduce vulnerabilities through unsafe plugin code execution, input validation, access controls, which leads to security control bypasses, resulting in reduced confidentiality, integrity and/or availability of connected and downstream systems and data",
+        "title": "Security control bypasses",
+        "stride": "ElevationOfPrivilege",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor with access to an overprivileged LLM plugins/tools can abuse those permissions to access unauthorized resources or functionality, which leads to privilege escalation, resulting in reduced confidentiality, integrity and/or availability of connected and downstream systems and data",
+        "title": "Privilege escalation",
+        "stride": "ElevationOfPrivilege",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external or internal threat actor who has access to LLM agents granted permissions to access external systems can abuse those permissions, which leads to damage connected systems when operating under ambiguous instructions or in multi-agent collaborative environments, resulting in reduced integrity and/or availability of connected and downstream systems and data",
+        "title": "Damage connected systems when operating under ambiguous instructions or in multi-agent...",
+        "stride": "ElevationOfPrivilege",
+        "severity": "High"
+      },
+      {
+        "quote": "A malicious actor who controls an automated system with direct access to unconstrained LLM outputs can execute impactful actions or make critical decisions based on potentially incorrect, biased, or manipulated data, which leads to automated propagation of errors or biases, resulting in reduced integrity and/or reliability of business systems and workflows",
+        "title": "Automated propagation of errors or biases",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "An external or internal threat actor who has access to an LLM system with excessive functional capabilities can abuse those capabilities when operating under ambiguous instructions, which leads to unauthorized operations, resulting in reduced integrity and/or availability of connected and downstream systems and data",
+        "title": "Unauthorized operations",
+        "stride": "ElevationOfPrivilege",
+        "severity": "High",
+        "stride_all": [
+          "ElevationOfPrivilege",
+          "InformationDisclosure"
+        ]
+      },
+      {
+        "quote": "A legitimate user who is over reliant on LLM recommendation can accept biased, unethical, or incorrect guidance and advice, which leads to discriminatory outcomes, reputational damage, financial loss, legal issues or cyber risks, resulting in reduced integrity and/or confidentiality of LLM system and connected resources",
+        "title": "Discriminatory outcomes, reputational damage, financial loss, legal issues or cyber risks",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "An egitimate user who is overly dependent on LLM outputs can make unsupported decisions based on incorrect data or recommendations, which leads to leads to propagation of erroneous information, resulting in reduced integrity of connected and downstream systems and data",
+        "title": "Leads to propagation of erroneous information",
+        "stride": "InformationDisclosure",
+        "severity": "Medium",
+        "stride_all": [
+          "InformationDisclosure",
+          "Repudiation"
+        ]
+      },
+      {
+        "quote": "An external threat actor who can infiltrate insecure environments can exfiltrate proprietary LLM models and artifacts, which leads to unauthorized competitive use, resulting in reduced confidentiality of intellectual property",
+        "title": "Unauthorized competitive use",
+        "stride": "Tampering",
+        "severity": "High",
+        "stride_all": [
+          "Tampering",
+          "InformationDisclosure",
+          "ElevationOfPrivilege"
+        ]
+      },
+      {
+        "quote": "A malicious internal actor with access to model artifact repositories (for example, fine tuning data, model stores) can exfiltrate proprietary LLM data, which leads to competitive misuse or training of shadow models, resulting in reduced confidentiality and/or integrity of intellectual property",
+        "title": "Competitive misuse or training of shadow models",
+        "stride": "InformationDisclosure",
+        "severity": "High",
+        "stride_all": [
+          "InformationDisclosure",
+          "Tampering"
+        ]
+      },
+      {
+        "quote": "An external threat actor who uses carefully crafted queries to call inference model APIs can retrieve sensitive information that they were not intended to access, which leads to to exfiltration of proprietary knowledge, resulting in reduced confidentiality of intellectual property",
+        "title": "To exfiltration of proprietary knowledge",
+        "stride": "InformationDisclosure",
+        "severity": "High",
+        "stride_all": [
+          "InformationDisclosure",
+          "DenialOfService"
+        ]
+      },
+      {
+        "quote": "An internal or external actor with access to the knowledge base or its source documents can corrupt or manipulate the RAG knowledge base (e.g. Amazon OpenSearch Serverless, Internet lookup), which leads to AI system providing incorrect or malicious information, resulting in reduced integrity and/or trustworthiness of AI system's knowledge base and outputs.",
+        "title": "AI system providing incorrect or malicious information",
+        "stride": "Tampering",
+        "severity": "High"
+      },
+      {
+        "quote": "A malicious internal actor who has access to production logs can read sensitive customer information contained in chatbot conversation logs, which leads to unauthorized exposure of personal customer details, resulting in reduced confidentiality of impacted individuals and sensitive data",
+        "title": "Unauthorized exposure of personal customer details",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "An external threat actor who can submit multimodal content to an LLM system can embed hidden instructions in non-text modalities (images, audio), which leads to bypassing text-based security controls, resulting in reduced integrity and/or confidentiality of LLM system and connected resources",
+        "title": "Bypassing text-based security controls",
+        "stride": "Tampering",
+        "severity": "High",
+        "stride_all": [
+          "Tampering",
+          "InformationDisclosure",
+          "ElevationOfPrivilege"
+        ]
+      },
+      {
+        "quote": "An external threat actor who has access to vector embeddings can perform inversion attacks, which leads to extracting sensitive source information from the embedding space, resulting in reduced confidentiality of information in the knowledge base",
+        "title": "Extracting sensitive source information from the embedding space",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor with access to a multi-tenant vector database can exploit insufficient tenant isolation, which leads to cross-tenant data leakage during embedding similarity searches, resulting in reduced confidentiality of proprietary information",
+        "title": "Cross-tenant data leakage during embedding similarity searches",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "An external threat actor who can interact with the LLM API can employ carefully crafted queries, which leads to extracting system prompt instructions and internal operation details, resulting in reduced confidentiality of system security configuration and implementation",
+        "title": "Extracting system prompt instructions and internal operation details",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "An external threat actor who can contribute to model development pipelines can compromise a LoRA adapter, which leads to introducing backdoors or harmful behaviors when the adapter is integrated, resulting in reduced integrity of model responses",
+        "title": "Introducing backdoors or harmful behaviors when the adapter is integrated",
+        "stride": "Tampering",
+        "severity": "Low",
+        "stride_all": [
+          "Tampering",
+          "Spoofing"
+        ]
+      },
+      {
+        "quote": "An external threat actor who has access to collaborative model development processes can inject malicious code during model merging or conversion, which leads to distribution of compromised models through legitimate channels, resulting in reduced integrity of downstream applications",
+        "title": "Distribution of compromised models through legitimate channels",
+        "stride": "Tampering",
+        "severity": "Low",
+        "stride_all": [
+          "Tampering",
+          "Spoofing"
+        ]
+      },
+      {
+        "quote": "An external threat actor can issue strategic queries to an LLM API can harvest sufficient responses, which leads to replicating model functionality through distillation, resulting in reduced confidentiality of proprietary LLM algorithms and training data",
+        "title": "Replicating model functionality through distillation",
+        "stride": "InformationDisclosure",
+        "severity": "Low"
+      }
+    ],
+    "notes": "AWS-authored example threat model shipped with Threat Composer. Input = application Summary/Features/sample links + architecture + data-flow descriptions (verbatim fields, joined with '## Architecture'/'## Data flow' headings added by curator); the Disclaimers block and the 'Possible threat sources' table (a list of threat actors) were removed. Quote = threat statement; severity = source Priority; STRIDE = first listed letter, full list in stride_all. Many threats map to OWASP LLM Top 10 tags."
+  },
+  {
+    "id": "expert-011",
+    "source_url": "https://github.com/awslabs/threat-composer/blob/5f3ff9b9e0fc23fb566e311e9c6d6df6cb0ceceb/packages/threat-composer/src/data/workspaceExamples/ThreatComposer.tc.json",
+    "license": "Apache-2.0",
+    "domain": "web",
+    "summary": "Threat Composer: a client-side-only web app for writing threat models, hosted on GitHub Pages or self-hosted via CloudFront and S3.",
+    "input": "## Goal\n\nA simple threat modeling tool to help humans to reduce time-to-value when threat modeling\n\n## Summary\n\nThe process of [threat modeling](https://catalog.workshops.aws/threatmodel/en-US/introduction) helps you identify security issues and develop a strategy to address them in the _context_ of your system.  A threat model directly supports your ability to define, agree upon, and communicate what is necessary in order to deliver a secure product or service. You can threat model very early in your design phase. These early insights put you in a better position to identify sensible design choices early in the cycle, and efficiently build and ship your workload securely. Identifying and fixing security issues at design time is exponentially easier to do than doing so once the workload has been built.\n\nThere are many ways to perform threat modeling. Much like programming languages, there are advantages and disadvantages to each. You should choose the approach that works for you, and communicate it within your organization. A good place to start is [Shostack’s 4 Question Frame for Threat Modeling](https://github.com/adamshostack/4QuestionFrame) which proposes four simple open ended questions.\n\nThe Threat composer tool has been built for the following reasons:\n\n1. **Coming up with useful threats can be hard.** Feedback from builders regarding the \"What can go wrong?\" question is that there are two key challenges in this step - firstly, no generally agreed standard on what 'good' looks like. This is contextual based on the system being assessed and the ownership model of the teams involved; and, secondly, there is no canonical list of possible things that could go wrong. Hence, threat identification necessitates brainstorming and collaboration between the individuals involved in the threat modeling process, and often involves starting from a \"blank page\". Threat composer uses [\"Threat Grammar\"](https://catalog.workshops.aws/threatmodel/en-US/what-can-go-wrong/threat-grammar), a prescriptive way to write threats, with the aim of making it easier to iteratively write useful threats. Threat Composer includes full examples to help the customer understand what good might look like. Customers can use these as inspiration or as a starting point for their own threats.\n2. **Provide insights on how to improve quality and coverage.** One of the toughest questions to answer is “did we do a good enough job?” because it can be highly subjective. Threat composer includes an ‘insights dashboard’ to help you quickly identify areas for improvement, including (a) threats without linked mitigations, (b) unprioritized threats, (c) threat category distribution, and (d) based on threat grammar usage, potential improvement to inputs for mitigation or prioritisation.\n3. **Threat modeling is non-linear.** Threat modeling is often taught as a linear process, where a person or team works on each of the threat modeling questions separately. In practice, threat modeling can be very non-linear. For example, you may think of a mitigation (“what are we going to do about?”) immediately after you’ve thought of a threat (“what can go wrong?), this may lead you to re-evaluate specific aspects of your design (”what are we building?“). Threat composer aims to support this kind of non-linear and natural workflow.\n4. **Threat modeling is iterative.** both at a micro and a macro level. For example, at a micro level, you may iterate on a given threat to the point you find you could [decompose](https://catalog.workshops.aws/threatmodel/en-US/what-can-go-wrong/threat-grammar/decomposition) it into two discrete threats. At a macro level, a threat model can (and should) evolve and mature as the system you are threat modeling evolves through the software/hardware development lifecycle. In the early stages of design you may need to make a lot of [assumptions](https://catalog.workshops.aws/threatmodel/en-US/what-are-we-working-on/exercise/state-your-assumptions), and as time passes previous assumptions may become invalidated which is a [trigger to review the threat model](https://catalog.workshops.aws/threatmodel/en-US/introduction/when-to-threat-model). Additionally, as you progress it’s likely that new design decisions are made, new threats are thought of and mitigations go from being “planned”, to being “implemented”. Threat composer has been designed to support this iterative design and development lifecycle, and to support the ability of having a “living” threat model-as-code as your feature or service evolves and matures.\n\n## Features\n\n- Capture and store systems description, architecture diagram, and dataflow diagram.\n- Capture and store assumptions related to the systems design, threats and/or mitigations, along with mapping of assumptions to threats to mitigations.\n- Help iteratively compose useful threats, and encourage brainstorming. This feature is also available via a dedicated [‘Threats Only’](https://awslabs.github.io/threat-composer?mode=ThreatsOnly) mode.\n  - Rendering structured threat statements (aligned to a prescriptive threat grammar) based on user input.\n  - Supporting an adaptive threat statement structure, this helps create progressively more complete threats.\n  - Provide dynamic suggestions based on supplied and missing user input.\n  - Provide complete threat statement examples to aid contextual brainstorming.\n- Capture and store mitigation candidates and mapping to threats.\n- Create a threat model document based on user-supplied input.\n- Help users answer \"Did we do a good enough job\" by providing insights and suggestions for bar-raising actions via an 'Insights dashboard'\n- Data persisted only client-side within the browser (100% local storage).\n- JSON import/export capabilities to enable persistent storage, sharing, and version control outside of the web browser (e.g. by using git).\n- Markdown and PDF static downloads of the threat model document.\n- Workspace separation to allow working on multiple threat models.\n\n## Architecture\n\nThere are two ways that a customer may interact with Threat Composer:\n\n1. **Hosted** - Using the [Github Pages](https://awslabs.github.io/threat-composer?mode=Full) hosted version. The source is hosted within the GitHub repo, and uses GitHub Actions for CI/CD to GitHub Pages.\n2. **Self-hosted** - Deploying to their AWS account using the included AWS CDK app. Either:\n   - **Static Website Only** - The application CloudFormation stack include a CloudFront distribution, S3 website bucket, and an associated AWS WAF WebACL.\n   - **Static Website with CI/CD** - The CI/CD infrastructure includes a CodeCommit repository and a CodePipeline. The CodePipeline deploys the application stack (CloudFront distribution + S3 website bucket + AWS WAF WebACL) into the nominated dev and prod environments.\n\n**Notes:**\n\n- All user-supplied input is stored in browser storage, there is no backend nor any dynamic API calls\n- By default all listed options **do not** include authentication to protect the static assets/\n- By default the self-hosted options  **do** have a restricted WebACL associated with the CloudFront distribution.\n\n### Customer messaging and guidance\n\nCustomer guidance is published at the [README.md](https://github.com/awslabs/threat-composer#readme) file on the GitHub repository for this tool.\n\nThe guidance will cover: Features, Usage, Security considerations, Deployment options and instructions, Development and contribution, License and References to resourcing on how to threat model.\n\n## Data flow\n\n### Self Deployed\n\n- A1 - User device browser `/GET` to Amazon CloudFront hosted endpoint\n- A2 - CloudFront requests assets from Amazon S3 Origin (if not in cache)\n- A3 - S3 Origin responds with assets (Assets: `Static assets`)\n- A4 - CloudFront responds to the client request passing the static assets (Assets: `Static assets`)\n\n### GitHub Pages\n\n- B1 - User device browser `/GET` to GitHub Pages endpoint\n- B2 - GitHub Pages to the client request passing the static assets (Assets: `Static assets`)\n\n### APIs\n\nNo APIs in scope.\n\n### Assets\n\n- **User-supplied assets (i.e. input)** - application description, architecture description and diagram, data flow description and diagram, threat statements, mitigation candidates, assumptions, impacted assets, mapping between threats, mitigations and assets\n- **Tool static assets** - Example threat statements, Redact client side web application and Typescript CDK project",
+    "expected": [
+      {
+        "quote": "A threat actor who is in a person-in-the-middle position between the User and the hosting endpoint can tamper with, or replace the downloaded client-side code, which leads to to exfiltrating user-specified input to an attacker controlled endpoint, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "To exfiltrating user-specified input to an attacker controlled endpoint",
+        "stride": "Tampering",
+        "severity": "Low",
+        "stride_all": [
+          "Tampering",
+          "InformationDisclosure"
+        ]
+      },
+      {
+        "quote": "A threat actor with local access to a web browser used by a valid user can read local storage, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "Read local storage",
+        "stride": "InformationDisclosure",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor who is in a person-in-the-browser position can read or modify locally stored user input, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "Read or modify locally stored user input",
+        "stride": "InformationDisclosure",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor with write access to the objects hosted on the static asset S3 Bucket can modify the code, which leads to exfiltration of user-supplied input to an attacker controlled endpoint, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "Exfiltration of user-supplied input to an attacker controlled endpoint",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "An external threat actor who has a sufficiently privileged IAM Principal in the AWS account can modify the configuration of the CloudFront distribution, which leads to the distribution serving content from an origin that is unexpected or contains malicious content, resulting in reduced integrity of code running in the user's browser and application configuration",
+        "title": "The distribution serving content from an origin that is unexpected or contains...",
+        "stride": "Tampering",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A threat actor with possession of a similar domain name can trick our users into interacting with an illegitimate endpoint, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "Trick our users into interacting with an illegitimate endpoint",
+        "stride": "Spoofing",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor can create or orchestrate a distributed denial of service attack against the CloudFront Distribution serving the static content, which leads to to the web tool being unresponsive to callers, resulting in reduced availability of threat composer",
+        "title": "To the web tool being unresponsive to callers",
+        "stride": "DenialOfService",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor with a network path to the CloudFront distribution can submit a large number of resource intensive requests, which leads to unnecessary and/or excessive costs, resulting in reduced economy of threat composer",
+        "title": "Unnecessary and/or excessive costs",
+        "stride": "DenialOfService",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor who has access to a dependent software package on a npm remote registry (e.g. yarnpkg.com, npmjs.com) can inject malicious code into the CI/CD process, which leads to untrusted code running in a users browser, resulting in reduced integrity of threat composer",
+        "title": "Untrusted code running in a users browser",
+        "stride": "Tampering",
+        "severity": "High"
+      },
+      {
+        "quote": "A threat actor that can trick a user into importing a malicious JSON file containing script tags (or similar) can exfiltrate the contents of local storage using XSS, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "Exfiltrate the contents of local storage using XSS",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "A security researcher can provide malicious input (e.g. script tags) into the Threat Composer UI, which leads to to them finding and demonstrating an XSS vulnerability which they make public via social media, negatively impacting threat composer",
+        "title": "To them finding and demonstrating an XSS vulnerability which they make public via...",
+        "stride": "Tampering",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A threat actor can raise a PR (Pull Request) on the source within the Threat Composer GitHub repo, which leads to merging malicious code that exfiltrates user-supplied input to an end-point that they control, negatively impacting threats, mitigations, assumptions and application metadata",
+        "title": "Merging malicious code that exfiltrates user-supplied input to an end-point that they...",
+        "stride": "InformationDisclosure",
+        "severity": "High",
+        "stride_all": [
+          "InformationDisclosure",
+          "Tampering"
+        ]
+      },
+      {
+        "quote": "A threat actor can take advantage of security vulnerability within a 3rd party package used by Threat Composer, resulting in reduced integrity of threat composer",
+        "title": "Take advantage of security vulnerability within a 3rd party package used by Threat...",
+        "stride": "Tampering",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A valid user who has forked and modified the source code to include their own data (e.g. additional example threat statements) can deploy Threat composer without network restrictions or authentication, which leads to discovery of the additional data by an adversary, resulting in reduced confidentiality",
+        "title": "Discovery of the additional data by an adversary",
+        "stride": "InformationDisclosure",
+        "severity": "High"
+      },
+      {
+        "quote": "A threat actor with access the browser DOM (e.g. via Dev Tools) can can input a datatype not expected by the code, resulting in reduced availability of threat composer",
+        "title": "Can input a datatype not expected by the code",
+        "stride": "DenialOfService",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor with access the browser DOM (e.g. via Dev Tools) can disable client-side input validation regex, which leads to allowing them to demonstrate a Cross-site Script (XSS) vulnerability, resulting in reduced integrity of threat composer",
+        "title": "Allowing them to demonstrate a Cross-site Script (XSS) vulnerability",
+        "stride": "Tampering",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor that can trick a user into importing a JSON file can input an unexpected data schema, which leads to the user being unable to use the tool, until they clear the local data (or use a different browser)",
+        "title": "The user being unable to use the tool, until they clear the local data (or use a...",
+        "stride": "DenialOfService",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A threat actor with knowledge of a browser image render vulnerability can trick a user into importing a malicious JSON file containing malicious BASE64 images, which leads to exfiltration the contents of local storage to and end-point controlled by the actor, resulting in reduced confidentiality of threats, mitigations, assumptions and application metadata",
+        "title": "Exfiltration the contents of local storage to and end-point controlled by the actor",
+        "stride": "InformationDisclosure",
+        "severity": "Low"
+      },
+      {
+        "quote": "A threat actor that is able to target a user already using a benign userscript extension (e.g. tampermonkey) that integrates directly with local browser storage for quickly viewing a Threat Composer export can trick them into opening a malicious threat model that contains script tags (or similar), which leads to the exfiltration of the contents of browser storage via XSS due to the extension bypassing Threat Composers import validation and sanitisation protection, resulting in reduced confidentiality of application metadata, threats, mitigations and assumptions",
+        "title": "The exfiltration of the contents of browser storage via XSS due to the extension...",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      },
+      {
+        "quote": "A threat actor that is able to trick a user into installing a malicous userscript extension (e.g. tampermonkey, browser extension) can read the contents of local browser storage, which leads to the exfiltration of the contents of browser storage to an endpoint controlled by the actor, resulting in reduced confidentiality of application metadata, threats, mitigations and assumptions",
+        "title": "The exfiltration of the contents of browser storage to an endpoint controlled by the actor",
+        "stride": "InformationDisclosure",
+        "severity": "Medium"
+      }
+    ],
+    "notes": "AWS-authored example threat model of the Threat Composer tool itself. Input = application description from 'Goal' onward (motivation disclaimer removed) + architecture + data-flow descriptions, joined with headings added by curator. Quote = threat statement; severity = source Priority; STRIDE = first listed letter, full list in stride_all."
+  },
+  {
+    "id": "expert-012",
+    "source_url": "https://github.com/awslabs/threat-composer/blob/5f3ff9b9e0fc23fb566e311e9c6d6df6cb0ceceb/workshop-examples/threat-modeling-for-builders-self-paced-elearning/ThreatModelingForBuilders-Exercise4.tc.json",
+    "license": "Apache-2.0",
+    "domain": "api",
+    "summary": "Vehicle registration feature for a connected-vehicle web app: API Gateway + Lambda APIs over DynamoDB and S3 registration documents.",
+    "input": "### System Summary\n\nThe vehicle registration feature is the decomposed portion of a fictitious AWS Connected Vehicle Solution. This feature aims to address the user story:\n\n**“As a vehicle fleet manager, I want to register an existing IoT connected vehicle to bring it into service.”** \n\nThis feature builds on top of features that have already been threat modeled and deployed - namely the web front end hosted on AWS Amplify and user authentication through Amazon Cognito.\n\n## Architecture\n\nOur vehicle registration feature builds on top of features that have already been threat modeled and deployed - namely the web front end hosted on AWS Amplify and user authentication through Amazon Cognito.\n\n### Included in the architecture\n\n- The existing AWS Amplify deployment for the required static assets to render the webpage (HTML, JavaScript, and CSS); and\n - The existing Amazon Cognito integration for user pool authentication.\n\n### API Information\nThe vehicle registration feature will support the following APIs configured in Amazon API Gateway and serviced from Lambda functions:\n\n**ListVehicles**\n\n- Returns information for all available IoT connected vehicles.\n- No parameters are taken as inputs.\n- Response includes `HTTP response code`, `vehicle_id` (STRING - GUID) and `vehicle_registered` (BOOLEAN).\n\n**RegisterVehicle**\n\n- Registers an existing IoT connected vehicle to bring it into service.\n- Items including `vehicle_id` (STRING - GUID), `vehicle_type` (STRING), `vehicle_registration_number` (STRING) and PDF version of the vehicle registration document (Bytes) are taken as inputs.\n- The existing DynamoDB table record is updated with vehicle_type and vehicle_registration_number. vehicle_registered is set to true.\n- The vehicle registration document (PDF) is written as a blob of bytes to Amazon S3 (prefix: `\\vehicle_registration_documents\\.pdf`).\n- Response includes `HTTP response code` and vehicle attributes, including `vehicle_id` (GUID), `vehicle_registered` (BOOLEAN)\n\n**Deregister vehicle**\n\n- Deregisters an existing registered IoT connected vehicle to bring out of service.\n- `vehicle_id` (STRING - GUID) is taken as an input.\n- The existing DynamoDB table record fields `vehicle_type` and `vehicle_registration_number` will be deleted, and `vehicle_registered` set to `false`.\n- The vehicle registration document (PDF) will be deleted from Amazon S3 (prefix: `\\vehicle_registration_documents\\.pdf`).\n- Response includes `HTTP response code` and vehicle attributes, including `vehicle_id` (GUID), `vehicle_registered` (BOOLEAN)\n\n**DescribeVehicle**\n\n- Returns information for a specific IoT connected vehicle - including pre-signed URL to the vehicle registration document (if registered).\n- `vehicle_id` (STRING - GUID) is taken as an input.\n- The existing DynamoDB table record will be queried, and the Lambda function code will generate a pre-signed URL  for vehicle registration document Amazon S3 object.\n- Response includes `HTTP Response Code` and `vehicle attributes`, including `vehicle_id` (GUID), `vehicle_registered` (BOOLEAN), `vehicle_type` (STRING), `vehicle_registration_number` (STRING), `vehicle_registration_expiry_date` (STRING) and `vehicle_registration_document_url` (STRING)\n\n## Data flow\n\nFor simplicity, the reference data flow diagram solely covers the data/request plane of the vehicle registration feature and ignores the control/administrative plane . When threat modeling real systems, it is worthwhile to analyze all planes of operations, possibly using separate diagrams for each plane. The existing data flows of the frontend on AWS Amplify and authentication with Amazon Cognito are included for context, but are not specifically part of the exercises as they have been threat modeled prior to them being deployed.",
+    "expected": [
+      {
+        "quote": "A threat actor with possession of a similar domain name can trick our users into interacting with a fake endpoint, which leads to interception of valid API requests, negatively impacting vehicle registration, vehicle listing, registration status, and vehicle registration documents",
+        "title": "Interception of valid API requests",
+        "stride": "Spoofing",
+        "severity": null,
+        "note": "STRIDE assigned by curator (none in source)"
+      },
+      {
+        "quote": "A threat actor who is able to access the DynamoDB tables can access sensitive data, resulting in reduced confidentiality of vehicle registration, vehicle listing, and registration status",
+        "title": "Access sensitive data",
+        "stride": "InformationDisclosure",
+        "severity": null,
+        "note": "STRIDE assigned by curator (none in source)"
+      },
+      {
+        "quote": "A threat actor with access to data in transit between the user and the Amazon S3 bucket can read or modify that data, resulting in reduced confidentiality and/or integrity of vehicle registration documents",
+        "title": "Read or modify that data",
+        "stride": "Tampering",
+        "severity": null,
+        "stride_all": [
+          "Tampering",
+          "InformationDisclosure"
+        ]
+      },
+      {
+        "quote": "A threat actor who can register a vehicle can claim they did not do so, which leads to the actor disputing financial charges related to the registration of a vehicle, resulting in reduced integrity of billing data",
+        "title": "The actor disputing financial charges related to the registration of a vehicle",
+        "stride": "Repudiation",
+        "severity": null
+      },
+      {
+        "quote": "A threat actor who is authenticated and can make API requests can read information they should not be authorized to read, resulting in reduced confidentiality of vehicle registration, vehicle listing, registration status, and vehicle registration documents",
+        "title": "Read information they should not be authorized to read",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "A threat actor who is able to access the AWS Lambda function logs can find sensitive data captured within the logs, resulting in reduced confidentiality of vehicle registration, vehicle listing, registration status, and vehicle registration documents",
+        "title": "Find sensitive data captured within the logs",
+        "stride": "InformationDisclosure",
+        "severity": null
+      },
+      {
+        "quote": "A threat actor with access to an IAM Principal who can modify access to the DynamoDB tables can delete the data, resulting in reduced availability of vehicle registration, vehicle listing, and registration status",
+        "title": "Delete the data",
+        "stride": "Tampering",
+        "severity": null,
+        "stride_all": [
+          "Tampering",
+          "DenialOfService"
+        ]
+      },
+      {
+        "quote": "A threat actor with access to an IAM Principal who can modify access to the S3 bucket can cause data in the Amazon S3 bucket to be deleted, resulting in reduced availability of vehicle registration documents",
+        "title": "Cause data in the Amazon S3 bucket to be deleted",
+        "stride": "Tampering",
+        "severity": null,
+        "stride_all": [
+          "Tampering",
+          "DenialOfService"
+        ]
+      },
+      {
+        "quote": "A threat actor with access to modify network traffic can manipulate API parameter input, which leads to the API Gateway performing actions on another user's resources, resulting in reduced integrity and/or confidentiality of vehicle registration, vehicle listing, registration status, and vehicle registration documents",
+        "title": "The API Gateway performing actions on another user's resources",
+        "stride": "Tampering",
+        "severity": null,
+        "stride_all": [
+          "Tampering",
+          "ElevationOfPrivilege"
+        ]
+      },
+      {
+        "quote": "A threat actor use an error in authorization logic can perform a threat action, which leads to the ability to perform actions they should not be authorized to perform, negatively impacting vehicle registration, vehicle listing, registration status, and vehicle registration documents",
+        "title": "The ability to perform actions they should not be authorized to perform",
+        "stride": "Tampering",
+        "severity": null,
+        "stride_all": [
+          "Tampering",
+          "ElevationOfPrivilege"
+        ]
+      }
+    ],
+    "notes": "AWS 'Threat Modeling for Builders' training example (intentionally incomplete per its authors). Feature-level design, closest in shape to a Jira story. Input = System Summary + architecture/API list + data-flow note (training disclaimer removed; the model's 'assumptions' list not included). No priorities in source; two threats without STRIDE tags were assigned by curator."
+  }
+]
