@@ -5,3 +5,6 @@
 docs/superpowers/
 # The GitHub Action's generated bundle (third-party code, minified); its source in apps/github-action/src is scanned.
 apps/github-action/dist/
+# Recorded model answers and verbatim real-world design text (evals/fixtures/real): data quoted for the eval, not code.
+evals/results/
+evals/fixtures/real/
