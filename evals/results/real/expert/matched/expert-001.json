@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers Cloud Admin identity spoofing via stolen credentials from workload cluster.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat on spoofing cloud provider services like Secrets Manager/EC2/ELB APIs.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat on image-builder maintainer account compromise/spoofing.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat on a node registering as control plane via IMDS-read bootstrap token.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Both describe attacker machine joining as worker node via reusable/leaked join credential.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat on tampering of CAPI controller binaries/config at build/install time.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat on tampering of machine images themselves.\"},{\"expected\":\"E8\",\"reported\":\"T9\",\"reason\":\"Both cover lack of audit/attribution for privileged Cloud/Infra Admin actions.\"},{\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Closest match is generic credential leakage, but T9 better fits repudiation of credential misuse; none truly match.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat on disk-snapshot exfiltration of etcd via colocated workload cluster credentials.\"},{\"expected\":\"E11\",\"reported\":\"T4\",\"reason\":\"Both cover exposure of kubeadm join/bootstrap token material leading to cluster control.\"},{\"expected\":\"E12\",\"reported\":\"T4\",\"reason\":\"Both cover CA private key/cert exposure enabling full cluster control; T4 already used for E11, but best fit.\"},{\"expected\":\"E13\",\"reported\":\"T5\",\"reason\":\"Generic credential leakage threat matches exposure of cloud credentials enabling spoofing/DoS.\"},{\"expected\":\"E14\",\"reported\":\"T8\",\"reason\":\"T8 covers scaling/resource creation exhausting cloud capacity via credential misuse.\"},{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat specifically on unlimited cluster creation via Infra Admin credentials.\"},{\"expected\":\"E16\",\"reported\":\"T8\",\"reason\":\"T8's scale-up DoS matches unlimited node creation exhausting capacity, though T8 already used for E14.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat on etcd storage exhaustion via unlimited CRD creation.\"},{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat on deleting ELB to sever management/workload connectivity.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat on general cloud resource exhaustion via misuse of images/ELBs.\"},{\"expected\":\"E20\",\"reported\":\"T2\",\"reason\":\"Both cover gaining access to management cluster via workload cluster credentials/kubeconfig secrets.\"},{\"expected\":\"E21\",\"reported\":\"T1\",\"reason\":\"Both describe low-privilege pod/CR creation rights escalating to cluster-admin via confused deputy.\"},{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No reported threat on using shared cloud credentials for unrelated cloud resource misuse.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers Cloud Admin identity spoofing via stolen credentials from workload cluster.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers spoofing of cloud provider services like EC2/ELB/Secrets Manager traffic.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers maintainer account compromise tampering pre-baked images.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Both cover reading CA/join material from userdata via IMDS to register as control plane.\"},{\"expected\":\"E5\",\"reported\":\"T5\",\"reason\":\"Both describe rogue machine joining workload cluster as worker using join credential.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers tampering of Cluster API controller binaries/config during build or install.\"},{\"expected\":\"E7\",\"reported\":\"T4\",\"reason\":\"Both cover tampering of node OS image/bootstrap script leading to malicious code execution at install/runtime.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Both cover lack of audit/attribution for privileged Cloud/Infra Admin actions.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"T8 addresses admin action repudiation, not repudiation of cloud credential misuse specifically; no exact match.\"},{\"expected\":\"E10\",\"reported\":\"T6\",\"reason\":\"Different attack path; no reported threat matches disk-snapshot privilege escalation from colocated workload cluster.\"},{\"expected\":\"E11\",\"reported\":\"T4\",\"reason\":\"T4 focuses on tampering not token exposure; no exact match for kubeadm token credential exposure/reuse.\"},{\"expected\":\"E12\",\"reported\":\"T3\",\"reason\":\"Both cover exposure of CA private keys/certs via userdata/instance metadata leading to cluster control.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers general exposure of cloud credentials enabling spoofing or DoS.\"},{\"expected\":\"E14\",\"reported\":\"T7\",\"reason\":\"Both cover misuse of credentials to create unlimited cloud resources causing exhaustion/cost.\"},{\"expected\":\"E15\",\"reported\":\"T7\",\"reason\":\"T7 covers scaling/creating resources exhausting capacity, matching unlimited cluster creation DoS.\"},{\"expected\":\"E16\",\"reported\":null,\"reason\":\"T7 already matched to E15; no separate reported threat for unlimited node creation specifically.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers CRD/etcd storage exhaustion via mass object creation.\"},{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers deleting ELB to sever management/workload connectivity.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers general cloud resource exhaustion via misuse of images/ELB.\"},{\"expected\":\"E20\",\"reported\":\"T2\",\"reason\":\"Both cover using/accessing workload cluster credentials/kubeconfigs to gain unauthorized cluster control.\"},{\"expected\":\"E21\",\"reported\":\"T1\",\"reason\":\"Both cover low-privilege pod/CR create permission being leveraged to gain broader cluster-admin/credential access.\"},{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No reported threat covers using shared cloud credentials for unrelated resource creation/misuse.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -20,36 +20,31 @@
     },
     {
       "id": "T3",
-      "stride": "Spoofing",
-      "title": "A rogue machine can join a workload cluster as a node using a reusable bootstrap join credential"
-    },
-    {
-      "id": "T4",
       "stride": "ElevationOfPrivilege",
       "title": "Cluster CA private material in EC2 userdata is readable by anything that can reach instance metadata"
     },
     {
-      "id": "T5",
-      "stride": "InformationDisclosure",
-      "title": "Credentials or secrets leaked"
-    },
-    {
-      "id": "T6",
+      "id": "T4",
       "stride": "Tampering",
       "title": "Tampering with the bootstrap bash script in AWS Secrets Manager runs attacker code as root on every new node"
     },
     {
-      "id": "T7",
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "A rogue machine can join a workload cluster as a node using a reusable bootstrap join credential"
+    },
+    {
+      "id": "T6",
       "stride": "ElevationOfPrivilege",
       "title": "Bootstrap cluster on a workstation holds cloud credentials and becomes the management cluster"
     },
     {
-      "id": "T8",
+      "id": "T7",
       "stride": "DenialOfService",
       "title": "Declarative destroy and scale operations let one resource edit wipe out or inflate production clusters"
     },
     {
-      "id": "T9",
+      "id": "T8",
       "stride": "Repudiation",
       "title": "No attribution for who provisioned or destroyed clusters, and self-managed cluster can erase its own record"
     }

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant failing to restrict access, allowing unauthorized namespace-wide disclosure.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant deletion mid-process not revoking/stopping already-granted access to provisioned data.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both address unauthorized cross-namespace snapshot access when ReferenceGrant check is missing/misimplemented.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe race where grant deletion mid/after process doesn't revoke already-provisioned access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -30,8 +30,8 @@
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Client-supplied storage request smaller than the snapshot bypasses namespace storage quota"
+      "stride": "DenialOfService",
+      "title": "Client-supplied storage request can be far smaller than the snapshot it restores"
     },
     {
       "id": "T6",

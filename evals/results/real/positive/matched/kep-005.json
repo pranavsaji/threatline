@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Both describe generic tunnel allowing agent-directed connections to arbitrary control-plane destinations beyond KAS.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic tunnel reaching arbitrary control-plane destinations beyond KAS via unenforced DIAL_REQ allow-list.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -11,50 +11,55 @@
     {
       "id": "T1",
       "stride": "InformationDisclosure",
-      "title": "Personal data exposed to unauthorised users"
+      "title": "Credentials or secrets leaked"
     },
     {
       "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Personal data exposed to unauthorised users"
+    },
+    {
+      "id": "T3",
       "stride": "Tampering",
       "title": "Tool misuse by an over-privileged agent"
     },
     {
-      "id": "T3",
+      "id": "T4",
       "stride": "DenialOfService",
       "title": "Agent becomes a single point of failure for all node-to-control-plane traffic with unverified recovery behaviour"
     },
     {
-      "id": "T4",
-      "stride": "InformationDisclosure",
-      "title": "Agent-supplied destination in DIAL_REQ can reach master-network hosts other than the API server"
-    },
-    {
       "id": "T5",
-      "stride": "Spoofing",
-      "title": "Any workload on the node can use the agent's local listener as an unauthenticated path to the API server"
+      "stride": "ElevationOfPrivilege",
+      "title": "Any workload on the node can use the agent's local listener as an unauthenticated tunnel into the control-plane network"
     },
     {
       "id": "T6",
+      "stride": "Tampering",
+      "title": "Destination allow-list for DIAL_REQ is undefined, letting an agent reach services other than the KAS on the master netw…"
+    },
+    {
+      "id": "T7",
       "stride": "Spoofing",
       "title": "Pointing kubelet and pods at a local private IP instead of the KAS name breaks server identity checks and allows a loca…"
     },
     {
-      "id": "T7",
+      "id": "T8",
       "stride": "ElevationOfPrivilege",
       "title": "SNI-chosen backend on a shared load balancer could route an agent to another tenant's API server"
     },
     {
-      "id": "T8",
+      "id": "T9",
       "stride": "Repudiation",
       "title": "Transparent forwarding hides the real client, so API server audit logs cannot attribute node-originated calls"
     },
     {
-      "id": "T9",
+      "id": "T10",
       "stride": "Spoofing",
       "title": "Agent tunnel credential left on the worker file-system lets a stolen identity open tunnels into the master network"
     },
     {
-      "id": "T10",
+      "id": "T11",
       "stride": "DenialOfService",
       "title": "Local clients can flood the agent listener to exhaust tunnel connections on the node and the shared server"
     }

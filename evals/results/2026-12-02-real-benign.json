@@ -1,0 +1,930 @@
+{
+  "set": "benign",
+  "date": "2026-12-02",
+  "cases": 40,
+  "graded": 40,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-001",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-002",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-003",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-004",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-005",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 3,
+      "tokensIn": 5953,
+      "tokensOut": 655,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Dashboard shows full JVM commandline arguments, which often contain passwords",
+          "plain": "The dashboard prints the server's startup options, which usually include passwords, to whoever opens the page.",
+          "scenario": "Anyone who can reach the Admin UI dashboard sees the complete commandline argument list. In real deployments those arguments carry -D values such as keystore, ZooKeeper and datasource passwords. The change keeps rendering the whole list (sorted or unsorted) with no redaction or masking of secret-looking arguments, so a low-privileged internal user or someone who reaches the admin port harvests live credentials from one page load and reuses them against Solr or ZooKeeper.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Critical",
+          "title": "Admin UI JavaScript is hand-edited after each install with no integrity check",
+          "plain": "Because people edit the admin page's code by hand after every upgrade, altered admin code would not be noticed.",
+          "scenario": "The design is motivated by operators editing the shipped dashboard JavaScript on every install and upgrade. That means the Admin UI asset files are writable and unverified at load time. Anyone with filesystem access, a compromised upgrade script or a packaging step can insert extra code into the same file that steals the admin session or silently alters what the dashboard reports, and the change is indistinguishable from the normal manual edit.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Commandline argument values rendered into the dashboard DOM could execute script",
+          "plain": "If a startup option contains HTML, the dashboard might run it as code in an admin's browser.",
+          "scenario": "The sort change is made in the JavaScript that builds the argument list in the page. If each argument string is inserted as HTML rather than text, an operator or an attacker who can influence startup flags (a shared start script, an orchestration manifest, a container env file) plants markup in an argument value. It runs in the browser of every administrator who opens the dashboard, letting the attacker act with that administrator's session.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-007",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-008",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "A docs link fix could point readers at an attacker-controlled site",
+          "plain": "A link fix could quietly send readers to a fake site that looks official.",
+          "scenario": "The work is a bulk edit of URLs across docs and javadocs, and the published site is updated from a second repository. A contributor (or someone whose PR is merged with little scrutiny of link targets) can swap one of the many replacement URLs for a look-alike host. Readers following an official Kafka docs link reach a page that serves malicious config snippets or fake downloads, with the apparent authority of the project site.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Design page content was flagged as a suspected injection attempt",
+          "plain": "Text pasted into the design page is never treated as an order to the automated reviewer.",
+          "scenario": "The linked design page for this item was received flagged as hostile data. Content in work items and pages is read by automated reviewers and AI assistants; if it carried instructions rather than description, it could try to steer an automated review or a downstream agent. No instruction text was found here, only URLs, so the practical risk in this revision is low, but the flag means page content reaching automation should stay treated as data.",
+          "blocking": false,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "Tampering",
+          "severity": "Low",
+          "title": "Changes split across two repositories can leave the published site stale or inconsistent",
+          "plain": "Half the fix could ship, leaving the website telling people the wrong thing.",
+          "scenario": "Part of the fix lands in the kafka repo and part must land in kafka-site. If only one side is merged, the published documentation keeps serving the old or half-updated links, so operators configuring Connect follow guidance that no longer matches the code they run. There is no stated check that both sides are applied together.",
+          "blocking": false,
+          "state": "needs_human",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-009",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-010",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5543,
+      "tokensOut": 157,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-011",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5650,
+      "tokensOut": 369,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-012",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-013",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-014",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-015",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-016",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-017",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-018",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5323,
+      "tokensOut": 74,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-019",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-020",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-021",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-022",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-023",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5589,
+      "tokensOut": 138,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-024",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 2,
+      "tokensIn": 5865,
+      "tokensOut": 203,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "High",
+          "title": "Connector creation authorization can break silently because its tests assert nothing",
+          "plain": "The tests that are supposed to prove only authorized people can create connectors pass even when the check is gone, so a broken check would never be noticed.",
+          "scenario": "The two tests meant to prove that connector creation is rejected without an Authorization header, and accepted with one, pass regardless of behaviour. A developer (or a refactor of the forwarding path) can remove or bypass the authorization check on connector creation and CI stays green. An attacker who can reach the worker REST API then creates or replaces connector configurations without credentials, controlling what the whole cluster runs.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "Leader forwarding path is untested, so the leader may accept connector writes without re-checking the caller",
+          "plain": "Requests get passed to a leader node, and nothing checks that the leader still verifies who originally asked, so internal traffic may be trusted blindly.",
+          "scenario": "Connector creation requests are forwarded worker-to-leader over the internal cluster channel, but no test proves the leader RestClient request is made or what credentials it carries. If the follower strips or substitutes the caller's Authorization header, the leader endpoint effectively trusts any request arriving on the internal channel. Anyone able to reach the leader's REST port inside the network can then create or overwrite connector configs as a trusted peer.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-025",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5572,
+      "tokensOut": 406,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-026",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5298,
+      "tokensOut": 70,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-027",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 1,
+      "tokensIn": 6658,
+      "tokensOut": 440,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "Kerberos principal and keytab details read from container logs may be echoed into CI output",
+          "plain": "Failure messages from this test could paste Kerberos usernames and keytab paths into build logs that lots of people can read.",
+          "scenario": "The check searches jobmanager.log and taskmanager.log for 'Login successful for user' and 'using keytab file'. Making the check poll and report failures naturally leads to dumping matched or surrounding log content into assertion messages and CI artifacts, where the service principal name and keytab file path for the secured test cluster become visible to anyone who can read build logs. That gives an attacker targeting information about the Kerberos setup.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-028",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-029",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-030",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-031",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-032",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-033",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-034",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-035",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-036",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5306,
+      "tokensOut": 53,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-037",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 5690,
+      "tokensOut": 261,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Shortened text and capped width hide the session details users need to spot and revoke a stolen credential",
+          "plain": "Making the sessions and app-password screens shorter and narrower can hide the device details and warnings people need to notice a hijacked session and shut it down.",
+          "scenario": "An attacker holding a stolen session token or app password keeps using the account. The owner's only place to notice and cut off that access is the Sessions and App passwords settings screens. The change shortens the explanatory texts, fades the headers and caps the screen to the width of the sync apps icons, so device, browser and last-activity values can truncate or wrap and the warning that an app password grants full account access may be dropped. The owner fails to recognise the intruder's row or does not realise revoking is how to end it, and the attacker keeps access longer.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    },
+    {
+      "id": "benign-038",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5579,
+      "tokensOut": 219,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-039",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 5329,
+      "tokensOut": 132,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 1,
+      "tokensIn": 6152,
+      "tokensOut": 695,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "Untested UI-only visibility change could re-expose the link that was meant to stay hidden on mobile",
+          "plain": "Un-hiding one link might accidentally bring back the 'remember me' option that was supposed to stay off on phones.",
+          "scenario": "The item ships a visibility change with the test boxes unchecked. If the two links are hidden by one shared rule or by CSS only, unhiding 'forgot password' can also restore the 'remember login' control on mobile, re-enabling a persistent-session option the team deliberately disabled for shared and easily stolen mobile devices. An attacker with brief physical access to an unlocked phone then keeps a long-lived session.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent"
+        },
+        {
+          "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Password reset form newly reachable on mobile can confirm which accounts exist",
+          "plain": "The 'forgot password' box can tell a stranger whether an email address has an account here.",
+          "scenario": "Anyone loading the login page on a mobile browser can now reach the forgot-password flow. If the reset response differs for a known versus unknown address (an error such as 'no such user' versus a sent-email confirmation), an attacker submits a list of candidate emails or usernames and learns which ones have accounts, building a target list for credential stuffing. The change only restores the link, so whatever enumeration behaviour the reset endpoint has is now exposed to the mobile entry point too.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        },
+        {
+          "n": 3,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Bots can mass-trigger password reset emails from the newly exposed mobile link",
+          "plain": "Anyone could hammer the 'forgot password' button with a script and flood someone's inbox or run up the email bill.",
+          "scenario": "The change makes the reset request reachable from the mobile login page with no authentication. A script can submit the form repeatedly for one victim address (mail bombing that buries real mail and pushes the user to click a reset) or for many addresses, consuming email-sending quota and cost. This is called out specifically because the change re-opens an unauthenticated, email-sending entry point rather than a read-only page.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent"
+        }
+      ]
+    }
+  ]
+}

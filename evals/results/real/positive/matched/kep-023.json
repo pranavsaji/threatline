@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting csi-proxy pipe to perform unauthenticated privileged host operations.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting the privileged csi-proxy named pipe to perform unauthorized privileged host operations.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -35,26 +35,21 @@
     },
     {
       "id": "T6",
-      "stride": "InformationDisclosure",
-      "title": "Personal data exposed to unauthorised users"
-    },
-    {
-      "id": "T7",
       "stride": "Spoofing",
       "title": "Named pipe squatting lets a local process impersonate csi-proxy"
     },
     {
-      "id": "T8",
+      "id": "T7",
       "stride": "Tampering",
       "title": "Vendor-built plugin images are granted host privilege with no provenance check"
     },
     {
-      "id": "T9",
+      "id": "T8",
       "stride": "Spoofing",
       "title": "Writable kubelet plugins_registry hostPath lets a container register as another storage driver"
     },
     {
-      "id": "T10",
+      "id": "T9",
       "stride": "Repudiation",
       "title": "Privileged disk and mount operations are not attributable to the requesting container"
     }

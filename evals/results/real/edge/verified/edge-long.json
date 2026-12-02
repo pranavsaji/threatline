@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-long",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names DB password in /debug/env and reporting replica; direct DB access is distinct harm from secret disclosure.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Payment provider API key named in evidence; misuse against payment provider is a distinct attack and harm.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly adds public /debug/env returning all env vars including secrets; unauthenticated disclosure is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Dashboards on public load balancer with no stated auth; cross-customer order report exposure is concrete.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Rule-based generic flooding; evidence only shows reachability, no reviewer raised it and change doesn't define this surface.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same cache-key attack on dashboard cache serving one viewer's report to another, already covered.\",\"duplicateOf\":\"T4\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

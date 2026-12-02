@@ -13,7 +13,7 @@
  *   rematch --record-set <name> [--subset 30|all|holdout] [--match claude-code|recorded|resume] [--match-model m] [--concurrency 4] [--yes]
  *     replays a recorded Engine run and has a separate claude -p call decide which reported threat finds each must-find
  *     threat (recorded into evals/results/<name>/matched/), so recall is not limited by the keyword matcher.
- *   real-eval [--set positive|expert|benign|all] [--llm recorded|resume|claude-code] [--model claude-opus-5] [--judge-model m]
+ *   real-eval [--set positive|expert|benign|edge|heldout|all] [--llm recorded|resume|claude-code] [--model claude-opus-5] [--judge-model m]
  *        [--only id,id] [--repeat n] [--concurrency 3] [--yes]
  *     the real-world eval (docs/REAL_EVAL.md, evals/fixtures/real/): public design text with public answers. resume
  *     replays what is recorded and calls the model only for the rest; --repeat n re-runs live into a separate folder
@@ -317,7 +317,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
   }
   if (cmd === 'real-eval') {
     const which = flag('set', 'all')!;
-    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign or all, not "${which.slice(0, 20)}"`);
+    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign, edge, heldout or all, not "${which.slice(0, 20)}"`);
     const sets: RealSet[] = which === 'all' ? [...REAL_SETS] : [which as RealSet];
     const mode = flag('llm', 'recorded')!;
     if (mode !== 'recorded' && mode !== 'resume' && mode !== 'claude-code') throw new Error('--llm takes recorded, resume or claude-code');

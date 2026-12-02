@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses upgraded connection being redirected to other API endpoints.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers upgraded connection being redirected to other API endpoints.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,11 +42,6 @@
       "id": "T7",
       "stride": "Tampering",
       "title": "Forced protocol downgrade back to deprecated SPDY via the FallbackExecutor"
-    },
-    {
-      "id": "T8",
-      "stride": "Repudiation",
-      "title": "Exec/attach sessions lose caller attribution when the proxy opens a fresh upstream SPDY connection"
     }
   ]
 }

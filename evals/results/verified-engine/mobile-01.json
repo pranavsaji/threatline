@@ -3,8 +3,8 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"T1\",\n      \"keep\": true,\n      \"reason\": \"Plain storage confirmed; backups include app data; concrete attack via backup compromise extracting token.\"\n    },\n    {\n      \"id\": \"T2\",\n      \"keep\": true,\n      \"reason\": \"Plain storage confirmed; physical or malware access can read; concrete attack scenario with token theft.\"\n    },\n    {\n      \"id\": \"T3\",\n      \"keep\": false,\n      \"reason\": \"Evidence shows token storage but not token lifetime/rotation policy; attacks absence not demonstrated in quotes.\"\n    },\n    {\n      \"id\": \"T4\",\n      \"keep\": false,\n      \"reason\": \"Rooted device token theft repeats T2's attack and harm; biometric hooking adds no distinct impact.\",\n      \"duplicateOf\": \"T2\"\n    },\n    {\n      \"id\": \"T5\",\n      \"keep\": false,\n      \"reason\": \"Evidence shows plain storage, not tampering behavior or integrity checking; harm description unclear and unlikely.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Plaintext token in app storage reaches device/iCloud backups; remote attacker without device gains account access — distinct vector from local theft.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states refresh token stored in plain app storage; local attacker/malware extracts and impersonates victim's bank account.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct weakness: token lifetime/rotation/device binding absent, so stolen token grants persistent access surviving password change.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker (malware/root) reading plaintext token from app storage for account access as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Plain storage with no integrity check is in design; local modification of stored token is a distinct tampering attack.\"}]}",
+      "modelId": "claude-opus-5"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"T1\",\n      \"keep\": true,\n      \"reason\": \"Evidence confirms websites trigger pre-filled payment screens, concrete CSRF attack described\"\n    },\n    {\n      \"id\": \"T2\",\n      \"keep\": false,\n      \"reason\": \"No evidence about authentication checks; quote only confirms screen opens, not authentication bypass\"\n    },\n    {\n      \"id\": \"T3\",\n      \"keep\": true,\n      \"reason\": \"Evidence supports repeated triggers possible, concrete DoS attack distinct from T1's payment theft\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show any website can trigger deep link opening pre-filled payment screen; concrete CSRF attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: deep link opens payment screen without auth check; different actor and fix.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding of an internet-reachable deep link trigger is specific to this handler; distinct harm.\"}]}",
+      "modelId": "claude-opus-5"
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "caseId": "edge-code",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe SQL injection via concatenated name parameter in LIKE query.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "No authentication or authorisation shown on the search endpoint"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Search box text is pasted straight into the SQL query (SQL injection)"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Broad wildcard search lets one agent harvest every customer's email and phone"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Leading-wildcard LIKE with no result limit lets one search scan the whole customers table"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "No record of which agent looked up which customer"
+    }
+  ]
+}

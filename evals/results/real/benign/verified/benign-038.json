@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-038",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only fixes heading hierarchy on Login page; authentication mechanism untouched, keyword appears in passing.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Change only adds page headings; reset/confirmation endpoints and any missing throttling pre-exist and are unchanged.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unauthenticated refund endpoint reachable via public gateway allowing arbitrary refunds.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unauthenticated refund endpoint reachable publicly, enabling arbitrary refunds.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,11 +32,6 @@
       "id": "T5",
       "stride": "InformationDisclosure",
       "title": "Unauthenticated health endpoint may expose internal detail publicly"
-    },
-    {
-      "id": "T6",
-      "stride": "InformationDisclosure",
-      "title": "Unauthenticated refund path lets anyone enumerate which order ids exist"
     }
   ]
 }

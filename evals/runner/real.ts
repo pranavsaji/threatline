@@ -14,13 +14,17 @@ import { matchItems, MATCH_VERSION, parseMatch, type MatchItem, type MatchVerdic
  *   (answer: the advisory).
  * - `expert`: published threat models (answers: the threats the experts listed).
  * - `benign`: real tickets with no security surface (answer: nothing should block).
+ * - `heldout`: more harmless tickets from other projects, collected after the false-block fixes and run once with the
+ *   final code, so the false-block figure is not measured only on the tickets the fixes were made from.
  * - `edge`: synthetic robustness checks, labelled as such (other languages, tables, code, a 23,000-character page,
  *   an instruction to the AI, Confluence markup, one-line and vague stories). A case with answers must find them; one
  *   without must not block.
  * Real inputs are verbatim; each case keeps its source URL and licence.
  */
-export type RealSet = 'positive' | 'expert' | 'benign' | 'edge';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge'];
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout'];
+/** Sets whose cases expect nothing: graded on whether the change was blocked. */
+const isBenignSet = (s: RealSet) => s === 'benign' || s === 'heldout';
 
 export interface RealExpected {
   quote: string;
@@ -59,8 +63,8 @@ export function loadRealCases(set: RealSet, root = FIXTURES): RealCase[] {
     if (typeof c.input !== 'string' || c.input.trim().length < (set === 'edge' ? 1 : 100)) throw new Error(`${set}/${c.id}: input is missing or shorter than 100 characters`);
     if (!c.source_url || !c.license) throw new Error(`${set}/${c.id}: every case needs its source URL and licence`);
     if (set === 'edge' && !c.expected?.length) continue;
-    if (set === 'benign') {
-      if (c.expected?.length) throw new Error(`benign/${c.id}: a benign case expects no threats`);
+    if (isBenignSet(set)) {
+      if (c.expected?.length) throw new Error(`${set}/${c.id}: a benign case expects no threats`);
       continue;
     }
     if (!c.expected?.length) throw new Error(`${set}/${c.id}: no expected threats`);
@@ -348,7 +352,7 @@ separate match judge (${MATCH_VERSION}). Inputs and answers come from public sou
 | --- | --- | --- | --- |
 ${edgeRows.join('\n')}
 ${time}`
-      : r.set === 'benign'
+      : isBenignSet(r.set)
       ? `| Metric | Value |
 | --- | --- |
 | Blocked (at least one blocking threat) | ${s.blocked} of ${r.graded} (${pct(s.blocked, r.graded)}) |

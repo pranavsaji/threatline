@@ -3,8 +3,8 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"T1\",\n      \"keep\": true,\n      \"reason\": \"Evidence confirms sequential IDs and PII in PDFs; concrete IDOR enumeration attack described\"\n    },\n    {\n      \"id\": \"T2\",\n      \"keep\": true,\n      \"reason\": \"Endpoint exists in evidence; threat specific to this endpoint, describes concrete unauthorized access scenario\"\n    },\n    {\n      \"id\": \"T3\",\n      \"keep\": true,\n      \"reason\": \"Endpoint exists; threat specifically linked to IDOR vulnerability forensics, not generic hygiene\"\n    },\n    {\n      \"id\": \"T4\",\n      \"keep\": true,\n      \"reason\": \"PDF generation endpoint exists; concrete DoS attack via resource exhaustion described\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states sequential invoice ids and PII-bearing PDF; concrete enumeration attack on this endpoint.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct missing-authentication attack on the download endpoint, not just enumeration.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names the invoice download endpoint; missing access logging is specific to this served document.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names PDF generation on a customer-reachable endpoint; flooding is specific.\"}]}",
+      "modelId": "claude-opus-5"
     }
   ]
 }

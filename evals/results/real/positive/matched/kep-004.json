@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe overly-broad permission (pod logs read) letting caller force apiserver to hit attacker-controlled node/port.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe exploiting write access to Node/Pod and InsecureSkipTLSVerifyBackend to make apiserver fetch attacker-controlled endpoint.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -25,21 +25,16 @@
     },
     {
       "id": "T4",
-      "stride": "Tampering",
-      "title": "Insecure transport reused beyond log fetches lets an impostor steal apiserver credentials"
-    },
-    {
-      "id": "T5",
       "stride": "Repudiation",
       "title": "No record that a log response came from an unverified backend"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "Tampering",
       "title": "Unverified backend's log body is interpreted by the admin terminal and log pipelines"
     },
     {
-      "id": "T7",
+      "id": "T6",
       "stride": "DenialOfService",
       "title": "Impostor kubelet streams unbounded data through the apiserver on the insecure path"
     }

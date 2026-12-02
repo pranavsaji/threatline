@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Expensive CEL rules causing CPU/memory exhaustion in apiserver matches DoS via costly expressions.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Sandbox escape/untrusted code execution in apiserver matches elevation of privilege via expression evaluator.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Expensive CEL rules evaluated in apiserver exhaust CPU/memory, matching DoS on control plane.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Sandbox escape allowing expression execution/exploit inside apiserver, same elevation-of-privilege threat.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -21,30 +21,25 @@
     {
       "id": "T3",
       "stride": "InformationDisclosure",
-      "title": "Sensitive data sent to a third-party service"
-    },
-    {
-      "id": "T4",
-      "stride": "InformationDisclosure",
       "title": "Rule failure messages echo object contents, leaking personal data to the caller"
     },
     {
-      "id": "T5",
+      "id": "T4",
       "stride": "Tampering",
       "title": "Third-party expression library becomes part of the apiserver trust base"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "Tampering",
       "title": "Validation silently lost when webhook checks are replaced by CEL rules CEL cannot express"
     },
     {
-      "id": "T7",
+      "id": "T6",
       "stride": "ElevationOfPrivilege",
       "title": "Validation rule and the data it guards share one permission: whoever edits the CRD can switch the control off"
     },
     {
-      "id": "T8",
+      "id": "T7",
       "stride": "DenialOfService",
       "title": "A rule that always rejects blocks every write to a resource kind, with no FailPolicy-style escape"
     }

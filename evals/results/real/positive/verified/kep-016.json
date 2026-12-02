@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-016",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"New server-side WebSocket exec endpoint is in design; browser-origin hijack of exec is a concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's stated purpose is enabling L7 proxies/gateways in path; exposure of exec streams to intermediaries is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show per-subrequest goroutines/streams and unbounded subrequests in new translator; resource exhaustion concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show long-lived upgraded connection with unbounded later subrequests; stale-authorization abuse is distinct from T3.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Client-prepended stream identifier byte demultiplexed by new translator proxy; tampering across streams is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"FallbackExecutor two-trip retry quoted; duplicate non-idempotent exec is a concrete harm of this change.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: network/gateway attacker strips upgrade to force legacy SPDY downgrade, not duplicate execution.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"API Server already proxies to Kubelet over SPDY; design neither adds nor widens this attribution gap.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

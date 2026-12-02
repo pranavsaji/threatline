@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds ulimits to SecurityContext applied by runtime; raising hard limits without CAP_SYS_RESOURCE is a concrete privilege gain.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design specifies nproc ulimits and PID-level-only enforcement; per-UID semantics causing cross-container fork failures is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design shows high nofile/nproc limits with no stated bound and no cgroup enforcement; node exhaustion attack is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"memlock named in design with PID-level-only enforcement; pinning unaccounted host memory is a distinct concrete attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design relies on node-declared feature advertisement and runtime application; silent drop of nproc containment is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's generic POSIX rlimit list with no allowlist supports RLIMIT_CORE abuse; distinct confidentiality harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

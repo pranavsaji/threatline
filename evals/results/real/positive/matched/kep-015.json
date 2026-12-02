@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Both cover request flood/rate limiting exhausting Kubelet, degrading node performance.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both cover unauthorized local callers bypassing socket file-permission access control.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Both cover sensitive PodSpec data (secrets, env vars) exposed via the API.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/DoS degrading kubelet performance and probes.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover unauthorized local callers bypassing socket file permission controls.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both cover sensitive PodSpec data (secrets, tokens) exposed via the API.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -11,35 +11,30 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "Agent goal hijack through injected instructions"
-    },
-    {
-      "id": "T2",
-      "stride": "ElevationOfPrivilege",
       "title": "File permissions on the socket are the only authorization, so a hostPath mount bypasses Kubernetes RBAC"
     },
     {
-      "id": "T3",
+      "id": "T2",
       "stride": "InformationDisclosure",
       "title": "Full PodSpec served over the socket leaks secret references, tokens and config of every pod on the node"
     },
     {
-      "id": "T4",
+      "id": "T3",
       "stride": "DenialOfService",
       "title": "Unidentified clients can exhaust Kubelet, degrading probes and pod lifecycle for the whole node"
     },
     {
-      "id": "T5",
+      "id": "T4",
       "stride": "Spoofing",
       "title": "Node-local agents cannot verify they are talking to Kubelet, so a fake socket can impersonate the API"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "Tampering",
       "title": "Kubelet-only pod state the control plane never accepted drives CNI network programming"
     },
     {
-      "id": "T7",
+      "id": "T6",
       "stride": "Repudiation",
       "title": "Harvesting full pod specs on a node leaves no record because the audited apiserver path is bypassed"
     }

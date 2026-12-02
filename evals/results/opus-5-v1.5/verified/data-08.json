@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states free SQL editor on production replica; over-reading unrelated tables is concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: write/DDL/cross-database via connection privileges, not just reading entitled tables.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Heavy ad-hoc queries saturating the named production replica is a specific, distinct harm.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names the production query action; lack of per-user query attribution is specific here.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design only names audience, no auth check; unauthenticated access differs from authorised over-read.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Free-form SQL on production replica is the feature; concrete over-read of unrelated personal data.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: connection privileges allowing writes/DDL/other databases, not just reading entitled tables.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Concrete resource-exhaustion attack on the production replica the design connects users to.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attribution of arbitrary production queries is specific to this editor action, not generic hygiene.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct attacker (unentitled internal user) reaching editor without authentication check; separate fix from over-reading.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

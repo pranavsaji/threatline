@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same spoofing weakness: no signature/secret check allows forged webhook calls to change order status.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same forged webhook spoofing attack changing order status due to missing signature/secret check.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -25,21 +25,16 @@
     },
     {
       "id": "T4",
-      "stride": "InformationDisclosure",
-      "title": "Credentials or secrets leaked"
-    },
-    {
-      "id": "T5",
       "stride": "DenialOfService",
       "title": "Unauthenticated write endpoint can be flooded with status updates"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "InformationDisclosure",
       "title": "Endpoint acts as an oracle for which order ids exist"
     },
     {
-      "id": "T7",
+      "id": "T6",
       "stride": "Repudiation",
       "title": "Status changes cannot be attributed to any partner"
     }

@@ -3,63 +3,53 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Impersonating privileged user via credential/session compromise matches admin impersonation.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Tampering with components via in-place image update swap matches runtime component alteration.\"},{\"expected\":\"E3\",\"reported\":\"T9\",\"reason\":\"Actions by kruise-manager untraceable to admin matches repudiation of admin actions.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers vulnerability reports leaking via Gmail/GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Image pre-download exhausting node disk/network matches resource exhaustion affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T3\",\"reason\":\"Single compromised controller inheriting cluster-admin permissions matches privilege escalation via compromised component.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses impersonating admins/maintainers to access code or repos.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Single binary compromise tampers with OpenKruise/control plane, matches altering critical components.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe admins denying actions due to lack of traceable audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers vulnerability disclosure/report exposure via Gmail or GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Resource exhaustion via image pre-download matches controllers/daemons consuming excess resources.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"Compromised daemon/pod escalates privilege to control other workloads, matching elevation via compromise.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Spoofing",
-      "title": "Account takeover through weak authentication"
-    },
-    {
-      "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Personal data exposed to unauthorised users"
-    },
-    {
-      "id": "T3",
-      "stride": "ElevationOfPrivilege",
-      "title": "All controllers in one binary means one bug gives full cluster-admin reach"
-    },
-    {
-      "id": "T4",
-      "stride": "DenialOfService",
-      "title": "Image pre-download across every node exhausts node disk and network"
-    },
-    {
-      "id": "T5",
       "stride": "Tampering",
       "title": "Sidecar injection lets an attacker add a container to other teams' pods"
     },
     {
-      "id": "T6",
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "All controllers in one binary means one bug gives full cluster-admin reach"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Image pre-download across every node exhausts node disk and network"
+    },
+    {
+      "id": "T4",
       "stride": "Tampering",
       "title": "In-place image update swaps a running container's image with no re-admission of the new image"
     },
     {
-      "id": "T7",
+      "id": "T5",
       "stride": "DenialOfService",
       "title": "Taking down kruise-webhook blocks API requests across the whole cluster"
     },
     {
-      "id": "T8",
+      "id": "T6",
       "stride": "ElevationOfPrivilege",
       "title": "kruise-daemon on every node can restart containers and pull arbitrary images"
     },
     {
-      "id": "T9",
+      "id": "T7",
       "stride": "Repudiation",
       "title": "Actions performed by kruise-manager cannot be traced back to the user who asked for them"
     },
     {
-      "id": "T10",
+      "id": "T8",
       "stride": "Spoofing",
       "title": "Admission channel identity is unspecified, so the webhook can be impersonated to forge mutations"
     },
     {
-      "id": "T11",
+      "id": "T9",
       "stride": "Tampering",
       "title": "High-availability protection objects can be relaxed or removed before a disruptive operation"
     }

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Unparsable selectors ignored, causing authorization without selector scoping, matching E1's concern.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Client sends verb/selector combo apiserver won't honor, trusted silently, matching spurious selector gain.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Unparseable selectors ignored, authorization proceeds unscoped/broader than intended, matches CEL case.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Client sends selector on verb that doesn't honor it, apiserver trusts combination, gaining broader access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -25,8 +25,8 @@
     },
     {
       "id": "T4",
-      "stride": "Tampering",
-      "title": "SubjectAccessReview trusts the client's verb and selector combination"
+      "stride": "Spoofing",
+      "title": "SubjectAccessReview trusts the client to send verb and selector combinations that are actually honored"
     },
     {
       "id": "T5",

@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms webhook receives AdmissionReview objects; concrete disclosure of workload secrets via controller logs.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Webhook TLS endpoint is in design; concrete spoofing attack on caller/server authentication.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Webhook configuration is implied by design's webhook integration; concrete tampering disabling policy.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states controller mutates workloads; concrete privilege injection via attacker-controlled fields.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states controller installed as in-cluster workload; concrete compromise disabling all policy.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Keyword rule; design describes no internet-facing public endpoint, only in-cluster webhook. Flooding overlaps T2 probing.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names logical allow/block rules; distinct bypass via unmatched workload kinds, not covered elsewhere.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names mutation and allow/block decisions; missing decision record is specific to this security control.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

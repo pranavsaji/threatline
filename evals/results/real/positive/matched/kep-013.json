@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses general weakening of namespace isolation itself, only specific exploits.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses general weakening of namespace isolation as a concept itself.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -15,46 +15,36 @@
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Credentials or secrets leaked"
-    },
-    {
-      "id": "T3",
       "stride": "ElevationOfPrivilege",
       "title": "Read-only access is enough to grant another namespace use of a Secret"
     },
     {
-      "id": "T4",
+      "id": "T3",
       "stride": "Tampering",
       "title": "Every controller enforces the grant itself, so one controller that skips the check breaks the namespace boundary"
     },
     {
-      "id": "T5",
+      "id": "T4",
       "stride": "ElevationOfPrivilege",
       "title": "Two coexisting ReferenceGrant APIs mean revoking one does not revoke access"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "DenialOfService",
       "title": "Deleting one grant tears down listeners and route config across namespaces"
     },
     {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "A grant for an API not yet installed is only warned about and activates later"
+    },
+    {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "Grants for resources not served yet activate silently when a CRD is installed"
-    },
-    {
-      "id": "T8",
-      "stride": "ElevationOfPrivilege",
-      "title": "The `from` side names no object, so any workload in that namespace can consume a tightly scoped grant"
-    },
-    {
-      "id": "T9",
       "stride": "InformationDisclosure",
       "title": "Revoking a grant does not take back data already copied across the namespace boundary"
     },
     {
-      "id": "T10",
+      "id": "T8",
       "stride": "Repudiation",
       "title": "No record of which objects consumed a grant, so cross-namespace access cannot be investigated"
     }

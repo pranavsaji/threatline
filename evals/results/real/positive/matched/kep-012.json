@@ -3,15 +3,15 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits/adds matchCondition to weaken or disable webhook policy enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Crafting object to make non-functional attribute condition false bypasses policy, matching user-controlled bypass.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits webhook config, adding matchCondition to weaken/disable policy enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"User crafts object so matchCondition based on object property evaluates false, bypassing policy.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "ElevationOfPrivilege",
-      "title": "Anyone able to edit webhook configuration can silently disable a webhook with a matchCondition"
+      "stride": "Tampering",
+      "title": "Anyone able to edit a webhook configuration can disable enforcement without removing the webhook"
     },
     {
       "id": "T2",

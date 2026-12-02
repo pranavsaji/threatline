@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both cover unauthorized/unverified caller impersonating or spoofing signer API to mint tokens.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both cover compromised/malicious signer returning tokens with divergent headers/claims from kube-apiserver norms.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Unauthorized/spoofed signer or caller mints tokens via the gRPC signing API, matching SSRF/spoofing concern.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Signer returns tokens with divergent/forged headers or claims, unvalidated by kube-apiserver.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -15,41 +15,36 @@
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Credentials or secrets leaked"
-    },
-    {
-      "id": "T3",
       "stride": "ElevationOfPrivilege",
       "title": "Filesystem socket setup breaks kube-apiserver pod isolation via root init container and shared group"
     },
     {
-      "id": "T4",
+      "id": "T3",
       "stride": "ElevationOfPrivilege",
       "title": "Legacy token support option leaves non-expiring tokens and static signing keys on disk"
     },
     {
-      "id": "T5",
+      "id": "T4",
       "stride": "Spoofing",
       "title": "kube-apiserver does not authenticate the external signer, so an attacker can squat the socket and become the cluster's…"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "Spoofing",
       "title": "Stale public key cache keeps accepting tokens signed by rotated or revoked keys"
     },
     {
-      "id": "T7",
+      "id": "T6",
       "stride": "Tampering",
       "title": "Tokens returned by the signer are not validated, letting a compromised signer forge arbitrary claims"
     },
     {
-      "id": "T8",
+      "id": "T7",
       "stride": "DenialOfService",
       "title": "Unavailable or slow external signer stops all service account token issuance and authentication cluster-wide"
     },
     {
-      "id": "T9",
+      "id": "T8",
       "stride": "Repudiation",
       "title": "No attribution for signing requests, so forged-token issuance cannot be traced"
     }

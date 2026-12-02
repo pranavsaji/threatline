@@ -3,30 +3,30 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat mentions the /debug/env endpoint exposing secrets.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Same public /debug/env endpoint exposing DB password and payment API key via disclosure.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "DenialOfService",
-      "title": "Cache-miss report queries can exhaust the shared orders read replica"
+      "stride": "ElevationOfPrivilege",
+      "title": "Leaked database password gives direct read access to the orders database replica"
     },
     {
       "id": "T2",
-      "stride": "ElevationOfPrivilege",
-      "title": "No authentication or authorisation described between the load balancer and order data"
+      "stride": "Tampering",
+      "title": "Leaked payment provider API key lets an attacker act as the merchant"
     },
     {
       "id": "T3",
       "stride": "InformationDisclosure",
-      "title": "Shared dashboard cache may serve one viewer's order data to another viewer"
+      "title": "Public /debug/env endpoint hands out the database password and payment provider API key"
     },
     {
       "id": "T4",
-      "stride": "Repudiation",
-      "title": "No attributable record of who read which customer order data through the dashboards"
+      "stride": "InformationDisclosure",
+      "title": "Order dashboards served on the public load balancer with no stated authentication or tenant checks"
     }
   ]
 }

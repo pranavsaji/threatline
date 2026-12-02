@@ -3,20 +3,20 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both address credential leakage via storage/logs/cache for ClusterProfile/controller credentials.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both cover untrusted/replaced plugin binary executing with controller's identity.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"T5 also covers plugin path hijack enabling arbitrary code execution.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both cover unclear scoping/RBAC letting controller hold excessive cross-cluster credentials.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Credentials leaking into logs/disk/cache matches credential storage leak concern.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Untrusted/replaced plugin binary running with controller identity matches plugin poisoning.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Plugin path hijack executing attacker code is same attack already matched; no distinct reported threat left.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Unscoped credentials across clusters reflects unclear RBAC/identity across clusters.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "InformationDisclosure",
-      "title": "Credential handling and caching are unspecified, so member cluster tokens can leak to disk, logs or process listings"
+      "stride": "Tampering",
+      "title": "Cluster endpoint taken from the ClusterProfile sends live credentials to an attacker-chosen server"
     },
     {
       "id": "T2",
-      "stride": "Tampering",
-      "title": "Cluster endpoint taken from the ClusterProfile sends live credentials to an attacker-chosen server"
+      "stride": "InformationDisclosure",
+      "title": "Credential handling and caching are unspecified, so member cluster tokens can leak to disk, logs or process listings"
     },
     {
       "id": "T3",

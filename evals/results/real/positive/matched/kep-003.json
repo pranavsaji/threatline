@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod creator mounting arbitrary/privileged storage via inline CSI driver, bypassing admin authorization.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized mounting of arbitrary/privileged storage drivers via inline CSI volumes bypassing PVC-based admin authorization.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -20,8 +20,8 @@
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Personal data exposed to unauthorised users"
+      "stride": "DenialOfService",
+      "title": "Inline volumes escape PVC quotas, so a single pod spec can exhaust node storage and driver capacity"
     },
     {
       "id": "T4",
@@ -31,25 +31,15 @@
     {
       "id": "T5",
       "stride": "Tampering",
-      "title": "Tool misuse by an over-privileged agent"
-    },
-    {
-      "id": "T6",
-      "stride": "DenialOfService",
-      "title": "Inline volumes escape PVC quotas, so a single pod spec can exhaust node storage and driver capacity"
-    },
-    {
-      "id": "T7",
-      "stride": "Tampering",
       "title": "Kubelet-generated volumeHandle collision or cache loss mounts or tears down the wrong volume"
     },
     {
-      "id": "T8",
+      "id": "T6",
       "stride": "Repudiation",
       "title": "No PV/PVC object or durable record of which driver injected what into which pod"
     },
     {
-      "id": "T9",
+      "id": "T7",
       "stride": "InformationDisclosure",
       "title": "Driver receives podUID and namespace, letting a hostile or compromised ephemeral driver target a chosen tenant"
     }

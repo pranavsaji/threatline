@@ -3,7 +3,7 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states every internal service can consume topic with card BIN/last four/customer id; concrete disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack on produce path: forging payment events corrupts downstream ledgers; shared topic supported by quotes.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding the named shared payment topic stalls consumers; specific to this design's single unprotected channel.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same broad read access to card data across internal consumers; restates T1's disclosure harm.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Missing producer identity/attribution on named payment events prevents attributing forged ledger entries; specific accountability gap.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show broad consumer access to card BIN, last four, customer id; concrete over-exposure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared topic with no producer controls; forged payment events corrupt downstream ledgers — distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding of the named shared payment topic stalls payment consumers; specific to this design.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct harm: card data proliferating into consumer stores/logs reachable via secondary systems.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No producer identity in event schema prevents attributing forged payment records; separate fix from T2.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

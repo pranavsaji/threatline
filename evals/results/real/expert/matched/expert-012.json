@@ -3,58 +3,48 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers domain spoofing/phishing endpoint interception.\"},\n{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No threat covers direct unauthorized access to DynamoDB tables themselves.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No threat covers MITM tampering of data in transit to S3.\"},\n{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No threat covers repudiation of registration causing billing disputes.\"},\n{\"expected\":\"E5\",\"reported\":\"T1\",\"reason\":\"Both describe authenticated user reading data (vehicle docs) without authorization.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data exposure via Lambda logs.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No threat covers IAM principal altering DynamoDB access to delete data.\"},\n{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No threat covers IAM principal altering S3 access to delete documents.\"},\n{\"expected\":\"E9\",\"reported\":\"T8\",\"reason\":\"Both describe manipulated vehicle_id parameter causing action on another user's resource.\"},\n{\"expected\":\"E10\",\"reported\":\"T7\",\"reason\":\"Both describe missing authorization check letting user perform unauthorized actions (deregister).\"}\n]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers phishing/lookalike domain interception of API requests.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses direct unauthorized access/compromise of DynamoDB table itself.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers in-transit interception/tampering of data to S3.\"},{\"expected\":\"E4\",\"reason\":\"T8 covers repudiation of deregistration actions lacking actor records, matching billing dispute substance.\",\"reported\":\"T8\"},{\"expected\":\"E5\",\"reason\":\"T2 (and T3) show authenticated users reading data they shouldn't be authorized to access; T2 best matches cross-tenant read.\",\"reported\":\"T2\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data exposure via Lambda logs.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying access to delete DynamoDB data (availability).\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying S3 access causing deletion of documents.\"},{\"expected\":\"E9\",\"reason\":\"T5 describes manipulating vehicle_id parameter causing API to act on another user's resource.\",\"reported\":\"T5\"},{\"expected\":\"E10\",\"reason\":\"T1 shows authorization logic flaw letting any user deregister any vehicle, unauthorized action.\",\"reported\":\"T1\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "InformationDisclosure",
-      "title": "DescribeVehicle takes only vehicle_id, so any signed-in user can read another fleet's registration document"
-    },
-    {
-      "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Pre-signed S3 URL with no stated expiry or binding leaks registration documents to unauthenticated holders"
-    },
-    {
-      "id": "T3",
-      "stride": "Spoofing",
-      "title": "Account takeover through weak authentication"
-    },
-    {
-      "id": "T4",
-      "stride": "InformationDisclosure",
-      "title": "ListVehicles returns every vehicle in the system to any authenticated caller"
-    },
-    {
-      "id": "T5",
-      "stride": "Tampering",
-      "title": "Registration document bytes and registration number are stored without validation"
-    },
-    {
-      "id": "T6",
-      "stride": "DenialOfService",
-      "title": "Unbounded document uploads and unscoped list calls let a user run up Lambda, DynamoDB and S3 cost"
-    },
-    {
-      "id": "T7",
       "stride": "Tampering",
       "title": "Any signed-in user can deregister any vehicle and delete its registration document"
     },
     {
-      "id": "T8",
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "DescribeVehicle takes only vehicle_id, so any signed-in user can read another fleet's registration document"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "ListVehicles returns every vehicle in the system to any authenticated caller"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Unbounded document uploads and unscoped list calls let a user run up Lambda, DynamoDB and S3 cost"
+    },
+    {
+      "id": "T5",
       "stride": "ElevationOfPrivilege",
       "title": "RegisterVehicle trusts a client-supplied vehicle_id, letting a user hijack or overwrite another fleet's registration"
     },
     {
-      "id": "T9",
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Registration document bytes and registration number are stored without validation"
+    },
+    {
+      "id": "T7",
       "stride": "Tampering",
       "title": "vehicle_type and vehicle_registration_number are trusted as sent and later rendered in the web app"
     },
     {
-      "id": "T10",
+      "id": "T8",
       "stride": "Repudiation",
       "title": "Deregistration destroys the record and PDF with no actor record, versioning or recovery path"
     }

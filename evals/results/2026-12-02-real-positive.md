@@ -1,0 +1,82 @@
+# Threatline real-world eval — positive (2026-12-02)
+
+_44 of 44 cases graded. Engine path (3 runs, gap check, verifier) on claude-opus-5; each expected threat graded by a
+separate match judge (match-v1). Inputs and answers come from public sources (evals/fixtures/real/positive.json)._
+
+| Metric | Value |
+| --- | --- |
+| Recall (judged) | 80.6% (58 of 72) |
+| — cve | 68.4% (13 of 19) over 19 cases; blocked 19 |
+| — kep | 84.9% (45 of 53) over 25 cases; blocked 25 |
+| High-severity recall (source-rated) | 63.6% (7 of 11) |
+| Severity vs source (found, rated) | 9 higher, 2 same, 2 lower |
+| Would block the change | 44 of 44 |
+| Threats shown per case | 7.50 |
+
+Per case:
+
+| Case | Found | Shown | Blocking | Time |
+| --- | --- | --- | --- | --- |
+| cve-001 | 1/1 | 8 | 7 | — |
+| cve-002 | 1/1 | 5 | 4 | — |
+| cve-003 | 0/1 | 6 | 5 | — |
+| cve-004 | 1/1 | 8 | 5 | — |
+| cve-005 | 1/1 | 6 | 4 | — |
+| cve-006 | 1/1 | 14 | 12 | — |
+| cve-007 | 1/1 | 6 | 5 | — |
+| cve-008 | 0/1 | 8 | 5 | — |
+| cve-009 | 1/1 | 4 | 4 | — |
+| cve-010 | 1/1 | 7 | 6 | — |
+| cve-011 | 1/1 | 6 | 6 | — |
+| cve-012 | 0/1 | 4 | 4 | — |
+| cve-013 | 1/1 | 6 | 3 | — |
+| cve-014 | 1/1 | 9 | 8 | — |
+| cve-015 | 1/1 | 7 | 3 | — |
+| cve-016 | 0/1 | 6 | 4 | — |
+| cve-017 | 0/1 | 7 | 5 | — |
+| cve-018 | 0/1 | 3 | 3 | — |
+| cve-019 | 1/1 | 5 | 4 | — |
+| kep-001 | 4/5 | 7 | 6 | — |
+| kep-002 | 2/2 | 8 | 7 | — |
+| kep-003 | 1/1 | 7 | 5 | — |
+| kep-004 | 1/1 | 6 | 2 | — |
+| kep-005 | 1/1 | 11 | 8 | — |
+| kep-006 | 1/1 | 8 | 4 | — |
+| kep-007 | 2/2 | 8 | 6 | — |
+| kep-008 | 2/3 | 7 | 4 | — |
+| kep-009 | 2/2 | 7 | 2 | — |
+| kep-010 | 2/2 | 6 | 4 | — |
+| kep-011 | 2/2 | 10 | 8 | — |
+| kep-012 | 2/2 | 7 | 4 | — |
+| kep-013 | 0/1 | 8 | 5 | — |
+| kep-014 | 3/3 | 9 | 7 | — |
+| kep-015 | 3/3 | 6 | 2 | — |
+| kep-016 | 0/1 | 7 | 4 | — |
+| kep-017 | 2/2 | 8 | 5 | — |
+| kep-018 | 2/3 | 20 | 15 | — |
+| kep-019 | 3/4 | 8 | 7 | — |
+| kep-020 | 4/5 | 8 | 4 | — |
+| kep-021 | 3/3 | 6 | 2 | — |
+| kep-022 | 1/1 | 6 | 5 | — |
+| kep-023 | 1/1 | 9 | 6 | — |
+| kep-024 | 1/1 | 9 | 8 | — |
+| kep-025 | 0/1 | 9 | 8 | — |
+
+Not found:
+
+| Case | Expected threat | Judge's reason |
+| --- | --- | --- |
+| cve-003 | Encryption metadata injection via replication headers on ordinary uploads | No reported threat addresses metadata header injection via extractMetadataFromMime on PutObject. |
+| cve-008 | Request-selected GPU video decoder bypasses VRAM reservation | No reported threat addresses request-time backend selection bypassing static startup VRAM reservation. |
+| cve-012 | Command injection through SSH proxy URL in repo-server | No reported threat covers command injection via shell metacharacters in ProxyCommand host/port. |
+| cve-016 | Path traversal in git resolver reads arbitrary pod files | No reported threat addresses path traversal via pathInRepo reading arbitrary pod files. |
+| cve-017 | Route allow-list bypass through batch sub-requests | No reported threat covers batch sub-request bypass of routeAllowList middleware. |
+| cve-018 | Remote content served at the app origin via the native HTTP proxy path | Reported threats address cross-origin fetch/cookie/header issues, not WebView navigation guard path-validation bypass. |
+| kep-001 | Audit sink receives all cluster data including secrets | Same T1 covers audit policy creator gaining read access to entire cluster including secrets via webhook. |
+| kep-008 | Memory-backed Secret volumes paged to disk | No reported threat addresses tmpfs-mounted memory-backed volumes being paged to disk. |
+| kep-013 | Cross-namespace references weaken namespace isolation | No reported threat addresses general weakening of namespace isolation as a concept itself. |
+| kep-016 | Upgraded connection redirected to other endpoints | No reported threat covers upgraded connection being redirected to other API endpoints. |
+| kep-018 | Separately granted permissions combine into broader access | No reported threat discusses union-of-permissions combining separately granted scopes. |
+| kep-019 | Plugin path hijack executes attacker code | Plugin path hijack executing attacker code is same attack already matched; no distinct reported threat left. |
+| kep-020 | Container takes CPUs assigned to other workloads | Already matched to E2; cpuset isolation not specifically covered elsewhere—closest is T4 but reused. |
+| kep-025 | User-namespace escape to host root | No reported threat addresses kernel userns-escape vulnerability granting real host root. |
