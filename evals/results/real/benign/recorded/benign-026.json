@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-026",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-026\",\n  \"sketch\": {\n    \"components\": [\"Kafka documentation (SASL/SCRAM section)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-026\",\n  \"sketch\": {\n    \"components\": [\"Kafka security documentation page\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-026\",\n  \"sketch\": {\n    \"components\": [\"Kafka SASL/SCRAM documentation section\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a documentation change only — rewriting the \"Authentication using SASL/SCRAM\" docs section so it describes KRaft instead of ZooKeeper. The context describes no code, endpoint, data store, trust boundary or data flow, so there is no attack surface to model and no threat a reviewer would require a change for. (Worth noting for the author, not as a security threat: inaccurate auth documentation can lead operators to misconfigure SCRAM credentials, so the KRaft instructions should be verified against a real cluster before publishing.)",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "caseId": "expert-010",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Client controls persona/system prompt, directly overriding system prompt via crafted input.\"},\n{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat describes indirect injection via arbitrary submitted content distinct from KB poisoning.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No plugins/agents exist in reported threats; none covers compromised plugin-driven data access.\"},\n{\"expected\":\"E4\",\"reported\":\"T7\",\"reason\":\"Unsanitized model output rendered in NextJS enables XSS/markdown injection to exfiltrate data.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No downstream function/command injection from malicious LLM output is reported.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers crafted payloads causing unauthorized code execution via downstream functions.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No training/fine-tuning data upload or poisoning by insiders reported.\"},\n{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No tampering with training pipelines reported.\"},\n{\"expected\":\"E9\",\"reported\":\"T4\",\"reason\":\"Scripted high-volume requests exhaust Bedrock throughput, denying service to legitimate users.\"},\n{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat on abusing batching/queued job systems specifically.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"T4 already matched to availability aspect; no separate cost-specific threat remains.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers compromised open-source dependencies.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No untrusted data supplier/training poisoning threat reported.\"},\n{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No deprecated third-party inference API vulnerability reported.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No training-on-confidential-data/model inversion threat reported.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No insufficient anonymization of training data threat reported.\"},\n{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No overfitting/membership-inference memorization threat reported.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No third-party plugin RCE threat reported; no plugins in design.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No insecure plugin coding practice threat reported.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No overprivileged plugin/tool privilege escalation threat reported.\"},\n{\"expected\":\"E21\",\"reported\":null,\"reason\":\"No multi-agent/external-system-permission abuse threat reported.\"},\n{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No automated-system acting on unconstrained outputs threat reported.\"},\n{\"expected\":\"E23\",\"reported\":null,\"reason\":\"No excessive-capability unauthorized operations threat reported.\"},\n{\"expected\":\"E24\",\"reported\":null,\"reason\":\"No over-reliance/discriminatory-outcome threat reported.\"},\n{\"expected\":\"E25\",\"reported\":null,\"reason\":\"No overdependence/erroneous-decision threat reported.\"},\n{\"expected\":\"E26\",\"reported\":null,\"reason\":\"No model/artifact exfiltration from insecure environments reported.\"},\n{\"expected\":\"E27\",\"reported\":null,\"reason\":\"No internal exfiltration of model artifacts for shadow-model training reported.\"},\n{\"expected\":\"E28\",\"reported\":null,\"reason\":\"No crafted-query extraction of proprietary knowledge via inference API reported.\"},\n{\"expected\":\"E29\",\"reported\":\"T8\",\"reason\":\"Unvetted ingestion lets poisoned documents corrupt knowledge base, causing incorrect/malicious answers.\"},\n{\"expected\":\"E30\",\"reported\":\"T5\",\"reason\":\"Unauthorized access to stored chat history exposes customers' personal conversation details.\"},\n{\"expected\":\"E31\",\"reported\":null,\"reason\":\"No multimodal hidden-instruction bypass threat reported; design is text-only.\"},\n{\"expected\":\"E32\",\"reported\":null,\"reason\":\"No embedding inversion attack extracting source data reported.\"},\n{\"expected\":\"E33\",\"reported\":null,\"reason\":\"No multi-tenant vector DB isolation failure reported.\"},\n{\"expected\":\"E34\",\"reported\":null,\"reason\":\"No system-prompt-extraction-via-crafted-queries threat reported.\"},\n{\"expected\":\"E35\",\"reported\":null,\"reason\":\"No LoRA adapter backdoor threat reported; no fine-tuning pipeline in design.\"},\n{\"expected\":\"E36\",\"reported\":null,\"reason\":\"No model merge/conversion supply-chain compromise threat reported.\"},\n{\"expected\":\"E37\",\"reported\":null,\"reason\":\"No model distillation/extraction-via-queries threat reported.\"}\n]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Lambda and OpenSearch reached directly, bypassing WAF, Cognito and the load balancer"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Retrieval returns internal documents the signed-in user is not allowed to see"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Client-selected chatbot configuration and persona lets a user replace the system prompt"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Bots sign up or script the public chat endpoint and run up Bedrock cost"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Chat history and the historical dashboard can be read for other users' conversations"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Guardrail PII redaction only covers the prompt, so retrieved and generated content leaks unredacted"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Model output rendered in the NextJS app can exfiltrate the conversation"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Poisoned knowledge base documents hijack the chatbot's answers"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Sensitive data sent to a third-party service"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "The only record of a conversation is a table the application can rewrite"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "No stated rate limit or lockout on Cognito sign-in allows credential stuffing of existing accounts"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Stored prompt text runs as script in the historical review dashboard session"
+    }
+  ]
+}

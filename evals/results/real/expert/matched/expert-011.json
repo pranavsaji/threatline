@@ -1,0 +1,62 @@
+{
+  "caseId": "expert-011",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers network MITM tampering with downloaded code.\"},\n{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers local/physical access to browser reading storage.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers malware/person-in-browser reading local storage.\"},\n{\"expected\":\"E4\",\"reported\":\"T5\",\"reason\":\"Both describe S3 write access replacing bundle to exfiltrate user input.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers IAM-privileged CloudFront config tampering to malicious origin.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers domain spoofing/typosquatting.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers DDoS against CloudFront availability.\"},\n{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers cost-based DoS via excessive requests.\"},\n{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Both describe compromised npm dependency/CI pipeline injecting malicious code served to users.\"},\n{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Both describe malicious JSON import causing XSS that exfiltrates local storage contents.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat covers public disclosure of XSS by a researcher.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat specifically covers malicious PR merge into repo exfiltrating data.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers exploitation of existing vulnerable 3rd-party package.\"},\n{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No reported threat covers forked deployment exposing added custom data.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat covers unexpected datatype input via DOM causing DoS.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat covers disabling client validation via DevTools to show XSS.\"},\n{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers malformed JSON schema causing tool unusability.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers malicious BASE64 image render vulnerability exfiltration.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers userscript extension bypassing import sanitisation.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No reported threat covers malicious browser extension reading storage.\"}\n]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "A compromised CI pipeline or dependency silently replaces the app served to every user"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "A shared threat model JSON file can inject script that runs in the victim's workspace"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Account takeover through weak authentication"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Exported threat models and diagrams leak unmitigated weaknesses when shared or committed"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Reaching the S3 website bucket directly bypasses CloudFront and the WAF"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Threat models in local storage are readable by any other site on the shared github.io origin"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "A crafted application URL silently overwrites or seeds the victim's workspaces"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "The only copy of a threat model is lost when browser storage is cleared or evicted"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Injected markup in exported Markdown/PDF alters the threat model document in downstream wikis and repos"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "No record of who changed threats or flipped a mitigation to 'implemented'"
+    }
+  ]
+}

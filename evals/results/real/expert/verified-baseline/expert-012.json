@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-012",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows DescribeVehicle takes only vehicle_id and returns pre-signed doc URL; cross-tenant read is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Pre-signed URL generation is in design; leaked-URL unauthenticated access is a distinct attack from missing ownership check.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states ListVehicles takes no parameters and returns all vehicles; cross-tenant inventory disclosure is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design accepts PDF bytes and free-text registration number; forged/malicious document upload is supported by quotes.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design shows unbounded byte uploads and unparameterised full list; resource/cost exhaustion is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"DeregisterVehicle takes only vehicle_id and deletes record/PDF; unauthorized destructive action is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"RegisterVehicle takes client-supplied vehicle_id and updates existing record; hijacking another fleet's registration is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Stored registration number returned to Amplify front end; stored script execution in fleet manager session is a distinct harm.\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Overwriting another fleet's document via foreign vehicle_id is the same attack as T7's unchecked ownership write.\",\"duplicateOf\":\"T7\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design names deletion of record and PDF with no actor/versioning; repudiation and irrecoverability is specific, distinct harm from T6.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-011",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly leaves grant check to each implementation; concrete cross-namespace snapshot data exposure.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Feature gate fallback quoted; concrete attack on golden-image claims resolving to wrong/empty data.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design delegates storage authorization to Gateway API ReferenceGrant; distinct attacker (network admin) and harm.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quoted endless retry loop re-listing ReferenceGrants; concrete provisioner/API-server starvation attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quoted 10Mi request against large snapshot; concrete quota bypass attack specific to this design.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Namespace-wide grant quoted; concrete unauthorized read of prod data by any test-namespace PVC creator.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quoted unset DataSourceRef in case 6; concrete bypass of admission/policy controls gating snapshot restores.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names cross-namespace snapshot consumption with no attribution record; specific missing accountability.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"One-time pre-provision check quoted; concrete non-revocation of already-cloned prod data after grant deletion.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Pre-staged pending claims capturing a transient grant is a distinct attack from T4's resource exhaustion.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

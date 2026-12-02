@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-012",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits/adds matchCondition to weaken or disable webhook policy enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Crafting object to make non-functional attribute condition false bypasses policy, matching user-controlled bypass.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Anyone able to edit webhook configuration can silently disable a webhook with a matchCondition"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "CEL evaluation errors on attacker-shaped objects can silently skip the webhook"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Crafting request objects so a matchCondition is false lets a request skip a security webhook"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Match expressions read full object contents and can leak them through errors and logs"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Expensive match expressions on wildcard rules add cost to every write request"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Skipped requests leave no record that admission control was bypassed"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Match conditions evaluated before mutation: a later mutating webhook adds the field that would have matched"
+    }
+  ]
+}

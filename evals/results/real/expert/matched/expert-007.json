@@ -1,0 +1,57 @@
+{
+  "caseId": "expert-007",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorised access to Manager UI/API due to missing authentication.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers impersonation of Longhorn components/services.\"},{\"expected\":\"E3\",\"reported\":\"T9\",\"reason\":\"Unauthorised modification/interception of data in transit via unencrypted replication traffic.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No threat addresses tampering with Longhorn config or codebase.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Destructive actions can't be attributed, enabling denial of responsibility.\"},{\"expected\":\"E6\",\"reported\":\"T7\",\"reason\":\"Lack of audit trail for destructive operations overlaps same gap.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Unauthorised access to sensitive volume data via unencrypted node disk storage.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat on exposure of internal config/metadata.\"},{\"expected\":\"E9\",\"reported\":\"T3\",\"reason\":\"Unbounded volume/snapshot creation overloads disks causing unavailability.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No threat describes exploiting a vulnerability to crash/degrade system.\"},{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Exploiting compromised Manager to escalate privileges cluster-wide.\"},{\"expected\":\"E12\",\"reported\":\"T4\",\"reason\":\"Unauthorised access gaining control over another tenant's volume operations.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Longhorn UI and Manager API reachable in-cluster with no authentication of its own"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Volume data and replicas stored unencrypted on node disks"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Unbounded volume and snapshot creation fills node disks and takes every volume offline"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "A tenant can bind a PersistentVolume backed by another tenant's Longhorn volume"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Compromised Longhorn Manager escalates to cluster-wide Kubernetes control"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Restore trusts backups from a shared NFS/S3 target that other principals can write"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Destructive volume and backup operations cannot be attributed to a person"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Restoring another team's snapshot or backup by naming it in a restore request"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Engine-to-replica block traffic crosses the cluster network with encryption left to the user"
+    }
+  ]
+}

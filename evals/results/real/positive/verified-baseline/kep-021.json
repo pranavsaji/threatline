@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds ulimits to Container.SecurityContext applied by kubelet/runtime; concrete indirect CAP_SYS_RESOURCE escalation by pod creator.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's nproc story plus PID-only enforcement supports concrete cross-container fork starvation via shared UID semantics.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design shows unbounded high nofile/nproc values and no cgroup enforcement; concrete node-level resource exhaustion of co-tenants.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker setting a high ulimit value to exhaust node resources and starve co-tenant pods.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names node-declared feature advertisement and runtime application; silent non-enforcement of fork-bomb containment is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Open-ended rlimit list in design supports distinct confidentiality attack via core dumps written to host; not a repeat.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

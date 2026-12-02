@@ -1,0 +1,37 @@
+{
+  "caseId": "kep-021",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: tenant sets high nofile hard limit exhausting host-wide FD table/kernel resources.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both: nproc limit is per-UID on host, shared across containers causing starvation.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers memlock exhausting node memory.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Unprivileged pod spec can raise hard limits that normally require CAP_SYS_RESOURCE"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "RLIMIT_NPROC is per-UID, so one container's nproc setting starves other containers sharing that UID"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Tenant raises nofile/nproc limits high enough to exhaust the whole node"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Requested limits are silently dropped when the runtime or node does not support them"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Open-ended rlimit name list lets a tenant enable large core dumps that write container memory to the host"
+    }
+  ]
+}

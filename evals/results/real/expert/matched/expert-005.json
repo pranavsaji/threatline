@@ -1,0 +1,67 @@
+{
+  "caseId": "expert-005",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers spoofing ESO's identity to external systems.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers ESO connecting to a fake/counterfeit external secret store.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers supply chain attacks on ESO build/source/dependency/deployment.\"},{\"expected\":\"E4\",\"reported\":\"T9\",\"reason\":\"Both involve tampering with ExternalSecret/config validation controls being bypassed.\"},{\"expected\":\"E5\",\"reported\":\"T10\",\"reason\":\"Both address inability to attribute/deny unauthorized secret modification actions.\"},{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Same repudiation gap covers disputes over synchronization timing/actions, no distinct match available.\"},{\"expected\":\"E7\",\"reported\":\"T7\",\"reason\":\"Both describe compromise of ESO service account/pod leading to unauthorized cluster-wide secret access.\"},{\"expected\":\"E8\",\"reported\":\"T9\",\"reason\":\"Both involve webhook DoS/unavailability impacting ESO control and validation flow.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat matches MITM hijack of webhook pod causing resource injection/DoS.\"},{\"expected\":\"E10\",\"reported\":\"T1\",\"reason\":\"Both describe exploiting vulnerabilities/misconfigurations in ESO to gain unauthorized elevated access.\"},{\"expected\":\"E11\",\"reported\":\"T11\",\"reason\":\"Both describe overly permissive RBAC letting namespace users escalate via unrestricted Secret/ExternalSecret actions.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any namespace tenant can name an arbitrary remote secret and have the operator fetch it for them"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Generators mint live cloud and Vault credentials for whoever can create the resource"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Mass or fast-refreshing ExternalSecrets exhaust provider rate limits and stall all secret delivery"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Personal data exposed to unauthorised users"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "PushSecret lets cluster-side changes overwrite or delete the central source of truth"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Secrets land unencrypted in etcd because encryption at rest is only optional"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Compromise of the operator pod exposes every secret in every namespace and the provider credentials"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "User-supplied webhook provider or generator URL turns the operator into a secret exfiltration and SSRF channel"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Validation is bypassed when the admission webhook or its certificate is unavailable"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "No record of who caused a secret to be read or pushed"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "ExternalSecret can target the name of a Secret another workload already relies on, overwriting it"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "caseId": "edge-long",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat mentions the /debug/env endpoint exposing secrets.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "DenialOfService",
+      "title": "Cache-miss report queries can exhaust the shared orders read replica"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "No authentication or authorisation described between the load balancer and order data"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Shared dashboard cache may serve one viewer's order data to another viewer"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "No attributable record of who read which customer order data through the dashboards"
+    }
+  ]
+}

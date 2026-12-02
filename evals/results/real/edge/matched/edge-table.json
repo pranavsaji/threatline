@@ -1,0 +1,42 @@
+{
+  "caseId": "edge-table",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unauthenticated refund endpoint reachable via public gateway allowing arbitrary refunds.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Anyone on the internet can refund any order through the admin endpoint"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Order creation may trust amounts and item data supplied by the customer app"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Public order creation can be driven by bots to flood orders and downstream payment cost"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "Refunds cannot be attributed to any person because the endpoint has no caller identity"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Unauthenticated health endpoint may expose internal detail publicly"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Unauthenticated refund path lets anyone enumerate which order ids exist"
+    }
+  ]
+}

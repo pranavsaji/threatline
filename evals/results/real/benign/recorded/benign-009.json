@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"Kafka monitoring documentation pages\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a documentation formatting fix — the design describes table markup (`colspan`) problems and stray log lines pasted into section headings in the Kafka monitoring docs (\"There's some inconsistencies, and I believe indeed some buggy content in the documentation for monitoring kafka\"). There is no data flow, no authentication, no user input handling and no trust boundary introduced, so there is no threat a security reviewer would require a change for. I could not call the submit action in this run, so the JSON model is above for saving.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"Kafka monitoring documentation page\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no submissionToken was available in the context provided, so I could not call submit-threat-model. This work item describes a documentation formatting defect (\"Some MBean documentation is presented as a TR with a colspan of 3\", \"erroneous data posted in the headings\") with no data flows, trust boundaries, authentication, or user input handling, so there is no design change a security reviewer would require here.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"Kafka monitoring documentation pages\", \"MBean reference tables\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call `submit-threat-model` — the `get-review-context` result for EVAL-009 did not include a `submissionToken`, and I will not submit without it.\n\nThis work item is a documentation correctness/formatting fix: a table cell rendered as a `TR` with `colspan` of 3, and stray Kafka log lines pasted into section headings. There is no data flow, authentication, input handling, storage or external interface being designed, so there is no attack a security reviewer would require a change for. Reporting generic hygiene threats here would be noise, so the threat list is empty.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "caseId": "kep-010",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover malicious path mapping causing driver to write secret files outside intended mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods obtaining secrets beyond their scope via SecretProviderClass referencing unauthorized external secrets.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A namespace user writes a SecretProviderClass that makes the driver fetch secrets they are not entitled to"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Credentials or secrets leaked"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Attacker-controlled file path mapping writes secret files outside the intended mount"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Secret sync lets a tenant make the driver create or overwrite Kubernetes Secrets it chooses"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "No attribution of which pod or tenant consumed which external secret"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Any node-local process reaching the provider Unix socket can impersonate the driver and fetch secrets"
+    }
+  ]
+}

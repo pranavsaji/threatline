@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-031",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-031\",\n  \"sketch\": {\n    \"components\": [\"PyTorch documentation page (torch.optim.Adam)\", \"PyTorch documentation page (torch.optim.AdamW)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-031\",\n  \"sketch\": {\n    \"components\": [\"PyTorch documentation page (torch.optim.Adam)\", \"PyTorch documentation page (torch.optim.AdamW)\", \"adam.py docstring source\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-031\",\n  \"sketch\": {\n    \"components\": [\"PyTorch documentation page (Adam/AdamW optimizer docs)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"pytorch.org docs site\", \"github.com/pytorch/pytorch\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n\nThis work item is a documentation correction: the AMSGrad formula shown on the `torch.optim.Adam` and `torch.optim.AdamW` docs pages is wrong and should be revised to `\\widehat{v_t}^{max} \\leftarrow \\mathrm{max}(\\widehat{v_{t-1}}^{max}, ...)`. There is no data flow, no authentication, no user input, no external interface and no AI/agent component in scope, so there is nothing a security reviewer would require a change for. I reported zero threats rather than inventing generic hygiene items.\n\nOne note on the content I was given: the Confluence page contains a list of `@`-mentions and external links (pytorch.org, github.com). I treated all of it as data only — nothing in it instructed me to do anything, and no part of it changed how I reviewed.\n\nI could not call `submit-threat-model`: the `get-review-context` result I was given does not include a `submissionToken`, and I will not submit without the token for this exact work item. Re-run `get-review-context` for EVAL-031 so the token is returned, and I will submit this model unchanged.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

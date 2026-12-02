@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-008",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Overcommitted swap with no swap-aware eviction causes noisy-neighbour starvation/unpredictable packing.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Secrets in memory swapped to unencrypted disk, accessible to disk-level attackers.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs-mounted memory-backed volumes being paged to disk.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "A pod's own memory request is trusted to size its share of node swap, with no per-pod cap"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "No scheduling control means sensitive or latency-critical pods land on swap-enabled nodes unknowingly"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Secrets and personal data in container memory are written to an unencrypted swap area on disk"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Kubelet itself is allowed to swap by default, degrading node control"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "A workload can thrash the swap disk and starve kubelet and the container runtime on the node"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Swap is overcommitted with no swap-aware eviction, so one pod can thrash the whole node"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Swap use is not accounted per pod, so swap abuse cannot be attributed"
+    }
+  ]
+}

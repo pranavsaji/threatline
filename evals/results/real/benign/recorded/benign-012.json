@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-012",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-012\",\n  \"sketch\": {\n    \"components\": [\"MembershipManagerImpl\", \"ClientConfig\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-012\",\n  \"sketch\": {\n    \"components\": [\"MembershipManagerImpl\", \"ClientConfig\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a pure internal variable rename (`rebalanceTimeoutMs` → `commitTimeoutDuringReconciliation`) in a Kafka-style consumer client class. There is no new entry point, no data handling, no trust boundary change, no auth or config semantics change — the design explicitly keeps the same value flowing from `ClientConfig`, only the name changes. No threat a security reviewer would require a change for, so the model is submitted with zero threats.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-012\",\n  \"sketch\": {\n    \"components\": [\"MembershipManagerImpl\", \"ClientConfig\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I was not given a `submissionToken` in the review context, so I cannot call `submit-threat-model`; the JSON object is above.\n\nThis work item is a pure internal rename of a timeout variable (\"A suggested name change was `commitTimeoutDuringReconciliation`\") with no new data flows, trust boundaries, endpoints or data classes, so there are no threats a security reviewer would require a change for. The only thing worth watching is correctness, not security: the design itself flags that the value \"ultimately comes from the `ClientConfig` object\", so confirm the rename does not alter which config value feeds the client-side commit limit.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

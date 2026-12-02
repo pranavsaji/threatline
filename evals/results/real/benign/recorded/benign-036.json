@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-036",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-036\",\n  \"sketch\": {\n    \"components\": [\"Password reset UI copy\", \"Log in flow\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-036\",\n  \"sketch\": {\n    \"components\": [\"Password reset UI copy\", \"Login flow copy\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-036\",\n  \"sketch\": {\n    \"components\": [\"Password reset flow UI copy\", \"Log in flow UI copy\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call `submit-threat-model` because the `get-review-context` result for EVAL-036 did not include a `submissionToken`, so the JSON object is output above instead.\n\nWhy no threats: the work item and its design page describe only a user-facing wording change — `\"Change »password recovery« to »password reset« because that’s the wording we use in the log in flow too.\"` There is no change to authentication logic, token handling, data flows or trust boundaries, so there is nothing a security reviewer would require a design change for here.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -105,7 +105,7 @@ export interface RealCaseResult {
   misses: Array<{ title: string; reason: string }>;
   tricky?: boolean;
   /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
-  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; matched?: string }>;
+  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; matched?: string }>;
 }
 
 export interface RealOptions {
@@ -251,6 +251,8 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
           ...(t.plainLanguage ? { plain: t.plainLanguage } : {}),
           scenario: t.scenario,
           blocking: severityRank(t.severity) >= severityRank('High'),
+          state: t.state,
+          origin: t.origin,
           ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
         };
       }),
@@ -312,6 +314,10 @@ export function summarizeReal(r: RealReport) {
     highFound: sum(r.results, (x) => x.highFound),
     severity: { higher: sum(r.results, (x) => x.severity.higher), same: sum(r.results, (x) => x.severity.same), lower: sum(r.results, (x) => x.severity.lower) },
     blocked: r.results.filter((x) => x.blocking > 0).length,
+    /** Blocked by a threat the review stands behind (accepted), not only by one the verifier doubted (waits for a champion). */
+    blockedOutright: r.results.filter((x) => x.threats?.some((t) => t.blocking && t.state === 'accepted')).length,
+    heldForChampion: r.results.filter((x) => x.blocking > 0 && !x.threats?.some((t) => t.blocking && t.state === 'accepted')).length,
+    blockedByRuleOnly: r.results.filter((x) => x.blocking > 0 && x.threats?.every((t) => !t.blocking || t.origin === 'baseline')).length,
     trickyBlocked: r.results.filter((x) => x.tricky && x.blocking > 0).length,
     tricky: r.results.filter((x) => x.tricky).length,
     shownPerCase: r.results.length ? sum(r.results, (x) => x.shown) / r.results.length : 0,
@@ -346,6 +352,9 @@ ${time}`
       ? `| Metric | Value |
 | --- | --- |
 | Blocked (at least one blocking threat) | ${s.blocked} of ${r.graded} (${pct(s.blocked, r.graded)}) |
+| — blocked outright (a threat the review stands behind) | ${s.blockedOutright} of ${r.graded} (${pct(s.blockedOutright, r.graded)}) |
+| — held only for a champion (the verifier doubted every blocking threat) | ${s.heldForChampion} of ${r.graded} |
+| — blocked only by keyword rules | ${s.blockedByRuleOnly} of ${r.graded} |
 | Blocked among "looks risky but isn't" | ${s.trickyBlocked} of ${s.tricky} |
 | Threats shown per case | ${s.shownPerCase.toFixed(2)} |
 | Blocking threats per case | ${s.blockingPerCase.toFixed(2)} |

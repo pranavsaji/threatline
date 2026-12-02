@@ -1,0 +1,47 @@
+{
+  "caseId": "kep-001",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker with audit-config access sets policy to None/removes backend to hide actions, matching repudiation threat.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Attacker-controlled throttling/backend config used to overwhelm apiserver audit pipeline, matching DoS via policy/backend config.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Webhook redirected to attacker URL to receive/hide all audit data, matching tampering via webhook config change.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Same T1 covers audit policy creator gaining read access to entire cluster including secrets via webhook.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Lack of webhook authentication allows forged/injected audit events, matching spoofing threat.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Anyone who can create an AuditConfiguration can stream the whole cluster's audit data to their own URL"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "A slow, hostile or throttling-disabled webhook can stall or overwhelm the apiserver"
+    },
+    {
+      "id": "T3",
+      "stride": "Repudiation",
+      "title": "Attacker with audit-config write access can blind the cluster's audit trail before acting"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Audit webhook receivers have no way to authenticate the apiserver"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Moving policy enforcement into backends can leak full events to low-level sinks"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Duplicated events across aggregated servers break audit de-duplication and correlation"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Unconstrained webhook URL turns the apiserver into an SSRF client against control-plane internals"
+    }
+  ]
+}

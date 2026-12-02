@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-028",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Automated abuse (sign-in, email/SMS, sign-up, scraping): design has no such entry point — \"checkboxes for individual capabilities/tools are not clearly aligned with their corresponding labels\"; no form submission or auth described. Not applicable.\nStaff/admin screens showing other people's content: the screen is admin-only (\"Settings → Admin → AI → Models → `Model` → Capabilities\") but the displayed content is fixed capability labels, not user-supplied data. Not applicable.\nUnlogged privileged actions (delete, refund, role change): design states \"The checkboxes themselves work as intended\" and changes only placement — no action or state change is added. Not applicable.\nCacheable personal/financial documents: no documents or personal pages; dataClasses is empty. Not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: no export, log or message path appears in the design. Not applicable.\nSingle-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-028\",\n  \"sketch\": {\n    \"components\": [\"Model Editor UI\", \"Capabilities checkbox list\", \"Admin settings page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"admin-only settings area\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

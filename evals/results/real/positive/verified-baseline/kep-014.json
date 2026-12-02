@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-014",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design defers authorization to nonexistent RBAC; concrete cross-tenant metadata read via sidecar token auth.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states CSI driver service does no auth over private UNIX socket; concrete local bypass attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"CR carries endpoint/CA/audience per quotes; tampering redirects clients and harvests tokens.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design places token in security_token field of each request; capture/replay attack is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design mentions restart byte offsets and parameter validation; malicious offsets/mismatched names is distinct attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Sidecar fetches provisioner secrets and translates caller names; confused-deputy secret abuse is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Streaming RPCs bypass API-server limits; resource exhaustion of sidecar/driver is design-specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design bypasses API server for direct reads; missing audit of snapshot metadata access is specific.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Distinct harm: inference side channel from allocated/changed block maps, not an authorization bypass repeat.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-032",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats:\n- Automated abuse of a reachable endpoint (sign-in, email/SMS, sign-up, scraping): design only says \"Sort by list has a simple dot indicator prior to the selected item\" — no endpoint, form or account action described. Not applicable.\n- Staff/admin/moderator screens showing user-supplied content: design mentions only \"The drop-down list for message list\" and a sort menu; no privileged screen or user-supplied content rendered. Not applicable.\n- Delete/moderate/refund/approve/role/money actions without a record: the only action is selecting a sort option — \"to denote it is the option currently sorting the message list\". No state-changing or auditable action. Not applicable.\n- Personal/financial documents or pages cacheable by browsers/proxies/CDNs: design describes no documents, responses or pages beyond a client-side menu indicator. Not applicable.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails, headers or other interpreters: the indicator is a fixed \"simple dot indicator\"; no attacker-supplied text or export is described. Not applicable.\n- Unconfirmed single-reviewer threats: none provided.\n\nConclusion: the design is a presentation-only sort indicator with deterministic signals `{\"dataClasses\":[],\"exposure\":\"internal\",\"auth\":false,\"fileUpload\":false,...}`; no entry point, data or action is stated that would support a change-requiring threat.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-032\",\n  \"sketch\": {\n    \"components\": [\"message list UI\", \"sort drop-down menu\", \"sort indicator\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

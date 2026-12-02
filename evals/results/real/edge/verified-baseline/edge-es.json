@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-es",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states payments secret compiled into Android/iOS app; extraction from binary is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared app-level credential with no per-user component enables impersonation of app to payments API.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has app issuing refunds directly; client-controlled amount/order/payee fields trusted by payments API.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker using key to issue fraudulent refunds bypassing server checks; same harm as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design removes server chokepoint for refunds; missing attribution of who issued refunds is design-specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Map provider key on handset per quotes; quota/billing exhaustion is distinct resource and harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Static key in shipped builds per quote; forced rotation outage is distinct availability harm.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

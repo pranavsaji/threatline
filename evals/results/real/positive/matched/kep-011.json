@@ -1,0 +1,62 @@
+{
+  "caseId": "kep-011",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant failing to restrict access, allowing unauthorized namespace-wide disclosure.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant deletion mid-process not revoking/stopping already-granted access to provisioned data.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Cross-namespace authorization is only enforced by each controller, so an unchecked consumer reads another namespace's d…"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Disabling or downgrading the feature gate silently changes which data a claim gets"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Storage sharing is authorised by a Gateway API object, so network admins can hand out volume data"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Ungranted claims are retried forever and can starve the provisioner for every tenant"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Client-supplied storage request smaller than the snapshot bypasses namespace storage quota"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "ReferenceGrant grants a whole namespace, so any user who can create a PVC there gets production snapshot contents"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Case 6 leaves DataSourceRef empty, so existing admission policies see no data source"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Snapshot owner has no record of who consumed their shared snapshot"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Deleting a ReferenceGrant does not revoke access to data already provisioned from the snapshot"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Pre-staged PVCs wait in the retry loop and capture a ReferenceGrant the instant it appears"
+    }
+  ]
+}

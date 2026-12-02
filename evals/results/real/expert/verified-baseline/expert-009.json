@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names unauthenticated read-only port 10255 with /spec and /stats; recon disclosure is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states static pod fetch over HTTP(S) without cert validation; MITM manifest swap is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names bootstrap cert used for CSR; stolen credential enabling fake node identity is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states secrets unencrypted in memory cache and tmpfs with no namespace boundary; cross-tenant leak concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names trust boundary with Container Runtime and health/log duties; falsified status is concrete tampering.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly states no kubelet auditing; non-attributable node-local actions is specific repudiation.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Different attack path than T2: local directory write rather than network fetch; authorization bypass concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design lists /exec, /attach on authenticated 10250; abuse of broad grant for container shell is concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design explicitly mentions credentials in CLI parameters; local process table read is distinct from T4's memory/tmpfs.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

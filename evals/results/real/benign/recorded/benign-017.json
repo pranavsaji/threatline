@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-017\",\n  \"sketch\": {\n    \"components\": [\"Row.toString()\", \"Spark batch job\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-017\",\n  \"sketch\": {\n    \"components\": [\"Spark Row.toString()\", \"Batch job over large dataset\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-017\",\n  \"sketch\": {\n    \"components\": [\"Spark SQL Row.toString\", \"StringBuilder field append loop\", \"batch job over large dataset\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo security-relevant threats to report. EVAL-017 is a purely internal, in-process performance refactor: \"using an imperative loop to append fields to a StringBuilder as soon as they're retrieved (thereby cutting out a few layers of Scala collections indirection)\". It introduces no new interface, trust boundary, authentication decision, external service, stored data or client-supplied value — only a change in how an existing string is built. The signals confirm this (exposure internal, no auth, no payment, no secrets, no file upload, no third parties, no data classes), so every candidate threat would be generic hygiene rather than something this design makes materially risky.\n\nCorrectness of the rewritten loop (field count, null and nested-type handling matching the previous `toSeq` + `mkString` output) is worth a unit test, but that is a functional concern, not a security requirement.\n\nI could not complete the save: the `get-review-context` result provided does not include a `submissionToken`, and `submit-threat-model` requires it. Re-run `get-review-context` for EVAL-017 to obtain a token, or record the empty model from the Threatline panel.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

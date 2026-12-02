@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-020",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-020\",\n  \"sketch\": {\n    \"components\": [\"Protocol field definitions\", \"Protocol documentation generator\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-020\",\n  \"sketch\": {\n    \"components\": [\"Protocol field definitions\", \"Protocol documentation\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: this work item is a documentation-only change — adding missing descriptions to protocol fields (`JoinGroupResponse - members`, `DescribeLogDirs - partitions`, `FetchResponse - current_leader`). It introduces no new data flows, trust boundaries, endpoints, or client-supplied values, so there are no threats a security reviewer would require a change for. I could not call `submit-threat-model` because no `submissionToken` was available in the context provided, so the JSON object is output above.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-020\",\n  \"sketch\": {\n    \"components\": [\"Protocol schema definitions\", \"Protocol documentation generator\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats reported. The work item is a documentation-completeness task — adding missing `description` text to protocol schema fields such as `JoinGroupResponse - members`, `DescribeLogDirs - partitions` and `FetchResponse - current_leader`. It introduces no new endpoint, data flow, trust boundary, authentication path or stored data, and the deterministic signals confirm no auth, payment, file upload, secret handling, third-party or LLM features. Raising threats here would be generic hygiene rather than something a reviewer would require a change for.\n\nI could not call the Threatline actions in this run, so the JSON is output above rather than submitted. To save it, re-run with the actions available (the `submissionToken` from `get-review-context` is required and was not included in the context pasted here).",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

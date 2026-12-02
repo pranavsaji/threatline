@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-038",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-038\",\n  \"sketch\": {\n    \"components\": [\"Reset Password page\", \"Resend Confirmation Link page\", \"Login page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-038\",\n  \"sketch\": {\n    \"components\": [\"Reset Password page\", \"Resend Confirmation Link page\", \"Login page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was present in the context I was given, so I cannot call `submit-threat-model`; the JSON object is output above.\n\nThis change is presentational only — it adds `h1` page headings and fixes heading hierarchy (\"Adds missing page headings to the \\\"Reset Password\\\" & \\\"Resend Confirmation Link\\\" pages\", \"Fixes heading hierarchy on Login page when `omniauth_only` setting is enabled\"). It introduces no new endpoint, parameter, data flow or trust boundary, so there is no threat here that a security reviewer would require a change for. If the heading text were to be built from user-supplied input, that would need an escaping check, but nothing in the design states that.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-038\",\n  \"sketch\": {\n    \"components\": [\"Reset Password page\", \"Resend Confirmation Link page\", \"Login page\", \"omniauth_only setting\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was provided in the context I received, so I could not call `submit-threat-model`.\n\nSummary: EVAL-038 is a presentation-only accessibility change — it adds `h1` page headings to the Reset Password and Resend Confirmation Link pages and fixes heading hierarchy on the Login page when `omniauth_only` is enabled. It changes no authentication logic, no data handling, no trust boundaries and no server-trusted inputs, so there are no threats a security reviewer would require a change for. Headings are static markup, not user-controlled content, so there is no injection surface either.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

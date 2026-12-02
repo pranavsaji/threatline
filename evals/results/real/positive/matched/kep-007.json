@@ -1,0 +1,52 @@
+{
+  "caseId": "kep-007",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe cached/trusted credentials never expiring, allowing revoked access to persist.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification, enabling cross-tenant access by default.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A credential that once worked is trusted forever, so revoked access still starts containers"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "A first anonymous pull marks a private image as needing no credentials for everyone"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Default policy still lets any tenant run private images that were preloaded on the node"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Registry pull secrets persisted on disk can be read from the node"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Tenants can force registry traffic that blocks pod startup for the whole node"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Wildcard allowlist entries grant unverified access to an entire registry host"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Writing to the kubelet's pull credential record files bypasses all image authorization"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "No record is emitted when verification is skipped or a credential record grants image access"
+    }
+  ]
+}

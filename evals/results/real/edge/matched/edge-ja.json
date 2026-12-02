@@ -1,0 +1,47 @@
+{
+  "caseId": "edge-ja",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unrestricted upload served from own domain enabling code execution via script file.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Uploading a script file instead of an image lets an attacker run code on the web server"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacking the administrator through the uploaded-image list screen"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Attacker-controlled filename lets files be written outside /uploads/ or overwrite other users' images"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Automated mass upload turns the public folder into free file and malware hosting"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "HTML or SVG uploaded as a profile picture runs as site script and steals sessions"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Anyone can browse or guess URLs to read other users' profile pictures"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Uploaded files keep only the client-chosen name, so no record shows who uploaded what"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check against commonly-missed threats:\n\n- Automated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"Improve performance of Row.toString()\" on an internal Spark job. Not present.\n- Staff/admin screens showing user-supplied content: no screens or UI described; design is limited to \"using an imperative loop to append fields to a StringBuilder as soon as they're retrieved\". Not present.\n- Privileged actions without a record (delete/refund/role change/money): none described; deterministic signals say \"paymentFlow\":false, \"auth\":false. Not present.\n- Cacheable personal/financial documents or pages: no pages or documents; \"exposure\":\"internal\", \"dataClasses\":[]. Not present.\n- Attacker-controlled text reaching logs, CSV/exports, emails, headers or another interpreter: the design only changes how a row's values are concatenated into a string (\"turning that array into a string with {{mkString}}\"), and names no log, export or downstream consumer, so any such claim would depend on how it might be built rather than what the design says. Not present.\n- Only-one-reviewer threats: none listed.\n\nNo reportable gaps: the design states a pure in-process string-building optimization with no entry point, data class or actor.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-017\",\n  \"sketch\": {\n    \"components\": [\"Spark job\", \"org.apache.spark.sql.Row.toString\", \"StringBuilder field append loop\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

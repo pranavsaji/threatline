@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse of a reachable endpoint (sign-in, email/SMS, mass sign-up, scraping): design adds no endpoint or form — \"Render Cancel as an ng-zorro nz-button nzDanger nzSize=\"small\" instead of a 24px text link.\" Not present.\n- Staff/admin screens showing other people's content: the pages described are \"Job and Application detail pages\" showing a Cancel action and \"Job Manager Log\" link; no user-supplied content is introduced or rendered by this change. Not present.\n- Destructive/approval action with no record of who did it: a destructive action exists (\"Cancel action\"), but the design states \"Keep behaviour unchanged — confirmation dialog and cancel logic untouched\" and references an existing \"Job Manager Log\"; no change to the action, its authorization or its recording. Not a design-stated gap.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: no documents, downloads or personal data in scope; signals say `\"dataClasses\":[]`. Not present.\n- Attacker-controlled text reaching logs, CSV/Excel exports, emails or headers: nothing exported or logged by this change; only \"Add a fill-on-hover transition (danger red background, white text).\" Not present.\n- Single-reviewer threats to re-check: none provided.\n\nConclusion: this is a presentation-only restyle with behaviour explicitly unchanged; no new entry point, data flow, or trust boundary is stated. No gaps to report.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-005\",\n  \"sketch\": {\n    \"components\": [\"Web dashboard\", \"job-status.component\", \"application-status.component\", \"Cancel confirmation dialog\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

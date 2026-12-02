@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design moves author expressions into apiserver; sandbox-escape/crash attack on evaluator is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Costly CEL rules evaluated in critical serving path; distinct DoS resource-exhaustion attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design shows cross-field rules referencing object values; leak via failure messages is plausible and concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"cel-go adoption quoted; supply-chain tampering of apiserver trust base is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show CEL limits and webhook replacement; weaker migration admits unsafe objects.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Rules co-located in CRD object; insider toggling control is distinct from evaluator attacks.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Always-failing rule blocking all writes with no FailPolicy escape is distinct from cost-based DoS.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

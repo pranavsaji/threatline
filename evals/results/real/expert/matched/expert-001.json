@@ -1,0 +1,57 @@
+{
+  "caseId": "expert-001",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers Cloud Admin identity spoofing via stolen credentials from workload cluster.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat on spoofing cloud provider services like Secrets Manager/EC2/ELB APIs.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat on image-builder maintainer account compromise/spoofing.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat on a node registering as control plane via IMDS-read bootstrap token.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Both describe attacker machine joining as worker node via reusable/leaked join credential.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat on tampering of CAPI controller binaries/config at build/install time.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat on tampering of machine images themselves.\"},{\"expected\":\"E8\",\"reported\":\"T9\",\"reason\":\"Both cover lack of audit/attribution for privileged Cloud/Infra Admin actions.\"},{\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Closest match is generic credential leakage, but T9 better fits repudiation of credential misuse; none truly match.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat on disk-snapshot exfiltration of etcd via colocated workload cluster credentials.\"},{\"expected\":\"E11\",\"reported\":\"T4\",\"reason\":\"Both cover exposure of kubeadm join/bootstrap token material leading to cluster control.\"},{\"expected\":\"E12\",\"reported\":\"T4\",\"reason\":\"Both cover CA private key/cert exposure enabling full cluster control; T4 already used for E11, but best fit.\"},{\"expected\":\"E13\",\"reported\":\"T5\",\"reason\":\"Generic credential leakage threat matches exposure of cloud credentials enabling spoofing/DoS.\"},{\"expected\":\"E14\",\"reported\":\"T8\",\"reason\":\"T8 covers scaling/resource creation exhausting cloud capacity via credential misuse.\"},{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat specifically on unlimited cluster creation via Infra Admin credentials.\"},{\"expected\":\"E16\",\"reported\":\"T8\",\"reason\":\"T8's scale-up DoS matches unlimited node creation exhausting capacity, though T8 already used for E14.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat on etcd storage exhaustion via unlimited CRD creation.\"},{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat on deleting ELB to sever management/workload connectivity.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat on general cloud resource exhaustion via misuse of images/ELBs.\"},{\"expected\":\"E20\",\"reported\":\"T2\",\"reason\":\"Both cover gaining access to management cluster via workload cluster credentials/kubeconfig secrets.\"},{\"expected\":\"E21\",\"reported\":\"T1\",\"reason\":\"Both describe low-privilege pod/CR creation rights escalating to cluster-admin via confused deputy.\"},{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No reported threat on using shared cloud credentials for unrelated cloud resource misuse.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Creating Cluster API custom resources lets a low-privileged user drive the controller's broad AWS credentials"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Workload cluster admin kubeconfigs stored as secrets in the management cluster"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "A rogue machine can join a workload cluster as a node using a reusable bootstrap join credential"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Cluster CA private material in EC2 userdata is readable by anything that can reach instance metadata"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Credentials or secrets leaked"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Tampering with the bootstrap bash script in AWS Secrets Manager runs attacker code as root on every new node"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Bootstrap cluster on a workstation holds cloud credentials and becomes the management cluster"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Declarative destroy and scale operations let one resource edit wipe out or inflate production clusters"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No attribution for who provisioned or destroyed clusters, and self-managed cluster can erase its own record"
+    }
+  ]
+}

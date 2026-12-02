@@ -1,0 +1,52 @@
+{
+  "caseId": "expert-002",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Network flooding causing DoS to webhook endpoint matches.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Resource exhaustion from abusive requests overlaps; closest available match.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Misconfiguration of webhook (selectors/failurePolicy) bypassing control.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Modifying webhook config object to disable policy matches tampering.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Credential/spoofing of webhook client covered in spoofing threat.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers obtaining cluster-admin credential directly.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers network sniffing of API server-webhook traffic.\"},{\"expected\":\"E8\",\"reported\":\"T2\",\"reason\":\"MITM interception of webhook traffic matches spoofing/tampering threat.\"},{\"expected\":\"E9\",\"reported\":\"T2\",\"reason\":\"Traffic redirection/spoofing to impersonate webhook matches T2.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Mutation rule abused to inject privileged container config matches.\"},{\"expected\":\"E11\",\"reported\":\"T7\",\"reason\":\"Namespace/selector exemption allowing bypass matches unmatched workload kinds threat.\"},{\"expected\":\"E12\",\"reported\":\"T7\",\"reason\":\"Missing field coverage (e.g. initContainers) causing bypass matches directly.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat specifically addresses bad string/blocklist matching bypass.\"},{\"expected\":\"E14\",\"reported\":\"T7\",\"reason\":\"New/old API features bypassing rules matches unmatched operation/kind threat.\"},{\"expected\":\"E15\",\"reported\":\"T5\",\"reason\":\"Privileged container on controller's node to compromise controller matches.\"},{\"expected\":\"E16\",\"reported\":\"T5\",\"reason\":\"HostPath access to controller pod files enabling compromise matches T5.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers SSH node access as attack vector.\"},{\"expected\":\"E18\",\"reported\":\"T1\",\"reason\":\"Policy exfiltrating sensitive admission data to external systems matches disclosure threat.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Admission requests carry workload secrets that the controller may log or leak"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Any pod can call the webhook directly, or impersonate it back to the API server"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Editing or weakening the webhook configuration silently turns policy off"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Mutation logic is steered by attacker-controlled fields and injects privilege"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Workload in the protected cluster compromises the admission controller and disables all policy"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated endpoint abused for resource exhaustion"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Rules match only some workload kinds or operations, so an equivalent privileged workload is admitted"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Allow, block and mutate decisions leave no record of what ran or which rule changed it"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-html",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "Check of commonly-missed items:\n- Automated abuse reachable: design says \"Partners send order updates to our webhook receiver at POST /webhooks/partner\" and \"does not check any signature or shared secret\" — present, already covered by listed threats 5 (flooding) and 6 (orderId brute-force oracle).\n- Staff/admin/moderator screens showing other people's content: design names no such screen (only \"orderId Order to update\", \"status New status\") — design does not have it.\n- Money/refund actions with no record of who acted: design says it \"updates the order status (shipped, delivered, refunded)\" — present, already covered by listed threat 7 (no attribution of status changes).\n- Personal/financial pages browsers, proxies or CDNs could store: design describes only an inbound POST receiver, no document or page delivery — design does not have it.\n- Attacker-controlled text reaching logs, CSV/spreadsheet exports, emails or headers: design mentions no logging, export, notification or downstream text sink — design does not have it.\n- Single-reviewer replay threats (1 and 4) and mass-change/DoS threats (2 and 3): on this design, with \"does not check any signature or shared secret\" and \"accepts any JSON body\", replaying or scripting is the same unauthenticated forgery already covered by listed threats 1, 2, 3 and 5 — no separate harm, not a gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Webhook receiver POST /webhooks/partner\", \"Order status store\"],\n    \"dataStores\": [\"order records\"],\n    \"externalServices\": [\"partner systems\"],\n    \"trustBoundaries\": [\"public internet to webhook receiver\"],\n    \"dataClasses\": [\"payment\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

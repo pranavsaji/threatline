@@ -1,0 +1,47 @@
+{
+  "caseId": "edge-es",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Matches extracted/embedded payments key used to issue refunds without server-side authorization.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Payments API secret key can be extracted from the shipped app binary"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Extracted key lets anyone impersonate the delivery app to the payments API"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Refund amount, order id and recipient are chosen by the client and trusted"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Refunds issued straight from the app with no server-side authorisation"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "Refunds leave no server-side record of who issued them"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Map provider key on the handset lets anyone run up our map bill or exhaust quota"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Static key in shipped builds cannot be revoked without breaking every installed app"
+    }
+  ]
+}

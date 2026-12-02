@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Webhook receives full objects; concrete disclosure of workload secrets via controller logs/port.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Webhook TLS endpoint in design; spoofing API server or calling webhook directly is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Webhook configuration objects are integral to design; tampering disables policy enforcement.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Mutation capability quoted; attacker-controlled fields steering mutation injects privilege.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states controller runs in protected cluster; compromise from neighbouring pod disables policy.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Rule coverage gap bypass is distinct from tampering or compromise; rules quoted.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names mutate and allow/block decisions; missing decision record is specific repudiation.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

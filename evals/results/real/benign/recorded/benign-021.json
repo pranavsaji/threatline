@@ -1,0 +1,18 @@
+{
+  "caseId": "benign-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"Kafka message protocol readme\", \"UUIDFieldType class\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"Kafka message protocol readme\", \"UUIDFieldType class\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a documentation-only correction: it clarifies that `uuid` fields cannot be declared nullable because `UUIDFieldType` does not override `canBeNullable()`, and that a zero-UUID sentinel is used instead. There is no new data flow, no trust boundary, no authentication or authorization logic, and no externally reachable surface, so there are no threats a security reviewer would require a change for.",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"Kafka message protocol readme\", \"UUIDFieldType class\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was returned in the context above, so I could not call `submit-threat-model`. The JSON object is output instead.\n\nThis work item is a documentation-only clarification — rewording the \"Nullable Fields\" section of an internal protocol readme to state that `uuid` fields cannot be declared nullable, since \"the UUIDFieldType class does NOT override canBeNullable()\". There is no code change, no data flow, no trust boundary and no new exposure, so there are no threats a security reviewer would require a change for. Reporting generic hygiene items here would be noise.",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

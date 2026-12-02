@@ -1,0 +1,57 @@
+{
+  "caseId": "kep-025",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses kernel userns-escape vulnerability granting real host root.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Container breakout still owns the whole cluster because hostPath reaches all node component files"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Credentials or secrets leaked"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Rootless nodes read as a multi-tenant isolation feature despite being explicitly unsuitable"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "SETUID lxc-user-nic helper reintroduces a root path out of the user namespace"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Silently ignoring sysctl and rlimit errors hides failures to apply security-relevant limits"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Zeroed conntrack settings let an internet-facing Service exhaust node connection tracking"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Node selector, not authorization, separates rootless nodes from the rootful nodes in the same cluster"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Any other process of the same host user on a shared machine can read pods' secret volumes and the kubelet's credentials"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Missing cgroup device controller leaves permissively-moded host devices reachable from pods"
+    }
+  ]
+}

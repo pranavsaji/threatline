@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-015",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states authorization is none, relying only on socket file permissions; hostPath bypass of RBAC is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design serves full PodSpec and status for all node pods with no field restriction; disclosure attack concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design acknowledges added Kubelet load and only rate limiting; node-wide DoS on probes is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design relies on well-known socket path with no server identity; socket substitution misleads CNI consumers.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly serves unaccepted local state and static pods to CNI; tampering attack distinct from spoofing.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly avoids audited kube-API path with no client identity; lack of query record is design-specific.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
