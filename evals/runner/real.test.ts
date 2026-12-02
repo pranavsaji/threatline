@@ -158,3 +158,14 @@ describe('report', () => {
     expect(md).toContain('Not graded: kep-9: no review recording');
   });
 });
+
+describe('bundleFor (the eval reads a long design the way production reads a long page)', () => {
+  it('passes every part of a long design, so the end of a 23,000-character page reaches the review', async () => {
+    const { bundleFor } = await import('./run.js');
+    const design = `${'Background on the reporting service and its owners. '.repeat(400)}\nThe debug endpoint GET /debug/env returns every environment variable.`;
+    const b = bundleFor({ id: 'edge-long', domain: 'web', summary: 'Long page', design, expected: [] });
+    const page = b.facts.filter((f) => f.sourceType === 'confluence_page');
+    expect(page.length).toBeGreaterThan(5);
+    expect(page.some((f) => f.excerpt.includes('/debug/env'))).toBe(true);
+  });
+});

@@ -322,7 +322,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
     const mode = flag('llm', 'recorded')!;
     if (mode !== 'recorded' && mode !== 'resume' && mode !== 'claude-code') throw new Error('--llm takes recorded, resume or claude-code');
     const model = flag('model', 'claude-opus-5')!;
-    const judgeModel = flag('judge-model', 'claude-sonnet-4-5')!;
+    const judgeModel = flag('judge-model', 'claude-sonnet-5')!;
     const repeatRaw = flag('repeat');
     const repeat = repeatRaw === undefined ? undefined : Number(repeatRaw);
     if (repeat !== undefined && (!Number.isInteger(repeat) || repeat < 1)) throw new Error('--repeat takes a positive whole number');

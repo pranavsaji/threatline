@@ -12,6 +12,7 @@ import {
   agentSampleFromText,
   groundQuote,
   normalizeFact,
+  normalizeFacts,
   renderReviewContext,
   runPipeline,
   type LlmPort,
@@ -31,7 +32,8 @@ export function bundleFor(c: CleanCase): ContextBundle {
   const key = `EVAL-${c.id.replace(/\D/g, '') || '1'}`;
   const facts = [
     normalizeFact({ sourceAri: `ari:eval:issue/${c.id}`, sourceType: 'jira_issue', title: `${key} ${c.summary}`, url: `https://eval/${c.id}`, text: c.summary, version: '1', trusted: false, origin: 'rest' }),
-    normalizeFact({ sourceAri: `ari:eval:page/${c.id}`, sourceType: 'confluence_page', title: `Design: ${c.summary}`, url: `https://eval/${c.id}/design`, text: c.design, version: '1', trusted: false, origin: 'rest' }),
+    // Every part of a long design, exactly as the gatherer reads a long Confluence page (a short design is one part, as before).
+    ...normalizeFacts({ sourceAri: `ari:eval:page/${c.id}`, sourceType: 'confluence_page', title: `Design: ${c.summary}`, url: `https://eval/${c.id}/design`, text: c.design, version: '1', trusted: false, origin: 'rest' }),
     normalizeFact({ sourceAri: `ari:eval:meta/${c.id}`, sourceType: 'jira_issue', title: `${key} metadata`, url: `https://eval/${c.id}`, text: `Type: Epic. Domain: ${c.domain}.`, version: '1', trusted: true, origin: 'rest' }),
   ];
   return { issueId: c.id, issueKey: key, facts, partial: false, partialReasons: [], contextHash: contextHash(facts), gatheredAt: '2026-11-15T00:00:00.000Z', components: [c.domain] };
@@ -63,6 +65,8 @@ export interface CaseRun {
   modelIds: string[];
   tokensIn: number;
   tokensOut: number;
+  /** The verifier answered but never gave one verdict per threat: the review stands unverified, as in production. */
+  verifyFailed?: boolean;
 }
 
 const blockingOf = (threats: Threat[]) =>
@@ -112,7 +116,10 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
   }
   if (path === 'engine' && verifier && !out.injectionSuspected) {
     const v = await engineVerify({ llm: verifier, policy: DEFAULT_SITE_POLICY }, threats, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, `eval${c.id.replace(/\W/g, '')}`);
-    if (!v.ok) return err(v.error);
+    // As in production (services/engine.ts): a verifier that fails only removes no noise, the review stands as
+    // assembled. An outage still fails the case (a rate limit is not a result).
+    if (!v.ok && v.error.code !== 'schema') return err(v.error);
+    if (!v.ok) return ok({ id: c.id, threats, riskScore: score, injectionSuspected: out.injectionSuspected, blocking: blockingOf(threats), quotes: [...runs.flatMap((x) => x.quotes)], modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))], tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0), tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0), verifyFailed: true });
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
     threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove }).threats;
     score = riskScore(threats, out.signals);

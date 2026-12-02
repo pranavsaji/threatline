@@ -39,10 +39,27 @@ describe('engineVerify (Threatline Engine stage 4)', () => {
     expect(r.ok && r.value[1]!.reason).toBe('Repeats “Refund abuse”; see also T9');
   });
 
-  it('a reply that misses an id fails (so nothing is changed on a partial answer)', async () => {
+  it('a reply that misses an id twice fails (so nothing is changed on a partial answer)', async () => {
     const llm = new FakeLlm({ verify: () => JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }] }) });
     const r = await engineVerify({ llm, policy: DEFAULT_SITE_POLICY }, [refund, generic], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n');
     expect(r.ok).toBe(false);
+    expect(llm.calls).toHaveLength(2);
+  });
+
+  it('a short or stray answer is repaired once, naming exactly what is missing', async () => {
+    const llm = new FakeLlm({
+      verify: [
+        JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }, { id: 'T7', keep: false, reason: '?' }] }),
+        JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }, { id: 'T2', keep: false, reason: 'generic' }] }),
+      ],
+    });
+    const r = await engineVerify({ llm, policy: DEFAULT_SITE_POLICY }, [refund, generic], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n');
+    expect(r.ok && r.value.map((v) => [v.threatId, v.keep])).toEqual([
+      ['thr_refund', true],
+      ['thr_generic', false],
+    ]);
+    expect(llm.calls).toHaveLength(2);
+    expect(llm.calls[1]!.user).toContain('Missing: T2. Not in the list: T7.');
   });
 });
 

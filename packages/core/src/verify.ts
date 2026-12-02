@@ -33,10 +33,21 @@ export async function engineVerify(deps: Pick<PipelineDeps, 'llm' | 'policy'>, t
     items.map((t, n) => ({ id: ids[n]!, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario, component: t.component, quotes: t.citations.map((c) => c.quote), ...(isGapCandidate(t) ? { added: true } : {}) })),
     nonce,
   );
-  const r = await callStage(deps, usage, { ...p, purpose: 'verify', tier: 'deep', maxOutputTokens: 6000 }, FittedVerifySchema, null);
+  const req = { ...p, purpose: 'verify' as const, tier: 'deep' as const, maxOutputTokens: 6000 };
+  let r = await callStage(deps, usage, req, FittedVerifySchema, null);
   if (!r.ok) return r;
-  const byId = new Map(r.value.verdicts.map((v) => [v.id, v]));
-  if (byId.size !== ids.length || ids.some((id) => !byId.has(id))) return err(appError('schema', 'verifier must give one verdict per threat'));
+  let byId = new Map(r.value.verdicts.map((v) => [v.id, v]));
+  const incomplete = () => byId.size !== ids.length || ids.some((id) => !byId.has(id)) || [...byId.keys()].some((id) => !ids.includes(id));
+  if (incomplete()) {
+    // A long list sometimes comes back short or with an unknown id: one repair names exactly what is missing.
+    const missing = ids.filter((id) => !byId.has(id));
+    const extra = [...byId.keys()].filter((id) => !ids.includes(id));
+    const note = `Your previous answer did not give exactly one verdict per threat.${missing.length ? ` Missing: ${missing.join(', ')}.` : ''}${extra.length ? ` Not in the list: ${extra.slice(0, 10).join(', ')}.` : ''} Return the full JSON again with exactly one verdict for each of ${ids.join(', ')}.`;
+    r = await callStage(deps, usage, { ...req, user: `${p.user}\n\n${note}` }, FittedVerifySchema, null);
+    if (!r.ok) return r;
+    byId = new Map(r.value.verdicts.map((v) => [v.id, v]));
+    if (incomplete()) return err(appError('schema', 'verifier must give one verdict per threat'));
+  }
   // The verifier refers to threats by its own ids ("repeats T1"): people see the threat's title instead.
   const named = (reason: string) => reason.replace(/\bT(\d{1,3})\b/g, (m, d: string) => {
     const t = items[Number(d) - 1];
