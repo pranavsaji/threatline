@@ -36,6 +36,14 @@ describe('signals read the whole source and resist small evasions', () => {
     const text = `${'a'.repeat(1500)}\n${'b'.repeat(1500)}`;
     expect(splitText(text, 2000)).toEqual(['a'.repeat(1500), 'b'.repeat(1500)]);
   });
+  it('parts fill up: a page of 1,000-character paragraphs still reaches its end within the part limit', () => {
+    const section = (n: number) => `## Section ${n}\n\n${'The reporting service reads orders from the replica and renders dashboards. '.repeat(13)}\n`;
+    const page = Array.from({ length: 23 }, (_, n) => section(n)).join('') + 'The debug endpoint GET /debug/env returns every environment variable.';
+    expect(page.length).toBeGreaterThan(22_000);
+    const parts = splitText(page);
+    expect(parts.join(' ')).toContain('/debug/env');
+    expect(parts.slice(0, -1).every((p) => p.length > 1_500)).toBe(true);
+  });
   it('a 25,000-character design page is read in full; beyond 30,000 the cut is measured', () => {
     const para = (n: number) => `Paragraph ${n}. ${'The service stores records and serves them to clients. '.repeat(30)}\n`;
     const page = Array.from({ length: 15 }, (_, n) => para(n)).join('');

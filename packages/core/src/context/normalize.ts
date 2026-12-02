@@ -75,7 +75,7 @@ export const factIdOf = (sourceAri: string, version: string): string => `fact_${
  */
 export const MAX_PARTS = 15;
 
-/** Splits at a line break (else a sentence end, else a space) in the second half of each window, so parts read whole. */
+/** Splits each window late at a line break, else at a sentence end, else at a line break or space past its middle, so parts read whole and fill up. */
 export function splitText(text: string, max = MAX_EXCERPT, maxParts = MAX_PARTS): string[] {
   return split(text, max, maxParts).parts;
 }
@@ -85,7 +85,13 @@ function split(text: string, max: number, maxParts: number): { parts: string[]; 
   let rest = text;
   while (rest.length > max && parts.length < maxParts - 1) {
     const window = rest.slice(0, max);
-    const cut = [window.lastIndexOf('\n'), window.lastIndexOf('. ') + 1, window.lastIndexOf(' ')].find((n) => n >= max / 2) ?? max;
+    // Fill each part: a line break late in the window, else a sentence end, else any line break or space past the
+    // middle. Cutting at the first line break past the middle left parts of 1,000-character paragraphs half empty, so
+    // 15 parts carried about 17,000 characters, not 30,000, and the end of a long page was dropped.
+    const nl = window.lastIndexOf('\n');
+    const sentence = window.lastIndexOf('. ') + 1;
+    const space = window.lastIndexOf(' ');
+    const cut = (nl >= max * 0.8 ? nl : sentence >= max / 2 ? sentence : nl >= max / 2 ? nl : space >= max / 2 ? space : 0) || max;
     parts.push(rest.slice(0, cut).trim());
     rest = rest.slice(cut).trimStart();
   }
