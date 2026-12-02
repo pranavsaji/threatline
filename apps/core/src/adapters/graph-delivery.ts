@@ -155,8 +155,16 @@ const SEVERITY_WORD: Record<string, VulnerabilitySeverity> = { critical: 'CRITIC
  */
 export function severityFromDescription(v: unknown): VulnerabilitySeverity {
   if (typeof v !== 'string') return 'UNKNOWN';
-  const m = /\bseverity\b[\s*_:=|>-]{0,8}(critical|high|moderate|medium|low)\b/i.exec(v.slice(0, DESCRIPTION_SCAN));
-  return (m && SEVERITY_WORD[(m[1] ?? '').toLowerCase()]) || 'UNKNOWN';
+  const text = v.slice(0, DESCRIPTION_SCAN);
+  const m = /\bseverity\b[\s*_:=|>-]{0,8}(critical|high|moderate|medium|low)\b/i.exec(text);
+  const word = m && SEVERITY_WORD[(m[1] ?? '').toLowerCase()];
+  if (word) return word;
+  // No severity word: a CVSS base score ("CVSS 3.1 score: 9.8", "CVSS: 7.5") rated on the CVSS v3 scale. A vector
+  // string alone ("CVSS:3.1/AV:N/...") has no score and stays unrated.
+  const s = /\bcvss(?:\s*v?[234](?:\.\d)?)?(?:\s*base)?(?:\s*score)?\s*[:=]?\s*\**\s*(\d{1,2}(?:\.\d)?)(?!\.?\d|\/)/i.exec(text);
+  const score = s ? Number(s[1]) : NaN;
+  if (!Number.isFinite(score) || score <= 0 || score > 10) return 'UNKNOWN';
+  return score >= 9 ? 'CRITICAL' : score >= 7 ? 'HIGH' : score >= 4 ? 'MEDIUM' : 'LOW';
 }
 
 /** Statuses that clearly mean nothing is left to do. Anything else, unknown included, is treated as open. */
