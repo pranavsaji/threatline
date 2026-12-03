@@ -16,3 +16,6 @@ apps/core/ui/build/
 e2e/.auth/
 e2e/test-results/
 e2e/playwright-report/
+
+# The full threat model's eval recordings (not test-coverage reports): replayed by CI.
+!evals/results/real/*/coverage/

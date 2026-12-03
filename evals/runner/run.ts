@@ -4,6 +4,8 @@ import {
   applyChangeImpact,
   applyVerification,
   assembleReview,
+  engineCoverage,
+  wantsFullModel,
   engineGapCheck,
   engineVerify,
   riskScore,
@@ -86,7 +88,7 @@ const blockingOf = (threats: Threat[]) =>
  * One case. Path `engine` with a verifier runs the Engine's last stages as the product does: the gap check (when `gaps`
  * is given) adds hidden candidates, then the verifier decides them along with the accepted AI threats.
  */
-export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null): Promise<Result<CaseRun>> {
+export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null): Promise<Result<CaseRun>> {
   const b = bundleFor(c);
   const review = reviewFor(b, samples);
   if (llm && path === 'pipeline') {
@@ -141,6 +143,13 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
     threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false, taintedFacts: tainted }).threats;
     score = riskScore(threats, out.signals);
+    // As in production (services/engine.ts coverage): on a change with security impact, the full threat model adds
+    // threats listed for completeness; they gate nothing (blockingOf skips advisory threats).
+    if (fullModel && wantsFullModel(threats, impact, DEFAULT_SITE_POLICY.blockAtOrAbove)) {
+      const f = await engineCoverage({ llm: fullModel, policy: DEFAULT_SITE_POLICY }, review, b, threats, runs.map((x) => x.sample), { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
+      if (!f.ok && f.error.code !== 'schema') return err(f.error);
+      if (f.ok) threats = [...threats, ...f.value];
+    }
   }
   return ok({
     id: c.id,

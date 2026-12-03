@@ -8,6 +8,10 @@ work item's review: nothing outside Threatline submits to it.
 
 Each stage is its own queue job, so every model call fits a function timeout and a redelivered job is not paid twice.
 
+Two questions, two outputs. Stages 1–6 answer **what must this change fix before it ships?** and decide the gate. Stage
+7 answers **what does a complete threat model of what the design describes contain?**, the question a security team's
+own threat model answers (published expert threat models list about 15 threats each), and decides nothing.
+
 | Stage | Model tier | Reads | Produces |
 | --- | --- | --- | --- |
 | 1. Gather | none | the work item, linked pages, incidents, parent and children (scoped to who triggered it; Threatline's own published threat-model page is never read back) | facts, each with a source, trust level and injection flag; a long page becomes up to 15 parts of 2,000 characters, each filled before the next starts, so the model and the rules read 30,000 characters of it; anything beyond is recorded as `source_truncated` and the review says its context was partial |
@@ -16,6 +20,7 @@ Each stage is its own queue job, so every model call fits a function timeout and
 | 4. Assemble (deterministic) | none | the three runs | consensus (a threat needs a majority of runs; runs match on the quoted passage and wording, whatever STRIDE category each gave, each threat joins the closest match, and one run counts once per threat, for votes and for severity alike), quotes checked word for word against the sources, the rule-based floor, coverage, severity and STRIDE/ASVS/CWE mappings, the risk score |
 | 5. Gap check | deep | the same fenced review context, the threats the runs agreed on, and the ones only one run raised | at most 3 threats the list misses, after a one-line check of each threat reviews commonly leave out (automated abuse, staff screens showing other people's content, no record of who deleted or paid, cached documents, attacker text reaching logs or exports). Each is stored **hidden** (dismissed, "unconfirmed") until the verifier keeps it. First, one line on the **change's security impact**: whether the change adds or alters anything an attacker could use (`Change impact: none` or `security`, with a quoted reason) |
 | 6. Verify (adversarial) | deep | each accepted AI threat and each gap-check candidate (listed last, marked "added") with the quotes it rests on, fenced as data | keep or drop, with a reason. When every run answered and nothing suspected injection, also the rule-based threats no AI threat covers, marked "rule" |
+| 7. Full threat model (only on a change with security impact) | deep | the same fenced review context and the threats the review lists | up to 12 threats a complete threat model has that the review does not, found **STRIDE per element**: an inventory of the external entities, processes, data stores and data flows the design names (each quoted), then the categories that apply to each element type. Grounded word for word like any threat; never from a flagged source; stored **for completeness** (advisory kind `coverage`): they never gate Done or merge, open no requirement, are not in the verdict comment, and have their own section in the panel and on the published threat-model page. A champion can make one blocking |
 
 ### The first look, in seconds
 

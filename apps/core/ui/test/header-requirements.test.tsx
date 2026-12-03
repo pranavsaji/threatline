@@ -84,3 +84,16 @@ describe('a keyword rule no AI run raised', () => {
     expect(screen.queryByText('No security impact found in this change')).toBeNull();
   });
 });
+
+describe('the full threat model', () => {
+  it('has its own folded section, says what it is, and its threats say they do not block', async () => {
+    render(<IssuePanel api={mockApi('fullModel')} />);
+    const toggle = await screen.findByRole('button', { name: 'Show the full threat model (2 more threats; they do not block)' });
+    expect(screen.queryByText('Magic-link emails can be rewritten by anyone with access to the mail provider account')).toBeNull();
+    toggle.click();
+    expect(await screen.findByText(/A complete threat model walks every element the design names/)).toBeTruthy();
+    expect(screen.getAllByText('Full threat model', { exact: false }).length).toBeGreaterThan(0);
+    const notes = screen.getAllByTestId('threat-advisory').map((n) => n.textContent);
+    expect(notes).toContain('From the full threat model of the design: listed for completeness, it does not block Done or merge.');
+  });
+});

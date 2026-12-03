@@ -55,6 +55,22 @@ describe('renderThreatModel (RQ-5)', () => {
     expect(out).toContain('https://example.atlassian.net/browse/PAY-7');
   });
 
+  it('lists the full threat model in its own section, apart from the review, escaped, redacted like any threat', () => {
+    const full = threat(3, { title: 'Spoofed <b>mail</b> provider', foundBy: 'coverage', advisory: { kind: 'coverage', reason: 'r' }, severity: 'Critical' });
+    const hidden = threat(4, { title: 'Secret roadmap leak', foundBy: 'coverage', advisory: { kind: 'coverage', reason: 'r' } });
+    const out = renderThreatModel(dto({ threats: [threat(1), full, hidden], redactedThreatIds: [hidden.id] }));
+    expect(valid(out)).toBe(true);
+    const [review, rest] = out.split('<h2>Full threat model</h2>');
+    expect(review).not.toContain('Spoofed');
+    expect(review).toContain('1 threat, ');
+    expect(review).toContain('and 2 more threats in the full threat model');
+    expect(rest).toContain('Spoofed &lt;b&gt;mail&lt;/b&gt; provider');
+    expect(rest).toContain('do not block Done or merge');
+    expect(rest).not.toContain('Secret roadmap');
+    // Without any, there is no such section.
+    expect(renderThreatModel(dto())).not.toContain('Full threat model');
+  });
+
   it('escapes markup from titles, scenarios and summaries (no script reaches the page)', () => {
     const evil = '<script>alert(1)</script> & "x"';
     const out = renderThreatModel(dto({ summary: evil, threats: [threat(1, { title: evil, scenario: evil, plainLanguage: evil })], requirements: [requirement(1, { title: evil })] }));

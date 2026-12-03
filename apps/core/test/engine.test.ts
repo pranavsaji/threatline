@@ -55,6 +55,41 @@ async function run(llm: FakeLlm, policy = enginePolicy) {
 }
 
 describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', () => {
+  it('full threat model: only on a change with security impact, after the verdict; its threats never gate and open no requirement', async () => {
+    const security = (req: { user: string }) => `Change impact: security — "Public webhook that receives refund events" is a new entry point.\n${NO_GAPS(req)}`;
+    const FULL = (req: { system: string }) =>
+      `Elements:\n- public webhook: "${QUOTE}"\n` +
+      JSON.stringify({
+        schema: 'threatline.threatmodel.v1',
+        issueKey: keyIn2(req.system),
+        threats: [{ stride: 'InformationDisclosure', title: 'Customer email addresses kept in refund event history with no retention limit', scenario: 'Anyone who later reads the stored events learns every refunded customer email.', component: 'refund event store', likelihood: 4, impact: 5, evidence: [{ quote: QUOTE }] }],
+      });
+    const base = await run(new FakeLlm({ extract: extract(), propose: RUN, gaps: security, verify: verifyRejecting('none') }));
+    const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: security, verify: verifyRejecting('none'), coverage: FULL });
+    const { t, threats, reqs } = await run(llm);
+    const full = threats.filter((x) => x.foundBy === 'coverage');
+    expect(full).toHaveLength(1);
+    expect(full[0]).toMatchObject({ state: 'accepted', advisory: { kind: 'coverage' }, severity: 'Critical' });
+    expect(reqs.some((r) => r.threatId === full[0]!.id)).toBe(false);
+    // The verdict is exactly what it is without the full threat model.
+    expect(t.verdicts._written.get(ISSUE)).toEqual(base.t.verdicts._written.get(ISSUE));
+    expect(reqs.map((r) => r.id).sort()).toEqual(base.reqs.map((r) => r.id).sort());
+    expect(llm.calls.findIndex((c) => c.purpose === 'coverage')).toBeGreaterThan(llm.calls.findIndex((c) => c.purpose === 'verify'));
+
+    // No security impact (or no judgement): no call.
+    const quiet = new FakeLlm({ extract: extract(), propose: RUN, gaps: NO_GAPS, verify: verifyRejecting('none'), coverage: FULL });
+    await run(quiet);
+    expect(quiet.calls.some((c) => c.purpose === 'coverage')).toBe(false);
+    // Security impact, but the review stands behind nothing that blocks (the verifier doubted every threat, so the High
+    // one waits for a champion and the keyword rules are dismissed): no call.
+    const rejectAll = (req: { user: string }) =>
+      JSON.stringify({ verdicts: [...req.user.matchAll(/^(T\d+) \[/gm)].map((m) => ({ id: m[1]!, keep: false, reason: 'not supported by the quote' })) });
+    const doubted = new FakeLlm({ extract: extract(), propose: RUN, gaps: security, verify: rejectAll, coverage: FULL });
+    const d = await run(doubted);
+    expect(d.threats.some((x) => x.state === 'accepted' && (x.severity === 'High' || x.severity === 'Critical'))).toBe(false);
+    expect(doubted.calls.some((c) => c.purpose === 'coverage')).toBe(false);
+  });
+
   it('created work item → three independent runs in parallel → assembly → gap check → verifier, with no Rovo or Automation', async () => {
     const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: NO_GAPS, verify: verifyRejecting('none') }, 'claude-opus-5');
     const { t, review, threats } = await run(llm);

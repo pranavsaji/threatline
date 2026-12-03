@@ -10,6 +10,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -57,6 +58,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -76,6 +78,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -96,6 +99,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -115,6 +119,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -134,6 +139,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -180,6 +186,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -199,6 +206,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -218,6 +226,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -251,6 +260,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -299,6 +309,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -319,6 +330,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -352,6 +364,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -386,6 +399,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -393,7 +407,7 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 3,
+      "shown": 9,
       "blocking": 1,
       "tokensIn": 0,
       "tokensOut": 0,
@@ -439,6 +453,96 @@
           "votes": 1,
           "samples": 1,
           "gap": true
+        },
+        {
+          "n": 4,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Derived AD/LDAP searchable strings ship in the webapp bundle, readable without licence or admin rights",
+          "plain": "The list of AD/LDAP setting names and help text is baked into the JavaScript the browser downloads, so people without the licence or admin access can still read it.",
+          "scenario": "searchableStrings is derived from ldapWizardAdminDefinition inside ldap_wizard.tsx, so every section title, setting label and help text for AD/LDAP becomes a static string in the client webapp bundle. Any signed-in user (or anyone who can fetch the bundle) can read it with a text search, learning the full AD/LDAP configuration surface including the Group, Admin and Guest filter settings, regardless of the licence gating that hides the page in the search UI.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "coverage": true
+        },
+        {
+          "n": 5,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Ranking change plus unchanged sidebar redirect can send an admin to the wrong authentication page",
+          "plain": "Because search jumps to the top hit and AD/LDAP now ranks higher, an admin can be moved onto the wrong authentication page and change the wrong settings.",
+          "scenario": "The search redirect still jumps to the first match, and AD/LDAP now ranks higher for shared terms such as 'synchronization'. An insider who can edit setting labels or help text (a new setting, a translation string) can make AD/LDAP outrank SAML 2.0 or Attribute-Based Access for a given query, so an admin searching while on another page is silently redirected to AD/LDAP and edits authentication settings on the page they did not intend.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "coverage": true
+        },
+        {
+          "n": 6,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Review screenshots and videos are served from a third-party S3 bucket that can be swapped after approval",
+          "plain": "The proof images and videos for this change live in an outside storage bucket, so they can be replaced later and no longer match what was actually reviewed.",
+          "scenario": "The before/after evidence for the change is linked from cursor-plugin-pr-assets.s3.amazonaws.com. Anyone who gains write access to that bucket or the CodeRabbitAI pipeline that publishes to it can replace mm65981_before.png/.mp4 and mm65981_after.mp4 so the recorded proof that licence gating and highlighting behave correctly shows something other than what was shipped, misleading reviewers and later audits of this change.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "coverage": true
+        },
+        {
+          "n": 7,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Search now surfaces the nested Admin and Guest LDAP filters that decide who becomes an administrator",
+          "plain": "Search now points directly at the hidden filter that controls who becomes an admin, so anyone with console access can reach it without digging.",
+          "scenario": "The new index includes settings nested inside expandable settings, specifically the Group, Admin and Guest filters. A lower-privileged or delegated console operator who would otherwise never expand those sections can now find the Admin filter by keyword and be taken straight to it; if write authorisation on the LDAP wizard is enforced only by the page rendering rather than per-setting, changing that filter changes which directory users are granted system admin.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "coverage": true
+        },
+        {
+          "n": 8,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Expected search result order lives in a test fixture an author can edit to hide a regression",
+          "plain": "The search ordering is only checked by a test whose expected answer can be rewritten, so a later break in search results can be silently accepted.",
+          "scenario": "The only guard that AD/LDAP ranks correctly is the expected result order in admin_console_index.test.tsx, which this change itself edited. A future author whose change reorders or drops AD/LDAP from the index can make the suite pass by updating the same expected order again, so a regression in which licence-gated or wrong pages are returned ships undetected.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "coverage": true
+        },
+        {
+          "n": 9,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Rebuilding the derived index over all nested wizard settings slows the Find settings box",
+          "plain": "The settings search rebuilds and scans a list covering every nested AD/LDAP setting, which can make typing in the search box feel stuck as the list grows.",
+          "scenario": "searchableStrings is derived from the whole ldapWizardAdminDefinition, walking every section plus settings nested inside expandable settings, and the console searches as the admin types (`synchronization`, then `Base DN`). As the wizard definition grows, each keystroke scans a larger derived string set in the browser, making Find settings lag or freeze for the admin during an incident when they need to reach authentication settings quickly.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "coverage": true
         }
       ]
     },
@@ -447,6 +551,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -466,6 +571,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -485,6 +591,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -504,6 +611,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -550,6 +658,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -599,6 +708,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -632,6 +742,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -665,6 +776,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -699,6 +811,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -732,6 +845,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -791,6 +905,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {

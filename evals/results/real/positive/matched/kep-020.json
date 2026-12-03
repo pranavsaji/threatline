@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover gaining unauthorized write access to system/host cgroups via missing nsdelegate enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both cover container rewriting its own cpu/memory limit files to exceed allocation, causing resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both cover feature enabling bypass of pod security/RBAC restrictions in restricted environments.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat specifically addresses cpuset.cpus manipulation to steal CPUs from CPU Manager allocations.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both cover unbounded sub-cgroup creation exhausting node kernel memory outside container's own limit.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Container gains write access to host/system cgroups due to missing nsdelegate enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Container rewrites its own limit files exceeding allocation, causing resource exhaustion for others.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Feature opt-in bypasses Pod Security Standards/RBAC gating in restricted environments.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat specifically addresses cpuset.cpus manipulation to steal CPUs from CPU Manager.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Unbounded sub-cgroup creation exhausts node kernel memory not charged to container limits.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,6 +47,41 @@
       "id": "T8",
       "stride": "InformationDisclosure",
       "title": "Readable cgroupfs mount leaks other tenants' cgroup paths and live resource metrics"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Node without --cgroups-per-qos gives the container write access above its own pod cgroup"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Container alters or removes kubelet-managed cgroup files, breaking pod cgroup reconciliation on the node"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Nested containers created inside the pod escape kubelet resource accounting and distort node decisions"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Moving processes into new sub-cgroups evades policies attached to the pod cgroup"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Compromised or malicious CRI runtime mounts cgroupfs read-write for pods that never opted in"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "No record of who created sub-cgroups or changed limits inside a pod"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Compromised guest layer starves the management layer in a shared KubeVirt pod"
     }
   ]
 }

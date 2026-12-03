@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover secrets/tokens in emptyDir env files lacking Secret-object protections, including no rotation.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Both describe secrets in emptyDir env file lacking Secret-object protections, plaintext on node storage.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,6 +37,41 @@
       "id": "T6",
       "stride": "InformationDisclosure",
       "title": "Ephemeral or sidecar container can read vendor licence keys out of the env file without mounting it"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Compromised init container image silently decides the main container's environment"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Vendor licence keys land in plaintext in node-local emptyDir storage instead of Secret storage"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No record of what env values kubelet actually injected into a container"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Rotated or revoked licence key keeps being used because env values never refresh"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Init container fetching vendor secrets accepts spoofed upstream content as env values"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Missing or unparseable key in the env file blocks container start and causes restart loops"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Per-replica env values let one pod of a workload run with privileged configuration"
     }
   ]
 }

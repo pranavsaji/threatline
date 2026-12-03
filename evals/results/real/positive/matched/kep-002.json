@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Unauthorized/spoofed caller on signer API mints tokens, matching SSRF-like malicious client risk.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"External signer returns tokens with altered headers/claims not validated, same tampering concern.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorized caller connects to signer socket and mints tokens for privileged accounts.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Compromised/unverified signer returns tokens with altered claims/headers, no validation step.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,36 @@
       "id": "T9",
       "stride": "Repudiation",
       "title": "No attribution for signing requests, so forged-token issuance cannot be traced"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Signer can inject its own public keys into the public OIDC JWKS, forging identity to external verifiers"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Compromised signer plugin image or dependency becomes the cluster's token authority and gains host root"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Token requests amplify into per-request HSM or cloud KMS calls, exhausting quota and running up cost"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "KMS credentials held by the signer let an attacker mint cluster tokens from outside the cluster"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Service account claim metadata leaves the cluster to a third-party KMS on every signing request"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "Retired local keys can stay trusted inside a combining signer with no record in the cluster"
     }
   ]
 }

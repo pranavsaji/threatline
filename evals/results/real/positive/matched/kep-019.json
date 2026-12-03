@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover sensitive credential/config data leaking via storage, logs, or process visibility.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both describe untrusted/replaced plugin binary executing with controller's identity and privileges.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"T5 already matched E2; no distinct reported threat covers path hijack tampering specifically.\",\"matched_note\":\"see below\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both address missing RBAC/scoping, controller holding excessive cross-cluster privileges.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Credentials leaking via logs/disk/cache instead of secure storage, matches disclosure concern.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Untrusted/replaced plugin binary runs with controller identity, same elevation of privilege attack.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"T5 already matched; no separate reported threat solely on path hijack mechanics.\",\"expected_dup_note\":\"\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Unclear scoping/RBAC leading to broad cross-cluster privilege matches unclear AuthZ risk.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,41 @@
       "id": "T7",
       "stride": "Repudiation",
       "title": "No record of which controller obtained credentials for which member cluster"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Exec'd plugin inherits the controller's own environment and hub cluster identity"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Anyone able to create a ClusterProfile can make controllers mint credentials for clusters they chose"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "A slow or hanging credential plugin stalls the controller for the whole fleet"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Uncached credential requests flood the issuer and lock controllers out of all member clusters"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "No provenance or pinning for plugin binaries because delivery is declared out of scope"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "ClusterProfile inventory exposes a full fleet map of member cluster endpoints"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Actions on member clusters cannot be traced back to the controller that requested them"
     }
   ]
 }

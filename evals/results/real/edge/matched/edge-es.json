@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Matches: extracted/embedded secret used to issue refunds bypassing server authorization.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same weakness: secret key extracted from app binary, used to issue unauthorized refunds.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,36 @@
       "id": "T7",
       "stride": "DenialOfService",
       "title": "Leaked shared key cannot be rotated without a new store release, forcing an outage"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Payments key taken from the app reads other customers' payment and refund data"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Customer delivery addresses are sent from each device straight to the map provider"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Extracted payments key is used to flood or get the payments account rate-limited"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Anyone running the app can pose as a driver because no server authenticates the device"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Repackaged app distributed to drivers changes routes and refund behaviour"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Tampered map provider responses misroute drivers"
     }
   ]
 }

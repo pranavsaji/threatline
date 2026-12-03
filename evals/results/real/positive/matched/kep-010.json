@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover driver writing secret files outside intended mount path via path traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods/users fetching external secrets beyond their entitled scope via SecretProviderClass.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Directory traversal via attacker-controlled path mapping writing outside tmpfs mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pod/namespace user fetches secrets beyond their scope via SecretProviderClass.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,6 +37,41 @@
       "id": "T6",
       "stride": "Repudiation",
       "title": "No record of which workload consumed which external secret"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Rogue process on the node impersonates a provider on the Unix Domain Socket"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Compromised out-of-tree provider plugin runs with driver privileges on every node"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Another container or node-root process overwrites the tmpfs secret files the app reads at startup"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Cluster-wide SecretProviderClass write lets an operator redirect every workload to an attacker-run store API"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Provider or driver unavailability blocks pod startup across every node"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Synced Kubernetes Secret widens who can read external-store secrets"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Failed rotation leaves a revoked secret in place while the application keeps using it"
     }
   ]
 }

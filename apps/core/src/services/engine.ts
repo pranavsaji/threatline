@@ -1,4 +1,4 @@
-import { applyChangeImpact, applyVerification, engineAgentRun, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage } from '@threatline/core';
+import { applyChangeImpact, applyVerification, engineAgentRun, engineCoverage, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage } from '@threatline/core';
 import { appError, err, ok, type ContextBundle, type Result, type Review } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -95,6 +95,7 @@ export async function engineJob(deps: CoreDeps, job: EngineJob, retriesLeft = 0)
   const stageDeps = { llm: deps.llm, reviews: deps.reviews, policy: policy.value, budget };
 
   if (job.stage === 'verify') return verify(deps, review, stageDeps, usage, before, cap);
+  if (job.stage === 'coverage') return coverage(deps, review, stageDeps, usage, before, cap);
   // A stale job (the review settled or timed out meanwhile) does nothing.
   if (review.status !== 'awaiting_agent') return voidOk();
   const bundle = await bundleOf(deps, review);
@@ -344,7 +345,54 @@ async function verify(deps: CoreDeps, review: Review, stageDeps: Parameters<type
   if (!r.ok) return r;
   // The review is final now: comment the verified verdict on the work item.
   await commentOnSettle(deps, review.id);
-  return deps.queue.push([{ kind: 'propagate', issueId: review.issueId }]);
+  // The full threat model (core/coverage.ts) runs next, only on a change with security impact whose review blocks: it
+  // adds threats listed for completeness and gates nothing, so the verdict above is already final.
+  const [impact, now] = await Promise.all([changeImpactOf(deps, review), deps.reviews.threats(review.id)]);
+  const full = now.ok && wantsFullModel(now.value, impact, stageDeps.policy.blockAtOrAbove);
+  return deps.queue.push([{ kind: 'propagate', issueId: review.issueId }, ...(full ? [{ kind: 'engine' as const, reviewId: review.id, stage: 'coverage' as const }] : [])]);
+}
+
+/**
+ * Threatline Engine, the full threat model (after the verifier): one call walks the design element by element and adds
+ * what a complete threat model contains that the review does not, listed for completeness (advisory kind `coverage`):
+ * never gating, no requirement. Runs once; skipped under suspected injection; a failure is recorded and changes nothing.
+ */
+async function coverage(deps: CoreDeps, review: Review, stageDeps: Parameters<typeof engineCoverage>[0], usage: Usage, before: { tokensIn: number; tokensOut: number }, cap: Cap): Promise<Result<void>> {
+  const done = await deps.reviews.stage(review.id, 'coverage');
+  if (done.ok && (done.value?.status === 'done' || done.value?.status === 'failed' || done.value?.status === 'running')) return voidOk();
+  if (review.status !== 'ready') return voidOk();
+  const [threats, samples, bundle, facts] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.samples(review.id), bundleOf(deps, review), deps.reviews.facts(review.id)]);
+  if (!threats.ok) return threats;
+  if (!samples.ok) return samples;
+  if (!bundle.ok) return bundle;
+  if (!facts.ok) return facts;
+  if (facts.value.some((f) => f.injectionSuspected)) {
+    await deps.reviews.saveStage(review.id, 'coverage', 'done', { skipped: 'injection' });
+    return voidOk();
+  }
+  await deps.reviews.saveStage(review.id, 'coverage', 'running');
+  const c = await engineCoverage(stageDeps, review, bundle.value, threats.value, samples.value, usage);
+  await record(deps, review, before, usage);
+  if (!c.ok) {
+    log('engine.coverage_failed', { reviewId: review.id, code: c.error.code });
+    if (c.error.code === 'budget') await tokenBudgetReached(deps, review, 'full threat model', cap);
+    await deps.reviews.saveStage(review.id, 'coverage', 'failed', undefined, c.error.code);
+    await trace(deps, review.id, 'coverage', 'failed', c.error.code);
+    return voidOk();
+  }
+  if (c.value.length > 0) {
+    // Read again after the model call: only new ids are added, and nothing a champion decided meanwhile is touched.
+    const [current, discarded] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.discarded(review.id)]);
+    if (!current.ok) return current;
+    if (!discarded.ok) return discarded;
+    const ids = new Set(current.value.map((t) => t.id));
+    const s = await deps.reviews.saveThreats(review.id, [...current.value, ...c.value.filter((t) => !ids.has(t.id))], discarded.value);
+    if (!s.ok) return s;
+  }
+  await deps.reviews.saveStage(review.id, 'coverage', 'done', { threats: c.value.map((t) => t.id) });
+  await trace(deps, review.id, 'coverage', 'done', `${c.value.length} threat(s) for the full threat model`);
+  log('engine.coverage', { reviewId: review.id, threats: c.value.length });
+  return voidOk();
 }
 
 /**

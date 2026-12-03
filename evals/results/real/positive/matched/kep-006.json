@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: NamespaceSelector matching all namespaces enables anti-affinity to block other tenants' pod scheduling.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: NamespaceSelector matching all namespaces causes cluster-wide anti-affinity DoS blocking other tenants.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,36 @@
       "id": "T7",
       "stride": "InformationDisclosure",
       "title": "Scheduling results leak the existence, labels and node placement of other tenants' pods"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Tenant labels its own namespace to impersonate a peer group and gain co-location with a target workload"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Isolation lapses silently after scheduling when namespace labels change, because only running pods are never re-evaluat…"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Namespace owner opts their namespace into a victim's anti-affinity scope to block the victim's pods from nodes"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "nil versus empty selector ambiguity turns a serialization default into cluster-wide scope"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Scheduler must track every namespace and its labels, so namespace churn degrades scheduling for the whole cluster"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "Resolved namespace set exists only in memory, so a placement decision cannot be reconstructed afterwards"
     }
   ]
 }

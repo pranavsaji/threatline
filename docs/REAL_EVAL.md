@@ -6,7 +6,7 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-03, final code: fixes 1–10)
+## Results (2026-12-03, final code: fixes 1–10 and the full threat model)
 
 Threatline Engine exactly as production runs it: three independent runs on `claude-opus-5`, the gap check and the
 verifier (`verify-v2`, which may lower a severity by one level: [fix 8](#what-the-eval-found-and-what-was-fixed)). The
@@ -16,12 +16,16 @@ is deterministic code, replayed on the same recordings with no model call. Each 
 
 **Does it find real risks?**
 
-| Set | What the answer is | Recall | Blocks the change |
-| --- | --- | --- | --- |
-| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | 44 of 44 |
-| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 25 of 25 |
-| — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 19 of 19 |
-| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | 12 of 12 |
+| Set | What the answer is | Recall, the review | Recall, with the [full threat model](#the-full-threat-model-stride-per-element-never-gating) | Blocks the change |
+| --- | --- | --- | --- | --- |
+| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | **83.3%** (60 of 72; 73–90%) | 44 of 44 |
+| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 88.7% (47 of 53) | 25 of 25 |
+| — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 68.4% (13 of 19) | 19 of 19 |
+| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | **47.7%** (84 of 176; 40–55%) | 12 of 12 |
+
+The review column is from before the full threat model existed. With it, the judge may credit an expected threat to a
+full-model threat instead of the review's (one reported threat per expected one), so the reports' "by the review alone"
+line reads lower (31.8% on the expert models) for attribution, not because the review changed.
 | **11 edge cases** (synthetic: German, Japanese and Spanish stories, a table, code, Confluence markup, a 23,000-character page, an instruction to the AI, thin stories) | must find / must not block | **11 of 11** pass | |
 
 **Does it leave harmless work alone?**
@@ -121,6 +125,38 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
    suspected injection), and a champion can make it blocking (`core/impact.ts`). 6 threats; harmless tickets blocked
    fell from 15 to 11 of 115 (held-out 1 and 2: 5 to 4 each; the 40 tuning tickets: 5 to 3); nothing changed on real
    designs, expert models or edge cases, and recall and the golden gate are unchanged.
+
+## The full threat model: STRIDE per element, never gating
+
+A change review and a threat model answer different questions. The review asks what this change must fix before it
+ships, and it gates Done; it deliberately leaves out standing risks the change does not touch, which is most of what a
+published threat model lists (spoofing of each component, tampered configuration and binaries, intercepted channels,
+supply chain, denied actions). So Threatline now writes both. After the verdict, on a change the gap check found to
+have security impact and whose review stands behind a blocking threat, one more call (`coverage-v1`) inventories the
+elements the design names (external entities, processes, data stores, data flows across trust boundaries, each quoted)
+and applies STRIDE per element. Its threats are grounded word for word, never cite a flagged source, and are **listed
+for completeness**: they never gate Done or merge, open no requirement, are not in the verdict comment, and have their
+own section in the panel and on the published threat-model page (`core/coverage.ts`, ENGINE.md stage 7).
+
+Measured live on every set (the pilot used only the odd-numbered expert models; the even-numbered half is the held-out
+test):
+
+| | Before | With the full threat model |
+| --- | --- | --- |
+| Expert threat models, held-out half (even-numbered, 6 models) | 33 of 91 (36%) | **43 of 91 (47%)** |
+| Expert threat models, all 12 | 36.9% | **47.7%** |
+| Real designs (KEPs, CVE features) | 80.6% | **83.3%** |
+| Harmless tickets it runs on | | 1 of 115 (it needs a review that blocks outright) |
+| Gate: blocked tickets, blocking threats, requirements | | unchanged on every set |
+
+**Are its threats real?** A sample of 133 (20 designs: every fourth real design, the held-out expert models, every
+third edge case) was marked by three independent markers (Opus, Fable, Sonnet) with a whole-system rubric: a threat a
+security architect would put in this system's threat model, concrete and grounded, not already listed. Its first three
+threats were 55% real by majority, the 4th–6th 40%, the 7th and later 20%, so Threatline keeps the first six the pass
+proposes (it may propose twelve, most important first). Of those shown, **48% are real** (54 of 113; 95% CI 39–57%),
+8% duplicates, 41% noise (`evals/results/real/full-model-marks.json`). That is why they are candidates for the team's
+threat model, folded and labelled, and never requirements. Run first on every security-impacting change instead of only
+blocking ones, it would have added 87 threats to 22 of 115 harmless tickets; the rule keeps it to one.
 
 **Tried and not shipped**, measured the same way:
 

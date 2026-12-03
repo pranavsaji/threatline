@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both: any pod-log reader can misuse flag to make apiserver fetch attacker-controlled endpoint/data.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Describes authorized caller forcing insecure path to make apiserver fetch attacker-chosen node/pod log endpoint.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,6 +37,36 @@
       "id": "T6",
       "stride": "InformationDisclosure",
       "title": "Safety rests on an unenforced assumption that apiserver-to-kubelet auth is certificate based"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Man in the middle reads pod log contents when the kubelet does not verify apiserver certificates"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Insecure transport may be cached and reused for log requests that did not opt in"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Unverified backend streams unbounded log data into the apiserver"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Redirect prevention is inherited, not re-asserted, on the new insecure code path"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Expired-certificate workaround becomes the normal path and hides node compromise"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Version skew silently drops the opt-in field, giving a false sense of which path ran"
     }
   ]
 }

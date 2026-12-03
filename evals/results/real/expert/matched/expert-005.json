@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating ESO itself to external systems.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers ESO being deceived into trusting a fake/spoofed secret store.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses supply chain/build/dependency compromise of ESO.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers tampering with ESO's own configuration files.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Both cover inability to attribute/deny unauthorized secret modification due to lack of auditing.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat addresses disputes over sync timing/logs.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Both describe compromising ESO's service account/pod leading to unauthorized cluster secret access.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Both involve webhook unavailability/certificate issues causing DoS or bypassed admission.\"},{\"expected\":\"E9\",\"reported\":\"T8\",\"reason\":\"Covers webhook compromise affecting conversion/validation similarly; closest match available.\"},{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Exploiting ESO vulnerabilities (generator abuse) to gain elevated cloud/provider privileges.\"},{\"expected\":\"E11\",\"reported\":\"T1\",\"reason\":\"Overly permissive RBAC lets tenants trigger operator to fetch secrets beyond their rights.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Impersonating/compromising operator identity to access confidential external secrets.\"},{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Spoofed/intercepted fake provider endpoint feeds forged secret values into Kubernetes.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers supply chain/build/dependency compromise of ESO image.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses tampering with ESO's own configuration files.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"No attribution of who modified/pushed a secret, enabling denial of involvement.\"},{\"expected\":\"E6\",\"reported\":\"T9\",\"reason\":\"Lack of auditing creates disputes over who/when synchronization occurred.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Operator pod/service account compromise exposes all cluster secrets.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Webhook/cert unavailability enabling DoS of validation and secret delivery.\"},{\"expected\":\"E9\",\"reported\":\"T13\",\"reason\":\"Webhook cert material reuse/impersonation to manipulate admission, matching MITM intent.\"},{\"expected\":\"E10\",\"reported\":\"T10\",\"reason\":\"Exploiting ESO behavior (vulnerability-like trust) to gain unauthorized control/access.\"},{\"expected\":\"E11\",\"reported\":\"T1\",\"reason\":\"Overly permissive RBAC lets tenants escalate access via confused-deputy fetch.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -57,6 +57,41 @@
       "id": "T10",
       "stride": "Tampering",
       "title": "ExternalSecret can target the name of a Secret another workload already trusts, hijacking that workload"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "PushSecret exfiltrates cluster Secrets to a remote destination the tenant chooses"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Spoofed or intercepted provider endpoint feeds attacker-chosen values into Kubernetes Secrets"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Webhook TLS material managed by Cert Controller can be reused to impersonate the validating webhook"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Synced Secrets flood etcd and the API server, degrading the whole cluster"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Deleting an ExternalSecret or SecretStore cuts credentials out from under running workloads"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Secret values leak through transformation errors in operator logs, events and resource status"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Forced generator regeneration rotates live credentials out from under dependent workloads"
     }
   ]
 }

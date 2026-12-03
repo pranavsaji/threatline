@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen credentials/token let attacker spoof Karmada Admin and control API server.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Rogue agent/cluster spoofs Karmada API server via registration, gaining unauthorized access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components via unvetted image supply chain during build/install/runtime.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses in-transit tampering of control-plane-to-worker communication.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Actions by admin/user not attributable to individual, enabling undetected misuse.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers eavesdropping/snooping on control plane-worker communication.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Resource exhaustion by user/misbehaving cluster causing DoS on control plane/worker interaction.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromised worker cluster/credentials used to access etcd and control plane secrets.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Access to API server/create permissions used to elevate to cluster-admin-level control.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen credential/token spoofs Karmada Admin, gaining control-plane-wide access.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Spoofed member cluster API endpoint intercepts control plane commands/credentials.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components/images during build/install/runtime.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers in-transit tampering of control-to-worker communication.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Lack of per-admin attribution for join/unjoin/propagation actions enables repudiation.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat addresses eavesdropping/snooping on control-to-worker communication.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Flooding requests saturates control plane/scheduler, causing denial of service.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromise via co-located/stored credentials exposes control plane etcd/secrets.\"},{\"expected\":\"E9\",\"reported\":\"T12\",\"reason\":\"Overly privileged agent ServiceAccount/RoleBinding allows escalation to cluster-admin access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -57,6 +57,46 @@
       "id": "T10",
       "stride": "ElevationOfPrivilege",
       "title": "Write access to the karmada-es execution namespace propagates workloads bypassing the scheduler and webhook"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Push-mode controller sends manifests and credentials to a spoofed member kube-apiserver endpoint"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "ServiceAccount and RoleBinding the agent creates can be reused by any workload in the member cluster"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Compromised Karmada CLI distribution steals the operator's control plane credential during join"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Deleting Cluster objects or running unregister tears down workloads across clusters"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "karmada-webhook outage lets unvalidated Karmada objects reach the propagation path"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Aggregated API server proxies caller requests into member clusters and widens read access"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Member cluster operator can drop propagated manifests while reporting healthy status"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "A single member cluster can exhaust control plane etcd with status writes"
     }
   ]
 }

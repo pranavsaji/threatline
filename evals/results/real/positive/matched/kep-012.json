@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits webhook config to add matchCondition weakening enforcement/policy.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Attacker shapes object attributes to make matchCondition false, bypassing security policy.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits/adds matchCondition to weaken admission policy enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Attacker shapes object (NFS volume alias) to bypass policy via match condition on object content.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,41 @@
       "id": "T7",
       "stride": "Tampering",
       "title": "A later mutating webhook can add the field whose absence caused an earlier webhook to be skipped"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Attacker shapes objects so match conditions pass, flooding the webhook and the third-party access system"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Conditions written against 'object' skip the webhook for DELETE requests where object is null"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Different matchConditions on the mutating and validating webhooks let a mutation persist unvalidated"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Attacker-supplied large objects amplify per-request CEL evaluation on wildcard rules"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "A flaw or compromise in the shared CEL library now affects every write request's admission path"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "Condition name is the only log identifier, so a misleading name hides which rule exempted a request"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Request objects that pass match conditions are still sent over the apiserver-to-webhook network hop"
     }
   ]
 }

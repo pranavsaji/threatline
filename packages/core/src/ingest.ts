@@ -634,3 +634,50 @@ export function gapCandidates(i: { review: Review; bundle: ContextBundle; threat
   }
   return out;
 }
+
+const MAX_COVERAGE_CANDIDATES = 6;
+
+/**
+ * The full threat model's threats (core/coverage.ts), checked exactly as gap-check candidates are: not a repeat of any
+ * threat already on the review, every quote found word for word, no flagged source. They are stored accepted but
+ * advisory (kind `coverage`), so they never gate Done or merge and open no requirement; a champion can make one blocking.
+ */
+export function coverageCandidates(i: { review: Review; bundle: ContextBundle; threats: readonly Threat[]; sample: Sample; llmFeatures: boolean }): Threat[] {
+  if (isFailedSample(i.sample)) return [];
+  const facts = i.bundle.facts;
+  const factById = new Map(facts.map((f) => [f.id, f]));
+  const out: Threat[] = [];
+  for (const raw of i.sample.threats.slice(0, MAX_COVERAGE_CANDIDATES)) {
+    const t = rated(raw);
+    if ([...i.threats, ...out].some((x) => similar(x, t, { ignoreComponent: true }))) continue;
+    const grounded = [...new Set(t.evidence.map((e) => e.quote))].map((q) => ({ q, g: groundQuote(q, facts) })).filter((x) => x.g.grounding === 'supported' && x.g.factId);
+    if (grounded.length === 0) continue;
+    const citations = grounded.slice(0, MAX_CITATIONS).map((x) => ({ factId: x.g.factId!, quote: x.q }));
+    if (citations.some((c) => factById.get(c.factId)?.injectionSuspected)) continue;
+    const id = claimId(new Set([...i.threats, ...out].map((x) => x.id)), i.review.id, 'cov', t);
+    out.push({
+      id,
+      reviewId: i.review.id,
+      stride: t.stride,
+      title: t.title,
+      scenario: t.scenario,
+      component: t.component,
+      likelihood: t.likelihood,
+      impact: t.impact,
+      severity: severityOf(t.likelihood, t.impact),
+      votes: 1,
+      samples: 1,
+      grounding: 'supported',
+      confidence: 0.5,
+      state: 'accepted',
+      foundBy: 'coverage',
+      advisory: { kind: 'coverage', reason: 'From the full threat model of the design: listed for completeness, it does not block Done or merge.' },
+      origin: 'agent',
+      citations,
+      mappings: mapThreat(t, i.llmFeatures),
+      plainLanguage: plainLanguageFor(t),
+      ...(t.requirement ? { suggestedRequirement: t.requirement } : {}),
+    });
+  }
+  return out;
+}

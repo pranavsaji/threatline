@@ -41,9 +41,10 @@ export const ThreatSchema = z
       .optional(),
     /**
      * `gap_check`: Threatline Engine's gap check proposed it after the runs. It starts hidden (dismissed, `unconfirmed`)
-     * and becomes active only when the verifier keeps it.
+     * and becomes active only when the verifier keeps it. `coverage`: the full threat model added it (core/coverage.ts);
+     * it is listed for completeness (advisory kind `coverage`) and never gates.
      */
-    foundBy: z.literal('gap_check').optional(),
+    foundBy: z.enum(['gap_check', 'coverage']).optional(),
     /** For a `covered` rule-based threat: the id of the AI threat in the same review that covers it. */
     coveredBy: z.string().min(1).optional(),
     /**
@@ -55,9 +56,10 @@ export const ThreatSchema = z
     /**
      * Listed for information, not gating (core/impact.ts). No `kind`: Threatline Engine's gap check found that the change
      * adds or alters nothing an attacker could use. `rules`: only Threatline's keyword rules raised it, and the AI runs
-     * that answered (a majority, none flagged for injection) did not. A champion can make it blocking again (triage accept).
+     * that answered (a majority, none flagged for injection) did not. `coverage`: the full threat model (core/coverage.ts)
+     * added it for completeness. A champion can make it blocking (triage accept).
      */
-    advisory: z.object({ reason: z.string().max(400), kind: z.literal('rules').optional() }).strict().optional(),
+    advisory: z.object({ reason: z.string().max(400), kind: z.enum(['rules', 'coverage']).optional() }).strict().optional(),
     /**
      * A team suppression rule of the project matched this threat. `hidden`: below the blocking threshold, so its state is
      * `suppressed` (`restoreTo` is the state it had). `blocking`: at or above the threshold, so the rule could not hide

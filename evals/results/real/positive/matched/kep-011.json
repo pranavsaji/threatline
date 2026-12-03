@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant scope failing to prevent unauthorized namespace-wide snapshot data access.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant revoked mid-process/after provisioning not retracting already-provisioned volume access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"ReferenceGrant too coarse-grained, allowing any PVC in namespace to access prod snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Grant checked once before provisioning; revoking grant mid-process doesn't retract already-provisioned volume.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -57,6 +57,46 @@
       "id": "T10",
       "stride": "ElevationOfPrivilege",
       "title": "Pre-created waiting PVCs are armed the moment any matching grant appears"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "ReferenceGrant targets a snapshot by name, so a recreated snapshot of the same name inherits the grant"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Grant 'from' clause trusts a namespace name, so a recreated namespace inherits cross-namespace access"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Compromised or malicious csi-provisioner build can provision any snapshot into any namespace"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "API version skew can drop the namespace from DataSourceRef2 and bind the wrong snapshot"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Tenant can flood its namespace with ReferenceGrants that the provisioner scans on every loop"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Golden-image snapshot shared to many namespaces lets consumers exhaust shared backend capacity"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Snapshot metadata leaks to the consuming namespace alongside the data"
+    },
+    {
+      "id": "T18",
+      "stride": "Repudiation",
+      "title": "API server rewrites the claim's data source, so audit records do not match what the user submitted"
     }
   ]
 }

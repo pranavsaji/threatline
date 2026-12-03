@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe pod creators mounting arbitrary/privileged drivers bypassing PVC-based admin authorization controls.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe pod creators mounting arbitrary/privileged CSI drivers bypassing PVC-based authorization controls.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,36 @@
       "id": "T7",
       "stride": "Repudiation",
       "title": "No PV/PVC object means a mounted ephemeral volume cannot be attributed after the pod is gone"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Driver parameters placed in volumeAttributes are readable by anyone who can read the pod spec"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "A slow or hanging NodePublishVolume from a pod-chosen driver stalls the kubelet volume manager for all pods on the node"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Inline mount/unmount sent to a driver written only for PV/PVC can tear down or corrupt persistent data"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "A rogue node plugin registering the same driver name intercepts inline mounts and the secrets sent with them"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "No topology or placement support means pods with inline volumes are scheduled to nodes where the driver cannot serve th…"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Mount options are driver-chosen for inline volumes, so injected content can be mounted executable or setuid"
     }
   ]
 }

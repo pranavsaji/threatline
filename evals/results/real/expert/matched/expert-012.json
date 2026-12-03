@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[\n  {\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses domain spoofing/fake endpoint interception of API traffic.\"},\n  {\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers direct DynamoDB table access disclosure outside the API.\"},\n  {\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers in-transit interception/tampering between user and S3.\"},\n  {\"expected\":\"E4\",\"reported\":\"T9\",\"reason\":\"Both describe lack of audit trail letting actor deny registering/deregistering a vehicle.\"},\n  {\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Missing ownership check lets authenticated user read data they're not authorized to access.\"},\n  {\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data exposure via Lambda logs.\"},\n  {\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying DynamoDB access permissions to delete data.\"},\n  {\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying S3 access permissions to delete data.\"},\n  {\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Manipulating vehicle_id parameter causes API to act on another user's resource.\"},\n  {\"expected\":\"E10\",\"reported\":\"T1\",\"reason\":\"Missing authorization check lets user perform deregister actions they shouldn't be allowed to.\"}\n]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T11\",\"reason\":\"Spoofing of API endpoint/auth allowing impersonation via Cognito token issues, matches domain-spoof intercept intent.\"},{\"expected\":\"E2\",\"reported\":\"T15\",\"reason\":\"Access to DynamoDB sensitive data disclosure matches directly.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses in-transit tampering between user and S3.\"},{\"expected\":\"E4\",\"reported\":\"T9\",\"reason\":\"Repudiation of registration/deregistration actions matches disputing actions claim.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Authenticated user reading unauthorized data via DescribeVehicle matches unauthorized read.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers sensitive data captured within Lambda logs.\"},{\"expected\":\"E7\",\"reported\":\"T12\",\"reason\":\"Unscoped IAM/Lambda role allowing deletion of DynamoDB data matches IAM-based tampering/availability loss.\"},{\"expected\":\"E8\",\"reported\":\"T16\",\"reason\":\"Permanent deletion of S3 documents via IAM-level access matches availability loss of documents.\"},{\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Manipulating vehicle_id parameter causing actions on another's resources matches tampering via parameter manipulation.\"},{\"expected\":\"E10\",\"reported\":\"T1\",\"reason\":\"Missing authorization logic lets user deregister others' vehicles, matching unauthorized action performance.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,41 @@
       "id": "T9",
       "stride": "Repudiation",
       "title": "Registration and deregistration leave no record of which identity changed or destroyed the record"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Single flat S3 key for all registration documents lets one fleet overwrite or read another's PDF"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "No authorizer stated between API Gateway and the Cognito user pool"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Lambda execution roles unscoped across the whole table and bucket"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Compromised Amplify static asset deploy injects JavaScript that drives the registration APIs"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Control/administrative plane left out of the model, so direct console changes are unexamined"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Registration numbers and expiry dates sit in DynamoDB with no stated protection from internal readers"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Permanent loss of a registration document because S3 deletion has no recovery path"
     }
   ]
 }

@@ -104,6 +104,15 @@ export const FIXTURES: Record<string, PanelDto> = {
       threat(14, { origin: 'baseline', stride: 'Spoofing', title: 'Account takeover through weak authentication', component: 'authentication', severity: 'High', votes: 0, plainLanguage: 'Someone could log in as a customer using a stolen password or session.', citations: [{ factId: 'fact_body', quote: "Rename the field label 'Password' to 'Passphrase'." }], advisory: { kind: 'rules', reason: "Raised only by Threatline's keyword rules: the AI runs that read the design did not raise it, and the verifier did not confirm it." } }),
     ],
   },
+  // The full threat model (core/coverage.ts): STRIDE per element, listed for completeness in its own section, never gating.
+  fullModel: {
+    ...base,
+    threats: [
+      ...THREATS,
+      threat(15, { stride: 'Tampering', title: 'Magic-link emails can be rewritten by anyone with access to the mail provider account', component: 'email provider', severity: 'High', likelihood: 3, impact: 4, votes: 1, samples: 1, foundBy: 'coverage', plainLanguage: 'Someone who controls the email provider account could send customers sign-in links of their choosing.', citations: [{ factId: 'fact_body', quote: 'Customers sign in with a magic link sent to their email address.' }], advisory: { kind: 'coverage', reason: 'From the full threat model of the design: listed for completeness, it does not block Done or merge.' } }),
+      threat(16, { stride: 'Repudiation', title: 'No record of which address an account email was changed from', component: 'account settings', severity: 'Medium', likelihood: 3, impact: 3, votes: 1, samples: 1, foundBy: 'coverage', plainLanguage: 'After an account email change, nobody can tell what the old address was or who changed it.', citations: [{ factId: 'fact_body', quote: 'After sign-in the customer can change the email address and phone number on the account.' }], advisory: { kind: 'coverage', reason: 'From the full threat model of the design: listed for completeness, it does not block Done or merge.' } }),
+    ],
+  },
   // The verifier lowered a threat's severity by one level (core/verify.ts `calibrate`): it says so, and why.
   calibrated: {
     ...base,

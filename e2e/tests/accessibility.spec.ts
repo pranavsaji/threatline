@@ -17,6 +17,7 @@ const SCREENS = [
   '?state=repeats',
   '?state=calibrated',
   '?state=keywordOnly',
+  '?state=fullModel',
   '?state=reviewing',
   '?state=injection',
   '?state=failed',

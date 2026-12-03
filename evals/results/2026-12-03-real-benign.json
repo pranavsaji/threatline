@@ -10,6 +10,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -29,6 +30,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -48,6 +50,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -67,6 +70,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -86,6 +90,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -105,6 +110,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -165,6 +171,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -184,6 +191,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -243,6 +251,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -262,6 +271,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -281,6 +291,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -300,6 +311,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -319,6 +331,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -338,6 +351,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -357,6 +371,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -376,6 +391,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -395,6 +411,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -414,6 +431,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -433,6 +451,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -452,6 +471,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -471,6 +491,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -491,6 +512,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -511,6 +533,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -531,6 +554,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -580,6 +604,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -600,6 +625,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -620,6 +646,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -655,6 +682,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -674,6 +702,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -693,6 +722,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -712,6 +742,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -731,6 +762,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -750,6 +782,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -769,6 +802,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -788,6 +822,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -807,6 +842,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -827,6 +863,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -847,6 +884,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -867,6 +905,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {
@@ -887,6 +926,7 @@
       "source": "benign",
       "expected": 0,
       "found": 0,
+      "foundReview": 0,
       "highExpected": 0,
       "highFound": 0,
       "severity": {

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Both cover disclosure of snapshot metadata via the networked API itself.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded access causing denial-of-service on the metadata service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe a caller gaining access to metadata of VolumeSnapshots it shouldn't access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Information disclosure of snapshot metadata itself via legitimate network API access.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Uncontrolled concurrent access to metadata service causing denial-of-service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Authorized caller gains access to metadata of snapshots it shouldn't access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,46 @@
       "id": "T9",
       "stride": "InformationDisclosure",
       "title": "Allocated/changed block maps let a legitimate reader infer tenant volume contents and activity"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Compromised community sidecar image gains provisioner secrets and all snapshot metadata"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Malicious or buggy CSI driver returns false changed-block lists, producing silently incomplete backups"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Backup application's snapshot-to-PVC flow reads other tenants' raw volume data, not just metadata"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Deleting or mislabelling the SnapshotMetadataService CR silently disables differential backups"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Token in the security_token request field leaks into sidecar and driver logs and traces"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Backup clients are only advised to pin the CR's CA, so the metadata stream can be intercepted"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Readable SnapshotMetadataService CRs let any cluster workload enumerate endpoints and audience strings"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Concurrent metadata streaming and raw snapshot reads contend for the same snapshot, slowing production volumes"
     }
   ]
 }

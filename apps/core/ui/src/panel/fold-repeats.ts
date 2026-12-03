@@ -34,8 +34,11 @@ export function foldRepeats(threats: readonly Threat[]): { top: Threat[]; repeat
  * 69% of High ones (docs/REAL_EVAL.md). Display only: a minor threat keeps its state and still gates whatever it gated,
  * and nothing is folded when no threat needs attention (the list is then shown as it is).
  */
-export function splitMinor(threats: readonly Threat[]): { main: Threat[]; minor: Threat[] } {
+export function splitMinor(threats: readonly Threat[]): { main: Threat[]; minor: Threat[]; fullModel: Threat[] } {
+  // The full threat model's threats (core/coverage.ts) have their own section: listed for completeness, never gating.
+  const fullModel = threats.filter((t) => t.foundBy === 'coverage');
+  const rest = threats.filter((t) => t.foundBy !== 'coverage');
   const isMinor = (t: Threat) => t.state !== 'needs_human' && (!!t.advisory || (t.severity === 'Low' && t.state === 'accepted'));
-  const main = threats.filter((t) => !isMinor(t));
-  return main.length === 0 ? { main: [...threats], minor: [] } : { main, minor: threats.filter(isMinor) };
+  const main = rest.filter((t) => !isMinor(t));
+  return main.length === 0 ? { main: [...rest], minor: [], fullModel } : { main, minor: rest.filter(isMinor), fullModel };
 }
