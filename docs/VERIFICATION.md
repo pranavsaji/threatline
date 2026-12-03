@@ -30,6 +30,9 @@ The rules (code, not a model):
 - **Only requirements that would block are held.** Below the blocking level nothing changes.
 - **Not applicable and accepted risks are unchanged**: they were always a champion's call.
 - **A fix check can only hold or stand behind, never verify.** An open requirement still needs its tests or a person.
+- **A fix check speaks only for the verification it checked**: the commit the CI evidence names, the pull request the
+  verification links to, or a check that finished (or was confirmed) after the requirement was last verified. A
+  requirement reopened and verified again with a note is not released by a check of the code it had before.
 - **Finished work is not reopened.** A verification made before the rule existed (before 2026-12-03, or with no
   recorded time) was accepted under the rule of its day and keeps counting. Anything verified since needs a champion or
   a fix check.
