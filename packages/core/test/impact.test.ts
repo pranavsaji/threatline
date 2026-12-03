@@ -77,10 +77,17 @@ describe('applyChangeImpact', () => {
     expect(gateThreats([{ ...doubted, verification: undefined, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
     expect(gateThreats([{ ...doubted, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('needs_human');
     expect(gateThreats([{ ...doubted, severity: 'Critical' as const, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
+    expect(gateThreats([{ ...doubted, grounding: 'weak' as const, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
     expect(gateThreats([{ ...critical, advisory: { reason: 'r' } }], o)[0]!.state).toBe('accepted');
     expect(gateThreats([{ ...perf, origin: 'baseline' as const, advisory: { reason: 'r' } }], o)[0]!.state).toBe('accepted');
     expect(gateThreats([{ ...perf, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('accepted');
     expect(gateThreats([{ ...perf, origin: 'baseline' as const, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('covered');
+  });
+  it('security: a doubted threat with weak quotes or a flagged source is never made advisory', () => {
+    const weakDoubt = threat({ id: 'thr_wd', state: 'needs_human', grounding: 'weak', verification: { keep: false, reason: 'r' } });
+    const taintDoubt = threat({ id: 'thr_td', state: 'needs_human', verification: { keep: false, reason: 'r' }, citations: [{ factId: 'f-poison', quote: 'q' }] });
+    const r = applyChangeImpact([weakDoubt, taintDoubt], none, { rules: true, injectionSuspected: false, taintedFacts: new Set(['f-poison']) });
+    expect(r.threats.every((t) => !t.advisory)).toBe(true);
   });
 });
 

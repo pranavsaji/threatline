@@ -46,7 +46,7 @@ export const RULE_ADVISORY_REASON =
 export function applyChangeImpact(
   threats: readonly Threat[],
   impact: ChangeImpact | null,
-  opts: { rules: boolean; quorum?: boolean; injectionSuspected: boolean; triaged?: ReadonlySet<string> },
+  opts: { rules: boolean; quorum?: boolean; injectionSuspected: boolean; triaged?: ReadonlySet<string>; /** Facts flagged for injection. */ taintedFacts?: ReadonlySet<string> },
 ): { threats: Threat[]; changed: Threat[] } {
   const relax = impact?.impact === 'none' && opts.rules && !opts.injectionSuspected;
   const quorum = (opts.quorum ?? opts.rules) && !opts.injectionSuspected;
@@ -57,7 +57,9 @@ export function applyChangeImpact(
     const open = t.state === 'accepted' && t.severity !== 'Critical';
     // Waiting for a champion only because the verifier doubted it (not a flagged source or weak quotes): on a change with
     // no security impact, two independent judgements say it is not a risk here.
-    const doubted = t.state === 'needs_human' && t.verification?.keep === false && t.severity !== 'Critical';
+    // Defence in depth: its quotes were all found and none cites a flagged source (the verifier never runs then anyway).
+    const doubted =
+      t.state === 'needs_human' && t.verification?.keep === false && t.severity !== 'Critical' && t.grounding === 'supported' && !t.citations.some((c) => opts.taintedFacts?.has(c.factId));
     const want: Threat['advisory'] =
       open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
         ? { reason: RULE_ADVISORY_REASON, kind: 'rules' }
