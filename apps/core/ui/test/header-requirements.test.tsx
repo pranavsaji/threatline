@@ -63,7 +63,24 @@ it('fixtures keep the shape these tests rely on', () => {
 describe('a severity the verifier lowered', () => {
   it('shows the new severity and says what it was and why', async () => {
     render(<IssuePanel api={mockApi('calibrated')} />);
+    // Lowered to Low, it is listed with the minor threats, folded until asked for.
+    const toggle = await screen.findByRole('button', { name: /^Show \d+ minor threats? \(Low, or listed for information\)$/ });
+    expect(screen.queryByTestId('threat-calibrated')).toBeNull();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    toggle.click();
     const note = await screen.findByTestId('threat-calibrated');
+    expect(screen.getByRole('button', { name: /^Hide \d+ minor threats?/ }).getAttribute('aria-expanded')).toBe('true');
     expect(note.textContent).toBe('Severity lowered from Medium by the verifier: Only says whether an address has an account; the reset page sends nothing else, so the harm is small.');
+  });
+});
+
+describe('a keyword rule no AI run raised', () => {
+  it('is folded with the minor threats and says why it does not block', async () => {
+    render(<IssuePanel api={mockApi('keywordOnly')} />);
+    (await screen.findByRole('button', { name: /^Show \d+ minor threats?/ })).click();
+    const notes = await screen.findAllByTestId('threat-advisory');
+    expect(notes.map((n) => n.textContent)).toContain("Raised only by Threatline's keyword rules: the AI runs that read the design did not raise it, and the verifier did not confirm it. Does not block Done or merge.");
+    // The gap check's banner is for its own judgement only.
+    expect(screen.queryByText('No security impact found in this change')).toBeNull();
   });
 });

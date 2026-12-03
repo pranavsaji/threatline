@@ -101,8 +101,8 @@ export function ThreatCard({
           )}
           {threat.suppression && <SuppressionNote suppression={threat.suppression} />}
           {threat.advisory && (
-            <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }}>
-              Does not block Done or merge.
+            <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }} data-testid="threat-advisory">
+              {threat.advisory.kind === 'rules' ? `${threat.advisory.reason} ` : ''}Does not block Done or merge.
             </span>
           )}
           {covers.length > 0 && (

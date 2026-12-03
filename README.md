@@ -6,7 +6,7 @@
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28golden%20set%29-59%2F60-blue)
 ![injection resistance](https://img.shields.io/badge/injection%20resistance%20%2855%20cases%2C%20Opus%205%29-15%2F15-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
-![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.4.0-0052CC)
+![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.5.0-0052CC)
 ![Bitbucket app](https://img.shields.io/badge/Threatline%20for%20Bitbucket-2.12.0-0052CC)
 
 **Security review that gates Done and merge.** Security review is advisory, so it loses to the deadline. Threatline
@@ -60,11 +60,11 @@ someone allowed to accept it.
 | --- | --- |
 | **What** | AI threat modelling for Jira work items, enforced at Done (workflow validator) and at merge (signed attestation checked by a Bitbucket merge check or a GitHub Action). |
 | **Who it is for** | Software teams that ship through Jira and Bitbucket or GitHub, and the security champions who cannot read every design. |
-| **Apps** | **Threatline for Jira** 6.4.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
+| **Apps** | **Threatline for Jira** 6.5.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
-| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models, harmless tickets blocked outright 1 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by an independent model, 59% of the threats shown on real designs real (78% of those that block outright), severity too high on 45% after calibration (54% before) ([details](docs/REAL_EVAL.md#threat-by-threat-how-many-of-the-threats-shown-are-real)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
-| **Quality** | 2,163 tests in 168 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models, harmless tickets blocked outright 1 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by an independent model, 59% of the threats shown on real designs real (81% of those that block outright), severity too high on 45% after calibration (54% before) ([details](docs/REAL_EVAL.md#threat-by-threat-how-many-of-the-threats-shown-are-real)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
+| **Quality** | 2,171 tests in 168 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -139,6 +139,7 @@ the production apps ([index](docs/screenshots/README.md)).
 
 | Version (Jira / Bitbucket) | Date | What changed |
 | --- | --- | --- |
+| 6.5.0 / 2.12.0 | 2026-12-03 | **Keyword threats no AI run raised stop blocking.** No keyword (rule-based) threat shown on the real-world eval was marked real (0 of 20); most blocked because one of three runs had failed, which kept the verifier from checking them. When two of three runs answered and nothing looked like an injection, such a threat is now **listed for information** with the reason, and a champion can make it blocking; with one run or a suspected injection the floor blocks as before. Threats blocking outright are now 81% real (78% before), with recall unchanged on every set. In the panel, **Low and for-information threats fold** under "Show *N* minor threats". Two other changes were measured and not shipped: folding blocking duplicates (it cost golden-set recall) and a two-level severity drop ([real-world eval](docs/REAL_EVAL.md), fix 9). |
 | 6.4.0 / 2.12.0 | 2026-12-02 | **Severity calibration.** Every threat the real-world reviews showed was marked by an independent model: 54% of severities were too high and none too low. The verifier now also says what severity a kept threat deserves; Threatline may only **lower** it, by one level (Critical to High at most), and below the blocking level only when every run answered and nothing looked like an injection. The card says "Severity lowered from High by the verifier: …" and a champion can set it back. Harmless tickets blocked outright fell from 4 to 1 of 25 on a held-out set (0 of 25 on one collected afterwards), blocking requirements per golden story from 4.72 to 3.92, with graded recall 98.9% and 59 of 60 high-severity ([real-world eval](docs/REAL_EVAL.md)). |
 | 6.3.0 / 2.12.0 | 2026-12-02 | **Measured on the real world** ([real-world eval](docs/REAL_EVAL.md)): 44 real designs (Kubernetes KEPs, features that later got a CVE), 12 published threat models, 90 real harmless tickets (50 of them held out), stability re-runs. What it found is fixed: **no security impact** (a change that adds nothing an attacker could use keeps its non-Critical AI threats for information instead of blocking), **keyword rules no longer block on their own** when every run answered, a **malformed run gets one repair**, long pages are **read to 30,000 characters** (and say when they are cut), the verifier drops process threats and **repairs a short answer**. In the panel, **threats the verifier calls repeats fold under the threat they repeat**, merged in one click. Linked vulnerabilities without a severity word are rated from their CVSS score. The header names the open requirements that block Done; every screen passes WCAG 2.2 AA in a real browser, light and dark. |
 | 6.2.0 / 2.12.0 | 2026-12-01 | **Linked vulnerability severity, from real data**: Teamwork Graph has no severity field for a vulnerability (its `type` is the scan kind: SCA, SAST or DAST), so 6.0.0 showed every one as "unknown" and never raised the alert. Severity now comes from the tool's description (GitHub: "Severity: High"); a vulnerability whose tool reports none is labelled open, shows its scan kind, and still raises the alert instead of being hidden. Found by linking a real GitHub Dependabot alert to a work item. |
@@ -198,7 +199,7 @@ rule in code, with tests:
 | Every threat quotes the design word for word | Invented facts: a quote that is not in the source drops the threat, and a loose match sends it to a person (99.8% of citations hold). |
 | A verifier checks each threat against its quote | Threats that depend on how the feature *might* be built rather than on what the design says. |
 | Gap-check finds stay hidden until the verifier keeps them | A second reviewer adding work by itself. |
-| A change with no security impact does not block | A CSS fix, a log message or a faster query held up by threats it does not add: the gap check judges the change as a whole, and on "none" its non-Critical AI threats stay listed for information. On 25 real harmless tickets it never saw, 4 were blocked outright and 3 waited for a one-click champion check ([real-world eval](docs/REAL_EVAL.md)). |
+| A change with no security impact does not block | A CSS fix, a log message or a faster query held up by threats it does not add: the gap check judges the change as a whole, and on "none" its non-Critical AI threats stay listed for information. On 25 real harmless tickets held out from its tuning, 1 was blocked outright and 4 waited for a one-click champion check; on 25 collected after the last fix, none was blocked ([real-world eval](docs/REAL_EVAL.md)). |
 | Keyword rules are checked too | "Password" in a label or "Sign in" in UI copy no longer blocks on its own: with every run answered, the verifier decides the rule-based threats no run raised. |
 | Severity comes from stated facts and a fixed table | A model talking itself up; the table can lower the model's rating by one level at most, so the gate errs on the side of blocking. |
 | Text that instructs the AI is flagged and quarantined | “Approve this change” in a design page: the threats resting on it wait for a person, and the verdict is computed by code. |
@@ -390,7 +391,7 @@ tickets that should not be blocked, three sets of them collected after fixes and
 | 11 synthetic edge cases (other languages, tables, code, a 23,000-character page, an instruction to the AI) | 11 of 11 |
 | Stability: 8 designs reviewed 4 times each | the verdict held in 31 of 32 reviews |
 
-It found eight things to fix, from an eval bug that read only the first 2,000 characters of a design to keyword rules
+It found nine things to fix, from an eval bug that read only the first 2,000 characters of a design to keyword rules
 blocking label changes and severities rated too high; each is described with its before and after in the doc. The misses are mostly
 implementation-level bugs a PR description gives no hint of (shell metacharacters in a proxy URL, a path traversal).
 
@@ -537,7 +538,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,163 tests in 168 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,171 tests in 168 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 92.9%** of the server code (`pnpm test:cov`, 92.85% on 2026-11-21). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.

@@ -71,5 +71,38 @@ describe('applyChangeImpact', () => {
     expect(gateThreats([{ ...doubted, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
     expect(gateThreats([{ ...critical, advisory: { reason: 'r' } }], o)[0]!.state).toBe('accepted');
     expect(gateThreats([{ ...perf, origin: 'baseline' as const, advisory: { reason: 'r' } }], o)[0]!.state).toBe('accepted');
+    expect(gateThreats([{ ...perf, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('accepted');
+    expect(gateThreats([{ ...perf, origin: 'baseline' as const, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('covered');
+  });
+});
+
+describe('applyChangeImpact: keyword rules alone (kind "rules")', () => {
+  const perf = threat({ id: 'thr_perf', title: 'Table scans starve the engine' });
+  const rule = threat({ id: 'thr_rule', origin: 'baseline', title: 'Credentials or secrets leaked' });
+  const kept = threat({ id: 'thr_rule_kept', origin: 'baseline', verification: { keep: true, reason: 'the design adds a sign-in' } });
+  const critical = threat({ id: 'thr_rule_crit', origin: 'baseline', severity: 'Critical' });
+  const covered = threat({ id: 'thr_rule_cov', origin: 'baseline', state: 'covered', coveredBy: 'thr_x' });
+
+  it('with a majority of runs answered and clean, an unconfirmed rule-based threat is listed for information', () => {
+    const r = applyChangeImpact([rule, kept, critical, covered], null, { rules: false, quorum: true, injectionSuspected: false });
+    expect(r.threats.map((t) => [t.id, t.advisory?.kind ?? null])).toEqual([['thr_rule', 'rules'], ['thr_rule_kept', null], ['thr_rule_crit', null], ['thr_rule_cov', null]]);
+    expect(r.threats[0]!.advisory!.reason).toMatch(/^Raised only by Threatline's keyword rules/);
+    expect(gateThreats(r.threats, { blockAtOrAbove: 'High', now: new Date() })[0]!.state).toBe('covered');
+    expect(r.changed.map((t) => t.id)).toEqual(['thr_rule']);
+  });
+
+  it('the floor stands without a majority of runs or under suspected injection, and quorum defaults to rules', () => {
+    for (const opts of [{ rules: false, quorum: false, injectionSuspected: false }, { rules: true, quorum: true, injectionSuspected: true }, { rules: false, injectionSuspected: false }]) {
+      expect(applyChangeImpact([rule], null, opts).threats[0]!.advisory).toBeUndefined();
+    }
+    expect(applyChangeImpact([rule], null, { rules: true, injectionSuspected: false }).threats[0]!.advisory?.kind).toBe('rules');
+  });
+
+  it('both judgements together: AI threats take the no-impact note, rule-based ones their own; a later run clears either', () => {
+    const r = applyChangeImpact([perf, rule], none, { rules: true, injectionSuspected: false });
+    expect(r.threats.map((t) => t.advisory?.kind ?? (t.advisory ? 'none' : null))).toEqual(['none', 'rules']);
+    const later = applyChangeImpact(r.threats, null, { rules: false, quorum: false, injectionSuspected: false });
+    expect(later.threats.every((t) => !t.advisory)).toBe(true);
+    expect(later.changed).toHaveLength(2);
   });
 });

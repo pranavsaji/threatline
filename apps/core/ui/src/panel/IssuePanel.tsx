@@ -20,7 +20,7 @@ import { FirstLook } from './FirstLook.js';
 import { ThreatCard } from './ThreatCard.js';
 import { Repeats } from './Repeats.js';
 import { MakeBlocking, NoSecurityImpact } from './NoSecurityImpact.js';
-import { foldRepeats } from './fold-repeats.js';
+import { foldRepeats, splitMinor } from './fold-repeats.js';
 import { pollMs, RERUN_WAIT_MS, rerunLanded, rerunWaitOf, viewOf, type RerunWait } from './states.js';
 import { useInFlight } from '../components/in-flight.js';
 import { RequirementsTab } from './RequirementsTab.js';
@@ -61,6 +61,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
   const loadingMore = useInFlight();
   const [notice, setNotice] = useState<string | null>(null);
   const [showDiscarded, setShowDiscarded] = useState(false);
+  const [showMinor, setShowMinor] = useState(false);
   const [more, setMore] = useState<{ threats: Threat[]; cursor: number | null } | null>(null);
   const [moreError, setMoreError] = useState<string | null>(null);
   /** Set after a re-run starts, until the new revision shows up (or the wait runs out). */
@@ -194,6 +195,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
   const facts = new Map(dto.facts.map((f) => [f.id, f]));
   const threats = [...dto.threats, ...(more?.threats ?? [])];
   const folded = foldRepeats(threats);
+  const listed = splitMinor(folded.top);
   const renderThreat = (t: Threat, repeats: readonly Threat[] = []): JSX.Element => (
     <ThreatCard
       key={t.id}
@@ -408,7 +410,21 @@ export function IssuePanel({ api }: { api: PanelApi }) {
                 {reopened && <p style={{ margin: 0, font: token('font.body.small'), color: token('color.text.subtle') }}>{reopenedText(reopened)}</p>}
                 {dto.history.length >= 2 && <ThreatDiff api={api} revisions={dto.history.map((h) => h.revision)} />}
                 {threats.length === 0 && <p style={{ color: token('color.text.subtle') }}>No threats yet.</p>}
-                {folded.top.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
+                {listed.main.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
+                {listed.minor.length > 0 && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    <div>
+                      <Button appearance="subtle" onClick={() => setShowMinor(!showMinor)} aria-expanded={showMinor}>
+                        {showMinor ? 'Hide' : 'Show'} {count(listed.minor.length, 'minor threat')} (Low, or listed for information)
+                      </Button>
+                    </div>
+                    {showMinor && (
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        {listed.minor.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
+                      </div>
+                    )}
+                  </div>
+                )}
                 {dto.hiddenThreats > 0 && (
                   <p style={{ color: token('color.text.subtlest'), font: token('font.body.small') }}>
                     {count(dto.hiddenThreats, 'threat')} {dto.hiddenThreats === 1 ? 'cites a source' : 'cite sources'} you cannot open and {dto.hiddenThreats === 1 ? 'is' : 'are'} not shown.

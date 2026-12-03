@@ -173,13 +173,18 @@ export async function isEngineReview(deps: Pick<CoreDeps, 'reviews'>, reviewId: 
 type Verdicts = Array<{ threatId: string; keep: boolean; reason: string }>;
 
 /**
- * Whether the verifier also decides uncovered rule-based threats (core/verify.ts `isRuleCandidate`): only when every
- * expected run answered with a valid threat model. A failed run, like suspected injection (the verifier does not run at
- * all then), leaves the rule-based floor as it is.
+ * `rules`: whether the verifier also decides uncovered rule-based threats (core/verify.ts `isRuleCandidate`), only when
+ * every expected run answered with a valid threat model. `quorum`: whether a majority did, which lists rule-based
+ * threats none of them raised for information (core/impact.ts). With fewer runs, like suspected injection (the verifier
+ * does not run at all then), the rule-based floor stands as it is.
  */
-async function runsComplete(deps: CoreDeps, review: Review): Promise<boolean> {
+async function runsComplete(deps: CoreDeps, review: Review): Promise<{ rules: boolean; quorum: boolean }> {
   const s = await deps.reviews.samples(review.id);
-  return s.ok && s.value.length >= review.samplesExpected && s.value.every((x) => !('failed' in x));
+  if (!s.ok) return { rules: false, quorum: false };
+  const valid = s.value.filter((x) => !('failed' in x)).length;
+  // `quorum` (core/impact.ts): a majority of the expected runs answered, so a keyword rule none of them raised is
+  // listed for information rather than gating.
+  return { rules: s.value.length >= review.samplesExpected && valid === s.value.length, quorum: valid * 2 > review.samplesExpected };
 }
 
 /** How long after a review settles the panel keeps waiting for the verifier (a lost job must not poll for ever). */
@@ -208,9 +213,10 @@ async function changeImpactOf(deps: CoreDeps, review: Review): Promise<ChangeImp
 /** After a re-assembly, the stored verifier verdicts are applied again so a late run cannot undo them. */
 export async function reapplyVerification(deps: CoreDeps, review: Review): Promise<Result<void>> {
   const s = await deps.reviews.stage(review.id, 'verify');
-  const saved = s.ok && s.value?.status === 'done' ? (s.value.checkpoint as { verdicts?: Verdicts; rules?: boolean } | undefined) : undefined;
+  const saved = s.ok && s.value?.status === 'done' ? (s.value.checkpoint as { verdicts?: Verdicts; rules?: boolean; quorum?: boolean } | undefined) : undefined;
   if (!saved?.verdicts?.length) return voidOk();
-  return applyAndStore(deps, review, saved.verdicts, saved.rules === true);
+  const rules = saved.rules === true;
+  return applyAndStore(deps, review, saved.verdicts, { rules, quorum: saved.quorum ?? rules });
 }
 
 /**
@@ -229,7 +235,8 @@ async function triagedThreatIds(deps: CoreDeps, review: Review): Promise<Result<
   return ok(ids);
 }
 
-async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts, rules: boolean): Promise<Result<void>> {
+async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts, runs: { rules: boolean; quorum: boolean }): Promise<Result<void>> {
+  const { rules, quorum } = runs;
   // Read after the model call: a champion may have triaged threats while the verifier ran (the review is already
   // ready, so the panel allows it). Their decisions stand; only the untouched threats take the verifier's verdicts.
   const [threats, facts, triaged] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.facts(review.id), triagedThreatIds(deps, review)]);
@@ -245,7 +252,8 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   // The gap check's judgement of the change (core/impact.ts): on a change with no security impact, the threats stay
   // listed as advisory and gate nothing, except a Critical the verifier kept. Champion decisions are never touched.
   const impact = await changeImpactOf(deps, review);
-  const relaxed = applyChangeImpact(verified.threats, impact, { rules, injectionSuspected: false, triaged: triaged.value });
+  // Keyword-rule threats no answering run raised are listed for information the same way (kind `rules`).
+  const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value });
   const changedIds = new Set([...verified.changed, ...relaxed.changed].map((t) => t.id));
   const applied = { changed: relaxed.threats.filter((t) => changedIds.has(t.id)) };
   for (const t of applied.changed) {
@@ -314,7 +322,8 @@ async function verify(deps: CoreDeps, review: Review, stageDeps: Parameters<type
   if (!gaps.ok) return gaps;
   if (gaps.value?.status !== 'done' && gaps.value?.status !== 'failed') return gapCheck(deps, review, stageDeps, usage, before, cap);
   const nonce = globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-  const rules = await runsComplete(deps, review);
+  const runs = await runsComplete(deps, review);
+  const { rules } = runs;
   const v = await engineVerify(stageDeps, threats.value, usage, nonce, { rules });
   await record(deps, review, before, usage);
   if (!v.ok) {
@@ -326,9 +335,9 @@ async function verify(deps: CoreDeps, review: Review, stageDeps: Parameters<type
     await commentOnSettle(deps, review.id);
     return voidOk();
   }
-  const stored = await applyAndStore(deps, review, v.value, rules);
+  const stored = await applyAndStore(deps, review, v.value, runs);
   if (!stored.ok) return stored;
-  await deps.reviews.saveStage(review.id, 'verify', 'done', { verdicts: v.value, rules });
+  await deps.reviews.saveStage(review.id, 'verify', 'done', { verdicts: v.value, ...runs });
   await trace(deps, review.id, 'verify', 'done');
   log('engine.verified', { reviewId: review.id, checked: v.value.length, rejected: v.value.filter((x) => !x.keep).length });
   const r = await refreshVerdict(deps, review.issueId);

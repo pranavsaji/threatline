@@ -170,6 +170,22 @@ function source(dir: string, id: string, mode: RealOptions['mode'], live: (() =>
   };
 }
 
+/**
+ * Maps the judge's ids (the list it was shown) to the ids of the list shown now, when the new list is the judged one
+ * with zero or more threats removed and the order kept. Null when anything was added, changed or reordered: that needs
+ * the judge again.
+ */
+export function judgedIds(judged: ReadonlyArray<{ id: string; stride: string; title: string }>, now: readonly MatchItem[]): Map<string, string> | null {
+  const map = new Map<string, string>();
+  let j = 0;
+  for (const r of now) {
+    while (j < judged.length && !(judged[j]!.stride === r.stride && judged[j]!.title === r.title)) j++;
+    if (j === judged.length) return null;
+    map.set(judged[j++]!.id, r.id);
+  }
+  return map;
+}
+
 /** Runs one real-world case through the Engine exactly as the golden set does, then grades it. */
 export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: true; value: RealCaseResult } | { ok: false; error: string }> {
   const base = join(o.dir ?? 'evals/results/real', o.set + (o.repeat ? `-repeat-${o.repeat}` : ''));
@@ -196,11 +212,17 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
   if (expected.length) {
     const matchDir = join(base, 'matched');
     const saved = o.mode === 'live' ? null : loadRecording(matchDir, c.id);
-    const sameList = saved?.items && saved.items.length === reported.length && saved.items.every((x, n) => x.stride === reported[n]!.stride && x.title === reported[n]!.title);
-    if (saved && sameList && saved.replies.length) {
-      const p = parseMatch(saved.replies[saved.replies.length - 1]!.text, expected.map((e) => e.id), reported.map((r) => r.id));
+    // The judge's ids for the threats shown now: the same list, or (`remap`) a list that only lost threats since it was
+    // judged (a later stage folded some away). A match to a threat no longer shown then counts as a miss, so a
+    // narrower list is graded conservatively without another judge call.
+    const remap = saved?.items ? judgedIds(saved.items, reported) : null;
+    if (saved && remap && saved.replies.length) {
+      const p = parseMatch(saved.replies[saved.replies.length - 1]!.text, expected.map((e) => e.id), saved.items!.map((x) => x.id));
       if (!p.ok) return { ok: false, error: `match recording: ${p.error.message}` };
-      verdicts = p.value;
+      verdicts = p.value.map((v) => {
+        const now = v.reported ? (remap.get(v.reported) ?? null) : null;
+        return v.reported && !now ? { ...v, reported: null, reason: `matched a threat no longer shown: ${v.reason}` } : { ...v, reported: now };
+      });
     } else {
       if (o.mode === 'recorded' || !o.judge) return { ok: false, error: saved ? 'stale match recording (re-grade with resume)' : 'no match recording' };
       const j = recordingLlm(o.judge());

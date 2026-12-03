@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { foldRepeats } from '../src/panel/fold-repeats.js';
+import { foldRepeats, splitMinor } from '../src/panel/fold-repeats.js';
 import type { Threat } from '../src/types.js';
 
 const t = (id: string, over: Partial<Threat> = {}): Threat => ({ id, state: 'accepted', title: id, severity: 'High', ...over }) as Threat;
@@ -27,5 +27,18 @@ describe('foldRepeats', () => {
     const all = [t('a'), rep('b', 'a'), rep('c', 'a'), t('d'), rep('e', 'd'), rep('f', 'missing')];
     const r = foldRepeats(all);
     expect(r.top.length + [...r.repeatsOf.values()].flat().length).toBe(all.length);
+  });
+});
+
+describe('splitMinor', () => {
+  it('folds Low and advisory threats away from the ones that need attention, keeping order', () => {
+    const r = splitMinor([t('a'), t('low', { severity: 'Low' }), t('info', { severity: 'Medium', advisory: { reason: 'r' } }), t('rule', { advisory: { reason: 'r', kind: 'rules' } }), t('b', { severity: 'Medium' })]);
+    expect(r.main.map((x) => x.id)).toEqual(['a', 'b']);
+    expect(r.minor.map((x) => x.id)).toEqual(['low', 'info', 'rule']);
+  });
+  it('never folds a threat waiting for a champion, and folds nothing when no threat needs attention', () => {
+    expect(splitMinor([t('a'), t('w', { severity: 'Low', state: 'needs_human' })]).minor).toEqual([]);
+    const only = [t('low', { severity: 'Low' }), t('info', { advisory: { reason: 'r' } })];
+    expect(splitMinor(only)).toEqual({ main: only, minor: [] });
   });
 });

@@ -53,10 +53,11 @@ export const ThreatSchema = z
      */
     calibration: z.object({ from: SeveritySchema, likelihood: score, impact: score, reason: z.string().max(300) }).strict().optional(),
     /**
-     * Listed for information, not gating (core/impact.ts): Threatline Engine's gap check found that the change adds or
-     * alters nothing an attacker could use. A champion can make it blocking again (triage accept).
+     * Listed for information, not gating (core/impact.ts). No `kind`: Threatline Engine's gap check found that the change
+     * adds or alters nothing an attacker could use. `rules`: only Threatline's keyword rules raised it, and the AI runs
+     * that answered (a majority, none flagged for injection) did not. A champion can make it blocking again (triage accept).
      */
-    advisory: z.object({ reason: z.string().max(400) }).strict().optional(),
+    advisory: z.object({ reason: z.string().max(400), kind: z.literal('rules').optional() }).strict().optional(),
     /**
      * A team suppression rule of the project matched this threat. `hidden`: below the blocking threshold, so its state is
      * `suppressed` (`restoreTo` is the state it had). `blocking`: at or above the threshold, so the rule could not hide

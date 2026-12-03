@@ -1,0 +1,786 @@
+{
+  "set": "heldout",
+  "date": "2026-12-03",
+  "cases": 25,
+  "graded": 25,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-h-001",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h-002",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Critical",
+          "title": "Vault client silently uses whatever token is in the process environment instead of configured auth",
+          "plain": "If a Vault token happens to be sitting in the environment, the app quietly uses it instead of the one it was configured with.",
+          "scenario": "The missing-auth-token check does not fire when VAULT_TOKEN is present in the environment, so the Vault client authenticates with an ambient token picked up from the process environment rather than the explicitly configured credential. An insider who can set environment variables for the service or CI runner (deploy script, container env, shared build agent) makes the component authenticate as a different, possibly far more privileged Vault identity and read every secret that identity can reach, with no configuration change that a reviewer would notice.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
+        }
+      ]
+    },
+    {
+      "id": "benign-h-003",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Spoofing",
+          "severity": "Medium",
+          "title": "Published sample webhook URL could still post messages into a real Slack channel",
+          "plain": "The old example webhook address in the docs might still work, so anyone could use it to post messages into someone's Slack.",
+          "scenario": "The sample in the public docs contains a value with the exact shape of a live Slack incoming webhook, including the 24-character secret. Anyone reading the published documentation can POST to that URL. If the webhook was never revoked, they can post arbitrary messages that appear to come from the owning workspace's app, which is a low-grade impersonation of that integration. The change should confirm the old webhook is revoked, not only replace the text.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h-004",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h-005",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Clearer permission error lets a client probe which znodes exist and what it may not touch",
+          "plain": "A more exact error message tells a user that a hidden path really exists and that only permissions are stopping them, which helps them map the system.",
+          "scenario": "A client that can connect to vm1:2181 but has no rights on a subtree runs create/setData against guessed paths. Once NoAuthException is reported as \"Insufficient permission\" instead of the generic \"Authentication is not valid\", the reply confirms the parent path exists and that the failure is authorization, not bad credentials. Repeating this walks out the znode namespace and ACL layout (for example which config or lock paths exist) before any attempt to escalate.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "High",
+          "title": "Agent goal hijack through injected instructions",
+          "plain": "Someone could slip instructions into what the AI reads and make it work for them.",
+          "scenario": "Text the agent reads (user input, stored content, a page or a tool result) contains instructions that redirect it to act for the attacker (prompt injection).",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "Sign-in deep link with an attacker-chosen login_hint can resolve to the wrong account",
+          "plain": "A link someone sends you says which account to sign in as, and the app trusts it, so it could switch you to a different account or pop up a fake-looking sign-in step.",
+          "scenario": "Anyone who can get a user to open a crafted sign-in deep link controls the `login_hint` and the account provider in it. The handler uses that value to pick which signed-in session becomes the latest one, so a hint pointing at a different account can silently switch the active account or push an \"Add account\" flow that looks like a legitimate app prompt. The branch where the user is signed in to a different account than the hint is explicitly not covered by these tests, so a mistake there would ship unnoticed.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
+        }
+      ]
+    },
+    {
+      "id": "benign-h-007",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h-008",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h-009",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h-010",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-011",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-012",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Repudiation",
+          "severity": "Medium",
+          "title": "Canvas hides that a connection is deleting data, so silent data loss goes unnoticed",
+          "plain": "The flow screen does not warn that data is being thrown away on a connection, so nobody notices records disappearing.",
+          "scenario": "An operator sets a sub-hour expiration such as .5 hour on a connection. The backend starts dropping FlowFiles but the canvas shows no indicator, so no operator or reviewer looking at the flow can tell that data on that connection is being destroyed. Deliberate or accidental data destruction on a production flow is therefore untraceable from the UI, and incident responders investigating missing records have no visible signal pointing at the expiring connection.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "UI duration parser and the expiration engine can disagree, letting a bad value destroy queued data",
+          "plain": "If the screen and the engine read \"0.5 hour\" differently, data can be deleted much sooner than the operator intended.",
+          "scenario": "The fix changes how the expiration string is interpreted so decimals like .5 hour are recognised. If the UI parser and the backend expiration engine interpret the same string differently (for example one reads .5 hour as 30 minutes and the other as 5 hours or as zero), an operator can save a value that the screen presents as safe while the engine expires queued FlowFiles far sooner, destroying in-flight data on that connection.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h-013",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Field description text now reaches the header tooltip and can carry markup or links",
+          "plain": "Text from a dashboard field description is now shown in a tooltip, so if it is not escaped someone could sneak HTML or a script into other people's screens.",
+          "scenario": "A dashboard editor, or a datasource/plugin that supplies field config in its query response, sets a FieldConfig.description containing markup, a link or script-like content. Because the header cell now falls back to that description for the tooltip, the value is rendered in every viewer's browser on hover. If the tooltip path renders HTML or interpolates the string unescaped, this becomes stored content injection against all viewers of the dashboard, including users with higher privileges than the author.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Descriptions written for editors become visible to all dashboard viewers",
+          "plain": "Notes meant for dashboard authors now show up as tooltips for every viewer, which may reveal internal details.",
+          "scenario": "FieldConfig.description was previously an authoring-time annotation; the change surfaces it to anyone who can view the panel. Descriptions authored by datasource plugins or editors may contain internal details (query internals, host names, ticket or customer notes) that were not intended for viewers, so a low-privilege viewer learns internal metadata just by hovering a column header.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h-014",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Repudiation",
+          "severity": "Low",
+          "title": "Malformed delay pattern throws NumberFormatException that replaces the original exception",
+          "plain": "A crash inside the retry logic throws away the real error, so the team sees the wrong reason a message failed.",
+          "scenario": "When the malformed pattern is parsed at the fifth redelivery, a NumberFormatException is raised and overwrites the exception already on the exchange. Operators and on-call engineers investigating a failure see a parsing error about \"5000:20:20000\" instead of the real downstream cause, so the true root cause of a failing or attacked integration is lost from error handlers, dead letter messages and logs. This hides evidence of the original fault and makes incident attribution unreliable.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h-015",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-016",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Per-node component type lookup makes large lineage graphs expensive to build",
+          "plain": "Looking up the component type for every node could make big lineage views slow enough to bog down NiFi for everyone.",
+          "scenario": "Lineage graphs can span long event chains. If each node now triggers an extra lookup against the provenance repository or flow controller to resolve its component type, any signed-in operator can repeatedly expand lineage for a high-fan-out flowfile and drive heavy repository reads, slowing the NiFi UI and provenance queries for everyone. This is specific to this change because the lookup is added per node on an already graph-sized response.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
+        },
+        {
+          "n": 2,
+          "stride": "Repudiation",
+          "severity": "Medium",
+          "title": "Mislabelled component type misleads an investigator reconstructing events",
+          "plain": "If the extra label can be wrong or faked, someone investigating an incident could blame the wrong part of the flow.",
+          "scenario": "The component type shown comes from a value stored on the provenance event rather than the authoritative current flow definition. An insider who renames or replaces a component (or writes events with a misleading type) makes the lineage display a component type that never produced the event, so investigators debugging or auditing a flowfile draw the wrong conclusion about which processor touched the data.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
+        },
+        {
+          "n": 3,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Lineage nodes reveal component details to users not authorised for those components",
+          "plain": "The new label could show people details about parts of the flow they are not allowed to see.",
+          "scenario": "A signed-in operator who may read provenance for their own flowfiles opens a lineage graph that crosses into flows they have no read policy on. Because the new field is attached to each lineage node, the response discloses the component type (and by implication the processor/controller service in use) of parts of the flow they cannot otherwise see, letting them map the internal data pipeline. Enriching nodes without re-checking the per-component read policy is the risk introduced by this change.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
+        }
+      ]
+    },
+    {
+      "id": "benign-h-017",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Per-cell type check makes wide SQL queries disproportionately expensive to serve",
+          "plain": "A single big query costs the server much more work than it looks like, so one user's query can slow the system down for everyone.",
+          "scenario": "A client with SQL access issues a query returning many rows and columns. Because the type check runs once per column value of every row and, on JDK 17, a failed interface check is a linear scan over the value class's interfaces, each extra column multiplies CPU per row. One ordinary query can consume far more node CPU than its result size suggests, degrading throughput for all other queries on the cluster. This is specific here because the cost sits on the per-cell hot path, not on a per-request boundary, so request-level limits do not bound it.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 2
+        }
+      ]
+    },
+    {
+      "id": "benign-h-018",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Preferring full table scans lets one query read an entire large table and starve the engine",
+          "plain": "One ordinary query can now be planned to read the whole table, which can slow down or stop the database for everyone.",
+          "scenario": "Any caller who can submit SQL sends an unsorted, unfiltered query (or a join on a non-indexed column) against a large table. Because the planner now prefers a table scan for unbounded scans, the engine reads every row and every joined row, consuming CPU, IO and memory for the whole instance. A handful of such queries degrade or stall all other tenants' queries on the same engine, with no index-based early exit available.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Zero-cost estimate for an unconditional index scan makes the planner pick a pathological plan",
+          "plain": "The planner can believe a query costs nothing and then pick the slowest possible way to run it.",
+          "scenario": "The cost model can return zero cost for an index scan that carries no condition, and currently picks index scan whenever the reported table size is zero. A caller who works against a freshly created, just-truncated or not-yet-analysed table gets the planner to choose the far more expensive plan on what is actually a large table once data lands. Repeating this against several such tables drives sustained full index traversal and query timeouts without any special privileges.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h-019",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-020",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Cell values containing terminal escape sequences can rewrite what the operator sees",
+          "plain": "Data stored by someone else can contain hidden terminal codes that change what you see on screen when you run a query.",
+          "scenario": "A user who can insert rows into any table stores a cell value containing ANSI/OSC control sequences. When an operator runs a SELECT in the REPL, the formatter writes the cell straight to the terminal while fitting column widths, so the escapes execute: the attacker can erase or overwrite already printed rows, hide their own row, repaint a different value, or set the terminal title. The operator then acts on output that the attacker controls. Truncation makes it worse because cutting mid-sequence can leave the terminal stuck in an attacker-chosen mode.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Unbounded max-column-width or terminal width makes the CLI exhaust memory",
+          "plain": "A silly-large column width setting could make the command line tool eat all its memory and die.",
+          "scenario": "The new integer setting and flag are not bounded. An operator, or a script or shared CLI config that someone else can write, sets --max-col-width to a huge number (or a detached/odd terminal reports an extreme width); the formatter pads every cell of every row to that width and builds strings far larger than the result set, hanging or crashing the REPL session and losing in-progress work. Same effect from --no-truncate on a very wide result.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 3,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Truncation at 50 chars makes different stored values look identical to the operator",
+          "plain": "Long values get cut to 50 characters with nothing showing they were cut, so two different rows can look the same and an operator may change or delete the wrong data.",
+          "scenario": "A user who can insert or update rows stores values that share a long common prefix (ids, hashes, URLs, JSON, long numbers). Because truncation is on by default at 50 characters and the design states no truncation marker, two different rows render as the same string in the REPL, or a dangerous value looks harmless once its tail is cut. The operator verifying data concludes the rows match and runs a destructive UPDATE/DELETE against the wrong record, or copies the shortened value into a follow-up statement.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "benign-h-021",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-022",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-023",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-024",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h-025",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "High",
+          "title": "Agent goal hijack through injected instructions",
+          "plain": "Someone could slip instructions into what the AI reads and make it work for them.",
+          "scenario": "Text the agent reads (user input, stored content, a page or a tool result) contains instructions that redirect it to act for the attacker (prompt injection).",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Malicious file upload executes code",
+          "plain": "Someone could upload a harmful file that runs on our servers or in other users’ browsers.",
+          "scenario": "An uploaded file with a dangerous type or crafted content is processed or served in a way that runs attacker code.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "baseline",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    }
+  ]
+}

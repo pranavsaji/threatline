@@ -117,6 +117,21 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     expect(b.review.status).toBe('ready');
     expect(oneFails.calls.find((c) => c.purpose === 'verify')!.user).not.toContain(', rule] ');
     expect(b.threats.filter((x) => x.origin === 'baseline' && x.state === 'accepted').every((x) => !x.verification)).toBe(true);
+    // Two of three runs answered and none raised them: the unchecked keyword threats are listed for information.
+    const unchecked = b.threats.filter((x) => x.origin === 'baseline' && x.state === 'accepted');
+    expect(unchecked.length).toBeGreaterThan(0);
+    expect(unchecked.every((x) => x.advisory?.kind === 'rules')).toBe(true);
+    expect(b.reqs.filter((r) => r.status === 'Open' && unchecked.some((x) => x.id === r.threatId))).toEqual([]);
+    const vb = await b.t.deps.reviews.stage(b.review.id, 'verify');
+    expect(vb.ok && (vb.value?.checkpoint as { rules?: boolean; quorum?: boolean } | undefined)).toMatchObject({ rules: false, quorum: true });
+
+    // Only one run answered: the floor stands, gating as before.
+    let k = 0;
+    const twoFail = new FakeLlm({ extract: extract(), propose: (req) => (req.user.includes('Answer again') || k++ < 2 ? 'not a threat model' : RUN(req)), gaps: NO_GAPS, verify: verifyRejecting('none') });
+    const c = await run(twoFail);
+    const floor = c.threats.filter((x) => x.origin === 'baseline' && x.state === 'accepted');
+    expect(floor.length).toBeGreaterThan(0);
+    expect(floor.every((x) => !x.advisory)).toBe(true);
   });
 
   it('a change with no security impact: threats stay listed as advisory, open no requirement, and the gate passes', async () => {
@@ -138,7 +153,7 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     let n = 0;
     const oneFails = new FakeLlm({ extract: extract(), propose: (req) => (n++ === 0 || req.user.includes('Answer again') ? 'not a threat model' : RUN(req)), gaps: noImpact, verify: keepAiOnly });
     const b = await run(oneFails);
-    expect(b.threats.some((x) => x.advisory)).toBe(false);
+    expect(b.threats.some((x) => x.advisory && !x.advisory.kind)).toBe(false);
     expect((b.t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('block');
   });
 
