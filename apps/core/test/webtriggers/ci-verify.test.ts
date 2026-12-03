@@ -14,7 +14,7 @@ const RUN = 'https://github.com/acme/payments/actions/runs/42';
 
 async function setup(o: { projects?: string[]; allOpen?: boolean } = {}) {
   const r = await reviewed();
-  const created = await createCiToken(r.t.deps, ADMIN, { projects: o.projects ?? [] });
+  const created = await createCiToken(r.t.deps, ADMIN, { projects: o.projects ?? ['PAY'] });
   if (!created.ok) throw new Error('token');
   const post = (body: unknown, headers: Record<string, string[]> = { authorization: [`Bearer ${created.value.token}`] }, method = 'POST') =>
     ciVerify(r.t.deps, { method, headers: { 'content-type': ['application/json'], ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
@@ -214,7 +214,7 @@ describe('CI web trigger: security', () => {
     expect(res.statusCode).toBe(403);
     expect(json(res).message).toMatch(/limited/);
 
-    const u = await setup();
+    const u = await setup({ projects: ['PAY', 'OPS'] });
     expect((await u.report([], { issueKey: 'PAY-404' })).statusCode).toBe(404);
     u.t.jira.issue = async () => ok(jiraIssue({ id: ISSUE, key: 'OPS-7', project: { id: '1', key: 'OPS' } }));
     const off = await u.report([{ name: u.req.id, status: 'passed' }], { issueKey: 'OPS-7' });

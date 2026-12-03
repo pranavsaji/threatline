@@ -107,7 +107,7 @@ export function CiVerification({ api }: { api: CiApi }) {
               {dto.tokens.map((t) => (
                 <li key={t.id}>
                   <span style={{ font: token('font.body.small') }}>
-                    Token {t.id} · created {t.createdAt.slice(0, 10)} · {t.projects.length ? `projects ${t.projects.join(', ')}` : 'every Threatline project'}
+                    Token {t.id} · created {t.createdAt.slice(0, 10)} · {t.projects.length ? `projects ${t.projects.join(', ')}` : 'every Threatline project (created before tokens named projects: rotate it)'}
                   </span>{' '}
                   {revoking === t.id ? (
                     <>
@@ -147,8 +147,8 @@ export function CiVerification({ api }: { api: CiApi }) {
       )}
       <form aria-label="Create CI token" onSubmit={create} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'end' }}>
         <label style={label}>
-          Limit to projects (optional, comma-separated)
-          <input value={projects} onChange={(e) => setProjects(e.target.value)} placeholder="PAY, SEC" style={field} />
+          Projects it may report for (comma-separated)
+          <input value={projects} onChange={(e) => setProjects(e.target.value)} placeholder="PAY, SEC" required style={field} />
         </label>
         <Button type="submit" isDisabled={busy}>
           Create token

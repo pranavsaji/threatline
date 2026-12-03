@@ -1,0 +1,45 @@
+# Who can clear the gate: separation of duties
+
+A security requirement at or above the site's blocking level (High by default) blocks Done and merge until it is
+Verified, Not applicable, or covered by an approved risk acceptance. Not applicable and risk acceptances were always a
+security champion's decision. Verified used to need only edit permission on the work item, so the developer the gate
+holds, or their coding agent through MCP, could mark every requirement Verified with any pull request link and clear
+it. The ledger recorded it, but nothing stopped it.
+
+Now a Verified requirement that would block counts only when someone independent stands behind it:
+
+| Who verified it | What it takes to count towards Done and merge |
+| --- | --- |
+| A security champion, in the panel | Nothing more: their verification is their confirmation |
+| Anyone else who can edit the work item (the developer, a tech lead) | A champion's **Confirm verified** in the panel, or a fix check that shows the change fixes it |
+| A coding agent (Rovo or MCP `verify-requirement`), whoever it acts for | The same: an agent's verification never counts as a champion's |
+| CI, with the pull request's change (`diff`) | The fix check: "fixed", with a quote code finds in the added lines, counts ([FIX_CHECK.md](FIX_CHECK.md)) |
+| CI, with passing tests only (no `diff`) | A champion's confirmation. CI's reply says so and asks for the diff (`fixCheck: "not_sent"`) |
+
+Until then the requirement stays Verified (its evidence is kept and shown) and the gate says what is missing:
+`verification_unconfirmed`, "1 verified requirement at High or above needs a security champion to confirm it, or CI to
+send the pull request's change so the fix check can show it is fixed." The panel marks it **Waits for a champion**, and
+a champion sees **Confirm verified** beside it.
+
+The rules (code, not a model):
+
+- **A confirmation is ledgered before it is saved** (`requirement.verification_confirmed`, with who verified it and the
+  evidence), and saved only if the requirement is still Verified.
+- **Any later status change clears it.** Reopened and verified again, a requirement needs a new confirmation; a
+  champion's earlier word does not carry over to new evidence.
+- **Only requirements that would block are held.** Below the blocking level nothing changes.
+- **Not applicable and accepted risks are unchanged**: they were always a champion's call.
+- **A fix check can only hold or stand behind, never verify.** An open requirement still needs its tests or a person.
+- **Finished work is not reopened.** A verification made before the rule existed (before 2026-12-03, or with no
+  recorded time) was accepted under the rule of its day and keeps counting. Anything verified since needs a champion or
+  a fix check.
+
+A site with no security champions, or that chooses to trust its editors, can turn this off in the site policy
+(`independentVerification: false`). Then anyone who can edit a work item can clear its gate by marking requirements
+Verified, as before; every change is still ledgered.
+
+## CI tokens name their projects
+
+A CI token verifies requirements, so it follows least privilege: a new token must name the projects it may report for
+(`PAY, SEC`). Tokens created before this rule, with no projects, keep working for every Threatline project; the admin
+page marks them "created before tokens named projects: rotate it".

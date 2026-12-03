@@ -113,6 +113,20 @@ export const FIXTURES: Record<string, PanelDto> = {
       threat(16, { stride: 'Repudiation', title: 'No record of which address an account email was changed from', component: 'account settings', severity: 'Medium', likelihood: 3, impact: 3, votes: 1, samples: 1, foundBy: 'coverage', plainLanguage: 'After an account email change, nobody can tell what the old address was or who changed it.', citations: [{ factId: 'fact_body', quote: 'After sign-in the customer can change the email address and phone number on the account.' }], advisory: { kind: 'coverage', reason: 'From the full threat model of the design: listed for completeness, it does not block Done or merge.' } }),
     ],
   },
+  // Separation of duties (docs/VERIFICATION.md): a developer marked a High requirement Verified with a PR link; it waits
+  // for a security champion's confirmation (the viewer is one, so the Confirm verified button shows).
+  verificationHeld: (() => {
+    const req = { ...base.requirements[0]!, status: 'Verified' as const, verifiedBy: 'acc-dev', evidence: { kind: 'pr' as const, ref: 'https://bitbucket.org/acme/payments/pull-requests/42', attester: 'acc-dev' } };
+    return {
+      ...base,
+      roles: ['viewer', 'developer', 'champion'],
+      requirements: [req, ...base.requirements.slice(1)],
+      verdict: {
+        ...base.verdict!,
+        reasons: [{ code: 'verification_unconfirmed' as const, message: "1 verified requirement at High or above needs a security champion to confirm it, or CI to send the pull request's change so the fix check can show it is fixed.", requirementIds: [req.id] }, ...base.verdict!.reasons],
+      },
+    };
+  })(),
   // The verifier lowered a threat's severity by one level (core/verify.ts `calibrate`): it says so, and why.
   calibrated: {
     ...base,

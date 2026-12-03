@@ -10,6 +10,7 @@ export const CI_STATIC_OUTPUTS = [
   { key: 'recorded-warn', statusCode: 200, body: '{"result":"recorded","verdict":"warn","message":"Threatline recorded this CI run. The work item is in warn-only mode: Done warns but is not blocked."}' },
   { key: 'recorded-block', statusCode: 200, body: '{"result":"recorded","verdict":"block","message":"Threatline recorded this CI run. Security requirements still block Done: see the work item\'s Threatline panel for which ones."}' },
   { key: 'recorded-checking', statusCode: 200, body: '{"result":"recorded","verdict":"block","fixCheck":"checking","message":"Threatline recorded this CI run and is checking whether the change fixes the security requirements (usually within two minutes). Done and merge wait for the check: see the work item\'s Threatline panel."}' },
+  { key: 'recorded-no-diff', statusCode: 200, body: '{"result":"recorded","verdict":"block","fixCheck":"not_sent","message":"Threatline recorded this CI run. The requirements its tests verified still wait for a security champion: send the pull request\'s change in the report (field diff) so the fix check can show they are fixed (see docs/CI_VERIFICATION.md)."}' },
   { key: 'bad-request', statusCode: 400, body: '{"error":"validation","message":"The report is not valid: send issueKey, repo, a 40-character commitSha, an https runUrl and results, and optionally a diff of at most 200,000 characters and an https prUrl (see docs/CI_VERIFICATION.md)."}' },
   { key: 'unauthorized', statusCode: 401, body: '{"error":"unauthorized","message":"Send Authorization: Bearer <CI token> (Threatline admin, CI verification)."}' },
   { key: 'forbidden', statusCode: 403, body: '{"error":"forbidden","message":"This CI token cannot report for that project, or Threatline is not on for it."}' },
@@ -36,7 +37,7 @@ export function toStaticOutput(res: WebTriggerResponseLike): { outputKey: CiStat
     }
     if (verdict === 'pass') return { outputKey: 'recorded-pass' };
     if (verdict === 'warn') return { outputKey: 'recorded-warn' };
-    if (verdict === 'block') return { outputKey: fixCheck === 'checking' ? 'recorded-checking' : 'recorded-block' };
+    if (verdict === 'block') return { outputKey: fixCheck === 'checking' ? 'recorded-checking' : fixCheck === 'not_sent' ? 'recorded-no-diff' : 'recorded-block' };
     return { outputKey: 'unavailable' };
   }
   return { outputKey: BY_STATUS[res.statusCode] ?? 'unavailable' };

@@ -69,6 +69,10 @@ modules:
             statusCode: 200
             contentType: application/json
             body: "{\"result\":\"recorded\",\"verdict\":\"block\",\"fixCheck\":\"checking\",\"message\":\"Threatline recorded this CI run and is checking whether the change fixes the security requirements (usually within two minutes). Done and merge wait for the check: see the work item's Threatline panel.\"}"
+          - key: recorded-no-diff
+            statusCode: 200
+            contentType: application/json
+            body: "{\"result\":\"recorded\",\"verdict\":\"block\",\"fixCheck\":\"not_sent\",\"message\":\"Threatline recorded this CI run. The requirements its tests verified still wait for a security champion: send the pull request's change in the report (field diff) so the fix check can show they are fixed (see docs/CI_VERIFICATION.md).\"}"
           - key: bad-request
             statusCode: 400
             contentType: application/json
@@ -290,7 +294,7 @@ modules:
       name: Verify requirement with a pull request
       function: verifyRequirementFn
       actionVerb: UPDATE
-      description: Marks one Threatline security requirement Verified with the pull request that fixes it as evidence. Needs edit permission on the work item; attributed to the caller and recorded in Threatline's ledger.
+      description: Marks a Threatline requirement Verified with its fixing pull request as evidence. Needs edit permission; recorded in Threatline's ledger. Counts towards Done once a security champion confirms it or the fix check shows the fix.
       inputs:
         requirementId:
           title: Requirement id

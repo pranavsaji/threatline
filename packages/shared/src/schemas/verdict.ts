@@ -12,6 +12,7 @@ export const BlockReasonCodeSchema = z.enum([
   'injection_unconfirmed',
   'fix_check_pending',
   'fix_unconfirmed',
+  'verification_unconfirmed',
 ]);
 export type BlockReasonCode = z.infer<typeof BlockReasonCodeSchema>;
 

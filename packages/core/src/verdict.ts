@@ -10,7 +10,7 @@ import {
   type Threat,
   type Verdict,
 } from '@threatline/shared';
-import { fixHoldAll } from './fix-check.js';
+import { fixHoldAll, fixShows } from './fix-check.js';
 import { warnOnlyUntil } from './policy.js';
 import { gateThreats } from './suppressions.js';
 
@@ -46,6 +46,17 @@ export interface VerdictInput {
 
 const IN_PROGRESS = new Set(['awaiting_agent', 'queued', 'gathering', 'modeling']);
 const RESOLVED: ReadonlySet<Requirement['status']> = new Set(['Verified', 'NotApplicable']);
+
+/** Separation of duties (docs/VERIFICATION.md) is on unless the site turned it off. */
+export const independentVerification = (p: Pick<SitePolicy, 'independentVerification'>): boolean => p.independentVerification !== false;
+
+/**
+ * Verifications made before separation of duties existed were accepted under the rule of their day: they keep counting,
+ * so a release does not reopen finished work. A verification without a time predates `verifiedAt` itself. Anything
+ * verified since needs a champion or a fix check; the hours between this cutoff and the release only hold, never pass.
+ */
+export const INDEPENDENT_VERIFICATION_SINCE = '2026-12-03T00:00:00.000Z';
+const grandfathered = (req: Requirement): boolean => !req.verifiedAt || req.verifiedAt < INDEPENDENT_VERIFICATION_SINCE;
 
 const isActive = (a: Acceptance, now: Date) => a.state === 'active' && now.getTime() < new Date(a.expiresAt).getTime();
 /**
@@ -130,6 +141,7 @@ export function computeVerdict(i: VerdictInput): Verdict {
     const outgrown: Array<{ name: string; accepted: Severity; now: Severity }> = [];
     const fixPending: Array<{ id: string; severity: Severity }> = [];
     const fixHeld: Array<{ id: string; severity: Severity }> = [];
+    const unconfirmed: Array<{ id: string; severity: Severity }> = [];
     for (const t of mustResolve) {
       const req = i.requirements.find((q) => q.threatId === t.id);
       if (!req) {
@@ -141,6 +153,9 @@ export function computeVerdict(i: VerdictInput): Verdict {
         const hold = fixHoldAll(i.fixChecks, req, i.now);
         if (hold?.kind === 'pending') fixPending.push({ id: req.id, severity: req.severity });
         else if (hold) fixHeld.push({ id: req.id, severity: req.severity });
+        // Separation of duties: the person who can be gated (or their agent) can mark a requirement Verified, but it
+        // only counts once a champion stands behind it or a fix check shows the change fixes it.
+        else if (req.status === 'Verified' && independentVerification(i.policy) && !req.confirmedBy && !grandfathered(req) && !fixShows(i.fixChecks, req, i.now)) unconfirmed.push({ id: req.id, severity: req.severity });
         continue;
       }
       const active = i.acceptances.filter((a) => a.requirementId === req.id && isActive(a, i.now));
@@ -177,6 +192,14 @@ export function computeVerdict(i: VerdictInput): Verdict {
         requirementIds: fixHeld.map((o) => o.id),
       });
       for (const o of fixHeld) bump(o.severity);
+    }
+    if (unconfirmed.length > 0) {
+      reasons.push({
+        code: 'verification_unconfirmed',
+        message: `${count(unconfirmed.length, 'verified requirement')} at ${i.policy.blockAtOrAbove} or above ${unconfirmed.length === 1 ? 'needs' : 'need'} a security champion to confirm ${unconfirmed.length === 1 ? 'it' : 'them'}, or CI to send the pull request's change so the fix check can show ${unconfirmed.length === 1 ? 'it is' : 'they are'} fixed.`,
+        requirementIds: unconfirmed.map((o) => o.id),
+      });
+      for (const o of unconfirmed) bump(o.severity);
     }
   }
 

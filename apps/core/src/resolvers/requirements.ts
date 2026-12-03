@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { RequirementStatusSchema, type Requirement } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
-import { createRequirementSubtasks, setRequirementStatus, threatVisible, type SkipReason } from '../services/requirements-service.js';
+import { confirmVerification, createRequirementSubtasks, setRequirementStatus, threatVisible, type SkipReason } from '../services/requirements-service.js';
 import { apiError, type ApiError } from './errors.js';
 import { authorise, type Viewer } from './panel.js';
 import { confirmFix } from '../services/fix-check-service.js';
@@ -42,6 +42,19 @@ export async function requirementsSetStatus(deps: CoreDeps, v: Viewer, payload: 
 }
 
 const ConfirmFixSchema = z.object({ requirementId: z.string().min(1).max(100) });
+
+/**
+ * `requirements.confirm` (docs/VERIFICATION.md): a security champion confirms a requirement someone else marked
+ * Verified, so it counts towards Done and merge. Champions only (checked in the service); ledgered before it is saved.
+ */
+export async function requirementsConfirm(deps: CoreDeps, v: Viewer, payload: unknown): Promise<Requirement | ApiError> {
+  const p = ConfirmFixSchema.safeParse(payload);
+  if (!p.success) return invalid(p.error);
+  const auth = await authorise(deps, v, 'browse');
+  if ('error' in auth) return auth;
+  const r = await confirmVerification(deps, v, p.data.requirementId);
+  return r.ok ? r.value : apiError(r.error);
+}
 
 /**
  * `fixCheck.confirm` (docs/FIX_CHECK.md): a security champion confirms a verified requirement is fixed by this commit

@@ -50,7 +50,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
     const create = vi.spyOn(ci, 'create');
     render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
-    await userEvent.type(within(s).getByRole('textbox', { name: /Limit to projects/ }), 'pay, sec');
+    await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'pay, sec');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
     expect(create).toHaveBeenCalledWith(['PAY', 'SEC']);
     expect(await within(s).findByText(TOKEN)).toBeTruthy();
@@ -89,6 +89,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
     const ci = ciApi({ tokens: async () => ({ url: URL_, tokens: [INFO] }) });
     render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
+    await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'PAY');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
     await within(s).findByText(TOKEN);
     const list = within(s).getByRole('list', { name: 'CI tokens' });
@@ -112,6 +113,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
     const s = await section();
     expect(await within(s).findByText(/could not read the web trigger URL/)).toBeTruthy();
     expect(within(s).getByText(/No CI tokens yet/)).toBeTruthy();
+    await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'PAY');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
     expect(await within(s).findByText('A site can have at most 10 CI tokens.')).toBeTruthy();
   });
@@ -129,6 +131,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
     document.documentElement.setAttribute('data-color-mode', mode);
     const { container } = render(<AdminPage api={{ ...mockAdminApi(), ci: ciApi() }} />);
     const s = await section();
+    await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'PAY');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
     await within(s).findByText(TOKEN);
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });

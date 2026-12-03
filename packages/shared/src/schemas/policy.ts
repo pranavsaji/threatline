@@ -59,6 +59,12 @@ export const SitePolicySchema = z
      * name to everyone who can see the work item (docs/ENGINE.md). Absent means on; only `false` turns it off.
      */
     postReviewComments: z.boolean().optional(),
+    /**
+     * Separation of duties (docs/VERIFICATION.md): a Verified requirement at or above the blocking level counts only when
+     * a security champion verified or confirmed it, or a fix check shows the change fixes it. Absent means on; only
+     * `false` lets anyone who can edit the work item clear its gate by marking requirements Verified.
+     */
+    independentVerification: z.boolean().optional(),
   })
   .strict();
 export type SitePolicy = z.infer<typeof SitePolicySchema>;

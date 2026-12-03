@@ -39,6 +39,12 @@ export const RequirementSchema = z
     /** When Threatline first created the requirement, and when it was last marked Verified (mean time to verify, PR-1). */
     createdAt: z.string().datetime({ offset: true }).optional(),
     verifiedAt: z.string().datetime({ offset: true }).optional(),
+    /**
+     * A security champion stood behind this verification: they verified it themselves, or confirmed someone else's
+     * (docs/VERIFICATION.md). Cleared by any later status change. Without it, or a fix check that shows the change
+     * fixes it, a Verified requirement that would block Done still waits for a champion.
+     */
+    confirmedBy: z.object({ accountId: z.string().min(1), at: z.string().datetime({ offset: true }) }).strict().optional(),
   })
   .strict();
 export type Requirement = z.infer<typeof RequirementSchema>;

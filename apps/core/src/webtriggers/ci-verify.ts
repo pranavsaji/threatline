@@ -52,7 +52,8 @@ export interface CiVerifyResponse {
   /** Tests whose names carry no requirement id. */
   ignoredTests: number;
   /** The change was sent for a fix check (docs/FIX_CHECK.md): `checking` until it settles, or why it did not run. */
-  fixCheck?: 'checking' | 'already_checked' | 'not_run';
+  /** `not_sent`: no diff came, and requirements these tests verified wait for a champion (docs/VERIFICATION.md). */
+  fixCheck?: 'checking' | 'already_checked' | 'not_run' | 'not_sent';
 }
 
 const ISSUE_KEY = /^[A-Z][A-Z0-9_]{0,254}-\d{1,18}$/;
@@ -232,6 +233,11 @@ export async function ciVerify(deps: CoreDeps, req: WebTriggerRequestLike): Prom
   const state: CiVerifyResponse['verdict'] = verdict.ok && verdict.value ? verdict.value.state : 'block';
   const verified = results.filter((r) => r.outcome === 'verified').length;
   const failedToRecord = results.some((r) => r.outcome === 'error');
+  // No diff came, and what these tests verified waits for a champion (separation of duties): say what releases it.
+  if (!report.diff && state === 'block' && verdict.ok && verdict.value) {
+    const passedIds = new Set(results.filter((r) => r.outcome === 'verified' || r.outcome === 'already_verified').map((r) => r.requirementId));
+    if (verdict.value.reasons.some((x) => x.code === 'verification_unconfirmed' && x.requirementIds?.some((id) => passedIds.has(id)))) fixCheck = 'not_sent';
+  }
   log('ci.verify', { tokenId: token.id, issueKey: report.issueKey, requirements: results.length, verified, errors: results.filter((r) => r.outcome === 'error').length, ...(fixCheck ? { fixCheck } : {}) });
   const out: CiVerifyResponse = { issueKey: report.issueKey, commitSha: report.commitSha, verdict: state, verified, results, ignoredTests, ...(fixCheck ? { fixCheck } : {}) };
   return respond(failedToRecord ? 503 : 200, out);

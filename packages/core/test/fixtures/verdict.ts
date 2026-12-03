@@ -14,9 +14,12 @@ export const threat = (o: Partial<Threat> = {}): Threat => ({
   citations: [{ factId: 'f1', quote: 'q' }], mappings: [], plainLanguage: 'p', ...o,
 });
 
+/** A Verified requirement here is one a champion stands behind (separation of duties) unless the test says otherwise. */
 export const requirement = (o: Partial<Requirement> = {}): Requirement => ({
   id: 'req_1', threatId: 'thr_1', issueId: '10001', issueKey: 'PROJ-1', subtaskKey: 'PROJ-150', title: 'Enforce refund limits',
-  criteria: [{ given: 'g', when: 'w', then: 't' }], asvsIds: ['V2.3.1'], severity: 'High', status: 'Open', ...o,
+  criteria: [{ given: 'g', when: 'w', then: 't' }], asvsIds: ['V2.3.1'], severity: 'High', status: 'Open',
+  ...(o.status === 'Verified' && !('confirmedBy' in o) ? { confirmedBy: { accountId: 'champ', at: '2026-11-14T00:00:00Z' } } : {}),
+  ...o,
 });
 
 export const acceptance = (o: Partial<Acceptance> = {}): Acceptance => ({

@@ -235,20 +235,31 @@ export async function setRequirementStatus(
   if (!visible.ok) return visible;
   if (!visible.value) return err(appError('not_found', 'requirement not found'));
 
-  if (input.status === 'NotApplicable') {
+  // A champion's role matters for Not applicable (theirs alone) and for Verified (it then needs no one else's
+  // confirmation: separation of duties, docs/VERIFICATION.md). CI is never a champion.
+  let champion = false;
+  if (input.status === 'NotApplicable' || (input.status === 'Verified' && !ci)) {
     const policy = await deps.config.site();
     if (!policy.ok) return policy;
-    const roles = await rolesOf(deps, v.accountId, v.issueId, policy.value);
-    if (!roles.includes('champion')) return err(appError('forbidden', 'Only a security champion can mark a requirement Not applicable.'));
+    champion = (await rolesOf(deps, v.accountId, v.issueId, policy.value)).includes('champion');
   }
-  const { evidence: _e, verifiedBy: _v, verifiedAt: _t, ...rest } = req;
+  if (input.status === 'NotApplicable' && !champion) return err(appError('forbidden', 'Only a security champion can mark a requirement Not applicable.'));
+  // Any change clears an earlier verification and the confirmation that stood behind it.
+  const { evidence: _e, verifiedBy: _v, verifiedAt: _t, confirmedBy: _c, ...rest } = req;
   let next: Requirement = { ...rest, status: input.status };
   if (input.status === 'Verified') {
     const e = input.evidence;
     if (!e) return err(appError('validation', 'Verified needs evidence: a PR link, a test file path, a Confluence section, or a note.'));
     if ((e.kind === 'pr' || e.kind === 'confluence' || e.kind === 'ci') && !HTTPS(e.ref)) return err(appError('validation', 'A PR, CI run or Confluence link must start with https://.'));
     const where = ci ? { commitSha: ci.commitSha, repo: ci.repo } : {};
-    next = { ...next, verifiedBy: v.accountId, verifiedAt: deps.clock.now().toISOString(), evidence: { kind: e.kind, ref: e.ref, ...(e.note ? { note: e.note } : {}), ...where, attester: v.accountId } };
+    const at = deps.clock.now().toISOString();
+    next = {
+      ...next,
+      verifiedBy: v.accountId,
+      verifiedAt: at,
+      evidence: { kind: e.kind, ref: e.ref, ...(e.note ? { note: e.note } : {}), ...where, attester: v.accountId },
+      ...(champion && !opts.viaAgent ? { confirmedBy: { accountId: v.accountId, at } } : {}),
+    };
   }
   const e = next.evidence;
   const row = await appendLedger(
@@ -262,6 +273,7 @@ export async function setRequirementStatus(
       to: input.status,
       ...(e ? { evidenceKind: e.kind, evidence: e.ref, ...(e.note ? { note: e.note } : {}) } : {}),
       viaAgent: opts.viaAgent === true,
+      ...(next.confirmedBy ? { byChampion: true } : {}),
       ...(ci ? { viaCi: true, ciTokenId: ci.tokenId, commitSha: ci.commitSha, repo: ci.repo } : {}),
     },
     v.accountId,
@@ -284,4 +296,44 @@ export async function setRequirementStatus(
   await refreshVerdict(deps, v.issueId);
   await deps.queue.push([{ kind: 'propagate', issueId: v.issueId }]);
   return ok({ requirement: next, entryHash: row.value.entryHash });
+}
+
+/**
+ * Separation of duties (docs/VERIFICATION.md): a security champion confirms a requirement someone else marked Verified,
+ * so it counts towards Done and merge without a fix check. Champions only, in the panel (never through an agent);
+ * ledgered before it is saved; saved only if the requirement is still Verified.
+ */
+export async function confirmVerification(deps: CoreDeps, v: Viewer, requirementId: string): Promise<Result<Requirement>> {
+  const policy = await deps.config.site();
+  if (!policy.ok) return policy;
+  if (!(await rolesOf(deps, v.accountId, v.issueId, policy.value)).includes('champion')) return err(appError('forbidden', 'Only a security champion can confirm a verification.'));
+  const got = await deps.requirements.get(requirementId);
+  if (!got.ok) return got;
+  const req = got.value;
+  if (!req || req.issueId !== v.issueId) return err(appError('not_found', 'requirement not found'));
+  const visible = await threatVisible(deps, v, req.threatId);
+  if (!visible.ok) return visible;
+  if (!visible.value) return err(appError('not_found', 'requirement not found'));
+  if (req.status !== 'Verified' || !req.evidence) return err(appError('conflict', `The requirement is ${req.status}; only a Verified requirement can be confirmed.`, { status: req.status }));
+  if (req.confirmedBy) return ok(req);
+  const at = deps.clock.now().toISOString();
+  const row = await appendLedger(
+    deps.ledger,
+    deps.clock,
+    'requirement.verification_confirmed',
+    { requirementId: req.id, issueId: v.issueId, verifiedBy: req.verifiedBy ?? null, evidenceKind: req.evidence.kind, evidence: req.evidence.ref },
+    v.accountId,
+  );
+  if (!row.ok) return row;
+  const next: Requirement = { ...req, confirmedBy: { accountId: v.accountId, at } };
+  // Compare-and-set on Verified: a status change meanwhile (which clears any confirmation) is never overwritten.
+  const saved = await deps.requirements.upsertIf(next, ['Verified']);
+  if (!saved.ok || saved.value === false) {
+    const undo = await appendLedger(deps.ledger, deps.clock, 'requirement.status_change_failed', { requirementId: req.id, issueId: v.issueId, failedEntryHash: row.value.entryHash, code: saved.ok ? 'conflict' : saved.error.code }, v.accountId);
+    if (!undo.ok) log('requirement.status_change_failed_unrecorded', { requirementId: req.id, code: undo.error.code });
+    return saved.ok ? err(appError('conflict', 'The requirement changed meanwhile; reload and try again.')) : saved;
+  }
+  await refreshVerdict(deps, v.issueId);
+  await deps.queue.push([{ kind: 'propagate', issueId: v.issueId }]);
+  return ok(next);
 }
