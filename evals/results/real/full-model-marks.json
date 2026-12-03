@@ -1,0 +1,1203 @@
+{
+ "marker": "three independent subagents (claude-opus-5-5, claude-fable-5-2, claude-sonnet-5-5) on a sample of 133 full-threat-model threats (20 designs: every 4th real design, the even-numbered expert models, every 3rd edge case); design, the review threats as context, opaque labels",
+ "date": "2026-12-03",
+ "marks": {
+  "cve-001~T9": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-001~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-001~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-001~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-001~T13": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-001~T14": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "cve-005~T6": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-005~T7": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-005~T8": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-005~T9": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-005~T10": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-005~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-005~T12": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-009~T5": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-009~T6": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severity": "split"
+  },
+  "cve-009~T7": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "cve-009~T8": {
+   "verdict": "noise",
+   "marks": [
+    "duplicate",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-013~T7": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-013~T8": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-013~T9": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "cve-013~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-013~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T9": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-017~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T14": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T15": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-017~T16": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-002~T10": {
+   "verdict": "split",
+   "marks": [
+    "duplicate",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-002~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-002~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-002~T13": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-002~T14": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-002~T15": {
+   "verdict": "split",
+   "marks": [
+    "duplicate",
+    "real",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-006~T8": {
+   "verdict": "duplicate",
+   "marks": [
+    "real",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-006~T9": {
+   "verdict": "split",
+   "marks": [
+    "noise",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-006~T10": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-006~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-006~T12": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "noise",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-006~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-010~T7": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-010~T8": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-010~T9": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-010~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-010~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-010~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-010~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-014~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-014~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-014~T12": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-014~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-014~T14": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-014~T15": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-014~T16": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-014~T17": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-022~T7": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-022~T8": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-022~T9": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-022~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-022~T11": {
+   "verdict": "noise",
+   "marks": [
+    "duplicate",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-022~T12": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-022~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-002~T8": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-002~T9": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-002~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-002~T11": {
+   "verdict": "duplicate",
+   "marks": [
+    "noise",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "expert-002~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-002~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-002~T14": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-004~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T13": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T14": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T15": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T16": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-004~T17": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-004~T18": {
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T12": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T14": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T15": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-006~T16": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T17": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "expert-006~T18": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-008~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-008~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-008~T12": {
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-008~T13": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-008~T14": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "expert-008~T15": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-008~T16": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-008~T17": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "expert-010~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-010~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-010~T13": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-010~T14": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-010~T15": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-010~T16": {
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-010~T17": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-010~T18": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-010~T19": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "expert-010~T20": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-012~T10": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-012~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-012~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-012~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-012~T14": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-012~T15": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-012~T16": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "edge-code~T8": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-code~T9": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "edge-code~T10": {
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-code~T11": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "edge-es~T8": {
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-es~T9": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "edge-es~T10": {
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-es~T11": {
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "edge-es~T12": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-es~T13": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "edge-ja~T8": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-ja~T9": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "edge-ja~T10": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "edge-ja~T11": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "edge-ja~T12": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "edge-table~T6": {
+   "verdict": "split",
+   "marks": [
+    "noise",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "edge-table~T7": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "edge-table~T8": {
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "edge-table~T9": {
+   "verdict": "noise",
+   "marks": [
+    "real",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "edge-table~T10": {
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  }
+ }
+}

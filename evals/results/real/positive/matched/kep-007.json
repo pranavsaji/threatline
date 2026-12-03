@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe trusted-forever cached credentials allowing revoked/expired access to persist.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification, enabling cross-tenant unauthorized access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe cached/trusted credentials allowing continued image use after revocation.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification, granting cross-tenant access by default.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,46 @@
       "id": "T9",
       "stride": "Repudiation",
       "title": "No event when verification is skipped by policy or allowlist, so cross-tenant image use is untraceable"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Forced re-pull of IfNotPresent images lets a swapped registry tag replace already-verified content"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Allowlist cannot name a tag, so allowlisting one image exempts every future tag of it"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Per-node verification policy lets a tenant schedule onto the most permissive node"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "One tenant's authenticated pull makes other tenants' Never-policy pods fail permanently"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "Disabling the feature gate or setting NeverVerify silently restores the unverified behavior"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Unbounded growth of the persisted pull-authentication files fills the kubelet directory"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "A spoofed registry endpoint satisfies the credential re-check for a private image"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "No record of who changed the verification policy or allowlist on a node"
     }
   ]
 }

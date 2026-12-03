@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers admin impersonation to access code/data/contributions.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Compromise of a controller/binary allows tampering with OpenKruise itself cluster-wide.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe admins/users denying responsibility for actions due to lost audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses vulnerability report disclosure via Gmail/GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Both describe resource exhaustion from controllers/daemons affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"Compromised component with Kubernetes permissions escalates privilege within the cluster.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating admins/maintainers to access code/repos/contributions.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Tampering with images via mutable tags during build/pull matches altering components with malware.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Repudiation of admin-triggered actions since kruise-manager/daemon obscure the actual requester.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat discusses vulnerability reports via Gmail/GitHub being exposed before fix.\"},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"Resource exhaustion via CR flooding starving reconcile loop matches controller resource exhaustion.\"},{\"expected\":\"E6\",\"reported\":\"T2\",\"reason\":\"Single compromised controller inheriting cluster-admin permissions matches unauthorized privilege escalation.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,46 @@
       "id": "T9",
       "stride": "Tampering",
       "title": "High-availability protection objects can be relaxed first, then a disruptive operation runs unchecked"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Stolen kubeconfig lets anyone issue kubctl-kruise scale or rollout commands as a trusted operator"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Mutable image tags let a registry-side attacker place malicious images on every node via pre-download"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "kruise-webhook sees every intercepted pod spec, including environment secrets and personal data"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "A tenant flooding custom resources starves the shared reconcile loop so other teams' rollouts stall"
+    },
+    {
+      "id": "T14",
+      "stride": "Spoofing",
+      "title": "Credentials taken from a compromised node let an attacker act as kruise-daemon against the API server"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "In-place update stops the old container before the new image is confirmed, leaving pods down"
+    },
+    {
+      "id": "T16",
+      "stride": "Repudiation",
+      "title": "InPlaceUpdate conditions and pod status can be edited to hide which image is actually running"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Admission traffic between kube-apiserver and kruise-webhook can be read in transit"
     }
   ]
 }

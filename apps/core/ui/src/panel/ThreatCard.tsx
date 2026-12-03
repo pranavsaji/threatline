@@ -53,7 +53,7 @@ export function ThreatCard({
   const g = GROUNDING[threat.grounding];
   // "Evidence verified": the quote is in the source and the verifier kept the threat; "Quote verified" when no verifier ran.
   const checked = threat.grounding !== 'supported' ? null : threat.verification?.keep ? 'Evidence verified' : threat.verification ? null : 'Quote verified';
-  const runs = threat.origin === 'baseline' ? 'Rule-based' : threat.foundBy === 'gap_check' ? 'Found by the gap check' : `${threat.votes} of ${threat.samples} runs`;
+  const runs = threat.origin === 'baseline' ? 'Rule-based' : threat.foundBy === 'gap_check' ? 'Found by the gap check' : threat.foundBy === 'coverage' ? 'Full threat model' : `${threat.votes} of ${threat.samples} runs`;
   return (
     <article
       aria-labelledby={`${bodyId}-title`}
@@ -102,7 +102,7 @@ export function ThreatCard({
           {threat.suppression && <SuppressionNote suppression={threat.suppression} />}
           {threat.advisory && (
             <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }} data-testid="threat-advisory">
-              {threat.advisory.kind === 'rules' ? `${threat.advisory.reason} ` : ''}Does not block Done or merge.
+              {threat.advisory.kind === 'coverage' ? threat.advisory.reason : `${threat.advisory.kind === 'rules' ? `${threat.advisory.reason} ` : ''}Does not block Done or merge.`}
             </span>
           )}
           {covers.length > 0 && (

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both involve disabling/overriding event-based checks causing DoS to compliance detection, though mechanism differs\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Same attack: redirecting/exposing policy output to attacker-readable storage leaks sensitive findings\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both cover gaining privileged execution via Custodian's broad write/create permissions to run arbitrary code\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Both describe modifying/writing code or policy that gets executed with Custodian's existing privileged role\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers PassRole abuse to open NACLs/security groups of other apps\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers assuming Custodian roles specifically to obtain KMS keys\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Overlaps DoS via mass resource termination from broad/conflicting policies running destructive actions\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"Both describe stale/race state between check and action leading to incorrect remediation\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat addresses upstream supply-chain risk of malicious code/policy/dependency release\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Already matched to E3; T4's privilege takeover also covers lateral movement, but reused threat not allowed\"},{\"expected\":\"E11\",\"reported\":\"T2\",\"reason\":\"Already used; disabling Custodian to evade detection distinct from mass deletion, no unused match available\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Disabling event trigger/function to silently stop detection matches concurrency-0 disable attack.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Redirecting output/logs to attacker-readable bucket matches inventory/config disclosure via output storage.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"Arbitrary code via created Lambda functions matches auto-provisioned function backdoor/EoP.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Updating existing function to reuse IAM role matches privileged runtime identity takeover.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers PassRole-based NACL/SG modification for info disclosure.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers assuming Custodian roles to obtain KMS keys.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Conflicting broad remediation policies terminating instances matches mass-deletion DoS threat.\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"TOCTOU race matches stale/poisoned cache causing wrong remediation on stale state.\"},{\"expected\":\"E9\",\"reported\":\"T10\",\"reason\":\"Malicious upstream code/policy/dependency matches compromised install dependency threat.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":null},{\"expected\":\"E11\",\"reported\":\"T12\",\"reason\":null}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,51 @@
       "id": "T9",
       "stride": "DenialOfService",
       "title": "Mass resource changes drive unbounded serverless invocations, cost and API throttling"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Compromised install dependency in the CLI runtime steals the cloud write credentials"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Auto-provisioned serverless functions and event sources become a persistent cloud backdoor"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Deleting the provisioned function or event rule silently stops detection"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Falsified object-storage policy outputs make a non-compliant estate look clean"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Operators can erase the metrics and logs that evidence a policy match"
+    },
+    {
+      "id": "T15",
+      "stride": "Spoofing",
+      "title": "Redirected provider API endpoints feed the engine fake inventory and capture its credentials"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Readable policy YAML reveals exactly which misconfigurations go unchecked"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Prototype Kubernetes support pulled from an unmerged change runs with cluster credentials"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Local API cache exposes a full inventory snapshot to anyone on the runtime host"
     }
   ]
 }

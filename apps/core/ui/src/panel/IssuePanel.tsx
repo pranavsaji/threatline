@@ -62,6 +62,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [showDiscarded, setShowDiscarded] = useState(false);
   const [showMinor, setShowMinor] = useState(false);
+  const [showFullModel, setShowFullModel] = useState(false);
   const [more, setMore] = useState<{ threats: Threat[]; cursor: number | null } | null>(null);
   const [moreError, setMoreError] = useState<string | null>(null);
   /** Set after a re-run starts, until the new revision shows up (or the wait runs out). */
@@ -421,6 +422,23 @@ export function IssuePanel({ api }: { api: PanelApi }) {
                     {showMinor && (
                       <div style={{ display: 'grid', gap: 8 }}>
                         {listed.minor.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
+                      </div>
+                    )}
+                  </div>
+                )}
+                {listed.fullModel.length > 0 && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    <div>
+                      <Button appearance="subtle" onClick={() => setShowFullModel(!showFullModel)} aria-expanded={showFullModel}>
+                        {showFullModel ? 'Hide' : 'Show'} the full threat model ({count(listed.fullModel.length, 'more threat')}; they do not block)
+                      </Button>
+                    </div>
+                    {showFullModel && (
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        <p style={{ margin: 0, color: token('color.text.subtle'), font: token('font.body.small') }}>
+                          A complete threat model walks every element the design names (who uses it, what runs, what is stored, what crosses a trust boundary) for spoofing, tampering, repudiation, disclosure, denial of service and privilege. These are listed for your threat model, not as requirements; a security champion can make one blocking.
+                        </p>
+                        {listed.fullModel.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
                       </div>
                     )}
                   </div>

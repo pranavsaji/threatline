@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe admission/policy bypass via the /ephemeralcontainers subresource update path.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe admission policy bypass via the /ephemeralcontainers subresource bypassing pod-create policies.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,6 +47,41 @@
       "id": "T8",
       "stride": "InformationDisclosure",
       "title": "Debug container output before attach is written to pod logs, spreading secrets to the log store"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Read-only API access becomes code execution inside other tenants' pods"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Debug container impersonates the workload to internal services from the pod network namespace"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Runaway debug process cannot be stopped without deleting the production pod"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Debug-time image pulls exhaust node disk and registry bandwidth for all pods on the node"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "Pod spec records the debug container but not who requested it"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Debug container status published in PodStatus leaks internal tooling and investigation signals to tenants"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Every debug request ships the entire Pod object to registered admission webhooks"
     }
   ]
 }

@@ -20,7 +20,7 @@ export interface ClockPort {
 }
 
 export type ModelTier = 'fast' | 'balanced' | 'deep';
-export type LlmPurpose = 'extract' | 'propose' | 'gaps' | 'verify' | 'requirements' | 'explain' | 'release' | 'fix_check';
+export type LlmPurpose = 'extract' | 'propose' | 'gaps' | 'verify' | 'requirements' | 'explain' | 'release' | 'fix_check' | 'coverage';
 
 export interface LlmRequest {
   system: string;

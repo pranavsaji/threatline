@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same forged webhook spoofing attack changing order status due to missing signature/secret check.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same spoofing attack: no signature check allows forged webhook calls to change order status.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,6 +37,26 @@
       "id": "T6",
       "stride": "Repudiation",
       "title": "Status changes cannot be attributed to any partner"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Captured partner request can be replayed to repeat a refund status"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "No ordering or state rules let order status be driven backwards"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Partner updates have no integrity protection in transit"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Insider on the Integrations team can change order status indistinguishably from a partner"
     }
   ]
 }

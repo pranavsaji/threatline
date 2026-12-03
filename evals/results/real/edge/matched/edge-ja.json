@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unrestricted upload/extension check flaw enabling code execution via files served from site domain.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unrestricted upload flaw served from own domain causing code execution.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,31 @@
       "id": "T7",
       "stride": "Repudiation",
       "title": "No record of who uploaded each file, so abusive uploads cannot be attributed"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "EXIF location and device data in publicly readable profile images"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Uploading a web server config file under its own name changes how /uploads/ is served"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Unbounded uploads fill the public web server's disk and stop the site"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Admin image list becomes unusable when flooded with files, blinding moderation"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Original filenames are published, leaking names and local paths of users"
     }
   ]
 }

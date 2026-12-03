@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe undefined destination allow-list letting tunnel reach arbitrary control-plane destinations beyond KAS.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe tunnel reaching arbitrary/unintended control-plane destinations beyond intended KAS target.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -62,6 +62,41 @@
       "id": "T11",
       "stride": "DenialOfService",
       "title": "A hostile pod opens unlimited tunnel connections, exhausting the shared Konnectivity Server for other nodes"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Rewriting the kubernetes default service endpoints redirects every pod's API traffic"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Agent does not verify the Konnectivity Server, so a rogue server can terminate node-to-KAS tunnels"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "No revocation path for node-provisioned tunnel credentials leaves decommissioned nodes with master-network access"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Static pod or systemd agent sits outside cluster controls, so a node-image or manifest change goes unnoticed"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Agent bind-address inside private ranges can hijack or blackhole legitimate node traffic"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Server-side per-connection dialling turns node traffic into connection pressure on the KAS secure-port"
+    },
+    {
+      "id": "T18",
+      "stride": "Repudiation",
+      "title": "Node-side proxy configuration changes leave no cluster-visible record"
     }
   ]
 }

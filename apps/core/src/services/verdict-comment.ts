@@ -90,7 +90,8 @@ export function verdictCommentLines(i: CommentInput): string[] {
   const r = i.review;
   if ((r.status === 'failed' && r.failureReason !== 'budget') || r.status === 'agent_timeout') lines.push('Done and merge stay blocked until the review runs again: re-run it from the Threatline panel.');
 
-  const live = i.threats.filter((t) => LIVE.has(t.state)).sort(bySeverity);
+  // The full threat model's threats (listed for completeness, never gating) are not the review's findings.
+  const live = i.threats.filter((t) => LIVE.has(t.state) && t.foundBy !== 'coverage').sort(bySeverity);
   if (r.status === 'ready' || live.length > 0) {
     const by = new Map<Severity, number>();
     for (const t of live) by.set(t.severity, (by.get(t.severity) ?? 0) + 1);

@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting csi-proxy pipe to perform unauthorized privileged host operations.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same threat: any pod mounting csi-proxy pipe gets unauthenticated privileged host storage operations.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,41 @@
       "id": "T9",
       "stride": "Repudiation",
       "title": "Destructive host storage operations cannot be attributed to the requesting container"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Mutable vendor image tags give a compromised registry full privileged host storage access"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Replacing the csi-proxy.exe binary or Windows Service config takes over all plugin storage operations"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Malformed Windows registration paths can stall the kubelet plugin watcher for all plugins on the node"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Compromised vendor plugin container reuses the csi-node service account against the cluster API"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Volume and disk introspection calls through the proxy expose other workloads' storage layout"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "DirectoryOrCreate hostPath lets a DaemonSet author have kubelet create host directories at a chosen path"
+    },
+    {
+      "id": "T16",
+      "stride": "Repudiation",
+      "title": "Privileged proxy use is not attributable to an administrator's DaemonSet deployment decision"
     }
   ]
 }

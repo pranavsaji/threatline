@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorised access to Manager API/UI due to missing auth, matches E1.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers impersonation of Longhorn components/services.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Tampering with backup data in transit/at rest leading to corrupted restored volumes.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No threat addresses tampering with Longhorn configuration or codebase.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Destructive operations cannot be attributed to a person, matching repudiation of actions.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No distinct threat about lack of audit trails generally (T7 is about attribution, not logging gap).\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Unauthorised access to sensitive volume data via unencrypted storage matches E7.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat on exposure of internal configuration/metadata.\"},{\"expected\":\"E9\",\"reported\":\"T3\",\"reason\":\"Unbounded volume/snapshot creation overloading disks causing unavailability matches E9.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No distinct threat on exploiting vulnerabilities to crash/degrade performance.\"},{\"expected\":\"E11\",\"reported\":\"T6\",\"reason\":\"Exploiting Manager vulnerability to escalate privileges matches E11.\"},{\"expected\":\"E12\",\"reported\":\"T4\",\"reason\":\"Unauthorised access via PV binding giving control over another tenant's volume operations.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorised access to Manager API/UI due to missing own authentication.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Rogue process impersonates a replica to the Engine, spoofing a component.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Unauthorised tampering with replica data at rest via offline file edits.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers tampering with Longhorn config/codebase itself.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Destructive operations cannot be attributed to a user, denial of actions.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat specifically addresses lack of audit trails generally.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Unauthorised access to sensitive volume data via unencrypted disks.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat matches exposure of internal config/metadata.\"},{\"expected\":\"E9\",\"reported\":\"T3\",\"reason\":\"Overloading via unbounded volume/snapshot creation causing unavailability.\"},{\"expected\":\"E10\",\"reported\":\"T14\",\"reason\":\"Exploiting rebuild/network behavior to degrade performance/crash workloads.\"},{\"expected\":\"E11\",\"reported\":\"T6\",\"reason\":\"Compromised Manager escalates to cluster-wide Kubernetes privileges.\"},{\"expected\":\"E12\",\"reported\":\"T4\",\"reason\":\"Unauthorised access via PV binding grants control over another tenant's volume.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,6 +52,46 @@
       "id": "T9",
       "stride": "InformationDisclosure",
       "title": "Freed replica space reused without wiping leaks the previous volume's blocks"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Backups leave the cluster to NFS or S3 with encryption only \"where applicable\""
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "A rogue process can impersonate a replica to the Longhorn Engine and serve forged blocks"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Replica files on node disks can be edited directly, and checksums are recomputed over the change"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Longhorn Manager is a single orchestration point whose overload stops all volume attach and provisioning"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Replica rebuild traffic can saturate the shared cluster network and stall every volume's writes"
+    },
+    {
+      "id": "T15",
+      "stride": "Spoofing",
+      "title": "Restore path trusts whatever answers as the backup target, so a spoofed NFS or S3 endpoint can be substituted"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Unbounded backup volume on the external target runs up third-party storage cost and exhausts the share"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Snapshots retain data a tenant deleted and expose it through later restore"
     }
   ]
 }

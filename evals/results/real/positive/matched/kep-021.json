@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Tenant sets high nofile hard limits exhausting kernel FD table, matches directly.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Per-UID nproc pool shared across containers, same mechanism and harm.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Unbounded memlock exhausts node memory, matches directly.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"High nofile limits exhausting kernel FD table/node resources, matches T3's unbounded nofile DoS.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Per-UID nproc shared pool starving other containers matches T2 exactly.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Unbounded memlock exhausting node memory outside cgroup accounting matches T4.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,6 +37,41 @@
       "id": "T6",
       "stride": "InformationDisclosure",
       "title": "Open-ended ulimit name list lets a tenant enable large core dumps, writing container memory to the host"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "New ulimits field sits outside existing Pod Security admission policy coverage"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Compromised node advertises ulimit support it does not have"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No record of which ulimit values were actually applied to a container"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Tenant starves an injected sidecar by setting a tiny nofile or nproc limit"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Unbounded Ulimits list bloats pod objects and kubelet/CRI processing"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Compromised or misconfigured runtime applies different rlimits than the CRI request"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Insider with pod update rights silently weakens a tenant's protective nproc cap"
     }
   ]
 }

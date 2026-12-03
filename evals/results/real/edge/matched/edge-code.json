@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe SQL injection via concatenated name parameter in LIKE query.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe SQL injection via concatenated name parameter in the search query.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,26 @@
       "id": "T7",
       "stride": "Tampering",
       "title": "Customer-supplied email/phone values rendered in the support console result table"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Search handler's database credential is not scoped to the customers read it needs"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Agent-supplied name lets untrusted customer text drive the customer search"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Database errors from the built query expose schema and the query itself"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Customers table holds every email and phone in the clear for anyone with database access"
     }
   ]
 }

@@ -53,7 +53,7 @@ export function applyChangeImpact(
   const reason = impact?.reason ? `No security impact found in this change: ${impact.reason}` : 'No security impact found in this change.';
   const changed: Threat[] = [];
   const out = threats.map((t) => {
-    if (opts.triaged?.has(t.id)) return t;
+    if (opts.triaged?.has(t.id) || t.foundBy === 'coverage') return t;
     const open = t.state === 'accepted' && t.severity !== 'Critical';
     // Waiting for a champion only because the verifier doubted it (not a flagged source or weak quotes): on a change with
     // no security impact, two independent judgements say it is not a risk here.

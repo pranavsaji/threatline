@@ -98,6 +98,8 @@ export interface RealCaseResult {
   source: string;
   expected: number;
   found: number;
+  /** Found by the review itself, not counting the full threat model's threats (what gates and what a developer sees first). */
+  foundReview?: number;
   /** Expected threats rated High or Critical by their source (CVE advisories, rated expert models). */
   highExpected: number;
   highFound: number;
@@ -111,7 +113,7 @@ export interface RealCaseResult {
   misses: Array<{ title: string; reason: string }>;
   tricky?: boolean;
   /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
-  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean }>;
+  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean; coverage?: boolean }>;
 }
 
 export interface RealOptions {
@@ -119,6 +121,8 @@ export interface RealOptions {
   mode: 'recorded' | 'resume' | 'live';
   /** Live model maker (claude -p on the Engine's model). */
   live?: () => LlmPort;
+  /** Run the full threat model (core/coverage.ts) where a case has no recording of it yet (resume/live). */
+  coverage?: boolean;
   /** The match judge's model maker (live and resume only). */
   judge?: () => LlmPort;
   samples?: number;
@@ -195,14 +199,18 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
   const stageMode = review.replayed ? o.mode : 'live';
   const gaps = source(join(base, 'gaps'), c.id, stageMode, o.live);
   const verifier = source(join(base, 'verified'), c.id, stageMode, o.live);
+  // The full threat model: replayed where recorded, run (resume/live) only when asked for.
+  const withCoverage = o.coverage === true || loadRecording(join(base, 'coverage'), c.id) !== null;
+  const full = withCoverage ? source(join(base, 'coverage'), c.id, stageMode, o.live) : null;
   const started = Date.now();
   const clean = asClean(c);
-  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm);
+  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null);
   const ms = Date.now() - started;
   if (!run.ok) return { ok: false, error: `${run.error.code}: ${run.error.message}` };
   review.save('real-v1');
   gaps.save('real-v1');
   verifier.save('real-v1');
+  full?.save('real-v1');
 
   const shown = shownOf(run.value.threats);
   const reported: MatchItem[] = shown.map((t, n) => ({ id: `T${n + 1}`, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario }));
@@ -235,6 +243,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
 
   const sev = { higher: 0, same: 0, lower: 0 };
   let found = 0;
+  let foundReview = 0;
   let highExpected = 0;
   let highFound = 0;
   const misses: RealCaseResult['misses'] = [];
@@ -244,6 +253,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
     if (high) highExpected++;
     if (!v.reported) return void misses.push({ title: e.title, reason: v.reason });
     found++;
+    if (shown[Number(v.reported.slice(1)) - 1]?.foundBy !== 'coverage') foundReview++;
     if (high) highFound++;
     const r = reported.find((x) => x.id === v.reported);
     if (!r || e.severity === null || r.severity === 'unrated') return;
@@ -260,6 +270,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
       source: c.id.split('-')[0]!,
       expected: exp.length,
       found,
+      foundReview,
       highExpected,
       highFound,
       severity: sev,
@@ -286,6 +297,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
           votes: t.votes,
           samples: t.samples,
           ...(t.foundBy === 'gap_check' ? { gap: true } : {}),
+          ...(t.foundBy === 'coverage' ? { coverage: true } : {}),
           ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
         };
       }),
@@ -405,6 +417,7 @@ export function summarizeReal(r: RealReport) {
   return {
     expected: sum(r.results, (x) => x.expected),
     found: sum(r.results, (x) => x.found),
+    foundReview: sum(r.results, (x) => x.foundReview ?? x.found),
     highExpected: sum(r.results, (x) => x.highExpected),
     highFound: sum(r.results, (x) => x.highFound),
     severity: { higher: sum(r.results, (x) => x.severity.higher), same: sum(r.results, (x) => x.severity.same), lower: sum(r.results, (x) => x.severity.lower) },
@@ -456,7 +469,7 @@ ${time}`
 ${time}`
       : `| Metric | Value |
 | --- | --- |
-| Recall (judged) | ${pct(s.found, s.expected)} (${s.found} of ${s.expected}; 95% CI ${ci(s.found, s.expected)}) |
+| Recall (judged) | ${pct(s.found, s.expected)} (${s.found} of ${s.expected}; 95% CI ${ci(s.found, s.expected)}) |${s.foundReview !== s.found ? `\n| — by the review alone (without the full threat model) | ${pct(s.foundReview, s.expected)} (${s.foundReview} of ${s.expected}) |` : ''}
 ${s.bySource.map((b) => `| — ${b.source} | ${pct(b.found, b.expected)} (${b.found} of ${b.expected}) over ${b.cases} cases; blocked ${b.blocked} |`).join('\n')}
 | High-severity recall (source-rated) | ${pct(s.highFound, s.highExpected)} (${s.highFound} of ${s.highExpected}) |
 | Severity vs source (found, rated) | ${s.severity.higher} higher, ${s.severity.same} same, ${s.severity.lower} lower |

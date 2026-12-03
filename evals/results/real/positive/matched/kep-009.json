@@ -3,7 +3,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe expensive CEL expressions causing CPU/memory exhaustion on apiserver.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe lack of sandbox hardening letting expression execution compromise apiserver process.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover expensive CEL expressions exhausting apiserver CPU/memory on evaluation.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both cover sandbox escape/unsafe execution of CRD-author expressions inside apiserver process.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,6 +42,26 @@
       "id": "T7",
       "stride": "DenialOfService",
       "title": "A rule that nothing satisfies blocks every write of a resource kind, with no fail-open switch the webhooks had"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Validation moves inside the apiserver with no webhook-style monitoring, so rule changes and denials lose their trail"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Crafted custom resource field value triggers a cel-go evaluation failure inside the apiserver"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Extending the same expression surface to defaulting and conversion would let CRD authors rewrite stored objects"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "CEL rules embedded in the CRD are readable by every cluster user who can read the CRD"
     }
   ]
 }

@@ -16,7 +16,8 @@ const markers = [{ name: 'opus', get: (k) => first.get(k) }, ...more.markers.map
 const shown = [];
 for (const set of SETS) {
   const r = JSON.parse(readFileSync(REPORT(set), 'utf8'));
-  for (const c of r.results) for (const t of c.threats ?? []) shown.push({ key: `${c.id}~T${t.n}`, set, ...t });
+  // The full threat model's threats (listed for completeness, never gating) are marked separately, below.
+  for (const c of r.results) for (const t of c.threats ?? []) if (!t.coverage) shown.push({ key: `${c.id}~T${t.n}`, set, ...t });
 }
 
 const majority = (xs) => {
@@ -81,3 +82,14 @@ for (const l of [
   line('Added by the gap check', (t) => Boolean(t.gap)),
   ...['Critical', 'High', 'Medium', 'Low'].map((s) => line(`Rated ${s}`, (t) => t.severity === s)),
 ]) console.log(l);
+
+// The full threat model (core/coverage.ts): a sample marked by three markers with a whole-system rubric
+// (evals/results/real/full-model-marks.json), counted over the threats the reports show now (the first 6 per design).
+const fullMarks = JSON.parse(readFileSync('evals/results/real/full-model-marks.json', 'utf8')).marks;
+const fullShown = [];
+for (const set of SETS) {
+  const r = JSON.parse(readFileSync(REPORT(set), 'utf8'));
+  for (const c of r.results) for (const t of c.threats ?? []) if (t.coverage && fullMarks[`${c.id}~T${t.n}`]) fullShown.push(fullMarks[`${c.id}~T${t.n}`]);
+}
+const fr = fullShown.filter((m) => m.verdict === 'real').length;
+console.log(`\nFull threat model (sample shown now): ${fullShown.length} marked, ${fr} real by majority (${pct(fr, fullShown.length)}; ${wilson(fr, fullShown.length)}), ${fullShown.filter((m) => m.verdict === 'duplicate').length} duplicate, ${fullShown.filter((m) => m.verdict === 'noise').length} noise.`);

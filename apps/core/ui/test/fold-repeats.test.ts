@@ -39,6 +39,10 @@ describe('splitMinor', () => {
   it('never folds a threat waiting for a champion, and folds nothing when no threat needs attention', () => {
     expect(splitMinor([t('a'), t('w', { severity: 'Low', state: 'needs_human' })]).minor).toEqual([]);
     const only = [t('low', { severity: 'Low' }), t('info', { advisory: { reason: 'r' } })];
-    expect(splitMinor(only)).toEqual({ main: only, minor: [] });
+    expect(splitMinor(only)).toEqual({ main: only, minor: [], fullModel: [] });
+  });
+  it('puts the full threat model in its own list, whatever its severity', () => {
+    const full = t('full', { severity: 'Critical', foundBy: 'coverage', advisory: { reason: 'r', kind: 'coverage' } });
+    expect(splitMinor([t('a'), full])).toEqual({ main: [t('a')], minor: [], fullModel: [full] });
   });
 });
