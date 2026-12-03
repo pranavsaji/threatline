@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-016",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Requires write access to the developer's kubeconfig/local malware — stolen-credential-class boilerplate; attacker already controls the config.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly routes streams through proxies/gateways and relies on structured exit-code stream; tampering falsifies command outcomes.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker already needs node root/node admin, which grants the same access to workload data.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concrete exhaustion of StreamTranslatorProxy streams/goroutines via withheld CLOSE; distinct mechanism and fix from port-forward flooding.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Inherent behaviour of the pods/portforward permission the design grants; no attacker gaining power beyond their role.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same browser-origin hijack of an exec stream as the already-listed CSWSH and downgrade threats.\",\"severity\":\"Low\",\"duplicateOf\":\"T1\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

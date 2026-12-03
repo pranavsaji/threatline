@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-003",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Inline design puts driver options/secrets-like params in pod spec, readable by any namespace pod reader; concrete leak path.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Pod-chosen driver's blocking NodePublishVolume stalls kubelet volume manager node-wide; distinct from storage quota exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design sends inline mount/unmount with kubelet-generated handle to unmodified PV-only drivers, risking teardown of others' persistent data.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires ability to register a plugin socket on the node; node-level access already grants the same secret access.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Stated non-goal / missing feature causing scheduling failures; no attacker and no concrete attack.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Missing hardening control (mount options non-goal) depending on an unspecified second flaw; speculative boilerplate.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

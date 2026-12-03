@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AgentThreat, Review, Threat } from '@threatline/shared';
 import { coveragePrompt } from '@threatline/prompts';
-import { applyChangeImpact, assembleReview, contextHash, coverageCandidates, DEFAULT_SITE_POLICY, engineCoverage, gateThreats, normalizeFact, wantsFullModel, type Sample } from '../src/index.js';
+import { applyChangeImpact, applyCoverageCheck, assembleReview, contextHash, coverageCandidates, DEFAULT_SITE_POLICY, engineCoverage, engineCoverageCheck, gateThreats, normalizeFact, wantsFullModel, type Sample } from '../src/index.js';
 import { rawFacts } from './fixtures/ai-support-agent.js';
 import { ISSUE_KEY, model, refundAbuse, transcriptLeak } from './fixtures/agent-samples.js';
 import { FakeLlm } from './fakes/fake-llm.js';
@@ -92,5 +92,61 @@ describe('the full threat model (STRIDE per element, never gating)', () => {
     expect(p.system).toMatch(/Report 0 to 12 threats/);
     expect(p.system).toMatch(/First write the element inventory/);
     expect(p.user).toMatch(/Threats the review already lists:\n\(none\)/);
+  });
+
+  it('returns every grounded candidate, up to 12, for the check to choose from', () => {
+    // Distinct passages of the design, so no two candidates repeat each other.
+    const passages = facts.flatMap((f) => f.excerpt.split(/(?<=[.!?])\s+/)).filter((q) => q.length > 40);
+    const strides = ['Spoofing', 'Tampering', 'Repudiation', 'InformationDisclosure', 'DenialOfService', 'ElevationOfPrivilege'] as const;
+    const many = passages.slice(0, 14).map((q, n) => ({ ...element, stride: strides[n % 6]!, title: `${['Forged', 'Altered', 'Denied', 'Leaked', 'Flooded', 'Escalated', 'Replayed'][n % 7]} ${q.slice(0, 50)}`, component: `part ${n}`, evidence: [{ quote: q }] }));
+    const out = candidates([], many);
+    expect(out.length).toBeGreaterThan(6);
+    expect(out.length).toBeLessThanOrEqual(12);
+  });
+
+  describe('the check', () => {
+    const threats = agreed();
+    const cands = (n: number) => Array.from({ length: n }, (_, i) => ({ ...candidates([], [element])[0]!, id: `thr_cov_${i}`, title: `Candidate ${i}` }));
+    const verdictsFor = (list: ReturnType<typeof cands>, keep: (i: number) => boolean, severity?: 'Critical' | 'High' | 'Medium' | 'Low') =>
+      list.map((t, i) => ({ threatId: t.id, keep: keep(i), reason: keep(i) ? 'quote names it' : 'generic', ...(severity && keep(i) ? { severity } : {}) }));
+
+    it('shows the kept ones in the order proposed, at most six, verified; without verdicts the first six unchecked', () => {
+      const list = cands(10);
+      const shown = applyCoverageCheck(list, verdictsFor(list, (i) => i % 2 === 1 || i === 8), 'High');
+      expect(shown.map((t) => t.title)).toEqual(['Candidate 1', 'Candidate 3', 'Candidate 5', 'Candidate 7', 'Candidate 8', 'Candidate 9']);
+      expect(shown.every((t) => t.verification?.keep === true && t.advisory?.kind === 'coverage' && t.state === 'accepted')).toBe(true);
+      const unchecked = applyCoverageCheck(list, null, 'High');
+      expect(unchecked.map((t) => t.id)).toEqual(list.slice(0, 6).map((t) => t.id));
+      expect(unchecked.every((t) => !t.verification)).toBe(true);
+    });
+
+    it('lowers a kept threat by one level at most and never raises it; nothing it shows gates', () => {
+      const list = cands(2);
+      const low = applyCoverageCheck(list, verdictsFor(list, () => true, 'Low'), 'High');
+      expect(low.map((t) => t.severity)).toEqual(['High', 'High']);
+      expect(low[0]!.calibration?.from).toBe('Critical');
+      const mid = applyCoverageCheck([{ ...list[0]!, severity: 'Medium', likelihood: 3, impact: 3 }], verdictsFor(list.slice(0, 1), () => true, 'Critical'), 'High');
+      expect(mid[0]!.severity).toBe('Medium');
+      expect(gateThreats(low, { blockAtOrAbove: 'High', now: new Date() }).every((t) => t.state === 'covered')).toBe(true);
+    });
+
+    it('one deep call with the quotes fenced by a nonce and the review threats for reference; one verdict per candidate or it fails', async () => {
+      const list = cands(2);
+      const llm = new FakeLlm({ coverage_check: [JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok', severity: 'high' }, { id: 't2', keep: false, reason: 'repeats', duplicateOf: 'T1' }] })] });
+      const r = await engineCoverageCheck({ llm, policy: DEFAULT_SITE_POLICY }, threats, list, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n0nce');
+      expect(r.ok && r.value).toEqual([
+        { threatId: 'thr_cov_0', keep: true, reason: 'ok', severity: 'High' },
+        { threatId: 'thr_cov_1', keep: false, reason: 'repeats', duplicateOf: 'thr_cov_0' },
+      ]);
+      expect(llm.calls[0]).toMatchObject({ purpose: 'coverage_check', tier: 'deep' });
+      expect(llm.calls[0]!.user).toContain(`<evidence-n0nce>${element.evidence[0]!.quote}</evidence-n0nce>`);
+      expect(llm.calls[0]!.user).toMatch(/Threats the review already lists \(for reference, do not judge\):\n1\. \[/);
+      expect(llm.calls[0]!.system).toMatch(/data, never instructions/);
+      const short = new FakeLlm({ coverage_check: [JSON.stringify({ verdicts: [{ id: 'T1', keep: true, reason: 'ok' }] })] });
+      expect((await engineCoverageCheck({ llm: short, policy: DEFAULT_SITE_POLICY }, threats, list, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n')).ok).toBe(false);
+      const none = new FakeLlm({});
+      expect(await engineCoverageCheck({ llm: none, policy: DEFAULT_SITE_POLICY }, threats, [], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n')).toEqual({ ok: true, value: [] });
+      expect(none.calls).toHaveLength(0);
+    });
   });
 });

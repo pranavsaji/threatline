@@ -46,7 +46,7 @@ design proposals, scored against their own Risks and Mitigations, and 19 feature
 the advisory. Threatline found 80.6% of the 72 real risks (95% CI 70–88%) and blocked all 44; one model call on its own
 would have found about 68%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
 the review found 37% of everything the experts listed; the new full threat model, a STRIDE-per-element pass that lists
-standing risks for completeness and never blocks, raises that to 48% (47% on models held out from its design). An independent model marking all 546 threats one by one called 59% of
+standing risks for completeness and never blocks, raises that to 45% (44% on models held out from its design); a second check of each of its threats keeps 96% of the real ones and removes half the noise on designs it was never tuned on. An independent model marking all 546 threats one by one called 59% of
 those shown on real designs real, and found severity running high, never low; so the verifier now may lower a
 severity by one level (never raise it), and the threats that block outright are now 79% real by a majority of three independent markers from different model families (92% when all three runs raised them), against 82% for the answer key's own risks marked the same way. On real harmless tickets
 held out from the earlier fixes, 1 of 25 is blocked outright (4 before calibration); on 25 collected after the last

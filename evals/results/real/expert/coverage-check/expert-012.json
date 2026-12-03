@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-012",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Key pattern lacks vehicle identifier; cross-fleet document overwrite and substitution is concrete to this design.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names Cognito but never binds authorizer or validates token audience; unauthenticated access to all APIs.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Read-only functions share write/delete scope over whole table and bucket; flaw escalates to destruction.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Generic compromised build pipeline/insider supply-chain threat; quote adds nothing specific.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires AWS console/admin position giving same power; design explicitly excludes control plane.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Boilerplate 'data readable by anyone with database access' with no design-specific hook.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Missing backup/versioning feature and operational mistake, no attacker.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

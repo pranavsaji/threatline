@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-021",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"New SecurityContext field is uncovered by existing Pod Security/OPA rules, losing the admission chokepoint; specific to this design.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires node credentials or kubelet config tampering; node root already controls whether limits are applied.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design applies limits via runtime but records no applied result, so shared-node exhaustion cannot be attributed.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Tenant setting very low nofile/nproc blinds injected sidecars/agents; distinct from raising limits threats.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Uncapped ulimits list inflates pod objects, watch traffic and CRI payloads on every start; apiserver amplification.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Needs tampered runtime build or node config override; node root already overrides limits. Also overlaps silent-drop threat.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Attacker already holds pod spec write access, which inherently controls container limits.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

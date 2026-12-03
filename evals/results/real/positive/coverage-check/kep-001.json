@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-001",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Namespace-level Service/Endpoints edit redirects full audit stream; distinct actor and fix from audit-config write threats.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Per-backend full-event copy amplifies every apiserver request; concrete control-plane exhaustion tied to quoted design.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Policy evaluation on hot path of every request; large rule set adds cluster-wide latency, separate fix from backend count.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Cluster-scoped config readable by extension servers reveals unaudited paths and sink locations, aiding evasion.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Compromised aggregated apiserver injects or alters events into shared sink; no dedup or sender auth makes audit unreliable evidence.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same audit-config write position already covered by redirecting the sink to attacker URL.\",\"duplicateOf\":\"T1\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats blinding the audit trail via audit-config write; largely a failure/misconfiguration path.\",\"duplicateOf\":\"T2\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "edge-long",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic pipeline/CI compromise boilerplate; attacker with pipeline write access already controls service code.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Unauthenticated public dashboards drive heavy cache-missing queries against a shared replica, harming other consumers; distinct from generic DoS.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states five-minute server-side cache with no scoping; concrete cross-viewer/stale-access order data exposure.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Missing record of who pulled secrets from /debug/env; design names only metrics, blocking incident scoping.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Speculative: design never mentions order/customer identifiers in metric dimensions.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Requires unmentioned network foothold and MITM capability; design says nothing about this link's transport.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same attacker flooding same public dashboards; repeat of T2's load-based disruption mechanism.\",\"duplicateOf\":\"T2\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

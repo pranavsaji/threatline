@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete co-residency attack: tenant self-labels namespace to match victim's affinity term; distinct from generic label-trust threat.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Post-binding snapshot never re-resolved; relabeling silently voids approved isolation. Distinct mechanism needing own fix.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Tenant opts own namespace into victim's anti-affinity scope and spreads pods, starving victim of schedulable nodes.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"nil vs {} semantics quoted from design; silently widens term to all namespaces including other customers.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Namespace churn amplifies per-pod selector resolution and scheduler watch cache; different lever and fix than pod-count CPU threat.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Resolved namespace set and label snapshot discarded, so isolation/placement decisions cannot be reconstructed or attributed.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

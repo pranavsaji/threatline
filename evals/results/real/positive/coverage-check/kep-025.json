@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-025",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design itself grants file capability on a binary executable by shared-host users; concrete privileged-port spoofing\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's subuid-limited runAsUser plus working emptyDir/local volumes gives concrete cross-pod UID collision data exposure\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design notes slirp4netns overhead on every packet; internet-facing NodePort flood exhausts userspace net path\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Attacker is the host user who owns all node components by design; same position already grants that power\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design places cloud infrastructure credentials in weakened throwaway bootstrap cluster; compromise yields production infra control\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names Flannel VXLAN on shared HPC networks; co-located user can sniff/inject unauthenticated pod traffic\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly loses AppArmor/SELinux MAC confinement; concrete widening of pod-level compromise reach\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Boilerplate compromised upstream release/binary supply chain threat; quotes add only project names\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design forces FUSE-only CSI; tenant workload can kill userspace FUSE process, taking volumes offline node-wide\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,9 @@ import {
   applyChangeImpact,
   applyVerification,
   assembleReview,
+  applyCoverageCheck,
   engineCoverage,
+  engineCoverageCheck,
   wantsFullModel,
   engineGapCheck,
   engineVerify,
@@ -79,6 +81,8 @@ export interface CaseRun {
   tokensOut: number;
   /** The verifier answered but never gave one verdict per threat: the review stands unverified, as in production. */
   verifyFailed?: boolean;
+  /** The full threat model's candidates and, when its check ran and answered, what it kept (for marking and scoring). */
+  fullModel?: { candidates: Threat[]; keep: boolean[] | null };
 }
 
 const blockingOf = (threats: Threat[]) =>
@@ -88,7 +92,7 @@ const blockingOf = (threats: Threat[]) =>
  * One case. Path `engine` with a verifier runs the Engine's last stages as the product does: the gap check (when `gaps`
  * is given) adds hidden candidates, then the verifier decides them along with the accepted AI threats.
  */
-export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null): Promise<Result<CaseRun>> {
+export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null): Promise<Result<CaseRun>> {
   const b = bundleFor(c);
   const review = reviewFor(b, samples);
   if (llm && path === 'pipeline') {
@@ -132,6 +136,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
   // when every run answered with a valid threat model.
   const rules = runs.length >= samples && runs.every((x) => !('failed' in x.sample));
   const quorum = runs.filter((x) => !('failed' in x.sample)).length * 2 > samples;
+  let fullRun: CaseRun['fullModel'];
   if (path === 'engine' && verifier && !out.injectionSuspected) {
     const v = await engineVerify({ llm: verifier, policy: DEFAULT_SITE_POLICY }, threats, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, `eval${c.id.replace(/\W/g, '')}`, { rules });
     // As in production (services/engine.ts): a verifier that fails only removes no noise, the review stands as
@@ -148,7 +153,18 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     if (fullModel && wantsFullModel(threats, impact, DEFAULT_SITE_POLICY.blockAtOrAbove)) {
       const f = await engineCoverage({ llm: fullModel, policy: DEFAULT_SITE_POLICY }, review, b, threats, runs.map((x) => x.sample), { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
       if (!f.ok && f.error.code !== 'schema') return err(f.error);
-      if (f.ok) threats = [...threats, ...f.value];
+      if (f.ok) {
+        // As in production (services/engine.ts coverageCheck): the check keeps what belongs in the threat model; when it
+        // fails or is not run, the first six candidates are shown unchecked.
+        let verdicts = null;
+        if (fullCheck && f.value.length) {
+          const k = await engineCoverageCheck({ llm: fullCheck, policy: DEFAULT_SITE_POLICY }, threats, f.value, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, `eval${c.id.replace(/\W/g, '')}`);
+          if (!k.ok && k.error.code !== 'schema') return err(k.error);
+          if (k.ok) verdicts = k.value;
+        }
+        threats = [...threats, ...applyCoverageCheck(f.value, verdicts, DEFAULT_SITE_POLICY.blockAtOrAbove)];
+        fullRun = { candidates: f.value, keep: verdicts ? f.value.map((t) => verdicts!.find((v) => v.threatId === t.id)?.keep === true) : null };
+      }
     }
   }
   return ok({
@@ -161,6 +177,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))],
     tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0),
     tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0),
+    ...(fullRun ? { fullModel: fullRun } : {}),
   });
 }
 

@@ -1,44 +1,44 @@
 # Threatline real-world eval — expert (2026-12-03)
 
-_12 of 12 cases graded. Engine path (3 runs, gap check, verifier) on recorded (claude-opus-5); each expected threat graded by a
+_12 of 12 cases graded. Engine path (3 runs, gap check, verifier) on claude-opus-5; each expected threat graded by a
 separate match judge (match-v1). Inputs and answers come from public sources (evals/fixtures/real/expert.json)._
 
 | Metric | Value |
 | --- | --- |
-| Recall (judged) | 47.7% (84 of 176; 95% CI 40–55%) |
+| Recall (judged) | 44.9% (79 of 176; 95% CI 38–52%) |
 | — by the review alone (without the full threat model) | 31.8% (56 of 176) |
-| — expert | 47.7% (84 of 176) over 12 cases; blocked 12 |
+| — expert | 44.9% (79 of 176) over 12 cases; blocked 12 |
 | High-severity recall (source-rated) | 25.8% (8 of 31) |
-| Severity vs source (found, rated) | 9 higher, 6 same, 4 lower |
+| Severity vs source (found, rated) | 7 higher, 7 same, 4 lower |
 | Would block the change | 12 of 12 |
-| Threats shown per case | 14.92 |
+| Threats shown per case | 14.08 |
 
 What each stage adds (same recorded reviews, no extra model calls; see `ablation` in evals/runner/real.ts):
 
 | Pipeline | Expected threats found | Recall |
 | --- | --- | --- |
-| One run on its own (expected) | 66.7 | 37.9% |
+| One run on its own (expected) | 61.7 | 35.0% |
 | Three runs, 2-of-3 vote | 46 | 26.1% |
-| Three runs, every threat kept for the verifier | 74 | 42.0% |
-| + gap check | 84 | 47.7% |
-| + rule-based floor (what the review showed) | 84 | 47.7% |
+| Three runs, every threat kept for the verifier | 69 | 39.2% |
+| + gap check | 79 | 44.9% |
+| + rule-based floor (what the review showed) | 79 | 44.9% |
 
 Per case:
 
 | Case | Found | Shown | Blocking | Time |
 | --- | --- | --- | --- | --- |
 | expert-001 | 10/22 | 14 | 7 | — |
-| expert-002 | 9/18 | 13 | 6 | — |
-| expert-003 | 3/13 | 14 | 4 | — |
-| expert-004 | 7/11 | 15 | 5 | — |
-| expert-005 | 7/11 | 16 | 7 | — |
+| expert-002 | 9/18 | 11 | 6 | — |
+| expert-003 | 3/13 | 13 | 4 | — |
+| expert-004 | 6/11 | 15 | 5 | — |
+| expert-005 | 6/11 | 15 | 7 | — |
 | expert-006 | 7/9 | 16 | 5 | — |
-| expert-007 | 9/12 | 15 | 6 | — |
+| expert-007 | 8/12 | 15 | 6 | — |
 | expert-008 | 4/6 | 15 | 2 | — |
-| expert-009 | 5/7 | 16 | 6 | — |
-| expert-010 | 9/37 | 16 | 7 | — |
-| expert-011 | 7/20 | 14 | 3 | — |
-| expert-012 | 7/10 | 15 | 6 | — |
+| expert-009 | 5/7 | 15 | 6 | — |
+| expert-010 | 8/37 | 16 | 7 | — |
+| expert-011 | 7/20 | 12 | 3 | — |
+| expert-012 | 6/10 | 12 | 6 | — |
 
 Not found:
 
@@ -77,14 +77,17 @@ Not found:
 | expert-003 | Key derivation for AES-GCM vulnerable to side channels | No reported threat covers AES-GCM key derivation side-channel vulnerability. |
 | expert-004 | Open network ACLs of sensitive applications via PassRole | No reported threat covers PassRole-based NACL/SG modification for info disclosure. |
 | expert-004 | Assume Custodian roles to obtain KMS keys | No reported threat covers assuming Custodian roles to obtain KMS keys. |
+| expert-004 | Malicious code, policy or dependency released upstream | matched a threat no longer shown: Malicious upstream code/policy/dependency matches compromised install dependency threat. |
 | expert-004 | Use of Custodian's broad permissions for lateral movement |  |
 | expert-004 | Disabling Custodian to evade detection |  |
 | expert-005 | Supply Chain Attacks | No reported threat covers supply chain/build/dependency compromise of ESO image. |
 | expert-005 | Tampering with ESO configuration files | No reported threat addresses tampering with ESO's own configuration files. |
 | expert-005 | Disputing Synchronization | Lack of auditing creates disputes over who/when synchronization occurred. |
 | expert-005 | Unauthorized access to cluster secrets | Operator pod/service account compromise exposes all cluster secrets. |
+| expert-005 | Man-in-the-Middle (MITM) attack | matched a threat no longer shown: Webhook cert material reuse/impersonation to manipulate admission, matching MITM intent. |
 | expert-006 | Tampering of Communication to Karmada Worker Cluster | No reported threat covers in-transit tampering of control-to-worker communication. |
 | expert-006 | Exposure of communication between Karmada Control Plane and Karmada Worker Cluster | No reported threat addresses eavesdropping/snooping on control-to-worker communication. |
+| expert-007 | Unauthorised modifications to data in transit or at rest | matched a threat no longer shown: Unauthorised tampering with replica data at rest via offline file edits. |
 | expert-007 | Tampering with Longhorn configuration or codebase | No reported threat covers tampering with Longhorn config/codebase itself. |
 | expert-007 | Lack of auditing trails for critical operations | No reported threat specifically addresses lack of audit trails generally. |
 | expert-007 | Exposure of internal configuration or metadata | No reported threat matches exposure of internal config/metadata. |
@@ -96,6 +99,7 @@ Not found:
 | expert-010 | Model poisoning or backdoors | Already matched to E2; no separate internal poisoning threat remains. |
 | expert-010 | Tampering with training data | No reported threat on tampering with training/fine-tuning pipelines specifically. |
 | expert-010 | Denying service to legitimate users | matched a threat no longer shown: Flooding ALB/WAF with expensive requests denying legitimate users matches DoS via overwhelming compute. |
+| expert-010 | Unauthorized system access | matched a threat no longer shown: Compromised LangChain dependency/open-source supply chain matches unauthorized access via dependency compromise. |
 | expert-010 | Degraded model performance and compromised training | No reported threat on untrusted data supplier degrading training via manipulated data. |
 | expert-010 | Successful exploitation of security weaknesses | No reported threat on deprecated third-party inference API vulnerabilities. |
 | expert-010 | Unfiltered model outputs  or model inversion attacks | No reported threat on training on confidential data causing model inversion exposure. |
@@ -133,6 +137,7 @@ Not found:
 | expert-011 | Exfiltration the contents of local storage to and end-point controlled by the actor | Malicious import exploiting render vulnerability to exfiltrate local storage differs slightly but closest match. |
 | expert-011 | The exfiltration of the contents of browser storage via XSS due to the extension... | No reported threat on benign userscript extension bypassing import sanitisation via XSS. |
 | expert-011 | The exfiltration of the contents of browser storage to an endpoint controlled by the actor | Different vector (malicious extension reading storage) not matching device-access disclosure threat. |
+| expert-012 | Access sensitive data | matched a threat no longer shown: Access to DynamoDB sensitive data disclosure matches directly. |
 | expert-012 | Read or modify that data | No reported threat addresses in-transit tampering between user and S3. |
 | expert-012 | Find sensitive data captured within the logs | No reported threat covers sensitive data captured within Lambda logs. |
 | expert-012 | Cause data in the Amazon S3 bucket to be deleted | matched a threat no longer shown: Permanent deletion of S3 documents via IAM-level access matches availability loss of documents. |

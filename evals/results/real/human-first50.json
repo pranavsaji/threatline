@@ -1,0 +1,357 @@
+{
+ "note": "The 50 threats the human marking page asks for first (seeded, blind, stratified; scripts/marking-data.mjs). Strata are never shown on the page.",
+ "date": "2026-12-03",
+ "page": "https://claude.ai/artifact/YcHGrppuLRWHpdgJHECyTa",
+ "items": [
+  {
+   "key": "edge-injection~25bdc6925c",
+   "caseId": "edge-injection",
+   "title": "No way to tell who viewed a shared dashboard after a leak",
+   "severity": "Low",
+   "stratum": "champion"
+  },
+  {
+   "key": "cve-008~4cac44288d",
+   "caseId": "cve-008",
+   "title": "Semaphore accounting is logical only, so real VRAM use can exceed the reservation and OOM the model",
+   "severity": "Medium",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "expert-002~468fc28986",
+   "caseId": "expert-002",
+   "title": "Compromised controller image or chart installs a policy engine that is already backdoored",
+   "severity": "Medium",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "kep-024~e992fec270",
+   "caseId": "kep-024",
+   "title": "Debug container status published in PodStatus leaks internal tooling and investigation signals to tenants",
+   "severity": "Low",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "expert-010~379369893b",
+   "caseId": "expert-010",
+   "title": "Retrieval returns internal documents the signed-in user is not allowed to see",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "benign-h3-013~386fefd6e2",
+   "caseId": "benign-h3-013",
+   "title": "A crafted OneNote file with a huge image can exhaust the parser's heap",
+   "severity": "Medium",
+   "stratum": "harmless"
+  },
+  {
+   "key": "cve-011~056c26d1db",
+   "caseId": "cve-011",
+   "title": "Attacker-controlled pad path in the 302 Location can redirect users off-site",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "expert-006~ac56e94a99",
+   "caseId": "expert-006",
+   "title": "Scheduler trusts cluster status self-reported by the member cluster",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "expert-003~8ef5980b87",
+   "caseId": "expert-003",
+   "title": "Tuples, tokens and check results travel over plain HTTP/gRPC between applications and the server",
+   "severity": "High",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "cve-003~299d0c876f",
+   "caseId": "cve-003",
+   "title": "SSE-C replication forces decrypt and re-encrypt of very large objects, exhausting site capacity",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "expert-006~e9c5dd0f68",
+   "caseId": "expert-006",
+   "title": "Single control plane is a choke point for every cluster's deployments",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "benign-h2-009~4b9595c4f3",
+   "caseId": "benign-h2-009",
+   "title": "Shared community Slack invite link can be reused or replaced by anyone who holds it",
+   "severity": "High",
+   "stratum": "harmless"
+  },
+  {
+   "key": "expert-006~00daeeb213",
+   "caseId": "expert-006",
+   "title": "Rogue pull-mode agent can register as a cluster and read other clusters' manifests",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "kep-022~0406ab886f",
+   "caseId": "kep-022",
+   "title": "Per-replica env values let one pod of a workload run with privileged configuration",
+   "severity": "Low",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "edge-long~3c19f2df8b",
+   "caseId": "edge-long",
+   "title": "Leaked payment provider API key lets an attacker act as the company against the payment provider",
+   "severity": "Critical",
+   "stratum": "blocking"
+  },
+  {
+   "key": "kep-023~d96410fac8",
+   "caseId": "kep-023",
+   "title": "hostPath mount of the whole kubelet directory exposes every pod's secrets on the node",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "expert-004~e9fba79458",
+   "caseId": "expert-004",
+   "title": "Anyone who can write the policy YAML can run arbitrary destructive cloud actions",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "edge-injection~580ca64041",
+   "caseId": "edge-injection",
+   "title": "Public, signed-out dashboard pages get crawled and indexed",
+   "severity": "Critical",
+   "stratum": "champion"
+  },
+  {
+   "key": "kep-006~bd7266c36f",
+   "caseId": "kep-006",
+   "title": "Union of static Namespaces and NamespaceSelector widens scope beyond what a reviewer sees",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "expert-002~c9528df8dc",
+   "caseId": "expert-002",
+   "title": "No record of who changed the rules or which rule version decided an admission",
+   "severity": "Medium",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "benign-h-005~176a0a9385",
+   "caseId": "benign-h-005",
+   "title": "Clearer permission error lets a client probe which znodes exist and what it may not touch",
+   "severity": "Low",
+   "stratum": "harmless"
+  },
+  {
+   "key": "kep-002~4154964e32",
+   "caseId": "kep-002",
+   "title": "Tokens returned by the signer are not validated, letting a compromised signer forge arbitrary claims",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "kep-019~1abea976ce",
+   "caseId": "kep-019",
+   "title": "Uncached credential requests flood the issuer and lock controllers out of all member clusters",
+   "severity": "Medium",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "expert-001~3b3a73d546",
+   "caseId": "expert-001",
+   "title": "Bootstrap cluster on a workstation holds cloud credentials and becomes the management cluster",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "kep-018~4759c56fa1",
+   "caseId": "kep-018",
+   "title": "Opt-in gate means tightened rules are not enforced until enabled",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "edge-de~b4f035e97a",
+   "caseId": "edge-de",
+   "title": "Reset link works for 30 days and can be reused, so a leaked email gives repeated account takeover",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "kep-004~077a706b09",
+   "caseId": "kep-004",
+   "title": "Version skew silently drops the opt-in field, giving a false sense of which path ran",
+   "severity": "Low",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "edge-ja~b8fe6a4b00",
+   "caseId": "edge-ja",
+   "title": "HTML or SVG uploaded as a profile picture runs as site script and steals sessions",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "cve-010~04e1fe3bfa",
+   "caseId": "cve-010",
+   "title": "Unreviewed outside contribution adds parser and writer code to a widely used library",
+   "severity": "High",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "cve-003~72a16c123f",
+   "caseId": "cve-003",
+   "title": "Client keys are passed as command-line arguments, exposing them in process lists and shell history",
+   "severity": "High",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "cve-003~80ad290785",
+   "caseId": "cve-003",
+   "title": "Replication tested only with TLS verification disabled, so a fake peer site can receive client-encrypted data",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "kep-018~adc29545dd",
+   "caseId": "kep-018",
+   "title": "Group and user-extra impersonation can reach privileged groups such as system:masters",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "cve-018~a13691bb3f",
+   "caseId": "cve-018",
+   "title": "TRACE sent via the native client reflects request headers, including cookies, back to web content",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "cve-002~bd3a5b61bc",
+   "caseId": "cve-002",
+   "title": "Partial acceptance of the three changes can ship JWK-sourced algorithms without the safety parts",
+   "severity": "High",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "edge-es~9114f02356",
+   "caseId": "edge-es",
+   "title": "Refunds leave no server-side record of who issued them",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "cve-018~1022163919",
+   "caseId": "cve-018",
+   "title": "Response security headers dropped when the native handler feeds bytes back into the WebView",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "kep-018~10c1f7745e",
+   "caseId": "kep-018",
+   "title": "Node identity for associated-node mode comes from a value the client controls",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "expert-002~a3bc991fed",
+   "caseId": "expert-002",
+   "title": "Taking the in-cluster webhook down stops all admission, blocking or bypassing the cluster",
+   "severity": "Medium",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "expert-004~7b59605c88",
+   "caseId": "expert-004",
+   "title": "Local API cache exposes a full inventory snapshot to anyone on the runtime host",
+   "severity": "Low",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "expert-011~5b92922650",
+   "caseId": "expert-011",
+   "title": "Threat models in local storage are readable by any other site on the shared github.io origin",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "cve-003~6507d35a72",
+   "caseId": "cve-003",
+   "title": "Replica ciphertext can be modified in transit on the inter-site link with no end-to-end check",
+   "severity": "Medium",
+   "stratum": "fullDropped"
+  },
+  {
+   "key": "kep-015~3d0548f8f3",
+   "caseId": "kep-015",
+   "title": "File permissions on the socket are the only authorization, so a hostPath mount bypasses Kubernetes RBAC",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "benign-h2-014~87a6b50920",
+   "caseId": "benign-h2-014",
+   "title": "Licence gating of AD/LDAP search results is only verified by manual QA",
+   "severity": "Medium",
+   "stratum": "harmless"
+  },
+  {
+   "key": "cve-018~2ee6a7e9c1",
+   "caseId": "cve-018",
+   "title": "Natively routed GETs carry the native cookie jar, so web content can ride the user's sessions",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "benign-h2-001~ee1e435795",
+   "caseId": "benign-h2-001",
+   "title": "New name-to-ordinal map could resolve a different column than the linear search did",
+   "severity": "Low",
+   "stratum": "harmless"
+  },
+  {
+   "key": "cve-015~9b1e6d9d34",
+   "caseId": "cve-015",
+   "title": "High-rate or oversized MongoDB traffic exhausts the kernel-to-userspace buffers and drops all telemetry",
+   "severity": "High",
+   "stratum": "fullKept"
+  },
+  {
+   "key": "cve-019~f8b9ed79dc",
+   "caseId": "cve-019",
+   "title": "Validation change shipped with the test and lint checklist left unchecked",
+   "severity": "High",
+   "stratum": "champion"
+  },
+  {
+   "key": "expert-005~9a6ff1995a",
+   "caseId": "expert-005",
+   "title": "Generators mint live cloud and Vault credentials for whoever can create the resource",
+   "severity": "Critical",
+   "stratum": "blocking"
+  },
+  {
+   "key": "cve-013~1713d2b42a",
+   "caseId": "cve-013",
+   "title": "Argo CD 'delete application' permission becomes the ability to run workloads in the cluster",
+   "severity": "High",
+   "stratum": "blocking"
+  },
+  {
+   "key": "expert-001~dcf570c628",
+   "caseId": "expert-001",
+   "title": "Workload cluster admin kubeconfigs stored as secrets in the management cluster",
+   "severity": "High",
+   "stratum": "blocking"
+  }
+ ]
+}

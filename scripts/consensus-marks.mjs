@@ -84,12 +84,14 @@ for (const l of [
 ]) console.log(l);
 
 // The full threat model (core/coverage.ts): a sample marked by three markers with a whole-system rubric
-// (evals/results/real/full-model-marks.json), counted over the threats the reports show now (the first 6 per design).
-const fullMarks = JSON.parse(readFileSync('evals/results/real/full-model-marks.json', 'utf8')).marks;
+// (evals/results/real/full-model-marks.json), counted over the threats the reports show now (the first six its check
+// kept), matched by case and title (the check renumbers the list). scripts/full-model-check.mjs has the full comparison.
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const fullMarks = new Map(Object.entries(JSON.parse(readFileSync('evals/results/real/full-model-marks.json', 'utf8')).marks).map(([k, m]) => [`${k.split('~')[0]}~${norm(m.title)}`, m]));
 const fullShown = [];
 for (const set of SETS) {
   const r = JSON.parse(readFileSync(REPORT(set), 'utf8'));
-  for (const c of r.results) for (const t of c.threats ?? []) if (t.coverage && fullMarks[`${c.id}~T${t.n}`]) fullShown.push(fullMarks[`${c.id}~T${t.n}`]);
+  for (const c of r.results) for (const t of c.threats ?? []) if (t.coverage && fullMarks.has(`${c.id}~${norm(t.title)}`)) fullShown.push(fullMarks.get(`${c.id}~${norm(t.title)}`));
 }
 const fr = fullShown.filter((m) => m.verdict === 'real').length;
-console.log(`\nFull threat model (sample shown now): ${fullShown.length} marked, ${fr} real by majority (${pct(fr, fullShown.length)}; ${wilson(fr, fullShown.length)}), ${fullShown.filter((m) => m.verdict === 'duplicate').length} duplicate, ${fullShown.filter((m) => m.verdict === 'noise').length} noise.`);
+console.log(`\nFull threat model (dev sample, shown now): ${fullShown.length} marked, ${fr} real by majority (${pct(fr, fullShown.length)}; ${wilson(fr, fullShown.length)}), ${fullShown.filter((m) => m.verdict === 'duplicate').length} duplicate, ${fullShown.filter((m) => m.verdict === 'noise').length} noise.`);

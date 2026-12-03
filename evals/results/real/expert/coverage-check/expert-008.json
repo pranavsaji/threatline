@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Stolen kubeconfig/operator credential replay is listed boilerplate; design does not hand out the credential.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design itself pre-downloads and pulls images at runtime on every node, fanning a re-pointed tag cluster-wide.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Webhook is a described cluster-wide interception point concentrating all tenants' pod specs and secret references.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concrete CR flooding of the single shared reconcile loop any namespace user can trigger; starves other tenants.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design places daemon API credentials on every node; compromise of one node extends control to kruise objects affecting others.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Attacker-influenced registry turns the described stop-before-pull ordering into workload outage; limited reach.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"InPlaceUpdate conditions are the only record of what image runs; falsification hides the actual container.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Admission webhook calls are TLS by Kubernetes design; plaintext control-plane sniffing not described and overlaps webhook spoofing/disclosure threats.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

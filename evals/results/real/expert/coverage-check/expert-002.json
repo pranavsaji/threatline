@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Controller runs in protected cluster; flooding/evicting it blocks or bypasses all admission, a concrete availability attack.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker already needs write access to the policy configuration that controls the behaviour; equals the power gained.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Generic compromised image/chart supply-chain boilerplate; quotes add nothing system-specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Webhook hop traverses cluster networking; in-cluster network position flipping AdmissionReview response needs its own TLS/trust fix.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Rule evaluation runs on attacker-supplied manifests; pathological specs crash-loop the controller, distinct fix from resource flooding.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Readable in-cluster rule set lets any user craft compliant-but-malicious workloads; limited to reconnaissance aiding bypass.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats already-listed repudiation threat on missing record of which rule/version decided an admission.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

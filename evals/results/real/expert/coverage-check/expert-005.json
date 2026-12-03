@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-005",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Distinct from overwrite threat: tenant uses PushSecret to exfiltrate cluster Secrets to chosen remote path; own fix.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Concrete on the operator-to-provider flow: forged values written into Secrets consumed by workloads.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires write access to webhook config/cert storage, a position granting the same power; overlaps listed webhook bypass threat.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate from provider rate-limit DoS: tenant-driven Secret churn exhausts etcd/API server cluster-wide; needs its own quota fix.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Outage from deleting one's own namespace resources; requires RBAC write position over the controlling configuration.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Concrete leak path: templating/transformation errors echo provider secret material into logs, events and resource status.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Generator-specific availability attack: forced regeneration invalidates credentials in use by workloads and downstream systems.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-013",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"From side matched by group/resource/namespace only; any new object of that kind in namespace consumes the grant.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Cross-namespace wildcard cert grant lets another namespace's Gateway terminate TLS for hostnames it doesn't own.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Generic dependency/contributor compromise boilerplate; shared-enforcement risk already covered by listed consistency threat.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design itself flags Kind/Resource mismatch; per-controller translation can match unintended resource across namespaces.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Migration/defaulting misconfiguration with no attacker; operational mistake.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats listed threat of grant deletion tearing down cross-namespace listener/route config.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Revocation enforced only by controller reconcile; stalling it keeps revoked Secret/backend access live while owner believes revoked.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

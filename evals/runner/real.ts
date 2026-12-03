@@ -114,6 +114,8 @@ export interface RealCaseResult {
   tricky?: boolean;
   /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
   threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean; coverage?: boolean }>;
+  /** Every candidate the full threat model proposed, in order, and whether its check kept it (null: no check ran). */
+  fullModel?: Array<{ stride: string; severity: string; title: string; scenario: string; plain?: string; kept: boolean | null }>;
 }
 
 export interface RealOptions {
@@ -123,6 +125,8 @@ export interface RealOptions {
   live?: () => LlmPort;
   /** Run the full threat model (core/coverage.ts) where a case has no recording of it yet (resume/live). */
   coverage?: boolean;
+  /** Run the full threat model's check where a case has no recording of it yet (resume/live). */
+  coverageCheck?: boolean;
   /** The match judge's model maker (live and resume only). */
   judge?: () => LlmPort;
   samples?: number;
@@ -202,15 +206,18 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
   // The full threat model: replayed where recorded, run (resume/live) only when asked for.
   const withCoverage = o.coverage === true || loadRecording(join(base, 'coverage'), c.id) !== null;
   const full = withCoverage ? source(join(base, 'coverage'), c.id, stageMode, o.live) : null;
+  const withCheck = full !== null && (o.coverageCheck === true || loadRecording(join(base, 'coverage-check'), c.id) !== null);
+  const check = withCheck ? source(join(base, 'coverage-check'), c.id, stageMode, o.live) : null;
   const started = Date.now();
   const clean = asClean(c);
-  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null);
+  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null);
   const ms = Date.now() - started;
   if (!run.ok) return { ok: false, error: `${run.error.code}: ${run.error.message}` };
   review.save('real-v1');
   gaps.save('real-v1');
   verifier.save('real-v1');
   full?.save('real-v1');
+  check?.save('real-v1');
 
   const shown = shownOf(run.value.threats);
   const reported: MatchItem[] = shown.map((t, n) => ({ id: `T${n + 1}`, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario }));
@@ -301,6 +308,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
           ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
         };
       }),
+      ...(run.value.fullModel ? { fullModel: run.value.fullModel.candidates.map((t, n) => ({ stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario, ...(t.plainLanguage ? { plain: t.plainLanguage } : {}), kept: run.value.fullModel!.keep?.[n] ?? null })) } : {}),
     },
   };
 }

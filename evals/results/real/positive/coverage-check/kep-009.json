@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-009",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Missing independent record of validation decisions and rule changes the design itself moves inline; concrete repudiation gap.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacker-controlled resource data drives cel-go evaluation inside the apiserver serving path; distinct from author-written expensive rules.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Speculative future defaulting/conversion feature not in this design; also requires CRD-edit position already covered.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Boilerplate readable-by-anyone-with-read-access; rules are intended to be introspectable and no secret placement is described.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

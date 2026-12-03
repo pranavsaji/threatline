@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states encryption only 'where applicable'; full volume images with PII leave cluster to NFS/S3 readable in plaintext.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Engine-replica channel lacks replica authentication; forged blocks corrupt tenant volumes. Distinct from listed confidentiality threat, needs mutual auth fix.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires node-level root or hostPath write access, a position already granting the same power over replica files.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Manager is single orchestration point for every attach/provision; tenant request flood stalls storage cluster-wide.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Attacker-triggered rebuild floods shared network, stalling synchronous writes for unrelated volumes; distinct from disk-fill DoS.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Backup target endpoint resolution unauthenticated; spoofed NFS/S3 captures PII backups and feeds attacker images into restores.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No per-tenant quota on backup target; tenant inflates S3 cost and fills share, blocking others' backups and restores.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Data-retention/erasure gap, a missing feature rather than a concrete attacker action on this design.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
