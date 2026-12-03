@@ -122,6 +122,14 @@ describe('champion inbox: what it lists', () => {
     expect(c).toMatchObject({ issueId: '102', issueKey: 'PAY-2', summary: 'Partner refunds', url: 'https://one-atlas-mefc.atlassian.net/browse/PAY-2', title: 'Forged refund webhooks', stride: 'Spoofing', severity: 'Critical', raisedAt: '2026-11-08T00:00:00.000Z', reviewId: 'rev_2' });
   });
 
+  it('a doubted threat listed for information on a change with no security impact waits for no one', async () => {
+    const t = await site();
+    const a = await threatOf(t, 'rev_1', 'thr_a');
+    await t.deps.reviews.updateThreat('thr_a', { ...a, advisory: { reason: 'No security impact found in this change.' } });
+    const rows = rowsOf(await list(t));
+    expect(rows.map((r) => r.threatId)).toEqual(['thr_c', 'thr_b', 'thr_d']);
+  });
+
   it('security: never shows a threat resting only on sources the viewer cannot open (same rule as the panel); it is only counted', async () => {
     const t = await site();
     const dto = await list(t);

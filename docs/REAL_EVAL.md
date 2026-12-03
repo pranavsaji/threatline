@@ -6,7 +6,7 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-03, final code: fixes 1–9)
+## Results (2026-12-03, final code: fixes 1–10)
 
 Threatline Engine exactly as production runs it: three independent runs on `claude-opus-5`, the gap check and the
 verifier (`verify-v2`, which may lower a severity by one level: [fix 8](#what-the-eval-found-and-what-was-fixed)). The
@@ -30,10 +30,10 @@ is deterministic code, replayed on the same recordings with no model call. Each 
 | --- | --- | --- | --- | --- |
 | **Held-out 3: 25 tickets from 25 new projects, collected after calibration, run once** | **0 of 25 (95% CI 0–13%)** | **0** | 0 | 0 |
 | — of them "looks risky but isn't" | 0 of 8 | | | |
-| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 5 of 25 (20%; 9–39%); 7 before fix 8 | **1 (4%; 1–20%)**; 4 before | 4 | 0 |
-| — of them "looks risky but isn't" | 4 of 8; 5 before | | | |
-| Held-out 1: collected after fixes 1–4, used to build fix 5 | 5 of 25 (20%; 9–39%); 6 before fix 9, 8 before fix 8, 9 before fix 5 | 1 (4%; 1–20%); 2 before fix 9, 5 before fix 8 | 4 | 0; 1 before fix 9 |
-| 40 tickets the fixes were built from (not held-out) | 5 of 40 (12.5%); 10 of 40 before fixes 3–5 | 0; 1 before fix 8 | 5 | 0; 5 before |
+| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 4 of 25 (16%; 6–35%); 5 before fix 10, 7 before fix 8 | **1 (4%; 1–20%)**; 4 before fix 8 | 3; 4 before fix 10 | 0 |
+| — of them "looks risky but isn't" | 3 of 8; 5 before fix 8 | | | |
+| Held-out 1: collected after fixes 1–4, used to build fix 5 | 4 of 25 (16%; 6–35%); 5 before fix 10, 6 before fix 9, 8 before fix 8, 9 before fix 5 | 1 (4%; 1–20%); 2 before fix 9, 5 before fix 8 | 3; 4 before fix 10 | 0; 1 before fix 9 |
+| 40 tickets the fixes were built from (not held-out) | 3 of 40 (7.5%); 5 before fix 10, 10 before fixes 3–5 | 0; 1 before fix 8 | 3; 5 before fix 10 | 0; 5 before |
 
 Read held-out 3 with care: it is the only set no fix has seen, but it is easier than held-out 2. Its reviews raised
 0.2 threats per ticket (held-out 2: about 1), and the gap check found no security impact in 22 of 25 (held-out 2: 13),
@@ -113,6 +113,15 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
    threats stopped blocking, all 10 marked noise; recall is unchanged on every set and on the golden set; threats
    blocking outright are now 81% real (195 of 241; 78% before). Held-out 1 has no ticket blocked by keywords alone.
 
+10. **A champion's queue held harmless changes.** By the three-marker consensus ([below](#three-independent-markers-how-sure-are-the-marks)),
+   none of the threats waiting for a champion on changes the gap check found to have no security impact was real. Each
+   already had two independent "not a risk" signals: the gap check's judgement of the change, and the verifier's doubt
+   about the threat. Such a threat, below Critical and waiting only because the verifier doubted it (not a flagged
+   source or weak quotes), is now listed for information under the same guard as fix 5 (every run answered, nothing
+   suspected injection), and a champion can make it blocking (`core/impact.ts`). 6 threats; harmless tickets blocked
+   fell from 15 to 11 of 115 (held-out 1 and 2: 5 to 4 each; the 40 tuning tickets: 5 to 3); nothing changed on real
+   designs, expert models or edge cases, and recall and the golden gate are unchanged.
+
 **Tried and not shipped**, measured the same way:
 
 - **Folding blocking duplicates under the threat they repeat** (when the verifier kept that threat and the runs were
@@ -125,6 +134,13 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
   marked too high came down, but one real, judge-matched High threat would have become Medium. The verifier rarely
   proposes more than one level down, so the cap is not what keeps 45% of severities high; the scale the verifier is
   given is. The cap stays at one level.
+- **A verifier that reads the whole design and answers fixed questions** (`verify-v3`: what the attacker newly gains,
+  whether the change adds, widens or defends against the weakness, whether the design states it), with code deciding
+  keep from the answers. Run live on 29 real designs (a pilot, then a fixed dev subset of the odd-numbered KEPs and
+  CVE features). Against the consensus marks it raised the precision of threats blocking outright from 76% to 82% on
+  the dev subset, but it removed 35% of the real blocking threats to do so (to a champion, or by lowering them to
+  Medium, which the first marker had rated correct in 12 of 15 cases), and lost one expected risk. Ignoring its
+  severity made precision worse (76%). The current verifier stays.
 - **Ordering the champion queue by how many runs agreed.** The marks show no signal: High threats 3 of 3 runs proposed
   were 5 of 16 real, 2 of 3 were 6 of 16. The queue stays ordered by severity, then age.
 
@@ -160,6 +176,36 @@ that the judge had already matched. The full table, with the judge's reason for 
 
 Measured through `claude -p` on a developer machine, not Forge LLMs; production cost per review is in
 [PRICING.md](PRICING.md).
+
+## Three independent markers: how sure are the marks
+
+A single model's marks are one opinion. Every one of the 545 threats shown was marked again by two more independent
+markers from other model families (Claude Fable 5.2 and Claude Sonnet 5.5; one subagent per batch of about 91
+threats, design text and threats only, under opaque case labels, no set names, matches or gate state), with the same
+rubric. A threat's consensus verdict is the one at least two of the three gave (`split` when all three differ, counted
+as not real). The marks are in `evals/results/real/consensus-marks.json`; `node scripts/consensus-marks.mjs` rebuilds
+this table.
+
+The three agreed unanimously on 72% of threats (Fleiss' kappa 0.63: substantial, not near-perfect).
+
+| Threats shown | n | Real by majority (95% CI) | Real by all three |
+| --- | --- | --- | --- |
+| All | 545 | 304 (55.8%; 52–60%) | 227 |
+| **Blocking outright** (the review stands behind it) | 241 | **190 (78.8%; 73–84%)** | 149 |
+| — raised by all three runs | 91 | **84 (92.3%)** | |
+| — raised by two of three runs | 80 | 56 (70.0%) | |
+| — added by the gap check | 33 | 25 (75.8%) | |
+| Waiting for a champion (the verifier doubted it) | 68 | 22 (32.4%; 22–44%) | 16 |
+| Everything that gates Done | 309 | 212 (68.6%; 63–74%) | 165 |
+| **Threatline threats the judge matched to the answer key** | 132 | **108 (81.8%; 74–87%)** | 85 |
+| Harmless tickets (all four sets) | 62 | 4 (6.5%; 3–15%) | 2 |
+
+**The ceiling.** The markers call only 82% of the threats that match the real-world answer key real: the KEP authors'
+own risks, the published CVE advisories, the experts' threat models. A system that showed nothing but answer-key
+threats would score about 82% here. Threatline's blocking threats score 79%, and those all three runs raised score
+92%. Pushing the blocking figure much past the answer key's own would mean fitting the markers' disagreements, not
+finding more real risks; the verifier experiment above (`verify-v3`) is what that costs. What gates Done but is not
+real sits mostly in the champion's queue (32% real), where a person decides in one click.
 
 ## Threat by threat: how many of the threats shown are real
 

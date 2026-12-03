@@ -91,6 +91,9 @@ export function gateThreats<T extends Threat>(threats: readonly T[], o: { blockA
     // whatever its mark says, and so does a mark of the wrong kind (a rule-based threat is relaxed only by `rules`, an AI
     // threat only by the gap check's judgement).
     if (t.advisory && t.state === 'accepted' && t.severity !== 'Critical' && (t.origin === 'baseline') === (t.advisory.kind === 'rules')) return { ...t, state: 'covered' };
+    // A threat waiting for a champion only because the verifier doubted it, on a change with no security impact.
+    if (t.advisory && !t.advisory.kind && t.state === 'needs_human' && t.verification?.keep === false && t.grounding === 'supported' && t.origin !== 'baseline' && t.severity !== 'Critical')
+      return { ...t, state: 'covered' };
     if (t.state !== 'suppressed') return t;
     const s = t.suppression;
     const holds =

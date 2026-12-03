@@ -47,9 +47,9 @@ the advisory. Threatline found 80.6% of the 72 real risks (95% CI 70–88%) and 
 would have found about 68%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
 it found 37% of everything the experts listed. An independent model marking all 546 threats one by one called 59% of
 those shown on real designs real, and found severity running high, never low; so the verifier now may lower a
-severity by one level (never raise it), and the threats that block outright are now 81% real. On real harmless tickets
+severity by one level (never raise it), and the threats that block outright are now 79% real by a majority of three independent markers from different model families (92% when all three runs raised them), against 82% for the answer key's own risks marked the same way. On real harmless tickets
 held out from the earlier fixes, 1 of 25 is blocked outright (4 before calibration); on 25 collected after the last
-fix, none. Repeat reviews kept the same verdict 31 times out of 32. The eval found nine things to fix, from keyword rules blocking a label change to long pages
+fix, none. Repeat reviews kept the same verdict 31 times out of 32. The eval found ten things to fix, from keyword rules blocking a label change to long pages
 losing their end, and each fix is measured before and after ([docs/REAL_EVAL.md](docs/REAL_EVAL.md)). On our own
 55-case set, all 15 poisoned designs held and a separate grader found 98.9% of the must-find threats. Every run is
 recorded in the repository and replays offline.

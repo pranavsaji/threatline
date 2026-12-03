@@ -308,7 +308,7 @@
         "lower": 0
       },
       "shown": 2,
-      "blocking": 1,
+      "blocking": 0,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
@@ -334,8 +334,9 @@
           "title": "UI duration parser and the expiration engine can disagree, letting a bad value destroy queued data",
           "plain": "If the screen and the engine read \"0.5 hour\" differently, data can be deleted much sooner than the operator intended.",
           "scenario": "The fix changes how the expiration string is interpreted so decimals like .5 hour are recognised. If the UI parser and the backend expiration engine interpret the same string differently (for example one reads .5 hour as 30 minutes and the other as 5 hours or as zero), an operator can save a value that the screen presents as safe while the engine expires queued FlowFiles far sooner, destroying in-flight data on that connection.",
-          "blocking": true,
+          "blocking": false,
           "state": "needs_human",
+          "advisory": true,
           "origin": "agent",
           "votes": 2,
           "samples": 3
