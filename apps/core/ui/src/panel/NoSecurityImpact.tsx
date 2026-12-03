@@ -12,7 +12,8 @@ import type { Threat } from '../types.js';
  * its accepted, non-Critical AI threats are listed for information and gate nothing.
  */
 export function NoSecurityImpact({ threats }: { threats: readonly Threat[] }) {
-  const advisory = threats.filter((t) => t.advisory);
+  // Keyword-rule advisories (kind `rules`) have their own note on the card; this banner is the gap check's judgement.
+  const advisory = threats.filter((t) => t.advisory && !t.advisory.kind);
   if (advisory.length === 0) return null;
   const reason = advisory[0]!.advisory!.reason.replace(/^No security impact found in this change:?\s*/, '');
   return (

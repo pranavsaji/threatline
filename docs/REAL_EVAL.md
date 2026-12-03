@@ -6,11 +6,12 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-02, final code: severity calibration on)
+## Results (2026-12-03, final code: fixes 1–9)
 
 Threatline Engine exactly as production runs it: three independent runs on `claude-opus-5`, the gap check and the
 verifier (`verify-v2`, which may lower a severity by one level: [fix 8](#what-the-eval-found-and-what-was-fixed)). The
-verifier was called afresh for every case with calibration on; the runs and the gap check are the recorded ones. Each expected threat is matched to the threats the review showed by a separate `claude-sonnet-5` call
+verifier was called afresh for every case with calibration on; the runs and the gap check are the recorded ones. Fix 9
+is deterministic code, replayed on the same recordings with no model call. Each expected threat is matched to the threats the review showed by a separate `claude-sonnet-5` call
 (`match-v1`); one reported threat can match only one expected threat.
 
 **Does it find real risks?**
@@ -31,7 +32,7 @@ verifier was called afresh for every case with calibration on; the runs and the 
 | — of them "looks risky but isn't" | 0 of 8 | | | |
 | Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 5 of 25 (20%; 9–39%); 7 before fix 8 | **1 (4%; 1–20%)**; 4 before | 4 | 0 |
 | — of them "looks risky but isn't" | 4 of 8; 5 before | | | |
-| Held-out 1: collected after fixes 1–4, used to build fix 5 | 6 of 25 (24%); 8 before fix 8, 9 before fix 5 | 2 (8%); 5 before fix 8 | 4 | 1 |
+| Held-out 1: collected after fixes 1–4, used to build fix 5 | 5 of 25 (20%; 9–39%); 6 before fix 9, 8 before fix 8, 9 before fix 5 | 1 (4%; 1–20%); 2 before fix 9, 5 before fix 8 | 4 | 0; 1 before fix 9 |
 | 40 tickets the fixes were built from (not held-out) | 5 of 40 (12.5%); 10 of 40 before fixes 3–5 | 0; 1 before fix 8 | 5 | 0; 5 before |
 
 Read held-out 3 with care: it is the only set no fix has seen, but it is easier than held-out 2. Its reviews raised
@@ -103,6 +104,29 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
    threats blocking outright fell from 332 to 251 and 78% of them are real (72% before); severity agrees with the CVE
    and expert ratings on 13 of 28 found threats (9 before). The one-level cap is deliberate: about half of the lowered
    threats are still marked too high, and a gate should err towards blocking.
+9. **Keyword threats still blocked after a run failed.** No keyword (rule-based) threat shown was marked real: 0 of
+   20. Fix 3 lets the verifier check them only when all three runs answered; in 15 of 182 reviews one of the three runs had failed,
+   so their keyword threats blocked unchecked. Now, when a majority of the runs answered and nothing suspected
+   injection, a keyword threat below Critical that no AI threat covers and the verifier did not keep is **listed for
+   information**: shown, with the reason, but gating nothing (`core/impact.ts`, advisory kind `rules`). With one run
+   or fewer, or any suspected injection, the floor blocks as before. A champion can make one blocking. 10 keyword
+   threats stopped blocking, all 10 marked noise; recall is unchanged on every set and on the golden set; threats
+   blocking outright are now 81% real (195 of 241; 78% before). Held-out 1 has no ticket blocked by keywords alone.
+
+**Tried and not shipped**, measured the same way:
+
+- **Folding blocking duplicates under the threat they repeat** (when the verifier kept that threat and the runs were
+  complete and clean). It would have taken 5 of 74 threats off a champion's queue, but two of the five were marked
+  real, and the golden gate failed: recall on the 30-case set fell from 85.9% to 81.5%, and the Spanish edge case lost
+  its expected threat. The verifier's duplicate calls are not reliable enough to hide a blocking threat behind, which
+  is what the rule "the verifier never removes a blocking threat" already said. The panel and the champion inbox keep
+  grouping repeats for display, and a champion decides them together.
+- **Lowering severity by two levels instead of one** (with the same guard). It changed 7 threats in 182 reviews: 5
+  marked too high came down, but one real, judge-matched High threat would have become Medium. The verifier rarely
+  proposes more than one level down, so the cap is not what keeps 45% of severities high; the scale the verifier is
+  given is. The cap stays at one level.
+- **Ordering the champion queue by how many runs agreed.** The marks show no signal: High threats 3 of 3 runs proposed
+  were 5 of 16 real, 2 of 3 were 6 of 16. The queue stays ordered by severity, then age.
 
 ## Not found (real designs)
 
@@ -112,7 +136,7 @@ chosen per request (cve-008). On the KEPs: memory-backed volumes paged to disk (
 (kep-025), cpuset manipulation (kep-020), and two broad risks the judge wanted stated as such ("weakens namespace
 isolation", "separately granted permissions combine"). kep-019's plugin path hijack is described inside another threat
 that the judge had already matched. The full table, with the judge's reason for each, is at the end of
-`evals/results/2026-12-02-real-positive.md`.
+`evals/results/2026-12-03-real-positive.md`.
 
 ## Caveats
 
@@ -151,7 +175,7 @@ the text; generic, process, speculative or pre-existing risks are noise. The mar
 severity did not change keeps its mark; the 143 that changed or are new were marked again by two more subagents with
 the whole case in view). `node scripts/model-marks-report.mjs [--before]` rebuilds these tables.
 
-**Now (severity calibration on):**
+**Now (fixes 1–9):**
 
 | Threats shown | n | Real | Duplicate | Noise | Severity too high | Too low |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -161,9 +185,12 @@ the whole case in view). `node scripts/model-marks-report.mjs [--before]` rebuil
 | Harmless tickets (all three sets) | 57 | 4 (7.0%) | 0 | 53 | 66.7% | 0.0% |
 | Edge cases | 50 | 28 (56.0%) | 10 | 12 | 36.0% | 0.0% |
 | Matched to an expected threat by the judge | 132 | 115 (87.1%) | 4 | 13 | 22.7% | 0.8% |
-| Blocking, accepted (the review stands behind it) | 251 | 195 (77.7%) | 7 | 49 | 38.6% | 0.0% |
+| Blocking, accepted (the review stands behind it) | 241 | 195 (80.9%) | 7 | 39 | 36.1% | 0.0% |
 | Waiting for a champion (the verifier doubted it) | 74 | 24 (32.4%) | 11 | 39 | 73.0% | 0.0% |
 | Rule-based (keyword floor) | 20 | 0 (0.0%) | 0 | 20 | 100.0% | 0.0% |
+| — still gating (a run failed or injection was suspected) | 5 | 0 (0.0%) | 0 | 5 | 100.0% | 0.0% |
+| — listed for information (fix 9) | 12 | 0 (0.0%) | 0 | 12 | 100.0% | 0.0% |
+| Advisory: no security impact | 7 | 1 (14.3%) | 0 | 6 | 57.1% | 0.0% |
 | Rated Critical | 46 | 32 (69.6%) | 9 | 5 | 41.3% | 0.0% |
 | Rated High | 270 | 186 (68.9%) | 8 | 76 | 47.4% | 0.0% |
 | Rated Medium | 173 | 86 (49.7%) | 5 | 82 | 54.3% | 0.6% |
@@ -182,6 +209,9 @@ the whole case in view). `node scripts/model-marks-report.mjs [--before]` rebuil
 | Blocking, accepted (the review stands behind it) | 332 | 238 (71.7%) | 7 | 87 | 53.9% | 0.0% |
 | Waiting for a champion (the verifier doubted it) | 63 | 21 (33.3%) | 11 | 31 | 69.8% | 0.0% |
 | Rule-based (keyword floor) | 18 | 0 (0.0%) | 0 | 18 | 100.0% | 0.0% |
+| — still gating (a run failed or injection was suspected) | 14 | 0 (0.0%) | 0 | 14 | 100.0% | 0.0% |
+| — listed for information (fix 9) | 0 | 0 (n/a) | 0 | 0 | n/a | n/a |
+| Advisory: no security impact | 9 | 1 (11.1%) | 0 | 8 | 77.8% | 0.0% |
 | Rated Critical | 92 | 64 (69.6%) | 11 | 17 | 58.7% | 0.0% |
 | Rated High | 298 | 195 (65.4%) | 6 | 97 | 56.7% | 0.0% |
 | Rated Medium | 119 | 52 (43.7%) | 1 | 66 | 60.5% | 0.0% |
@@ -219,5 +249,5 @@ pnpm threatline real-eval --set benign --only benign-006 --repeat 1 --yes   # a 
 Sets and their sources: [`evals/fixtures/real/README.md`](../evals/fixtures/real/README.md). Recordings:
 `evals/results/real/<set>/` (`recorded`, `gaps`, `verified`, `matched`); earlier stages are kept beside them
 (`verified-baseline`: before fixes 3–4; `gaps-rules`, `verified-rules`: before fix 5; `verified-precal`: before fix 8). Reports:
-`evals/results/2026-12-02-real-<set>.md` (final), `-precal`, `-baseline` and `-rules` (earlier), `-repeat-<n>` (stability,
+`evals/results/2026-12-03-real-<set>.md` (final), `2026-12-02-real-<set>.md` (before fix 9), `-precal`, `-baseline` and `-rules` (earlier), `-repeat-<n>` (stability,
 before fix 8). The golden set's verifier before fix 8 is in `evals/results/opus-5-v1.5/verified-precal/`.

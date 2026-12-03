@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { ok } from '@threatline/shared';
 import type { LlmPort } from '@threatline/core';
 import { CLEAN_CASES } from '../fixtures/cases.js';
-import { ablation, benignAblation, ci, loadRealCases, realReportMarkdown, runRealCase, runRealEval, summarizeReal, wilson, type RealCase, type RealCaseResult, type RealReport } from './real.js';
+import { ablation, benignAblation, ci, judgedIds, loadRealCases, realReportMarkdown, runRealCase, runRealEval, summarizeReal, wilson, type RealCase, type RealCaseResult, type RealReport } from './real.js';
 
 const dirs: string[] = [];
 const tmp = () => {
@@ -205,5 +205,23 @@ describe('confidence intervals and the stage ablation', () => {
       results: [result('b-1', 0, [t({ blocking: false, advisory: true })]), result('b-2', 0, [t({ severity: 'Low', blocking: false, advisory: true })])],
     };
     expect(benignAblation(r)).toEqual({ cases: 2, blocked: 0, withoutImpact: 1 });
+  });
+});
+
+describe('judgedIds (reusing the judge when a later stage only removed threats)', () => {
+  const judged = [
+    { id: 'T1', stride: 'Spoofing', title: 'A' },
+    { id: 'T2', stride: 'Tampering', title: 'B' },
+    { id: 'T3', stride: 'Spoofing', title: 'C' },
+  ];
+  const item = (id: string, stride: string, title: string) => ({ id, stride: stride as never, severity: 'High' as const, title, scenario: '' });
+  it('maps the judged ids to the shown ones when threats were only removed, in order', () => {
+    expect(judgedIds(judged, [item('T1', 'Spoofing', 'A'), item('T2', 'Spoofing', 'C')])).toEqual(new Map([['T1', 'T1'], ['T3', 'T2']]));
+    expect(judgedIds(judged, judged.map((x) => item(x.id, x.stride, x.title)))).toEqual(new Map([['T1', 'T1'], ['T2', 'T2'], ['T3', 'T3']]));
+  });
+  it('needs the judge again when a threat was added, changed or reordered', () => {
+    expect(judgedIds(judged, [item('T1', 'Spoofing', 'D')])).toBeNull();
+    expect(judgedIds(judged, [item('T1', 'Spoofing', 'C'), item('T2', 'Spoofing', 'A')])).toBeNull();
+    expect(judgedIds(judged, [item('T1', 'Tampering', 'A')])).toBeNull();
   });
 });

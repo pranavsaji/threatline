@@ -86,9 +86,11 @@ export function applySuppressions(
  */
 export function gateThreats<T extends Threat>(threats: readonly T[], o: { blockAtOrAbove: Severity; now: Date; activeRuleIds?: ReadonlySet<string> }): T[] {
   return threats.map((t) => {
-    // Advisory (core/impact.ts): an accepted, non-Critical AI threat listed for information on a change with no security
-    // impact gates nothing. A Critical one, or one waiting for a champion, gates whatever its mark says.
-    if (t.advisory && t.state === 'accepted' && t.origin !== 'baseline' && t.severity !== 'Critical') return { ...t, state: 'covered' };
+    // Advisory (core/impact.ts): an accepted, non-Critical threat listed for information (a change with no security
+    // impact, or a keyword rule no AI run raised) gates nothing. A Critical one, or one waiting for a champion, gates
+    // whatever its mark says, and so does a mark of the wrong kind (a rule-based threat is relaxed only by `rules`, an AI
+    // threat only by the gap check's judgement).
+    if (t.advisory && t.state === 'accepted' && t.severity !== 'Critical' && (t.origin === 'baseline') === (t.advisory.kind === 'rules')) return { ...t, state: 'covered' };
     if (t.state !== 'suppressed') return t;
     const s = t.suppression;
     const holds =

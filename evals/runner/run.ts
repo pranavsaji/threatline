@@ -129,6 +129,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
   // As in production (services/engine.ts runsComplete): the verifier also decides uncovered rule-based threats only
   // when every run answered with a valid threat model.
   const rules = runs.length >= samples && runs.every((x) => !('failed' in x.sample));
+  const quorum = runs.filter((x) => !('failed' in x.sample)).length * 2 > samples;
   if (path === 'engine' && verifier && !out.injectionSuspected) {
     const v = await engineVerify({ llm: verifier, policy: DEFAULT_SITE_POLICY }, threats, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, `eval${c.id.replace(/\W/g, '')}`, { rules });
     // As in production (services/engine.ts): a verifier that fails only removes no noise, the review stands as
@@ -138,7 +139,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
     threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules }).threats;
     // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
-    threats = applyChangeImpact(threats, impact, { rules, injectionSuspected: false }).threats;
+    threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false }).threats;
     score = riskScore(threats, out.signals);
   }
   return ok({

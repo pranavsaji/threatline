@@ -16,6 +16,7 @@ const SCREENS = [
   '?state=advisory',
   '?state=repeats',
   '?state=calibrated',
+  '?state=keywordOnly',
   '?state=reviewing',
   '?state=injection',
   '?state=failed',

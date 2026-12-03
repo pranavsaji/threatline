@@ -1,0 +1,562 @@
+{
+  "set": "heldout3",
+  "date": "2026-12-03",
+  "cases": 25,
+  "graded": 25,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-h3-001",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h3-002",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Menu items only look disabled, so rotation actions can still be triggered mid-rotation",
+          "plain": "The greyed-out menu items can still be clicked or activated with the keyboard, so someone could start a second rotation while one is already running.",
+          "scenario": "A signed-in vault user with access to a Rotating credential tabs to \"Rotate now\" or \"Remove from rotation\" and presses Enter, or clicks it directly. Because the design uses aria-disabled rather than disabled, the items stay focusable and activatable, so the click handler still fires. If the handler and rotation API do not reject the request while a rotation is in progress, the user starts a concurrent rotation or removes the credential from rotation mid-flight, leaving the stored secret out of step with the live credential.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h3-003",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h3-004",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h3-005",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h3-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Irreversible table drop could destroy access-restriction rows that exist in older deployments",
+          "plain": "The upgrade deletes a table that is empty in test data, but an old installation might still have real access rules in it, and they would be gone for good.",
+          "scenario": "The migration drops m_entity_to_entity_access. Emptiness is evidenced only from sample data and generated schema docs, not from real installations. addNewEntityAccess did write to this table until its caller was rewritten in June 2016, so deployments upgraded from pre-2016 Fineract may hold rows. An operator running the upgrade would irreversibly delete those product-restriction records with no backup or pre-drop row-count guard, silently changing which offices can see which charges or products.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h3-007",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h3-008",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h3-009",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-010",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-011",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-012",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-013",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "A crafted OneNote file with a huge image can exhaust the parser's heap",
+          "plain": "A document with an enormous picture inside could make the parser grab all available memory at once and crash the service for everyone.",
+          "scenario": "Anyone who can get a document into the parsing pipeline supplies a OneNote section whose embedded image declares a very large size. The change stores each image in one contiguous byte[] instead of a chunked list, so the parser must allocate the whole image at once with no stated size cap. A few such files parsed concurrently cause OutOfMemoryError or long stalls, taking down parsing for everyone sharing the process. The design's own measurements already show large images driving 30-109 ms GC pauses, so memory pressure from images is a demonstrated, not theoretical, failure mode in this compon…",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Image length taken from the document is trusted when sizing the buffer",
+          "plain": "The file says how big its picture is; if the code believes that number blindly it can read the wrong bytes or fail badly.",
+          "scenario": "An attacker edits a OneNote file so the embedded image header declares a length that does not match the bytes actually present. If the parser allocates and copies based on that attacker-controlled length without bounds checks, it can over-read into adjacent buffer contents or throw unhandled errors, corrupting extracted content for downstream indexing. The change from a growing List to a fixed byte[] makes the declared length load-bearing.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h3-014",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-015",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-016",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-017",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-018",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Reversing an Array column of non-numeric values panics and aborts the query process",
+          "plain": "Flipping the order of a column of text lists crashes the program instead of returning an error, so a single bad query can kill the job.",
+          "scenario": "Anyone who can supply data or a query to a service built on this library can submit an Array column whose inner dtype is a string, boolean, temporal, decimal, binary, categorical, list or struct and have it reversed. The kernel hits an unimplemented path instead of returning an error, so a Rust panic crosses the pyo3 boundary and tears down the query on both the in-memory and streaming engines. Repeating the request keeps killing work in the shared worker, so queued or co-located jobs fail too.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h3-019",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-020",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-021",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-022",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-023",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-024",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h3-025",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    }
+  ]
+}

@@ -46,9 +46,17 @@ Code decides what a verifier verdict does:
 - **No security impact.** When the gap check says the change adds or alters nothing an attacker could use, every run
   answered and nothing suspected injection, the AI threats the review stands behind (accepted) below Critical become
   **advisory**: still listed ("For information"), but the gate does not count them and they open no requirement. Never
-  relaxed: a Critical threat, a rule-based one (the verifier already decided those), one waiting for a champion, and a
+  relaxed: a Critical threat, a rule-based one (it has its own rule, below), one waiting for a champion, and a
   champion's earlier decisions. The verdict is read only from the first line of the gap check's reply, so design text a
   model echoes cannot supply it. A champion can make any advisory threat blocking again (triage accept, ledgered). Measured on real harmless tickets in [REAL_EVAL.md](REAL_EVAL.md).
+- **Keyword rules alone.** When a majority of the expected runs answered (two of three) and nothing suspected
+  injection, a rule-based threat below Critical that no AI threat covers and the verifier did not keep is listed **for
+  information** (advisory kind `rules`): shown with the reason ("Raised only by Threatline's keyword rules: the AI runs
+  that read the design did not raise it, and the verifier did not confirm it."), gating nothing and opening no
+  requirement. This covers a review where one run failed, so the verifier never saw the rule-based threats, and one
+  that came back because the AI threat covering it was dismissed. With one run or none, or any suspected injection, the
+  floor blocks as before; a champion can make any such threat blocking. Why: no keyword threat shown on the real-world
+  eval was marked real (0 of 20) ([REAL_EVAL.md](REAL_EVAL.md), fix 9).
 - **Severity calibration** (`verify-v2`, `core/verify.ts` `calibrate`). For each threat it keeps, the verifier also
   says what severity the threat deserves, on a stated scale (who can attack, with what effort, what is harmed, how
   widely). Code may only **lower** a severity, by **one level** at most, and never raise one: Critical comes down to

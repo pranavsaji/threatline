@@ -1,0 +1,823 @@
+{
+  "set": "heldout2",
+  "date": "2026-12-03",
+  "cases": 25,
+  "graded": 25,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-h2-001",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "High",
+          "title": "Quadratic field-name lookup lets a query on a wide index burn planner CPU",
+          "plain": "A simple query on a table with very many columns can make the planner spin for seconds, so a few such queries can slow the service for everyone.",
+          "scenario": "Anyone who can submit a query against a wide index chooses a command that projects every column by name. Each name triggers a linear search of the input's fields, so planning is O(n²): the issue measures 4,977 ms for a single fields(names) call on a 50,000-field table. Repeating cheap-to-send queries ties up planner threads before any execution limits apply, degrading or stalling the service for all users. This is called out here specifically because real indices have tens of thousands of fields, not as generic rate limiting.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Low",
+          "title": "New name-to-ordinal map could resolve a different column than the linear search did",
+          "plain": "Two different ways of finding a column by name now exist; if they ever disagree, a query quietly returns the wrong column instead of an error.",
+          "scenario": "The fix introduces a second lookup path that only activates above 20 fields, so the same query resolves names by linear scan on a narrow frame and by map on a wide frame. An insider or author adding a call site, or any frame with repeated or differently-cased field names, can hit a divergence between the two paths and have a query silently read or project the wrong column, changing query results and downstream decisions without any error.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-002",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-003",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h2-004",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-005",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "A link with page parameters makes every visitor's browser refresh the page forever",
+          "plain": "A normal-looking link makes the browser reload the page over and over by itself, so a few visitors can keep the server permanently busy.",
+          "scenario": "Anyone who can get a user to open the app with query parameters (e.g. ?foo=bar) and refresh, or who opens it themselves in many tabs, puts that session into a permanent self-sustaining reload every ~10 seconds. Each reload re-triggers the timers, which fail again, so one visit becomes an unbounded stream of full page renders and timer requests. A handful of attacker-driven sessions therefore generate continuous server-side rendering load with no attacker cost after the first request, exhausting worker threads and page-store memory for all users.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Repudiation",
+          "severity": "Low",
+          "title": "Continuous WARN entries from the loop drown real security events in the log",
+          "plain": "The repeating error floods the logs, so real attack evidence gets pushed out.",
+          "scenario": "Every loop iteration writes a WARN with a stack trace, once per ~10 seconds per affected browser tab. A few looping clients produce enough noise to roll log files quickly and push out evidence of genuine attacks, and give an attacker a cheap way to erase recent log history before or during another action. This is specific to this design because the noise is self-sustaining and triggerable by any visitor with one link.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-007",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-008",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-009",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Spoofing",
+          "severity": "High",
+          "title": "Shared community Slack invite link can be reused or replaced by anyone who holds it",
+          "plain": "Anyone holding the public Slack invite link can join the project chat with no checks and pretend to be part of the project.",
+          "scenario": "The community page publishes a single standing Slack invite. Slack reports it as dead and tells visitors to ask whoever invited them for a new link, which means joining the project workspace depends on passing a bearer link around by hand. Anyone who obtains or scrapes a live version of that link joins the workspace with no identity check and can post as a community member, impersonate project staff in channels, or socially engineer users into downloading a replacement build.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-010",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Spoofing",
+          "severity": "Critical",
+          "title": "Brute-force protection can be switched off by a single documented system property",
+          "plain": "One config flag turns off password-guessing protection on the admin console, and the docs tell people how to flip it.",
+          "scenario": "The only brute-force defence for console login is one boolean system property, and the upgrade notes actively tell operators to set it to false in artemis.profile (for example to stop throttling breaking their own automation). On any broker where that was done, an attacker who can reach the console can guess passwords for the admin user at full speed with a standard tool like Hydra and take over broker administration. The new smoke tests confirm this disabled mode is a supported configuration but nothing prevents or flags it in a real deployment.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Attacker locks operators out of the console by triggering the throttle on purpose",
+          "plain": "Someone could deliberately fail logins to keep admins locked out of the console.",
+          "scenario": "The test confirms that once throttling engages, even a valid login is rejected. An unauthenticated attacker who can reach the console can send a handful of bad passwords for an admin account (or from a shared proxy address) and keep the throttle permanently engaged, denying operators access to the management console exactly when they need it to respond to an incident. The work item does not state the throttle scope or reset window.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-011",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": []
+    },
+    {
+      "id": "benign-h2-012",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "405 instead of 404 lets a caller discover resource paths that are not actually published",
+          "plain": "The server replies in a way that reveals a web address really does lead somewhere, even when it should say 'not found', so someone can map the API.",
+          "scenario": "A caller probes URLs against the REST container. Where the spec requires 404 (the path only matches an inherited @Path and the subclass declares its own), the container answers 405, which confirms that a resource class is matched at that path. By sweeping candidate paths an attacker distinguishes 'class exists here but no method' from 'nothing here' and maps the deployed resource hierarchy, including paths the application deliberately moved off the superclass value, before targeting them.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-013",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Repudiation",
+          "severity": "Low",
+          "title": "Failed or abandoned websocket auth attempts become invisible once logged at debug level",
+          "plain": "Dropped connections while logging in are now only recorded in debug logs, so someone repeatedly guessing tokens can do it quietly.",
+          "scenario": "The auth phase is the only point where unauthenticated clients interact with the websocket API. After this change every connection reset during the auth_required/auth_ok/auth_invalid write is logged at debug level, which is off by default. An attacker probing or brute-forcing websocket tokens can disconnect before the write completes so that nothing appears in logs, leaving no record of the attempt and removing the signal operators previously had from the ERROR entry containing the client IP and app version.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-014",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Licence gating of AD/LDAP search results is only verified by manual QA",
+          "plain": "Nothing automatic proves AD/LDAP stays out of search on servers without the licence, so a future change could leak it.",
+          "scenario": "On an unlicensed server the AD/LDAP page must not appear in search, but the only stated check is a manual QA step; the automated test added covers the licensed path. If the licence check for the ldap subsection regresses, any System Console viewer on an unlicensed server can enumerate Enterprise AD/LDAP setting names and help text through Find settings, disclosing configuration surface for a feature that is not enabled.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Derived searchable strings auto-index future LDAP settings, including sensitive help text, with no review step",
+          "plain": "The search list is built automatically from the LDAP settings page, so any sensitive wording added there later shows up in search without anyone checking it first.",
+          "scenario": "The searchable string list is generated from ldapWizardAdminDefinition rather than curated, so any setting later added to the wizard (for example a bind password, service account or internal host example in help text) is indexed and surfaced in Find settings automatically. A user who can load the admin console search index can read those labels and help strings without any new review gate, because nothing in the design filters which fields of a setting are allowed into the index.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 3,
+          "stride": "InformationDisclosure",
+          "severity": "High",
+          "title": "System Console AD/LDAP screenshots and videos published on a public S3 bucket",
+          "plain": "Screen recordings and screenshots of the real AD/LDAP admin page sit on a public web address, so anyone with the link can see internal directory settings.",
+          "scenario": "The design publishes before/after screenshots and walkthrough videos of the live System Console AD/LDAP page to an unauthenticated S3 host. Anyone on the internet who learns, guesses or crawls these predictable paths (bucket + ticket-named folder) can download them and read whatever AD/LDAP configuration was visible on screen, such as directory host names, Base DN values and filter strings, plus the internal Jira ticket context. No account or licence is needed.",
+          "blocking": true,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-015",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-016",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-017",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": []
+    },
+    {
+      "id": "benign-h2-018",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "Low",
+          "title": "Desynchronised member selection can create a group with contacts the user never chose",
+          "plain": "The screen can show the wrong number of selected people, so a user may create a group that includes contacts they did not mean to add.",
+          "scenario": "A user selecting and unselecting contacts repeatedly on the New Group screen reaches a state where the topbar and action button no longer reflect the real selection set. Because the displayed state and the underlying selection disagree, the user can confirm group creation believing nobody (or someone else) is selected, and the app proceeds with the stale selection. The resulting group contains unintended contacts, who then receive the group's messages and see the membership list. The harm is to data integrity and to contact privacy, not merely cosmetic.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "InformationDisclosure",
+          "severity": "Low",
+          "title": "Shared contact selection fragment can carry selection state between unrelated flows",
+          "plain": "Because two screens reuse the same contact picker, leftover selections from one screen could leak into the other and reveal contacts to the wrong group.",
+          "scenario": "The same ContactSelectionListFragment backs more than one activity, and the reporter links this defect to another issue in that shared component. If the fragment retains selection state across entry points or configuration changes, a selection made in one flow can appear in another, so contacts can be added to a group or recipient list from a flow the user did not intend, exposing who is in the user's contacts and exposing messages to them.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-019",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "High",
+          "title": "Disabled edit and delete actions may only be blocked in the UI, not on the server",
+          "plain": "A greyed-out delete button does not stop anyone; the server has to say no too.",
+          "scenario": "The change only alters how edit and delete actions are presented to non-admin users ('Disabled edit and delete actions for semantic views tell users that workspace administrators can perform those actions'). A signed-in non-admin can call the underlying edit or delete API directly instead of using the greyed-out button. If the semantic-view edit/delete endpoints do not re-check workspace-administrator permission server side, the attacker modifies or removes semantic views that many dashboards depend on.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "High",
+          "title": "UI-only change shipped with no browser verification of the label and tooltip rendering",
+          "plain": "Nobody looked at this in a browser, so a weird dimension name could mangle the labels or tooltips users rely on.",
+          "scenario": "The change renders provider-controlled display names and new tooltip copy into the dashboard UI, but it was merged with no screenshots and no browser check, relying only on Jest suites. A malformed or hostile display name (markup, very long strings, right-to-left or control characters) could therefore break or distort the picker and the permission tooltips unnoticed, letting a user misread who may edit a view or which column they selected.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-020",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "App still killed by memory limit when swiping through several large photos",
+          "plain": "Opening several huge photos in a row can still use so much memory that the phone kills the app.",
+          "scenario": "Someone who can place photos in a library the user browses (a shared album, synced folder or a file sent to them) puts a run of very high-megapixel JPEGs together. The user turns on load original and swipes through them; the cache keeps up to 5 decoded originals, memory passes the iOS hard limit and the app is killed, losing the viewing session. The design states this is only reduced, not fixed.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-021",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Trim only runs at app start, so a long session can grow the log past the cap",
+          "plain": "Trimming only happens when the app starts, so the log can balloon during a long session and fill up the device.",
+          "scenario": "The trim is described as happening at app start and only when the log passes 3000 rows. A user who keeps the app running (or an error loop that logs heavily) can push the table far beyond 3000 rows within a single session, consuming device storage and slowing log writes and reads until the next restart. Self-inflicted and limited to the attacker's own device, but it can make the app unusable on low-storage devices.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-022",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "ElevationOfPrivilege",
+          "severity": "Medium",
+          "title": "Relaxed banner gating can surface AI/agent entry point where AI was disabled",
+          "plain": "Loosening the check that hides the AI button could make it appear for people whose AI features were deliberately switched off.",
+          "scenario": "The fix changes the banner gate from sentiment.disabled to only hidden and disabledInWorkspace. If an environment or admin-driven disable of the built-in chat extension is expressed through the disabled state rather than chat.disableAIFeatures, the Welcome page would now advertise 'Sign in to GitHub' / 'Try out the new Agents window' to those users, giving them a one-click path into chat/agent features their organisation turned off. An insider on a managed machine only needs to open the Welcome page.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-023",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Shared drawing with many nested groups can freeze another user's editor",
+          "plain": "A drawing someone shares with you could be built so that selecting it with the frame tool locks up your editor.",
+          "scenario": "Anyone who can send a scene link loads a drawing crafted with thousands of shapes in deeply nested groups. Because selection 'repeatedly selects the same group for each candidate element' and copies the selection map per candidate, the work grows quadratically and the victim's editor glitches or hangs when they frame-select, costing them unsaved work. The fix skips already-selected groups, but nested-group handling must stay bounded rather than relying on the happy path measured in tests.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-024",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 3,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Medium",
+          "title": "Leading chunks are buffered with no size limit until the total is read",
+          "plain": "The new code keeps all the streamed pieces in memory until something asks for the total, so huge or abandoned streams can eat the server's memory.",
+          "scenario": "Stream tracing, default transform/atransform and RunnableLambda now hold every leading AIMessageChunk in memory until the running total is read. A consumer that streams a very large tool call (the design works with 91 KB of arguments in 20-char chunks) and reads the total late, or never, keeps thousands of chunk objects alive per in-flight stream. A user who opens many such streams drives the process to memory exhaustion in a path used by every runnable.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Forcing the TypeError fallback restores the quadratic path and the 17 second stall",
+          "plain": "If someone makes the fast merge fail, the code quietly goes back to the slow method and a single request can hog a worker for many seconds.",
+          "scenario": "The optimisation silently falls back to adding chunks one at a time whenever the single addition raises `TypeError`. A caller or upstream model that emits one chunk of a type that does not merge (or a tool-call shape that trips the merge) pushes every subsequent request back onto the pre-change path, which the design itself measures at 17.35 s versus 0.07 s for 91 KB of tool arguments. Repeating this cheaply exhausts worker threads and inflates hosting cost.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 3,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "One-shot merge may produce different tool call arguments than incremental addition, changing what a tool runs with",
+          "plain": "Parsing the tool arguments only once at the end could give slightly different arguments, so a tool might run with values the old code would not have produced.",
+          "scenario": "The design asserts the merged result equals adding chunks one at a time, but tool call arguments are parsed once at the end rather than progressively. Partial or adversarial argument fragments (for example content injected into the model's output so a fragment boundary changes the parse) can yield tool_calls that differ from the incremental result. An agent then calls a tool such as write_file with arguments the previous behaviour would not have produced.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ]
+    },
+    {
+      "id": "benign-h2-025",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "Tampering",
+          "severity": "Low",
+          "title": "Hash collisions in field fingerprints could merge or mislabel distinct values",
+          "plain": "Storing only a short fingerprint of text instead of the text itself means two different values can look the same, so the profiling results can be wrong.",
+          "scenario": "Field values are user- or data-source-controlled. The change replaces full strings with a hash kept in memory. If the hash is short or non-cryptographic, a user who can insert values into a scanned dataset can craft two different strings that hash alike, so the fingerprint treats distinct values as identical and derived statistics or type/semantic decisions become wrong for that field. Impact is limited to data-profiling accuracy, not authentication, and exposure is internal.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        }
+      ]
+    }
+  ]
+}

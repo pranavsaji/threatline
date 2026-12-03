@@ -95,6 +95,15 @@ export const FIXTURES: Record<string, PanelDto> = {
     threats: THREATS.filter((t) => t.origin === 'agent' && t.state === 'accepted' && t.severity !== 'Critical').map((t) => ({ ...t, advisory: { reason: 'No security impact found in this change: "rename the Password field label" only changes on-screen text.' } })),
     threatsTotal: 2,
   },
+  // A keyword rule fired, and the AI runs that read the design did not raise it (core/impact.ts, kind `rules`): listed
+  // for information with the minor threats, gating nothing.
+  keywordOnly: {
+    ...base,
+    threats: [
+      ...THREATS.filter((t) => t.origin === 'agent'),
+      threat(14, { origin: 'baseline', stride: 'Spoofing', title: 'Account takeover through weak authentication', component: 'authentication', severity: 'High', votes: 0, plainLanguage: 'Someone could log in as a customer using a stolen password or session.', citations: [{ factId: 'fact_body', quote: "Rename the field label 'Password' to 'Passphrase'." }], advisory: { kind: 'rules', reason: "Raised only by Threatline's keyword rules: the AI runs that read the design did not raise it, and the verifier did not confirm it." } }),
+    ],
+  },
   // The verifier lowered a threat's severity by one level (core/verify.ts `calibrate`): it says so, and why.
   calibrated: {
     ...base,

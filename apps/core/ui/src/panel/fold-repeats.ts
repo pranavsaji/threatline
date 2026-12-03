@@ -27,3 +27,15 @@ export function foldRepeats(threats: readonly Threat[]): { top: Threat[]; repeat
   }
   return { top, repeatsOf };
 }
+
+/**
+ * Splits the listed threats into the ones that need attention and the minor ones: Low threats and threats listed for
+ * information (advisory), none waiting for a champion. On the real-world eval 18% of Low threats were real, against
+ * 69% of High ones (docs/REAL_EVAL.md). Display only: a minor threat keeps its state and still gates whatever it gated,
+ * and nothing is folded when no threat needs attention (the list is then shown as it is).
+ */
+export function splitMinor(threats: readonly Threat[]): { main: Threat[]; minor: Threat[] } {
+  const isMinor = (t: Threat) => t.state !== 'needs_human' && (!!t.advisory || (t.severity === 'Low' && t.state === 'accepted'));
+  const main = threats.filter((t) => !isMinor(t));
+  return main.length === 0 ? { main: [...threats], minor: [] } : { main, minor: threats.filter(isMinor) };
+}

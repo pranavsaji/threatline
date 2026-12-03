@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Precision of the real-world reviews as an independent model marker judged them (evals/results/real/model-marks.json),
 // broken down by set, gate state, origin and severity. Node built-ins only:
-//   node scripts/model-marks-report.mjs            the reviews as they are now (after severity calibration)
-//   node scripts/model-marks-report.mjs --before   the reviews before it (the -precal reports)
+//   node scripts/model-marks-report.mjs            the reviews as they are now (fixes 1–9)
+//   node scripts/model-marks-report.mjs --before   the reviews before severity calibration (fix 8, the -precal reports)
 import { readFileSync } from 'node:fs';
 
 const before = process.argv.includes('--before');
@@ -10,7 +10,7 @@ const { marks } = JSON.parse(readFileSync(before ? 'evals/results/real/model-mar
 const byKey = new Map(marks.map((m) => [m.key, m]));
 const shown = new Map();
 for (const set of ['positive', 'expert', 'benign', 'heldout', 'heldout2', 'edge']) {
-  const r = JSON.parse(readFileSync(`evals/results/2026-12-02-real-${set}${before ? '-precal' : ''}.json`, 'utf8'));
+  const r = JSON.parse(readFileSync(before ? `evals/results/2026-12-02-real-${set}-precal.json` : `evals/results/2026-12-03-real-${set}.json`, 'utf8'));
   for (const c of r.results) for (const t of c.threats ?? []) shown.set(`${c.id}~T${t.n}`, { set, ...t });
 }
 const missing = marks.filter((m) => !shown.has(m.key)).map((m) => m.key);
@@ -41,6 +41,9 @@ const lines = [
   row('Blocking, accepted (the review stands behind it)', (t) => t.blocking && t.state === 'accepted'),
   row('Waiting for a champion (the verifier doubted it)', (t) => t.state === 'needs_human'),
   row('Rule-based (keyword floor)', (t) => t.origin === 'baseline'),
+  row('— still gating (a run failed or injection was suspected)', (t) => t.origin === 'baseline' && t.blocking),
+  row('— listed for information (fix 9)', (t) => t.origin === 'baseline' && Boolean(t.advisory)),
+  row('Advisory: no security impact', (t) => t.origin !== 'baseline' && Boolean(t.advisory)),
   ...['Critical', 'High', 'Medium', 'Low'].map((s) => row(`Rated ${s}`, (t) => t.severity === s)),
 ];
 console.log(lines.join('\n'));
