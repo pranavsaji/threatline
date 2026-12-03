@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-007",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Mutable-tag swap by registry pusher is generic image-tag boilerplate; quotes add no system specifics\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly rejects tag granularity, so one allowlist entry exempts all future tags for tenants\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Per-node kubelet policy lets tenant schedule onto weakest node to reuse others' private images\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Tenant pull flips recorded auth state, permanently breaking other tenants' Never-policy pods on node\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Attacker needs write access to kubelet configuration, the same position that controls the behaviour\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Tenant with distinct pull secrets grows persisted credential records unboundedly, exhausting node disk and slowing starts\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Verification rests on registry authentication; a spoofed registry endpoint accepts any credential and defeats the check\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"No record of policy/allowlist changes, the design's security decision; distinct from missing skip event\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

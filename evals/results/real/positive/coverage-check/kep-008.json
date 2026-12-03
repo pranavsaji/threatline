@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-008",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design admits workload paging I/O starves system.slice/kubelet; concrete tenant-driven node-wide disruption distinct from swap overcommit eviction.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Control-plane swap only 'recommended' against; etcd/apiserver secrets and signing keys land in plain swap, recoverable from disk or backups.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker needs write access to kubelet config or node image, a position already granting the same power; overlaps listed scheduling-visibility threat.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Depends on admin setting reserve low (misconfiguration not suggested); exhaustion harm already covered by listed swap-overcommit/no-eviction threat.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires privileged host access or container escape, equivalent to node root; swap-disk disclosure already listed.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Requests==limits exemption is the documented QoS semantics; same workload-controlled sizing as already-listed no-per-pod-cap threat, no distinct harm.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Upgrade-time default change with no attacker; swapBehavior stays NoSwap, so this is an operational posture concern, not an attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

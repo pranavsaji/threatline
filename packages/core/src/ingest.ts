@@ -19,6 +19,7 @@ import {
   type Stride,
   type Threat,
 } from '@threatline/shared';
+import { MAX_COVERAGE_THREATS } from '@threatline/prompts';
 import { sha256Hex } from '@threatline/crypto';
 import { extractSignals, type Signals } from './context/signals.js';
 import { htmlToText } from './context/normalize.js';
@@ -635,19 +636,17 @@ export function gapCandidates(i: { review: Review; bundle: ContextBundle; threat
   return out;
 }
 
-const MAX_COVERAGE_CANDIDATES = 6;
-
 /**
  * The full threat model's threats (core/coverage.ts), checked exactly as gap-check candidates are: not a repeat of any
  * threat already on the review, every quote found word for word, no flagged source. They are stored accepted but
  * advisory (kind `coverage`), so they never gate Done or merge and open no requirement; a champion can make one blocking.
  */
-export function coverageCandidates(i: { review: Review; bundle: ContextBundle; threats: readonly Threat[]; sample: Sample; llmFeatures: boolean }): Threat[] {
+export function coverageCandidates(i: { review: Review; bundle: ContextBundle; threats: readonly Threat[]; sample: Sample; llmFeatures: boolean; max?: number }): Threat[] {
   if (isFailedSample(i.sample)) return [];
   const facts = i.bundle.facts;
   const factById = new Map(facts.map((f) => [f.id, f]));
   const out: Threat[] = [];
-  for (const raw of i.sample.threats.slice(0, MAX_COVERAGE_CANDIDATES)) {
+  for (const raw of i.sample.threats.slice(0, i.max ?? MAX_COVERAGE_THREATS)) {
     const t = rated(raw);
     if ([...i.threats, ...out].some((x) => similar(x, t, { ignoreComponent: true }))) continue;
     const grounded = [...new Set(t.evidence.map((e) => e.quote))].map((q) => ({ q, g: groundQuote(q, facts) })).filter((x) => x.g.grounding === 'supported' && x.g.factId);

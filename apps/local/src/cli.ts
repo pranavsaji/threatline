@@ -14,8 +14,9 @@
  *     replays a recorded Engine run and has a separate claude -p call decide which reported threat finds each must-find
  *     threat (recorded into evals/results/<name>/matched/), so recall is not limited by the keyword matcher.
  *   real-eval [--set positive|expert|benign|edge|heldout|heldout2|heldout3|all] [--llm recorded|resume|claude-code] [--model claude-opus-5] [--judge-model m]
- *        [--only id,id] [--repeat n] [--concurrency 3] [--coverage] [--yes]
+ *        [--only id,id] [--repeat n] [--concurrency 3] [--coverage] [--coverage-check] [--yes]
  *     --coverage also runs the full threat model (STRIDE per element, never gating) where a case has no recording of it.
+ *     --coverage-check also runs the full threat model's check (which candidates belong in it) where none is recorded.
  *     the real-world eval (docs/REAL_EVAL.md, evals/fixtures/real/): public design text with public answers. resume
  *     replays what is recorded and calls the model only for the rest; --repeat n re-runs live into a separate folder
  *     (stability). Writes evals/results/<date>-real-<set>[-repeat-n].md and .json.
@@ -342,6 +343,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
         ...(only ? { only } : {}),
         ...(repeat !== undefined ? { repeat } : {}),
         ...(has('coverage') ? { coverage: true } : {}),
+        ...(has('coverage-check') ? { coverageCheck: true } : {}),
         onProgress: (d, t) => process.stderr.write(`${set} ${d}/${t}\r`),
       });
       if (r.cases === 0) {

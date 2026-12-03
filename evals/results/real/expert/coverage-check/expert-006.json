@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-006",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Push-mode endpoint in Cluster object; DNS/routing hijack redirects manifests and credentials to attacker endpoint.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design itself provisions broadly privileged agent ServiceAccount token inside member cluster, extractable by other workloads.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Boilerplate tampered CLI binary/supply chain; quotes add nothing system-specific.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Attacker already needs control plane credential, same power as listed Karmada API threats; largely operational deletion.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Admission webhook invoked on every Karmada object; flooding it stalls or bypasses validation of propagated policies.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Aggregated apiserver serves member-cluster resources with Karmada-layer authz, widening reads beyond granted clusters.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No independent record that propagated manifests were applied; member-reported compliance unverifiable, distinct from scheduler-status tampering.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Shared etcd behind every agent's continuous status writes; one agent floods it, degrading all clusters.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

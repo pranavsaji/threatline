@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-010",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Open self-registration into Cognito grants outsiders access to internal-document assistant; concrete to this design's sole identity check.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Single shared compute identity across all users; code execution in Fargate/Lambda dumps all chat history and vector index.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Knowledge base S3 bucket holds IP with no WAF/Cognito/retrieval filter in front; direct read bypasses the assistant path.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Guardrail call on every request; throttling or failure causes fail-open, unredacted PII to model and DynamoDB.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Boilerplate compromised image/dependency supply chain; quotes add nothing specific to this design.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"S3 event triggers embedding on every object; unbounded uploads exhaust Bedrock quota and Lambda concurrency.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Boilerplate: data readable by anyone with database access; no design-specific handing out of access.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"No record attributing knowledge base document changes; poisoned content cannot be traced or scoped. Missing record of a security decision.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Public ALB is sole route; no rate-based rule described, flooding expensive chat path denies all users.\",\"severity\":\"Medium\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Generic stolen credential/notebook boilerplate; design does not place credentials in the notebook at runtime.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

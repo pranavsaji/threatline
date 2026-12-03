@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-023",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Classic mutable image tag / compromised registry boilerplate; quotes add nothing system-specific.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires host write/node admin, a position that already confers the same privileged storage power.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds new Windows path parsing in watcher over writable registration hostPath; crafted path stalls all plugins on node.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Compromised third-party plugin image using its own service account token is standard dependency-compromise boilerplate.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Proxy introspection APIs reachable by any pipe-mounting container reveal other tenants' disks and staging paths.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"DirectoryOrCreate hostPath in the described spec lets a namespace DaemonSet author have kubelet create/expose other drivers' directories.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No record ties the privileged pipe-mount grant to an operator; distinct from unattributed storage operations.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

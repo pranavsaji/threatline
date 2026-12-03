@@ -1,0 +1,10 @@
+{
+  "caseId": "expert-011",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Compromised upstream repo/dependency artifact run by deployer with their own AWS deploy rights; boilerplate supply-chain plus already-privileged position, overlaps listed CI threat.\",\"severity\":\"Medium\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Public static site, trivially forkable; look-alike clone harvests full system descriptions and diagrams users type in.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design makes the threat model the security decision record with no identity or history; insider edits sign-off undetectably.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Design only shows a mode parameter; carrying threat model content in URLs is not described here.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states no authentication on public CloudFront/S3; attacker floods cache-missing requests, self-hoster pays transfer costs.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Import writes shared-origin storage; oversized JSON exhausts quota and blocks saving other workspaces with no server copy.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Attacker needs write access to repo/pipeline role controlling deployed code — a position already granting the same power.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

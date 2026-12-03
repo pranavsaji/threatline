@@ -39,7 +39,7 @@ export const ReviewJobSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('migrate') }).strict(),
   /** Threatline Engine: one stage of a review Threatline runs itself on Forge LLMs (each stage is its own job and timeout). */
   z
-    .object({ kind: z.literal('engine'), reviewId: z.string().min(1).max(64), stage: z.enum(['extract', 'propose', 'verify', 'coverage']), n: z.number().int().min(0).max(4).optional() })
+    .object({ kind: z.literal('engine'), reviewId: z.string().min(1).max(64), stage: z.enum(['extract', 'propose', 'verify', 'coverage', 'coverage_check']), n: z.number().int().min(0).max(4).optional() })
     .strict(),
   /** Fix check (docs/FIX_CHECK.md): judge the stored change of this commit against the work item's requirements. */
   // `repo` since 6.0 (one fix check per repository); jobs queued by 5.18 have none.

@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-017",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names kube-rbac-proxy as SAR consumer; selector-scoped allow unbound to forwarded request enables wider reads\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design itself cites parameter smuggling; attributes vs storage path divergence is a distinct bypass needing its own fix\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly notes other clients can send rawSelector; webhook may return allows apiserver would never request\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Upgrade skew outage with no attacker; operational fail-closed behaviour the design intends\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design's own guidance to ignore unrecognized operators lets future operators silently widen webhook-enforced scope\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Selectors now cross apiserver-to-third-party-webhook boundary, leaking node names and tenant label taxonomies; requires webhook operator position\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Apiserver parses attacker-supplied rawSelector via SSAR needing no list permission; CPU exhaustion on reachable path\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

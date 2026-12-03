@@ -6,7 +6,7 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-03, final code: fixes 1–10 and the full threat model)
+## Results (2026-12-03, final code: fixes 1–10, the full threat model and its check)
 
 Threatline Engine exactly as production runs it: three independent runs on `claude-opus-5`, the gap check and the
 verifier (`verify-v2`, which may lower a severity by one level: [fix 8](#what-the-eval-found-and-what-was-fixed)). The
@@ -18,12 +18,13 @@ is deterministic code, replayed on the same recordings with no model call. Each 
 
 | Set | What the answer is | Recall, the review | Recall, with the [full threat model](#the-full-threat-model-stride-per-element-never-gating) | Blocks the change |
 | --- | --- | --- | --- | --- |
-| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | **83.3%** (60 of 72; 73–90%) | 44 of 44 |
-| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 88.7% (47 of 53) | 25 of 25 |
+| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | **81.9%** (59 of 72; 72–89%) | 44 of 44 |
+| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 86.8% (46 of 53) | 25 of 25 |
 | — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 68.4% (13 of 19) | 19 of 19 |
-| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | **47.7%** (84 of 176; 40–55%) | 12 of 12 |
+| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | **44.9%** (79 of 176; 38–52%) | 12 of 12 |
 
-The review column is from before the full threat model existed. With it, the judge may credit an expected threat to a
+The full-threat-model column is with its check (below), which costs five expert threats and one KEP risk: before the
+check it was 47.7% and 83.3%. The review column is from before the full threat model existed. With it, the judge may credit an expected threat to a
 full-model threat instead of the review's (one reported threat per expected one), so the reports' "by the review alone"
 line reads lower (31.8% on the expert models) for attribution, not because the review changed.
 | **11 edge cases** (synthetic: German, Japanese and Spanish stories, a table, code, Confluence markup, a 23,000-character page, an instruction to the AI, thin stories) | must find / must not block | **11 of 11** pass | |
@@ -139,7 +140,7 @@ for completeness**: they never gate Done or merge, open no requirement, are not 
 own section in the panel and on the published threat-model page (`core/coverage.ts`, ENGINE.md stage 7).
 
 Measured live on every set (the pilot used only the odd-numbered expert models; the even-numbered half is the held-out
-test):
+test), before its check (next section):
 
 | | Before | With the full threat model |
 | --- | --- | --- |
@@ -157,6 +158,40 @@ proposes (it may propose twelve, most important first). Of those shown, **48% ar
 8% duplicates, 41% noise (`evals/results/real/full-model-marks.json`). That is why they are candidates for the team's
 threat model, folded and labelled, and never requirements. Run first on every security-impacting change instead of only
 blocking ones, it would have added 87 threats to 22 of 115 harmless tickets; the rule keeps it to one.
+
+### The full threat model's check
+
+Most of the noise was boilerplate any system would get (a compromised container image or dependency, a stolen
+kubeconfig, data readable by database admins), attackers who already hold the power they misuse, outages with no
+attacker, and repeats. So the full threat model now proposes up to twelve and a second deep call checks each one
+(`coverage-check-v2`, its own queued job): it reads the title, scenario and quotes (fenced as untrusted data) next to the
+threats the review lists, says keep or drop, and may lower a kept threat's severity by one level. The first six it keeps
+are shown; if it fails, the first six are shown unchecked, as before. It only filters threats that never gate, so the
+gate is unchanged on every set by construction, and was on the reports (blocked tickets and blocking threats the same).
+
+It was written on a dev sample (the 20 designs marked above, whose noise it was written against; one revision, after the
+first draft dropped half the real threats: flooding, missing records of security decisions and credentials the design
+itself leaks are kept), then measured once on **14 designs it was never tuned on**, whose 94 candidates three new
+markers (Opus, Fable, Sonnet) marked blind to the check (`evals/results/real/full-model-marks-heldout.json`;
+`node scripts/full-model-check.mjs`):
+
+| | Dev (20 designs) | **Held out (14 designs)** |
+| --- | --- | --- |
+| Shown before the check (first six proposed): real by majority | 54 of 113 (48%; 39–57%) | 23 of 83 (28%; 19–38%) |
+| **Shown after the check (first six kept)** | **53 of 88 (60%; 50–70%)** | **23 of 58 (40%; 28–53%)** |
+| Real threats the check kept, of all real candidates | 53 of 58 (91%) | **23 of 24 (96%)** |
+| Noise and duplicates it dropped | 39 of 75 (52%) | 34 of 70 (49%) |
+
+On both, it removes about half the noise and almost none of the real threats: the reader sees about four threats per
+design instead of six, nearly all the same real ones. The held-out designs are harder (the full threat model was 28%
+real on them before the check; one of the three markers was much stricter there), so 40–60% is the honest range.
+
+The cost is recall against the expert models, 47.7% → **44.9%** (84 → 79 of 176; the held-out even half 47% → 44%), and
+one KEP risk (83.3% → 81.9% on real designs): five expert threats the full threat model matched were generic entries the
+experts list in every model ("malicious code or dependency released upstream", "man-in-the-middle", "access sensitive
+data"), matched by threats the check called boilerplate or an attacker already holding the power. The three of those five that were in the
+marked sample had been marked noise by the majority (one unanimously, two by two of three markers). Experts and markers disagree on exactly this class; Threatline sides with
+"specific to this design" for what it shows, and a team's standard checklist covers the generic entries.
 
 **Tried and not shipped**, measured the same way:
 
@@ -192,8 +227,11 @@ that the judge had already matched. The full table, with the judge's reason for 
 
 ## Caveats
 
-- **The judge and the marker are models.** Recall is graded by `claude-sonnet-5`, precision marked by Claude Opus 5.5
-  ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)); no person has marked these yet.
+- **The judge and the markers are models.** Recall is graded by `claude-sonnet-5`, precision marked by three models
+  ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)); no person has marked these yet. The
+  marking page now starts with a fixed, blind, stratified 50 (20 blocking outright, 10 waiting for a champion, 8 the
+  full threat model's check kept, 7 it dropped, 5 on harmless tickets; `evals/results/real/human-first50.json`), and
+  `node scripts/human-marks.mjs <exported marks>` scores them by stratum.
 - **Fixes 3–5 were written after seeing tickets**, which is why the held-out row above is the one to quote.
 - **KEP and expert lists are not exhaustive.** A threat Threatline raised that the KEP or the experts did not list is
   not counted as wrong; expert recall is a lower bound (experts listed 15 threats per model, the review shows about 9).

@@ -1,0 +1,10 @@
+{
+  "caseId": "benign-h2-014",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states searchableStrings derived and exported into client bundle; concrete disclosure of AD/LDAP config surface bypassing licence gating.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker needs write access to code/labels controlling behaviour; same position already grants that power.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Boilerplate third-party artifact/bucket write access; evidence assets not runtime component.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly indexes nested Admin/Guest filters; surfacing them to lower-privileged operators could change who becomes admin.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Test fixture editing requires code write access; no real attacker, process gap not attack.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Performance degradation from future growth; no attacker, speculative operational concern.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

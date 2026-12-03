@@ -1,0 +1,946 @@
+{
+ "marker": "three independent subagents (claude-opus-5-5, claude-fable-5-2, claude-sonnet-5-5), blind to the check, on every full-threat-model candidate of 14 held-out designs the check was never tuned on (cve-003/007/011/015/019, kep-004/008/012/016/020/024, expert-001/005/009); same instructions as full-model-marks.json",
+ "date": "2026-12-03",
+ "marks": {
+  "cve-003~T1": {
+   "title": "Key path binding not verified: object decrypts with a key scoped to a different object",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-003~T2": {
+   "title": "Replica ciphertext can be modified in transit on the inter-site link with no end-to-end check",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "cve-003~T3": {
+   "title": "Client keys are passed as command-line arguments, exposing them in process lists and shell history",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-003~T4": {
+   "title": "Feature depends on an unmerged client-library change, pulling unreviewed code into builds",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-003~T5": {
+   "title": "Replication Status metadata is the only evidence that client-encrypted data moved",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "cve-003~T6": {
+   "title": "No unit tests for the SSE-C replication path; only a manual two-site walkthrough",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-003~T7": {
+   "title": "Operators are not told SSE-C objects now leave the site; documentation update left undone",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "cve-003~T8": {
+   "title": "Variable multipart part size on replication can leave replicas unreadable or permanently retrying",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-007~T1": {
+   "title": "Token IDs tampered in transit between generate server and render server change the final text",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-007~T2": {
+   "title": "Whole ChatCompletionRequest accepted by derender lets callers pick the tokenizer/model used to decode",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-007~T3": {
+   "title": "Tampered tokenizer vocabulary on the render server corrupts every derendered response",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "cve-007~T4": {
+   "title": "Derender traffic starves the existing render endpoints sharing the same process",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-007~T5": {
+   "title": "Derender errors on malformed input leak model and tokenizer details",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-007~T6": {
+   "title": "Formatted responses cannot be attributed to a generate server, so a wrong answer has no owner",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "cve-011~T1": {
+   "title": "Unvalidated #rev/N revision number drives arbitrary revision lookups",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-011~T2": {
+   "title": "Hidden live socket kept open per history entry exhausts pad connections",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-011~T3": {
+   "title": "Unauthenticated legacy /timeslider redirect accepts any pad name",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-011~T4": {
+   "title": "History viewing becomes client-side only, so no server record of who read old revisions",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "cve-011~T5": {
+   "title": "Crafted history entries make back/forward handling loop and hang the victim's tab",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "cve-011~T6": {
+   "title": "Embedded timeslider keeps controls alive behind CSS, exposing them to the embedding page",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "noise",
+    "duplicate"
+   ],
+   "severity": "too_high"
+  },
+  "cve-015~T1": {
+   "title": "Wire-protocol parsing of attacker-controlled bytes inside the privileged eBPF collector",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-015~T2": {
+   "title": "Host-wide capture exposes other workloads' database activity to whoever reads the telemetry",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-015~T3": {
+   "title": "responseTo and moreToCome flags let a client bind its response to another connection's request",
+   "verdict": "noise",
+   "marks": [
+    "duplicate",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "cve-015~T4": {
+   "title": "High-rate or oversized MongoDB traffic exhausts the kernel-to-userspace buffers and drops all telemetry",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-015~T5": {
+   "title": "Unsupported OP_COMPRESSED and legacy opcodes give clients an easy way to make database activity invisible",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "cve-015~T6": {
+   "title": "Never-completed exhaust or streaming requests leak in-flight span state in the collector",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "cve-019~T1": {
+   "title": "Many spellings of one number let a user claim an identity another user already owns",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-019~T2": {
+   "title": "Optional country code lets a number be delivered to the wrong line in another country",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "cve-019~T3": {
+   "title": "Weaker validation ships to every consumer as a non-breaking bug fix",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "too_high"
+  },
+  "cve-019~T4": {
+   "title": "No length bound on numbers with separators and extensions lets oversized values through",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "cve-019~T5": {
+   "title": "Un-canonical phone records make contact and consent history unattributable",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-004~T1": {
+   "title": "Man in the middle reads pod log contents when the kubelet does not verify apiserver certificates",
+   "verdict": "split",
+   "marks": [
+    "noise",
+    "duplicate",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-004~T2": {
+   "title": "Insecure transport may be cached and reused for log requests that did not opt in",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-004~T3": {
+   "title": "Unverified backend streams unbounded log data into the apiserver",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-004~T4": {
+   "title": "Redirect prevention is inherited, not re-asserted, on the new insecure code path",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-004~T5": {
+   "title": "Expired-certificate workaround becomes the normal path and hides node compromise",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-004~T6": {
+   "title": "Version skew silently drops the opt-in field, giving a false sense of which path ran",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-008~T1": {
+   "title": "Swapping workloads starve kubelet and runtime of disk I/O; io.latency protection is only a recommendation",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-008~T2": {
+   "title": "Nothing prevents swap being enabled on control plane nodes, paging etcd/apiserver secrets to disk",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-008~T3": {
+   "title": "Any node-level actor can flip --fail-swap-on and swapBehavior, enabling swap on nodes the cluster believes are swap-free",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-008~T4": {
+   "title": "Pod swap budget is derived from system reserved memory, so a low or zero reserve leaves critical daemons no swap headro…",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-008~T5": {
+   "title": "A privileged or host-path pod on a swap-enabled node can read other pods' paged-out memory from the swap device",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-008~T6": {
+   "title": "Workloads can opt themselves out of swap by setting requests equal to limits while neighbours keep paging",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-008~T7": {
+   "title": "Turning the feature on in Beta 2 changes node startup behaviour for nodes already running with fail-swap-on disabled",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-012~T1": {
+   "title": "Attacker shapes objects so match conditions pass, flooding the webhook and the third-party access system",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-012~T2": {
+   "title": "Conditions written against 'object' skip the webhook for DELETE requests where object is null",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-012~T3": {
+   "title": "Different matchConditions on the mutating and validating webhooks let a mutation persist unvalidated",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-012~T4": {
+   "title": "Attacker-supplied large objects amplify per-request CEL evaluation on wildcard rules",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-012~T5": {
+   "title": "A flaw or compromise in the shared CEL library now affects every write request's admission path",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-012~T6": {
+   "title": "Condition name is the only log identifier, so a misleading name hides which rule exempted a request",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-012~T7": {
+   "title": "Request objects that pass match conditions are still sent over the apiserver-to-webhook network hop",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-016~T1": {
+   "title": "Redirected kubeconfig sends terminal streams through an attacker-controlled gateway",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-016~T2": {
+   "title": "Intermediary rewrites the structured error stream so a failed exec looks successful",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-016~T3": {
+   "title": "Unchanged SPDY leg on the node exposes exec and port-forward payloads to node-level attackers",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-016~T4": {
+   "title": "Streams and goroutines leak when a client never sends the new CLOSE signal",
+   "verdict": "split",
+   "marks": [
+    "duplicate",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-016~T5": {
+   "title": "Port-forward data stream reaches container ports that no service exposes",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-016~T6": {
+   "title": "Legacy browser WebSocket clients keep an unauthenticated-close, older subprotocol path open",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-020~T1": {
+   "title": "Node without --cgroups-per-qos gives the container write access above its own pod cgroup",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "real",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-020~T2": {
+   "title": "Container alters or removes kubelet-managed cgroup files, breaking pod cgroup reconciliation on the node",
+   "verdict": "split",
+   "marks": [
+    "duplicate",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-020~T3": {
+   "title": "Nested containers created inside the pod escape kubelet resource accounting and distort node decisions",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-020~T4": {
+   "title": "Moving processes into new sub-cgroups evades policies attached to the pod cgroup",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-020~T5": {
+   "title": "Compromised or malicious CRI runtime mounts cgroupfs read-write for pods that never opted in",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "kep-020~T6": {
+   "title": "No record of who created sub-cgroups or changed limits inside a pod",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-020~T7": {
+   "title": "Compromised guest layer starves the management layer in a shared KubeVirt pod",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-024~T1": {
+   "title": "Read-only API access becomes code execution inside other tenants' pods",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "kep-024~T2": {
+   "title": "Debug container impersonates the workload to internal services from the pod network namespace",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-024~T3": {
+   "title": "Runaway debug process cannot be stopped without deleting the production pod",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severity": "right"
+  },
+  "kep-024~T4": {
+   "title": "Debug-time image pulls exhaust node disk and registry bandwidth for all pods on the node",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "kep-024~T5": {
+   "title": "Pod spec records the debug container but not who requested it",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-024~T6": {
+   "title": "Debug container status published in PodStatus leaks internal tooling and investigation signals to tenants",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "right"
+  },
+  "kep-024~T7": {
+   "title": "Every debug request ships the entire Pod object to registered admission webhooks",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-001~T1": {
+   "title": "Tampered Cluster API provider components installed by clusterctl take over every managed cluster",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_low"
+  },
+  "expert-001~T2": {
+   "title": "Editing the cloud-init secret in kubeadm config injects root commands into new EC2 nodes",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-001~T3": {
+   "title": "etcd on a workload control plane node exposes all of that cluster's secrets",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-001~T4": {
+   "title": "Changing an existing MachineDeployment's image or version replaces running nodes with attacker-chosen ones",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-001~T5": {
+   "title": "Reconcile loops against AWS exhaust account API quota and stall all cluster operations",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-001~T6": {
+   "title": "A malformed cluster resource crash-loops the controllers and freezes lifecycle for every cluster",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-001~T7": {
+   "title": "Shared VPC and network provisioning lets a node in one workload cluster reach another cluster's control plane",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-001~T8": {
+   "title": "Management cluster resources expose every tenant's infrastructure layout to any reader",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-001~T9": {
+   "title": "Spoofed or intercepted AWS endpoint responses mislead the provider controller",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-005~T1": {
+   "title": "PushSecret exfiltrates cluster Secrets to a remote destination the tenant chooses",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-005~T2": {
+   "title": "Spoofed or intercepted provider endpoint feeds attacker-chosen values into Kubernetes Secrets",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-005~T3": {
+   "title": "Webhook TLS material managed by Cert Controller can be reused to impersonate the validating webhook",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-005~T4": {
+   "title": "Synced Secrets flood etcd and the API server, degrading the whole cluster",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-005~T5": {
+   "title": "Deleting an ExternalSecret or SecretStore cuts credentials out from under running workloads",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-005~T6": {
+   "title": "Secret values leak through transformation errors in operator logs, events and resource status",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-005~T7": {
+   "title": "Forced generator regeneration rotates live credentials out from under dependent workloads",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-009~T1": {
+   "title": "Unauthenticated local IPC to the Container Runtime bypasses kubelet and apiserver authorization",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-009~T2": {
+   "title": "Falsified node status steers the scheduler into placing victim pods on an attacker-held node",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  },
+  "expert-009~T3": {
+   "title": "Flooding port 10250 turns every request into a token review and subject access review against the apiserver",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-009~T4": {
+   "title": "Log retrieval through the node API exposes secrets that every tenant's pods print",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-009~T5": {
+   "title": "Shared tmpfs secret and configmap mounts let one pod rewrite another pod's injected configuration",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severity": "too_high"
+  },
+  "expert-009~T6": {
+   "title": "Unauthenticated 10255 and 10248 endpoints can be flooded to starve the kubelet",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severity": "too_high"
+  },
+  "expert-009~T7": {
+   "title": "Blocking the static pod HTTP(S) source stops critical node pods from starting",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severity": "right"
+  }
+ }
+}

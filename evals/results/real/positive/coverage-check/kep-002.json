@@ -1,0 +1,10 @@
+{
+  "caseId": "kep-002",
+  "promptVersion": "real-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design says OIDC endpoint serves external keys from signer; injected key forges identity to all external relying parties.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Generic poisoned image/chart/dependency supply-chain boilerplate; quotes add nothing specific.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Per-request out-of-process KMS signing is an amplification point; token request loop exhausts quota and halts cluster-wide signing.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires compromising signer pod or holding cloud role, which already confers signing authority; overlaps listed credential-leak threat.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design moves claim data across cluster-to-cloud boundary; provider-side visibility into workload topology is specific to this flow.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No record of which keys were trusted when inside combining signer; retired keys verify indefinitely, forgery unattributable.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

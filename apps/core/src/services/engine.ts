@@ -1,5 +1,5 @@
-import { applyChangeImpact, applyVerification, engineAgentRun, engineCoverage, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage } from '@threatline/core';
-import { appError, err, ok, type ContextBundle, type Result, type Review } from '@threatline/shared';
+import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage } from '@threatline/core';
+import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
 import type { ReviewJob } from '../jobs/types.js';
@@ -96,6 +96,7 @@ export async function engineJob(deps: CoreDeps, job: EngineJob, retriesLeft = 0)
 
   if (job.stage === 'verify') return verify(deps, review, stageDeps, usage, before, cap);
   if (job.stage === 'coverage') return coverage(deps, review, stageDeps, usage, before, cap);
+  if (job.stage === 'coverage_check') return coverageCheck(deps, review, stageDeps, usage, before, cap);
   // A stale job (the review settled or timed out meanwhile) does nothing.
   if (review.status !== 'awaiting_agent') return voidOk();
   const bundle = await bundleOf(deps, review);
@@ -380,18 +381,60 @@ async function coverage(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
     await trace(deps, review.id, 'coverage', 'failed', c.error.code);
     return voidOk();
   }
-  if (c.value.length > 0) {
-    // Read again after the model call: only new ids are added, and nothing a champion decided meanwhile is touched.
-    const [current, discarded] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.discarded(review.id)]);
-    if (!current.ok) return current;
-    if (!discarded.ok) return discarded;
-    const ids = new Set(current.value.map((t) => t.id));
-    const s = await deps.reviews.saveThreats(review.id, [...current.value, ...c.value.filter((t) => !ids.has(t.id))], discarded.value);
-    if (!s.ok) return s;
+  // The candidates wait in the stage's checkpoint, not on the review: the check (its own job, so each stays well inside
+  // the function time limit) decides which are shown.
+  await deps.reviews.saveStage(review.id, 'coverage', 'done', { candidates: c.value });
+  await trace(deps, review.id, 'coverage', 'done', `${c.value.length} candidate(s) for the full threat model`);
+  log('engine.coverage', { reviewId: review.id, candidates: c.value.length });
+  if (c.value.length === 0) return voidOk();
+  return deps.queue.push([{ kind: 'engine', reviewId: review.id, stage: 'coverage_check' }]);
+}
+
+const Candidates = ThreatSchema.array().max(20);
+
+/** Saves threats the full threat model shows: only new ids, read again so nothing a champion decided meanwhile changes. */
+async function addThreats(deps: CoreDeps, review: Review, add: readonly Threat[]): Promise<Result<void>> {
+  if (add.length === 0) return voidOk();
+  const [current, discarded] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.discarded(review.id)]);
+  if (!current.ok) return current;
+  if (!discarded.ok) return discarded;
+  const ids = new Set(current.value.map((t) => t.id));
+  return deps.reviews.saveThreats(review.id, [...current.value, ...add.filter((t) => !ids.has(t.id))], discarded.value);
+}
+
+/**
+ * Threatline Engine, the full threat model's check (after the full threat model): one call reads each candidate with its
+ * quotes and drops filler (core/coverage.ts `engineCoverageCheck`); the first six it keeps are added to the review,
+ * advisory. If the check fails, the first six candidates are added unchecked, as before the check existed: none of
+ * them gates anything either way.
+ */
+async function coverageCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<typeof engineCoverageCheck>[0], usage: Usage, before: { tokensIn: number; tokensOut: number }, cap: Cap): Promise<Result<void>> {
+  const done = await deps.reviews.stage(review.id, 'coverage_check');
+  if (done.ok && (done.value?.status === 'done' || done.value?.status === 'failed' || done.value?.status === 'running')) return voidOk();
+  if (review.status !== 'ready') return voidOk();
+  const [proposed, threats] = await Promise.all([deps.reviews.stage(review.id, 'coverage'), deps.reviews.threats(review.id)]);
+  if (!proposed.ok) return proposed;
+  if (!threats.ok) return threats;
+  const candidates = Candidates.safeParse((proposed.value?.checkpoint as { candidates?: unknown } | undefined)?.candidates);
+  if (!candidates.success || candidates.data.length === 0) {
+    await deps.reviews.saveStage(review.id, 'coverage_check', 'done', { skipped: 'no candidates' });
+    return voidOk();
   }
-  await deps.reviews.saveStage(review.id, 'coverage', 'done', { threats: c.value.map((t) => t.id) });
-  await trace(deps, review.id, 'coverage', 'done', `${c.value.length} threat(s) for the full threat model`);
-  log('engine.coverage', { reviewId: review.id, threats: c.value.length });
+  await deps.reviews.saveStage(review.id, 'coverage_check', 'running');
+  const nonce = globalThis.crypto.randomUUID().replace(/-/g, '').slice(0, 12);
+  const v = await engineCoverageCheck(stageDeps, threats.value, candidates.data, usage, nonce);
+  await record(deps, review, before, usage);
+  if (!v.ok) {
+    log('engine.coverage_check_failed', { reviewId: review.id, code: v.error.code });
+    if (v.error.code === 'budget') await tokenBudgetReached(deps, review, 'full threat model check', cap);
+  }
+  const shown = applyCoverageCheck(candidates.data, v.ok ? v.value : null, stageDeps.policy.blockAtOrAbove);
+  const s = await addThreats(deps, review, shown);
+  if (!s.ok) return s;
+  const verdicts = v.ok ? v.value.map(({ threatId, keep, reason }) => ({ threatId, keep, reason })) : undefined;
+  await deps.reviews.saveStage(review.id, 'coverage_check', v.ok ? 'done' : 'failed', { threats: shown.map((t) => t.id), ...(verdicts ? { verdicts } : {}) }, v.ok ? undefined : v.error.code);
+  await trace(deps, review.id, 'coverage_check', v.ok ? 'done' : 'failed', v.ok ? `${shown.length} of ${candidates.data.length} kept` : v.error.code);
+  log('engine.coverage_check', { reviewId: review.id, candidates: candidates.data.length, shown: shown.length, checked: v.ok });
   return voidOk();
 }
 

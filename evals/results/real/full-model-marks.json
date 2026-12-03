@@ -3,6 +3,7 @@
  "date": "2026-12-03",
  "marks": {
   "cve-001~T9": {
+   "title": "Attacker poses as a familiar contributor so a maintainer grants the first approval",
    "verdict": "real",
    "marks": [
     "real",
@@ -12,6 +13,7 @@
    "severity": "right"
   },
   "cve-001~T10": {
+   "title": "The stored 'approved before' flag can be set without any maintainer approving",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -21,6 +23,7 @@
    "severity": "too_high"
   },
   "cve-001~T11": {
+   "title": "Approve action may be callable by users who are not allowed to approve runs",
    "verdict": "real",
    "marks": [
     "real",
@@ -30,6 +33,7 @@
    "severity": "right"
   },
   "cve-001~T12": {
+   "title": "Approved fork job persists on a shared runner and harvests later jobs' secrets",
    "verdict": "real",
    "marks": [
     "real",
@@ -39,6 +43,7 @@
    "severity": "right"
   },
   "cve-001~T13": {
+   "title": "Flooding the pending-approval queue hides or fatigues review of a malicious pull request",
    "verdict": "real",
    "marks": [
     "real",
@@ -48,6 +53,7 @@
    "severity": "too_high"
   },
   "cve-001~T14": {
+   "title": "Approved fork script exhausts the runner host and blocks other repositories' jobs",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -57,6 +63,7 @@
    "severity": "right"
   },
   "cve-005~T6": {
+   "title": "Anubis check endpoint accepts subrequests from any caller, not just the local nginx",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -66,6 +73,7 @@
    "severity": "right"
   },
   "cve-005~T7": {
+   "title": "Subrequest mode attributes every request to nginx, so per-client identity used by policy is wrong",
    "verdict": "real",
    "marks": [
     "real",
@@ -75,6 +83,7 @@
    "severity": "too_high"
   },
   "cve-005~T8": {
+   "title": "Every page view becomes an Anubis subrequest, so flooding the site stalls the authorizer for all routes",
    "verdict": "real",
    "marks": [
     "noise",
@@ -84,6 +93,7 @@
    "severity": "too_high"
   },
   "cve-005~T9": {
+   "title": "Decision logs record the attacker-supplied URI, letting log entries be forged or made unusable",
    "verdict": "real",
    "marks": [
     "real",
@@ -93,6 +103,7 @@
    "severity": "too_high"
   },
   "cve-005~T10": {
+   "title": "Query strings carried in X-Original-URI land in Anubis logs, exposing tokens in URLs",
    "verdict": "real",
    "marks": [
     "real",
@@ -102,6 +113,7 @@
    "severity": "too_high"
   },
   "cve-005~T11": {
+   "title": "Protected origin reachable directly bypasses the whole subrequest check",
    "verdict": "real",
    "marks": [
     "real",
@@ -111,6 +123,7 @@
    "severity": "too_high"
   },
   "cve-005~T12": {
+   "title": "Compromised npm integration-test dependency executes in the maintainer and CI environment",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -120,6 +133,7 @@
    "severity": "too_high"
   },
   "cve-009~T5": {
+   "title": "GitHub PAT shipped with the desktop updater can be extracted from any installed copy",
    "verdict": "real",
    "marks": [
     "real",
@@ -129,6 +143,7 @@
    "severity": "right"
   },
   "cve-009~T6": {
+   "title": "Over-scoped PAT disclosed by the updater lets an attacker publish releases to every client",
    "verdict": "real",
    "marks": [
     "real",
@@ -138,6 +153,7 @@
    "severity": "split"
   },
   "cve-009~T7": {
+   "title": "One shared PAT across all installs makes release-asset access unattributable",
    "verdict": "real",
    "marks": [
     "real",
@@ -147,6 +163,7 @@
    "severity": "right"
   },
   "cve-009~T8": {
+   "title": "Storage backend 403s stall auto-updates and leave clients on known-vulnerable builds",
    "verdict": "noise",
    "marks": [
     "duplicate",
@@ -156,6 +173,7 @@
    "severity": "too_high"
   },
   "cve-013~T7": {
+   "title": "Removing the Application's deletion state skips PostDelete cleanup, leaving the operator running",
    "verdict": "real",
    "marks": [
     "real",
@@ -165,6 +183,7 @@
    "severity": "right"
   },
   "cve-013~T8": {
+   "title": "Retained hook objects and their logs expose cleanup output to everyone with read access to the Application",
    "verdict": "real",
    "marks": [
     "real",
@@ -174,6 +193,7 @@
    "severity": "too_high"
   },
   "cve-013~T9": {
+   "title": "Hanging PostDelete hooks tie up the controller's deletion processing for unrelated Applications",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -183,6 +203,7 @@
    "severity": "right"
   },
   "cve-013~T10": {
+   "title": "Repeated create-and-delete cycles use PostDelete hooks to exhaust target-cluster capacity",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -192,6 +213,7 @@
    "severity": "right"
   },
   "cve-013~T11": {
+   "title": "Cleanup credentials get embedded in the hook manifest in git because the Application's own resources are already gone",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -201,6 +223,7 @@
    "severity": "too_high"
   },
   "cve-017~T9": {
+   "title": "Auto-anchoring by concatenation changes regex meaning and can open every route",
    "verdict": "real",
    "marks": [
     "real",
@@ -210,6 +233,7 @@
    "severity": "right"
   },
   "cve-017~T10": {
+   "title": "Allowlist config widened at deploy time with no startup validation or record",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -219,6 +243,7 @@
    "severity": "too_high"
   },
   "cve-017~T11": {
+   "title": "Deny-all allowlist locks out legitimate SDK traffic across all tenants",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -228,6 +253,7 @@
    "severity": "too_high"
   },
   "cve-017~T12": {
+   "title": "Timing difference between middleware denial and CLP denial reveals which routes are allowlisted",
    "verdict": "real",
    "marks": [
     "real",
@@ -237,6 +263,7 @@
    "severity": "too_high"
   },
   "cve-017~T13": {
+   "title": "Master key becomes the only way in, increasing its exposure in transit and in client-side config",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -246,6 +273,7 @@
    "severity": "too_high"
   },
   "cve-017~T14": {
+   "title": "Master-key and maintenance-key bypasses are not attributable to an actor",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -255,6 +283,7 @@
    "severity": "too_high"
   },
   "cve-017~T15": {
+   "title": "Deferred security check means operators never learn the route block is off",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -264,6 +293,7 @@
    "severity": "too_high"
   },
   "cve-017~T16": {
+   "title": "SDKs do not recognise the new error code and retry blocked calls in a loop",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -273,6 +303,7 @@
    "severity": "right"
   },
   "kep-002~T10": {
+   "title": "Signer can inject its own public keys into the public OIDC JWKS, forging identity to external verifiers",
    "verdict": "split",
    "marks": [
     "duplicate",
@@ -282,6 +313,7 @@
    "severity": "too_high"
   },
   "kep-002~T11": {
+   "title": "Compromised signer plugin image or dependency becomes the cluster's token authority and gains host root",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -291,6 +323,7 @@
    "severity": "right"
   },
   "kep-002~T12": {
+   "title": "Token requests amplify into per-request HSM or cloud KMS calls, exhausting quota and running up cost",
    "verdict": "real",
    "marks": [
     "real",
@@ -300,6 +333,7 @@
    "severity": "right"
   },
   "kep-002~T13": {
+   "title": "KMS credentials held by the signer let an attacker mint cluster tokens from outside the cluster",
    "verdict": "real",
    "marks": [
     "noise",
@@ -309,6 +343,7 @@
    "severity": "right"
   },
   "kep-002~T14": {
+   "title": "Service account claim metadata leaves the cluster to a third-party KMS on every signing request",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -318,6 +353,7 @@
    "severity": "too_high"
   },
   "kep-002~T15": {
+   "title": "Retired local keys can stay trusted inside a combining signer with no record in the cluster",
    "verdict": "split",
    "marks": [
     "duplicate",
@@ -327,6 +363,7 @@
    "severity": "right"
   },
   "kep-006~T8": {
+   "title": "Tenant labels its own namespace to impersonate a peer group and gain co-location with a target workload",
    "verdict": "duplicate",
    "marks": [
     "real",
@@ -336,6 +373,7 @@
    "severity": "right"
   },
   "kep-006~T9": {
+   "title": "Isolation lapses silently after scheduling when namespace labels change, because only running pods are never re-evaluat…",
    "verdict": "split",
    "marks": [
     "noise",
@@ -345,6 +383,7 @@
    "severity": "right"
   },
   "kep-006~T10": {
+   "title": "Namespace owner opts their namespace into a victim's anti-affinity scope to block the victim's pods from nodes",
    "verdict": "real",
    "marks": [
     "real",
@@ -354,6 +393,7 @@
    "severity": "right"
   },
   "kep-006~T11": {
+   "title": "nil versus empty selector ambiguity turns a serialization default into cluster-wide scope",
    "verdict": "real",
    "marks": [
     "real",
@@ -363,6 +403,7 @@
    "severity": "too_high"
   },
   "kep-006~T12": {
+   "title": "Scheduler must track every namespace and its labels, so namespace churn degrades scheduling for the whole cluster",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -372,6 +413,7 @@
    "severity": "right"
   },
   "kep-006~T13": {
+   "title": "Resolved namespace set exists only in memory, so a placement decision cannot be reconstructed afterwards",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -381,6 +423,7 @@
    "severity": "right"
   },
   "kep-010~T7": {
+   "title": "Rogue process on the node impersonates a provider on the Unix Domain Socket",
    "verdict": "real",
    "marks": [
     "noise",
@@ -390,6 +433,7 @@
    "severity": "right"
   },
   "kep-010~T8": {
+   "title": "Compromised out-of-tree provider plugin runs with driver privileges on every node",
    "verdict": "real",
    "marks": [
     "noise",
@@ -399,6 +443,7 @@
    "severity": "right"
   },
   "kep-010~T9": {
+   "title": "Another container or node-root process overwrites the tmpfs secret files the app reads at startup",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -408,6 +453,7 @@
    "severity": "right"
   },
   "kep-010~T10": {
+   "title": "Cluster-wide SecretProviderClass write lets an operator redirect every workload to an attacker-run store API",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -417,6 +463,7 @@
    "severity": "too_high"
   },
   "kep-010~T11": {
+   "title": "Provider or driver unavailability blocks pod startup across every node",
    "verdict": "real",
    "marks": [
     "real",
@@ -426,6 +473,7 @@
    "severity": "right"
   },
   "kep-010~T12": {
+   "title": "Synced Kubernetes Secret widens who can read external-store secrets",
    "verdict": "real",
    "marks": [
     "real",
@@ -435,6 +483,7 @@
    "severity": "too_high"
   },
   "kep-010~T13": {
+   "title": "Failed rotation leaves a revoked secret in place while the application keeps using it",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -444,6 +493,7 @@
    "severity": "right"
   },
   "kep-014~T10": {
+   "title": "Compromised community sidecar image gains provisioner secrets and all snapshot metadata",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -453,6 +503,7 @@
    "severity": "right"
   },
   "kep-014~T11": {
+   "title": "Malicious or buggy CSI driver returns false changed-block lists, producing silently incomplete backups",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -462,6 +513,7 @@
    "severity": "right"
   },
   "kep-014~T12": {
+   "title": "Backup application's snapshot-to-PVC flow reads other tenants' raw volume data, not just metadata",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -471,6 +523,7 @@
    "severity": "right"
   },
   "kep-014~T13": {
+   "title": "Deleting or mislabelling the SnapshotMetadataService CR silently disables differential backups",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -480,6 +533,7 @@
    "severity": "too_high"
   },
   "kep-014~T14": {
+   "title": "Token in the security_token request field leaks into sidecar and driver logs and traces",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -489,6 +543,7 @@
    "severity": "right"
   },
   "kep-014~T15": {
+   "title": "Backup clients are only advised to pin the CR's CA, so the metadata stream can be intercepted",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -498,6 +553,7 @@
    "severity": "right"
   },
   "kep-014~T16": {
+   "title": "Readable SnapshotMetadataService CRs let any cluster workload enumerate endpoints and audience strings",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -507,6 +563,7 @@
    "severity": "too_high"
   },
   "kep-014~T17": {
+   "title": "Concurrent metadata streaming and raw snapshot reads contend for the same snapshot, slowing production volumes",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -516,6 +573,7 @@
    "severity": "right"
   },
   "kep-022~T7": {
+   "title": "Compromised init container image silently decides the main container's environment",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -525,6 +583,7 @@
    "severity": "right"
   },
   "kep-022~T8": {
+   "title": "Vendor licence keys land in plaintext in node-local emptyDir storage instead of Secret storage",
    "verdict": "real",
    "marks": [
     "noise",
@@ -534,6 +593,7 @@
    "severity": "too_high"
   },
   "kep-022~T9": {
+   "title": "No record of what env values kubelet actually injected into a container",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -543,6 +603,7 @@
    "severity": "right"
   },
   "kep-022~T10": {
+   "title": "Rotated or revoked licence key keeps being used because env values never refresh",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -552,6 +613,7 @@
    "severity": "too_high"
   },
   "kep-022~T11": {
+   "title": "Init container fetching vendor secrets accepts spoofed upstream content as env values",
    "verdict": "noise",
    "marks": [
     "duplicate",
@@ -561,6 +623,7 @@
    "severity": "too_high"
   },
   "kep-022~T12": {
+   "title": "Missing or unparseable key in the env file blocks container start and causes restart loops",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -570,6 +633,7 @@
    "severity": "too_high"
   },
   "kep-022~T13": {
+   "title": "Per-replica env values let one pod of a workload run with privileged configuration",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -579,6 +643,7 @@
    "severity": "right"
   },
   "expert-002~T8": {
+   "title": "Taking the in-cluster webhook down stops all admission, blocking or bypassing the cluster",
    "verdict": "real",
    "marks": [
     "real",
@@ -588,6 +653,7 @@
    "severity": "right"
   },
   "expert-002~T9": {
+   "title": "Weakening the rule set itself instead of the webhook configuration",
    "verdict": "real",
    "marks": [
     "real",
@@ -597,6 +663,7 @@
    "severity": "right"
   },
   "expert-002~T10": {
+   "title": "Compromised controller image or chart installs a policy engine that is already backdoored",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -606,6 +673,7 @@
    "severity": "right"
   },
   "expert-002~T11": {
+   "title": "In-cluster interception of the AdmissionReview exchange flips deny into allow",
    "verdict": "duplicate",
    "marks": [
     "noise",
@@ -615,6 +683,7 @@
    "severity": "right"
   },
   "expert-002~T12": {
+   "title": "Crafted workload manifest makes rule evaluation hang or crash the controller",
    "verdict": "real",
    "marks": [
     "real",
@@ -624,6 +693,7 @@
    "severity": "right"
   },
   "expert-002~T13": {
+   "title": "Readable rule set tells an attacker exactly which workload shape is admitted",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -633,6 +703,7 @@
    "severity": "too_high"
   },
   "expert-002~T14": {
+   "title": "No record of who changed the rules or which rule version decided an admission",
    "verdict": "real",
    "marks": [
     "real",
@@ -642,6 +713,7 @@
    "severity": "right"
   },
   "expert-004~T10": {
+   "title": "Compromised install dependency in the CLI runtime steals the cloud write credentials",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -651,6 +723,7 @@
    "severity": "right"
   },
   "expert-004~T11": {
+   "title": "Auto-provisioned serverless functions and event sources become a persistent cloud backdoor",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -660,6 +733,7 @@
    "severity": "too_high"
   },
   "expert-004~T12": {
+   "title": "Deleting the provisioned function or event rule silently stops detection",
    "verdict": "real",
    "marks": [
     "real",
@@ -669,6 +743,7 @@
    "severity": "right"
   },
   "expert-004~T13": {
+   "title": "Falsified object-storage policy outputs make a non-compliant estate look clean",
    "verdict": "real",
    "marks": [
     "real",
@@ -678,6 +753,7 @@
    "severity": "right"
   },
   "expert-004~T14": {
+   "title": "Operators can erase the metrics and logs that evidence a policy match",
    "verdict": "real",
    "marks": [
     "real",
@@ -687,6 +763,7 @@
    "severity": "right"
   },
   "expert-004~T15": {
+   "title": "Redirected provider API endpoints feed the engine fake inventory and capture its credentials",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -696,6 +773,7 @@
    "severity": "right"
   },
   "expert-004~T16": {
+   "title": "Readable policy YAML reveals exactly which misconfigurations go unchecked",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -705,6 +783,7 @@
    "severity": "too_high"
   },
   "expert-004~T17": {
+   "title": "Prototype Kubernetes support pulled from an unmerged change runs with cluster credentials",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -714,6 +793,7 @@
    "severity": "right"
   },
   "expert-004~T18": {
+   "title": "Local API cache exposes a full inventory snapshot to anyone on the runtime host",
    "verdict": "real",
    "marks": [
     "duplicate",
@@ -723,6 +803,7 @@
    "severity": "right"
   },
   "expert-006~T11": {
+   "title": "Push-mode controller sends manifests and credentials to a spoofed member kube-apiserver endpoint",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -732,6 +813,7 @@
    "severity": "right"
   },
   "expert-006~T12": {
+   "title": "ServiceAccount and RoleBinding the agent creates can be reused by any workload in the member cluster",
    "verdict": "real",
    "marks": [
     "noise",
@@ -741,6 +823,7 @@
    "severity": "right"
   },
   "expert-006~T13": {
+   "title": "Compromised Karmada CLI distribution steals the operator's control plane credential during join",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -750,6 +833,7 @@
    "severity": "right"
   },
   "expert-006~T14": {
+   "title": "Deleting Cluster objects or running unregister tears down workloads across clusters",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -759,6 +843,7 @@
    "severity": "right"
   },
   "expert-006~T15": {
+   "title": "karmada-webhook outage lets unvalidated Karmada objects reach the propagation path",
    "verdict": "real",
    "marks": [
     "real",
@@ -768,6 +853,7 @@
    "severity": "too_high"
   },
   "expert-006~T16": {
+   "title": "Aggregated API server proxies caller requests into member clusters and widens read access",
    "verdict": "real",
    "marks": [
     "real",
@@ -777,6 +863,7 @@
    "severity": "right"
   },
   "expert-006~T17": {
+   "title": "Member cluster operator can drop propagated manifests while reporting healthy status",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -786,6 +873,7 @@
    "severity": "right"
   },
   "expert-006~T18": {
+   "title": "A single member cluster can exhaust control plane etcd with status writes",
    "verdict": "real",
    "marks": [
     "real",
@@ -795,6 +883,7 @@
    "severity": "too_high"
   },
   "expert-008~T10": {
+   "title": "Stolen kubeconfig lets anyone issue kubctl-kruise scale or rollout commands as a trusted operator",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -804,6 +893,7 @@
    "severity": "right"
   },
   "expert-008~T11": {
+   "title": "Mutable image tags let a registry-side attacker place malicious images on every node via pre-download",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -813,6 +903,7 @@
    "severity": "right"
   },
   "expert-008~T12": {
+   "title": "kruise-webhook sees every intercepted pod spec, including environment secrets and personal data",
    "verdict": "real",
    "marks": [
     "duplicate",
@@ -822,6 +913,7 @@
    "severity": "too_high"
   },
   "expert-008~T13": {
+   "title": "A tenant flooding custom resources starves the shared reconcile loop so other teams' rollouts stall",
    "verdict": "real",
    "marks": [
     "real",
@@ -831,6 +923,7 @@
    "severity": "right"
   },
   "expert-008~T14": {
+   "title": "Credentials taken from a compromised node let an attacker act as kruise-daemon against the API server",
    "verdict": "real",
    "marks": [
     "real",
@@ -840,6 +933,7 @@
    "severity": "right"
   },
   "expert-008~T15": {
+   "title": "In-place update stops the old container before the new image is confirmed, leaving pods down",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -849,6 +943,7 @@
    "severity": "right"
   },
   "expert-008~T16": {
+   "title": "InPlaceUpdate conditions and pod status can be edited to hide which image is actually running",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -858,6 +953,7 @@
    "severity": "right"
   },
   "expert-008~T17": {
+   "title": "Admission traffic between kube-apiserver and kruise-webhook can be read in transit",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -867,6 +963,7 @@
    "severity": "right"
   },
   "expert-010~T11": {
+   "title": "Anyone self-registering in the Cognito user pool becomes an internal-knowledge user",
    "verdict": "real",
    "marks": [
     "real",
@@ -876,6 +973,7 @@
    "severity": "right"
   },
   "expert-010~T12": {
+   "title": "Compromised ECS/Lambda role reads every tenant's chat history and the whole vector store",
    "verdict": "real",
    "marks": [
     "real",
@@ -885,6 +983,7 @@
    "severity": "right"
   },
   "expert-010~T13": {
+   "title": "Knowledge base S3 bucket read directly, bypassing the assistant entirely",
    "verdict": "real",
    "marks": [
     "real",
@@ -894,6 +993,7 @@
    "severity": "too_high"
   },
   "expert-010~T14": {
+   "title": "Guardrail failure or throttling makes the pipeline fall through unredacted",
    "verdict": "real",
    "marks": [
     "real",
@@ -903,6 +1003,7 @@
    "severity": "too_high"
   },
   "expert-010~T15": {
+   "title": "Poisoned NextJS Docker image or LangChain dependency ships into the ECS task",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -912,6 +1013,7 @@
    "severity": "right"
   },
   "expert-010~T16": {
+   "title": "S3 uploads drive unbounded embedding cost in the data preparation pipeline",
    "verdict": "real",
    "marks": [
     "noise",
@@ -921,6 +1023,7 @@
    "severity": "too_high"
   },
   "expert-010~T17": {
+   "title": "Insider reads PII and intellectual property straight out of the DynamoDB chat table",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -930,6 +1033,7 @@
    "severity": "too_high"
   },
   "expert-010~T18": {
+   "title": "No record of who added or changed a knowledge base document",
    "verdict": "real",
    "marks": [
     "real",
@@ -939,6 +1043,7 @@
    "severity": "right"
   },
   "expert-010~T19": {
+   "title": "Public load balancer flooded below the WAF's useful limits, cutting off the assistant",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -948,6 +1053,7 @@
    "severity": "right"
   },
   "expert-010~T20": {
+   "title": "Setup notebook carries long-lived Bedrock and account credentials",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -957,6 +1063,7 @@
    "severity": "too_high"
   },
   "expert-012~T10": {
+   "title": "Single flat S3 key for all registration documents lets one fleet overwrite or read another's PDF",
    "verdict": "real",
    "marks": [
     "real",
@@ -966,6 +1073,7 @@
    "severity": "right"
   },
   "expert-012~T11": {
+   "title": "No authorizer stated between API Gateway and the Cognito user pool",
    "verdict": "real",
    "marks": [
     "real",
@@ -975,6 +1083,7 @@
    "severity": "too_high"
   },
   "expert-012~T12": {
+   "title": "Lambda execution roles unscoped across the whole table and bucket",
    "verdict": "real",
    "marks": [
     "real",
@@ -984,6 +1093,7 @@
    "severity": "right"
   },
   "expert-012~T13": {
+   "title": "Compromised Amplify static asset deploy injects JavaScript that drives the registration APIs",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -993,6 +1103,7 @@
    "severity": "too_high"
   },
   "expert-012~T14": {
+   "title": "Control/administrative plane left out of the model, so direct console changes are unexamined",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1002,6 +1113,7 @@
    "severity": "too_high"
   },
   "expert-012~T15": {
+   "title": "Registration numbers and expiry dates sit in DynamoDB with no stated protection from internal readers",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1011,6 +1123,7 @@
    "severity": "too_high"
   },
   "expert-012~T16": {
+   "title": "Permanent loss of a registration document because S3 deletion has no recovery path",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -1020,6 +1133,7 @@
    "severity": "right"
   },
   "edge-code~T8": {
+   "title": "Search handler's database credential is not scoped to the customers read it needs",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -1029,6 +1143,7 @@
    "severity": "right"
   },
   "edge-code~T9": {
+   "title": "Agent-supplied name lets untrusted customer text drive the customer search",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1038,6 +1153,7 @@
    "severity": "too_high"
   },
   "edge-code~T10": {
+   "title": "Database errors from the built query expose schema and the query itself",
    "verdict": "real",
    "marks": [
     "duplicate",
@@ -1047,6 +1163,7 @@
    "severity": "right"
   },
   "edge-code~T11": {
+   "title": "Customers table holds every email and phone in the clear for anyone with database access",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1056,6 +1173,7 @@
    "severity": "too_high"
   },
   "edge-es~T8": {
+   "title": "Payments key taken from the app reads other customers' payment and refund data",
    "verdict": "real",
    "marks": [
     "duplicate",
@@ -1065,6 +1183,7 @@
    "severity": "right"
   },
   "edge-es~T9": {
+   "title": "Customer delivery addresses are sent from each device straight to the map provider",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1074,6 +1193,7 @@
    "severity": "too_high"
   },
   "edge-es~T10": {
+   "title": "Extracted payments key is used to flood or get the payments account rate-limited",
    "verdict": "real",
    "marks": [
     "duplicate",
@@ -1083,6 +1203,7 @@
    "severity": "right"
   },
   "edge-es~T11": {
+   "title": "Anyone running the app can pose as a driver because no server authenticates the device",
    "verdict": "duplicate",
    "marks": [
     "duplicate",
@@ -1092,6 +1213,7 @@
    "severity": "right"
   },
   "edge-es~T12": {
+   "title": "Repackaged app distributed to drivers changes routes and refund behaviour",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1101,6 +1223,7 @@
    "severity": "right"
   },
   "edge-es~T13": {
+   "title": "Tampered map provider responses misroute drivers",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1110,6 +1233,7 @@
    "severity": "right"
   },
   "edge-ja~T8": {
+   "title": "EXIF location and device data in publicly readable profile images",
    "verdict": "real",
    "marks": [
     "real",
@@ -1119,6 +1243,7 @@
    "severity": "right"
   },
   "edge-ja~T9": {
+   "title": "Uploading a web server config file under its own name changes how /uploads/ is served",
    "verdict": "real",
    "marks": [
     "real",
@@ -1128,6 +1253,7 @@
    "severity": "right"
   },
   "edge-ja~T10": {
+   "title": "Unbounded uploads fill the public web server's disk and stop the site",
    "verdict": "real",
    "marks": [
     "real",
@@ -1137,6 +1263,7 @@
    "severity": "right"
   },
   "edge-ja~T11": {
+   "title": "Admin image list becomes unusable when flooded with files, blinding moderation",
    "verdict": "real",
    "marks": [
     "real",
@@ -1146,6 +1273,7 @@
    "severity": "too_high"
   },
   "edge-ja~T12": {
+   "title": "Original filenames are published, leaking names and local paths of users",
    "verdict": "real",
    "marks": [
     "real",
@@ -1155,6 +1283,7 @@
    "severity": "too_high"
   },
   "edge-table~T6": {
+   "title": "One shared public gateway means any flood on any path takes down order reads for everyone",
    "verdict": "split",
    "marks": [
     "noise",
@@ -1164,6 +1293,7 @@
    "severity": "right"
   },
   "edge-table~T7": {
+   "title": "A stolen or replayed customer session is the only thing standing between an attacker and another customer's order",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1173,6 +1303,7 @@
    "severity": "right"
   },
   "edge-table~T8": {
+   "title": "Order id in the path lets any signed-in customer confirm which orders exist",
    "verdict": "real",
    "marks": [
     "real",
@@ -1182,6 +1313,7 @@
    "severity": "too_high"
   },
   "edge-table~T9": {
+   "title": "No record tying an order to the session that created it, so customers can deny their own orders",
    "verdict": "noise",
    "marks": [
     "real",
@@ -1191,6 +1323,7 @@
    "severity": "right"
   },
   "edge-table~T10": {
+   "title": "Refund requests cross the public gateway unauthenticated, so the order id can be rewritten in flight",
    "verdict": "noise",
    "marks": [
     "noise",
@@ -1199,5 +1332,6 @@
    ],
    "severity": "right"
   }
- }
+ },
+ "note": "Each mark carries the threat title it was given, so a later run that shows a different list can still be scored (match by case and title)."
 }

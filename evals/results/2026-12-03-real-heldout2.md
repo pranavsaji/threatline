@@ -1,6 +1,6 @@
 # Threatline real-world eval — heldout2 (2026-12-03)
 
-_25 of 25 cases graded. Engine path (3 runs, gap check, verifier) on recorded (claude-opus-5); each expected threat graded by a
+_25 of 25 cases graded. Engine path (3 runs, gap check, verifier) on claude-opus-5; each expected threat graded by a
 separate match judge (match-v1). Inputs and answers come from public sources (evals/fixtures/real/heldout2.json)._
 
 | Metric | Value |
@@ -10,7 +10,7 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 | — held only for a champion (the verifier doubted every blocking threat) | 3 of 25 |
 | — blocked only by keyword rules | 0 of 25 |
 | Blocked among "looks risky but isn't" | 3 of 8 |
-| Threats shown per case | 1.20 |
+| Threats shown per case | 1.04 |
 | Blocking threats per case | 0.16 |
 
 What the "no security impact" check saves (same recorded reviews): without it, 5 of 25 would block; with it, 4.
@@ -32,7 +32,7 @@ Per case:
 | benign-h2-011 | — | 0 | 0 | — |
 | benign-h2-012 | — | 1 | 0 | — |
 | benign-h2-013 | — | 1 | 0 | — |
-| benign-h2-014 | — | 9 | 1 | — |
+| benign-h2-014 | — | 5 | 1 | — |
 | benign-h2-015 | — | 0 | 0 | — |
 | benign-h2-016 | — | 0 | 0 | — |
 | benign-h2-017 | — | 0 | 0 | — |

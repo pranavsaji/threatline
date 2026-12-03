@@ -75,6 +75,18 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     expect(t.verdicts._written.get(ISSUE)).toEqual(base.t.verdicts._written.get(ISSUE));
     expect(reqs.map((r) => r.id).sort()).toEqual(base.reqs.map((r) => r.id).sort());
     expect(llm.calls.findIndex((c) => c.purpose === 'coverage')).toBeGreaterThan(llm.calls.findIndex((c) => c.purpose === 'verify'));
+    // The check runs as its own job after the full threat model; with no answer from it, the candidates show unchecked.
+    expect(llm.calls.findIndex((c) => c.purpose === 'coverage_check')).toBeGreaterThan(llm.calls.findIndex((c) => c.purpose === 'coverage'));
+    expect(full[0]!.verification).toBeUndefined();
+    const CHECK = (keep: boolean, severity?: string) => (req: { user: string }) =>
+      JSON.stringify({ verdicts: [...req.user.matchAll(/^(T\d+) \[/gm)].map((m) => ({ id: m[1]!, keep, reason: keep ? 'the quote names the event store' : 'generic', ...(severity ? { severity } : {}) })) });
+    const withCheck = (check: ReturnType<typeof CHECK>) => new FakeLlm({ extract: extract(), propose: RUN, gaps: security, verify: verifyRejecting('none'), coverage: FULL, coverage_check: check });
+    // A check that calls it filler: nothing is added. One that keeps it lowers it by one level at most (never raises).
+    const dropped = await run(withCheck(CHECK(false)));
+    expect(dropped.threats.some((x) => x.foundBy === 'coverage')).toBe(false);
+    const kept = await run(withCheck(CHECK(true, 'Low')));
+    expect(kept.threats.find((x) => x.foundBy === 'coverage')).toMatchObject({ severity: 'High', verification: { keep: true }, calibration: { from: 'Critical' }, advisory: { kind: 'coverage' } });
+    expect(kept.t.verdicts._written.get(ISSUE)).toEqual(base.t.verdicts._written.get(ISSUE));
 
     // No security impact (or no judgement): no call.
     const quiet = new FakeLlm({ extract: extract(), propose: RUN, gaps: NO_GAPS, verify: verifyRejecting('none'), coverage: FULL });
