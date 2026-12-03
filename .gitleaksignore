@@ -1,0 +1,8 @@
+# Known false positives, by exact fingerprint (commit:file:rule:line). Anything else that matches still fails the scan.
+# A recorded eval reply in which the model (claude -p, no Threatline actions available) invented a tool transcript with a
+# made-up submissionToken. The eval has no token service; the value exists nowhere else.
+ed7008434d1f1bf1a93badf9b0b3c904b68ed8ab:evals/results/real/heldout/recorded/benign-h-006.json:generic-api-key:6
+# The CI-verification tests' fake token: a fixed prefix followed by 'S'.repeat(43), built in the test itself.
+907c3159d0203b41704171bd32ceed4ee48bfadb:apps/core/ui/test/ci-verification.test.tsx:generic-api-key:20
+907c3159d0203b41704171bd32ceed4ee48bfadb:apps/github-action/test/ci-bundle.test.ts:generic-api-key:14
+907c3159d0203b41704171bd32ceed4ee48bfadb:apps/github-action/test/ci-report.test.ts:generic-api-key:9
