@@ -215,6 +215,36 @@ marked sample had been marked noise by the majority (one unanimously, two by two
 - **Ordering the champion queue by how many runs agreed.** The marks show no signal: High threats 3 of 3 runs proposed
   were 5 of 16 real, 2 of 3 were 6 of 16. The queue stays ordered by severity, then age.
 
+## Against the experts, blind: what is expert level?
+
+The precision figures above say what share of Threatline's threats markers call real, but not what an expert would
+score on the same yardstick. So on the 12 expert-modelled designs, the experts' own published threats, the threats
+Threatline's review showed and every candidate of its full threat model were shuffled together per design, with no
+source shown, and three independent markers (Opus, Fable, Sonnet) judged each one **on its own**: would a competent
+security architect put it in this system's threat model, concrete and grounded in the design, or is it generic,
+speculative, not a security threat, or an attacker who already holds the power (`evals/results/real/expert-blind-marks.json`;
+`node scripts/expert-blind.mjs`):
+
+| Threats (12 expert-modelled designs, blind) | n | Real by majority (95% CI) | Real by all three |
+| --- | --- | --- | --- |
+| The experts' own published threat models | 176 | 82 (47%; 39–54%) | 34% |
+| Threatline's review: every threat shown | 107 | 93 (87%; 79–92%) | 81% |
+| Threatline's review: threats that block outright | 64 | **63 (98%; 92–100%)** | 95% |
+| Threatline's full threat model, as shown (first six its check kept) | 62 | **48 (77%; 66–86%)** | 48% |
+| Threatline's full threat model: every candidate, before the check | 97 | 65 (67%; 57–76%) | 42% |
+| Threatline's full threat model: dropped by its check | 33 | 16 (48%; 33–65%) | 30% |
+
+On this yardstick Threatline's threats are already above expert level, and the threats that block are at the
+markers' own ceiling. That says as much about the yardstick as about the experts: published threat models
+deliberately include checklist rows (one-line STRIDE entries such as "impersonation of Longhorn components", template
+items that do not apply to the design, such as training-data threats for a system that trains nothing), which a
+"concrete and grounded" rubric marks down; the experts' entries are also terser, so markers may partly tell sources
+apart by style. What it does show is that the earlier 40–60% for the full threat model is not "below expert": that
+figure counts a threat that repeats one the review already lists as not real, and was measured on KEPs and CVE'd
+features, which describe one change rather than a whole system. Judged alone, on whole-system designs, its threats
+score 77%, and all three markers agree on only 73% of all threats (each marker's own real rate here:
+52%, 66%, 71%), so above about 80% the yardstick, not the product, is what moves.
+
 ## Not found (real designs)
 
 Mostly implementation-level bugs the PR text gives no hint of: shell metacharacters in an SSH proxy URL (cve-012), a
