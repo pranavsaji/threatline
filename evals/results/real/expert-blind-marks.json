@@ -1,0 +1,4219 @@
+{
+ "note": "Blind comparison on the 12 expert-modelled designs: the experts own threats, the threats Threatline review showed, and every candidate of its full threat model, shuffled together per design with no source shown, each judged on its own (real or noise) by three independent markers (claude-opus-5-5, claude-fable-5-2, claude-sonnet-5-5). node scripts/expert-blind.mjs",
+ "date": "2026-12-03",
+ "markers": [
+  "opus",
+  "fable",
+  "sonnet"
+ ],
+ "items": [
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "Declarative destroy and scale let one resource edit delete workload clusters or burn cloud capacity",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Spoofing of a control plane node in a workload cluster",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Repudiation of actions performed using cloud credentials",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "Cluster CA private material in EC2 userdata is readable by anything that can reach instance metadata",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Management cluster resources expose every tenant's infrastructure layout to any reader",
+   "position": 8,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Tampered Cluster API provider components installed by clusterctl take over every managed cluster",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Using workload cluster credentials to get access to mgmt. Cluster",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Repudiation of actions performed by Cloud Admin",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Deleting ELB instance for API server of workload cluster to disconnect management cluster from workload cluster(s)",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Spoofed or intercepted AWS endpoint responses mislead the provider controller",
+   "position": 9,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "etcd on a workload control plane node exposes all of that cluster's secrets",
+   "position": 3,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Exposure of Cloud credentials that allow privileged actions",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Tampering of Cluster API component binaries and configuration files",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Tampering of Machine Images",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Misuse of Infra Admin credentials to create unlimited number of clusters",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "A rogue machine can join a workload cluster as a node using a reusable bootstrap join credential",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Using create pod permission to get cluster admin access to workload cluster",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Spoofing of Cloud Admin",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Privilege escalation from workload cluster co-located with management cluster",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Spoofing of a worker node in a workload cluster",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Changing an existing MachineDeployment's image or version replaces running nodes with attacker-chosen ones",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Exposure of Management and Workload Cluster CA private keys and certs",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "No attribution for who created, scaled or destroyed clusters, and a self-managed cluster can erase its own record",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "A malformed cluster resource crash-loops the controllers and freezes lifecycle for every cluster",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "Bootstrap cluster on a workstation holds cloud credentials and becomes the management cluster",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Misuse of Infra Admin credentials to create unlimited number of Nodes",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Exposure of kubeadm token credentials",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Spoofing of image-builder maintainer",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Reconcile loops against AWS exhaust account API quota and stall all cluster operations",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Misuse of cloud credentials to create unlimited number of cloud resources",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Spoofing of cloud provider services",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Misuse of Infra Admin credentials to create unlimited number of CRDs to exhaust etcd storage",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Exhausting Cloud resources",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "Tampering with the bootstrap bash script in AWS Secrets Manager runs attacker code as root on every new node",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "Workload cluster admin kubeconfigs stored as secrets in the management cluster",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Editing the cloud-init secret in kubeadm config injects root commands into new EC2 nodes",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "expert",
+   "title": "Use shared cloud credentials to get access to other unrelated cloud resources",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "full",
+   "title": "Shared VPC and network provisioning lets a node in one workload cluster reach another cluster's control plane",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-001",
+   "source": "review",
+   "title": "Creating Cluster API custom resources lets a low-privileged user drive the controller's broad AWS credentials",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "Crafted workload manifest makes rule evaluation hang or crash the controller",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker gets access to valid credentials for the webhook",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Block rule can be bypassed due to missing match (e.g. missing initcontainers)",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Admission requests carry workload secrets that the controller may log or leak",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Silent mutations leave no record of what changed a workload, by which rule or version",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker mounts a privileged node hostpath allowing modification of Webhook controller configuration",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker has rights to delete or modify the k8s webhook object",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "Weakening the rule set itself instead of the webhook configuration",
+   "position": 2,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "No record of who changed the rules or which rule version decided an admission",
+   "position": 7,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker steals traffic from the webhook via spoofing",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker exploits misconfiguration of webhook to bypass",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker has privileged SSH access to cluster node running admission webhook",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "Taking the in-cluster webhook down stops all admission, blocking or bypassing the cluster",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker uses new/old features of the Kubernetes API which have no rules",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker uses policies to send confidential data from admission requests to external systems",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker floods webhook with traffic preventing its operations",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Abusing a mutation rule to create a privileged container",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Equivalent request paths (Deployment, CronJob, update, subresource) slip past the rule set",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "Compromised controller image or chart installs a policy engine that is already backdoored",
+   "position": 3,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker passes workloads which require complex processing causing timeouts",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "Readable rule set tells an attacker exactly which workload shape is admitted",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker gains access to a cluster admin credential",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker deploys privileged container to node running Webhook controller",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Mutation logic is steered by attacker-controlled fields and injects privilege",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker exploits bad string matching on a blocklist to bypass rules",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Any pod can call the webhook directly, or impersonate it back to the API server",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker sniffs traffic on the container network",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "full",
+   "title": "In-cluster interception of the AdmissionReview exchange flips deny into allow",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Workload in the protected cluster compromises the admission controller and disables all policy",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker carries out a MITM attack on the webhook",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "expert",
+   "title": "Attacker deploys workloads to namespaces that are exempt from admission control",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-002",
+   "source": "review",
+   "title": "Editing or weakening the webhook configuration silently turns policy off",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Clients can upsert model assertions, hiding that an authorization model no longer behaves as intended",
+   "position": 8,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Direct MySQL/Postgres access lets an insider rewrite tuples and models, bypassing the server entirely",
+   "position": 2,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Tuples, tokens and check results travel over plain HTTP/gRPC between applications and the server",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Admins can modify authorization models they do not own",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Server fingerprinting via playground link and API shape",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Datastore migration by an operator can corrupt or lock the authorization data every application depends on",
+   "position": 6,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Any accepted client can create a permissive authorization model that grants itself access everywhere",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Loss of the IdP JWKS endpoint stops every client from authenticating to the authorization service",
+   "position": 7,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "DDoS on authorization server",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Compromised helm chart or server image deploys an OpenFGA with authentication set to none",
+   "position": 5,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "A single shared pre-shared key gives every client the same identity",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Tuple ordering and id collision attacks",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Fixed API tokens susceptible to brute force",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "A compromised OpenFGA SDK in client applications can leak credentials or forge allowed answers",
+   "position": 10,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "Store delete API lets any accepted client destroy the authorization data every application depends on",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Helm chart runs containers with elevated privilege",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Third-party image dependency pinned by mutable tag",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "Authentication can be turned off, letting anyone who can reach the server rewrite all authorization data",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "PII stored in relationship tuples",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Playground reachable without authorization",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Audit logs can be turned off",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "stores:list exposes every team's stores and models to any accepted client",
+   "position": 9,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "Query APIs let a client enumerate the whole relationship graph, including other users' access",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "Permission grants and deletions cannot be attributed to the client or operator that made them",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "In-memory store is the default, so all authorization data is lost on restart",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Pre-shared keys exposed in container environment variables",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "OIDC tokens accepted without pinning issuer, audience and signing keys",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "full",
+   "title": "Unbounded tuple writes let a client fill the shared datastore and stall authorization for all applications",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Key derivation for AES-GCM vulnerable to side channels",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "review",
+   "title": "Expensive graph queries can exhaust the authorization service that every application depends on",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-003",
+   "source": "expert",
+   "title": "Shared API keys can be added or brute-forced",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Falsified object-storage policy outputs make a non-compliant estate look clean",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Auto-provisioned serverless functions and event sources become a persistent cloud backdoor",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Disabling Custodian to evade detection",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Stale or poisoned API cache causes missed findings and wrong remediation",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Local API cache exposes a full inventory snapshot to anyone on the runtime host",
+   "position": 9,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Forged or injected cloud events trigger remediation actions",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Malicious code, policy or dependency released upstream",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Readable policy YAML reveals exactly which misconfigurations go unchecked",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Update existing function code to reuse its IAM role",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Redirected provider API endpoints feed the engine fake inventory and capture its credentials",
+   "position": 6,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Use of Custodian's broad permissions for lateral movement",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Highly privileged write credentials on the Custodian runtime become a cloud-wide takeover path",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Deleting the provisioned function or event rule silently stops detection",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Anyone who can write the policy YAML can run arbitrary destructive cloud actions",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Prototype Kubernetes support pulled from an unmerged change runs with cluster credentials",
+   "position": 8,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Compromised install dependency in the CLI runtime steals the cloud write credentials",
+   "position": 1,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Disable event-based checks via Lambda concurrency 0",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Open network ACLs of sensitive applications via PassRole",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Time-of-check/time-of-use race on resource state",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Assume Custodian roles to obtain KMS keys",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Resource owners use tags to exempt themselves from policy or aim destructive actions at others",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Arbitrary code via created Lambda functions",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Automated remediation leaves no reliable trail of who authorised the change",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Mass resource changes drive unbounded serverless invocations, cost and API throttling",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "full",
+   "title": "Operators can erase the metrics and logs that evidence a policy match",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "Policy output and stdout logs leak cloud inventory and sensitive configuration",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Conflicting remediation policies terminate all instances",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "review",
+   "title": "A broad filter mass-deletes or stops resources across every account",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-004",
+   "source": "expert",
+   "title": "Redirect policy output to an attacker-readable bucket",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "Generators mint live cloud and Vault credentials for whoever can create the resource",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "Any namespace tenant can name an arbitrary remote secret and have the operator fetch it for them",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Unauthorized access to cluster secrets",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "ExternalSecret can target the name of a Secret another workload already trusts, hijacking that workload",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Insufficiently Restricted User Roles",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Disputing Synchronization",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "Spoofed or intercepted provider endpoint feeds attacker-chosen values into Kubernetes Secrets",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Exploiting Vulnerabilities for Higher Privileges",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Supply Chain Attacks",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "No record of who caused a secret to be read or pushed",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "Secrets land unencrypted in etcd because encryption at rest is only optional",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "Secret values leak through transformation errors in operator logs, events and resource status",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "User-supplied webhook provider or generator URL turns the operator into a secret exfiltration and SSRF channel",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "Webhook TLS material managed by Cert Controller can be reused to impersonate the validating webhook",
+   "position": 3,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "Forced generator regeneration rotates live credentials out from under dependent workloads",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "PushSecret lets cluster-side changes overwrite or delete the central source of truth",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "Compromise of the operator pod exposes every secret in every namespace and the provider credentials",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Unauthorized Modification Denial",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Spoofing of External Secrets Operator",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Tampering with ESO configuration files",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "Deleting an ExternalSecret or SecretStore cuts credentials out from under running workloads",
+   "position": 5,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "Mass or fast-refreshing ExternalSecrets exhaust provider rate limits and stall all secret delivery",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Webhook DOS",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Spoofing of External Secrets",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "review",
+   "title": "Validation is bypassed when the admission webhook or its certificate is unavailable",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "expert",
+   "title": "Man-in-the-Middle (MITM) attack",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "Synced Secrets flood etcd and the API server, degrading the whole cluster",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-005",
+   "source": "full",
+   "title": "PushSecret exfiltrates cluster Secrets to a remote destination the tenant chooses",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "karmada-webhook outage lets unvalidated Karmada objects reach the propagation path",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Agent images pulled from an unvetted registry run with cluster privileges",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Spoofing of Karmada Admin",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "Aggregated API server proxies caller requests into member clusters and widens read access",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Repudiation of actions performed by Karmada Admin",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Anyone who reaches the Karmada API server can deploy workloads to every member cluster",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Tampering of Karmada",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Using Karmada worker cluster to get access to Karmada Control Plane",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Stolen Karmada API token gives control of every member cluster's workloads",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Tampering of Communication to Karmada Worker Cluster",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Exhausting Cloud resources",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Rogue pull-mode agent can register as a cluster and read other clusters' manifests",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Scheduler trusts cluster status self-reported by the member cluster",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Single control plane is a choke point for every cluster's deployments",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Spoofing of a Karmada API-Sever",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Control plane etcd concentrates member cluster credentials and propagated Secrets",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Exposure of communication between Karmada Control Plane and Karmada Worker Cluster",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "A single member cluster can exhaust control plane etcd with status writes",
+   "position": 8,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Unregistered cluster keeps live credentials because deletion is manual",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "Member cluster operator can drop propagated manifests while reporting healthy status",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "expert",
+   "title": "Using create cluster permission to get cluster admin access",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Cluster join, unjoin and manifest propagation cannot be attributed to a person",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "review",
+   "title": "Write access to the karmada-es execution namespace propagates workloads bypassing the scheduler and webhook",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "Compromised Karmada CLI distribution steals the operator's control plane credential during join",
+   "position": 3,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "Deleting Cluster objects or running unregister tears down workloads across clusters",
+   "position": 4,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "Push-mode controller sends manifests and credentials to a spoofed member kube-apiserver endpoint",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-006",
+   "source": "full",
+   "title": "ServiceAccount and RoleBinding the agent creates can be reused by any workload in the member cluster",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Lack of auditing trails for critical operations",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Compromised Longhorn Manager escalates to cluster-wide Kubernetes control",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Restore path trusts whatever answers as the backup target, so a spoofed NFS or S3 endpoint can be substituted",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Denial of actions performed by users or internal processes",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Unauthorised access to sensitive data stored in Longhorn volumes",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Backups leave the cluster to NFS or S3 with encryption only \"where applicable\"",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "A rogue process can impersonate a replica to the Longhorn Engine and serve forged blocks",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Impersonation of Longhorn components or services",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Exposure of internal configuration or metadata",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Exploiting vulnerabilities to crash the system or degrade performance",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Replica rebuild traffic can saturate the shared cluster network and stall every volume's writes",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Replica files on node disks can be edited directly, and checksums are recomputed over the change",
+   "position": 3,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Longhorn UI and Manager API reachable in-cluster with no authentication of its own",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Unauthorised access leading to control over Longhorn operations",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Freed replica space reused without wiping leaks the previous volume's blocks",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Engine-to-replica block traffic on the cluster network is neither authenticated nor encrypted",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Unauthorised access to the Longhorn management interface or API",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Destructive volume and backup operations cannot be attributed to a person",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Tampering with Longhorn configuration or codebase",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "A tenant can bind a PersistentVolume backed by another tenant's Longhorn volume",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Unbounded volume and snapshot creation fills node disks and takes every volume offline",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Longhorn Manager is a single orchestration point whose overload stops all volume attach and provisioning",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Volume data and replicas stored unencrypted on node disks",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Exploitation of vulnerabilities to gain higher privileges",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "review",
+   "title": "Restoring from a writable backup target lets planted backup data become a live volume",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Unauthorised modifications to data in transit or at rest",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "expert",
+   "title": "Overloading the Longhorn system, leading to unavailability",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Unbounded backup volume on the external target runs up third-party storage cost and exhausts the share",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-007",
+   "source": "full",
+   "title": "Snapshots retain data a tenant deleted and expose it through later restore",
+   "position": 8,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "All controllers in one binary means one bug gives full cluster-admin reach",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "High-availability protection objects can be relaxed first, then a disruptive operation runs unchecked",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "expert",
+   "title": "Resource Exhaustion in Controllers",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "Sidecar injection lets an attacker add a container to other teams' pods",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "Image pre-download across every node exhausts node disk and network",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "A tenant flooding custom resources starves the shared reconcile loop so other teams' rollouts stall",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "Credentials taken from a compromised node let an attacker act as kruise-daemon against the API server",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "In-place update stops the old container before the new image is confirmed, leaving pods down",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "expert",
+   "title": "Vulnerability Exploitation Through User Reports",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "In-place image update swaps a running container's image with no re-admission of the new image",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "expert",
+   "title": "Denial of Administrator Actions",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "Admission traffic between kube-apiserver and kruise-webhook can be read in transit",
+   "position": 8,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "expert",
+   "title": "Altering Critical Components",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "Mutable image tags let a registry-side attacker place malicious images on every node via pre-download",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "Impersonating kruise-webhook lets an attacker forge or skip admission decisions cluster-wide",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "expert",
+   "title": "Unauthorized Access to Kubernetes Resources",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "Stolen kubeconfig lets anyone issue kubctl-kruise scale or rollout commands as a trusted operator",
+   "position": 1,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "kruise-daemon on every node can restart containers and pull arbitrary images",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "expert",
+   "title": "Impersonating an Administrator",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "kruise-webhook sees every intercepted pod spec, including environment secrets and personal data",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "Taking down kruise-webhook blocks API requests across the whole cluster",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "review",
+   "title": "Actions performed by kruise-manager cannot be traced back to the user who asked for them",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-008",
+   "source": "full",
+   "title": "InPlaceUpdate conditions and pod status can be edited to hide which image is actually running",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Unauthenticated 10255 and 10248 endpoints can be flooded to starve the kubelet",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Unauthenticated local IPC to the Container Runtime bypasses kubelet and apiserver authorization",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "No local audit trail for node API actions, so exec and debug use cannot be reconstructed",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "Self-signed TLS on kubelet port 10250",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "/exec, /attach and /debug-flags on 10250 give shell access to every pod on the node",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Secrets held unencrypted in memory, tmpfs and CLI parameters are readable after any node-level compromise",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Stolen bootstrap credential lets an attacker enrol as a node and pull pod secrets",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "Secrets exposed through environment variables",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "Certificates written to disk unencrypted",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Static pod manifests run privileged workloads with no cluster authorization check",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Flooding port 10250 turns every request into a token review and subject access review against the apiserver",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Blocking the static pod HTTP(S) source stops critical node pods from starting",
+   "position": 7,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "Long-lived bootstrap certificate without TTL",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "HTTPS without certificate validation lets an attacker impersonate the apiserver or static pod source",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "Secret key names logged",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Shared tmpfs secret and configmap mounts let one pod rewrite another pod's injected configuration",
+   "position": 5,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Tool misuse by an over-privileged agent",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Falsified node status steers the scheduler into placing victim pods on an attacker-held node",
+   "position": 2,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Unauthenticated read-only port 10255 leaks node and workload inventory",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "full",
+   "title": "Log retrieval through the node API exposes secrets that every tenant's pods print",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "/pods endpoint leaks pod specs",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Compromised Container Runtime feeds kubelet false pod status and logs",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "expert",
+   "title": "Unauthenticated read-only port 10255 leaks secrets",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-009",
+   "source": "review",
+   "title": "Agent goal hijack through injected instructions",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Tampering with training data",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Force unintended actions from the LLM",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Knowledge base S3 bucket read directly, bypassing the assistant entirely",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Leads to propagation of erroneous information",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Bots sign up or script the public chat endpoint and run up Bedrock cost",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Damage connected systems when operating under ambiguous instructions or in multi-agent...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Extracting system prompt instructions and internal operation details",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Automated propagation of errors or biases",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Poisoned NextJS Docker image or LangChain dependency ships into the ECS task",
+   "position": 5,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "To exfiltration of proprietary knowledge",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Achieve XSS or code injection",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Successful exploitation of security weaknesses",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Model poisoning or backdoors",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Privilege escalation",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "S3 uploads drive unbounded embedding cost in the data preparation pipeline",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Guardrail failure or throttling makes the pipeline fall through unredacted",
+   "position": 4,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "High hosting costs",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Lambda and OpenSearch reached directly, bypassing WAF, Cognito and the load balancer",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Setup notebook carries long-lived Bedrock and account credentials",
+   "position": 10,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Poisoned knowledge base documents hijack the chatbot's answers",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Exploiting vulnerabilities like command injections in integrated downstream functions...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "No record of who added or changed a knowledge base document",
+   "position": 8,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Public load balancer flooded below the WAF's useful limits, cutting off the assistant",
+   "position": 9,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "The only record of a conversation is a table the application can rewrite",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Exposing it via model outputs",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Unauthorized operations",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Access unauthorized functionality or data",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Distribution of compromised models through legitimate channels",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Client-selected chatbot configuration and persona lets a user replace the system prompt",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "The LLM memorizing and potentially exposing confidential information through various...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Replicating model functionality through distillation",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Insider reads PII and intellectual property straight out of the DynamoDB chat table",
+   "position": 7,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Unauthorized competitive use",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Bypassing text-based security controls",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Anyone self-registering in the Cognito user pool becomes an internal-knowledge user",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Cross-tenant data leakage during embedding similarity searches",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Unauthorized exposure of personal customer details",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Manipulation of the LLM into undertaking harmful actions",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Extracting sensitive source information from the embedding space",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "full",
+   "title": "Compromised ECS/Lambda role reads every tenant's chat history and the whole vector store",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Retrieval returns internal documents the signed-in user is not allowed to see",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Unfiltered model outputs  or model inversion attacks",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Unauthorized system access",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Competitive misuse or training of shadow models",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Security control bypasses",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Denying service to legitimate users",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Remote code execution",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "AI system providing incorrect or malicious information",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Guardrail PII redaction only covers the prompt, so retrieved and generated content leaks unredacted",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Execution of unauthorized code",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Chat history and the historical dashboard can be read for other users' conversations",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Model output rendered in the NextJS app can exfiltrate the conversation",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Overwhelming resources with queued jobs",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "review",
+   "title": "Stored script in a user prompt runs in the historical review dashboard session",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Discriminatory outcomes, reputational damage, financial loss, legal issues or cyber risks",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Degraded model performance and compromised training",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-010",
+   "source": "expert",
+   "title": "Introducing backdoors or harmful behaviors when the adapter is integrated",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "Threat model content carried in the URL leaks into CDN logs, history and referrers",
+   "position": 4,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "To the web tool being unresponsive to callers",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "The only copy of a threat model is lost when browser storage is cleared or evicted",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Read or modify locally stored user input",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Merging malicious code that exfiltrates user-supplied input to an end-point that they...",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Discovery of the additional data by an adversary",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "The exfiltration of the contents of browser storage via XSS due to the extension...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "The user being unable to use the tool, until they clear the local data (or use a...",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Allowing them to demonstrate a Cross-site Script (XSS) vulnerability",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "The distribution serving content from an origin that is unexpected or contains...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Can input a datatype not expected by the code",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "Anyone can fork and host a look-alike Threat Composer on their own github.io page",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "A shared threat model JSON file can inject script that runs in the victim's workspace",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "The exfiltration of the contents of browser storage to an endpoint controlled by the actor",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "To exfiltrating user-specified input to an attacker controlled endpoint",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "A compromised CI pipeline or dependency silently replaces the app served to every user",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "Exported threat models and diagrams leak unmitigated weaknesses when shared or committed",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Exfiltrate the contents of local storage using XSS",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "Threat models sit unencrypted on the device, readable by anyone who later uses that browser profile",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "Reaching the S3 website bucket directly bypasses CloudFront and the WAF",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Exfiltration of user-supplied input to an attacker controlled endpoint",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "An oversized imported JSON exhausts the local storage quota and blocks saving other workspaces",
+   "position": 6,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Untrusted code running in a users browser",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Take advantage of security vulnerability within a 3rd party package used by Threat...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Unnecessary and/or excessive costs",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "No author or change history for threat model decisions, so an insider can alter and deny it",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Exfiltration the contents of local storage to and end-point controlled by the actor",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Trick our users into interacting with an illegitimate endpoint",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "A crafted application URL silently overwrites or seeds the victim's workspaces",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "Self-hosters run the project's CDK app with deploy rights in their own AWS account",
+   "position": 1,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "To them finding and demonstrating an XSS vulnerability which they make public via...",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "A CodeCommit push or pipeline role change deploys altered assets to a customer's prod environment",
+   "position": 7,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "expert",
+   "title": "Read local storage",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "full",
+   "title": "Unauthenticated public CloudFront distribution lets anyone run up the self-hoster's AWS bill",
+   "position": 5,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-011",
+   "source": "review",
+   "title": "Threat models in local storage are readable by any other site on the shared github.io origin",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Access sensitive data",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "Registration document bytes and registration number are stored without validation",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "Compromised Amplify static asset deploy injects JavaScript that drives the registration APIs",
+   "position": 4,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "Unbounded document uploads and unscoped list calls let a user run up Lambda, DynamoDB and S3 cost",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Interception of valid API requests",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Delete the data",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "Any signed-in user can deregister any vehicle and delete its registration document",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Read information they should not be authorized to read",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "Registration and deregistration leave no record of which identity changed or destroyed the record",
+   "state": "accepted",
+   "blocking": false,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "Registration numbers and expiry dates sit in DynamoDB with no stated protection from internal readers",
+   "position": 6,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Read or modify that data",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "The API Gateway performing actions on another user's resources",
+   "marks": [
+    "real",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Find sensitive data captured within the logs",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "The actor disputing financial charges related to the registration of a vehicle",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "No authorizer stated between API Gateway and the Cognito user pool",
+   "position": 2,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "The ability to perform actions they should not be authorized to perform",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "expert",
+   "title": "Cause data in the Amazon S3 bucket to be deleted",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "DescribeVehicle takes only vehicle_id, so any signed-in user can read another fleet's registration document",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "Single flat S3 key for all registration documents lets one fleet overwrite or read another's PDF",
+   "position": 1,
+   "keptByCheck": true,
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "RegisterVehicle trusts a client-supplied vehicle_id, letting a user hijack or overwrite another fleet's registration",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "ListVehicles returns every vehicle in the system to any authenticated caller",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "Control/administrative plane left out of the model, so direct console changes are unexamined",
+   "position": 5,
+   "keptByCheck": false,
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "Permanent loss of a registration document because S3 deletion has no recovery path",
+   "position": 7,
+   "keptByCheck": false,
+   "marks": [
+    "real",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "vehicle_type and vehicle_registration_number are trusted as sent and later rendered in the web app",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "full",
+   "title": "Lambda execution roles unscoped across the whole table and bucket",
+   "position": 3,
+   "keptByCheck": true,
+   "marks": [
+    "real",
+    "noise",
+    "real"
+   ]
+  },
+  {
+   "caseId": "expert-012",
+   "source": "review",
+   "title": "Pre-signed document URL with no stated lifetime leaks registration PDFs to people with no account",
+   "state": "accepted",
+   "blocking": true,
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ]
+  }
+ ]
+}
