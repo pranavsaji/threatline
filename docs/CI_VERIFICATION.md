@@ -37,7 +37,7 @@ verified. Skipped tests prove nothing. CI only ever moves a requirement that is 
 ### 1. Create a CI token (Jira admin)
 
 **Threatline admin → CI verification** shows the web trigger URL for your site and lists the CI tokens. Choose
-**Create token** (optionally limited to some projects, e.g. `PAY, SEC`). The token, `tlci_<id>_<secret>`, is shown once:
+**Create token**, naming the projects it may report for (e.g. `PAY, SEC`; tokens created before this rule, with no projects, still work for every Threatline project and should be rotated). The token, `tlci_<id>_<secret>`, is shown once:
 store it as a secret in your CI. Threatline keeps only its SHA-256 hash, in Forge secret storage. **Revoke** stops a
 token at once; to rotate, create a new token, switch CI to it, then revoke the old one. Creating and revoking are
 recorded in the risk ledger (the token id, never the token).
@@ -167,6 +167,7 @@ print their own per-requirement summary from the JUnit results they sent.
 | --- | --- | --- |
 | `recorded-pass` / `recorded-warn` / `recorded-block` | 200 | Processed. The body's `verdict` is what the Done gate now sees for the work item. |
 | `recorded-checking` | 200 | Processed, with a diff: the [fix check](FIX_CHECK.md) is running, and Done and merge wait for it. |
+| `recorded-no-diff` | 200 | Processed, without a diff: the requirements its tests verified wait for a security champion ([separation of duties](VERIFICATION.md)). Send `diff` so the fix check can show they are fixed. |
 | `bad-request` | 400 | Not JSON, or not the format above. |
 | `unauthorized` | 401 | Missing, malformed, wrong or revoked token. |
 | `forbidden` | 403 | The token is limited to other projects, or Threatline is not on for the work item's project. |

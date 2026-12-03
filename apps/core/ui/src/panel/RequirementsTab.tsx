@@ -18,6 +18,7 @@ import { field } from './form-styles.js';
 import { useInFlight } from '../components/in-flight.js';
 import { createdParts } from './CreateTasks.js';
 import { FixCheckLine, fixCheckFor } from './FixCheck.js';
+import { VerificationLine, unconfirmedIds } from './VerificationLine.js';
 
 const STATUS_LABEL: Record<RequirementStatus, string> = {
   Open: 'Open',
@@ -87,6 +88,7 @@ export function RequirementsTab({ dto, api, onChanged, prLinks = [] }: { dto: Pa
   const saving = useInFlight();
   const canEdit = dto.roles.includes('developer');
   const champion = dto.roles.includes('champion');
+  const held = unconfirmedIds(dto.verdict);
   const missing = dto.requirements.filter((r) => !r.subtaskKey);
   const openAcceptance = new Set(dto.acceptances.filter((a) => a.state === 'pending' || a.state === 'active').map((a) => a.requirementId));
 
@@ -155,6 +157,7 @@ export function RequirementsTab({ dto, api, onChanged, prLinks = [] }: { dto: Pa
             <ControlLozenges controls={dto.requirementControls?.[r.id]} />
             <EvidenceLine r={r} />
             <FixCheckLine requirement={r} fix={fixCheckFor(dto.fixChecks, r.id)} champion={champion} api={api} onChanged={onChanged} />
+            <VerificationLine requirement={r} held={held.has(r.id)} champion={champion} api={api} onChanged={onChanged} />
             {/* One row of controls: what to do with the requirement first, then the test skeleton that helps verify it. */}
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
               {canEdit && r.status !== 'AcceptedRisk' && (

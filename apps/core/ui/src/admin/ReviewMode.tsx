@@ -85,6 +85,7 @@ export function ReviewMode(props: PolicySectionProps & { recentAuthors?: AdminPo
         <span style={hint}>The change is recorded in the risk ledger. It applies to reviews started from now on.</span>
       </PolicyForm>
       <ReviewComments {...props} />
+      <IndependentVerification {...props} />
       <ReviewAuthors {...props} recent={props.recentAuthors ?? []} />
     </section>
   );
@@ -102,6 +103,26 @@ function ReviewComments(props: PolicySectionProps) {
       </label>
       <span style={hint}>
         One comment per review: the verdict, threat counts, the top risk (only when everyone who can see the work item can open its source) and the requirements. A re-run comments only when the verdict changes.
+      </span>
+    </PolicyForm>
+  );
+}
+
+/**
+ * Separation of duties (site policy `independentVerification`, docs/VERIFICATION.md): whether a verification by the
+ * people the gate holds counts only once a security champion confirms it or the fix check shows the fix.
+ */
+function IndependentVerification(props: PolicySectionProps) {
+  const [on, setOn] = useSynced(props.policy.independentVerification !== false);
+  const s = usePolicySave(props);
+  return (
+    <PolicyForm label="Who can clear the gate" submitLabel="Save who can clear the gate" onSubmit={() => void s.save({ independentVerification: on })} {...s}>
+      <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
+        A verified requirement counts only once a security champion confirms it, or the fix check shows the change fixes it
+      </label>
+      <span style={hint}>
+        Recommended. Turned off, anyone who can edit a work item (including the developer it holds, or their coding agent) can clear its gate by marking requirements Verified. Either way every change is recorded in the risk ledger.
       </span>
     </PolicyForm>
   );

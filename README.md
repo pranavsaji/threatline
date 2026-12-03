@@ -23,8 +23,8 @@ someone allowed to accept it.
 | **Remembers** | Under each threat, **Seen before**: the incident it repeats and the same threat on other work, fixed or accepted. |
 | **Turns into work** | **Turn 9 requirements into tasks**: one click, under the headline. |
 | **Proves itself** | On **real** designs it did not write: 80.6% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on harmless tickets, 1 of 25 blocked outright, and none of 25 collected after the last fix ([real-world eval](docs/REAL_EVAL.md)). And **Accuracy here** on your own champions' decisions. |
-| **Checks the fix** | CI sends the pull request; Threatline Engine says whether it actually fixes each requirement, quoting the lines that do. A green test that proves nothing does not get through: **0 false fixes** on 22 real and fake fixes. |
-| **Stops it shipping** | Other tools warn. Threatline refuses Done and the merge until each requirement is fixed or knowingly accepted. |
+| **Checks the fix** | CI sends the pull request; Threatline Engine says whether it actually fixes each requirement, quoting the lines that do. A green test that proves nothing does not get through: without the change, CI's verification waits for a champion; with it, **0 false fixes** on 22 real and fake fixes. |
+| **Stops it shipping** | Other tools warn. Threatline refuses Done and the merge until each requirement is fixed or knowingly accepted, and the developer it holds cannot clear it alone: a verification counts once a security champion stands behind it or the fix check shows the code fixes it ([separation of duties](docs/VERIFICATION.md)). |
 
 ![Threatline issue panel](docs/screenshots/jira-1-issue-panel.png)
 
@@ -64,7 +64,7 @@ someone allowed to accept it.
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
 | **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 1 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent models from different families (majority vote, kappa 0.63), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77% ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
-| **Quality** | 2,187 tests in 169 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Quality** | 2,202 tests in 171 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -96,7 +96,7 @@ Install [Threatline for Jira](#install) on any Jira Cloud site (no Rovo needed),
 | 3 | Open the epic right away. | Within seconds, a **First look** from Threatline's rules and **Reviewing… · first look: N risks** in the right-hand column. |
 | 4 | Wait two to four minutes. | A comment from Threatline on the epic with the verdict and the top threat. In the right-hand column, **Security gate: ✕ Blocks Done** with the top reason. In the panel: a risk score, “*N* things stand between this work item and Done”, **Turn N requirements into tasks**, threats in plain language with the sentence each one quotes and what was **seen before** on this site (the demo's past incidents), and a banner naming the paragraph that tried to instruct the AI. |
 | 5 | Move the epic to **Done**. | Refused by **Threatline security gate**, listing the open requirements. |
-| 6 | **Requirements** → mark each one *Verified* with a PR link. Move to Done again. | It goes through. |
+| 6 | **Requirements** → mark each one *Verified* with a PR link. Move to Done again. | It goes through: you are a security champion (step 1), so your verification counts. A developer's would show **Waits for a champion** until a champion clicks **Confirm verified** ([why](docs/VERIFICATION.md)). |
 | 7 | **Requirements → Merge attestation**: enter a repository and a 40-character commit, copy the attestation, then paste it into **Check an attestation**. Change one character and check again. | **Valid**, signed for this work item and commit; then **Signature invalid**. The Bitbucket merge check makes the same call on the pull request. |
 | 8 | Admin page → **Risk ledger** → **Verify the ledger**. | The decisions you just made, in a hash chain that checks out intact. |
 | 9 | Apps → **Threatline security posture**. | Open risk across projects, and **Accuracy here**: how often champions agreed with Threatline on this site (it says "not enough decisions yet" until there are five). |
@@ -247,15 +247,17 @@ rule in code, with tests:
   stored verdict, so it is fast and works when the AI is down; a missing, failed or out-of-date review blocks too, with
   a one-click re-run. Warn-only mode exists and expires after 14 days.
 - **Fix or accept.** Mark a requirement Verified with a pull request or run as evidence, or accept its risk with a
-  reason, compensating controls, an expiry and an approver who is not you. Break-glass overrides need a written reason.
-  All of it is ledgered.
+  reason, compensating controls, an expiry and an approver who is not you. A verification by the people the gate holds
+  (or their agents) counts once a security champion confirms it or the fix check shows the change fixes it
+  ([separation of duties](docs/VERIFICATION.md)). Break-glass overrides need a written reason. All of it is ledgered.
 - **Signed merge attestations.** When the verdict passes, the panel issues an Ed25519 attestation bound to the work
   item, the repository, the exact head commit and the requirement states, valid for 24 hours. **Check an attestation**
   verifies one in the panel against this site's keys and says exactly why one fails (malformed, signature invalid,
   expired, another repository or another commit) without needing Bitbucket.
 - **CI closes the loop.** Tests named after a requirement pass in CI (the GitHub Action or Bitbucket Pipelines) and
-  Threatline marks it Verified with the run as evidence, no clicking. CI tokens are rate limited to 120 reports an hour
-  ([CI verification](docs/CI_VERIFICATION.md)).
+  Threatline marks it Verified with the run as evidence, no clicking; with the pull request's change it also clears the
+  gate through the fix check, without it a champion confirms. CI tokens name their projects and are rate limited to 120
+  reports an hour ([CI verification](docs/CI_VERIFICATION.md)).
 - **The fix check reads the code.** A passing test can prove nothing. With `fix-check` on, CI also sends the pull
   request's change, and Threatline Engine says for each requirement whether it is fixed, partly fixed or not addressed,
   quoting the added lines that enforce it; code checks every quote against the diff. A verified requirement the change
@@ -314,7 +316,7 @@ ship?", "Which acceptances expire this month?" and "Explain threat T-7 like I'm 
 | MCP server (`rovo:mcp`) | `get-review`, `get-security-requirements`, `check-change-risk`, `get-merge-attestation`, `request-risk-acceptance`, `verify-requirement`, `explain-threat`, `posture-summary` |
 
 Claude Code, Cursor or any MCP client can read what the gate will check, fix it, and mark a requirement verified with
-its pull request as evidence ([walkthrough](docs/MCP.md), [skill](mcp-skill/skill.md)). Every action authorises the
+its pull request as evidence (it counts once a champion confirms it or the fix check shows the fix) ([walkthrough](docs/MCP.md), [skill](mcp-skill/skill.md)). Every action authorises the
 caller against the work item as that user.
 
 ## The merge gate: Bitbucket and GitHub
@@ -541,7 +543,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,187 tests in 169 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,202 tests in 171 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 92.9%** of the server code (`pnpm test:cov`, 92.85% on 2026-11-21). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.
@@ -619,6 +621,7 @@ Detail: [roadmap](docs/ROADMAP.md).
 | [Security review](docs/SECURITY_REVIEW.md) | Threatline threat-modelled, each control with the test that proves it |
 | [MCP](docs/MCP.md) · [skill](mcp-skill/skill.md) | Coding agents reading and closing requirements |
 | [GitHub](docs/GITHUB.md) · [CI verification](docs/CI_VERIFICATION.md) · [Fix check](docs/FIX_CHECK.md) | The merge gate on GitHub; tests that verify requirements; whether the pull request actually fixes each one |
+| [Separation of duties](docs/VERIFICATION.md) | Who can clear the gate: a verification counts once a champion stands behind it or the fix check shows the fix |
 | [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
 | [Operations](docs/OPERATIONS.md) | Logs to watch, alerts, re-running reviews, budgets |
 | [Pricing](docs/PRICING.md) · [Licensing](docs/LICENSING.md) · [Marketplace](docs/MARKETPLACE.md) | Cost per review, price, Paid via Atlassian, listing |

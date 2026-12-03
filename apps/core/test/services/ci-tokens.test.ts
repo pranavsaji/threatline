@@ -24,10 +24,10 @@ describe('CI tokens (feature: verification from CI)', () => {
 
   it('authenticates only the exact bearer token, and revoking it stops it at once', async () => {
     const t = coreDeps();
-    const r = await createCiToken(t.deps, ADMIN, { projects: [] });
+    const r = await createCiToken(t.deps, ADMIN, { projects: ['PAY'] });
     if (!r.ok) throw new Error('create');
     const token = r.value.token;
-    expect(await authenticateCi(t.deps, `Bearer ${token}`)).toEqual({ ok: true, value: { id: r.value.info.id, projects: [] } });
+    expect(await authenticateCi(t.deps, `Bearer ${token}`)).toEqual({ ok: true, value: { id: r.value.info.id, projects: ['PAY'] } });
     expect(await authenticateCi(t.deps, `bearer ${token}`)).toMatchObject({ ok: true });
     const wrong = token.slice(0, -1) + (token.endsWith('A') ? 'B' : 'A');
     for (const h of [undefined, '', token, `Basic ${token}`, `Bearer ${wrong}`, `Bearer ${token}x`, `Bearer tlci_0000000000000000_${token.slice(22)}`, `Bearer ${token} ${token}`])
@@ -40,7 +40,7 @@ describe('CI tokens (feature: verification from CI)', () => {
 
   it('fails closed: a storage error is unavailable, never a pass; a corrupt secret is unauthorized', async () => {
     const t = coreDeps();
-    const r = await createCiToken(t.deps, ADMIN, { projects: [] });
+    const r = await createCiToken(t.deps, ADMIN, { projects: ['PAY'] });
     if (!r.ok) throw new Error('create');
     t.kv.secrets.set(`secret:ci-token:${r.value.info.id}`, { hash: 'nope' });
     expect(await authenticateCi(t.deps, `Bearer ${r.value.token}`)).toEqual({ ok: false, error: 'unauthorized' });
@@ -51,18 +51,21 @@ describe('CI tokens (feature: verification from CI)', () => {
   it('refuses bad project keys and more than the maximum number of tokens; nothing is stored when the ledger fails', async () => {
     const t = coreDeps();
     expect(await createCiToken(t.deps, ADMIN, { projects: ['pay; drop'] })).toMatchObject({ ok: false, error: { code: 'validation' } });
-    for (let i = 0; i < MAX_CI_TOKENS; i++) expect((await createCiToken(t.deps, ADMIN, { projects: [] })).ok).toBe(true);
-    expect(await createCiToken(t.deps, ADMIN, { projects: [] })).toMatchObject({ ok: false, error: { code: 'validation' } });
+    // Least privilege: a new token names its projects (reviewer finding: an unscoped token reported for every project).
+    expect(await createCiToken(t.deps, ADMIN, { projects: [] })).toMatchObject({ ok: false, error: { code: 'validation', message: expect.stringMatching(/Name the projects/) } });
+    expect(await createCiToken(t.deps, ADMIN, { projects: ['  '] })).toMatchObject({ ok: false, error: { code: 'validation' } });
+    for (let i = 0; i < MAX_CI_TOKENS; i++) expect((await createCiToken(t.deps, ADMIN, { projects: ['PAY'] })).ok).toBe(true);
+    expect(await createCiToken(t.deps, ADMIN, { projects: ['PAY'] })).toMatchObject({ ok: false, error: { code: 'validation' } });
     const u = coreDeps();
     u.deps.ledger.append = async () => ({ ok: false, error: { code: 'upstream', message: 'sql down' } });
-    expect((await createCiToken(u.deps, ADMIN, { projects: [] })).ok).toBe(false);
+    expect((await createCiToken(u.deps, ADMIN, { projects: ['PAY'] })).ok).toBe(false);
     expect(u.kv.secrets.size).toBe(0);
     expect(u.kv.data.get(CI_TOKENS_KEY)).toBeUndefined();
   });
 
   it('revoking deletes the hash even when a stale list read does not show the token yet (KVS can lag a write)', async () => {
     const t = coreDeps();
-    const r = await createCiToken(t.deps, ADMIN, { projects: [] });
+    const r = await createCiToken(t.deps, ADMIN, { projects: ['PAY'] });
     if (!r.ok) throw new Error('create');
     const realGet = t.deps.state.get.bind(t.deps.state);
     t.deps.state.get = (async (k: string) => (k === CI_TOKENS_KEY ? [] : realGet(k))) as typeof t.deps.state.get;

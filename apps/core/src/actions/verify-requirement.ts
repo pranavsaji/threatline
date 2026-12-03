@@ -38,12 +38,16 @@ export async function verifyRequirement(payload: ActionPayload & Record<string, 
   }
   const verdict = await readVerdict(deps, who.viewer.issueId);
   const state: VerifyRequirementResult['verdict'] = verdict.ok && verdict.value ? verdict.value.state : 'block';
+  // Separation of duties (docs/VERIFICATION.md): an agent's verification waits for a champion or a fix check.
+  const held = verdict.ok && verdict.value ? verdict.value.reasons.some((x) => (x.code === 'verification_unconfirmed' || x.code === 'fix_unconfirmed' || x.code === 'fix_check_pending') && x.requirementIds?.includes(found.value!.id)) : false;
   return {
     requirementId: found.value.id,
     status: 'Verified',
     evidence: input.value.prUrl,
     verdict: state,
     entryHash: r.value.entryHash,
-    message: `Marked ${found.value.subtaskKey ?? found.value.id} (${found.value.severity}) Verified with ${input.value.prUrl} as evidence; recorded in Threatline's ledger. ${state === 'pass' ? 'Nothing else blocks Done.' : 'Other requirements still block Done.'} Panel: ${await issueUrl(deps, who.issue.key)}`,
+    message: `Marked ${found.value.subtaskKey ?? found.value.id} (${found.value.severity}) Verified with ${input.value.prUrl} as evidence; recorded in Threatline's ledger. ${
+      state === 'pass' ? 'Nothing else blocks Done.' : held ? 'It counts towards Done once a security champion confirms it, or CI sends the pull request\'s change and the fix check shows it is fixed.' : 'Other requirements still block Done.'
+    } Panel: ${await issueUrl(deps, who.issue.key)}`,
   };
 }

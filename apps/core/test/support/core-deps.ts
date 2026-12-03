@@ -25,7 +25,13 @@ import { kvsSigningKeys } from '../../src/adapters/signing-keys.js';
 import { contextHash } from '@threatline/core';
 import type { LicenseState } from '../../src/services/license.js';
 
-export const POLICY: SitePolicy = { ...DEFAULT_SITE_POLICY, enabledProjects: ['PAY'], reviewIssueTypes: ['Story', 'Epic'], agentSamples: 3, agentTimeoutMinutes: 15, reviewMode: 'agent' };
+/**
+ * The site policy most suites run with. `independentVerification: false`: those suites test other features and reach a
+ * passing verdict by marking requirements Verified as an editor, which separation of duties (on by default, as in
+ * production; docs/VERIFICATION.md) would hold for a champion. Its own suite (test/services/verification.test.ts)
+ * runs with the default.
+ */
+export const POLICY: SitePolicy = { ...DEFAULT_SITE_POLICY, enabledProjects: ['PAY'], reviewIssueTypes: ['Story', 'Epic'], agentSamples: 3, agentTimeoutMinutes: 15, reviewMode: 'agent', independentVerification: false };
 
 export function jiraIssue(over: Partial<JiraIssue> & { id: string; key: string }): JiraIssue {
   return {

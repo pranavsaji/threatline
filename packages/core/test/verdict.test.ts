@@ -216,3 +216,51 @@ describe('verdict copy is plain language (Task 32)', () => {
     );
   });
 });
+
+describe('computeVerdict: separation of duties (docs/VERIFICATION.md)', () => {
+  const unconfirmed = (o = {}) => requirement({ status: 'Verified', confirmedBy: undefined, verifiedBy: 'dev', verifiedAt: '2026-12-05T00:00:00.000Z', evidence: { kind: 'pr', ref: 'https://x/pr/1', attester: 'dev' }, ...o });
+  const doneCheck = (verdict: 'fixed' | 'not_addressed') => ({
+    issueId: '10001', issueKey: 'PROJ-1', repo: 'acme/payments', commitSha: 'a'.repeat(40), runUrl: 'https://ci/run/1', prUrl: 'https://x/pr/1', status: 'done' as const,
+    requestedAt: NOW.toISOString(), completedAt: NOW.toISOString(), by: 'tok', promptVersion: 'fix-v1.0.0', injectionSuspected: false, covered: ['req_1'], confirmations: [],
+    findings: [{ requirementId: 'req_1', verdict, reason: 'r', quotes: [], testsNamed: 0, touchesHints: null }],
+  });
+
+  it('a Verified requirement at the blocking level with no champion and no fix check behind it holds Done', () => {
+    const v = computeVerdict(input({ requirements: [unconfirmed()] }));
+    expect(v.state).toBe('block');
+    expect(codes(v)).toEqual(['verification_unconfirmed']);
+    expect(v.reasons[0]!.requirementIds).toEqual(['req_1']);
+    expect(v.maxOpenSeverity).toBe('High');
+  });
+
+  it("a champion's confirmation, or a fix check that shows it fixed, releases it; a check that does not, holds it as before", () => {
+    expect(computeVerdict(input({ requirements: [unconfirmed({ confirmedBy: { accountId: 'champ', at: NOW.toISOString() } })] })).state).toBe('pass');
+    expect(computeVerdict(input({ requirements: [unconfirmed()], fixChecks: [doneCheck('fixed')] as never })).state).toBe('pass');
+    expect(codes(computeVerdict(input({ requirements: [unconfirmed()], fixChecks: [doneCheck('not_addressed')] as never })))).toEqual(['fix_unconfirmed']);
+  });
+
+  it('security: a fix check only stands behind the verification it speaks for, never an earlier one', () => {
+    // A check of the PR found it fixed; then the requirement was reopened and verified again with only a note.
+    const old = { ...doneCheck('fixed'), finishedAt: '2026-12-04T10:00:00.000Z' };
+    const renoted = unconfirmed({ verifiedAt: '2026-12-05T00:00:00.000Z', evidence: { kind: 'manual', ref: 'fixed it again', attester: 'dev' } });
+    expect(codes(computeVerdict(input({ requirements: [renoted], fixChecks: [old] as never })))).toEqual(['verification_unconfirmed']);
+    // The same note with a check that finished after it, or a champion's confirmation after it, does count.
+    expect(computeVerdict(input({ requirements: [renoted], fixChecks: [{ ...old, finishedAt: '2026-12-05T01:00:00.000Z' }] as never })).state).toBe('pass');
+    expect(computeVerdict(input({ requirements: [renoted], fixChecks: [{ ...doneCheck('not_addressed'), finishedAt: '2026-12-04T10:00:00.000Z', confirmations: [{ requirementId: 'req_1', by: 'champ', at: '2026-12-05T02:00:00.000Z' }] }] as never })).state).toBe('pass');
+    // CI evidence for the very commit the check read counts whenever it was verified.
+    const ci = unconfirmed({ verifiedAt: '2026-12-06T00:00:00.000Z', evidence: { kind: 'ci', ref: 'https://ci/run/1', commitSha: 'a'.repeat(40), repo: 'acme/payments', attester: 'ci:tok' } });
+    expect(computeVerdict(input({ requirements: [ci], fixChecks: [old] as never })).state).toBe('pass');
+  });
+
+  it('a verification made before the rule existed keeps counting, so a release does not reopen finished work', () => {
+    expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: '2026-12-02T23:59:59.000Z' })] })).state).toBe('pass');
+    expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: undefined })] })).state).toBe('pass');
+    expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: '2026-12-03T00:00:00.000Z' })] })).state).toBe('block');
+  });
+
+  it('never applies to Not applicable (a champion decision already), to a requirement below the blocking level, or with the site switch off', () => {
+    expect(computeVerdict(input({ requirements: [unconfirmed({ status: 'NotApplicable' })] })).state).toBe('pass');
+    expect(computeVerdict(input({ threats: [threat({ severity: 'Medium', likelihood: 3, impact: 3 })], requirements: [unconfirmed({ severity: 'Medium' })] })).state).toBe('pass');
+    expect(computeVerdict(input({ requirements: [unconfirmed()], policy: { ...DEFAULT_SITE_POLICY, independentVerification: false } })).state).toBe('pass');
+  });
+});

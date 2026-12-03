@@ -39,10 +39,16 @@ async function readList(deps: CoreDeps): Promise<Result<CiTokenInfo[]>> {
 
 export const listCiTokens = (deps: CoreDeps): Promise<Result<CiTokenInfo[]>> => readList(deps);
 
-/** Creates a token and returns it once. Ledgered (id and projects, never the token) before anything is stored. */
+/**
+ * Creates a token and returns it once. Ledgered (id and projects, never the token) before anything is stored. A new
+ * token must name the projects it may report for: least privilege, so one leaked token cannot verify requirements across
+ * the site. Tokens created before this rule (no projects) keep working for every Threatline project; the admin page
+ * says so and suggests rotating them.
+ */
 export async function createCiToken(deps: CoreDeps, actor: string, input: { projects: readonly string[] }): Promise<Result<{ token: string; info: CiTokenInfo }>> {
   const projects = [...new Set(input.projects.map((p) => p.trim().toUpperCase()).filter(Boolean))].sort();
   const bad = projects.find((p) => !PROJECT_KEY.test(p));
+  if (projects.length === 0) return err(appError('validation', 'Name the projects this token may report for (like PAY, SEC).'));
   if (bad !== undefined) return err(appError('validation', `"${bad.slice(0, 40)}" is not a Jira project key (like PAY).`));
   if (projects.length > MAX_PROJECTS) return err(appError('validation', `Limit a token to at most ${MAX_PROJECTS} projects.`));
   const list = await readList(deps);

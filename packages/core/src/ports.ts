@@ -175,6 +175,7 @@ export type LedgerEventType =
   | 'requirement.verified'
   | 'requirement.status_changed'
   | 'requirement.status_change_failed'
+  | 'requirement.verification_confirmed'
   | 'project.purged'
   | 'reviews.resumed'
   | 'review.sample'

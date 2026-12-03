@@ -52,7 +52,7 @@ async function setup(verdict: 'fixed' | 'not_addressed' = 'not_addressed') {
   const story = jiraIssue({ id: ISSUE, key: 'PAY-7' });
   r.t.jira.issue = async (ref) => ok(ref === 'PAY-101' || ref === '20001' ? sub : story);
   await r.t.deps.issues.upsert({ issueId: '20001', issueKey: 'PAY-101', projectKey: 'PAY', parentId: ISSUE });
-  const created = await createCiToken(r.t.deps, ADMIN, { projects: [] });
+  const created = await createCiToken(r.t.deps, ADMIN, { projects: ['PAY'] });
   if (!created.ok) throw new Error('token');
   const report = (over: Record<string, unknown> = {}) =>
     ciVerify(r.t.deps, {

@@ -43,7 +43,7 @@ const reply = (verdict: 'fixed' | 'not_addressed') => (req: { user: string }) =>
 async function setup(verdict: 'fixed' | 'not_addressed' | 'down' = 'not_addressed') {
   const r = await reviewed();
   r.t.deps.llm = new FakeLlm(verdict === 'down' ? {} : { fix_check: reply(verdict) });
-  const created = await createCiToken(r.t.deps, ADMIN, { projects: [] });
+  const created = await createCiToken(r.t.deps, ADMIN, { projects: ['PAY'] });
   if (!created.ok) throw new Error('token');
   const report = (over: Record<string, unknown> = {}) =>
     ciVerify(r.t.deps, {

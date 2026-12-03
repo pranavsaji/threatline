@@ -399,3 +399,27 @@ export function fixHold(record: FixCheckRecord | null | undefined, req: Requirem
   if (f.verdict === 'fixed') return null;
   return { kind: 'unconfirmed', why: f.verdict === 'partial' ? 'partial' : f.verdict === 'unclear' ? 'unclear' : 'not_fixed' };
 }
+
+/**
+ * Whether a fix check stands behind a verified requirement: a check of a commit that covers it found it fixed (with a
+ * quote code found in the change) or a champion confirmed it there, and that check speaks for this verification, not an
+ * earlier one. It does when it checked the commit this verification's CI evidence names, the pull request this
+ * verification links to (a repository keeps only its newest commit's check), or it finished (or was confirmed) after
+ * the requirement was last verified. So a requirement reopened and verified again with a note is not released by a
+ * check of the code it had before. Separation of duties (docs/VERIFICATION.md) counts this as independent of whoever
+ * marked it Verified.
+ */
+export function fixShows(records: readonly FixCheckRecord[] | null | undefined, req: Requirement, now: Date): boolean {
+  const covering = (records ?? []).filter((r) => fixCheckCovers(r, req));
+  if (covering.length === 0 || !covering.every((r) => fixHold(r, req, now) === null)) return false;
+  const e = req.evidence;
+  const since = req.verifiedAt;
+  const fresh = (r: FixCheckRecord): boolean => {
+    if (e?.kind === 'ci' && e.commitSha === r.commitSha && e.repo === r.repo) return true;
+    if (e?.kind === 'pr' && r.prUrl && pullRequestLink(e.ref) === pullRequestLink(r.prUrl)) return true;
+    if (!since) return false;
+    const confirmed = r.confirmations.find((c) => c.requirementId === req.id);
+    return confirmed ? confirmed.at >= since : !!r.finishedAt && r.finishedAt >= since;
+  };
+  return covering.some(fresh);
+}
