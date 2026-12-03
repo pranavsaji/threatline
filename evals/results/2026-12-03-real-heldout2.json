@@ -558,7 +558,7 @@
         "lower": 0
       },
       "shown": 2,
-      "blocking": 1,
+      "blocking": 0,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
@@ -585,8 +585,9 @@
           "title": "UI-only change shipped with no browser verification of the label and tooltip rendering",
           "plain": "Nobody looked at this in a browser, so a weird dimension name could mangle the labels or tooltips users rely on.",
           "scenario": "The change renders provider-controlled display names and new tooltip copy into the dashboard UI, but it was merged with no screenshots and no browser check, relying only on Jest suites. A malformed or hostile display name (markup, very long strings, right-to-left or control characters) could therefore break or distort the picker and the permission tooltips unnoticed, letting a user misread who may edit a view or which column they selected.",
-          "blocking": true,
+          "blocking": false,
           "state": "needs_human",
+          "advisory": true,
           "origin": "agent",
           "votes": 3,
           "samples": 3

@@ -30,15 +30,17 @@ export const RULE_ADVISORY_REASON =
  * Deterministic: which threats are listed for information (advisory) instead of gating (docs/REAL_EVAL.md).
  *
  * - No security impact. When the gap check judged that the change adds or alters nothing an attacker could use, every
- *   run answered and nothing suspected injection (`rules`), an AI threat the review stands behind (accepted), below
- *   Critical, stays listed but becomes advisory, so the gate does not count it (suppressions.ts `gateThreats`) and it
- *   opens no requirement.
+ *   run answered and nothing suspected injection (`rules`), an AI threat below Critical that the review stands behind
+ *   (accepted), or that waits for a champion only because the verifier doubted it, stays listed but becomes advisory,
+ *   so the gate does not count it (suppressions.ts `gateThreats`) and it opens no requirement. On the real-world eval
+ *   none of the 10 doubted threats on such changes was real by a three-marker consensus (docs/REAL_EVAL.md, fix 10).
  * - Keyword rules alone. When a majority of the expected runs answered and nothing suspected injection (`quorum`), a
  *   rule-based threat below Critical that no AI threat covers and the verifier did not keep is advisory (kind `rules`).
  *   The rule-based floor exists for a failed or poisoned review; independent runs that read the design and did not
  *   raise it are a review that worked. On the real-world eval no such threat was marked real (0 of 20).
  *
- * Never relaxed: a Critical threat, one waiting for a champion, one the verifier kept, and one a champion triaged.
+ * Never relaxed: a Critical threat, one waiting for a champion for any reason but the verifier's doubt (a flagged
+ * source, weak quotes), a rule-based threat the verifier kept, and one a champion triaged.
  * Anything else clears advisory marks an earlier judgement set.
  */
 export function applyChangeImpact(
@@ -53,10 +55,13 @@ export function applyChangeImpact(
   const out = threats.map((t) => {
     if (opts.triaged?.has(t.id)) return t;
     const open = t.state === 'accepted' && t.severity !== 'Critical';
+    // Waiting for a champion only because the verifier doubted it (not a flagged source or weak quotes): on a change with
+    // no security impact, two independent judgements say it is not a risk here.
+    const doubted = t.state === 'needs_human' && t.verification?.keep === false && t.severity !== 'Critical';
     const want: Threat['advisory'] =
       open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
         ? { reason: RULE_ADVISORY_REASON, kind: 'rules' }
-        : open && t.origin !== 'baseline' && relax
+        : (open || doubted) && t.origin !== 'baseline' && relax
           ? { reason: reason.slice(0, 400) }
           : undefined;
     if (want && (t.advisory?.kind !== want.kind || !t.advisory)) {

@@ -159,7 +159,8 @@ export async function buildInbox(deps: CoreDeps, accountId: string, opts: { scan
   const enabled = new Set(policy.value.enabledProjects);
   const found = await deps.reviews.needsHuman(scan);
   if (!found.ok) return found;
-  const candidates = found.value.filter((r) => enabled.has(projectOf(r.review.issueKey)) && triageable(r.review).ok);
+  // A doubted threat listed for information on a change with no security impact (core/impact.ts) waits for no one.
+  const candidates = found.value.filter((r) => enabled.has(projectOf(r.review.issueKey)) && triageable(r.review).ok && !r.threat.advisory);
   const issueIds = [...new Set(candidates.map((r) => r.review.issueId))];
   const browsable = issueIds.length ? await deps.jira.browsable(accountId, issueIds) : ok<string[]>([]);
   if (!browsable.ok) return browsable;

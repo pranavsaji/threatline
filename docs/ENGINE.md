@@ -44,10 +44,11 @@ Code decides what a verifier verdict does:
   stands back under the AI threat it repeats. With a failed run the rule-based floor stands as before: it exists for a
   failed or poisoned review. One that a dropped AI threat covered becomes active again, with its requirement.
 - **No security impact.** When the gap check says the change adds or alters nothing an attacker could use, every run
-  answered and nothing suspected injection, the AI threats the review stands behind (accepted) below Critical become
-  **advisory**: still listed ("For information"), but the gate does not count them and they open no requirement. Never
-  relaxed: a Critical threat, a rule-based one (it has its own rule, below), one waiting for a champion, and a
-  champion's earlier decisions. The verdict is read only from the first line of the gap check's reply, so design text a
+  answered and nothing suspected injection, the AI threats below Critical that the review stands behind (accepted), or
+  that wait for a champion only because the verifier doubted them, become **advisory**: still listed ("For
+  information"), but the gate does not count them, they open no requirement and they leave the champion inbox. Never
+  relaxed: a Critical threat, a rule-based one (it has its own rule, below), one waiting for a champion for another
+  reason (a flagged source, weak quotes), and a champion's earlier decisions. The verdict is read only from the first line of the gap check's reply, so design text a
   model echoes cannot supply it. A champion can make any advisory threat blocking again (triage accept, ledgered). Measured on real harmless tickets in [REAL_EVAL.md](REAL_EVAL.md).
 - **Keyword rules alone.** When a majority of the expected runs answered (two of three) and nothing suspected
   injection, a rule-based threat below Critical that no AI threat covers and the verifier did not keep is listed **for

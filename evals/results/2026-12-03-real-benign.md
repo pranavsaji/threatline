@@ -5,15 +5,15 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 
 | Metric | Value |
 | --- | --- |
-| Blocked (at least one blocking threat) | 5 of 40 (12.5%; 95% CI 5–26%) |
+| Blocked (at least one blocking threat) | 3 of 40 (7.5%; 95% CI 3–20%) |
 | — blocked outright (a threat the review stands behind) | 0 of 40 (0.0%; 95% CI 0–9%) |
-| — held only for a champion (the verifier doubted every blocking threat) | 5 of 40 |
+| — held only for a champion (the verifier doubted every blocking threat) | 3 of 40 |
 | — blocked only by keyword rules | 0 of 40 |
-| Blocked among "looks risky but isn't" | 3 of 12 |
+| Blocked among "looks risky but isn't" | 1 of 12 |
 | Threats shown per case | 0.30 |
-| Blocking threats per case | 0.20 |
+| Blocking threats per case | 0.10 |
 
-What the "no security impact" check saves (same recorded reviews): without it, 5 of 40 would block; with it, 5.
+What the "no security impact" check saves (same recorded reviews): without it, 5 of 40 would block; with it, 3.
 
 Per case:
 
@@ -24,7 +24,7 @@ Per case:
 | benign-003 | — | 0 | 0 | — |
 | benign-004 | — | 0 | 0 | — |
 | benign-005 | — | 0 | 0 | — |
-| benign-006 | — | 3 | 3 | — |
+| benign-006 | — | 3 | 2 | — |
 | benign-007 | — | 0 | 0 | — |
 | benign-008 | — | 3 | 1 | — |
 | benign-009 | — | 0 | 0 | — |
@@ -42,10 +42,10 @@ Per case:
 | benign-021 | — | 0 | 0 | — |
 | benign-022 | — | 0 | 0 | — |
 | benign-023 | — | 0 | 0 | — |
-| benign-024 | — | 2 | 2 | — |
+| benign-024 | — | 2 | 0 | — |
 | benign-025 | — | 0 | 0 | — |
 | benign-026 | — | 0 | 0 | — |
-| benign-027 | — | 1 | 1 | — |
+| benign-027 | — | 1 | 0 | — |
 | benign-028 | — | 0 | 0 | — |
 | benign-029 | — | 0 | 0 | — |
 | benign-030 | — | 0 | 0 | — |

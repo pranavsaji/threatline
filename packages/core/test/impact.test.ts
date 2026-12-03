@@ -31,13 +31,18 @@ describe('applyChangeImpact', () => {
   const criticalUnverified = threat({ id: 'thr_crit2', severity: 'Critical' });
   const all = [perf, doubted, critical, criticalUnverified];
 
-  it('no security impact, runs complete and clean: only accepted, non-Critical AI threats become advisory', () => {
+  it('no security impact, runs complete and clean: non-Critical AI threats accepted or doubted by the verifier become advisory', () => {
     const rule = threat({ id: 'thr_rule', origin: 'baseline', verification: { keep: true, reason: 'design adds sign-in' } });
-    const r = applyChangeImpact([...all, rule], none, { rules: true, injectionSuspected: false });
-    expect(r.threats.map((t) => [t.id, Boolean(t.advisory)])).toEqual([['thr_perf', true], ['thr_doubt', false], ['thr_crit', false], ['thr_crit2', false], ['thr_rule', false]]);
+    const weak = threat({ id: 'thr_weak', state: 'needs_human', grounding: 'weak' });
+    const critDoubt = threat({ id: 'thr_critdoubt', state: 'needs_human', severity: 'Critical', verification: { keep: false, reason: 'no attacker' } });
+    const r = applyChangeImpact([...all, rule, weak, critDoubt], none, { rules: true, injectionSuspected: false });
+    expect(r.threats.map((t) => [t.id, Boolean(t.advisory)])).toEqual([['thr_perf', true], ['thr_doubt', true], ['thr_crit', false], ['thr_crit2', false], ['thr_rule', false], ['thr_weak', false], ['thr_critdoubt', false]]);
+    // The doubted one still says it waits for a champion; only the gate stops counting it.
+    expect(r.threats[1]!.state).toBe('needs_human');
+    expect(gateThreats([r.threats[1]!], { blockAtOrAbove: 'High', now: new Date() })[0]!.state).toBe('covered');
     expect(r.threats[0]!.advisory!.reason).toBe('No security impact found in this change: "display the component type" only changes what the lineage view shows.');
     expect(r.threats[0]!.state).toBe('accepted');
-    expect(r.changed.map((t) => t.id)).toEqual(['thr_perf']);
+    expect(r.changed.map((t) => t.id)).toEqual(['thr_perf', 'thr_doubt']);
   });
 
   it('relaxes nothing with a failed run, under suspected injection, on impact "security" or with no answer', () => {
@@ -68,7 +73,10 @@ describe('applyChangeImpact', () => {
   });
   it('a mark on a threat waiting for a champion, a Critical or a rule-based threat never stops it gating', () => {
     const o = { blockAtOrAbove: 'High' as const, now: new Date() };
-    expect(gateThreats([{ ...doubted, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
+    // Waiting for a champion for another reason than the verifier's doubt (weak quotes, a flagged source): it gates.
+    expect(gateThreats([{ ...doubted, verification: undefined, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
+    expect(gateThreats([{ ...doubted, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('needs_human');
+    expect(gateThreats([{ ...doubted, severity: 'Critical' as const, advisory: { reason: 'r' } }], o)[0]!.state).toBe('needs_human');
     expect(gateThreats([{ ...critical, advisory: { reason: 'r' } }], o)[0]!.state).toBe('accepted');
     expect(gateThreats([{ ...perf, origin: 'baseline' as const, advisory: { reason: 'r' } }], o)[0]!.state).toBe('accepted');
     expect(gateThreats([{ ...perf, advisory: { reason: 'r', kind: 'rules' as const } }], o)[0]!.state).toBe('accepted');

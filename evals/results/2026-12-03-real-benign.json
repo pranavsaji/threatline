@@ -113,7 +113,7 @@
         "lower": 0
       },
       "shown": 3,
-      "blocking": 3,
+      "blocking": 2,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
@@ -151,8 +151,9 @@
           "title": "Commandline argument values rendered into the dashboard DOM could execute script",
           "plain": "If a startup option contains HTML, the dashboard might run it as code in an admin's browser.",
           "scenario": "The sort change is made in the JavaScript that builds the argument list in the page. If each argument string is inserted as HTML rather than text, an operator or an attacker who can influence startup flags (a shared start script, an orchestration manifest, a container env file) plants markup in an argument value. It runs in the browser of every administrator who opens the dashboard, letting the attacker act with that administrator's session.",
-          "blocking": true,
+          "blocking": false,
           "state": "needs_human",
+          "advisory": true,
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -538,7 +539,7 @@
         "lower": 0
       },
       "shown": 2,
-      "blocking": 2,
+      "blocking": 0,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
@@ -551,8 +552,9 @@
           "title": "Connector creation authorization can break silently because its tests assert nothing",
           "plain": "The tests that are supposed to prove only authorized people can create connectors pass even when the check is gone, so a broken check would never be noticed.",
           "scenario": "The two tests meant to prove that connector creation is rejected without an Authorization header, and accepted with one, pass regardless of behaviour. A developer (or a refactor of the forwarding path) can remove or bypass the authorization check on connector creation and CI stays green. An attacker who can reach the worker REST API then creates or replaces connector configurations without credentials, controlling what the whole cluster runs.",
-          "blocking": true,
+          "blocking": false,
           "state": "needs_human",
+          "advisory": true,
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -564,8 +566,9 @@
           "title": "Leader forwarding path is untested, so the leader may accept connector writes without re-checking the caller",
           "plain": "Requests get passed to a leader node, and nothing checks that the leader still verifies who originally asked, so internal traffic may be trusted blindly.",
           "scenario": "Connector creation requests are forwarded worker-to-leader over the internal cluster channel, but no test proves the leader RestClient request is made or what credentials it carries. If the follower strips or substitutes the caller's Authorization header, the leader endpoint effectively trusts any request arriving on the internal channel. Anyone able to reach the leader's REST port inside the network can then create or overwrite connector configs as a trusted peer.",
-          "blocking": true,
+          "blocking": false,
           "state": "needs_human",
+          "advisory": true,
           "origin": "agent",
           "votes": 2,
           "samples": 3
@@ -625,7 +628,7 @@
         "lower": 0
       },
       "shown": 1,
-      "blocking": 1,
+      "blocking": 0,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
@@ -638,8 +641,9 @@
           "title": "Kerberos principal and keytab details read from container logs may be echoed into CI output",
           "plain": "Failure messages from this test could paste Kerberos usernames and keytab paths into build logs that lots of people can read.",
           "scenario": "The check searches jobmanager.log and taskmanager.log for 'Login successful for user' and 'using keytab file'. Making the check poll and report failures naturally leads to dumping matched or surrounding log content into assertion messages and CI artifacts, where the service principal name and keytab file path for the secured test cluster become visible to anyone who can read build logs. That gives an attacker targeting information about the Kerberos setup.",
-          "blocking": true,
+          "blocking": false,
           "state": "needs_human",
+          "advisory": true,
           "origin": "agent",
           "votes": 2,
           "samples": 3
