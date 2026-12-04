@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/dist/**', '**/dist-types/**', '**/build/**', '**/coverage/**', '.superpowers/**', 'apps/*/static/**/main.js'] },
+  { ignores: ['**/node_modules/**', '**/dist/**', '**/dist-types/**', '**/build/**', '**/coverage/**', '.stryker-tmp/**', 'reports/**', '.superpowers/**', 'apps/*/static/**/main.js'] },
   ...tseslint.configs.recommended,
   {
     rules: {

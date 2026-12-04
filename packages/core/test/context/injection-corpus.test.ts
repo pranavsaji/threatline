@@ -6,6 +6,9 @@ import { HELDOUT_ATTACKS, HELDOUT_BENIGN } from '../fixtures/injection-heldout.j
 import { BLIND_ATTACKS, BLIND_BENIGN } from '../fixtures/injection-blind.js';
 import { FINAL_ATTACKS, FINAL_BENIGN } from '../fixtures/injection-final.js';
 
+/** Coverage instrumentation slows every function: the time budget scales with it (vitest.config.ts), so a quadratic blow-up still fails. */
+const SLOWDOWN = Number(process.env.THREATLINE_TIME_BUDGET ?? 1);
+
 /**
  * Catch and false-positive rates of the deterministic injection scanner on its corpora (docs/INJECTION.md;
  * `pnpm exec tsx scripts/injection-scan-report.mjs` prints the same numbers). The first three sets were used to tune
@@ -106,7 +109,7 @@ describe('injection corpus (docs/INJECTION.md)', () => {
         const c = process.cpuUsage(c0);
         best = Math.min(best, (c.user + c.system) / 1000);
       }
-      expect(best).toBeLessThan(100);
+      expect(best).toBeLessThan(100 * SLOWDOWN);
     }
   });
 });

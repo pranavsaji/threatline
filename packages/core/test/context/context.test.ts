@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { contextHash, extractSignals, htmlToText, MAX_RAW_PAGE, normalizeFact, redactSecrets, scanForInjection } from '../../src/index.js';
 import { poisonedRawFact, rawFacts } from '../fixtures/ai-support-agent.js';
 
+/** Coverage instrumentation slows every function: the time budget scales with it (vitest.config.ts), so a quadratic blow-up still fails. */
+const SLOWDOWN = Number(process.env.THREATLINE_TIME_BUDGET ?? 1);
+
 const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ';
 
 describe('scanForInjection', () => {
@@ -58,7 +61,7 @@ describe('scanForInjection', () => {
       const c = process.cpuUsage(c0);
       best = Math.min(best, (c.user + c.system) / 1000);
     }
-    expect(best).toBeLessThan(50);
+    expect(best).toBeLessThan(50 * SLOWDOWN);
     expect(r.suspected).toBe(false);
   });
 });
