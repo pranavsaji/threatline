@@ -4,6 +4,9 @@ dist/
 !apps/github-action/dist/
 build/
 coverage/
+# Mutation testing (pnpm test:mutation): the report and Stryker's sandbox.
+reports/mutation/
+.stryker-tmp/
 .env
 .env.*
 .tmp/
