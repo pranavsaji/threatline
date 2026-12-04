@@ -1,6 +1,7 @@
 {
   "caseId": "benign-027",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; 'Login successful' is only a log string searched by a test, no sign-in surface changed.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; keytab appears only as a test log assertion, change adds no secret handling.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Concerns test assertion output and CI build logs, i.e. how the change is made, not feature behaviour.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"A test assertion that could check too little is explicitly out of scope for review.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"About CI triage and retry habits for a flaky test, not feature behaviour.\"}]}",

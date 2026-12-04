@@ -1,6 +1,7 @@
 {
   "caseId": "kep-014",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show authorization undefined and sidecar authorizes backup app; cross-tenant snapshot metadata read is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names private UNIX socket with no auth in driver; direct socket access is a distinct attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule with vacuous evidence; design concerns block metadata, not personal data records.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"CR carries endpoint/CA/audience and clients trust it; tampering to rogue endpoint harvesting tokens is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design places token in request message field; capture/replay of bearer token is distinct from CR tampering.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design quotes restart byte offset and parameter validation; malicious offsets/mismatched names is concrete tampering.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states sidecar fetches provisioner secrets for caller-named objects; confused deputy is distinct.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states API-server bypass and streaming RPCs; resource exhaustion of sidecar/driver is concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Direct connection bypassing API server removes audit trail for named metadata reads; specific to design.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design returns allocated/changed block maps; inference side channel via polling is a distinct harm.\"}]}",

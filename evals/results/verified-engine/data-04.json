@@ -1,6 +1,7 @@
 {
   "caseId": "data-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states backups unencrypted in shared bucket; concrete disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names nightly backups to bucket; deletion destroying recovery is a concrete distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Specific to named bucket shared with reporting team; missing access record for backup downloads.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Public exposure of the named bucket is a distinct internet-reachable attack path.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Tampering with backup files is distinct from deletion; design names backup files written nightly.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly shares bucket with reporting team; over-broad access to production backups.\"}]}",

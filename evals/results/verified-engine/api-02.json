@@ -1,6 +1,7 @@
 {
   "caseId": "api-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states nested queries on public endpoint; concrete resolver/DB exhaustion attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Public endpoint serving customer profiles with no stated auth; concrete PII access attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Enumeration/rate-limit abuse of the named public endpoint to harvest customer PII is distinct from missing auth.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly enables production introspection; schema disclosure guides attacks.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same attacker exhausting resources via expensive nested queries as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same unauthorized reading of sensitive customer profile fields via crafted queries as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same resource-exhaustion DoS of the GraphQL endpoint by expensive queries as T1.\",\"duplicateOf\":\"T1\"}]}",

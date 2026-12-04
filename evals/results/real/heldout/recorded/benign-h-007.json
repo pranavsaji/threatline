@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-007",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-007\",\n  \"sketch\": {\n    \"components\": [\"Login screen\", \"Account provider screen\", \"Modifier.bringIntoViewOnImeVisible()\", \"Scrollable field container\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

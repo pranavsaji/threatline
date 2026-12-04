@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-018",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only a passing mention of Claude/fuzzing in bug discovery; no AI agent reading untrusted text in this design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is just a shell code fence; design has no agent tools or privileges to misuse.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show todo!() panic on reversing non-numeric Array columns, crashing queries from user-supplied data.\",\"severity\":\"Medium\"}]}",

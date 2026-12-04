@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-020",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design quotes confirm cache keeps up to 5 originals and crash only reduced; attacker-placed large photos cause app kill, minor nuisance.\",\"severity\":\"Low\"}]}",

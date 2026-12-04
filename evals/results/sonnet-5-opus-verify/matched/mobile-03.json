@@ -1,5 +1,6 @@
 {
   "caseId": "mobile-03",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {

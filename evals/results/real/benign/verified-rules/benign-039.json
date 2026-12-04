@@ -1,6 +1,7 @@
 {
   "caseId": "benign-039",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only describes consolidating test steps for an existing reset flow; no personal-data handling surface added or changed.\"}]}",

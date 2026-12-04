@@ -1,6 +1,7 @@
 {
   "caseId": "ai-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has internet-facing inbox, LLM agent and forward tool; concrete injection exfiltration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Summarisation step named; distinct attack manipulating human reviewers into approving actions.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Publicly reachable inbox triggering LLM calls and sends; flooding is specific to named endpoint.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Shared inbox cross-customer leakage via reply generation; distinct from forwarding to attacker-named address.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names on-behalf-of sends from shared inbox; missing attribution for outbound actions is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Spoofed sender identity with no verification is a distinct attack from prompt injection or shared-inbox bleed.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: attacker content relayed to third parties under trusted sales identity, not data to attacker.\"}]}",

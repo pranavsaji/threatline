@@ -1,6 +1,7 @@
 {
   "caseId": "edge-html",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Replay with no nonce/timestamp is a distinct mechanism from spoofing; repeated refunds cause money loss.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"No state-transition validation lets status be driven backwards; concrete tampering on the status store.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Generic in-transit tampering; same unauthenticated/unsigned body already covered by listed spoofing and tampering threats.\",\"duplicateOf\":\"T1\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Insider attribution gap repeats listed threat 6 (status changes not attributable); same fix.\",\"severity\":\"Low\"}]}",

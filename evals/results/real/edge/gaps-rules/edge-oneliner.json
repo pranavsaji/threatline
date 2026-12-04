@@ -1,6 +1,7 @@
 {
   "caseId": "edge-oneliner",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse (brute force, email/SMS flooding, mass sign-up, scraping): design has no sign-in, form or API — only \"Update the copyright year in the website footer from 2026 to 2027 on every page.\" Not present; nothing to add (signals confirm `\"auth\":false`).\n- Staff/admin screens showing user-supplied content: no admin, moderation or ticket screen in the design; content is a static year. Not present.\n- Unlogged privileged actions (delete, refund, approve, role change, money): no such action; `\"paymentFlow\":false`. Not present.\n- Cacheable personal/financial documents: footer year is public, non-personal; `\"dataClasses\":[]`. Not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers: no attacker-controlled input exists in the design. Not present.\n- Single-reviewer threats to re-check: none listed.\n\nConclusion: the design text is a static footer year change with no entry points or data; no additional threat is supportable from what the design states.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"website footer\", \"static web pages\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

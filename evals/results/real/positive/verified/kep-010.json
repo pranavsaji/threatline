@@ -1,6 +1,7 @@
 {
   "caseId": "kep-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design introduces namespaced SecretProviderClass naming external store objects; driver mounts with its own credentials, enabling cross-tenant secret theft.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has user-authored file path mapping written by privileged node driver; traversal could write outside mount.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names optional Secret sync; tenant can overwrite namespace Secrets and persist them in etcd.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names per-node DaemonSet calls and rotation watches; tenant-driven volume can throttle shared store, breaking other tenants' mounts.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Specific to this design's filesystem delivery bypassing Kubernetes Secret API audit; prevents attribution of secret reads.\",\"severity\":\"Low\"}]}",

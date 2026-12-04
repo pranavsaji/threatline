@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-019",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds disabled edit/delete UI for non-admins; concrete server-side authorization bypass attack on named endpoints.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About verification process (no screenshots/browser check), not feature behaviour; generic rendering concern.\"}]}",

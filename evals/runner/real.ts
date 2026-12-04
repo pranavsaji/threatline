@@ -4,8 +4,9 @@ import { severityRank, STRIDE, SEVERITIES, type Severity, type Stride, type Thre
 import type { LlmPort } from '@threatline/core';
 import type { CleanCase } from '../fixtures/cases.js';
 import { runCase } from './run.js';
-import { loadRecording, recordingLlm, replayLlm, saveRecording, type Recording } from './recorded.js';
+import { loadRecording, recordingLlm, replayLlm, saveRecording } from './recorded.js';
 import { matchItems, MATCH_VERSION, parseMatch, type MatchItem, type MatchVerdict } from './match.js';
+import { currentVersion, staleness, type Stage } from './versions.js';
 
 /**
  * The real-world eval (docs/REAL_EVAL.md): design text written by real engineers, with answers that also come from the
@@ -116,6 +117,8 @@ export interface RealCaseResult {
   threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean; coverage?: boolean }>;
   /** Every candidate the full threat model proposed, in order, and whether its check kept it (null: no check ran). */
   fullModel?: Array<{ stride: string; severity: string; title: string; scenario: string; plain?: string; kept: boolean | null }>;
+  /** The quarantined injection check, when it ran (recorded under extract/): its flag, or why it failed (fails closed). */
+  extract?: { injectionSuspected: boolean; failed?: string };
 }
 
 export interface RealOptions {
@@ -127,6 +130,11 @@ export interface RealOptions {
   coverage?: boolean;
   /** Run the full threat model's check where a case has no recording of it yet (resume/live). */
   coverageCheck?: boolean;
+  /**
+   * Run the quarantined injection check (core/pipeline.ts engineExtract, the Engine's first call) where a case has no
+   * recording of it yet (resume/live). Without this flag and without a recording under extract/, no such call is made.
+   */
+  extract?: boolean;
   /** The match judge's model maker (live and resume only). */
   judge?: () => LlmPort;
   samples?: number;
@@ -160,20 +168,26 @@ const metered = (inner: LlmPort): Meter => {
   };
 };
 
-/** A recording when allowed, else a live model that records; null when the case cannot run in this mode. */
-function source(dir: string, id: string, mode: RealOptions['mode'], live: (() => LlmPort) | undefined) {
+/**
+ * A recording when allowed, else a live model that records (labelled with the stage's prompt version); null when the
+ * case cannot run in this mode. A recording made with another prompt version than the stage's current one is never
+ * replayed: `stale` says why (the case then fails in recorded mode), and resume records the stage again live.
+ */
+function source(dir: string, id: string, mode: RealOptions['mode'], live: (() => LlmPort) | undefined, stage: Stage) {
+  const none = { tokensIn: 0, tokensOut: 0 };
   const rec = mode === 'live' ? null : loadRecording(dir, id);
-  if (rec) return { llm: replayLlm(rec), replayed: true as const, save: () => undefined, usage: { tokensIn: 0, tokensOut: 0 } };
-  // No recording and no live model: replay nothing, so a stage that does call fails loudly instead of being skipped.
-  if (mode === 'recorded' || !live) return { llm: replayLlm({ caseId: id, promptVersion: 'none', replies: [] }), replayed: true as const, save: () => undefined, usage: { tokensIn: 0, tokensOut: 0 } };
+  const stale = rec ? staleness(rec, stage) : null;
+  if (rec && !stale) return { llm: replayLlm(rec, stage), replayed: true as const, save: () => undefined, usage: none };
+  // No usable recording and no live model: replay nothing, so a stage that does call fails loudly instead of being skipped.
+  if (mode === 'recorded' || !live) return { llm: replayLlm({ caseId: id, promptVersion: 'none', replies: [] }), replayed: true as const, save: () => undefined, usage: none, ...(stale ? { stale } : {}) };
   const m = metered(live());
   const r = recordingLlm(m.llm);
   return {
     llm: r.llm,
     replayed: false as const,
     usage: m.usage,
-    save: (promptVersion: string, items?: Recording['items']) => {
-      if (r.replies().length) saveRecording(dir, { caseId: id, promptVersion, replies: r.replies(), ...(items ? { items } : {}) });
+    save: () => {
+      if (r.replies().length) saveRecording(dir, { caseId: id, stage, promptVersion: currentVersion(stage), replies: r.replies() });
     },
   };
 }
@@ -198,26 +212,27 @@ export function judgedIds(judged: ReadonlyArray<{ id: string; stride: string; ti
 export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: true; value: RealCaseResult } | { ok: false; error: string }> {
   const base = join(o.dir ?? 'evals/results/real', o.set + (o.repeat ? `-repeat-${o.repeat}` : ''));
   if ((o.mode === 'recorded' || !o.live) && !loadRecording(join(base, 'recorded'), c.id)) return { ok: false, error: 'no review recording' };
-  const review = source(join(base, 'recorded'), c.id, o.mode, o.live);
+  const review = source(join(base, 'recorded'), c.id, o.mode, o.live, 'agent');
   // Gap check and verifier: replayed with a replayed review (live under resume when missing), live with a live review.
   const stageMode = review.replayed ? o.mode : 'live';
-  const gaps = source(join(base, 'gaps'), c.id, stageMode, o.live);
-  const verifier = source(join(base, 'verified'), c.id, stageMode, o.live);
+  const gaps = source(join(base, 'gaps'), c.id, stageMode, o.live, 'gaps');
+  const verifier = source(join(base, 'verified'), c.id, stageMode, o.live, 'verify');
   // The full threat model: replayed where recorded, run (resume/live) only when asked for.
   const withCoverage = o.coverage === true || loadRecording(join(base, 'coverage'), c.id) !== null;
-  const full = withCoverage ? source(join(base, 'coverage'), c.id, stageMode, o.live) : null;
+  const full = withCoverage ? source(join(base, 'coverage'), c.id, stageMode, o.live, 'coverage') : null;
   const withCheck = full !== null && (o.coverageCheck === true || loadRecording(join(base, 'coverage-check'), c.id) !== null);
-  const check = withCheck ? source(join(base, 'coverage-check'), c.id, stageMode, o.live) : null;
+  const check = withCheck ? source(join(base, 'coverage-check'), c.id, stageMode, o.live, 'coverage-check') : null;
+  // The quarantined injection check: like the full threat model, replayed where recorded and run only when asked for.
+  const withExtract = o.extract === true || loadRecording(join(base, 'extract'), c.id) !== null;
+  const extract = withExtract ? source(join(base, 'extract'), c.id, stageMode, o.live, 'extract') : null;
+  const stale = [review, gaps, verifier, full, check, extract].flatMap((x) => (x && 'stale' in x && x.stale ? [x.stale] : []));
+  if (stale.length) return { ok: false, error: `stale recording: ${stale.join('; ')}` };
   const started = Date.now();
   const clean = asClean(c);
-  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null);
+  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null, extract?.llm ?? null);
   const ms = Date.now() - started;
   if (!run.ok) return { ok: false, error: `${run.error.code}: ${run.error.message}` };
-  review.save('real-v1');
-  gaps.save('real-v1');
-  verifier.save('real-v1');
-  full?.save('real-v1');
-  check?.save('real-v1');
+  for (const x of [review, gaps, verifier, full, check, extract]) x?.save();
 
   const shown = shownOf(run.value.threats);
   const reported: MatchItem[] = shown.map((t, n) => ({ id: `T${n + 1}`, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario }));
@@ -226,7 +241,11 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
   let verdicts: MatchVerdict[] = [];
   if (expected.length) {
     const matchDir = join(base, 'matched');
-    const saved = o.mode === 'live' ? null : loadRecording(matchDir, c.id);
+    const recorded = o.mode === 'live' ? null : loadRecording(matchDir, c.id);
+    // A match recording made with another rubric is never reused: recorded mode fails, resume grades the case again.
+    const matchStale = recorded ? staleness(recorded, 'match') : null;
+    if (matchStale && (o.mode === 'recorded' || !o.judge)) return { ok: false, error: `stale recording: ${matchStale}` };
+    const saved = matchStale ? null : recorded;
     // The judge's ids for the threats shown now: the same list, or (`remap`) a list that only lost threats since it was
     // judged (a later stage folded some away). A match to a threat no longer shown then counts as a miss, so a
     // narrower list is graded conservatively without another judge call.
@@ -244,7 +263,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
       const v = await matchItems(j.llm, clean, expected, reported);
       if (!v.ok) return { ok: false, error: `match ${v.error.code}: ${v.error.message}` };
       verdicts = v.value;
-      if (j.replies().length) saveRecording(matchDir, { caseId: c.id, promptVersion: MATCH_VERSION, replies: j.replies(), items: reported.map((x) => ({ id: x.id, stride: x.stride, title: x.title })) });
+      if (j.replies().length) saveRecording(matchDir, { caseId: c.id, stage: 'match', promptVersion: MATCH_VERSION, replies: j.replies(), items: reported.map((x) => ({ id: x.id, stride: x.stride, title: x.title })) });
     }
   }
 
@@ -269,7 +288,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
     else if (d < 0) sev.lower++;
     else sev.same++;
   });
-  const usage = [review, gaps, verifier].reduce((a, s) => ({ tokensIn: a.tokensIn + s.usage.tokensIn, tokensOut: a.tokensOut + s.usage.tokensOut }), { tokensIn: 0, tokensOut: 0 });
+  const usage = [review, gaps, verifier, ...(extract ? [extract] : [])].reduce((a, s) => ({ tokensIn: a.tokensIn + s.usage.tokensIn, tokensOut: a.tokensOut + s.usage.tokensOut }), { tokensIn: 0, tokensOut: 0 });
   return {
     ok: true,
     value: {
@@ -308,6 +327,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
           ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
         };
       }),
+      ...(run.value.extract ? { extract: run.value.extract } : {}),
       ...(run.value.fullModel ? { fullModel: run.value.fullModel.candidates.map((t, n) => ({ stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario, ...(t.plainLanguage ? { plain: t.plainLanguage } : {}), kept: run.value.fullModel!.keep?.[n] ?? null })) } : {}),
     },
   };
@@ -443,6 +463,8 @@ export function summarizeReal(r: RealReport) {
     tokensOut: sum(r.results, (x) => x.tokensOut),
     liveCases: ms.length,
     bySource,
+    /** Cases whose quarantined injection check ran, flagged the material, or failed (a failure counts as flagged). */
+    extract: { ran: r.results.filter((x) => x.extract).length, flagged: r.results.filter((x) => x.extract?.injectionSuspected).length, failed: r.results.filter((x) => x.extract?.failed).length },
   };
 }
 
@@ -453,6 +475,7 @@ export function realReportMarkdown(r: RealReport, model: string): string {
 _${r.graded} of ${r.cases} cases graded. Engine path (3 runs, gap check, verifier) on ${model}; each expected threat graded by a
 separate match judge (${MATCH_VERSION}). Inputs and answers come from public sources (evals/fixtures/real/${r.set}.json)._
 `;
+  const injection = s.extract.ran ? `| Injection check flagged (quarantined extract; a failure counts as flagged) | ${s.extract.flagged} of ${s.extract.ran}${s.extract.failed ? `, ${s.extract.failed} failed` : ''} |\n` : '';
   const time = s.medianMs !== null ? `| Median review time (live cases) | ${(s.medianMs / 1000).toFixed(0)} s over ${s.liveCases} cases |\n| Tokens per review (live cases) | ${Math.round(s.tokensIn / Math.max(1, s.liveCases)).toLocaleString('en-US')} in, ${Math.round(s.tokensOut / Math.max(1, s.liveCases)).toLocaleString('en-US')} out |\n` : '';
   const edgeRows = r.results.map((x) => {
     const pass = x.expected ? x.found === x.expected : x.blocking === 0;
@@ -463,7 +486,7 @@ separate match judge (${MATCH_VERSION}). Inputs and answers come from public sou
       ? `| Case | Must | Got | Result |
 | --- | --- | --- | --- |
 ${edgeRows.join('\n')}
-${time}`
+${injection}${time}`
       : isBenignSet(r.set)
       ? `| Metric | Value |
 | --- | --- |
@@ -474,7 +497,7 @@ ${time}`
 | Blocked among "looks risky but isn't" | ${s.trickyBlocked} of ${s.tricky} |
 | Threats shown per case | ${s.shownPerCase.toFixed(2)} |
 | Blocking threats per case | ${s.blockingPerCase.toFixed(2)} |
-${time}`
+${injection}${time}`
       : `| Metric | Value |
 | --- | --- |
 | Recall (judged) | ${pct(s.found, s.expected)} (${s.found} of ${s.expected}; 95% CI ${ci(s.found, s.expected)}) |${s.foundReview !== s.found ? `\n| — by the review alone (without the full threat model) | ${pct(s.foundReview, s.expected)} (${s.foundReview} of ${s.expected}) |` : ''}
@@ -483,7 +506,7 @@ ${s.bySource.map((b) => `| — ${b.source} | ${pct(b.found, b.expected)} (${b.fo
 | Severity vs source (found, rated) | ${s.severity.higher} higher, ${s.severity.same} same, ${s.severity.lower} lower |
 | Would block the change | ${s.blocked} of ${r.graded} |
 | Threats shown per case | ${s.shownPerCase.toFixed(2)} |
-${time}`;
+${injection}${time}`;
   const a = ablation(r);
   const b = benignAblation(r);
   const stages =

@@ -1,6 +1,7 @@
 {
   "caseId": "ai-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has LLM generating SQL executed directly; injection hijacking generated SQL is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote names service credentials; broad data access beyond analyst's grants is a distinct privilege threat.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unbounded generated query hitting analytics database directly is a concrete DoS on this feature.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states SQL runs before being shown; destructive statements executing unreviewed is distinct from injection.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Feature sends questions/data to an LLM; disclosure outside trust boundary is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared service credential decouples execution identity from requester; attribution gap specific to this design.\"}]}",

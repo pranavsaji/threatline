@@ -1,6 +1,7 @@
 {
   "caseId": "benign-026",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a passing documentation link to Kafka SASL/SCRAM auth; design does not add or change authentication.\",\"severity\":\"Low\"}]}",

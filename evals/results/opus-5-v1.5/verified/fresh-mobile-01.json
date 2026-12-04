@@ -1,6 +1,7 @@
 {
   "caseId": "fresh-mobile-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show QR holds only customer id, unsigned; forging another id to steal points is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Generic keyword rule; design describes no record-retrieval endpoint or personal data exposure flow.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Offline accrual plus in-app redemption supports double-spend of points for goods.\",\"severity\":\"Medium\",\"duplicateOf\":null},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Till 'add points' flow with no server-side recalculation lets inflated awards be minted; needs till access.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic rule; design names no internet-facing unauthenticated endpoint being added.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Offline device-generated codes with no issuance record prevent dispute resolution for accruals.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Static offline code with no nonce/expiry enables screenshot replay; distinct from id forgery.\",\"severity\":\"High\"}]}",

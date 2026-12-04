@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-017",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only an agent id/model string in passing; no design text shows this change adds or alters an AI input surface.\"}]}",

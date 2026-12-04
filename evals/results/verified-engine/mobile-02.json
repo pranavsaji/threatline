@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show any website can trigger deep link opening pre-filled payment screen; concrete CSRF attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: deep link opens payment screen without auth check; different actor and fix.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding of an internet-reachable deep link trigger is specific to this handler; distinct harm.\"}]}",

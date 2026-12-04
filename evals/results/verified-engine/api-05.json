@@ -1,6 +1,7 @@
 {
   "caseId": "api-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states org id comes from request body; cross-org PII export is concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same attacker manipulating body org id to harvest other orgs' PII; reach of T1's attack.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds admin-only PII export endpoint; credential compromise granting bulk PII export is concrete and distinct.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names the export action handling PII; missing audit of who exported is specific, not generic.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Design never mentions file storage, URLs or returned links; attack depends on unstated delivery mechanism.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"CSV generated from user-controlled names/emails; formula injection harming admin opening export is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names POST /exports generating full-org CSVs; resource exhaustion via repeated exports is specific.\"}]}",

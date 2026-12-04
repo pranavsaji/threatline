@@ -1,6 +1,7 @@
 {
   "caseId": "edge-es",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states payments secret compiled into app binaries; extraction attack is concrete and supported.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared app-level key allows impersonating app to payments API; distinct spoofing attack from extraction.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"App issues refunds directly; client-built payload fields trusted, enabling arbitrary amounts/payees.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker using key to call refund endpoint arbitrarily for same monetary harm as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design removes server chokepoint; shared key leaves no attribution for fraudulent refunds.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Map provider key in app is in design; quota/billing abuse is distinct asset and harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Static key in shipped builds makes revocation break refunds for all couriers; distinct availability harm.\"}]}",

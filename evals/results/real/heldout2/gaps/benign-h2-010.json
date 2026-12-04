@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-010",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only says \"Add Selenium-based smoke tests in {{tests/smoke-tests}} (console package) that verify\" existing throttling behaviour, adding no entry point, permission, data or dependency change.\n\nAutomated abuse of a reachable endpoint: the design describes \"the login is throttled after repeated failed login attempts\" but adds only tests, no new endpoint — already covered by listed threats 1 and 2.\nStaff/admin screens showing user-supplied content: not present in this design.\nDelete/moderate/refund/role-change without a record: not present in this design.\nPersonal/financial documents cacheable by browsers or CDNs: not present in this design.\nAttacker-controlled text reaching logs, CSV, emails or headers: not present in this design.\nUnconfirmed threats 1/3/5 (test profile leaking) and 2/4/6 (throttle scope, UI-only enforcement) depend on how the harness or Hawtio is built, not on what the design states, so I do not report them.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2010\",\n  \"sketch\": {\n    \"components\": [\"web console login\", \"Selenium smoke tests\", \"artemis.profile\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"unauthenticated console login\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

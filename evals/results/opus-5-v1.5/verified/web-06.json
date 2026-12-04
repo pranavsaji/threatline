@@ -1,6 +1,7 @@
 {
   "caseId": "web-06",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design makes share URL the sole access control for anonymous viewing; enumeration harvests all documents.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly states links never expire and no revocation; leaked link grants permanent access.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Depends on bucket misconfiguration the design never describes; design only says files stored in S3.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unauthenticated download path named in design enables egress/storage cost abuse with no account to suspend.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design has user uploads served to viewers with no file-type or rendering limits; stored XSS steals sessions.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Anonymous access to named share endpoint leaves no access record; specific to this design's sole control.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Caching/crawler exposure of the documents this feature serves anonymously; distinct from enumeration and leaked-link reuse.\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Uploads plus permanent public links on app domain enable malware/phishing hosting with no takedown described.\",\"severity\":\"Medium\"}]}",

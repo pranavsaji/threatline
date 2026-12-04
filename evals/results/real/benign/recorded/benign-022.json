@@ -1,6 +1,7 @@
 {
   "caseId": "benign-022",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Solr Admin UI Security panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was included in the `get-review-context` result above, so I did not call `submit-threat-model`. This work item is a purely cosmetic presentation change (\"It's a trivial change to bold that and make sure it's aligned to the left\") to an existing internal admin panel — it adds no new entry points, data flows, trust boundaries or client-supplied values, so there are no threats a reviewer would require a change for. If you re-run `get-review-context` and give me the token, I'll submit this as-is.",

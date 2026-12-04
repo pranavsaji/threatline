@@ -1,6 +1,7 @@
 {
   "caseId": "api-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states keys never expire; leaked key grants permanent access to orders and customer emails.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Key in query string per design; leaks via logs/proxies enabling full partner data read.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names public endpoint with no rate limiting; key guessing is self-verifying.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Public endpoint with explicitly no rate limiting; flooding degrades partner integrations.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No rate limiting plus full order/email access enables bulk personal-data harvesting with one key.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared non-expiring keys named in design prevent attributing customer email exports.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design serves customer email data over URL-keyed GETs; caching of those documents is specific.\",\"severity\":\"Medium\"}]}",

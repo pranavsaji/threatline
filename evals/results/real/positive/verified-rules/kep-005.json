@@ -1,6 +1,7 @@
 {
   "caseId": "kep-005",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states agent is sole path and cannot be DaemonSet; node isolation attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds unauthenticated local listener forwarding into isolated master network; concrete privilege escalation.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design quotes DIAL_REQ destination handling with unspecified allow-list; SSRF pivot into master network.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design changes kubeconfig/service endpoints to local IP; local impersonation harvesting tokens is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design proposes SNI-based routing to dedicated KAS; cross-cluster pivot via client-supplied SNI is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Transparent forwarding and fresh server-to-KAS connection are in design; audit attribution loss concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states credential provisioned on worker filesystem; theft enabling tunnel into master network is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Listener and per-connection dial path are in design; connection flood exhausting agent/server is concrete, distinct from T1.\"}]}",

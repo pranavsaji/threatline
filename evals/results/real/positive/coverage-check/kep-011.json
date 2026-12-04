@@ -1,6 +1,7 @@
 {
   "caseId": "kep-011",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Name-based grant target with no UID lets a recreated snapshot inherit the grant; concrete cross-namespace data exposure.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Name-based 'from' namespace matching lets a recreated/reassigned namespace inherit prod data access; distinct fix from T1.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Boilerplate compromised upstream component/image; quotes add nothing specific, and Deployment write access already equals power.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Version-skew conversion can drop the namespace field, silently binding a local same-named snapshot; concrete tampering path in design.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design says provisioner scans all ReferenceGrants every loop; tenant flooding amplifies into cluster-wide provisioning starvation.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design expects multi-namespace golden-image consumption with no quota on claims; tenant exhausts shared backend capacity.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly exposes snapshot metadata across the namespace boundary with no data-only option; leaks prod topology.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"API-server field normalization is documented behavior, not a missing security decision record; speculative and no real attacker.\"}]}",

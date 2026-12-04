@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-003",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Same leaked Slack webhook secret in docs as T2; keyword-rule restatement.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms published doc contains live-shaped webhook secret; replacing text alone leaves it usable.\",\"severity\":\"Low\",\"duplicateOf\":null},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No internet-facing endpoint in design; change only swaps doc placeholders. Keyword appears in passing.\"}]}",

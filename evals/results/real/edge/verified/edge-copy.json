@@ -1,6 +1,7 @@
 {
   "caseId": "edge-copy",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change is only a label/button text rename on sign-in; no authentication surface created or altered.\",\"severity\":\"Low\"}]}",

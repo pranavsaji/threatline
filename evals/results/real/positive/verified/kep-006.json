@@ -1,6 +1,7 @@
 {
   "caseId": "kep-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cross-namespace anti-affinity with empty selector meaning all namespaces; tenant can block others' scheduling.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design has no personal data records endpoint, only namespace selector scheduling.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show pod spec selects all namespaces regardless of RBAC, a new cross-namespace channel.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Namespace labels and snapshot become placement boundary; label editors can alter other tenants' isolation.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same broad-scope widening via selector semantics as T3's cross-namespace scope expansion.\",\"duplicateOf\":\"T3\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly preserves field while scheduler ignores it, silently dropping required isolation.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names PreFilter/PreScore precomputation over all namespaces; tenant pods can exhaust scheduler loop.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Filter/Score matching against other tenants' pods gives an oracle for cross-namespace pod existence/placement.\",\"severity\":\"Medium\"}]}",

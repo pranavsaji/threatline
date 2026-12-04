@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-013",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "I'll review EVAL-2013.",

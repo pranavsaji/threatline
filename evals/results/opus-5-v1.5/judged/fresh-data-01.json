@@ -1,5 +1,6 @@
 {
   "caseId": "fresh-data-01",
+  "stage": "judge",
   "promptVersion": "judge-v1",
   "replies": [
     {

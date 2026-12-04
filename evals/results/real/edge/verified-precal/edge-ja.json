@@ -1,6 +1,7 @@
 {
   "caseId": "edge-ja",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show unvalidated files stored by original name in public /uploads/; concrete RCE attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Admin list screen is in design; stored payload in admin session is a distinct victim and harm.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Original client filename storage supports traversal/overwrite tampering; distinct from execution threats.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Public upload endpoint with no type/size/rate limit named; flooding and malware hosting is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Same-domain serving of unvalidated HTML/SVG; session theft of ordinary visitors distinct from T1 and T2.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states stored files readable by anyone; guessable original names expose users' photos.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names admin review list and client-name-only storage; missing uploader attribution is specific, not generic.\"}]}",

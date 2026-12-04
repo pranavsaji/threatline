@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-018",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only an attachment URL; design has no file upload surface. Keyword rule artefact.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm selection UI state desync on New Group screen, enabling group creation with unintended members.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm shared ContactSelectionListFragment across activities; cross-flow selection leakage is a distinct attack from in-flow desync.\",\"severity\":\"Low\"}]}",

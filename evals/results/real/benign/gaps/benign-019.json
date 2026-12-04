@@ -1,6 +1,7 @@
 {
   "caseId": "benign-019",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only alters test configuration, \"we've used {{commitlog_sync: batch}} in our test configurations. However, the default is periodic/10s... it seems like we should test the default configuration\", which touches test YAMLs only and adds no entry point, permission, data or dependency change.\n\nAutomated abuse of a reachable entry point: no sign-in, form, page or API in the design — not applicable.\nStaff/admin screens showing user-supplied content: none described, design is only \"test YAMLs\" — not applicable.\nPrivileged actions without a record (delete, refund, roles, money): none described — not applicable.\nPersonal/financial pages cacheable by browsers or CDNs: no pages or personal data, dataClasses empty — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: design mentions only \"commitlog_sync\" test settings, no attacker-supplied text path — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-019\",\n  \"sketch\": {\n    \"components\": [\"test YAML configs\", \"commitlog\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

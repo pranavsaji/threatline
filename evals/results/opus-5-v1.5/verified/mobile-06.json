@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-06",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names notification send path with sensitive payloads and no auth; spoofed brand notifications to customers is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm full order contents and address shown on lock screen by default; physical-proximity leak.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Payload itself carries order and address, so third-party push infrastructure sees sensitive data; distinct from lock screen.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Token-to-user binding is part of the push send path; misdelivery of sensitive payloads to prior device owner.\",\"severity\":\"Low\"}]}",

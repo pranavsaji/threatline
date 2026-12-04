@@ -1,6 +1,7 @@
 {
   "caseId": "expert-009",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Unauthenticated local runtime IPC plus /cri passthrough is a concrete bypass of apiserver authorization quoted in design.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires node identity/compromised node, already covered by existing bootstrap-enrolment threat with same fix.\",\"severity\":\"High\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states per-request token review and subject access review to apiserver; reachable port enables amplification flood.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Kubelet log retrieval with no namespace model and no local audit leaks cross-tenant secrets from logs.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Attacker needs host filesystem/privileged access, which already grants the same power over tmpfs secrets.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names unauthenticated 10255 and 10248; flooding exhausts stats collectors and can trigger kubelet restarts.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design itself fetches static pod manifests over HTTP(S) with no apiserver fallback; blocking source halts node-critical pods.\",\"severity\":\"Medium\"}]}",

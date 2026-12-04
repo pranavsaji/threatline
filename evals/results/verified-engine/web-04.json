@@ -1,6 +1,7 @@
 {
   "caseId": "web-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states sequential invoice ids and PII-bearing PDF; concrete enumeration attack on this endpoint.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct missing-authentication attack on the download endpoint, not just enumeration.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names the invoice download endpoint; missing access logging is specific to this served document.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names PDF generation on a customer-reachable endpoint; flooding is specific.\"}]}",

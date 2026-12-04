@@ -1,6 +1,7 @@
 {
   "caseId": "expert-001",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design itself has clusterctl fetch and install provider components into the management cluster at runtime.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct store from Secrets Manager copy; namespace secret write gives root on every new node, needs own RBAC fix.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker already needs code execution/root on the control plane node, which grants the same access.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Editing existing MachineDeployment AMI/version is a distinct tampering path not covered by create or destroy threats.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Concrete amplification on the AWS API the design says every controller calls, stalling all clusters in the account.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"User-supplied spec crash-looping the single management cluster's controllers freezes lifecycle for all clusters.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Controller-provisioned VPCs and load balancers give cross-tenant reachability from one cluster's node a concrete target.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Management cluster reachable by workload operators; cross-tenant topology recon is concrete though low impact.\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Generic TLS MITM boilerplate; the DNS/proxy variant needs write access to management cluster configuration.\"}]}",

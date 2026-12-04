@@ -1,6 +1,7 @@
 {
   "caseId": "ai-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has internet-facing inbox, LLM agent, forward tool; concrete injection exfiltration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Summarisation step is in design; distinct attack manipulating human reviewers into approving actions.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Publicly reachable inbox triggering LLM calls is named; flooding/cost attack is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Shared inbox cross-customer leakage via reply is distinct harm/path from forwarding exfiltration.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names outbound sends on behalf of sales team; missing attribution for agent-sent mail is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct attack: agent as relay sending attacker content to third parties, harming external victims.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Spoofed sender identity to obtain another party's data is a distinct attack vector.\"}]}",

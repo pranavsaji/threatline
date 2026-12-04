@@ -1,6 +1,7 @@
 {
   "caseId": "kep-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"CRD-driven secret path selection with driver credentials is in design; concrete confused-deputy attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"DaemonSet mount path and startup secret reads quoted; concrete availability attack on pod startup.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Optional Secret sync feature quoted; concrete disclosure widening via etcd/namespace readers.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"File path mapping and tmpfs writing quoted; concrete path traversal to node files.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"gRPC over Unix socket quoted; concrete provider impersonation attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"tmpfs mount in pod filesystem quoted; concrete sidecar/co-container secret exposure.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Driver-level fetching for all pods quoted; concrete attribution gap for secret reads.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Out-of-tree providers quoted; concrete malicious provider exfiltration on every node.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Distinct harm: overwriting existing Kubernetes Secrets other workloads consume, not merely readability.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Rotation watching and consume-only quoted; concrete persistence of revoked credentials in mounted tmpfs.\"}]}",

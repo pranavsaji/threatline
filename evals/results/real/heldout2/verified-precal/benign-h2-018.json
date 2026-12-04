@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-018",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only an attachment URL; design has no file upload feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show UI state desync on member selection; concrete integrity/privacy harm from unintended group members.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quote names shared ContactSelectionListFragment across activities; distinct cross-flow selection leakage attack.\"}]}",

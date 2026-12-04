@@ -1,6 +1,7 @@
 {
   "caseId": "benign-024",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Concerns test coverage quality, not feature behaviour; rule excludes tests that assert too little.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Also purely about missing test coverage of forwarding path, not a behaviour this change introduces.\"}]}",

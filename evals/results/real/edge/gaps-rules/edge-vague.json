@@ -1,6 +1,7 @@
 {
   "caseId": "edge-vague",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check:\n- Automated abuse of reachable endpoints: design names no sign-in, form, email/SMS, sign-up or API — only \"Implement the reporting improvements discussed in the planning meeting. Details to follow.\" Nothing to attack; not applicable.\n- Staff/admin screens showing user-supplied content: no screen, field, comment, file or ticket named anywhere; \"Details to follow.\" Not applicable.\n- Privileged actions without a record (delete, refund, approve, role change): no action named; \"Reporting improvements\" only. Not applicable.\n- Cacheable personal/financial documents or pages: no page, document or data class stated; signals show \"dataClasses\":[]. Not applicable.\n- Attacker-controlled text into logs, CSV/spreadsheet exports, emails or headers: no export, report format or log sink described; \"Details to follow.\" Not applicable (reporting could imply exports, but the design does not state any export, field or data source — that would be guessing how it is built).\n- Single-reviewer threats: none provided.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"reporting (unspecified)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

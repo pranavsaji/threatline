@@ -1,6 +1,7 @@
 {
   "caseId": "web-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants impersonation to all support-role holders with no per-case authorisation; concrete insider takeover attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct harm: unconsented bulk viewing of customer personal data; needs masking/consent/notification controls.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design issues an ordinary customer session carrying no operator identity, so impersonated actions are unattributable.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker, same unrestricted-target impersonation and escalation harm already covered.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show full customer session issued for a view-only purpose; write abuse needs separate read-only fix.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states session issuance with no scoping, expiry or revocation; persistent post-ticket access is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"External attacker with stolen support credentials and no step-up re-authentication is a distinct attack and fix.\"}]}",

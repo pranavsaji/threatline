@@ -1,6 +1,7 @@
 {
   "caseId": "kep-017",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show node authorizer narrowed only for list/watch while DeleteCollection gains selectors; concrete node-credential attack.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds parsed selectors into webhook SubjectAccessReview payloads on every list/watch; cost amplification plausible.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm rawSelector parsing and explicit CVE-2022-2880 parsing-disagreement concern; bypass yields unauthorized reads.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly trusts client-sent verb/selector combos in SAR; delegating proxies can be tricked into over-permissive allows.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names the audit decision and declines expansion; selector actually used may differ from requestURI.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm unparseable selectors ignored and no verb/selector validation in CEL authorizer, broadening policy grants.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design adds selectors to SSAR; probing allow/deny answers enumerates node names and policy scopes.\",\"severity\":\"Low\"}]}",

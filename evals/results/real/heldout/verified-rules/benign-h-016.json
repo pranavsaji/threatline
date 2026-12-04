@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-016",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds per-node component type to lineage graph response; repeated expansion driving repository reads is a concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change adds component type label used by investigators; mislabelling misleading audit is concrete to this feature.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New field enriches lineage nodes crossing flows; discloses component types without per-component read check.\"}]}",

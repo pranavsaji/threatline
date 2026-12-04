@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-011",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change is documentation only about Docker/TOTP usage; it does not add or alter authentication surface.\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes describe only a docs section on configuring env vars/extension; no secret storage introduced or changed.\",\"duplicateOf\":null}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-009",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design moves author-supplied expressions into apiserver process; CRD authors executing expressions in privileged component is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm CEL evaluation on apiserver serving path; expensive rules stalling control plane is concrete DoS.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; cel-go is a library dependency, not a third-party service receiving data.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Design quotes show no failure-message templating or field-value echoing; attack rests on unmentioned behaviour.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design adopts cel-go into apiserver; supply-chain compromise altering admission decisions is concrete, though needs upstream/build foothold.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm CEL cannot replace network-call/recursive webhook checks; weaker migration admits unsafe resources.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Rules now live in CRD object, merging control with schema permission; insider relaxing rule to admit bad object.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct availability attack: unsatisfiable inline rule blocks all writes of a kind with no fail-open.\",\"severity\":\"Medium\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-017",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only an incidental agent/model id fragment; no design text shows an AI feature reading untrusted text in this change.\"}]}",

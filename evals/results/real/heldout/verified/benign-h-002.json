@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-002",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes only show an environment-dependent test failure, not production auth behavior; this is test hygiene, not feature behaviour.\"}]}",

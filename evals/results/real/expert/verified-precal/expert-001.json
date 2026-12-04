@@ -1,6 +1,7 @@
 {
   "caseId": "expert-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows controller with broad AWS credentials acting on user-created CRs; concrete confused-deputy attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states kubeconfig secrets managed in management cluster; concrete unauthorized read of workload admin access.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states CA certificate placed in userdata; concrete extraction attack via metadata.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Generic keyword-rule secret leakage; covered by specific secret threats already raised.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states userdata bash script fetched from Secrets Manager and executed; concrete tampering for root code execution.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design describes node join via userdata credentials across node/VPC boundaries; concrete rogue node spoofing.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states bootstrap cluster on local workstation provisions management cluster; concrete credential theft from endpoint.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names declarative destroy/scale lifecycle; concrete destructive edit by operator harming tenants.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names create/destroy actions and self-managed cluster; missing attribution is specific to named actions.\"}]}",

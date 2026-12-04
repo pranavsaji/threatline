@@ -8,15 +8,19 @@
  *     --judge grades every reported threat outside a case's must-find list with a separate claude -p call (recorded
  *     into evals/results/judged/), so the report shows judged precision next to strict precision.
  *     claude-code runs record every raw reply into evals/results/recorded/; `--llm recorded` replays them offline (CI).
+ *     A replay refuses a recording made with another prompt version than the stage's current one (evals/runner/
+ *     versions.ts); the default folders are the frozen sets the CI gates pin (evals/runner/gates.ts FROZEN).
  *     --path engine adds the Engine's verifier: --verify recorded (default) replays its verdicts, claude-code calls it
  *     live on --model, resume calls it only for cases without a recorded verdict (both live modes ask first).
  *   rematch --record-set <name> [--subset 30|all|holdout] [--match claude-code|recorded|resume] [--match-model m] [--concurrency 4] [--yes]
  *     replays a recorded Engine run and has a separate claude -p call decide which reported threat finds each must-find
  *     threat (recorded into evals/results/<name>/matched/), so recall is not limited by the keyword matcher.
  *   real-eval [--set positive|expert|benign|edge|heldout|heldout2|heldout3|all] [--llm recorded|resume|claude-code] [--model claude-opus-5] [--judge-model m]
- *        [--only id,id] [--repeat n] [--concurrency 3] [--coverage] [--coverage-check] [--yes]
+ *        [--only id,id] [--repeat n] [--concurrency 3] [--coverage] [--coverage-check] [--extract] [--yes]
  *     --coverage also runs the full threat model (STRIDE per element, never gating) where a case has no recording of it.
  *     --coverage-check also runs the full threat model's check (which candidates belong in it) where none is recorded.
+ *     --extract also runs the quarantined injection check (the Engine's first call, core/pipeline.ts engineExtract)
+ *     where none is recorded (evals/results/real/<set>/extract/); without it, and without a recording, it is not run.
  *     the real-world eval (docs/REAL_EVAL.md, evals/fixtures/real/): public design text with public answers. resume
  *     replays what is recorded and calls the model only for the rest; --repeat n re-runs live into a separate folder
  *     (stability). Writes evals/results/<date>-real-<set>[-repeat-n].md and .json.
@@ -39,6 +43,8 @@ import { fixReportMarkdown, runFixEval } from '../../../evals/runner/fix-eval.js
 import { FIX_CASES } from '../../../evals/fixtures/fix-cases.js';
 import { addMatch, emptyTotals, matchCase, MATCH_VERSION, parseMatch, type MatchItem } from '../../../evals/runner/match.js';
 import { loadRealCases, realReportMarkdown, REAL_SETS, runRealEval, type RealSet } from '../../../evals/runner/real.js';
+import { FROZEN } from '../../../evals/runner/gates.js';
+import { staleness } from '../../../evals/runner/versions.js';
 
 const AGENT_RECORDED = 'evals/results/recorded';
 const BASELINE = 'evals/results/baseline.json';
@@ -139,8 +145,13 @@ async function main() {
     if (judgeLive && !(await confirm(sel.clean.length, `${judgeModel} (judge, at most one call per clean case)`))) return;
     const judgeFor = (id: string) => {
       const rec = judgeWith === 'recorded' || has('resume') ? loadRecording(JUDGED, id) : null;
-      return rec ? replayLlm(rec) : judgeLive;
+      return rec ? replayLlm(rec, 'judge') : judgeLive;
     };
+    // The default folders hold the frozen sets the CI gates pin to the version they were recorded with; a record set
+    // replays only against today's prompts.
+    const runStage = path === 'pipeline' ? 'pipeline' : 'agent';
+    const runPin = !set && path !== 'pipeline' ? FROZEN.agent.pin : undefined;
+    const verifyPin = set ? undefined : FROZEN.verify.pin;
     const r = await runEval({
       llm,
       llmName: recorded ? 'recorded' : name,
@@ -150,7 +161,7 @@ async function main() {
       concurrency: Number(flag('concurrency', '1')),
       onProgress: (d, t) => process.stderr.write(`\r${d}/${t}`),
       ...(llm ? { recordDir: RECORDED, resume: has('resume') } : {}),
-      ...(recorded ? { llmFor: (id: string) => { const rec = loadRecording(RECORDED, id); return rec ? replayLlm(rec) : null; } } : {}),
+      ...(recorded ? { llmFor: (id: string) => { const rec = loadRecording(RECORDED, id); return rec ? replayLlm(rec, { stage: runStage, ...(runPin ? { pin: runPin } : {}) }) : null; } } : {}),
       ...(judgeWith
         ? {
             judge: {
@@ -171,7 +182,7 @@ async function main() {
                 llmFor: (id: string) => {
                   const rec = gaps.mode === 'recorded' || gaps.mode === 'resume' ? loadRecording(GAPS, id) : null;
                   if (rec) replayedGaps.add(id);
-                  return rec ? replayLlm(rec) : live;
+                  return rec ? replayLlm(rec, 'gaps') : live;
                 },
                 ...(live ? { recordDir: GAPS } : {}),
                 ...(gaps.mode === 'resume' ? { replayed: (id: string) => replayedGaps.has(id) } : {}),
@@ -190,7 +201,7 @@ async function main() {
                 llmFor: (id: string) => {
                   const rec = which === 'recorded' || which === 'resume' ? loadRecording(VERIFIED, id) : null;
                   if (rec) replayedVerify.add(id);
-                  return rec ? replayLlm(rec) : live;
+                  return rec ? replayLlm(rec, { stage: 'verify', ...(verifyPin ? { pin: verifyPin } : {}) }) : live;
                 },
                 ...(live ? { recordDir: VERIFIED } : {}),
                 ...(which === 'resume' ? { replayed: (id: string) => replayedVerify.has(id) } : {}),
@@ -241,7 +252,7 @@ async function main() {
           if (!rec) return void missing.push(`${c.id}: no review recording`);
           const ver = loadRecording(`${dir}/verified`, c.id);
           const gap = loadRecording(`${dir}/gaps`, c.id);
-          const run = await runCase(c, replayLlm(rec), rec.replies.length, 'engine', true, ver ? replayLlm(ver) : null, gap ? replayLlm(gap) : null);
+          const run = await runCase(c, replayLlm(rec, 'agent'), rec.replies.length, 'engine', true, ver ? replayLlm(ver, 'verify') : null, gap ? replayLlm(gap, 'gaps') : null);
           if (!run.ok) return void missing.push(`${c.id}: ${run.error.code}`);
           const shown = run.value.threats.filter((t) => t.state === 'accepted' || t.state === 'needs_human');
           const reported: MatchItem[] = shown.map((t, n) => ({ id: `T${n + 1}`, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario }));
@@ -249,6 +260,10 @@ async function main() {
           keyword.found += kw.tp;
           keyword.expected += c.expected.length;
           let saved = mode === 'recorded' || mode === 'resume' ? loadRecording(`${dir}/matched`, c.id) : null;
+          // Verdicts graded with another rubric are never reused: graded again under resume, otherwise not graded.
+          const rubric = saved ? staleness(saved, 'match') : null;
+          if (rubric && mode !== 'resume') return void missing.push(`${c.id}: stale match recording (${rubric})`);
+          if (rubric) saved = null;
           // Recorded verdicts name threats by position; the list they rated is saved with them, so each verdict is
           // matched to today's list by STRIDE and title. A verdict whose threat is no longer listed under that title is
           // stale (the threat may have been renamed, not lost): re-graded live under `resume`, otherwise not graded.
@@ -277,12 +292,12 @@ async function main() {
           if (remapped && remapped !== 'stale') {
             v = { ok: true as const, value: remapped };
           } else {
-            const llm = saved ? replayLlm(saved) : live?.llm;
+            const llm = saved ? replayLlm(saved, 'match') : live?.llm;
             if (!llm) return void missing.push(`${c.id}: no match recording`);
             v = await matchCase(llm, c, reported);
           }
           if (!v.ok) return void missing.push(`${c.id}: match ${v.error.code} (${v.error.message})`);
-          if (live && live.replies().length) saveRecording(`${dir}/matched`, { caseId: c.id, promptVersion: MATCH_VERSION, replies: live.replies(), items: reported.map((x) => ({ id: x.id, stride: x.stride, title: x.title })) });
+          if (live && live.replies().length) saveRecording(`${dir}/matched`, { caseId: c.id, stage: 'match', promptVersion: MATCH_VERSION, replies: live.replies(), items: reported.map((x) => ({ id: x.id, stride: x.stride, title: x.title })) });
           addMatch(totals, c, v.value, reported);
           v.value.forEach((m, k) => {
             if (!m.reported) rows.push(`| ${c.id} | ${c.expected[k]!.severity} | ${c.expected[k]!.title} | ${m.reason.replace(/\|/g, '/')} |`);
@@ -332,7 +347,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
     const live = mode !== 'recorded' || repeat !== undefined;
     if (live) {
       const n = sets.reduce((a, s) => a + (only?.length ? loadRealCases(s).filter((c) => only.includes(c.id)).length : loadRealCases(s).length), 0);
-      if (!(await confirm(n * 6, `${model} (3 runs, gap check and verifier per case) and ${judgeModel} (match judge)`))) return;
+      if (!(await confirm(n * (has('extract') ? 7 : 6), `${model} (3 runs, gap check and verifier per case${has('extract') ? ', injection check' : ''}) and ${judgeModel} (match judge)`))) return;
     }
     for (const set of sets) {
       const r = await runRealEval({
@@ -344,6 +359,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
         ...(repeat !== undefined ? { repeat } : {}),
         ...(has('coverage') ? { coverage: true } : {}),
         ...(has('coverage-check') ? { coverageCheck: true } : {}),
+        ...(has('extract') ? { extract: true } : {}),
         onProgress: (d, t) => process.stderr.write(`${set} ${d}/${t}\r`),
       });
       if (r.cases === 0) {

@@ -1,6 +1,7 @@
 {
   "caseId": "edge-long",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show DB password exposed and reporting replica of orders database; direct replica access reads all order rows.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show payment provider API key returned by debug endpoint; attacker can act against provider.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Public /debug/env on internet-facing load balancer returns all secrets unauthenticated.\",\"severity\":\"Critical\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Dashboards built from orders data on public load balancer with no stated auth; cross-customer order exposure.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names internet-reachable endpoint on shared load balancer; flooding three replicas is specific enough.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same cache-key attack on dashboards already covered by T4's cache scenario.\",\"duplicateOf\":\"T4\"}]}",

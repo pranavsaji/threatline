@@ -1,6 +1,7 @@
 {
   "caseId": "web-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has profile update for logged-in user with no stated session-to-record binding; concrete IDOR takeover attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states 30-day session cookie and immediate contact change; stale sessions not evicted is a concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Long-lived cookie plus no password re-entry supports concrete CSRF attack on the settings endpoint.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Immediate email change without password re-entry enables reset-based permanent takeover; distinct from CSRF and session-eviction threats.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic keyword-rule restatement of the same unauthorised-record-access attack as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unverified new email accepted immediately is a distinct attack binding account mail to a third party.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same hijacked-session change to the same unauthenticated profile update request, differing only in field.\",\"duplicateOf\":\"T4\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states change is immediate; absence of notification/record of contact change is specific to this named action.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design serves a page rendering email, phone, address; caching of that served document is specific here.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-023",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3023\",\n  \"sketch\": {\n    \"components\": [\"Impala test suite (TestExprs.test_exprs)\", \"Impala query planner/executor\", \"alltypessmall test table\"],\n    \"dataStores\": [\"alltypessmall test table\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was returned to me for EVAL-3023, so I cannot call `submit-threat-model`. The JSON above is the complete model.\n\nWhy no threats: this work item is a test-only fix — adding an `ORDER BY` to a non-deterministic `LIMIT` query in an internal test (\"Since this is intended to test modulus, we can add an order by to produce deterministic results.\"). There is no user-facing surface, no authentication, no client-supplied trusted values, no internal channel writes, no personal or sensitive data, and no LLM/agent features. Reporting threats here would be generic hygiene, not design risk.",

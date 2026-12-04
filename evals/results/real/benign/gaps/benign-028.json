@@ -1,6 +1,7 @@
 {
   "caseId": "benign-028",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only moves checkbox placement: \"Each checkbox should be placed directly in front of its corresponding label (as shown in the screenshot above)\", and \"The checkboxes themselves work as intended.\"\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or data-returning API in this design — not applicable.\nStaff/admin screens showing user-supplied content: the screen is admin-only (\"Settings → Admin → AI → Models → `Model` → Capabilities\") but it renders fixed capability labels, no attacker-supplied content — not applicable.\nPrivileged actions without a record: no delete, moderate, refund, approve, role or money action described — not applicable.\nBrowser/CDN caching of personal or account pages: no personal, financial or account documents in scope (\"dataClasses\":[]) — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers or another system: design mentions no export, log or outbound message — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-028\",\n  \"sketch\": {\n    \"components\": [\"Model Editor UI\", \"Capabilities checkbox list\", \"Admin settings page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

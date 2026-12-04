@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Shared-device session inheritance on tablet caching patient notes; concrete attacker and harm.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attribution of offline notes on shared device is a distinct repudiation harm from session inheritance.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unencrypted SQLite cache of medical history on shared tablet; concrete disclosure attack.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same actor reading cached records from unscoped local cache; repeats T3's disclosure.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Crafted sync payloads altering patient ids/timestamps; backend trusts client, corrupting records.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Stale offline device overwriting newer notes on sync; distinct integrity harm from T5.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Revoked user or retired tablet retains readable cache; revocation gap distinct from T3 theft.\"}]}",

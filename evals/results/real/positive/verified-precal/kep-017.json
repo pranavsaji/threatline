@@ -1,6 +1,7 @@
 {
   "caseId": "kep-017",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show node authorizer narrowed only for list/watch while DeleteCollection gains selectors; concrete kubelet-credential attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design sends parsed selectors to webhook authorizers; amplification attack on authorization critical path is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design keeps rawSelector plus requirements and cites CVE-2022-2880 parsing divergence; bypass scenario is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly trusts client verb/selector combinations in SAR; delegated-proxy over-grant is a distinct attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names audit decision not to record selectors used in authorization; concrete forensic gap for this feature.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"CEL authorizer silently ignores unparseable selectors and verb pairs per quotes; distinct component and attack.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design adds selectors to SSAR; probing allow/deny to enumerate node names and policy scope is a distinct disclosure.\"}]}",

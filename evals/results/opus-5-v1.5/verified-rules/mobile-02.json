@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states any website can trigger pre-filled payment deep link; concrete attacker-controlled payee scam.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Backend trusting attacker-supplied payee/amount is a distinct server-side validation attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Custom scheme hijacking by malicious app is a distinct spoofing attack on the registered myapp:// scheme.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No step-up auth before pre-filled confirmation screen; distinct local/other-app privilege attack.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Keyword rule; design describes a deep link scheme, not an internet-facing endpoint flood surface.\",\"duplicateOf\":\"T6\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Repeated deep-link invocation causing app unusability is a distinct availability attack on named handler.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Missing provenance record for payments originating from external links; specific to this deep-link flow.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Overlay/tapjacking on genuine pre-filled confirm control is a distinct attack requiring its own fix.\"}]}",

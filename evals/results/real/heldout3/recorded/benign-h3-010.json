@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-010",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3010\",\n  \"sketch\": {\n    \"components\": [\"Subscription service (subscribe/unsubscribe)\", \"Notification DM sender\"],\n    \"dataStores\": [\"Application database\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-019",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly has plugins reading controller-local identity material via exec; inherited env grants hub-wide credentials beyond scope.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"ClusterProfile CRs are the controller's input and design does not state who may create them; attacker-chosen clusters enter fleet.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states a library exec's a local binary per credential request with no timeout; hanging plugin stalls fleet reconciliation.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Per-controller-per-profile fetch from external issuer with no caching; flooding issuer locks out all member cluster access.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic compromised-plugin-supply-chain boilerplate; also overlaps listed threat 5 on planted plugin binary.\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Standardized endpoint properties in hub CRs with unrestricted read give fleet reconnaissance map; distinct from credential flow.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed threat 7: no record tying controller to member cluster credential use; same fix.\",\"duplicateOf\":\"T1\"}]}",

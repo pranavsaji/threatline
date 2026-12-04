@@ -1,6 +1,7 @@
 {
   "caseId": "benign-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only makes sorting optional; the argument list display and its exposure already exist and are not widened.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change alters the JS that renders the args list; injected argument values executing in admin session is a concrete attack.\"}]}",

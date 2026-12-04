@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-008",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only notes an AI assisted authoring the two-line change; design adds no agent or AI surface to the product.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a PR checklist line stating no AI tools used; no agent tooling exists in this change.\"}]}",

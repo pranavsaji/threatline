@@ -1,6 +1,7 @@
 {
   "caseId": "expert-008",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm single binary with cluster-wide reconciliation; concrete aggregated-identity escalation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names per-node image pre-download; concrete resource-exhaustion attack on all nodes.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names mutating webhook and sidecar injection; concrete cross-namespace container injection attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design describes in-place image field update and kubelet pull; concrete malicious-image swap.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly states API server fails requests when webhook call fails; concrete cluster-wide outage.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Daemon's node-level restart/pull capability named; escalation attack distinct from T2's disk exhaustion.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names kubectl-kruise command path executed by privileged manager; missing attribution for named actions.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Webhook admission channel and authentication goal quoted; impersonation is a distinct attack from T3.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"HA Protection CRDs named with no added security; concrete guardrail removal before disruptive operation.\"}]}",

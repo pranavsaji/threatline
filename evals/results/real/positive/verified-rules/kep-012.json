@@ -1,6 +1,7 @@
 {
   "caseId": "kep-012",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds matchConditions to webhook configs; insider edit silently neuters policy — concrete new surface.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's null object/oldObject and TRUE-required semantics support CEL error handling bypass; distinct from crafted-object attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Concrete user-crafted object makes condition false, skipping security webhook; supported by quoted implicit-allow semantics.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Expressions access full AdmissionRequest contents including wildcard-matched Secrets; leakage via errors/logs is a distinct attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"CEL evaluation in critical write path with wildcard rules; attacker amplifies with large lists, degrading apiserver.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names logging identifier and implicit-allow skip; no record of bypass is specific to this feature.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Ordering of condition evaluation vs mutating webhooks is in quoted design; distinct bypass mechanism from T3.\"}]}",

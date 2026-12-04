@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm login_hint selects which session becomes latest; but attack needs victim to open link and only switches already-signed-in local sessions, so harm is narrow.\",\"severity\":\"Medium\"}]}",

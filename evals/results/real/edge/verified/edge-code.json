@@ -1,6 +1,7 @@
 {
   "caseId": "edge-code",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names handler with no auth/role check; direct callers get customer PII.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quoted concatenation of search box input into SQL confirms injection.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Leading-wildcard LIKE with no cap lets console user harvest all contact data.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unbounded full-scan query written into design; agent can saturate DB.\",\"severity\":\"Medium\",\"duplicateOf\":null},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unmasked email/phone shown to any console user without need-to-know; narrow targeted lookups.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names PII lookup with no record of acting agent or search term.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design renders stored customer email/phone in staff console table; stored script hits privileged session.\",\"severity\":\"Medium\"}]}",

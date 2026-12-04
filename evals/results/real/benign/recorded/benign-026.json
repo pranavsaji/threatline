@@ -1,6 +1,7 @@
 {
   "caseId": "benign-026",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-026\",\n  \"sketch\": {\n    \"components\": [\"Kafka documentation (SASL/SCRAM section)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

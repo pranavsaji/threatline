@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-015",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only \"replaced with Awaitility-based assertions\" the \"Thread.sleep(50) in 10 places\" in a test file, \"core/camel-core/src/test/java/org/apache/camel/component/mock/MockEndpointTimeClauseTest.java\", which is test code only.\n\nAutomated abuse of a reachable entry point: no sign-in, form, or API in the design — only a test file \"MockEndpointTimeClauseTest in camel-core\" — not applicable.\nStaff/admin screens showing user content: none mentioned — not applicable.\nDelete/moderate/refund/role-change without a record: no such action in the design — not applicable.\nPersonal/financial documents cacheable by browsers or CDNs: no pages or documents; \"dataClasses\":[] — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: nothing beyond test assertions — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"camel-core test suite\", \"MockEndpointTimeClauseTest\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

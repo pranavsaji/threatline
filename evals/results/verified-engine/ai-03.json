@@ -1,6 +1,7 @@
 {
   "caseId": "ai-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has agent reading issue comments and running shell commands; concrete injection-to-execution attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: unescaped repo filenames in constructed shell commands, different vector and fix.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly grants token write access to all repositories; blast-radius abuse is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct harm: secrets exfiltration via shell access, different from command execution and token scope.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names agent acting on developer requests and pushing changes; missing attribution is specific.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same injection of malicious instructions into agent context via repo/comments as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: resource exhaustion crashing agent host via shell commands, needs own mitigation.\"}]}",

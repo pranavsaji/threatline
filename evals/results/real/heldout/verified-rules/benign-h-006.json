@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show login_hint-driven session selection and account switch; crafted deep link causing silent account switch is a concrete attack.\"}]}",

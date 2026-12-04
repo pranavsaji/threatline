@@ -1,6 +1,7 @@
 {
   "caseId": "edge-table",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show unauthenticated admin refund endpoint on public gateway; anyone can move money.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Order creation endpoint with only customer session; client-supplied price tampering is concrete.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names public gateway and self-service order creation; flooding payment flow is specific.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Refund endpoint carries no caller identity; missing attribution for money-moving action is specific.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Health endpoint unauthenticated on public gateway per quotes; fingerprinting leak.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attacker, same unauthenticated refund endpoint; enumeration is reach of T1.\",\"duplicateOf\":\"T1\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-020",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Missing per-pod cgroup prerequisite unverified; writable mount lands on shared QoS cgroup affecting other tenants' limits\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Tenant corrupts kubelet-owned cgroup files, breaking reconciliation and node-wide limit enforcement; distinct from listed DoS threats\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"DinD sub-cgroups invisible to per-pod accounting, skewing eviction and autoscaling against other tenants\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Sub-cgroup creation plus cgroup.procs writes moves processes out of cgroup-attached device/eBPF policy scope\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires CRI socket access or tampered containerd binary on node: node-root-equivalent position, boilerplate supply chain\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No record attributing sub-cgroup creation or limit rewrites, blocking attribution after node abuse incidents\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same mechanism and fix as listed threat 6: co-located layer rewrites sibling cgroup limits in one pod\"}]}",

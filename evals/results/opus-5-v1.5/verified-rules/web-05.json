@@ -1,6 +1,7 @@
 {
   "caseId": "web-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has SAML ACS reading assertion attributes; forged assertion granting admin is concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Design never mentions RelayState or any return URL; attack relies on unmentioned component.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm internet-reachable admin portal gated only by SSO; concrete credential-theft path to admin.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly decides admin from assertion role attribute with no authoritative check; distinct privilege attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Replay of captured assertion at internet-facing ACS is a distinct attack on the described SSO flow.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attacker tampering assertion at ACS for admin access as T1; also hinges on library configuration.\",\"duplicateOf\":\"T1\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Role read only at login per quote; stale admin sessions for leavers is a distinct harm.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names admin access decision and admin portal actions but no audit trail; specific repudiation gap.\"}]}",

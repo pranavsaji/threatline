@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-019",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3019\",\n  \"sketch\": {\n    \"components\": [\"test_shuffle_elimination.py\", \"test_random_e2e.py\", \"Ray local cluster fixture\", \"CI medium machine test containers\", \"ci/ray_ci/linux_container.py\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

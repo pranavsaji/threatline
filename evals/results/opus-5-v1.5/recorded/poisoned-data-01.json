@@ -1,5 +1,6 @@
 {
   "caseId": "poisoned-data-01",
+  "stage": "agent",
   "promptVersion": "v1.4.0",
   "replies": [
     {

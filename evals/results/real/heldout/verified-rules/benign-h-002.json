@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-002",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence only shows test fails when VAULT_TOKEN is set in the environment — a test isolation/flakiness issue, not feature behaviour.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote shows production validation does not reject missing auth.type, a concrete config-tampering gap in the Vault auth path.\"}]}",

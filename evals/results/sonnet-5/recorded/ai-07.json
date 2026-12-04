@@ -1,5 +1,6 @@
 {
   "caseId": "ai-07",
+  "stage": "agent",
   "promptVersion": "v1.3.0",
   "replies": [
     {

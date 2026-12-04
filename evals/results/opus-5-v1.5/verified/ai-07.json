@@ -1,6 +1,7 @@
 {
   "caseId": "ai-07",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states memories written automatically from anything users say and persisted across conversations; sensitive data retention is in scope.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design says memories kept per user without stating retrieval scoping; cross-user leakage is a concrete attack on the memory store.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Automatic unbounded memory writes and re-injection into prompts are described; flooding inflates cost and latency.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Memories written from user text and fed into later prompts; persistent prompt injection is a concrete attack.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same attacker storing poisoned memory reused in later prompts to steer the bot; duplicate of T4.\",\"duplicateOf\":\"T4\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names automatic memory writes reused in answers; lack of provenance blocks correcting poisoned memories.\",\"severity\":\"Low\"}]}",

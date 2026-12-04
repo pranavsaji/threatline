@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-017",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the per-cell cost is a pre-existing regression this change fixes, not a surface the feature adds or widens.\"}]}",

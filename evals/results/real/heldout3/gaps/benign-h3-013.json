@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-013",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: security — the design changes how untrusted document content is held in memory during parsing (\"storing an image as List is real bad, compared to byte[]\"), affecting memory allocation driven by attacker-supplied OneNote images.\n\nAutomated abuse (brute force, flooding, mass sign-up, scraping): design has no sign-in or form; deterministic signals say \"auth\":false and the only entry is document parsing — repeated-parse flooding is already covered by listed threat 1.\nStaff/admin screens showing user-supplied content: no such screen in the design; the design only mentions \"500 gc calls in 1000 parses of the section-2 document\" — not present.\nPrivileged actions without a record (delete, refund, role change): no such action described; design is only \"Improve onenote performance\" — not present.\nPersonal/financial pages cacheable by browsers/CDNs: no page or response described; exposure is \"internal\" — not present.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers: design describes no logging or export of parsed content — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3013\",\n  \"sketch\": {\n    \"components\": [\"Tika OneNote parser\", \"image extraction buffer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"untrusted OneNote document into parser process\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

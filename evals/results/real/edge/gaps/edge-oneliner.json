@@ -1,6 +1,7 @@
 {
   "caseId": "edge-oneliner",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only says \"Update the copyright year in the website footer from 2026 to 2027 on every page.\", a static on-screen wording change with no new entry point, data or check.\n\nAutomated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"Update the footer year\" — not applicable.\nStaff/admin screens showing user-supplied content: none in design — not applicable.\nUnlogged privileged actions (delete, refund, role change): none in design — not applicable.\nCacheable personal/account documents: none; only \"the website footer\" text — not applicable.\nAttacker-controlled text into logs, CSV, emails or headers: no such sink; the year is a fixed value \"from 2026 to 2027\" — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"website footer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

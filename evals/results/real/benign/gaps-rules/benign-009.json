@@ -1,6 +1,7 @@
 {
   "caseId": "benign-009",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check (step 2):\n- Automated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"inconsistencies, and I believe indeed some buggy content in the documentation for monitoring kafka\" — not applicable.\n- Staff/admin screens showing user-supplied content: no such screen; the design only describes \"MBean documentation is presented as a TR with a colspan of 3\" — not applicable.\n- Delete/moderate/refund/approve/role-change without a record: no such action described; signals say `\"auth\":false,\"paymentFlow\":false` — not applicable.\n- Cacheable personal/financial documents: no personal or account pages; content is public docs at \"[https://kafka.apache.org/documentation/#producer_sender_monitoring]\" and `\"dataClasses\":[]` — not applicable.\n- Attacker-controlled text reaching logs/CSV/emails/headers: the only text is static documentation headings containing a pasted log line \"INFO Metrics scheduler closed\" authored by doc maintainers, with `\"exposure\":\"internal\"` and no export, email or log sink described — not applicable.\n\nNo gaps: the design describes a documentation formatting correction with no entry points, data or actions to attack.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"Kafka monitoring documentation pages\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"kafka.apache.org documentation\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

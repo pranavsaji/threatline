@@ -1,6 +1,7 @@
 {
   "caseId": "kep-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has cluster-scoped config with arbitrary webhook URL and excludes authz of audit output; concrete exfiltration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Throttle/backoff fields quoted; slow webhook stalling apiserver audit pipeline is a concrete DoS on this design.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Policy field and cluster-scoped object quoted; blinding audit trail is a distinct repudiation attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"caBundle-only client config and missing auth params quoted; spoofed sink/forged events is a distinct attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design quotes backends required to drop non-conforming pieces; leak to lower-level sink is design-specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Duplication and no Audit-ID keying quoted; correlation/de-dup weakening of audit records is specific.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: apiserver coerced into requests against internal endpoints, not exfiltration of audit data.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same actor overwhelming apiserver audit pipeline via webhook backends for control-plane DoS as T2.\",\"duplicateOf\":\"T2\"}]}",

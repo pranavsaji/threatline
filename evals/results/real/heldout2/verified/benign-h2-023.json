@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-023",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm quadratic selection work on large nested groups in shared scenes; crafted scene hangs victim's editor.\",\"severity\":\"Low\"}]}",

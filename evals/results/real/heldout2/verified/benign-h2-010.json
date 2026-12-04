@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Throttling defaults to true; disabling is an existing documented admin-only config option, not added or widened by this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show throttle rejects valid logins after repeated failures, so attacker can lock operators out of console; reach limited to management access.\",\"severity\":\"Medium\"}]}",

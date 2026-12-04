@@ -1,6 +1,7 @@
 {
   "caseId": "kep-020",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cgroupOptions to SecurityContext with no admission/RBAC gate; concrete tenant escalation attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design permits sub-cgroup creation with no cap; node kernel memory exhaustion is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show nsdelegate as caveat only; writable mount without it breaks node-wide isolation.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Writable subtree lets container rewrite its own cpu.max/memory.max, defeating scheduler limits; distinct from T2/T3.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design claims backward compatibility while requiring v2/runtime support; skew leads to silently ignored security field.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Pod-level cgroup shared across containers; sibling tampering is a distinct victim and harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Freeze/hide processes to resist eviction is a distinct attack from limit rewriting or cgroup flooding.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Mounting cgroupfs inside container can leak neighbours' paths and metrics; distinct information disclosure harm.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-023",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes name the per-role password update rate limiting and its unreliable coverage; attack is concrete: authenticated role floods credential writes.\"}]}",

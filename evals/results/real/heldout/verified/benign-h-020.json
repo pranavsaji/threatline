@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-020",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds formatter writing cell values to terminal with truncation; escape-sequence injection via stored data is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds unbounded integer max-col-width flag/config and --no-truncate; resource exhaustion plausible but self-inflicted locally.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Default 50-char truncation quoted; ambiguous rendering misleading operator is a distinct harm from escape injection.\",\"severity\":\"Medium\"}]}",

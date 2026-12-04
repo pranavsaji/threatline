@@ -1,6 +1,7 @@
 {
   "caseId": "web-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states email change immediate without password re-entry; concrete session-theft takeover attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same attacker changing email to own address for account takeover as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design introduces session cookie; cookie flag theft enabling hijack is a distinct attack surface.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names immediate PII changes; absence of notification to old contacts is specific, distinct harm.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Keyword rule; quotes show no cross-user record access or data retrieval surface.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"30-day cookie theft window repeats cookie-theft/session-hijack threat already raised in T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: altering shipping address/phone to redirect deliveries and intercept codes, different harm.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names immediate email change endpoint; repeated changes causing lockout is a distinct DoS attack.\"}]}",

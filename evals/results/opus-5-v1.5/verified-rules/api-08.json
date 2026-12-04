@@ -1,6 +1,7 @@
 {
   "caseId": "api-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Mass assignment of role field directly supported by quoted design text; concrete privilege escalation.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows no ownership check on {id}; distinct attack editing other users' records.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"accountStatus field named in design; bypassing suspension is a distinct harm from role escalation.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Copying every field supports identity/email overwrite leading to takeover; distinct attack path.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names role/accountStatus changes via this handler; missing record of privilege change is specific.\"}]}",

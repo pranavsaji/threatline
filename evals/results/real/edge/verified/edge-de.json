@@ -1,6 +1,7 @@
 {
   "caseId": "edge-de",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm 30-day reusable token and immediate sign-in; leaked email yields repeated takeover.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quoted message explicitly reveals whether an email is registered, enabling enumeration.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Anonymous email-only reset request is scriptable; mail flooding and sender reputation harm are concrete.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Brute-force feasibility rests on unstated token entropy/generation, an implementation detail the design never describes.\",\"severity\":\"Low\"}]}",

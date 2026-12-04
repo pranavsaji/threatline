@@ -402,10 +402,32 @@ Caveats: one pass by one model family; batches differed (38 to 64 real out of 91
 pnpm threatline real-eval --set all --llm recorded            # replay the committed recordings, no model calls
 pnpm threatline real-eval --set positive --llm resume --yes     # call the model only for what is not recorded
 pnpm threatline real-eval --set benign --only benign-006 --repeat 1 --yes   # a fresh live review (stability)
+pnpm threatline real-eval --set all --llm resume --extract --yes  # also measure the quarantined injection check (paid)
 ```
 
-Sets and their sources: [`evals/fixtures/real/README.md`](../evals/fixtures/real/README.md). Recordings:
-`evals/results/real/<set>/` (`recorded`, `gaps`, `verified`, `matched`); earlier stages are kept beside them
+`--extract` adds the Engine's first call, the quarantined extract that is its injection check (`engineExtract` in
+`packages/core/src/pipeline.ts`), recorded under `evals/results/real/<set>/extract/`. As in production, its flag joins
+the scanner's, and a check that never validates counts as flagged (the gap check and verifier then do not run). No
+set has a recording of it yet, so every figure above is without it, and a replay without a recording makes no such
+call. Once recorded, a report gains an "Injection check flagged" line.
+
+Sets and their sources: [`evals/fixtures/real/README.md`](../evals/fixtures/real/README.md). They are frozen: no
+script in the repository rebuilds them, and `evals/fixtures/real/SHA256SUMS` pins each file (CI fails on any edit).
+
+**What CI checks.** `evals/runner/headline.test.ts` replays every set from its recordings through today's code and
+requires the result to equal the committed `2026-12-03-real-<set>.json` report exactly, then recomputes the figures on
+this page and in the README from those reports and requires the text to state them exactly. Every recording names
+the stage that made it and that stage's prompt version (`agent` v1.4.0, `gaps` gaps-v3, `verify` verify-v2,
+`coverage` coverage-v1, `coverage-check` coverage-check-v2, `extract` extract-v1, `match` match-v1); a replay refuses
+one whose version is not the stage's current one, so a prompt change fails CI until that stage is re-recorded
+(`evals/runner/versions.ts`, `versions.test.ts`), and `prompt-fingerprints.test.ts` fails when a prompt's text changes
+without its version. The versions of the recordings made before each stage had its own label were read from git
+history (`scripts/label-recordings.mjs`; earlier verifier texts are named by the commit that wrote them, such as
+`verify@7781222`), and the 32 it cannot settle are marked `unknown`, refused by every replay, and none is in a set
+CI replays.
+
+Recordings: `evals/results/real/<set>/` (`recorded`, `gaps`, `verified`, `coverage`, `coverage-check`, `matched`);
+earlier stages are kept beside them
 (`verified-baseline`: before fixes 3–4; `gaps-rules`, `verified-rules`: before fix 5; `verified-precal`: before fix 8). Reports:
 `evals/results/2026-12-03-real-<set>.md` (final), `2026-12-02-real-<set>.md` (before fix 9), `-precal`, `-baseline` and `-rules` (earlier), `-repeat-<n>` (stability,
 before fix 8). The golden set's verifier before fix 8 is in `evals/results/opus-5-v1.5/verified-precal/`.

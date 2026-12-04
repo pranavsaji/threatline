@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-016",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only displaying component type; the per-node repository lookup is an assumed implementation detail, not in design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds component type label sourced from event records; misleading label can mislead investigators.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New per-node field in lineage response could expose component details across flows user cannot read.\",\"severity\":\"Low\"}]}",

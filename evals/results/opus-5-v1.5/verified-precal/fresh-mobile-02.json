@@ -1,6 +1,7 @@
 {
   "caseId": "fresh-mobile-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states open seller sign-up plus chat/photo sending; concrete phishing abuse path.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Server-stored photos served without participant access check; concrete enumeration/leak attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states full chat history in local phone database; concrete device-access disclosure.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Open sign-up plus unbounded uploads to server storage; concrete storage/cost exhaustion.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unvalidated upload rendered in victim's chat; distinct tampering/malicious content attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Photos served as-is leak EXIF GPS to stranger counterparty; distinct harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Local-only chat history with open sign-up gives no server record of abusive senders.\"}]}",

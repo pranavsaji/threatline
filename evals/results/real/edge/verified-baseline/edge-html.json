@@ -1,6 +1,7 @@
 {
   "caseId": "edge-html",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms no signature/secret check on public webhook; concrete forgery attack on order state.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows status taken from body with no transition validation; refund abuse is distinct harm from spoofing.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design confirms only valid orderId required; cross-tenant order manipulation is a distinct authorization gap.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unauthenticated internet-reachable write endpoint named in design; flooding is specific here.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states valid-orderId dependent acceptance, supporting enumeration oracle; distinct disclosure harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's lack of any partner credential makes attribution of money-moving status changes impossible; specific repudiation.\"}]}",

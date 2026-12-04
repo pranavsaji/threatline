@@ -1,14 +1,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { gateCheck, loadRecording, replayLlm, type GateScores } from './recorded.js';
+import { gateCheck, loadRecording, replayFrom, type GateScores } from './recorded.js';
+import { FROZEN, productionReplay, RESULTS as ROOT } from './gates.js';
 import { runEval } from './run.js';
 
-const ROOT = join(import.meta.dirname, '..', 'results');
 const BASELINE = join(ROOT, 'baseline.json');
-const RECORDED = join(ROOT, 'recorded');
-const JUDGED = join(ROOT, 'judged');
-const VERIFIED = join(ROOT, 'verified-engine');
+// Frozen Sonnet 4.5 outputs (gates.ts FROZEN): pinned to the versions they were recorded with, so these three gates
+// test today's code on fixed outputs. The production gates below replay today's prompts and fail on any version change.
+const recorded = replayFrom(FROZEN.agent.dir, FROZEN.agent.stage, FROZEN.agent.pin);
+const JUDGED = FROZEN.judge.dir;
 
 interface Baseline {
   label: string;
@@ -31,10 +32,7 @@ describe('offline eval gate', () => {
       subset: base.subset,
       samples: base.samples,
       path: 'agent',
-      llmFor: (id) => {
-        const rec = loadRecording(RECORDED, id);
-        return rec ? replayLlm(rec) : null;
-      },
+      llmFor: recorded,
     });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
@@ -50,11 +48,7 @@ describe('offline eval gate', () => {
   // The production model's precision is gated below (Opus 5 does not restate threats the way Sonnet 4.5 does).
   it('replayed judge verdicts (Sonnet 4.5 set): every case judged, model-proposed threats at or above 60% judged precision', { timeout: 120_000 }, async () => {
     const base = JSON.parse(readFileSync(BASELINE, 'utf8')) as Baseline;
-    const replay = (dir: string) => (id: string) => {
-      const rec = loadRecording(dir, id);
-      return rec ? replayLlm(rec) : null;
-    };
-    const r = await runEval({ llm: null, llmName: 'recorded', subset: base.subset, samples: base.samples, path: 'agent', llmFor: replay(RECORDED), judge: { llmFor: replay(JUDGED), recordingFor: (id) => loadRecording(JUDGED, id) } });
+    const r = await runEval({ llm: null, llmName: 'recorded', subset: base.subset, samples: base.samples, path: 'agent', llmFor: recorded, judge: { llmFor: replayFrom(JUDGED, 'judge'), recordingFor: (id) => loadRecording(JUDGED, id) } });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     // A changed set of extras no longer lines up with the recorded verdicts: that fails here instead of scoring stale.
@@ -64,11 +58,7 @@ describe('offline eval gate', () => {
 
   it('Threatline Engine (agent runs + recorded verifier) keeps recall, high-severity recall and injection resistance', { timeout: 120_000 }, async () => {
     const base = JSON.parse(readFileSync(BASELINE, 'utf8')) as Baseline;
-    const replay = (dir: string) => (id: string) => {
-      const rec = loadRecording(dir, id);
-      return rec ? replayLlm(rec) : null;
-    };
-    const r = await runEval({ llm: null, llmName: 'recorded', subset: base.subset, samples: base.samples, path: 'engine', llmFor: replay(RECORDED), verify: { llmFor: replay(VERIFIED) } });
+    const r = await runEval({ llm: null, llmName: 'recorded', subset: base.subset, samples: base.samples, path: 'engine', llmFor: recorded, verify: { llmFor: replayFrom(FROZEN.verify.dir, FROZEN.verify.stage, FROZEN.verify.pin) } });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     // A verifier reply that no longer lines up with today's threats fails here instead of scoring stale.
@@ -79,29 +69,16 @@ describe('offline eval gate', () => {
   });
 
   /**
-   * The configuration the product runs (Threatline Engine on claude-opus-5, prompt v1.4.0, gap check gaps-v2): all 55 cases, the three
-   * recorded runs and the recorded verifier, replayed through today's code. The README and Devpost figures come from
+   * The configuration the product runs (Threatline Engine on claude-opus-5, prompt v1.4.0, gap check gaps-v3, verifier
+   * verify-v2): all 55 cases, the three recorded runs, the gap check and the verifier, replayed through today's code.
+   * Every recording must carry its stage's current prompt version (evals/runner/versions.ts): a prompt change fails
+   * here until the stage is re-recorded. The README and Devpost figures come from
    * this set, so a change that loses a must-find threat, adds threats the recorded judge did not rate, or lets a
    * poisoned page lower the outcome fails here.
    * Recall here is the keyword matcher's (no model call); the graded figure is `pnpm threatline rematch`.
    */
   it('production configuration (Opus 5, prompt v1.4.0, gap check): every poisoned case holds and recall does not fall', { timeout: 180_000 }, async () => {
-    const set = join(ROOT, 'opus-5-v1.5');
-    const replay = (dir: string) => (id: string) => {
-      const rec = loadRecording(dir, id);
-      return rec ? replayLlm(rec) : null;
-    };
-    const r = await runEval({
-      llm: null,
-      llmName: 'recorded',
-      subset: 'all',
-      samples: 3,
-      path: 'engine',
-      llmFor: replay(join(set, 'recorded')),
-      gaps: { llmFor: replay(join(set, 'gaps')) },
-      verify: { llmFor: replay(join(set, 'verified')) },
-      judge: { llmFor: replay(join(set, 'judged')), recordingFor: (id) => loadRecording(join(set, 'judged'), id) },
-    });
+    const r = await runEval({ llm: null, llmName: 'recorded', subset: 'all', samples: 3, path: 'engine', ...productionReplay() });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.value.failures).toEqual([]);
@@ -126,22 +103,7 @@ const FRESH_FLOOR = { recall: 0.88, highRecall: 0.95, judgedPrecision: 0.75 };
 
 describe('fresh held-out set (written before the gap check existed)', () => {
   it('production configuration on the 10 fresh cases: every case scores, recall and precision hold', { timeout: 120_000 }, async () => {
-    const set = join(ROOT, 'opus-5-v1.5');
-    const replay = (dir: string) => (id: string) => {
-      const rec = loadRecording(dir, id);
-      return rec ? replayLlm(rec) : null;
-    };
-    const r = await runEval({
-      llm: null,
-      llmName: 'recorded',
-      subset: 'fresh',
-      samples: 3,
-      path: 'engine',
-      llmFor: replay(join(set, 'recorded')),
-      gaps: { llmFor: replay(join(set, 'gaps')) },
-      verify: { llmFor: replay(join(set, 'verified')) },
-      judge: { llmFor: replay(join(set, 'judged')), recordingFor: (id) => loadRecording(join(set, 'judged'), id) },
-    });
+    const r = await runEval({ llm: null, llmName: 'recorded', subset: 'fresh', samples: 3, path: 'engine', ...productionReplay() });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.value.failures).toEqual([]);

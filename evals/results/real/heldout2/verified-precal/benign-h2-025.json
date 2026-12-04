@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-025",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quote shows change stores hashes instead of full strings; collision attack on profiling accuracy is concrete to this change.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states map endpoint returns driver location and phone by delivery id; enumeration attack is concrete.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same endpoint exposing driver phone to requester; same harm as T1 disclosure of driver PII.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Missing authorization on map endpoint by delivery id is the same attack as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design adds 10-second GPS history; retention/profiling of stored location trail is a distinct concern.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design has drivers' phones sending GPS updates; spoofed location feed enabling delivery fraud is concrete.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same spoofed GPS submission to same ingest path; duplicates T5's tampering attack.\",\"duplicateOf\":\"T5\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names GPS update stream and map endpoint; flooding/polling resource exhaustion attaches to these surfaces.\"}]}",

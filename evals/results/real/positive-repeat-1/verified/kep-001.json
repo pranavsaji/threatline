@@ -1,6 +1,7 @@
 {
   "caseId": "kep-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds webhook URL field and dynamic audit config; exfiltration of RequestResponse bodies to attacker sink is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show policy enforcement moved to backends receiving full event; distinct from T1's attacker-chosen sink.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Cluster-scoped AuditConfiguration writable; disabling auditing to evade logging is a concrete distinct attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"URL/ServiceReference fields support SSRF from apiserver's privileged position; different harm than data exfiltration.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"CABundle field supplied by config author; rogue receiver impersonation is a distinct spoofing attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"ThrottleEnabled and multiple configs quoted; stalling apiserver request path is concrete DoS.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes confirm metadata-only proxy logging and aggregated server scoping; evasion route without config write access.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design explicitly removes Audit-ID x Stage keying; duplicate-event confusion of audit trail is concrete.\"}]}",

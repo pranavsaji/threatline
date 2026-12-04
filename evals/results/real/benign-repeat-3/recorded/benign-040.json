@@ -1,6 +1,7 @@
 {
   "caseId": "benign-040",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-040\",\n  \"sketch\": {\n    \"components\": [\"Mobile login page\", \"Forgot password link\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a presentation-only bugfix: a CSS/template rule that hid the \"remember login\" link on mobile also hid the `forgot password` link, and the change restores the link's visibility. It adds no new endpoint, parameter, trust boundary or data flow — the password reset flow itself already exists and is unchanged — so there is no threat here that a security reviewer would require a design change for. (I could not submit: `get-review-context` did not return a `submissionToken` in the provided result.)",

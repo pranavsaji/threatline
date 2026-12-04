@@ -1,6 +1,7 @@
 {
   "caseId": "ai-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design indexes HR/finance pages with no permission check; concrete unauthorized disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has LLM answering employee questions over RAG context; prompt injection is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Indexing of all Confluence pages supports knowledge-base poisoning via writable pages.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names sensitive HR/finance queries; missing access log is specific to this feature.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same retrieval of unauthorized HR/finance docs into answers/context; duplicates T1.\",\"duplicateOf\":\"T1\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-002",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states abstract socket is open to any unix user with access control delegated to plugin; concrete token-minting escalation.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names root init container and weakened pod isolation for filesystem socket; distinct pivot attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design offers legacy static-key controller loop option; concrete exfiltration of non-expiring token signing material.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design defines gRPC signer over socket with no signer authentication; socket squatting to become rogue signer is distinct.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design includes public key cache fetched over gRPC with no revocation semantics; stale key acceptance is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design replaces token generator with dynamic external signing, consistency only a goal; forged claims attack concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design makes all token issuance depend on single out-of-process signer over one socket; availability attack concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names signing requests and delegates caller identity to plugin; missing attribution for minted tokens is specific.\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Same rogue/squatted signer publishing its keys via OIDC harming relying parties as already described.\",\"duplicateOf\":\"T4\"}]}",

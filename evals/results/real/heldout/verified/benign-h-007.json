@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-007",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about keyboard/viewport layout of a login field; design does not add or change authentication surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote only mentions requesting a Copilot review in passing; design adds no AI agent reading untrusted text.\"}]}",

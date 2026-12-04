@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quadratic lookup is the pre-existing weakness this change fixes; design neither adds it nor widens reach.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change introduces new map lookup path above 20 fields; divergence could resolve wrong column silently.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-036",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only changes UI wording from 'password recovery' to 'password reset'; no authentication surface added or altered.\",\"severity\":\"Low\"}]}",

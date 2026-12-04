@@ -1,6 +1,7 @@
 {
   "caseId": "kep-012",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has matchConditions optional patchable field; silent disabling of enforcement by config editor is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show null object/oldObject and all-must-be-TRUE semantics; error-handling bypass is a distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states false condition implicitly allows; user shaping object to evade webhook is concrete and distinct from T1/T2.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Expressions access full AdmissionRequest contents; leaking secret values via errors/logs is a distinct harm.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design notes webhooks in critical write path and wildcard rules; costly CEL evaluation DoS is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names logging identifier and implicit-allow skip; missing record of bypass is design-specific.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design quotes chain ordering and example expression; post-mutation injection bypass is a distinct attack path.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "api-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states org id comes from request body; cross-tenant export is concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names admin-only export with no role check; non-admin bulk PII pull is distinct from tenant switching.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Export of all users is an expensive named endpoint; resource exhaustion is specific here.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"CSV of user-supplied names served to admins; formula injection is a concrete distinct attack.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same bulk PII export by an admin-level caller as T2/T1; no distinct attack beyond account compromise.\",\"duplicateOf\":\"T2\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names bulk PII export with attacker-controlled org id; missing export record blocks attribution.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Caching of the PII CSV document the design serves is specific, not generic hygiene.\"}]}",

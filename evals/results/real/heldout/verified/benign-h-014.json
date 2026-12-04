@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-014",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm the parsing exception overwrites the original exception on the exchange, destroying root-cause evidence in logs and dead letters; no attacker needed, harm is diagnostic only.\",\"severity\":\"Low\"}]}",

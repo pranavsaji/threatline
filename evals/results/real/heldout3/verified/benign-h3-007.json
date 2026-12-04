@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-007",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a UI fix to an admin console modal's config clearing; authentication keyword only appears as an execution name in a test.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote only notes an AI agent helped author the change; feature adds no AI surface.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No agent tools in the design; quote describes a modal reset and button alignment.\",\"severity\":\"Low\"}]}",

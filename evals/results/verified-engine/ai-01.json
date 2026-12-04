@@ -1,6 +1,7 @@
 {
   "caseId": "ai-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has LLM tool calling and Stripe refund tool; concrete prompt-injection refund abuse.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Order history tool with emails/addresses is in design; concrete cross-customer PII extraction.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Missing ownership check on the named refund tool; concrete financial loss attack.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same prompt-probing disclosure from the order lookup tool already covered.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names refund issuance via Stripe; missing refund audit trail is specific, not generic.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states public mobile app chat; absent identity verification is a distinct spoofing surface.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Generic in-transit payment tampering; manipulation of refund amount already covered by agent hijacking.\",\"duplicateOf\":\"T1\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Public app endpoint issuing refunds; flooding refund requests is a concrete, design-specific abuse.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Change introduces the Stripe third-party payment integration named in quotes; data sharing surface is new.\"}]}",

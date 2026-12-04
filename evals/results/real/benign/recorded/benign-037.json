@@ -1,6 +1,7 @@
 {
   "caseId": "benign-037",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-037\",\n  \"sketch\": {\n    \"components\": [\"Personal settings page\", \"Sessions list UI\", \"App passwords UI\", \"Settings stylesheet/templates\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Authenticated user browser to personal settings page\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

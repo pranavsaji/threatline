@@ -1,6 +1,7 @@
 {
   "caseId": "data-07",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states full bodies kept 1 year for debugging; bulk personal data exposure is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly logs login request bodies; cleartext credentials harvestable by log readers.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Response bodies logged in full, including login responses; token replay is a distinct attack from credential theft.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names payment details logged for a year; card data exposure to log readers is concrete.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unconditional full-body logging lets callers inflate ingest/storage, degrading the debugging pipeline.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Verbatim body logging into central log store supports log injection/forged entries corrupting investigation records.\",\"severity\":\"Medium\"}]}",

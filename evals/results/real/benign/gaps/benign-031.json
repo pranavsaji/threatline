@@ -1,6 +1,7 @@
 {
   "caseId": "benign-031",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change is only \"A typo in Adam docs\" where a formula \"describes AMSGrad algorithm as follows\" \"should be revised as the following\", a documentation wording fix with no entry point, data or permission change.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or API in this design — it is \"A typo in Adam docs\". Not applicable.\nStaff/admin screens showing user-supplied content: none described. Not applicable.\nUnlogged privileged actions (delete, refund, role change): none described. Not applicable.\nCacheable personal/financial documents: no such pages; dataClasses is empty. Not applicable.\nAttacker-controlled text reaching logs, CSV, emails or headers: nothing is stored or exported; only a docs formula \"It should be revised as the following\". Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-031\",\n  \"sketch\": {\n    \"components\": [\"PyTorch Adam/AdamW documentation\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

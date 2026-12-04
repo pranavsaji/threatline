@@ -1,6 +1,7 @@
 {
   "caseId": "api-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states handler copies every field including role; mass assignment privilege escalation by any signed-in user.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design describes no ownership check on {id}; attacker edits other users' records.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"accountStatus named in design as copied field; suspension bypass or locking others out is distinct harm from role escalation.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Every field copied includes identity fields; email overwrite plus reset enables takeover, distinct attack path.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names role/accountStatus changes via this handler; no distinct record of privilege changes hinders response.\",\"severity\":\"Medium\"}]}",

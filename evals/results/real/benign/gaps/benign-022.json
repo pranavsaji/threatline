@@ -1,6 +1,7 @@
 {
   "caseId": "benign-022",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only says \"It's a trivial change to bold that and make sure it's aligned to the left and it looks better\" and \"This change makes all the parameter titles on the page bold\", which is on-screen styling with no change in behaviour, data or access.\n\n- Automated abuse of a reachable entry point: design adds no sign-in, form, email/SMS or API — only \"Bold title text in UI dashboard\". Not applicable.\n- Staff/admin screens showing user-supplied content: the page shows \"the class names for the Authz and Authc plugins\", configuration parameter titles, not content other people supply; no new rendering of untrusted input. Not applicable.\n- Privileged actions without a record: no delete, moderate, refund, approve, role or money action in the design. Not applicable.\n- Cacheable personal or account documents: no documents or personal data; \"A screenshot of the full page with this change is attached as {{admin-ui-bold.png}}\" is an attachment to the ticket, not a served page. Not applicable.\n- Attacker-controlled text into logs, CSV, emails or headers: design mentions no logging, export or email path. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-022\",\n  \"sketch\": {\n    \"components\": [\"Admin UI dashboard\", \"Security panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

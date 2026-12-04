@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-018",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design changes planner to prefer table scan for unbounded scans; resource exhaustion on shared engine is plausible, though reach limited to query submitters.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm zero-cost index scan and size-zero heuristic; pathological plan selection causes timeouts for some users.\",\"severity\":\"Medium\"}]}",

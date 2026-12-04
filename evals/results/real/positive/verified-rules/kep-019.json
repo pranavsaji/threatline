@@ -1,6 +1,7 @@
 {
   "caseId": "kep-019",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design standardizes endpoint properties read from ClusterProfile; attacker-controlled endpoint receiving credentials is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states secure obtention/storage goal with exec protocol; credential leakage via exec boundary is supported.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show identity asserted from local env/config/IP; co-located workload impersonation is a concrete attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Library grants credentials valid on target cluster with no scoping; fleet-wide over-privilege is supported.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design exec's local plugin with delivery out of scope; planted binary executes as controller.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Non-goal explicitly declines mandating OIDC/federated identity, enabling long-lived replayable tokens.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Credential issuance action named in design with no audit record of requester/profile; specific repudiation gap.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design execs an external process per credential acquisition; resource exhaustion stalling reconciliation follows from stated behaviour.\"}]}",

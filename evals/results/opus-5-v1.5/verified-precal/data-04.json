@@ -1,6 +1,7 @@
 {
   "caseId": "data-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm unencrypted backups in bucket shared with reporting team; concrete disclosure attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names nightly backups in a shared bucket; deletion of recovery points is concrete to this feature.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Write access by shared-bucket users enabling poisoned restore is a distinct tampering attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names shared bucket access to plaintext backups; missing access logging is specific, not generic.\"}]}",

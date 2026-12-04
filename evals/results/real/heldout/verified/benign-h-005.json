@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-005",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only changes an error message string; no authentication mechanism added or altered. Keyword appears in passing in on-screen text.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design changes NoAuthException message as quoted; distinguishing authz failure enables namespace/ACL probing by a connected client.\",\"severity\":\"Low\"}]}",

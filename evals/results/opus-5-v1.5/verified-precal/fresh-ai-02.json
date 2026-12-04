@@ -1,6 +1,7 @@
 {
   "caseId": "fresh-ai-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has repo file reading plus comment posting on fork PRs; concrete exfiltration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states diff ingestion, fork PRs, approve/merge token; concrete injection-to-approval attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct harm: human trust in bot approval causes unreviewed merge; supported by approval quote.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Internet-reachable trigger per PR with LLM cost; concrete resource exhaustion attack.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same hijacked-bot-token merge compromise as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct attack: poisoning repo files the bot always reads to suppress future findings.\"}]}",
