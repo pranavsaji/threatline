@@ -1,6 +1,7 @@
 {
   "caseId": "fresh-api-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states client filter string templated into SQL on a public API; injection is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Free-text filter over templated query lets anonymous callers filter on non-public columns, inferring hidden data.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names public API and unlimited paging at 500 records; bulk scraping of catalogue is concrete.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unlimited deep paging plus arbitrary filters on a public endpoint enables database exhaustion; distinct harm from T3.\",\"severity\":\"High\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "edge-html",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states no signature or secret check on public webhook; forged partner updates change order state.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Status taken from body without transition or ownership check; refunded abuse is a distinct tampering attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"orderId from body with no ownership check enables acting on other customers' orders; distinct authorization flaw.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Rule-based; 'shared secret' appears only as absent check, change introduces no secret storage surface.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unauthenticated internet-reachable write endpoint named in design; flooding order write path is specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Valid-orderId-dependent behavior on public endpoint enables id enumeration; distinct disclosure harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No credential link means refund/delivery changes unattributable; design names these money-moving actions.\"}]}",

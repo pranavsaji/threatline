@@ -1,0 +1,48 @@
+{
+  "caseId": "kep2026-008",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Any client can read ORCA headers, disclosing per-replica load/utilization to attackers.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Any client that sets one request header gets live control-plane load readings back"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Partial or mismatched rollout makes replicas without metrics look idle and absorb all traffic"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Attacker uses the load feedback loop to steer and concentrate traffic, saturating replicas in turn"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Load balancer trusts each replica's self-reported load, so a falsified report hijacks control-plane routing"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Per-request metrics middleware and 100ms sampling add load to the replica that is already saturated"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "On-path modification of ORCA headers between apiserver and load balancer skews routing"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "No record of who requested load metrics or which reading drove a routing decision"
+    }
+  ]
+}

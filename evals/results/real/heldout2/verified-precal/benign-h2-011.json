@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-011",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only adds documentation about TOTP with docker; it creates no authentication surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes describe a documentation section on configuring the extension; no secret handling added or changed.\"}]}",

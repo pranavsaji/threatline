@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-004",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check:\n- Automated abuse of reachable endpoints: no sign-in, form, email/SMS or API in the design — only \"Typo in token alias persistence log message\". Not applicable.\n- Staff/admin screens showing user-supplied content: none; the design mentions only \"TokenStateServiceMessages#loadedTokenAliasesFromPersistenceStore(int, long)\". Not applicable.\n- Unlogged privileged actions (delete, refund, role change, money): none described. Not applicable.\n- Cacheable personal/financial documents or pages: none; no pages or responses described. Not applicable.\n- Attacker-controlled text reaching logs/CSV/headers: the log message contains only counts — \"Loaded 0 token aliases from persistence store in 1 milliseonds\" — i.e. an int and a long, no attacker-controlled text and no token values. Not applicable.\n- Single-reviewer threats to re-check: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-004\",\n  \"sketch\": {\n    \"components\": [\"TokenStateServiceMessages\"],\n    \"dataStores\": [\"persistence store\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

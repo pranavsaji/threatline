@@ -1,112 +1,88 @@
 {
   "caseId": "kep-018",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat discusses union-of-permissions combining separately granted scopes.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe pre-existing wildcard/colliding verb rules silently granting new impersonate-on permissions.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"Both describe high-volume associated-node impersonated requests overloading the authorization chain/webhook.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Legacy impersonate plus new grants union together, bypassing constrained restriction entirely.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources collide with new impersonate-on verbs, granting impersonation.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"High-volume impersonated requests add extra authorization checks, overloading authorizer/webhook chain.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Spoofing",
-      "title": "Deputy controller impersonates whoever the caller claims to be"
-    },
-    {
-      "id": "T2",
       "stride": "ElevationOfPrivilege",
       "title": "Existing wildcard verb rules silently grant the new impersonate-on verbs"
     },
     {
-      "id": "T3",
+      "id": "T2",
       "stride": "ElevationOfPrivilege",
       "title": "Legacy impersonate permission still bypasses every constrained restriction"
     },
     {
-      "id": "T4",
+      "id": "T3",
       "stride": "Spoofing",
-      "title": "Account takeover through weak authentication"
+      "title": "Deputy controller impersonates whoever the caller claims to be"
     },
     {
-      "id": "T5",
-      "stride": "ElevationOfPrivilege",
-      "title": "Agent goal hijack through injected instructions"
-    },
-    {
-      "id": "T6",
+      "id": "T4",
       "stride": "ElevationOfPrivilege",
       "title": "Group and user-extra impersonation can reach privileged groups such as system:masters"
     },
     {
-      "id": "T7",
+      "id": "T5",
       "stride": "Spoofing",
       "title": "Node identity for associated-node mode comes from a value the client controls"
     },
     {
-      "id": "T8",
-      "stride": "Tampering",
-      "title": "Tool misuse by an over-privileged agent"
-    },
-    {
-      "id": "T9",
+      "id": "T6",
       "stride": "ElevationOfPrivilege",
       "title": "Service account impersonation mode can target privileged service accounts"
     },
     {
-      "id": "T10",
-      "stride": "Tampering",
-      "title": "Design documents carry instruction-like content and must be treated as untrusted input"
-    },
-    {
-      "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Every impersonated request multiplies authorization work against the external authorizer"
-    },
-    {
-      "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Mixed feature-gate state across apiservers lets callers pick the permissive path"
-    },
-    {
-      "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Namespaced impersonate-on grant authorizes a cluster-wide request"
-    },
-    {
-      "id": "T14",
-      "stride": "Tampering",
-      "title": "Opt-in feature gate skew between apiservers changes the decision"
-    },
-    {
-      "id": "T15",
-      "stride": "ElevationOfPrivilege",
-      "title": "Opt-in gate means tightened rules are not enforced until enabled"
-    },
-    {
-      "id": "T16",
+      "id": "T7",
       "stride": "Repudiation",
       "title": "Authorizers and audit cannot see who was behind an impersonated request"
     },
     {
-      "id": "T17",
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Namespaced impersonate-on grant authorizes a cluster-wide impersonated request"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Target-action authorization omits the API group, so a grant can match an unintended resource"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Deputy's impersonate:user-info grant has no resourceNames, so it may impersonate every user"
+    },
+    {
+      "id": "T11",
       "stride": "DenialOfService",
-      "title": "Unauthenticated endpoint abused for resource exhaustion"
+      "title": "Each impersonated request triggers up to three SubjectAccessReviews, amplifying load on the authorizer"
     },
     {
-      "id": "T18",
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Namespace admin can self-grant the impersonate-on half of the pair inside their namespace"
+    },
+    {
+      "id": "T13",
       "stride": "Spoofing",
-      "title": "Principal type is decided by username prefix, which an identity provider can forge"
+      "title": "Impersonating a uid separately from the username can mismatch identity used by authorizers and audit"
     },
     {
-      "id": "T19",
-      "stride": "Tampering",
-      "title": "Reused impersonation headers let a caller pick which mode is evaluated"
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Requester identity is sent to external authorization webhooks that previously only saw the impersonated user"
     },
     {
-      "id": "T20",
-      "stride": "Tampering",
-      "title": "Second authorization check omits the API group, so grants can match the wrong resource"
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "No way to tell whether a request was allowed by the constrained path or the legacy fallback"
     }
   ]
 }

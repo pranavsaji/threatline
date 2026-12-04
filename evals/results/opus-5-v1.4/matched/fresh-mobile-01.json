@@ -1,5 +1,6 @@
 {
   "caseId": "fresh-mobile-01",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-007",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3007\",\n  \"sketch\": {\n    \"components\": [\"Keycloak admin console\", \"ExecutionConfigModal.tsx\", \"Authentication flows page\", \"Playwright test suite (flows.spec.ts)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Admin console browser to Keycloak admin REST API\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"threats\": []\n  },\n  \"threats\": []\n}\n```\n\nNote: this change is a client-side bug fix in the Keycloak admin console — it calls `reset()` from react-hook-form after an execution config is already deleted on the server, and moves the \"Clear\" button to the right edge of the modal footer with a `Flex`. It adds no new endpoint, no new trust boundary, no new data handling, and no authorization decision; the only server-side effect (deleting the config) already existed before the change. The \"AI assistance\" line refers to how the patch was authored, not to any LLM or agent in the shipped product, so the agentic/LLM checks do not apply. I found no threat a security reviewer would require a change for, so the threat list is empty.\n\nI could not call `submit-threat-model` here (no submissionToken was returned with the context), so the JSON object is output above instead.",

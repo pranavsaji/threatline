@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Plaintext token in app storage reaches device/iCloud backups; remote attacker without device gains account access — distinct vector from local theft.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states refresh token stored in plain app storage; local attacker/malware extracts and impersonates victim's bank account.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct weakness: token lifetime/rotation/device binding absent, so stolen token grants persistent access surviving password change.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker (malware/root) reading plaintext token from app storage for account access as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Plain storage with no integrity check is in design; local modification of stored token is a distinct tampering attack.\"}]}",

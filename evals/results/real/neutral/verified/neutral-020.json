@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-020",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes document >100x allocation factor and 2x-3x throughput drop needed to recover; write-capable principal can sustain degradation.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design serves already-decoded cached object and notes nontrivial interactions with stripping/decoration; plausible leak of unstripped fields.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Routing all GETs including consistent ones through watch cache could serve stale RBAC/policy, preserving revoked permissions.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show conflict retry uses watch-cache object instead of etcd read; stale base could drop concurrent writes.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct from T1: blocking WaitUntilFreshAndGet with no direct-etcd fallback stalls all consistent reads during induced cache lag.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Depends on build-level assumptions about mutation of shared objects; otherwise same cached-object serving surface as T2.\",\"duplicateOf\":\"T2\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

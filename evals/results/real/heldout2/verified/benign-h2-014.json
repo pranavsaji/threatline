@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-014",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; design only makes LDAP admin settings searchable, adds no authentication surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states unlicensed exclusion verified only manually; regression would expose Enterprise LDAP setting names to console viewers.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Derived searchableStrings auto-index future labels/help text, including potentially sensitive values, with no filtering gate.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attack: unlicensed server enumerating LDAP settings via search index.\",\"severity\":\"Low\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design embeds publicly reachable S3 screenshots/videos of live AD/LDAP console; anyone could read configuration shown.\",\"severity\":\"Medium\"}]}",

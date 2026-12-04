@@ -1,6 +1,7 @@
 {
   "caseId": "benign-027",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Authentication keyword appears only in a test's log-string assertion; design adds no sign-in surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keytab mentioned only as a log string matched by a test; no secret storage or handling changed.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Speculative concern about CI logs and test assertion output, i.e. how the change is made, not feature behaviour.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns a test possibly checking too little; explicitly out of scope as process/testing hygiene.\"}]}",

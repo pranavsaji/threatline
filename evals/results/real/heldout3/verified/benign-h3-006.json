@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Harm is narrower than labelled: emptiness evidence plus requirement of pre-2016 legacy rows and an operator-run upgrade; still concrete irreversible loss of access-restriction data.\",\"severity\":\"Medium\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-010",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Automated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"The Angular scatter chart uses the selected numeric Size field to scale point radii\" — not present.\nStaff/admin screens showing user-supplied content: no admin or moderation screen described; only \"Keep X/Y positions, group colors, tooltips, and legends unchanged\" — not present.\nPrivileged actions without a record (delete, refund, role change, money): none described; change is \"Scale marker areas instead, consistent with the Classic UI.\" — not present.\nCacheable personal/financial documents or pages: no documents, no personal data; signals say \"dataClasses\":[] — not present.\nAttacker-controlled text reaching logs, CSV exports, emails, headers or another interpreter: no export, log or email path described; \"Clearing Size should still restore uniform default markers.\" — not present.\nOverall: internal, non-auth, no data classes, purely a visual scaling formula change — no new threats.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-010\",\n  \"sketch\": {\n    \"components\": [\"Angular scatter chart (New UI)\", \"Size field scaling logic\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

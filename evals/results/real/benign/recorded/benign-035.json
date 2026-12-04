@@ -1,6 +1,7 @@
 {
   "caseId": "benign-035",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-035\",\n  \"sketch\": {\n    \"components\": [\"Stats block tabs (mobile UI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

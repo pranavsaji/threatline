@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design-specific: authorization edges persist for warm pods' lifetime, broadening later node compromise beyond current task secrets.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker is the pod spec author already controlling the behaviour; configuration choice, not an attack, and overlaps admission-bypass threat.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design pulls OCI image volumes at runtime with type-only validation; registry/tag swap changes mounted content, distinct fix (digest pinning).\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"/allocated is a design-named read surface exposing tenant secret, token and configMap names for targeted follow-up.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires compromised kubelet or node-local status write, a position already granting control over those mounts.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Concrete amplification: every sub-second task swap forces validation, authorizer graph update and status write on the control plane.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Generic stolen-credential scenario; same attacker gaining orchestrator /dynamic rights already listed as orchestrator hijack.\",\"duplicateOf\":\"T7\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Missing attribution of which tenant request caused a secret mount; distinct from recording what a pod held.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "caseId": "kep2026-003",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Namespaced PodCheckpoint lets users trigger capture of another pod's full process memory.\"},{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Secrets/tokens in memory persist through restore into clones, defeating rotation/revocation.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Unrestricted checkpointing with no quotas/retention exhausts node disk.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Checkpoint another tenant's Pod by creating a PodCheckpoint whose sourcePodName matches it"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Checkpoint archives store full process memory in cleartext on the node with no retention limit"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Clones restored from one checkpoint reuse session keys and RNG state"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Pod spec restoreFrom can point at another workload's checkpoint and resurrect its memory"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Restore rebuilds sandbox config from the checkpoint, bypassing admission and security context checks"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Checkpointing freezes a live Pod and suspends its health checks"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "No quotas, retention or garbage collection lets checkpoints fill node disk and etcd"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Cluster-wide kubelet watch on PodCheckpoint amplifies tenant writes to every node"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No requester identity recorded for a checkpoint, so memory dumps of other teams' Pods are untraceable"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Unsatisfiable restoreFrom Pods stay Pending and are retried forever, burning kubelet and scheduler work"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Tenant writes PodCheckpoint status to point restore at an attacker-chosen node path"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Restored clone keeps the source Pod's in-memory service account token past rotation or deletion"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Malformed checkpoint data is parsed by CRIU or the runtime on the node with high privilege"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Captured source Pod spec exposes env values and secret references to anyone who can read PodCheckpoints"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Checkpointing multi-hundred-gigabyte AI Pods saturates node I/O and degrades co-located tenants"
+    },
+    {
+      "id": "T16",
+      "stride": "Repudiation",
+      "title": "Deleting the PodCheckpoint object removes the only record that a memory dump was taken"
+    }
+  ]
+}

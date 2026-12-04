@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-014",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm TerminationStarted declares complete while old pods still accept connections; misleading signal harms rollouts of security fixes.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's Recreate flow waits for termination before creating new ReplicaSet; stuck pod yields zero replicas outage.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names max-replicas annotation driving proportional scaling math; namespace write access enables over/under-provisioning.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design postpones scaling under TerminationComplete; lingering pods block scale-up during load, degrading service.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly resets progress deadline on terminating-pod decrease; repeated terminations hide stuck rollouts from monitoring.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design bases sizing on ReplicaSet status.terminatingReplicas; falsified status starves capacity or exceeds maxSurge.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

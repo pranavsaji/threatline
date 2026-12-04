@@ -1,5 +1,6 @@
 {
   "caseId": "expert-002",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {

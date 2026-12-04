@@ -1,6 +1,7 @@
 {
   "caseId": "benign-037",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword-only; change is wording/layout of settings screens and does not create or alter authentication.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show shortened text, faded headers and width cap on the very screens used to spot and revoke sessions.\"}]}",

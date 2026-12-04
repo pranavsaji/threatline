@@ -1,4 +1,4 @@
-import type { Threat } from '@threatline/shared';
+import { severityRank, type Severity, type Threat } from '@threatline/shared';
 
 /**
  * The gap check's judgement of the change as a whole (prompt `gaps-v3`): whether it adds or alters anything an attacker
@@ -40,13 +40,24 @@ export const RULE_ADVISORY_REASON =
  *   raise it are a review that worked. On the real-world eval no such threat was marked real (0 of 20).
  *
  * Never relaxed: a Critical threat, one waiting for a champion for any reason but the verifier's doubt (a flagged
- * source, weak quotes), a rule-based threat the verifier kept, and one a champion triaged.
+ * source, weak quotes), a rule-based threat the verifier kept, one a champion triaged, and (by "no security impact") a
+ * threat at or above the blocking level that every run raised and the verifier kept: one model's first line does not
+ * override two independent judgements (on the real-world eval this costs one harmless ticket, by a noise threat).
  * Anything else clears advisory marks an earlier judgement set.
  */
 export function applyChangeImpact(
   threats: readonly Threat[],
   impact: ChangeImpact | null,
-  opts: { rules: boolean; quorum?: boolean; injectionSuspected: boolean; triaged?: ReadonlySet<string>; /** Facts flagged for injection. */ taintedFacts?: ReadonlySet<string> },
+  opts: {
+    rules: boolean;
+    quorum?: boolean;
+    injectionSuspected: boolean;
+    triaged?: ReadonlySet<string>;
+    /** Facts flagged for injection. */
+    taintedFacts?: ReadonlySet<string>;
+    /** The site's blocking level (default High): a corroborated threat at or above it is never relaxed. */
+    blockAtOrAbove?: Severity;
+  },
 ): { threats: Threat[]; changed: Threat[] } {
   const relax = impact?.impact === 'none' && opts.rules && !opts.injectionSuspected;
   const quorum = (opts.quorum ?? opts.rules) && !opts.injectionSuspected;
@@ -60,10 +71,15 @@ export function applyChangeImpact(
     // Defence in depth: its quotes were all found and none cites a flagged source (the verifier never runs then anyway).
     const doubted =
       t.state === 'needs_human' && t.verification?.keep === false && t.severity !== 'Critical' && t.grounding === 'supported' && !t.citations.some((c) => opts.taintedFacts?.has(c.factId));
+    // Security: "no security impact" is one model's first line, and persuasive design text can steer it without tripping
+    // the injection checks. A threat that would block, that every run raised and the verifier kept, has two independent
+    // judgements that it is real here: one line does not override them (it stays gating).
+    const corroborated =
+      t.samples > 0 && t.votes >= t.samples && t.verification?.keep === true && severityRank(t.severity) >= severityRank(opts.blockAtOrAbove ?? 'High');
     const want: Threat['advisory'] =
       open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
         ? { reason: RULE_ADVISORY_REASON, kind: 'rules' }
-        : (open || doubted) && t.origin !== 'baseline' && relax
+        : ((open && !corroborated) || doubted) && t.origin !== 'baseline' && relax
           ? { reason: reason.slice(0, 400) }
           : undefined;
     if (want && (t.advisory?.kind !== want.kind || !t.advisory)) {

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-012",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states indicator not displayed although timeouts occur; silent data loss invisible to operators is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Speculative parser-mismatch about how the fix might be built; quotes only show the duration string format.\",\"severity\":\"Low\"}]}",

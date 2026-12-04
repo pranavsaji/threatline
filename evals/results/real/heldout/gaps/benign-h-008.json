@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-008",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only states \"This patch changes the two signature lines to the real parameter names from `django/contrib/auth/hashers.py`\", a documentation-text correction in `docs/topics/auth/passwords.txt` with no code, entry point or data change.\n\nAutomated abuse of a reachable endpoint: design has no sign-in, form, email/SMS or API surface — it only edits \"`docs/topics/auth/passwords.txt`\" — not present.\nStaff/admin screens showing user-supplied content: none described — not present.\nDelete/moderate/refund/approve/role-change without a record: no such action; only \"changes the two signature lines\" — not present.\nPersonal/financial documents cacheable by browsers/proxies/CDNs: none; public docs text only — not present.\nAttacker-controlled text reaching logs, CSV, emails, headers: none; the only text is documented parameter names \"`setter`\" and \"`encoded`\" — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-008\",\n  \"sketch\": {\n    \"components\": [\"Django auth hashers documentation\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

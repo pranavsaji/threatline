@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-006",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show dual feature gate on the Capacity field; gate skew/field drop yielding full-device grants is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms cluster-scoped DeviceClass holds capacity applied to all synthesized requests without pod spec change.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly declines admission validation of capacity names; one bad edit renders all pods using that name unschedulable.\",\"severity\":\"Medium\",\"severityReason\":\"Needs DeviceClass write access, an admin-only position; reach limited to that resource name.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show drop-in migration onto shared allowMultipleAllocations devices with no pod-level opt-in to sharing.\",\"severity\":\"Medium\",\"severityReason\":\"Requires admin configuration and co-tenancy; cross-tenant leakage is speculative on device behavior.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design mentions no exclusivity for extendedResourceName; competing DeviceClass hijacking resolution is a distinct attack.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm Count is pod-controlled multiplier with fixed capacity, enabling capacity exhaustion by ordinary pod authors.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes show only a CEL >0 check on driver-advertised capacity, enabling oversubscription of co-tenants.\",\"severity\":\"Medium\",\"severityReason\":\"Requires compromising a node-level DRA driver, a privileged position few hold.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names admin-only DeviceClass mapping with no record of granted slice on workloads; attribution gap is specific.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

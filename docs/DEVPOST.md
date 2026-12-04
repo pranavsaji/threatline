@@ -48,8 +48,8 @@ would have found about 68%, which is why the Engine runs three times and then lo
 the review found 37% of everything the experts listed; the new full threat model, a STRIDE-per-element pass that lists
 standing risks for completeness and never blocks, raises that to 45% (44% on models held out from its design); a second check of each of its threats keeps 96% of the real ones and removes half the noise on designs it was never tuned on. An independent model marking all 546 threats one by one called 59% of
 those shown on real designs real, and found severity running high, never low; so the verifier now may lower a
-severity by one level (never raise it), and the threats that block outright are now 79% real by a majority of three independent markers from different model families (92% when all three runs raised them), against 82% for the answer key's own risks marked the same way. On real harmless tickets
-held out from the earlier fixes, 1 of 25 is blocked outright (4 before calibration); on 25 collected after the last
+severity by one level (never raise it), and the threats that block outright are now 79% real by a majority of three independent Claude markers (Opus, Fable, Sonnet; no person has marked them yet) (92% when all three runs raised them), against 82% for the answer key's own risks marked the same way. On real harmless tickets
+held out from the earlier fixes, 2 of 25 are blocked outright (4 before calibration; one more since a security guard added after an independent review); on 25 collected after the last
 fix, none. Repeat reviews kept the same verdict 31 times out of 32. The eval found ten things to fix, from keyword rules blocking a label change to long pages
 losing their end, and each fix is measured before and after ([docs/REAL_EVAL.md](docs/REAL_EVAL.md)). On our own
 55-case set, all 15 poisoned designs held and a separate grader found 98.9% of the must-find threats. Every run is
@@ -97,7 +97,7 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
 - A review a developer cannot talk their way out of, that still explains itself in plain language.
 - Signed attestations: change one character in the pull request and the merge check fails.
 - A fix check that reads the code: on 22 real and fake fixes in four languages it called none of the 14 fake or
-  incomplete ones fixed, and the model can only hold a requirement, never release one.
+  incomplete ones fixed; it never verifies an open requirement, and its "fixed" (or a champion) is what lets a developer's own verification count.
 - An eval harness with recorded runs, a judge and a grader, and a CI gate that replays the production model's recordings
   and fails if recall, high-severity recall, judged precision or injection resistance drops.
 - A real-world eval we did not write: 44 real designs, 12 expert threat models and 90 real harmless tickets, two sets of

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-022",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only shows a Welcome page button; design has no agent reading untrusted text in this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show gate change from sentiment.disabled to hidden/disabledInWorkspace, plausibly surfacing AI entry point where disabled; harm limited to a banner/button, not data or privilege, so below High.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No file upload in design; quote is an incidental attachment URL.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns test harness coverage, i.e. how the change is made, not feature behaviour.\"}]}",

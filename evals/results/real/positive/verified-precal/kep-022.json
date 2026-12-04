@@ -1,6 +1,7 @@
 {
   "caseId": "kep-022",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Rule-based; quote is about env vars in Kubernetes, no personal/customer data handling in design.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has kubelet resolving a path in pod-writable emptyDir; symlink/traversal attack is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states kubelet parses pod-written file; unbounded size/parse DoS on node is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design's stated use case puts licence keys/tokens into env block with no refresh; disclosure concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Shared emptyDir writable by sidecars/ephemeral containers; tampering with injected env of consumer is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly refuses refresh/restart on file change; stale revoked credential harm is specific.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Value produced post-admission on node; bypass of admission env policy is a distinct attack.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same read of the licence key from the shared emptyDir env file; covered by T4.\",\"duplicateOf\":\"T4\"}]}",

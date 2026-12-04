@@ -1,6 +1,7 @@
 {
   "caseId": "web-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@f655835",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Rich-text comments stored and rendered for all visitors; concrete stored XSS attack supported by quotes.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Link posting on public pages with manual moderation supported; concrete spam/phishing abuse distinct from T1.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Delete endpoint restricted to moderators per design; missing server-side authz is a concrete privilege escalation.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Image embedding in comments rendered for every visitor supports attacker-controlled URL tracking disclosure.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Post and delete endpoints with session identity exist; CSRF attack is concrete and distinct.\"}]}",

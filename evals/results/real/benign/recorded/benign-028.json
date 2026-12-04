@@ -1,6 +1,7 @@
 {
   "caseId": "benign-028",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-028\",\n  \"sketch\": {\n    \"components\": [\"Model Editor UI\", \"Capabilities checkbox list\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats to report. This work item is a purely visual change: moving each capability checkbox so it sits directly before its label (\"Each checkbox should be placed directly in front of its corresponding label\"). The design states \"The checkboxes themselves work as intended\", so no behaviour, permission model, data flow or trust boundary changes. The admin-only Model Editor surface and the capability values it writes already exist and are unchanged by this item, so there is nothing here a security reviewer would require a change for.\n\nI could not call `submit-threat-model`: the `get-review-context` result above contains no `submissionToken`, and I will not guess one. Re-run `get-review-context` for EVAL-028 and give me the token, and I will submit this model as-is.",

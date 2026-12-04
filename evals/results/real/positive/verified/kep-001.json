@@ -1,6 +1,7 @@
 {
   "caseId": "kep-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cluster-scoped audit config with arbitrary webhook URL and no output authorization; full event exfiltration.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design exposes ThrottleEnabled/QPS and backoff on attacker-defined webhook backend; apiserver pipeline stall.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design's dynamic policy object can be set to blind audit trail; distinct repudiation harm from T1 exfiltration.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design leaves apiserver-to-sink authentication unresolved; forged or swallowed audit events mislead detection.\",\"severity\":\"Medium\",\"severityReason\":\"Requires network position or reachability to sink; forged records only, no data compromise.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design moves policy enforcement into backends receiving full events; Metadata sink could receive RequestResponse bodies.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states duplicate events and no Audit-ID x Stage keying, hindering reconstruction of control-plane actions.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Same webhook URL field but different attack: SSRF into control-plane network, not audit exfiltration.\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Network-path interception of the same webhook audit stream; overlaps T4's MITM/unauthenticated transport threat.\",\"duplicateOf\":\"T4\"}]}",

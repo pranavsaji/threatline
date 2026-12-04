@@ -1,6 +1,7 @@
 {
   "caseId": "kep-002",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly states abstract sockets allow any unix user to connect; concrete privilege escalation attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; quote only mentions in-cluster key lifetime, no new secret-handling surface attacked concretely.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states filesystem socket weakens pod isolation and root init container; concrete pivot attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design offers legacy static-key option; concrete key exfiltration and non-expiring token minting.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design lacks signer authentication; socket squatting to serve rogue signer and publish attacker keys.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design introduces public key cache without revocation semantics; stale key acceptance attack is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design delegates token generation with consistency only as goal; forged claims from compromised signer.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design makes all token issuance depend on single out-of-process signer socket; DoS concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design pushes access control into plugin with socket reachable by other callers; no attribution of signing.\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Same rogue/squatted signer publishing its keys via OIDC endpoint as T5.\",\"duplicateOf\":\"T5\"}]}",

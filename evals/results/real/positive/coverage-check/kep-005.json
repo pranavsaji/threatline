@@ -1,6 +1,7 @@
 {
   "caseId": "kep-005",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design redirects default kubernetes service endpoints to agent; endpoint write access yields token harvesting and forged responses\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's token-auth option leaves server identity unverified; rogue server MITMs node-to-KAS tunnel\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design places secret on node filesystem with no rotation/revocation; stale credential grants master-network access\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires node image/provisioning write access, a position already granting equivalent control; boilerplate build-pipeline tampering\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Misconfiguration/operator choice with no real attacker; attacker variant needs node config write access\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Per-connection DIAL causes fresh KAS TCP connection; pods can exhaust KAS connection budget. Distinct from server-side exhaustion\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design notes node-side config outside API objects; no audit record of proxy redirect decisions\",\"severity\":\"Low\"}]}",

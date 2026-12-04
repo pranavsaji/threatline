@@ -1,6 +1,7 @@
 {
   "caseId": "benign-030",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only \"Rename `percentiles` to `quantile_levels`\" in `partial_dependence`, a parameter name change with no change in behaviour.\n\nAutomated abuse of a reachable endpoint: design names no sign-in, form or API — \"Rename percentiles to quantile_levels in partial_dependence\" — not present.\nStaff/admin screens showing user-supplied content: none in design; `PartialDependenceDisplay` is a plotting API, no privileged viewer described — not present.\nDelete/moderate/refund/approve/role-change without a record: no such action described — not present.\nPersonal/financial documents cacheable by browsers or CDNs: no documents or pages; \"Deterministic signals: {\"dataClasses\":[]...}\" — not present.\nAttacker-controlled text into logs, CSV, emails, headers: no logging, export or messaging described — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-030\",\n  \"sketch\": {\n    \"components\": [\"partial_dependence\", \"PartialDependenceDisplay\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

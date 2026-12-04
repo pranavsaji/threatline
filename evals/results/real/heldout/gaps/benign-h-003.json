@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-003",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design states \"Replace both with unmistakable placeholders so the sample reads as something the user must fill in\" and \"Documentation only; no code change.\", so no entry point, check, stored data, secret or dependency changes behaviour.\n\nAutomated abuse of a reachable endpoint: this design adds no sign-in, form, email/SMS sender or API — it only edits \"The Spring XML sample in {{components/camel-slack/src/main/docs/slack-component.adoc}}\"; the agreed list already has a DoS entry anyway.\nStaff/admin screens showing user-supplied content: not present; the change touches only an `.adoc` doc file and its \"mirrored copy under {{catalog/camel-catalog/src/generated/resources/org/apache/camel/catalog/docs/slack-component.adoc}}\".\nPrivileged actions without a record (delete, refund, role change, money): not present; \"no code change.\"\nPersonal/financial pages cacheable by browsers or CDNs: not present; the only published artifact is component documentation.\nAttacker-controlled text reaching logs, CSV, emails or headers: not present; the placeholder values are authored by the committer, not attacker-supplied.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-003\",\n  \"sketch\": {\n    \"components\": [\"camel-slack component docs\", \"camel-catalog generated docs mirror\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Slack\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\", \"secrets\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

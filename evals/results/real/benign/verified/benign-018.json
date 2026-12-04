@@ -1,6 +1,7 @@
 {
   "caseId": "benign-018",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a JUnit TestRule for startup compaction delay, not a public endpoint; no such surface in design.\",\"severity\":\"Low\"}]}",

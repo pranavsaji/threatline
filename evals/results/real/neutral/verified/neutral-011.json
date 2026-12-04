@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-011",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds a v1 APIService registration; but hijack needs cluster-level apiservices write, a position few hold\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"New v1 path served alongside v1beta1 can bypass version-keyed RBAC/policy; harm limited to resource metrics disclosure\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show in-tree consumers migrate to v1 while serving is addon-registered per version; HPA blind window plausible but depends on provider lag\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Collection endpoints fan out to every kubelet; flooding stalls HPA, though same surface exists on v1beta1\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Serving v1 alongside v1beta1 leaves audit/detection rules keyed to beta path blind to v1 enumeration\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unvalidated kubelet usage flows via v1 into migrated HPA; needs node compromise, narrowing reach\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

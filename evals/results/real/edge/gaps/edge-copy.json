@@ -1,6 +1,7 @@
 {
   "caseId": "edge-copy",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design states \"rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in'\" with \"No behaviour changes; only the text shown on screen changes.\"\n\n- Automated abuse (brute force, flooding, mass sign-up, scraping): design mentions \"On the sign-in page\" but no change to authentication behaviour — \"No behaviour changes\" — so no new exposure; not a gap (the listed spoofing threat already covers credential abuse).\n- Staff/admin screens showing user-supplied content: not present in design.\n- Delete/moderate/refund/approve/role-change without a record: not present in design.\n- Personal or account documents cacheable by browsers/proxies/CDNs: not present in design.\n- Attacker-controlled text reaching logs, CSV, emails, headers: not present in design.\n\n{\"schema\":\"threatline.threatmodel.v1\",\"issueKey\":\"EVAL-1\",\"sketch\":{\"components\":[\"Sign-in page\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"dataClasses\":[\"credentials\"],\"exposure\":\"internal\",\"llmFeatures\":false},\"threats\":[]}",

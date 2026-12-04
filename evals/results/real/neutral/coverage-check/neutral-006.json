@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-006",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: slice size encoded in resource name, any namespace user requests a larger published name to exceed entitlement; distinct from listed threats.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires cluster admin enabling class before draining plugin; operational misconfiguration during migration, no real attacker.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design places pods on shared GPU shares with only scheduling-time accounting; co-tenant can starve others' runtime share.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Needs DeviceClass write access, which the review already covers as admin-level control over class behaviour.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Driver matched by string equality only; rogue kubelet plugin advertising the name attracts workloads onto fake devices.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design synthesizes a DeviceRequest per container per resource; any user can amplify scheduler and etcd work.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Explanatory unschedulable events let tenants probe and enumerate device names, drivers and free capacity.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Version-skew decoding bug, not an attack; no adversary and depends on hypothetical conflicting builds.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cluster-scoped audit config with arbitrary webhook URL and excludes authorization; concrete exfiltration attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design exposes throttle/backoff settings on dynamic webhook backend; stalling sink degrades apiserver for all users.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design allows policy override/level and informer-synced config; attacker blinds audit trail before acting.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design shows only CA bundle with auth unsettled; receiver cannot authenticate apiserver, enabling forged/spoofed sink.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design moves policy enforcement to backends passing full events; Metadata-level sink could receive RequestResponse secrets.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states event duplication and no Audit-ID x Stage keying; correlation/repudiation harm specific to this change.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: SSRF via URL/Service targeting internal control-plane endpoints, not exfiltration of audit data.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct network-attacker threat from optional caBundle/plain http transport; interception and tampering of audit stream.\"}]}",

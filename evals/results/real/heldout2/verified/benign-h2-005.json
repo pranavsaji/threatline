@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-005",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about upgrade notes for api-change labeled PRs; no public endpoint or service in design.\",\"severity\":\"Low\"}]}",

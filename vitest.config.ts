@@ -9,6 +9,8 @@ export default defineConfig({
     environment: 'node',
     // jsdom + Atlaskit renders take seconds each when the machine is busy; 5 s flakes under load.
     testTimeout: 30_000,
+    // Coverage instrumentation slows every function: CPU-time budgets in tests scale with it (THREATLINE_TIME_BUDGET).
+    env: process.argv.includes('--coverage') ? { THREATLINE_TIME_BUDGET: '4' } : {},
     coverage: {
       provider: 'v8',
       include: ['packages/*/src/**/*.ts', 'apps/*/src/**/*.ts'],

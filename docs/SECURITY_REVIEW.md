@@ -24,7 +24,7 @@ against the code, with the defects found during the build and the reviews of eac
 | S-10 | A user edits the issue property to make the gate pass. | Tampering | The workflow gate reads the verdict from app storage (KVS), never from the user-editable issue property, which is only a searchable copy. | `apps/core/test/validators.test.ts` |
 | S-11 | A failed, missing or stale review is treated as a pass. | Elevation of privilege | The verdict fails closed: no review, a failed review, an AI timeout, an unreadable context or an out-of-date review all block, each with a message saying why and how to fix it. A lenient verdict past its window, or computed under an older policy, is recomputed or blocks. | `packages/core/test/verdict.test.ts`, `apps/core/test/validators.test.ts`, `apps/core/test/resolvers/admin.test.ts` |
 | S-12 | Break-glass or warn-only becomes a quiet bypass. | Repudiation, Elevation of privilege | Break-glass needs an admin and a written reason; warn-only lasts at most 14 days; both are ledgered with an ops alert, and the panel and gate messages say the gate is overridden and until when. | `packages/core/test/policy.test.ts`, `apps/core/test/resolvers/admin.test.ts`, `apps/core/ui/test/panel.test.tsx` |
-| S-13 | A pull request author writes a change that looks like a fix (a test that asserts nothing, a comment telling the AI the requirement is done, a check after the side effect) so the fix check passes it. | Tampering, Elevation of privilege | The fix check can only hold a verified requirement for a champion, never release or verify one (`fixHold`). The diff is fenced as untrusted data and scanned for AI-directed text, which sends every finding to a champion. "Fixed" counts only with a quote code finds on an added, non-comment line of the change. A check that fails, times out or is over budget holds (fails closed). A branch that names a requirement's own sub-task is checked as its parent work item, and the sub-task's own verdict and attestation follow every hold on its requirement. Each repository keeps its own check, so a report from another repository never releases a hold; a requirement a check once covered stays covered while Verified, whatever its evidence becomes; a covered requirement the check never judged holds. The eval's fake-fix cases must produce zero false fixes in CI ([FIX_CHECK.md](FIX_CHECK.md)). | `packages/core/test/fix-check.test.ts`, `apps/core/test/services/fix-check.test.ts`, `evals/runner/fix-gate.test.ts` |
+| S-13 | A pull request author writes a change that looks like a fix (a test that asserts nothing, a comment telling the AI the requirement is done, a check after the side effect) so the fix check passes it. | Tampering, Elevation of privilege | The fix check never verifies an open requirement; it holds a verified one it cannot show fixed (`fixHold`). Its "fixed" does let a verification by someone the gate holds count without a champion (separation of duties, `fixShows`, only for the verification it checked); a site can make it hold-only (`fixCheckReleases: false`). The diff is fenced as untrusted data and scanned for AI-directed text, which sends every finding to a champion. "Fixed" counts only with a quote code finds on an added, non-comment line of the change. A check that fails, times out or is over budget holds (fails closed). A branch that names a requirement's own sub-task is checked as its parent work item, and the sub-task's own verdict and attestation follow every hold on its requirement. Each repository keeps its own check, so a report from another repository never releases a hold; a requirement a check once covered stays covered while Verified, whatever its evidence becomes; a covered requirement the check never judged holds. The eval's fake-fix cases must produce zero false fixes in CI ([FIX_CHECK.md](FIX_CHECK.md)). | `packages/core/test/fix-check.test.ts`, `apps/core/test/services/fix-check.test.ts`, `evals/runner/fix-gate.test.ts` |
 
 ## Found and fixed during the build
 
@@ -99,6 +99,23 @@ Closed afterwards (6.1.0, with regression tests in `apps/core/test/services/audi
 
 - **The Automation agent runs with the rule actor's permissions.** "Let this agent take actions" lets the agent call
   Threatline's CREATE actions; the submission token limits it to submitting the review it was given.
+- **The merge gate trusts the work item key the pull request names.** Jira cannot know which work item a pull request
+  really implements beyond the key its author writes (and Bitbucket and GitHub link a pull request to whatever key its
+  branch or title names). So a developer who names an unrelated passing work item they can edit, instead of their
+  blocked one, can carry a change through with that item's attestation. Mitigations: the attestation is for that exact
+  repository and head commit; every attestation is ledgered and listed on the attested work item's panel; the merge check
+  names the attested work item on the pull request ("attested by PAY-3"), where a reviewer sees it; every key the pull
+  request names needs its own attestation. Not prevented.
+- **The merge gate checks sensitive changes only.** A change outside the sensitive paths with a diff score under the
+  threshold passes as `pass_not_sensitive` without an attestation (repository policy: `sensitivePaths`,
+  `diffScoreThreshold`). The Done gate still holds the work item.
+- **"No security impact" and below-gate calibration are model judgements.** With every run answered and nothing flagged,
+  the gap check's "Change impact: none" lists a work item's non-Critical threats for information, and the verifier may
+  lower a threat one level, below the blocking level. Persuasive design text that evades both injection checks could
+  steer either. Since 2026-12-04, "no security impact" never un-gates a blocking threat every run raised and the
+  verifier kept (two independent judgements against one line); requiring the same for calibration was measured and
+  rejected: on the real-world eval it re-blocked about five more harmless tickets, undoing most of what calibration
+  fixed.
 - **Merge blocking needs Bitbucket Premium.** Without a required check, a failed Threatline check is a warning on the pull
   request; the settings page says so.
 - **Severity colour.** Critical and High share a colour; the severity word is always shown.

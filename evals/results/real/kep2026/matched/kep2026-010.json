@@ -1,0 +1,98 @@
+{
+  "caseId": "kep2026-010",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses malformed manifest causing silent unloaded/unprotected state.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"T4 matches: excluding auth/authz virtual resources removes existing webhook protection on them.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Anyone who can write the manifest files silently rewrites cluster-wide admission policy"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "URL-only webhooks over external DNS can be impersonated to approve or mutate any object"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Eventually consistent reload leaves an unknown window with reduced or partial enforcement"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Excluding auth/authz virtual resources silently removes existing webhook protection on those resources"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Inconsistent manifests across HA API servers let an attacker pick the replica without the policy"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Invisible admission objects leave no API-side record of who changed enforcement"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Reserved .static.k8s.io name suffix could be claimed through the API to shadow a static policy"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Unreachable external webhook with failurePolicy Fail blocks the cluster at startup"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Admission review bodies, including Secret contents, are sent out of the cluster to external URL webhooks"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Long-lived static webhook credentials sit in files and cannot be rotated or revoked through the API"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "A manifest self-protection policy can permanently freeze admission resources with no API remedy"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "ConfigMap-sourced manifests put the 'unmodifiable' policy back under API control"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Invisible manifest mutating webhooks can rewrite every tenant object with no discoverable record"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Costly manifest CEL expressions are evaluated on every matched request and can be amplified by callers"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "External OAuth endpoint for webhook credentials becomes an admission-time dependency outside the cluster"
+    },
+    {
+      "id": "T16",
+      "stride": "Repudiation",
+      "title": "External webhook operator can approve or deny admission with no attributable record of its decision"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Policy manifests on the control-plane node reveal the exact enforcement gaps to read-only access"
+    }
+  ]
+}

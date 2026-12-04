@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-007",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse (brute force, flooding, mass sign-up, scraping): design only changes layout — \"Apply the existing `Modifier.bringIntoViewOnImeVisible()` to those fields\"; no endpoint, request or message-sending action is stated. Not applicable.\n- Staff/admin/moderator screens showing other people's content: design covers only \"the login and account provider screens\"; no privileged screen or user-supplied content rendering. Not applicable.\n- Delete/moderate/refund/approve/role-change without a record: no such action; \"Scope is deliberately limited to the login flow fields the issue is about\". Not applicable.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: native Android screens only, \"fields in a scrollable container\"; no document or page delivery stated. Not applicable.\n- Attacker-controlled text reaching logs, CSV, emails, headers or another system: nothing in the design writes or exports text; only \"scrolls above the keyboard\". Not applicable.\n\nNo gap found beyond the agreed list.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-007\",\n  \"sketch\": {\n    \"components\": [\"login screen\", \"account provider screen\", \"bringIntoViewOnImeVisible modifier\", \"features:login:impl\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"mobile client to homeserver\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}\n```",

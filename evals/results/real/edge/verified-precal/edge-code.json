@@ -1,6 +1,7 @@
 {
   "caseId": "edge-code",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows handler with no auth; direct reach exposes customer contact data.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quoted string concatenation into SQL from search box; concrete injection attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"LIKE '%' with no cap lets agent harvest all customer contacts; distinct from injection.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Leading wildcard, no LIMIT in quoted query; resource exhaustion attack on console.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same console access reading customer contact details as T3; same harm, no distinct fix.\",\"duplicateOf\":\"T3\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names lookup of personal data with no actor record; scoping abuse impossible.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Stored customer fields rendered in staff results table; privileged-session script is distinct harm.\"}]}",

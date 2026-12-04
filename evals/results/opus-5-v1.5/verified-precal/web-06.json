@@ -1,6 +1,7 @@
 {
   "caseId": "web-06",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states link-only anonymous access; enumeration of share links is a concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly says links never expire; leaked-link permanent access is distinct from enumeration.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names S3 storage for uploaded documents; direct bucket exposure is a distinct attack path.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unauthenticated download endpoint and uploads named; cost/egress abuse is a concrete distinct harm.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design has user uploads served/viewed via public link; stored XSS stealing uploader sessions is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Anonymous access to named share endpoint makes missing access records specific, not generic hygiene.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Caching/crawler republication of the served documents is specific to this public document response.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Upload plus permanent public link on own domain; phishing/malware hosting is a distinct attack and harm.\"}]}",

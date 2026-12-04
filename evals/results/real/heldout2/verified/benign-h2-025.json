@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-025",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quote shows the change substitutes in-memory string hashes; collision attack targets that fingerprint directly.\",\"severity\":\"Low\"}]}",

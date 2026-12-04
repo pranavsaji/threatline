@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-004",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states compression costs CPU per read/write and bypasses watch cache; authenticated large-object writers amplify apiserver CPU.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same large-object writer burning control-plane CPU via per-write compression as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes name the version gate; older/rolled-back apiserver cannot decode frames, stranding live data.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design says decompression is unconditional with no bound; etcd-level writer can plant expanding frame to OOM apiserver.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Compression runs before the encryption chain per quotes, enabling length-based oracle on co-located secret fields.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Format decided by one 0x00 byte with no magic or checksum; externally written values can be misdecoded.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Needs control-plane node access and harm is only lost attribution of per-apiserver policy change, not data loss.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Depends on KMS annotation sizes or lowered max-request-bytes the design does not suggest; harm is failed large writes.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

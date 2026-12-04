@@ -1,6 +1,7 @@
 {
   "caseId": "benign-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Dashboard already displays the full argument list; change only affects sort order, adding no new exposure or audience.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Manual JS editing and writable asset files are pre-existing deployment practice mentioned only as motivation; change neither adds nor widens it.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Change edits the argument-rendering JavaScript; concrete script-injection via startup flags hitting administrators' sessions is plausibly in scope.\"}]}",

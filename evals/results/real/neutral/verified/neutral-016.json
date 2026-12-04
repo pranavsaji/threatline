@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-016",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design quotes confirm skip-on-load-failure leaves mount unrecovered and attach/detach free to attach elsewhere; concrete corruption attack.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms walk of plugin dir plus removeMountDir; symlink redirection is a concrete tampering attack on this new walk.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design makes global vol_data.json a trusted standalone source leading to NodeUnstageVolume; planted file attack is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly acknowledges unstage without preceding unpublish, risking driver state inconsistency and dual-writer corruption.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same planted vol_data.json write leading to wrongful NodeUnstageVolume as T3; only field varied.\",\"duplicateOf\":\"T3\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Hash check is the stated mitigation; attacker-supplied matching pair is the same planted-file unstage attack as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: planted mounts registered in node.status.volumesInUse block legitimate attaches on other nodes cluster-wide.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design admits no rule for duplicate specVolID claims; wrong Spec/SELinux context bound to live mount is distinct harm.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

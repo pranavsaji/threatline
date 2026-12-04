@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-004",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change is to \"Remove the forms that no screen renders, which removes the dangling option, together with the labels only they used\", i.e. deleting unrendered form definitions and unused labels, with no new entry point, permission, data or dependency.\n\nAutomated abuse of a reachable entry point: no sign-in, form submission or API is added — \"none of the forms carrying the option is rendered by any screen\" — not applicable.\nStaff/admin screens showing user-supplied content: none in design — not applicable.\nPrivileged actions without a record (delete, moderate, refund, roles, money): the only deletion is of source files, \"UPGRADING notes list the removed forms\" — not a runtime action — not applicable.\nPersonal/financial pages cacheable by browsers or CDNs: no such page or data class (\"dataClasses\":[]) — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: no such flow described — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2004\",\n  \"sketch\": {\n    \"components\": [\"CMSForms.xml\", \"ForumForms.xml\", \"template drop-down\", \"UPGRADING notes\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

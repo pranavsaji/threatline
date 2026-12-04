@@ -1,6 +1,7 @@
 {
   "caseId": "data-02",
-  "promptVersion": "v1.3.0",
+  "stage": "verify",
+  "promptVersion": "verify@f655835",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states parser imports files into orders database with no validation; injection/corruption attack is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Multi-gigabyte files explicitly in design; resource exhaustion attack on shared SFTP/parser is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Multi-partner SFTP upload in design; spoofing another partner's orders is a concrete distinct attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Partner-controlled uploads to SFTP processed by parser; path traversal via filenames plausibly in scope.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Shared SFTP server for all partners supported by quote; cross-partner data read is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Upload-to-order attribution absent from described pipeline; dispute/rollback harm is concrete and distinct.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Gigabyte uploads plus parser pickup supported; TOCTOU/partial-read tampering is a distinct concrete attack.\"}]}",

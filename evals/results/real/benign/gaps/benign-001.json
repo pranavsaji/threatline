@@ -1,6 +1,7 @@
 {
   "caseId": "benign-001",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only states that \"Some columns like 'Shuffle Read Size / Records', 'Output Size/ Records' etc in table ` Aggregated Metrics by Executor` of stage-detail page shouble be sorted as numerical-order instead of lexicographical-order\", a display-ordering correction with no change to entry points, permissions, or data.\n\n- Automated abuse (brute force, flooding, scraping): design mentions no sign-in, form, email/SMS or API returning data — only a \"stage-detail page\" table sort order. Not present.\n- Staff/admin screens showing user-supplied content: no comments, files, tickets or profile fields in the design; columns named are metrics ('Shuffle Read Size / Records', 'Output Size/ Records'). Not present.\n- Unlogged privileged actions (delete, moderate, refund, role change, money): design describes only that columns \"shows incorrectly\" and should be sorted numerically. Not present.\n- Cacheable personal/financial documents: no personal or account data stated; deterministic signals `\"dataClasses\":[]`. Not present.\n- Attacker-controlled text into logs, CSV/exports, emails, headers: design states no export, log or email path. Not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"stage-detail page\", \"Aggregated Metrics by Executor table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

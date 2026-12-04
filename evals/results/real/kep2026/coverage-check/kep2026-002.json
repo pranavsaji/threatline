@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Requires controlling the node's container runtime, a position that already lets the attacker drop confinement outright.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Pod-create users can pin unbounded profile artifacts on nodes; no quota or GC stated, harming co-located workloads.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Availability dependency on registry; essentially an outage/operational failure with no real attacker position.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Runtime parses and merges attacker-referenced JSON artifacts; pathological input can hang or crash runtime for all node containers.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Namespace-shared imagePullSecrets plus arbitrary digest references give pod-create tenants an existence oracle for private registry content.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Needs CRI socket access on the node (privileged/on-node), a position already equivalent to runtime control.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Publishing profiles publicly is intended design; recon of allowed syscalls alone is not a concrete attack with harm.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "caseId": "ai-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has plain-English question to LLM-generated SQL executed directly; injection hijacking generated SQL is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote names service credentials for execution; privilege union across tables is a concrete distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unbounded LLM-generated query executed directly on analytics DB; resource exhaustion is concrete and distinct.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"SQL runs before being shown; destructive statements executing without review is a distinct harm.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design sends question text and schema context to an LLM; external disclosure of internal data is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared service credential decouples execution identity from requester; attribution gap tied to named behaviour.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "api-07",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states string-concatenated SQL from free-text query; concrete injection attack on products database.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct harm: resource exhaustion of products DB via expensive/automated search queries on the stated endpoint.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Sort column concatenated into ORDER BY is a distinct injection path needing its own allowlist fix.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Error-based disclosure of schema via concatenated statement errors is a distinct attack on search error handling.\"}]}",

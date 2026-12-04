@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-015",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds RelevancePlugin skipping all extension points during preemption; marking protective plugin irrelevant weakens victim selection.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show preempted pods re-queued to trigger autoscaling with no VPA/CA coordination; loop of eviction and spend plausible.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"QHint on resource change re-queues pod immediately; repeated resize edits cause eviction loop and queue saturation.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design admits queue/cache snapshot divergence; wrong deficit can preempt wrong or extra victims.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Cold-start re-queueing of all deferred pods into Node Fit→Preemption can cause mass eviction on restart.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Scheduler evicts on prediction while Kubelet may reject resize; victims lose availability with no benefit or rollback.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Queueing driven by PodResizeSchedulerFeasible condition; status-patch rights allow forcing repeated preemption or blocking resizes.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Core new behaviour: any resize-capable tenant triggers preemption of co-located lower-priority pods with no authorization gate.\",\"severity\":\"High\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"New eviction trigger (another tenant's resize) with no described attribution record; abuse unattributable to operators.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

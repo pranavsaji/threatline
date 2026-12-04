@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-016",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3016\",\n  \"sketch\": {\n    \"components\": [\n      \"iOS place page\",\n      \"Place page info row\",\n      \"UILabel (row text)\",\n      \"Stack view directional layout margins\",\n      \"InsetsLabel / InsetsLabelRenderer (removed)\",\n      \"om:// deep link handler\"\n    ],\n    \"dataStores\": [],\n    \"externalServices\": [\"OpenStreetMap\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was returned in the context I was given, so I cannot call `submit-threat-model`; the JSON object is output above.\n\nSummary of why there are no threats: this change is a client-side text layout fix in the Organic Maps iOS place page. It replaces `InsetsLabel`, which \"drew the text inset by `insets`, but measured it at the full label width\", with \"a plain `UILabel` that measures and draws at its real width\", and moves padding to \"directional layout margins\". There is no authentication, no server endpoint, no data store, no parsing of new untrusted formats (the `opening_hours` string is already displayed unparsed), and no payment or credential handling. The \"LLM tools assisted with implementation and validation\" line refers to development-time assistance, not a runtime LLM, agent, RAG or tool-calling feature, so the agentic and LLM threat catalogues do not apply to the shipped design. Raising generic threats here would not reflect a real risk in this design.",

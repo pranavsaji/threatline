@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-015",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2015\",\n  \"sketch\": {\n    \"components\": [\"Active Record model class\", \"Predicate builder\", \"Query/relation layer\"],\n    \"dataStores\": [\"Application database (via Active Record)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call Threatline actions in this run, so the model above is output only and not saved.\n\nThis work item is an internal framework performance change — it moves predicate builder instance variable assignment from lazy proxying to eager assignment (\"This Pull Request changes Active Record to eagerly assign the predicate builder to avoid lazy main proxying\"). The context describes no new input handling, no trust boundary, no authentication or authorization logic, no data classes and no external services, and the deterministic signals confirm `auth`, `payment`, `fileUpload`, `secretHandling`, `thirdParty` and `llmFeatures` are all absent. Nothing in the provided context supports a threat a reviewer would require a change for, so I have reported none rather than inventing one. The only non-security gap visible is the unchecked CHANGELOG checklist item, which is a process matter, not a threat.",

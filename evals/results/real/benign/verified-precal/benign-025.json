@@ -1,6 +1,7 @@
 {
   "caseId": "benign-025",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds server host and realm to connection-failure log; threat names log readers gaining internal topology recon.\"}]}",

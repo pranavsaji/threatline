@@ -1,6 +1,7 @@
 {
   "caseId": "kep-024",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants namespace/filesystem access to target containers; concrete disclosure of secrets to ephemeral-container callers.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly fetches arbitrary images at run time, bypassing build-time provenance controls.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states no limits and no reserved resources; concrete eviction/node exhaustion attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design's own example shows nsenter into target with SYS_ADMIN/PTRACE; privilege escalation into workload.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states no kill/removal API and no EOF on disconnect; durable foothold and clean-up/attribution harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Subresource UPDATE admission path differs from pod CREATE policies; concrete capability-policy bypass.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design allows shared terminal and reattach; concrete session hijack/observation attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design notes pre-attach output goes to pod log; distinct disclosure to log readers, not duplicate of T1.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Support viewer story plus namespace/filesystem access gives cross-tenant code execution; distinct from T1 disclosure.\"}]}",

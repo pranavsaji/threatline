@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-013",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is a session path, not an authentication design; no sign-in surface shown in this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is a commit footer string; design has no AI agent reading untrusted text.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Evidence is a websocket auth function, not agent tooling; no agent tool surface in design.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly lowers auth-phase disconnect logging to debug, removing operator signal for websocket token probing.\",\"severity\":\"Low\"}]}",

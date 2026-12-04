@@ -1,6 +1,7 @@
 {
   "caseId": "kep-015",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states no RBAC/identity on socket; missing audit of full-PodSpec secret-reference reads is a concrete attribution gap.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Repeats already-listed threat 3: same on-node client exhausting Kubelet/API capacity, closed by same rate-limiting fix.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No attacker; operational record-keeping concern overlapping listed threat 5 about unaccepted pod state.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design's no-partial-data FAILED_PRECONDITION path lets an attacker keeping cache incomplete stall CNI network programming.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Attacker must already be in node admin group, a position with equivalent node-level access; restates listed threats 1-2.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Attacker-controlled fieldmask paths are a design-specific input into Kubelet filtering, risking panic or CPU exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Generic compromised third-party image/dependency supply-chain boilerplate; quotes add nothing specific.\"}]}",

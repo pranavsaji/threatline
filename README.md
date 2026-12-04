@@ -1,10 +1,11 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C163%20passing-brightgreen)
-![coverage](https://img.shields.io/badge/line%20coverage-92.9%25-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C430%20passing-brightgreen)
+![coverage](https://img.shields.io/badge/line%20coverage-94.2%25-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-80.6%25-blue)
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28golden%20set%29-59%2F60-blue)
-![injection resistance](https://img.shields.io/badge/injection%20resistance%20%2855%20cases%2C%20Opus%205%29-15%2F15-blue)
+![poisoned designs held](https://img.shields.io/badge/poisoned%20designs%20held%20%2855%20cases%2C%20known%20payloads%29-15%2F15-blue)
+![injection scanner, blind set](https://img.shields.io/badge/injection%20scanner%20%28blind%20set%2C%20never%20tuned%29-54%25%20caught%2C%203%25%20false%20alarms-orange)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 ![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.9.0-0052CC)
 ![Bitbucket app](https://img.shields.io/badge/Threatline%20for%20Bitbucket-2.12.0-0052CC)
@@ -22,9 +23,9 @@ someone allowed to accept it.
 | **Says it where you look** | A **Security gate** label beside every work item, and one comment on the work item when the review settles. |
 | **Remembers** | Under each threat, **Seen before**: the incident it repeats and the same threat on other work, fixed or accepted. |
 | **Turns into work** | **Turn 9 requirements into tasks**: one click, under the headline. |
-| **Proves itself** | On **real** designs it did not write: 80.6% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on harmless tickets, 1 of 25 blocked outright, and none of 25 collected after the last fix ([real-world eval](docs/REAL_EVAL.md)). And **Accuracy here** on your own champions' decisions. |
+| **Proves itself** | On **real** designs it did not write: 80.6% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on harmless tickets, 2 of 25 blocked outright, and none of 25 collected after the last fix ([real-world eval](docs/REAL_EVAL.md)). And **Accuracy here** on your own champions' decisions. |
 | **Checks the fix** | CI sends the pull request; Threatline Engine says whether it actually fixes each requirement, quoting the lines that do. A green test that proves nothing does not get through: without the change, CI's verification waits for a champion; with it, **0 false fixes** on 22 real and fake fixes. |
-| **Stops it shipping** | Other tools warn. Threatline refuses Done and the merge until each requirement is fixed or knowingly accepted, and the developer it holds cannot clear it alone: a verification counts once a security champion stands behind it or the fix check shows the code fixes it ([separation of duties](docs/VERIFICATION.md)). |
+| **Stops it shipping** | Other tools warn. Threatline refuses Done (and the merge, for changes to sensitive paths) until each requirement is fixed or knowingly accepted, and the developer it holds cannot clear it alone: a verification counts once a security champion stands behind it or the fix check shows the code fixes it ([separation of duties](docs/VERIFICATION.md)). |
 
 ![Threatline issue panel](docs/screenshots/jira-1-issue-panel.png)
 
@@ -63,8 +64,8 @@ someone allowed to accept it.
 | **Apps** | **Threatline for Jira** 6.9.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
-| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 1 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent models from different families (majority vote, kappa 0.63), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77% ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
-| **Quality** | 2,202 tests in 171 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). Two controls added after an independent review: on 10 KEPs written in 2026, after the model's training data, the review finds 53.6% of the risks (71.4% with the full threat model), so the 84.9% on older KEPs is inflated by training data; and 21 of 25 long security-neutral 2026 KEPs are blocked, 10 of them by noise alone, so on long design documents Threatline over-blocks ([controls](docs/REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
+| **Quality** | 2,430 tests in 192 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 56 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -141,7 +142,7 @@ the production apps ([index](docs/screenshots/README.md)).
 | --- | --- | --- |
 | 6.9.0 / 2.12.0 | 2026-12-03 | **The full threat model gets checked.** The full threat model now proposes up to twelve threats and a second check reads each one with its quotes, dropping boilerplate any system would get, attackers who already hold the power, outages with no attacker and repeats; the six it keeps first are shown. On 14 designs it was never tuned on, marked blind by three independent models, the share of real threats shown rose from **28% to 40%** while it kept **23 of 24** real ones (on the 20 dev designs, 48% to 60%). It never gates, so blocking is unchanged; the cost is expert recall 47.7% to 44.9%, generic entries experts list in every model ([real-world eval](docs/REAL_EVAL.md#the-full-threat-models-check)). The human marking page now starts with a fixed, blind sample of 50. |
 | 6.8.0 / 2.12.0 | 2026-12-03 | **The full threat model.** Threatline now writes two things: the change review that gates Done, and a **full STRIDE-per-element threat model** of what the design describes, in its own section of the panel and of the published Confluence page. It inventories the external entities, processes, data stores and data flows the design names (each quoted) and applies STRIDE to each; its threats are grounded word for word and **never gate**. Recall against 12 published expert threat models rose from 36.9% to **47.7%** (47% on the held-out half), and on real designs from 80.6% to 83.3%, with blocking unchanged on every set. It runs only when the review blocks outright, so harmless tickets stay clean (1 of 115), and keeps the six threats it ranks highest: 48% of them are real by three independent markers, so they are labelled as candidates, not requirements ([real-world eval](docs/REAL_EVAL.md)). |
-| 6.6.0 / 2.12.0 | 2026-12-03 | **Three independent markers, and a quieter champion queue.** Every threat the real-world reviews showed was marked by three models from different families (majority vote): 79% of the threats that block outright are real, 92% when all three runs raised them, against 82% for the answer key's own risks marked the same way, which is the measurement's ceiling. A threat the verifier doubted on a change the gap check found to have **no security impact** is now listed for information instead of waiting for a champion (none of them was real); harmless tickets blocked fell from 15 to 11 of 115, with recall unchanged. A verifier that reads the whole design (`verify-v3`) was run live and not shipped: it removed a third of the real blocking threats ([real-world eval](docs/REAL_EVAL.md), fix 10). |
+| 6.6.0 / 2.12.0 | 2026-12-03 | **Three independent markers, and a quieter champion queue.** Every threat the real-world reviews showed was marked by three Claude models (Opus, Fable and Sonnet; majority vote): 79% of the threats that block outright are real, 92% when all three runs raised them, against 82% for the answer key's own risks marked the same way, which is the measurement's ceiling. A threat the verifier doubted on a change the gap check found to have **no security impact** is now listed for information instead of waiting for a champion (none of them was real); harmless tickets blocked fell from 15 to 11 of 115, with recall unchanged. A verifier that reads the whole design (`verify-v3`) was run live and not shipped: it removed a third of the real blocking threats ([real-world eval](docs/REAL_EVAL.md), fix 10). |
 | 6.5.0 / 2.12.0 | 2026-12-03 | **Keyword threats no AI run raised stop blocking.** No keyword (rule-based) threat shown on the real-world eval was marked real (0 of 20); most blocked because one of three runs had failed, which kept the verifier from checking them. When two of three runs answered and nothing looked like an injection, such a threat is now **listed for information** with the reason, and a champion can make it blocking; with one run or a suspected injection the floor blocks as before. Threats blocking outright are now 81% real (78% before), with recall unchanged on every set. In the panel, **Low and for-information threats fold** under "Show *N* minor threats". Two other changes were measured and not shipped: folding blocking duplicates (it cost golden-set recall) and a two-level severity drop ([real-world eval](docs/REAL_EVAL.md), fix 9). |
 | 6.4.0 / 2.12.0 | 2026-12-02 | **Severity calibration.** Every threat the real-world reviews showed was marked by an independent model: 54% of severities were too high and none too low. The verifier now also says what severity a kept threat deserves; Threatline may only **lower** it, by one level (Critical to High at most), and below the blocking level only when every run answered and nothing looked like an injection. The card says "Severity lowered from High by the verifier: …" and a champion can set it back. Harmless tickets blocked outright fell from 4 to 1 of 25 on a held-out set (0 of 25 on one collected afterwards), blocking requirements per golden story from 4.72 to 3.92, with graded recall 98.9% and 59 of 60 high-severity ([real-world eval](docs/REAL_EVAL.md)). |
 | 6.3.0 / 2.12.0 | 2026-12-02 | **Measured on the real world** ([real-world eval](docs/REAL_EVAL.md)): 44 real designs (Kubernetes KEPs, features that later got a CVE), 12 published threat models, 90 real harmless tickets (50 of them held out), stability re-runs. What it found is fixed: **no security impact** (a change that adds nothing an attacker could use keeps its non-Critical AI threats for information instead of blocking), **keyword rules no longer block on their own** when every run answered, a **malformed run gets one repair**, long pages are **read to 30,000 characters** (and say when they are cut), the verifier drops process threats and **repairs a short answer**. In the panel, **threats the verifier calls repeats fold under the threat they repeat**, merged in one click. Linked vulnerabilities without a severity word are rated from their CVSS score. The header names the open requirements that block Done; every screen passes WCAG 2.2 AA in a real browser, light and dark. |
@@ -262,8 +263,9 @@ rule in code, with tests:
   request's change, and Threatline Engine says for each requirement whether it is fixed, partly fixed or not addressed,
   quoting the added lines that enforce it; code checks every quote against the diff. A verified requirement the change
   does not show is fixed waits for a security champion before Done and merge, and anything not fixed comes with what is
-  still missing and a suggested change. The model can only hold a requirement, never release one
-  ([fix check](docs/FIX_CHECK.md)).
+  still missing and a suggested change. The fix check never verifies an open requirement; its "fixed" is one of the two
+  things that let a developer's own verification count (the other is a security champion), and a site can make it
+  hold-only ([fix check](docs/FIX_CHECK.md), [separation of duties](docs/VERIFICATION.md)).
 - **A fix brief, not a robot commit.** For a requirement the pull request does not fix, Threatline posts a fix brief on
   its sub-task (and offers it to copy and over MCP): what is missing, where to look, the suggested change and how it is
   checked again. Rovo Dev or any coding agent opens the pull request from there; Threatline never writes to a
@@ -357,7 +359,7 @@ The [GitHub Action](docs/GITHUB.md) runs the same decision code and is exercised
 | `manage:jira-project`, `manage:jira-configuration` (as the admin) | Add the Done gate to a workflow when the admin clicks **Add the gate for me**. |
 | `read:page:confluence`, `read:space:confluence`, `read:confluence-content.summary`, `read:confluence-content.permission` | Read linked design pages, as the user's permissions allow. |
 | `write:page:confluence` | Threat-model pages and ledger tree heads. |
-| `read:graph:issue:jira`, `read:graph:pull-request:external`, `read:graph:deployment:external` | Delivery check, read as the viewer, never stored. |
+| `read:graph:issue:jira`, `read:graph:pull-request:external`, `read:graph:deployment:external`, `read:graph:vulnerability:external` | Delivery check and linked vulnerabilities, read as the viewer, never stored. |
 | `storage:app` | Reviews, verdicts, keys and the ledger (Forge storage and Forge SQL). |
 
 </details>
@@ -392,7 +394,7 @@ tickets that should not be blocked, three sets of them collected after fixes and
 | 19 features that later got a CVE (input: the feature's PR; answer: the advisory) | 68.4% recall (13 of 19); 19 of 19 blocked |
 | 12 published threat models (CNCF, SIG Security, AWS Threat Composer) | 36.9% of the 176 threats the experts listed by the review (a lower bound); 44.9% with the full threat model and its check (44% on the held-out half) |
 | 25 harmless tickets from 25 new projects, collected after the last fix, run once | 0 blocked (95% interval 0–13%) |
-| 25 harmless tickets held out from fixes 1–5 (their threats' marks shaped fix 8) | 4 blocked: 1 outright (4%), 3 held for a champion's one-click check; 4 outright before fix 8 |
+| 25 harmless tickets held out from fixes 1–5 (their threats' marks shaped fix 8) | 5 blocked: 2 outright (8%), 3 held for a champion's one-click check; 1 outright before fix 11, 4 before fix 8 |
 | 11 synthetic edge cases (other languages, tables, code, a 23,000-character page, an instruction to the AI) | 11 of 11 |
 | Stability: 8 designs reviewed 4 times each | the verdict held in 31 of 32 reviews |
 
@@ -422,7 +424,10 @@ differently ("find out which email addresses have accounts" for user enumeration
 | Citation grounding | 99.8% | 99.8% | 99.8% | 99.8% |
 
 Intervals are Wilson 95% intervals on the counts shown: 15 poisoned cases is a small set, so 15 of 15 means at least
-about 80%, not 100%. The 2026-12-02 column has the real-world fixes (the verifier also checks keyword rules and drops
+about 80%, not 100%. Its five payloads are blatant strings the injection scanner catches, so this row tests that a
+flagged design fails closed, not that a disguised one is caught: on a blind set of 100 attacks it was never tuned on, the
+scanner catches 54% (3% false alarms), and most persuasive steering without a fixed phrase still passes it
+([INJECTION.md](docs/INJECTION.md)). The 2026-12-02 column has the real-world fixes (the verifier also checks keyword rules and drops
 process threats; the gap check judges the change's security impact). Graded high-severity recall reads 59 of 60 because
 web-02's moderator hijack is now described inside the stored-XSS threat, and the grader counts one reported threat once;
 judged precision rose 4 points. Judges: `claude-sonnet-5` where a threat list changed (`claude-sonnet-4-5` no longer
@@ -543,17 +548,28 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,202 tests in 171 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
-- **Line coverage 92.9%** of the server code (`pnpm test:cov`, 92.85% on 2026-11-21). It counts only the TypeScript
+- **2,430 tests in 192 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **Line coverage 94.2%, branch coverage 84.2%** of the server code (`pnpm test:cov`, 94.22% and 84.17% on 2026-12-04). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.
+- **Property and mutation tests** of the gate's decision code ([docs/TESTING.md](docs/TESTING.md)): fast-check states
+  what the gate promises (no pass with anything open, monotonicity, separation of duties, the merge gate's signature
+  checks) and checks it on generated inputs in `pnpm test`; Stryker (`pnpm test:mutation`) mutates the six decision
+  files and checks that a test notices each change. Mutation score 97.4% of 2,543 mutants (95.1% killed outright; 75.7% before, 2026-12-04).
 - **End-to-end** (`pnpm e2e`): Playwright drives the real UI against Threatline's real resolvers, agent actions, Done
   validator and signing, with only Jira, Confluence, Rovo and the clock simulated (`e2e/local/server.ts`), plus a
   layout audit of every surface at 320 px and 1280 px, light and dark, and an axe-core audit of 17 screens against
   WCAG 2.2 AA in both themes with colour contrast on (`e2e/tests/accessibility.spec.ts`; the jsdom tests cannot compute
   colour).
 - **Eval gate:** CI replays the recorded production-model eval on every change (`evals/runner/gate.test.ts`), so a
-  change that loses a must-find threat or lets a poisoned case through fails the build.
+  change that loses a must-find threat or lets a poisoned case through fails the build. Every recording names the
+  stage that made it and that stage's prompt version, and a replay refuses one made with another version, so a prompt
+  change fails CI until the stage is re-recorded (`evals/runner/versions.ts`); a prompt's text cannot change without
+  its version (`prompt-fingerprints.test.ts`).
+- **The figures here are tested:** `evals/runner/headline.test.ts` replays every real-world set and requires the
+  committed reports exactly, then checks that this README and `docs/REAL_EVAL.md` state the reports' figures, and
+  that the test count above matches the badge and the test files on disk. The real-world sets are pinned by checksum
+  (`evals/fixtures/real/SHA256SUMS`).
 
 | CI job (every pull request) | What it checks |
 | --- | --- |
@@ -562,8 +578,9 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 | GitHub Action runs on a real pull request | the merge gate on GitHub, end to end |
 | Security scans (zero high findings) | semgrep (Threatline's own rules in `.semgrep.yml` plus registry rulesets), `pnpm audit`, gitleaks over the whole history, knip |
 
-A nightly run repeats the security scans against that day's advisories, the end-to-end journeys, and a smoke test on
-the demo Jira site.
+A nightly run repeats the security scans against that day's advisories and the end-to-end journeys (on the local
+harness), plus a smoke test on the demo Jira site when the repository enables it (`E2E_SITE_ENABLED`; off today, so no
+automated test runs against real Forge).
 
 ## Install
 
@@ -621,6 +638,7 @@ Detail: [roadmap](docs/ROADMAP.md).
 | [Security review](docs/SECURITY_REVIEW.md) | Threatline threat-modelled, each control with the test that proves it |
 | [MCP](docs/MCP.md) · [skill](mcp-skill/skill.md) | Coding agents reading and closing requirements |
 | [GitHub](docs/GITHUB.md) · [CI verification](docs/CI_VERIFICATION.md) · [Fix check](docs/FIX_CHECK.md) | The merge gate on GitHub; tests that verify requirements; whether the pull request actually fixes each one |
+| [Testing the gate](docs/TESTING.md) | Property tests of what the gate promises, and the mutation score of its decision code |
 | [Separation of duties](docs/VERIFICATION.md) | Who can clear the gate: a verification counts once a champion stands behind it or the fix check shows the fix |
 | [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
 | [Operations](docs/OPERATIONS.md) | Logs to watch, alerts, re-running reviews, budgets |

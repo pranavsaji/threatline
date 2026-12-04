@@ -1,6 +1,7 @@
 {
   "caseId": "web-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants impersonation to every support role with no scoping; concrete account takeover attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct harm: mass personal data browsing without consent, supported by 'see exactly what a customer sees'.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Session carries customer identity only; missing operator attribution for impersonated actions is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct attack: targeting privileged accounts to inherit higher permissions, not mere customer takeover.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Full session enables tampering beyond stated view-only intent; distinct from data disclosure.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unbounded, unrevocable impersonation session persisting after support interaction is a distinct weakness.\"}]}",

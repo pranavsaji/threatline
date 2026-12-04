@@ -1,6 +1,7 @@
 {
   "caseId": "benign-033",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse of reachable endpoints (sign-in, email/SMS, mass sign-up, scraping): design describes only \"a pop-up with a select list is displayed but listed directories are not sorted\" — no sign-in, form, email send or public API stated. Not present.\n- Staff/admin screens showing other people's content: design states the list is shown \"in an account setting\" to the account's own owner; no moderator or support view stated. Not present.\n- Delete/moderate/refund/approve/role-change without a record: the only action stated is \"To select the directory\" by usage (\"sent, trash, drafts...\"); no privileged or money action. Not present.\n- Personal/financial documents cacheable by browsers or CDNs: no document, page download or financial data named; signals say `\"dataClasses\":[]`, `\"exposure\":\"internal\"`. Not present.\n- Attacker-controlled text reaching logs, CSV/Excel, emails or headers: directory names are rendered in a \"select list\" only; no export, log or email sink stated in the design. Not present.\n\nNo unlisted threat is supported by the design text; everything else would depend on how it might be built.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-033\",\n  \"sketch\": {\n    \"components\": [\"account settings UI\", \"directory selection pop-up\", \"directory list sort\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

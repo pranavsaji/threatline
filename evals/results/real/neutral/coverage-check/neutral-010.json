@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Settling guard keyed on nominatedNodeName; patching it on pods redirects freed GPUs to attacker.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker must already control the controller that owns claim allocation; same position, same power.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires shipping/configuring scheduler plugin code, i.e. write access to behaviour-controlling code.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design keeps unbounded in-memory simulated allocations per candidate; tenant pods grow it to exhaust scheduler memory.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design clones full allocated-state snapshot per candidate node each attempt; unschedulable pods amplify scheduler CPU.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Probe pods plus observable nominations/evictions map other tenants' device holdings; limited, mostly inferable data.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

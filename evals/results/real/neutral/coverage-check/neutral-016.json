@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-016",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete redirection of the pod-local bind mount the fallback follows; distinct mechanism from planted global files, unmounts live volume.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Non-idempotent or buggy driver is a reliability bug/misconfiguration, no attacker gaining anything; driver install is already privileged.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Amplification against the per-startup plugin-tree walk the design describes; planted entries delay all pod setup and flood driver.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Edited global vol_data.json yields weaker SELinux mount context on re-verified live volume; distinct from duplicate-specVolID threat.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"This change unconditionally writes PV names and lifecycle mode into node-global file readable from plugin tree, mapping other namespaces' volumes.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Version skew or misconfigured volume host breaking the exclusion is a bug, not an attack by anyone.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Boilerplate readability of Node status; standard Kubernetes behaviour, quotes add no system-specific attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

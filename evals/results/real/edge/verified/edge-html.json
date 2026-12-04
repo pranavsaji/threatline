@@ -1,6 +1,7 @@
 {
   "caseId": "edge-html",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm public webhook with no signature or secret check; forged partner updates change order state.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows status taken from body including refunded, no transition or ownership check; distinct tampering/money harm.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same unauthenticated POST changing arbitrary orders' status; repeats T1's attack and harm.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Keyword rule; 'shared secret' only appears as absent control, change does not create secret storage.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names internet-reachable unauthenticated write endpoint; flooding is specific, not generic hygiene.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Valid-orderId gating implies differing responses; enumeration oracle is a distinct disclosure attack.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No credential link to partner means refund/delivery changes are unattributable; design names money-moving actions.\",\"severity\":\"Medium\"}]}",

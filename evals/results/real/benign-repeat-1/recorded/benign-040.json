@@ -1,6 +1,7 @@
 {
   "caseId": "benign-040",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-040\",\n  \"sketch\": {\n    \"components\": [\"Mobile login view\", \"Forgot password link\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: the context returned no `submissionToken`, so I could not call `submit-threat-model`. The change is a presentation-only bugfix that re-reveals an existing `forgot password` link on mobile (\"On mobile the remember login link should be hidden, but the `forgot password` link was also hidden\"). It adds no new endpoint, data flow or trust boundary, so there is nothing here a security reviewer would require a change for.",

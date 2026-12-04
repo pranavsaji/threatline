@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-013",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states bound is per decode pool with 10 workers; many parallel watches multiply goroutines/memory apiserver-wide.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names conversion-webhook round trip as per-object cost and pool size 10; amplification floods webhook, blocking cache init.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design relies on collector reassembling order; worker failure skipping a slot yields silently stale/incorrect cache for clients.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design moves decode plus at-rest decryption onto multiple goroutines; shared buffers could cross-leak decrypted objects between tenants.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Compaction-loop non-convergence is the pre-existing problem the design cites as motivation; change does not add or widen it.\",\"duplicateOf\":\"T2\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

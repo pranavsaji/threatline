@@ -1,6 +1,7 @@
 {
   "caseId": "ai-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@f655835",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design indexes all pages incl. HR/finance with similarity-only retrieval; concrete privilege-bypass disclosure attack.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same attack and harm as T1: employee query retrieves restricted HR/finance content.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Retrieved page content passed to LLM supports indirect prompt injection by any page editor.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate embedding index of all pages; stale retrievable copies after restriction/deletion is a distinct concrete attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design has embedding+LLM call per query; unbounded querying exhausting budget/quota is concrete to this feature.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Assistant is disclosure path for sensitive spaces; missing query/answer logging prevents attribution of insider mining.\"}]}",

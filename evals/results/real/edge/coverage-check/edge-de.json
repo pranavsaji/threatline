@@ -1,6 +1,7 @@
 {
   "caseId": "edge-de",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Distinct brute-force mechanism against reusable 30-day token pool; needs its own fix (entropy/rate limiting), not covered by listed reuse threat.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly only sets password and signs in; existing attacker session survives recovery. Concrete and needs own fix.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same as listed threat: leaked reset email giving repeated takeover over long validity; same fix.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Missing record of a security decision (reset request/redemption) the design itself makes; blocks takeover investigation.\",\"severity\":\"Low\"}]}",

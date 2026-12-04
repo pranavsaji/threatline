@@ -1,6 +1,7 @@
 {
   "caseId": "benign-024",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm no-op authorization tests on connector creation; concrete attack creating connectors without credentials.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm untested leader forwarding path; distinct attack trusting internal channel at leader endpoint.\"}]}",

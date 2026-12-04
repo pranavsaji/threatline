@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-024",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design mandates cleartext HTTP for HTTP2 probes and shows operator httpHeaders; sniffing needs node/pod network foothold.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm silent field drop and silent HTTP/1.1 fallback, yielding false health signals and restart loops.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show per-probe transport/client with no limits; malicious container can exhaust kubelet node resources.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct attack: forged 2xx from unauthenticated h2c endpoint keeps compromised container in endpoints; needs pod-network foothold.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

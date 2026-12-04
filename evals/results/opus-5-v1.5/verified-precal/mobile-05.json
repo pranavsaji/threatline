@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows map endpoint keyed only on delivery id returning location and phone; concrete IDOR harvesting attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows client-pushed GPS with no binding to driver session; concrete spoofed-position tampering.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states 10-second updates per driver and live map polling; load/retry-storm saturation is concrete to this pipeline.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design gives no end to tracking; distinct harm of off-shift driver location exposure, separate fix from access control.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly returns driver phone number to customers; excessive personal data exposure distinct from id-guessing.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attack surface as T2: falsified self-reported GPS positions accepted by ingest.\",\"duplicateOf\":\"T2\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-003",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only lets \"users can drag and resize *User Name* columns across Ranger UI listing tables\", a layout/presentation change with no new entry point, permission, data or output.\n\nAutomated abuse of a reachable endpoint: no new endpoint; design only says \"attempt to resize the column header\" — not present.\nStaff/admin screens showing user-supplied content: the Ranger Admin UI listing tables do show \"records with long *User Name* Values\", but the change only alters column width, not how values are rendered or who can reach them — no change to report.\nPrivileged actions without a record: no delete/approve/role/money action in the design — not present.\nCacheable personal documents/pages: no new document or page delivery described — not present.\nAttacker-controlled text into logs/CSV/emails/headers: no export, log or email path in the design — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3003\",\n  \"sketch\": {\n    \"components\": [\"Ranger Admin UI\", \"Audit Listing table\", \"User Listing table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"pii\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

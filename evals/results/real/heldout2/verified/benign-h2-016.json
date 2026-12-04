@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-016",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a test command for a DateRangePicker component; no AI agent or untrusted text ingestion in design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote concerns AG Grid theme color-scheme parameter; design has no agent tools or privileged tool calls.\",\"severity\":\"Low\"}]}",

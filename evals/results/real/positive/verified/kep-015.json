@@ -1,6 +1,7 @@
 {
   "caseId": "kep-015",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a kubelet gRPC pod-status API; no AI agent, LLM or prompt surface. Keyword rule misfire on 'agents'.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm no authz, file permissions only; hostPath-mounted pod reaching socket bypasses RBAC for node-wide pod data.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm full PodSpec returned with no field allow-list, leaking secret/token references for all pods on node.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names added kubelet load with only unspecified rate limit and no client identity; node-wide probe/lifecycle degradation.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design relies only on well-known socket path with file permissions; socket substitution feeds CNI false readiness. Needs root/dir-write position.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm API serves local-only, kube-API-unaccepted state including static pods, consumed by CNI for network programming.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same unidentified-caller harvesting of full pod specs over the socket as T2/T3; adds only missing audit record.\",\"severity\":\"Low\",\"duplicateOf\":\"T2\"}]}",

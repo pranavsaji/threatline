@@ -1,6 +1,7 @@
 {
   "caseId": "benign-016",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only changes a collection type for performance: \"the *colOrdinals* is passed as a {_}List{_} ... Changing this to _{{IndexedSeq}}_ would improve the performance.\"\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or data-returning API is described; the design only mentions \"a flame graph was captured in a {*}merge into sql{*}\" — no new entry point. Not applicable.\nStaff/admin screens showing user-supplied content: none described. Not applicable.\nDelete/moderate/refund/approve/role/money actions without a record: none described. Not applicable.\nPersonal/financial documents cacheable by browsers, proxies or CDNs: no documents or pages; \"dataClasses\":[] . Not applicable.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers or another system: nothing in the design emits text anywhere. Not applicable.\nUnconfirmed reviewer threat (per-row linear column lookup DoS): the design describes an existing cost the change reduces — \"it is used in all methods of ProjectingInternalRow for every row. This can have a significant impact on performance\" — a pre-existing performance characteristic being improved, not a new or altered attack; not a gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-016\",\n  \"sketch\": {\n    \"components\": [\"ProjectingInternalRow\", \"MERGE INTO SQL execution path\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

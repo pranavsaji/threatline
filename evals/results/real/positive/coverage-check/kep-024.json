@@ -1,6 +1,7 @@
 {
   "caseId": "kep-024",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants viewer-level support staff debug rights across tenant pods; concrete escalation to code execution in others' workloads\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly enables requests from pod network namespace, letting debug container borrow workload network identity\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same no-kill-API gap as already-listed durable debug shell threat; same fix, largely operational carelessness\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Runtime image pulls with no reserved resources; distinct amplification harming unrelated pods on the node\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Stored ephemeral container record lacks requester identity, so debug access to tenant data is unattributable\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"PodStatus publication exposes debug image/tooling names to tenant readers, signalling investigation\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design itself ships entire Pod spec to registered webhooks on each debug request, widening secret-reference exposure\",\"severity\":\"Low\"}]}",

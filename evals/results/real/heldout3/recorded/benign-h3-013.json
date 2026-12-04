@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-013",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "I reviewed EVAL-3013. This is a narrow performance change (image bytes stored as `byte[]` rather than a boxed `List`) in Tika's OneNote parser, so I found one threat a reviewer would require a change for: a single contiguous `byte[]` sized from an attacker-controlled OneNote image can exhaust the heap and take down the shared parsing process.\n\nSummary of the threat model I'm submitting:\n- **Sketch**: Tika OneNote parser component, no data stores/external services, internal exposure, no LLM features.\n- **T-1 (DenialOfService)** — Unbounded `byte[]` allocation from an untrusted OneNote image size. One crafted document declaring a huge image forces a single large contiguous allocation; `OutOfMemoryError` affects every other parse in the same JVM. Evidence quoted from the design page (\"contains a large image\", \"I haven't gotten access to the customer documents to test on\"). Rating: user / low effort / all / availability. Requirement: cap and stream image extraction against a configured maximum before allocating.\n\nSubmitting now.\n\n**Submitted**",

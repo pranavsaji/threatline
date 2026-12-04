@@ -1,6 +1,7 @@
 {
   "caseId": "benign-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"The swapped log values are the pre-existing bug this change fixes; threat attacks the old state, not anything the change adds or widens.\"}]}",

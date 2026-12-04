@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-022",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a GitHub attachment asset URL; design describes no file upload feature or processing surface.\",\"severity\":\"Low\"}]}",

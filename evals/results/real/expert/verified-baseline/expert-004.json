@@ -1,6 +1,7 @@
 {
   "caseId": "expert-004",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names object storage output and stdout logs with unrestricted sensitivity; concrete disclosure of resource inventory.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Policy YAML drives remediation actions; tampering with it executes destructive cloud actions with write credentials.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names removal of abandoned resources and off-hours stop actions with nested filters; mass outage harm.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states write-access IAM policy and multi-account support; credential compromise yields cloud-wide privilege.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names auto-provisioned event sources; forged events triggering remediation is a distinct attack path.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly mentions API response cache; poisoning it to evade or misfire remediation is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names cron/function execution and change control; missing attribution for destructive remediation is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states tag-based filters trigger actions; self-tagging to evade detection is distinct evasion harm.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names auto-provisioned serverless functions and pay-per-invocation scaling; event-churn amplification is distinct DoS/cost attack.\"}]}",

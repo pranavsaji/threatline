@@ -1,5 +1,8 @@
 import type { ContextFact } from '@threatline/shared';
 
+/** Bump on any change to the extract prompt (the quarantined extract, which the Engine runs as its injection check); eval recordings carry it. */
+export const EXTRACT_PROMPT_VERSION = 'extract-v1';
+
 const randomNonce = (): string => {
   const b = new Uint8Array(8);
   globalThis.crypto.getRandomValues(b);

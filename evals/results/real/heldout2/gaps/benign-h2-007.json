@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-007",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only proposes to \"State both subsets in the two public Javadocs\", i.e. correcting out-of-date Javadoc text, since \"The documentation is what is out of date.\"\n\nAutomated abuse of a reachable entry point: design describes no sign-in, form, email/SMS or API — it only changes Javadoc wording; no entry point quoted, not applicable.\nStaff/admin screens showing user-supplied content: none in design, not applicable.\nPrivileged actions without a record (delete, refund, role change): none in design, not applicable.\nPersonal/financial documents cacheable by browsers/CDNs: no data classes (\"dataClasses\":[]), not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: design mentions only Javadoc text and a test assertion, not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2007\",\n  \"sketch\": {\n    \"components\": [\"CompilerConfiguration.CLOSURE_PACKING Javadoc\", \"groovy.transform.PackedClosures Javadoc\", \"ClosureWriter#isPackTriggered\", \"ClosurePackCapabilityTest\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

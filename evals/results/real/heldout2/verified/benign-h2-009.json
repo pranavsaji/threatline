@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-009",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the invite link is dead, not that a live reusable invite is published; no such flow added by this change.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes only show mirror timeouts; mirror integrity/checksum weakness is pre-existing and not created or widened here.\"}]}",

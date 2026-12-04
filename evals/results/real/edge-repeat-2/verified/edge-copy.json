@@ -1,6 +1,7 @@
 {
   "caseId": "edge-copy",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only renames sign-in labels; no change to authentication surface, keyword appears in passing.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-001",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3001\",\n  \"sketch\": {\n    \"components\": [\n      \"Database Reports widget\",\n      \"keepassxc-cli db-info\",\n      \"EntryPreviewWidget\",\n      \"PasswordHealth\",\n      \"Clock::toString\",\n      \"TimeInfo\"\n    ],\n    \"dataStores\": [\"KDBX database file\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Local desktop user to local KDBX file\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis change is a display-only fix: it calls `.toLocalTime()` before formatting timestamps that are already stored in UTC, in four existing display sites. The context states \"Stored timestamps, CSV/XML export and the merge conflict messages are unchanged.\" There is no new input, no new trust boundary, no network or LLM feature in the product itself (the AI mention is an authorship disclosure, not a runtime component), and no change to credential handling or access control. I found no threat that would warrant requiring a design change, so the threat list is empty.",

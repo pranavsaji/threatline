@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-018",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show driver-authored opaque groups and scheduler intersection check; false declaration breaks isolation for other tenants.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design concerns device compatibility groups, no personal data handling.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Gate dependency quoted; but silent non-enforcement needs admin gate control or skewed control plane, so harm/reach limited.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unbounded []string and map snapshot quoted; driver flooding degrades cluster-wide scheduling and etcd.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design makes claim-status snapshot authoritative with no stated RBAC/validation; status writer can forge groups.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Asymmetric ungrouped/grouped rule quoted; one group addition strands sibling partitions on accelerators.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same actor publishing colliding group name on incompatible devices causing same unsafe co-allocation as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes confirm cross-counter-set devices never compared; tenant claim can co-allocate exclusive schemes.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Quotes acknowledge re-publication with different groups; unreconciled snapshot admits unsupported co-allocation or strands capacity.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

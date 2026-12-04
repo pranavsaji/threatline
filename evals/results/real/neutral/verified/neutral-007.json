@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-007",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows gang All-or-Nothing with MinCount defaulting to parallelism; tenant-created gangs can pin cluster capacity.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design is Kubernetes scheduling intent structs, no personal data handling introduced.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; no AI agent or tool-calling surface in this design, quote is about PodGroup compilation.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"DisruptionMode All is user-settable on own Job/Deployment, blocking preemption and drains.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Targeted-policies pattern lets parent controller inject scheduling intent into child workloads; confused-deputy path supported by quotes.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design leaves validation to optional library and controller owners, allowing unchecked scheduling intent.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"About dependency/vendoring update process rather than feature behaviour; no concrete attack on the feature itself.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states v1 graduation with v1alpha3 aliases; skew could drop gang/disruption fields, weakening constraints.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Distinct attack: tenant-chosen topology key steers placement/co-residency, not capacity holding.\",\"severity\":\"Medium\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Lifecycle management an explicit non-goal; orphaned PodGroups retain gang/disruption policy with no attribution.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

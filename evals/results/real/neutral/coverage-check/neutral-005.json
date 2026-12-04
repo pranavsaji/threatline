@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-005",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete tenant abuse of documented deletionTimestamp skip to freeze condition and evade cleanup.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"New writer to shared PVC conditions list can clobber resize conditions; tenant can force frequent writes.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New check in shared sync path can block finalizer removal cluster-wide; attaches to quoted dual-function design.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Terminal-state definition quoted; Job PVCs marked Unused leads admins to destroy needed data.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Pod-only usage definition misses snapshot/clone consumers; admin deletes source volume, breaking recovery.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Pod-event enqueue amplification starving cluster-wide controller; distinct from PVC status write flood.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Attacker needs control-plane flag access; otherwise an operational rollback gap, not an attack.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

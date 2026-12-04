@@ -1,6 +1,7 @@
 {
   "caseId": "kep-019",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states secure credential obtention goal and exec plugin boundary; leakage of member cluster tokens is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design standardizes ClusterProfile endpoint properties; attacker-controlled endpoint receiving live credentials is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show identity asserted from local env vars/IP; co-located workload impersonation is supported.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Library grants credentials for any ClusterProfile with no scoping; fleet-wide privilege escalation distinct from T3.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Plugin delivery explicitly out of scope; planted executable gaining controller identity is a distinct attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design declines to mandate OIDC; replay of long-lived static tokens is a distinct weakness.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Credential issuance per controller/profile is named; absent record of who obtained which credential is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Exec per credential acquisition is in design; plugin exhaustion stalling inventory reconciliation is concrete.\"}]}",

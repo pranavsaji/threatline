@@ -1,6 +1,7 @@
 {
   "caseId": "expert-007",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names Longhorn UI as access path with only Kubernetes RBAC as stated control; concrete bypass attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states encryption at rest conditional and replicas store data on physical disks; concrete node-level disclosure.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names multi-disk node storage and lack of capacity limits; concrete tenant exhaustion attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design covers PV/PVC provisioning and attachment with RBAC-only check; concrete cross-tenant volume binding.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names external NFS/S3 backup target and restore validation; concrete tampering of restored data.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design says Manager orchestrates via Kubernetes API; concrete escalation from compromised Manager.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names UI as alternative action path for destructive volume/backup operations; attribution gap is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct path: restore by naming foreign backup, not PV binding; design states only integrity check.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names synchronous cross-node replication and shifts encryption to users; concrete network interception.\"}]}",

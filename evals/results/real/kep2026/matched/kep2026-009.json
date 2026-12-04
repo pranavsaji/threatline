@@ -1,0 +1,78 @@
+{
+  "caseId": "kep2026-009",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe exec probe handler change via Pod patch causing arbitrary command execution in running container.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Pod patch permission becomes command execution inside a running container via probe handler change"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Removing readiness or startup probe forces an unhealthy pod to receive production traffic"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Probe handler on a running pod used to make kubelet-originated requests to internal endpoints"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "A pending container allocation pins a broken probe and prolongs an outage"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "No durable record of who changed or removed a probe on a running container"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Repeated probe edits reset crash loop backoff and let a container be restart-looped at will"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Guaranteed-failing startup probe planted now, detonating on the next container restart"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Probe handler on a running container used to exfiltrate health data out of the cluster"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Lowering terminationGracePeriodSeconds on a liveness probe causes ungraceful kill of a stateful container"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Aggressive probe periods and handlers across many Pods exhaust node and kubelet resources"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Repeated probe add and remove cycles accumulate retained disabled worker state in the kubelet"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Mirror Pod probe patches are not stated as rejected, letting live probes diverge from the static Pod source manifest"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Pod-level probe changes evade template-based review because they are never propagated back to the controller"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-021",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Streaming returns the same objects as existing unary calls to the same privileged CRI socket; exposure pre-exists and audience is unchanged.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm kubelet collects all streamed items in memory while the fail-fast 16MB cap is removed; node-wide OOM.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New stream-close semantics make truncation indistinguishable from completion; but requires a compromised runtime, a node-root position the design grants no one.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Fallback logic is new in this change and UNIMPLEMENTED is its sole trigger; needs compromised/impersonating runtime, so reach is narrower than High.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Unfiltered full-list enumeration already exists in the unary List RPCs over the same privileged socket; change adds no new surface or caller.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same compromised-runtime early-nil truncation misleading kubelet decisions; T3 already names stats and lifecycle consequences.\",\"duplicateOf\":\"T3\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

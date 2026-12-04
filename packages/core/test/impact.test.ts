@@ -45,6 +45,18 @@ describe('applyChangeImpact', () => {
     expect(r.changed.map((t) => t.id)).toEqual(['thr_perf', 'thr_doubt']);
   });
 
+  it('security: one "no security impact" line never un-gates a blocking threat every run raised and the verifier kept', () => {
+    const solid = threat({ id: 'thr_solid', votes: 3, samples: 3, verification: { keep: true, reason: 'the quote shows a public endpoint' } });
+    const split = threat({ id: 'thr_split', votes: 2, samples: 3, verification: { keep: true, reason: 'r' } });
+    const medium = threat({ id: 'thr_med', severity: 'Medium', likelihood: 3, impact: 3, votes: 3, samples: 3, verification: { keep: true, reason: 'r' } });
+    const r = applyChangeImpact([solid, split, medium], none, { rules: true, injectionSuspected: false });
+    expect(r.threats.map((t) => [t.id, Boolean(t.advisory)])).toEqual([['thr_solid', false], ['thr_split', true], ['thr_med', true]]);
+    expect(gateThreats([r.threats[0]!], { blockAtOrAbove: 'High', now: new Date() })[0]!.state).toBe('accepted');
+    // The site's blocking level decides what counts as blocking: at Medium, the corroborated Medium stays gating too.
+    const atMedium = applyChangeImpact([medium], none, { rules: true, injectionSuspected: false, blockAtOrAbove: 'Medium' });
+    expect(atMedium.threats[0]!.advisory).toBeUndefined();
+  });
+
   it('relaxes nothing with a failed run, under suspected injection, on impact "security" or with no answer', () => {
     for (const [impact, opts] of [
       [none, { rules: false, injectionSuspected: false }],

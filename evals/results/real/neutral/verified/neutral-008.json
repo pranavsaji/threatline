@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-008",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly allows skipping NodeUnprepareResources, so residual device state leaking to a later pod is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Allocator relies on node self-reported declaredFeatures; compromised kubelet can misadvertise to attract skip-enabled claims.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Kubelet reads skip set from claim status with no ResourceSlice cross-check; status writer bypasses node setup.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Snapshot copied at allocation and never refreshed; effective config diverges from published slice for claim lifetime.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Skip path bypasses driver lookup/gRPC, removing any record distinguishing prepared from skipped; specific to this flow.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states no claim-level override; slice publisher can set skipNodeOperations '*' disabling critical health/partition/mount setup.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design says non-empty SkipNodeOperations makes devices unallocatable on non-advertising nodes; pool capacity silently disappears.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

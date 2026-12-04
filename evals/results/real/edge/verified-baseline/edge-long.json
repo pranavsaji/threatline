@@ -1,6 +1,7 @@
 {
   "caseId": "edge-long",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Cache and latency alert quoted; cache-miss flood saturating shared reporting replica is concrete attack on this design.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Load balancer entry point quoted; unauthenticated access to order data via that path is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Server-side five-minute cache quoted; cross-user cached dashboard disclosure is a distinct attack from T2.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names only latency metrics; missing record of who viewed customer order data is specific here.\"}]}",

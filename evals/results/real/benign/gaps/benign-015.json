@@ -1,6 +1,7 @@
 {
   "caseId": "benign-015",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only \"Rename it to `splitSemiColon` and update the two call sites (`SparkSQLCLIDriver` and `SqlGraphRegistrationContext`)\", a pure refactor with no behaviour change.\n\nAutomated abuse of a reachable entry point: no entry point in design; design says only \"Rename it to `splitSemiColon` and update the two call sites\" — not applicable.\nStaff/admin screens showing user-supplied content: none; design mentions only `StringUtils` and two internal call sites — not applicable.\nPrivileged actions without a record (delete, refund, role change): none described — not applicable.\nPersonal/financial pages cacheable by browsers or CDNs: none; \"dataClasses\":[] — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: not stated; the method \"no longer returns indices — it returns `List[String]`\" with no output sink described — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-015\",\n  \"sketch\": {\n    \"components\": [\"StringUtils\", \"SparkSQLCLIDriver\", \"SqlGraphRegistrationContext\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

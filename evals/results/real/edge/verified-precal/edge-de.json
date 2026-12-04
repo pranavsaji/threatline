@@ -1,6 +1,7 @@
 {
   "caseId": "edge-de",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show 30-day reusable token and immediate sign-in; concrete takeover attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly states page reveals unregistered email; enumeration attack supported.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Anonymous email-only reset endpoint named in design; flooding/spam harm is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Token brute-force against confirmation link is a distinct attack from leaked-email reuse; supported by quotes.\"}]}",

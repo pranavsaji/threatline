@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-010",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design makes DRA devices preemptable by priority; but attack relies on absent PriorityClass admission, a misconfiguration the design does not suggest.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; no personal data or customer records anywhere in quoted design.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm multi-scheduler coordination is a non-goal, enabling double promises and needless evictions.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design itself describes cascading preemptions from stalled claim reclaim; tenant/driver can stall it.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Transactional capacity maps named; crafted fractional claims could overcommit shared device capacity.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names the t3-t4 device-stealing window; looping tenant steals freed devices, causing repeat evictions.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Held capacity deliberately unexposed; evictions of jobs on scarce hardware cannot be attributed to a preemptor.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Non-persistent state is quoted, but triggering restarts needs operator/host position the design grants no tenant.\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names PreBind binding-condition victims and RemovePod release; stranded accelerator is a narrow nuisance.\",\"severity\":\"Low\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Quotes confirm nodeSelector/allNodes/PodGroup claims are skipped, letting tenants make workloads un-preemptable and invert priority.\",\"severity\":\"High\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Held capacity for a never-binding preemptor is supported by quotes; scarce devices idle for other tenants.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

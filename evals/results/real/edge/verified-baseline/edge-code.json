@@ -1,6 +1,7 @@
 {
   "caseId": "edge-code",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Wildcard LIKE with no limit enables mass harvest of emails/phones; supported by quotes.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows handler with no auth; direct endpoint access by non-support callers is a concrete attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"String concatenation of search box input into SQL is explicit in quoted code.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Leading-wildcard full table scan with no LIMIT is in the quoted query; DoS distinct from harvesting.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same missing authorization on search handler yielding contact data as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unmasked full contact details with no need-to-know check; distinct from bulk scraping and auth absence.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Specific missing audit of who searched which customer's personal data in named console.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Stored payload in customer email/phone rendered in agent's results table; distinct attacker and harm.\"}]}",

@@ -188,13 +188,23 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
       const items = [...req.user.matchAll(/^(T\d+) \[([^\]]+)\]/gm)].map((m) => ({ id: m[1]!, rule: m[2]!.includes('rule') }));
       return JSON.stringify({ verdicts: items.map((i) => ({ id: i.id, keep: !i.rule, reason: i.rule ? 'keyword only' : 'quoted' })) });
     };
-    const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: noImpact, verify: keepAiOnly });
+    // Two of the three runs raise the High threat: the "no security impact" judgement then relaxes it.
+    const twoOfThree = (req: { user: string }, n: number) => (n === 2 ? JSON.stringify({ ...JSON.parse(RUN(req)), threats: JSON.parse(RUN(req)).threats.slice(1) }) : RUN(req));
+    const llm = new FakeLlm({ extract: extract(), propose: twoOfThree, gaps: noImpact, verify: keepAiOnly });
     const { t, threats, reqs } = await run(llm);
     const live = threats.filter((x) => x.state === 'accepted' || x.state === 'needs_human');
     expect(live.length).toBeGreaterThan(0);
     expect(live.every((x) => x.origin === 'agent' && x.advisory?.reason.startsWith('No security impact found in this change: the design only rewords'))).toBe(true);
     expect(reqs.filter((r) => r.status === 'Open')).toEqual([]);
     expect((t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('pass');
+
+    // Security: when every run raised the High threat and the verifier kept it, one "no security impact" line does not
+    // un-gate it (core/impact.ts): the gate blocks on it, and only the Low threat is listed for information.
+    const unanimous = await run(new FakeLlm({ extract: extract(), propose: RUN, gaps: noImpact, verify: keepAiOnly }));
+    const high = unanimous.threats.find((x) => x.origin === 'agent' && x.severity === 'High')!;
+    expect(high).toMatchObject({ state: 'accepted', votes: 3, samples: 3 });
+    expect(high.advisory).toBeUndefined();
+    expect((unanimous.t.verdicts._written.get(ISSUE) as { state: string }).state).toBe('block');
 
     // With a failed run the judgement relaxes nothing: the gate blocks as before.
     let n = 0;

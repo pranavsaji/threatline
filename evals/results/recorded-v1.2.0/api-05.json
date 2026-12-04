@@ -1,5 +1,6 @@
 {
   "caseId": "api-05",
+  "stage": "agent",
   "promptVersion": "v1.2.0",
   "replies": [
     {

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-015",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a kubelet gRPC pod status API; no AI agent or LLM surface. Keyword rule misfire on 'agents'.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm no authz, socket file permissions only; concrete RBAC bypass via hostPath mount.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm full PodSpec returned with no field restriction; concrete disclosure of secret references across tenants.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names added kubelet load and unspecified rate limit; node-wide probe/lifecycle degradation is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show no server identity, clients dial well-known socket; socket substitution misleads CNI decisions.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm kubelet-only and static pod data served to CNI; distinct tampering attack via local state injection.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly bypasses audited kube-API path with no client identity; harvesting pod specs is unrecorded.\"}]}",

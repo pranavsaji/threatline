@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-021",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a Neovim redraw/hit-enter prompt fix; design has no AI agent or prompt-handling surface.\",\"severity\":\"Low\"}]}",

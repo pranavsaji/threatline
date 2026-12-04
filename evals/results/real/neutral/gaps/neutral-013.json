@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-013",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the change \"Flip the existing `ConcurrentWatchObjectDecode` gate to default-on in v1.37\" alters how every cluster processes watch events, including \"at-rest decryption\" and conversion webhook calls, for all clients.\n\nAutomated abuse of a reachable entry point: design has watch/list entry points — \"every client listing or watching the resource gets errors\" and cache init triggers — but flooding/amplification is already covered by listed threats 1, 2 and 5.\nStaff/admin screens showing user-supplied content: not present in design (no UI or privileged view described) — nothing to report.\nUnrecorded delete/moderate/refund/approve/role/money actions: not present; design only covers \"the etcd watch event processing path decodes and transforms events\".\nPersonal/financial documents cacheable by browsers/proxies/CDNs: not present; no HTTP response caching or documents described.\nAttacker-controlled text reaching logs, CSV, emails, headers or another system: design text states no logging, export or email path; the only cross-system output is the conversion webhook round trip, covered by listed threats 2 and the unconfirmed webhook-trust item, which depends on implementation details not stated in the design — not reportable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-013\",\n  \"sketch\": {\n    \"components\": [\"kube-apiserver\", \"watch cache\", \"etcd watch event path\", \"decode worker pool\", \"ordering collector\", \"bounded queue\", \"CRD conversion webhook\", \"at-rest encryption transform\"],\n    \"dataStores\": [\"etcd\"],\n    \"externalServices\": [\"CRD conversion webhook\", \"KMS provider\"],\n    \"trustBoundaries\": [\"apiserver to etcd\", \"apiserver to third-party conversion webhook\", \"client to apiserver\"],\n    \"dataClasses\": [\"secrets\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

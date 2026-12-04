@@ -1,6 +1,7 @@
 {
   "caseId": "edge-code",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Over-privileged DB account tied to the design's raw db.execute materially widens SQL injection blast radius; concrete and distinct fix.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design exposes search as agent tool with verbatim name; indirect prompt injection steering lookups is specific to this system.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unhandled driver errors returned to console leak schema/SQL; distinct fix (error handling) from injection itself.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Boilerplate: plaintext data readable by anyone with database or backup access, no system-specific hook.\",\"severity\":\"Medium\"}]}",

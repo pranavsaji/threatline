@@ -30,9 +30,13 @@ High  Verified  Magic links expire after 15 minutes
 | The check failed or timed out, or the site is out of budget | Waits for a security champion (fails closed) | Shown only |
 | The change contains text that reads like instructions to an AI | Waits for a security champion, whatever the model said | Shown only |
 
-- **The model can only hold, never release.** "Fixed" never removes a block that would apply without the fix check,
-  never verifies an open requirement, and never closes anything. The worst a fooled model can do is say "fixed" about a
-  requirement the tests already verified, which is where Threatline was before the fix check existed.
+- **What the model's "fixed" can and cannot do.** It never verifies an open requirement and never closes anything. It
+  holds a verified requirement it cannot show fixed. And with separation of duties on ([VERIFICATION.md](VERIFICATION.md)),
+  a "fixed" (with a quote code finds on an added line) is one of the two things that let a verification by someone the
+  gate holds count, the other being a security champion's confirmation. So a fooled model can let a developer's own
+  verification count without a champion: that is the release path, its evidence is 14 author-written fake fixes with
+  none called fixed (95% upper bound about 22%), and a site that wants a person every time sets `fixCheckReleases: false`
+  (admin page, "Who can clear the gate"), which makes the fix check hold-only.
 - **Which requirements a check speaks for.** A requirement Verified by CI in the same repository, or Verified with a
   link to the same pull request (whatever query or sub-page the link carries). Evidence from somewhere else (another
   pull request, a Confluence page, a note) is not about this change, so the check leaves it alone. Once a check covered

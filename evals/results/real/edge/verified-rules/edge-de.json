@@ -1,6 +1,7 @@
 {
   "caseId": "edge-de",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states 30-day reusable token and immediate sign-in; concrete takeover via leaked email.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly returns 'not registered' message, enabling account enumeration by anonymous attacker.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Anonymous reset request endpoint named in design; mail flooding is specific to this feature.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct attack: brute-forcing token values without mailbox access, enabled by long-lived reusable tokens.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Missing record of who redeemed the reset link, an action the design names; not a repeat.\"}]}",

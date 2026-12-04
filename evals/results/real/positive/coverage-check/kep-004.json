@@ -1,6 +1,7 @@
 {
   "caseId": "kep-004",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete MITM reading log contents on the insecure path; distinct harm from listed spoofing/tampering threats\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Transport caching could apply insecure transport to non-opting requests; specific to NodeTransport design\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unbounded stream from attacker-controlled backend exhausts apiserver resources; no bounds named\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"If redirect suppression not re-applied on new transport, apiserver's kubelet client cert is exposed\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Operational practice/misconfiguration drift, not an attacker action through the design\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Version-skew serialization bug/confusion, no attacker; not a concrete attack\",\"severity\":\"Low\"}]}",

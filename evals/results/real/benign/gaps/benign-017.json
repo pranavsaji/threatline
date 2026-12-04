@@ -1,6 +1,7 @@
 {
   "caseId": "benign-017",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only states \"We might be able to get a small performance win by pipelining these steps, using an imperative loop to append fields to a StringBuilder as soon as they're retrieved\", a speed optimization of work the system already did.\n\nAutomated abuse of a reachable entry point: no entry point in design — it describes \"a job which ends up calling {{org.apache.spark.sql.Row.toString}} on every row in a massive dataset\"; no sign-in, form, page or API. Not applicable.\nStaff/admin screens showing user-supplied content: none; design mentions no UI or privileged screen. Not applicable.\nPrivileged actions without a record (delete, refund, roles, money): none; deterministic signals say `\"paymentFlow\":false,\"auth\":false`. Not applicable.\nPersonal/financial documents cacheable by browsers or CDNs: none; `\"dataClasses\":[]` and no pages served. Not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: the design only changes how a string is built internally — \"turning that array into a string with {{mkString}}\" — with no stated sink or export. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-017\",\n  \"sketch\": {\n    \"components\": [\"Spark SQL Row.toString\", \"batch job\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-025",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quoted existing log line already contains host and realm; the change does not add or widen this exposure, and hostname-only logging is generic hygiene.\",\"severity\":\"Low\"}]}",

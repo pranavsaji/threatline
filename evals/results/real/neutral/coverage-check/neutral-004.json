@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-004",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: lease writer with update/delete forces gate closed and permanent exit since recovery never re-acquires; design flags non-goal.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Specific gap: hijacked CONNECT streams survive gate closure, breaking mutual exclusion the gate enforces.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Partial-failure consistency bug from cancellation, no attacker position or concrete adversary action.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Duplicate informer list/watch load from zombie holder plus new leader amplifies load on already-degraded apiserver; no deadline.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same indefinite-stall-with-healthy-probe harm and fix as listed threats 2 and 4.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats listed threat 1: in-process code using ungated rest.Config to bypass the write gate.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Caller-side misclassification bug/missing handling; no attacker, and gate-state reporting repudiation already listed.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

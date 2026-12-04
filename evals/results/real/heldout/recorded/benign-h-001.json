@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-001",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-001\",\n  \"sketch\": {\n    \"components\": [\"conf/shiro.ini.template\", \"KerberosAuthenticationFilter\", \"KnoxAuthenticationFilter\", \"docs/setup/security/shiro_authentication.md\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"zeppelin.apache.org docs site\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item only corrects stale documentation URLs in a configuration template comment and two authentication guidance messages (\"Update the stale Shiro authentication documentation URLs in all current pointers to the current docs address\"), and explicitly requires that \"The rest of the comment/message text and surrounding configuration/code are left unchanged.\" No authentication logic, data handling, trust boundary or external interface changes, so there are no threats a reviewer would require a change for.",

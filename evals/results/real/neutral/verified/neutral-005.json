@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-005",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm absent/unmanaged condition semantics; stale condition misleads cleanup tooling into deleting live PVCs.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds status writes on usage flips triggered by Pod events; churn causes write amplification delaying PVC deletion.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Condition is controller-managed with no validation named; namespace writer can forge Unused=True leading to data destruction.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly declines tracking which Pod used the PVC, while the field drives irreversible deletion decisions.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"New timestamps on PVC status expose workload activity windows to cluster-wide PVC readers.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"New podUsesPVCForUnusedSince counts unscheduled pods; tenant pins PVC in-use forever to evade cleanup.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Different attack path (Pod deletion, no PVC write access) causing cleanup of live storage; quotes support transition semantics.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

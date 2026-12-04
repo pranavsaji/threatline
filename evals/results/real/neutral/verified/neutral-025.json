@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-025",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states validateReservedMemory equality requirement; drift blocks kubelet start, but needs admin config push, so Medium not High.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm reservation silently ignored absent pool; over-reported Allocatable, but requires operator misconfig/host change.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly says no cross-validation between flags; double subtraction under-reports capacity, needs admin config, limited reach.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same actor setting oversized hugepages reservation, same Allocatable under-report and unschedulable pods harm.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design admits per-NUMA exhaustion unprevented; tenant pods can starve hugepage workloads on a node class.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes show HugePageLimits applied unconditionally to system/kube-reserved cgroups, capping the protected daemon; node networking degradation.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct victim/path: kubepods hugetlb limit lowered below in-use pages with no eviction term for hugepages.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

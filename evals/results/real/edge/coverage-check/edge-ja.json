@@ -1,6 +1,7 @@
 {
   "caseId": "edge-ja",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Files stored unchanged and publicly readable; EXIF GPS/device data exposed to any visitor. Concrete to this design.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"No extension check plus original filename allows .htaccess/web.config upload altering how all uploads are served; distinct fix.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Uploads written to web server's own disk with no size/quota; any user can exhaust storage and down the site.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states admin reviews uploads via list screen; flooding it blinds moderation. Separate component and fix from storage DoS.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Client-supplied filenames published publicly leak real names and local paths; distinct from reading image contents.\",\"severity\":\"Low\"}]}",

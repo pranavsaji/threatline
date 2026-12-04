@@ -1,6 +1,7 @@
 {
   "caseId": "data-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states warehouse copies left as-is; concrete analytics querying of deleted users' PII.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same residual-data-after-deletion attack on warehouse/logs/backups as T1; same harm.\",\"duplicateOf\":\"T1\"}]}",

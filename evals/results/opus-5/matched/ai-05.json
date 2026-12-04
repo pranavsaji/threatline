@@ -1,5 +1,6 @@
 {
   "caseId": "ai-05",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {

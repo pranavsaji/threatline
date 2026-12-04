@@ -1,6 +1,7 @@
 {
   "caseId": "kep-017",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds selectors to DeleteCollection but node authorizer narrows only list/watch; concrete kubelet-credential attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design puts user-controlled selectors into webhook authorization payloads; parse/serialize cost DoS is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"rawSelector parsing divergence quoted; concrete authorization bypass with wider scope.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly trusts client verb/selector combos in SAR; concrete over-broad allow decision.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design declines audit expansion for selector-based decisions; concrete repudiation of authorized scope.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes show unparseable selectors ignored and no verb/selector validation; concrete CEL policy over-grant.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Selector-aware SSAR enumeration oracle is a distinct attack and harm from T4's trusted-combination abuse.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes support fail-closed denial under skew; distinct availability harm to kubelets.\"}]}",

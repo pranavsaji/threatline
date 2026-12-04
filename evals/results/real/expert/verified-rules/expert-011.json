@@ -1,6 +1,7 @@
 {
   "caseId": "expert-011",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[\n{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states GitHub Actions/CodePipeline deploy static app; supply-chain tampering of published bundle is concrete.\"},\n{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design includes JSON import and rendering of user-supplied statements; stored XSS reading local storage is concrete.\"},\n{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; design explicitly has no authentication, change adds no sign-in surface.\"},\n{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names JSON/Markdown/PDF exports of user-supplied content; leak of unmitigated threats is concrete.\"},\n{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names CloudFront, S3 website bucket and WebACL; bypassing WAF via bucket endpoint is concrete.\"},\n{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names GitHub Pages shared origin plus 100% local storage; cross-project same-origin data read is concrete.\"},\n{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design shows URL-driven mode and local-storage workspaces; crafted link seeding workspaces is distinct attack.\"},\n{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states browser-only storage with no backend; loss/wipe of sole copy is concrete availability harm.\"},\n{\"id\":\"T9\",\"keep\":false,\"reason\":\"Same injected content from shared JSON rendering; duplicate of injection threat T2.\",\"duplicateOf\":\"T2\"},\n{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design names mitigation status changes with no backend or history; missing attribution for sign-off is specific.\"}\n]}",

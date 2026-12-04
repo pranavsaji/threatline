@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-003",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a Kubernetes checkpoint KEP; no AI agent or prompt surface; keyword appears only in passing mention of LLM workloads.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show name-only matching and cluster-wide watch on namespaced object, enabling cross-namespace memory capture.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm on-node archives of in-memory state with no retention or encryption described.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly notes session keys/RNG state need refresh and warm-start clones from one checkpoint.\",\"severity\":\"Medium\",\"note\":\"reach limited to clones of attacker-observable workload\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"restoreFrom field with no described ownership check lets attacker resurrect another workload's memory state.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"No AI agent or tools in this Kubernetes checkpoint design; keyword rule misfires on 'execute'.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quote shows sandbox config read from checkpoint, not admitted spec, enabling privilege bypass on restore.\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes confirm health-check suspension and freeze during checkpoint of Running Pod; repeatable stall.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Deferred quotas/GC named explicitly; disk fill causes eviction of unrelated workloads.\",\"severity\":\"Medium\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Cluster-wide kubelet watch quoted; write amplification to every node is a distinct DoS from storage exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Design defers storage attribution and writes status on the object; no requester record for memory dumps.\",\"severity\":\"Low\"},{\"id\":\"T12\",\"keep\":true,\"reason\":\"Quotes confirm unsatisfiable restores stay Pending and retry forever; distinct resource exhaustion path.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-009",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Exec probe reads live container data and egresses it to attacker host; distinct mechanism from internal-endpoint SSRF threat.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quoted preserved terminationGracePeriodSeconds field lets pod-patch holder force ungraceful kill and corrupt stateful data.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding kubelet probe workers with minimal periods and expensive exec handlers exhausts node resources for co-tenants.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Churn-driven retained disabled workers and reconcile passes grow kubelet memory/work; distinct from CPU flooding fix.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Rejection list omits mirror Pods, so live control-plane probes could diverge from audited source manifest.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Pod-level probe edits never propagate to template, so GitOps/template-diff review cannot detect weakened probes.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Event flooding buries the only record of the hostile probe change; distinct from absence-of-record threat.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Propagation lag and declined acknowledgement feature; operational limitation with no attacker.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

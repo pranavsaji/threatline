@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-023",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds default-level error strings consumed by fleet log stores; leak of node internals is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design places checker error text into structured fields queried by operators; log forgery plausible.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design makes failures default-level per interval with only optional rate limiting; journal/disk flooding concrete.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states blocking calls may produce no diagnostic entry, undermining the restart evidence stories rely on.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states diagnostics are best effort and may not persist; evidence loss during restart is concrete.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

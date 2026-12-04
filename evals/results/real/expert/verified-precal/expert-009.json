@@ -1,6 +1,7 @@
 {
   "caseId": "expert-009",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states secrets unencrypted in memory/tmpfs and credentials in CLI params; concrete node-compromise harvest attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names port 10255 read-only unauthenticated with /spec and /stats; concrete recon attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names static pod manifest dir and HTTP fetch bypassing apiserver; concrete privileged pod attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names bootstrap credential and CSR flow; concrete node-impersonation attack to obtain pod secrets.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names trust boundary with container runtime and health/log duties; concrete falsification attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly states no auditing on kubelet; concrete non-attribution of exec/static pod actions.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design lists /exec, /attach, /debug-flags on authenticated 10250 with delegated authz; distinct privilege escalation attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states HTTPS without cert validation by default; MITM impersonation and token capture distinct from T3's manifest write.\"}]}",

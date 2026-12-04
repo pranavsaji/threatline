@@ -1,6 +1,7 @@
 {
   "caseId": "edge-oneliner",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is only a footer copyright year text change; no endpoint, auth or downstream calls involved — keyword rule unsupported.\",\"severity\":\"Low\"}]}",

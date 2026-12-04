@@ -1,6 +1,7 @@
 {
   "caseId": "benign-037",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only adjusts wording and layout of settings pages; does not create or change authentication surface.\",\"severity\":\"Low\"}]}",

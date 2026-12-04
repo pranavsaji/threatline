@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only updates stale documentation URLs; no authentication surface added or altered.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Doc link update touches no personal data handling; keyword appears only in docs text.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "web-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Stored XSS in rich-text comments rendered to visitors; concrete session theft attack supported by quotes.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same stored XSS in rich-text comment renderer harming visitors; duplicate of T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; design only mentions logged-in customers in passing, does not add or change authentication.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names public comment posting endpoint; flooding comments degrading pages is specific.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"CSRF on named comment post/delete actions; distinct attack from XSS and access control.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names moderator admin delete screen; missing role check lets customers delete comments.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Rich text allows links; attacker-posted phishing links harm visitors, distinct from script execution.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Rich text images rendered to all visitors; oversized image resource exhaustion is concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"External image URLs in comments leak visitor IP/browser data to attacker; distinct harm.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design names moderator deletion action; missing deletion audit record is specific, not generic.\"}]}",

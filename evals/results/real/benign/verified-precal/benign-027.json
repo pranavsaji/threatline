@@ -1,6 +1,7 @@
 {
   "caseId": "benign-027",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a flaky test fix; 'Login successful' is only an asserted log string, no sign-in surface added or changed.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword 'keytab' appears only in a test log assertion string; change does not create or alter secret handling.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Concerns test assertion output and CI build logs — how the change is made, not what a feature does.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Threat is that a test checks too little / is flaky — explicitly out of scope for review.\"}]}",

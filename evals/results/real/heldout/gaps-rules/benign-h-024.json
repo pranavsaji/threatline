@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-024",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed items:\n- Automated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"updates `tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageStatistics/ChatMessageStatistics.svelte` to use consistent `toLocaleString()` formatting\". Not present.\n- Staff/admin screens showing user-supplied content: design mentions only numeric stats (\"tokensPerSecond\", \"agenticTimings!.toolCallsCount\"); no privileged screen or user-supplied content. Not present.\n- Delete/moderate/refund/approve/role-change without a record: no such action; design \"adds a new `fixedFormatter` to the top of the file that is used to format stats with fraction digits\". Not present.\n- Cacheable personal/financial documents: no documents or pages of personal data named; \"paymentFlow\":false, \"dataClasses\":[]. Not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers: the formatted values are numeric stats (\"promptTokens\", \"turns\"); no export, log or header sink stated. Not present.\n- Single-reviewer threats: \"(none)\".\n\nNo gaps found; the design as written is a client-side number-formatting change.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-024\",\n  \"sketch\": {\n    \"components\": [\"ChatMessageStatistics.svelte\", \"webui chat UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}\n```",

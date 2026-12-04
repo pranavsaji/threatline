@@ -1,0 +1,63 @@
+{
+  "caseId": "kep2026-007",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Both cover in-container code stripping/overwriting audit ID breaking attribution for descendants.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe env values leaking via kubelet URL query parameters into logs.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe caller-injected PATH/LD_PRELOAD-style env vars overriding container environment via exec.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Caller-supplied env vars are injected unfiltered and override the container's own environment"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Values passed as exec env vars leak to every process in the container and to node logs"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Caller-supplied --env can set KUBERNETES_EXEC_AUDIT_ID when only ExecEnvVar is enabled"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Env names and values placed in the kubelet URL allow query parameter smuggling"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unbounded env list from the caller exhausts kubelet and runtime limits"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Kubelet trusts the env query parameter from any direct caller, bypassing the API server entirely"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "In-container processes can strip or rewrite the audit ID so descendant commands lose attribution"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Audit ID captured from another user's exec session and re-exported to misattribute commands"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "Backgrounded process inherits a legitimate session's audit ID and launders later activity"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Caller env values from PodExecOptions.Env are persisted in API server audit records"
+    }
+  ]
+}

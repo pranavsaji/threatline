@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-005",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only says \"Documentation: Add description for OAuth2 password grant type setup\" / \"it is beneficial to update the documentation to reflect this\", which changes documentation text only and adds no entry point, check, data flow or dependency.\n\n- Automated abuse of a reachable endpoint: no endpoint added; the change is \"update the documentation to reflect this\" — not present.\n- Staff/admin screens showing user-supplied content: none in design — not present.\n- Delete/moderate/refund/approve/role-change without a record: no such action; \"Add description for OAuth2 password grant type setup\" — not present.\n- Personal/financial documents cacheable by browsers or CDNs: no pages or documents served — not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers: no data flow described — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3005\",\n  \"sketch\": {\n    \"components\": [\"Prometheus documentation\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

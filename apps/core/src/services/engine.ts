@@ -255,7 +255,7 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   // listed as advisory and gate nothing, except a Critical the verifier kept. Champion decisions are never touched.
   const impact = await changeImpactOf(deps, review);
   // Keyword-rule threats no answering run raised are listed for information the same way (kind `rules`).
-  const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value, taintedFacts: tainted });
+  const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value, taintedFacts: tainted, blockAtOrAbove });
   const changedIds = new Set([...verified.changed, ...relaxed.changed].map((t) => t.id));
   const applied = { changed: relaxed.threats.filter((t) => changedIds.has(t.id)) };
   for (const t of applied.changed) {

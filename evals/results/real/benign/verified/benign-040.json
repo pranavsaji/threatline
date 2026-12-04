@@ -1,6 +1,7 @@
 {
   "caseId": "benign-040",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic credential-theft threat; change only unhides a link, adds no authentication surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Concerns unchecked test boxes and how the change is made, plus speculative shared CSS rule.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Lower: enumeration behaviour pre-exists on the reset endpoint; change only adds a mobile entry point to it.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Lower: unauthenticated email-sending endpoint pre-exists; change only restores the mobile link, nuisance-level reach.\",\"severity\":\"Low\"}]}",

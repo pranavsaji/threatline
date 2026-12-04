@@ -1,6 +1,9 @@
 import type { ArchitectureSketch, ContextFact } from '@threatline/shared';
 import type { EvidenceItem } from './schemas.js';
 
+/** Bump on any change to the proposal prompt (path `pipeline`, the earlier extract→propose design); eval recordings carry it. */
+export const PROPOSE_PROMPT_VERSION = 'propose-v1';
+
 const LENSES = [
   'Start from the data stores and work outwards.',
   'Start from each trust boundary and ask what crosses it.',

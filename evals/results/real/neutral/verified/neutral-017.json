@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-017",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms Identifier-keyed serializations cache per drop variant; authenticated watcher can multiply cache entries and serializations.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names migration removing informer transforms and leaves fallback clause to implementation; skew breaks controller/scheduler requests.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly describes partial path copy of shared cached object with no watch-cache changes; mutation would corrupt other watchers.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states ExtractInto silently returns empty for opted-out clients with no guardrail; SSA apply wipes owned fields.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Rule-based; quote mentions managedFields size, not any unauthenticated public endpoint created or changed here.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design drops managedFields attribution from all responses for in-tree clients, removing the client-visible record of who set fields.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Depends on how an empty-vs-absent value is sent/parsed in the write path, not on what the design states.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

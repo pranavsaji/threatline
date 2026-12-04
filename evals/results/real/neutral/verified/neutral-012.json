@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-012",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states admission is written against internal types and removes internal registration/methods; policy bypass plausible.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names autoscaling/v1 deferred defaulting and hub retirement; severity lowered as reach is limited to a few groups' default fields.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Severity lowered: design states no known built-in API requires a server-only type, so exposure is speculative and narrow.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show explicit deep-copy opt-out and per-watcher conversion; shared-memory mutation of cached objects is concrete.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"About test/fuzz coverage of the change rather than feature behaviour; hygiene of how change is made.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct path: PATCH unsafe convert and deferred GVK stamp on now-shared memory; design flags these for review.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"RBAC aliases plus removed deepcopy could let mutation of authorizer-held rules; distinct victim and harm (privilege escalation).\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Test harness coverage weakening; about how the change is verified, not feature behaviour.\",\"duplicateOf\":\"T5\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design explicitly changes field-management HubGroupVersion; managedFields ownership loss on existing objects is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design changes encoding config and allows revert; skew decode failures disrupt reads/watches for that resource.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

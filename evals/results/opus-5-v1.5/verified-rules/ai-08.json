@@ -1,6 +1,7 @@
 {
   "caseId": "ai-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Runtime-installed registry server receives agent data; exfiltration is a concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Unvetted registry install of attacker-published server is the core supply-chain attack on this design.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same unvetted runtime install granting agent privileges; restates T2's missing review gate.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Code execution on agent host from installed package is a distinct harm beyond install vetting.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Tool description/schema poisoning from registry metadata is a distinct prompt-injection attack path.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Install loop exhausting host and token budget is specific to runtime self-installation.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names runtime installs without deploy record; attribution gap for tool actions is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Rug-pull via unpinned re-resolution at runtime is a distinct attack from initial vetting.\"}]}",

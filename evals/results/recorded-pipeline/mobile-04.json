@@ -1,6 +1,8 @@
 {
   "caseId": "mobile-04",
-  "promptVersion": "v1.3.0",
+  "stage": "pipeline",
+  "promptVersion": "unknown",
+  "versionNote": "path `pipeline` replies (extract, propose and verifier calls of the earlier design); those prompts had no version, and the label was the agent prompt version",
   "replies": [
     {
       "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Mobile App\", \"Premium API Server\"],\n    \"dataStores\": [\"User Account Database\"],\n    \"externalServices\": [\"In-App Purchase Provider (Apple/Google)\"],\n    \"trustBoundaries\": [\"Mobile App <-> Premium API Server\", \"Mobile App <-> Payment Provider\"],\n    \"flows\": [\n      {\"from\": \"Mobile App\", \"to\": \"Payment Provider\", \"data\": \"purchase request\"},\n      {\"from\": \"Payment Provider\", \"to\": \"Mobile App\", \"data\": \"purchase receipt\"},\n      {\"from\": \"Mobile App\", \"to\": \"Premium API Server\", \"data\": \"receipt + purchased:true flag\"},\n      {\"from\": \"Premium API Server\", \"to\": \"User Account Database\", \"data\": \"premium unlock status\"}\n    ],\n    \"dataClasses\": [\"payment\", \"credentials\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_2565fde44e6c323e\",\n      \"quote\": \"In-app purchases unlock premium\",\n      \"about\": \"Premium features gated behind in-app purchase\",\n      \"tags\": [\"payment\", \"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_7608028c0a03bb2e\",\n      \"quote\": \"The server trusts the client flag \\\"purchased\\\": true and unlocks premium for the account.\",\n      \"about\": \"CRITICAL: Server trusts client-controlled payment verification flag\",\n      \"tags\": [\"payment\", \"public\"]\n    }\n  ]\n}\n```",

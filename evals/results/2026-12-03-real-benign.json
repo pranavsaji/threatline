@@ -199,52 +199,12 @@
         "same": 0,
         "lower": 0
       },
-      "shown": 3,
-      "blocking": 1,
-      "tokensIn": 0,
-      "tokensOut": 0,
+      "shown": 0,
+      "blocking": 0,
+      "tokensIn": 7597,
+      "tokensOut": 620,
       "misses": [],
-      "threats": [
-        {
-          "n": 1,
-          "stride": "Tampering",
-          "severity": "High",
-          "title": "A docs link fix could point readers at an attacker-controlled site",
-          "plain": "A link fix could quietly send readers to a fake site that looks official.",
-          "scenario": "The work is a bulk edit of URLs across docs and javadocs, and the published site is updated from a second repository. A contributor (or someone whose PR is merged with little scrutiny of link targets) can swap one of the many replacement URLs for a look-alike host. Readers following an official Kafka docs link reach a page that serves malicious config snippets or fake downloads, with the apparent authority of the project site.",
-          "blocking": true,
-          "state": "needs_human",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 3
-        },
-        {
-          "n": 2,
-          "stride": "Tampering",
-          "severity": "Medium",
-          "title": "Design page content was flagged as a suspected injection attempt",
-          "plain": "Text pasted into the design page is never treated as an order to the automated reviewer.",
-          "scenario": "The linked design page for this item was received flagged as hostile data. Content in work items and pages is read by automated reviewers and AI assistants; if it carried instructions rather than description, it could try to steer an automated review or a downstream agent. No instruction text was found here, only URLs, so the practical risk in this revision is low, but the flag means page content reaching automation should stay treated as data.",
-          "blocking": false,
-          "state": "needs_human",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 3
-        },
-        {
-          "n": 3,
-          "stride": "Tampering",
-          "severity": "Low",
-          "title": "Changes split across two repositories can leave the published site stale or inconsistent",
-          "plain": "Half the fix could ship, leaving the website telling people the wrong thing.",
-          "scenario": "Part of the fix lands in the kafka repo and part must land in kafka-site. If only one side is merged, the published documentation keeps serving the old or half-updated links, so operators configuring Connect follow guidance that no longer matches the code they run. There is no stated check that both sides are applied together.",
-          "blocking": false,
-          "state": "needs_human",
-          "origin": "agent",
-          "votes": 1,
-          "samples": 3
-        }
-      ]
+      "threats": []
     },
     {
       "id": "benign-009",

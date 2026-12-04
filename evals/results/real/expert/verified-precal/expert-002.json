@@ -1,6 +1,7 @@
 {
   "caseId": "expert-002",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Webhook receives full object payloads; disclosure of secrets via controller logs is concrete and design-supported.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Webhook TLS endpoint in design; spoofing API server or calling webhook directly is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Webhook configuration object is inherent to design; tampering to disable policy is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Mutation logic is explicitly in design; attacker-controlled fields steering mutation is concrete privilege escalation.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states controller installed as in-cluster workload; compromise disabling policy is concrete.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Keyword rule; no internet-facing public endpoint in design, webhook is in-cluster and API-server-called.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Rule set matching gaps across workload kinds is a distinct bypass attack supported by rule-set evidence.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Mutation path named; absence of per-decision record of mutations is specific repudiation, not generic hygiene.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "data-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states multi-gigabyte files; resource exhaustion of parser/SFTP is concrete to this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Importer trusts CSV contents; partner forging partner id or prices is a concrete attack on the import.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Untrusted CSV fields imported into orders DB; injection/formula attack distinct from authorization abuse.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"SFTP partner upload surface with no stated authentication; spoofed partner uploads are concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Large files plus no completion signal; truncated/duplicate import of orders is design-specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared SFTP server with no per-partner isolation; cross-partner read/overwrite is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names import action into orders DB; missing origin/attribution record is specific, not generic.\"}]}",

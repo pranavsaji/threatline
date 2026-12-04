@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-006",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; design is a Kubernetes pod-network KEP with no AI agent surface, quote is an incidental phrase.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states NetworkPolicy cannot apply to isolated pods; tenant plus DRA/VM NIC gains unrestrictable connectivity.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; no agent tools in this design, quote is unrelated runtime-class text.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Optional never-defaulted field plus skew/gate-off can silently attach a meant-to-be-isolated sensitive workload to the pod network.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Lower: requires attacker already controlling a node or patched kubelet, a position the design grants no tenant.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct harm: mounted sensitive data and retained SA token exfiltrated once delegated interface appears; design keeps token mounting.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design rejects network probes and marks pod Ready without IP; hung pods keep receiving work.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states endpoint controllers never select isolated pods despite matching selectors, with no validation error; Service blackholes.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design injects cluster resolvers and Service IP env vars into isolated sandboxes, giving internal-service reconnaissance.\",\"severity\":\"Low\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Empty podIP with delegated traffic-carrying interfaces removes the join key forensics tooling needs to attribute flows.\",\"severity\":\"Low\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Design confirms rejection happens after scheduling with Failed pods and no rate limit; recreate loop burns scheduler capacity.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-009",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows client-set parent reference with no ownership/authorization check; cross-tenant policy inheritance is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design admits NP-hard multi-level bin packing with deferred optimization; tenant-submitted hierarchies can stall scheduling.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; evidence is an unrelated KEP link. No personal data in this scheduling design.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names minGroupCount gating and unoptimized partial cases; unsatisfiable hierarchy can hoard capacity.\",\"severity\":\"Medium\",\"duplicateOf\":null},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Topology domains resolved in group status; readers can map hardware topology and co-tenant placement. Narrow leak.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states collective preemption fate-sharing across subtree; amplified eviction of whole workload tree.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design introduces cascading subtree preemption policies; missing attribution of which policy/group caused mass eviction.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Validation named covers only depth and list size; cycles in parent refs break subtree walks. Distinct from T2.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Client-set WorkloadRef links runtime groups to policy templates with no stated ownership check; distinct from parentRef.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

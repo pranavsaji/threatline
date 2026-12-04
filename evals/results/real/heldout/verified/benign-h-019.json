@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-019",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only lowers a log level; tables are skipped by pre-existing config behaviour, and no concrete attacker action on the feature is shown.\"}]}",

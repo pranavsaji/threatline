@@ -1,6 +1,7 @@
 {
   "caseId": "data-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has support deleting accounts directly in main DB with no scoping; concrete insider abuse.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly leaves warehouse, logs, backups copies; concrete disclosure of supposedly deleted personal data.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design shows customer deletion requests actioned by support with no verification; concrete impersonation attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Retained copies plus flag-only deletion enable silent restoration; distinct attack and harm from T2.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names manual privileged deletion action with no record of requester or operator; specific accountability gap.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Flag-only deletion in design; continued session/token access after deletion is a distinct harm.\"}]}",

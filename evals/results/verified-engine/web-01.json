@@ -1,6 +1,7 @@
 {
   "caseId": "web-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states token valid 24 hours; reuse after password change is concrete attack on this flow.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names email-address reset request endpoint; flooding of that public endpoint is specific.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Token in link opening public page; leakage via logs/history is concrete and distinct.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Rule-based, generic; design concerns reset tokens, not cross-user personal data records.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states user logged in immediately; stolen token yielding session is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Session handling at reset is in scope; attacker retaining old session is distinct harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design sends reset link by email; interception of token in transit is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Reset request by email address enables account enumeration via response differences.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Token guessing against public reset page with 24-hour window is a distinct attack.\"}]}",

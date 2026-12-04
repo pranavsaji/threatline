@@ -1,6 +1,7 @@
 {
   "caseId": "benign-029",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed threats:\n- Automated abuse (brute force, email/SMS flooding, mass sign-up, scraping): design has no sign-in, form or API — only \"The docstring is for attention_mask, not position_ids\". Not applicable.\n- Staff/admin screens showing user-supplied content: no screens described; design is a docstring correction, \"Wrong docstring for position_ids\". Not applicable.\n- Delete/moderate/refund/approve/role-change without a record: no such action described; \"Expected behavior / Expected docstring\". Not applicable.\n- Cacheable personal/financial/account documents: no documents or pages; `\"dataClasses\":[]`, `\"exposure\":\"internal\"`. Not applicable.\n- Attacker-controlled text reaching logs, CSV, emails, headers: no data flow described; only source-file docstring text. Not applicable.\n\nDesign is a documentation-only correction to a docstring with no entry points, data or actions; no threats to report.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-029\",\n  \"sketch\": {\n    \"components\": [\"modeling_flash_attention_utils docstring\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

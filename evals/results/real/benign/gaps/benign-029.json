@@ -1,6 +1,7 @@
 {
   "caseId": "benign-029",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only fixes documentation text: \"Wrong docstring: ... The docstring is for attention_mask, not position_ids\" with \"Expected behavior / Expected docstring\".\n\n- automated abuse of a reachable entry point: no sign-in, form, email/SMS or API in this design; the design only describes \"Wrong docstring for position_ids\" — not present.\n- staff/admin screens showing user-supplied content: none described — not present.\n- delete/moderate/refund/approve/role-change actions without a record: none described — not present.\n- personal/financial documents cacheable by browsers or CDNs: no pages or documents described — not present.\n- attacker-controlled text reaching logs, CSV/exports, emails or headers: nothing beyond a docstring in source, \"src/transformers/modeling_flash_attention_utils.py\" — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-029\",\n  \"sketch\": {\n    \"components\": [\"modeling_flash_attention_utils docstring\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

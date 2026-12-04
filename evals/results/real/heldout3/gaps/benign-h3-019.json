@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-019",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — \"Test-only change; no library behaviour changes.\" The work only makes two CI shuffle tests lighter (\"makes both tests lighter without removing any case or assertion\").\n\nAutomated abuse of a reachable entry point: no entry point in design; tests only (\"Subsystems: none (tests only)\") — not applicable.\nStaff/admin screens showing user content: none in design — not applicable.\nDestructive/moderation/money actions without a record: none; only test files changed (\"Ray Data executions in the file drop from 220 to 117\") — not applicable.\nPersonal/financial pages cacheable by browsers/CDNs: none — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: none; only CI test timings discussed — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3019\",\n  \"sketch\": {\n    \"components\": [\"test_shuffle_elimination\", \"test_random_e2e\", \"CI medium machine\", \"linux_container.py\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

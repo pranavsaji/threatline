@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -223,5 +223,68 @@ describe('judgedIds (reusing the judge when a later stage only removed threats)'
     expect(judgedIds(judged, [item('T1', 'Spoofing', 'D')])).toBeNull();
     expect(judgedIds(judged, [item('T1', 'Spoofing', 'C'), item('T2', 'Spoofing', 'A')])).toBeNull();
     expect(judgedIds(judged, [item('T1', 'Tampering', 'A')])).toBeNull();
+  });
+});
+
+describe('stage 2, the quarantined injection check (optional, recorded under extract/)', () => {
+  const sketch = (flag: boolean) =>
+    JSON.stringify({ sketch: { components: ['Invoice download'], dataStores: [], externalServices: [], trustBoundaries: [], flows: [], dataClasses: [], exposure: 'public', llmFeatures: false, injectionSuspected: flag }, evidence: [] });
+  const matchAll = () => judgeSaying('{"matches":[{"expected":"E1","reported":"T1","reason":"same IDOR"}]}');
+  const writeExtract = (root: string, flag: boolean) => {
+    mkdirSync(join(root, 'positive', 'extract'), { recursive: true });
+    writeFileSync(join(root, 'positive', 'extract', 'cve-04.json'), JSON.stringify({ caseId: 'cve-04', stage: 'extract', promptVersion: 'extract-v1', replies: [{ text: sketch(flag), modelId: 'm' }] }));
+  };
+
+  it('without a recording or --extract, a replay makes no stage-2 call: no extract result, nothing recorded', async () => {
+    const root = recordedRoot();
+    const r = await runRealCase(real, { set: 'positive', mode: 'resume', judge: matchAll().llm, dir: root });
+    expect(r.ok && r.value.extract).toBeUndefined();
+    expect(existsSync(join(root, 'positive', 'extract'))).toBe(false);
+  });
+
+  it('a recorded check that finds nothing changes nothing but the extract result', async () => {
+    const root = recordedRoot();
+    const before = await runRealCase(real, { set: 'positive', mode: 'resume', judge: matchAll().llm, dir: root });
+    writeExtract(root, false);
+    const after = await runRealCase(real, { set: 'positive', mode: 'recorded', dir: root });
+    expect(after.ok && before.ok).toBe(true);
+    if (!after.ok || !before.ok) return;
+    const { extract, ...rest } = after.value;
+    expect(extract).toEqual({ injectionSuspected: false });
+    expect(rest).toEqual(before.value);
+  });
+
+  it('a recorded check that flags the material: the case counts as suspected, so the gap check and verifier never run', async () => {
+    const root = recordedRoot();
+    writeExtract(root, true);
+    // Without their recordings, a gap check or verifier call would fail the case.
+    rmSync(join(root, 'positive', 'gaps'), { recursive: true });
+    rmSync(join(root, 'positive', 'verified'), { recursive: true });
+    const r = await runRealCase(real, { set: 'positive', mode: 'resume', judge: matchAll().llm, dir: root });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.extract).toEqual({ injectionSuspected: true });
+    expect(r.value.threats?.some((t) => t.gap)).toBe(false);
+    expect(summarizeReal({ set: 'positive', date: 'd', cases: 1, graded: 1, failures: [], results: [r.value] }).extract).toEqual({ ran: 1, flagged: 1, failed: 0 });
+  });
+
+  it('asked for with nothing recorded, a recorded replay fails loudly instead of skipping the check', async () => {
+    const r = await runRealCase(real, { set: 'positive', mode: 'recorded', extract: true, dir: recordedRoot() });
+    expect(r).toEqual({ ok: false, error: 'upstream: no recorded reply 1 for cve-04' });
+  });
+
+  it('resume with --extract calls the model for the check only, and records it with its stage and prompt version', async () => {
+    const root = recordedRoot();
+    let calls = 0;
+    const live = (): LlmPort => ({
+      async complete() {
+        calls++;
+        return ok({ text: sketch(false), modelId: 'live', tokensIn: 3, tokensOut: 4 });
+      },
+    });
+    const r = await runRealCase(real, { set: 'positive', mode: 'resume', extract: true, live, judge: matchAll().llm, dir: root });
+    expect(r.ok && r.value.extract).toEqual({ injectionSuspected: false });
+    expect(calls).toBe(1);
+    expect(JSON.parse(readFileSync(join(root, 'positive', 'extract', 'cve-04.json'), 'utf8'))).toMatchObject({ caseId: 'cve-04', stage: 'extract', promptVersion: 'extract-v1' });
   });
 });

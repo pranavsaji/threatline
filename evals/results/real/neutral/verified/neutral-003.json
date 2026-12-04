@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-003",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about histogram bucket boundaries; design has no customer/personal data handling.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names rollback limits, but no attacker; harm is slow recovery from an operator-triggered failure mode.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Severity lower: /metrics endpoints are internal, not internet-facing per design; client-chosen protobuf forces dual-format encoding CPU cost.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design expands latency resolution on exposed component metrics, enabling timing inference by anyone able to scrape or query.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"'google.' comes only from the protobuf content-type string; no third-party data flow in design.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design hardcodes 160 native buckets plus classic ones for hundreds of label-bearing histograms with no opt-out; memory growth risks OOM.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design states Prometheus 2.x all-or-nothing ingestion breaks classic bucket queries, creating monitoring blind spot for operators.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

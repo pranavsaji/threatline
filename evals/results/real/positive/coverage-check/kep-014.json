@@ -1,6 +1,7 @@
 {
   "caseId": "kep-014",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic compromised community image/release pipeline supply-chain boilerplate; quotes add nothing specific.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design makes backup loop fully dependent on driver-reported extents with no client verification; silent incomplete backups.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design's own flow clones any VolumeSnapshot into a PVC; broad backup SA reads tenant raw data, distinct from metadata authz.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Needs write access to cluster-scoped CR controlling behaviour; overlaps listed CR tampering threat and is largely availability/misconfig.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Token in message body of every RPC predictably lands in driver/sidecar logs; distinct fix from wire capture.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design only recommends CA trust establishment, no mTLS/pinning requirement; MITM yields token and full block maps.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"CR publishes endpoint, CA and audience to any reader, giving target list and token parameter; limited recon value.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same attacker exhausting driver/storage provider capacity as already-listed unbounded concurrent streams threat; same rate-limit fix.\",\"severity\":\"Low\"}]}",

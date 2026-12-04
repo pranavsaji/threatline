@@ -65,6 +65,12 @@ export const SitePolicySchema = z
      * `false` lets anyone who can edit the work item clear its gate by marking requirements Verified.
      */
     independentVerification: z.boolean().optional(),
+    /**
+     * Whether a fix check that shows the change fixes a requirement counts as the independent party (with
+     * `independentVerification` on). Absent means yes; `false` makes the fix check hold-only, so every verification by
+     * someone the gate holds needs a security champion (docs/VERIFICATION.md).
+     */
+    fixCheckReleases: z.boolean().optional(),
   })
   .strict();
 export type SitePolicy = z.infer<typeof SitePolicySchema>;
