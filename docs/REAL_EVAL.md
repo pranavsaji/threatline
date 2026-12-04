@@ -8,7 +8,8 @@ Nothing here was written for Threatline, except the 11 edge cases, which are lab
 
 ## Results (2026-12-03, final code: fixes 1–10, the full threat model and its check)
 
-Threatline Engine exactly as production runs it: three independent runs on `claude-opus-5`, the gap check and the
+Threatline Engine through the same stage functions production runs (on a developer machine through `claude -p`, not
+Forge LLMs; the queue, retries and budgets of the deployed app are not exercised): three independent runs on `claude-opus-5`, the gap check and the
 verifier (`verify-v2`, which may lower a severity by one level: [fix 8](#what-the-eval-found-and-what-was-fixed)). The
 verifier was called afresh for every case with calibration on; the runs and the gap check are the recorded ones. Fix 9
 is deterministic code, replayed on the same recordings with no model call. Each expected threat is matched to the threats the review showed by a separate `claude-sonnet-5` call
@@ -35,8 +36,8 @@ line reads lower (31.8% on the expert models) for attribution, not because the r
 | --- | --- | --- | --- | --- |
 | **Held-out 3: 25 tickets from 25 new projects, collected after calibration, run once** | **0 of 25 (95% CI 0–13%)** | **0** | 0 | 0 |
 | — of them "looks risky but isn't" | 0 of 8 | | | |
-| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 4 of 25 (16%; 6–35%); 5 before fix 10, 7 before fix 8 | **1 (4%; 1–20%)**; 4 before fix 8 | 3; 4 before fix 10 | 0 |
-| — of them "looks risky but isn't" | 3 of 8; 5 before fix 8 | | | |
+| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 5 of 25 (20%; 9–39%) since fix 11; 4 before it, 5 before fix 10, 7 before fix 8 | **2 (8%; 2–25%)** since fix 11; 1 before it, 4 before fix 8 | 3; 4 before fix 10 | 0 |
+| — of them "looks risky but isn't" | 4 of 8 since fix 11; 3 before it, 5 before fix 8 | | | |
 | Held-out 1: collected after fixes 1–4, used to build fix 5 | 4 of 25 (16%; 6–35%); 5 before fix 10, 6 before fix 9, 8 before fix 8, 9 before fix 5 | 1 (4%; 1–20%); 2 before fix 9, 5 before fix 8 | 3; 4 before fix 10 | 0; 1 before fix 9 |
 | 40 tickets the fixes were built from (not held-out) | 3 of 40 (7.5%); 5 before fix 10, 10 before fixes 3–5 | 0; 1 before fix 8 | 3; 5 before fix 10 | 0; 5 before |
 
@@ -126,6 +127,13 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
    suspected injection), and a champion can make it blocking (`core/impact.ts`). 6 threats; harmless tickets blocked
    fell from 15 to 11 of 115 (held-out 1 and 2: 5 to 4 each; the 40 tuning tickets: 5 to 3); nothing changed on real
    designs, expert models or edge cases, and recall and the golden gate are unchanged.
+11. **One model line could un-gate a threat two others stood behind** (found by an independent review, not by the
+   eval). "No security impact" is the gap check's first line; persuasive design text that evades both injection checks
+   could steer it, and every non-Critical threat became advisory. Now a threat at or above the blocking level that every
+   run raised and the verifier kept stays gating whatever that line says (`core/impact.ts`). Replayed on every set's
+   recordings (no model calls): real designs, expert models and edge cases unchanged, recall unchanged; harmless tickets
+   blocked rose from 11 to 12 of 115 (held-out 2: 4 to 5, by a threat the markers called noise). The same guard on
+   below-gate severity calibration was measured too and rejected: it re-blocked about five more harmless tickets.
 
 ## The full threat model: STRIDE per element, never gating
 

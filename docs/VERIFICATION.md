@@ -29,7 +29,9 @@ The rules (code, not a model):
   champion's earlier word does not carry over to new evidence.
 - **Only requirements that would block are held.** Below the blocking level nothing changes.
 - **Not applicable and accepted risks are unchanged**: they were always a champion's call.
-- **A fix check can only hold or stand behind, never verify.** An open requirement still needs its tests or a person.
+- **A fix check never verifies an open requirement.** It holds a Verified one it cannot show fixed, and its "fixed"
+  lets a developer's own verification count without a champion. That is one AI judgement of the pull request: a site that
+  wants a person every time turns it off (`fixCheckReleases: false`, "Who can clear the gate" on the admin page).
 - **A fix check speaks only for the verification it checked**: the commit the CI evidence names, the pull request the
   verification links to, or a check that finished (or was confirmed) after the requirement was last verified. A
   requirement reopened and verified again with a note is not released by a check of the code it had before.

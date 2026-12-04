@@ -39,7 +39,6 @@ export interface VerdictInput {
    * the state it had. Without it, suppressions are still checked against the threshold and their expiry.
    */
   activeSuppressions?: ReadonlySet<string>;
-  /** The work item's latest fix check (docs/FIX_CHECK.md): it can hold verified requirements, never release one. */
   /** The work item's fix checks, one per repository (docs/FIX_CHECK.md). */
   fixChecks?: readonly FixCheckRecord[];
 }
@@ -155,7 +154,7 @@ export function computeVerdict(i: VerdictInput): Verdict {
         else if (hold) fixHeld.push({ id: req.id, severity: req.severity });
         // Separation of duties: the person who can be gated (or their agent) can mark a requirement Verified, but it
         // only counts once a champion stands behind it or a fix check shows the change fixes it.
-        else if (req.status === 'Verified' && independentVerification(i.policy) && !req.confirmedBy && !grandfathered(req) && !fixShows(i.fixChecks, req, i.now)) unconfirmed.push({ id: req.id, severity: req.severity });
+        else if (req.status === 'Verified' && independentVerification(i.policy) && !req.confirmedBy && !grandfathered(req) && !(i.policy.fixCheckReleases !== false && fixShows(i.fixChecks, req, i.now))) unconfirmed.push({ id: req.id, severity: req.severity });
         continue;
       }
       const active = i.acceptances.filter((a) => a.requirementId === req.id && isActive(a, i.now));

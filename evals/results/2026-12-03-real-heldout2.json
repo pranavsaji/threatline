@@ -657,7 +657,7 @@
         "lower": 0
       },
       "shown": 2,
-      "blocking": 0,
+      "blocking": 1,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
@@ -670,9 +670,8 @@
           "title": "Disabled edit and delete actions may only be blocked in the UI, not on the server",
           "plain": "A greyed-out delete button does not stop anyone; the server has to say no too.",
           "scenario": "The change only alters how edit and delete actions are presented to non-admin users ('Disabled edit and delete actions for semantic views tell users that workspace administrators can perform those actions'). A signed-in non-admin can call the underlying edit or delete API directly instead of using the greyed-out button. If the semantic-view edit/delete endpoints do not re-check workspace-administrator permission server side, the attacker modifies or removes semantic views that many dashboards depend on.",
-          "blocking": false,
+          "blocking": true,
           "state": "accepted",
-          "advisory": true,
           "origin": "agent",
           "votes": 3,
           "samples": 3

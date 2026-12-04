@@ -114,12 +114,17 @@ function ReviewComments(props: PolicySectionProps) {
  */
 function IndependentVerification(props: PolicySectionProps) {
   const [on, setOn] = useSynced(props.policy.independentVerification !== false);
+  const [fixReleases, setFixReleases] = useSynced(props.policy.fixCheckReleases !== false);
   const s = usePolicySave(props);
   return (
-    <PolicyForm label="Who can clear the gate" submitLabel="Save who can clear the gate" onSubmit={() => void s.save({ independentVerification: on })} {...s}>
+    <PolicyForm label="Who can clear the gate" submitLabel="Save who can clear the gate" onSubmit={() => void s.save({ independentVerification: on, fixCheckReleases: fixReleases })} {...s}>
       <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
         <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
         A verified requirement counts only once a security champion confirms it, or the fix check shows the change fixes it
+      </label>
+      <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="checkbox" checked={fixReleases} disabled={!on} onChange={(e) => setFixReleases(e.target.checked)} />
+        A fix check that shows the change fixes it counts (one AI judgement of the pull request); off, only a champion does
       </label>
       <span style={hint}>
         Recommended. Turned off, anyone who can edit a work item (including the developer it holds, or their coding agent) can clear its gate by marking requirements Verified. Either way every change is recorded in the risk ledger.

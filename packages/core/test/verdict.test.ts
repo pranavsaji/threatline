@@ -252,6 +252,12 @@ describe('computeVerdict: separation of duties (docs/VERIFICATION.md)', () => {
     expect(computeVerdict(input({ requirements: [ci], fixChecks: [old] as never })).state).toBe('pass');
   });
 
+  it('a site can make the fix check hold-only: then only a champion releases a verification', () => {
+    const hold = { ...DEFAULT_SITE_POLICY, fixCheckReleases: false };
+    expect(codes(computeVerdict(input({ requirements: [unconfirmed()], fixChecks: [doneCheck('fixed')] as never, policy: hold })))).toEqual(['verification_unconfirmed']);
+    expect(computeVerdict(input({ requirements: [unconfirmed({ confirmedBy: { accountId: 'champ', at: NOW.toISOString() } })], fixChecks: [doneCheck('fixed')] as never, policy: hold })).state).toBe('pass');
+  });
+
   it('a verification made before the rule existed keeps counting, so a release does not reopen finished work', () => {
     expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: '2026-12-02T23:59:59.000Z' })] })).state).toBe('pass');
     expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: undefined })] })).state).toBe('pass');

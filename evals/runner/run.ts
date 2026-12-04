@@ -146,7 +146,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
     threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules }).threats;
     // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
-    threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false, taintedFacts: tainted }).threats;
+    threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove }).threats;
     score = riskScore(threats, out.signals);
     // As in production (services/engine.ts coverage): on a change with security impact, the full threat model adds
     // threats listed for completeness; they gate nothing (blockingOf skips advisory threats).
