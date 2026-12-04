@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: client stalls deliberately to age out, each 410 forces full re-list load on apiserver/etcd; distinct mechanism from listed threats\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Writer floods watched resource to evict history window, terminating catching-up watchers and forcing fleet-wide re-list; needs only write permission\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Attacker provokes allocation storm, marking all watchers unsynced and triggering shared history resync cascade; distinct trigger from trickle-read threat\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Client-crafted resource version plus drop rule silently skips events; distinct from listed synced/unsynced transition skip\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Attacker needs apiserver flag/config write access, which already confers equivalent control over watch behaviour\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Only population gauge exists; no per-watcher record to attribute resync/re-list storms, so abusive client escapes accountability\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

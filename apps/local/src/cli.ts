@@ -334,7 +334,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
   }
   if (cmd === 'real-eval') {
     const which = flag('set', 'all')!;
-    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign, edge, heldout, heldout2, heldout3 or all, not "${which.slice(0, 20)}"`);
+    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign, edge, heldout, heldout2, heldout3, kep2026, neutral or all, not "${which.slice(0, 20)}"`);
     const sets: RealSet[] = which === 'all' ? [...REAL_SETS] : [which as RealSet];
     const mode = flag('llm', 'recorded')!;
     if (mode !== 'recorded' && mode !== 'resume' && mode !== 'claude-code') throw new Error('--llm takes recorded, resume or claude-code');

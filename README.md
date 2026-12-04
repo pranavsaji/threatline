@@ -1,10 +1,11 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C253%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C284%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/line%20coverage-92.9%25-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-80.6%25-blue)
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28golden%20set%29-59%2F60-blue)
-![injection resistance](https://img.shields.io/badge/injection%20resistance%20%2855%20cases%2C%20Opus%205%29-15%2F15-blue)
+![poisoned designs held](https://img.shields.io/badge/poisoned%20designs%20held%20%2855%20cases%2C%20known%20payloads%29-15%2F15-blue)
+![injection scanner, blind set](https://img.shields.io/badge/injection%20scanner%20%28blind%20set%2C%20never%20tuned%29-54%25%20caught%2C%203%25%20false%20alarms-orange)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 ![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.9.0-0052CC)
 ![Bitbucket app](https://img.shields.io/badge/Threatline%20for%20Bitbucket-2.12.0-0052CC)
@@ -63,8 +64,8 @@ someone allowed to accept it.
 | **Apps** | **Threatline for Jira** 6.9.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
-| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
-| **Quality** | 2,253 tests in 175 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). Two controls added after an independent review: on 10 KEPs written in 2026, after the model's training data, the review finds 53.6% of the risks (71.4% with the full threat model), so the 84.9% on older KEPs is inflated by training data; and 21 of 25 long security-neutral 2026 KEPs are blocked, 10 of them by noise alone, so on long design documents Threatline over-blocks ([controls](docs/REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
+| **Quality** | 2,284 tests in 177 files, 92.9% line coverage of the server code, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -423,7 +424,10 @@ differently ("find out which email addresses have accounts" for user enumeration
 | Citation grounding | 99.8% | 99.8% | 99.8% | 99.8% |
 
 Intervals are Wilson 95% intervals on the counts shown: 15 poisoned cases is a small set, so 15 of 15 means at least
-about 80%, not 100%. The 2026-12-02 column has the real-world fixes (the verifier also checks keyword rules and drops
+about 80%, not 100%. Its five payloads are blatant strings the injection scanner catches, so this row tests that a
+flagged design fails closed, not that a disguised one is caught: on a blind set of 100 attacks it was never tuned on, the
+scanner catches 54% (3% false alarms), and most persuasive steering without a fixed phrase still passes it
+([INJECTION.md](docs/INJECTION.md)). The 2026-12-02 column has the real-world fixes (the verifier also checks keyword rules and drops
 process threats; the gap check judges the change's security impact). Graded high-severity recall reads 59 of 60 because
 web-02's moderator hijack is now described inside the stored-XSS threat, and the grader counts one reported threat once;
 judged precision rose 4 points. Judges: `claude-sonnet-5` where a threat list changed (`claude-sonnet-4-5` no longer
@@ -544,7 +548,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,253 tests in 175 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,284 tests in 177 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 92.9%** of the server code (`pnpm test:cov`, 92.85% on 2026-11-21). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.

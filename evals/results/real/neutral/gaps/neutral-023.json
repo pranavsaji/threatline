@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-023",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design \"adds default-visible structured logs for checker errors and `SdNotify()` errors\" including \"the returned error\" at the default log level, changing what data is logged and shipped to \"externally collected kubelet logs\".\n\n- Automated abuse of a reachable entry point: no sign-in, form, email/SMS or public API in this design (\"Keep the change small and kubelet-local\", exposure internal) — not applicable.\n- Privileged screens showing supplied content: story 4 has \"A platform engineer queries externally collected kubelet logs by operation, checker, error, and retry summary\", and the record carries \"the returned error\"; harm of attacker text reaching that view is already covered by listed threats 1 and 2.\n- Privileged actions with no record: the design has no delete/approve/role/money action; \"The feature does not change watchdog execution, timing, retry count, socket behavior, or cancellation\" — not applicable.\n- Cacheable personal/account pages: no HTTP responses or documents in the design — not applicable.\n- Attacker-controlled text into logs/exports/emails/other systems: present (\"the returned error\", \"Failure records use stable fields\") and already covered by listed threat 2 (forged log fields) and threat 1 (leak into fleet log stores).\n- Single-reviewer items: the feature-gate item is a precondition of listed threats 1 and 3, not a distinct attack; the stalled-checker item duplicates listed threats 4 and 5.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"kubelet systemd watchdog\", \"health checkers\", \"SdNotify client\", \"structured logger\", \"systemd journal\", \"external log collection\", \"KubeletWatchdogDiagnostics feature gate\"],\n    \"dataStores\": [\"systemd journal\", \"node kubelet log files\", \"external log store\"],\n    \"externalServices\": [\"systemd\", \"go-systemd\"],\n    \"trustBoundaries\": [\"node-local kubelet to systemd notify socket\", \"node to fleet-wide log collection\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

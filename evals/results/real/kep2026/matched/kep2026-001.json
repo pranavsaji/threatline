@@ -1,0 +1,88 @@
+{
+  "caseId": "kep2026-001",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Both cover unbounded emptyDir/image volume additions exhausting node disk/memory.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat describes mount-copy-then-unmount to evade audit detection.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Both describe secret data lingering on node filesystem after removal due to deferred teardown, leaking to next tenant.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Dynamically added projected token volumes let a client mint and mount identities it does not own"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Autonomous orchestrator holding /dynamic rights is hijacked by untrusted job content"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client with /dynamic access mounts any Secret in the namespace into a running pod"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Post-creation volume mutations bypass admission policy that only runs on pod create"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Pre-warmed sandbox reuse leaks the previous tenant's credentials and scratch data"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Attacker-chosen OCI image volumes make the node pull and mount untrusted content"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Race between API-server reference check and Kubelet actuation unmounts a volume still in use"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Unbounded volume adds and forced restarts exhaust node disk and restart-loop workloads"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Dynamic volumeMount at an existing path shadows a container's config, CA bundle or entrypoint"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "No durable record of which Secrets or ConfigMaps a long-lived pod held at a given time"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Node Authorizer edges accumulate, widening what a compromised node may read"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Mutable image-volume reference lets a registry swap mounted content between tasks"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "/allocated subresource exposes admitted volume specs including secret and token names"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Sub-second volume churn from many warm pods floods API server validation and authorizer updates"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "All tenant volume swaps appear as one orchestrator identity, so no tenant can be held to a job"
+    }
+  ]
+}

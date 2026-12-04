@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-003",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Unrestricted status write lets tenant redirect restore to arbitrary node path; concrete privileged read/load.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires node root/privileged position that already grants control over restored Pods.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Clones resume with checkpointed tokens, defeating UID binding and revocation; distinct from session-key reuse.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Tenant-referenced archive parsed as trusted input by node-level runtime/CRIU; namespaced write to node compromise.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Captured Pod spec in namespace-readable object exposes env values and secret refs to broad readers.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Repeated checkpoints of huge AI Pods saturate node I/O, degrading co-located tenants; distinct from disk fill.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Deleting the object erases the only record of a memory dump; distinct fix from recording requester identity.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Tenant-created checkpoints with stalled finalizers wedge namespace deletion for operators.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Compatibility gap/operational mistake with no attacker; stated non-goal.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

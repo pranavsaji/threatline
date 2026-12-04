@@ -1,0 +1,53 @@
+{
+  "caseId": "kep2026-004",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Same compression-length side channel leaking plaintext via ciphertext size.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Same unauthenticated/tampered etcd bytes driving unbounded decompression bomb.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses APF LIST memory admission undercounting compressed objects.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "DenialOfService",
+      "title": "Compression and decompression CPU cost is driven by any authenticated writer"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Eager stale-rewrite plus per-write compression lets large-object writers burn control-plane CPU"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Rollback to an apiserver that cannot read frames makes live data unreadable"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Unbounded unconditional decompression allows a decompression bomb to exhaust apiserver memory"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Compressing before encrypting leaks plaintext through ciphertext length (CRIME-style oracle)"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "One-byte format sniffing can misread a non-compressed value as a frame"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Self-describing format records nothing about which apiserver or policy compressed a value"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Fixed 64 KiB framing headroom can be too small, making previously accepted writes fail"
+    }
+  ]
+}

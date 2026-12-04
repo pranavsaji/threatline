@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-005",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Self-asserted APIGroup scope from caller-supplied body defeats the design's own scope check; concrete bypass.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's TokenRequest path lets any principal with serviceaccounts/token mint webhook credentials and impersonate the API server.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Discovery endpoint is called for every offline verification; flooding it fails admission cluster-wide.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Audience derived per configuration, not per endpoint, so one listed endpoint replays the token to siblings.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic compromised-dependency/supply-chain boilerplate; quotes only note a library exists.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design deliberately skips TokenReview, leaving no control-plane record of which principal invoked a webhook.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Requires write access to admission control config, a position already controlling webhook auth behaviour.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design itself requires sharing audit webhook credentials with all aggregated API servers; one compromise reaches audit data.\",\"severity\":\"High\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"TokenRequest existence/coherence checks give low-privilege callers an enumeration oracle for webhook configurations.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

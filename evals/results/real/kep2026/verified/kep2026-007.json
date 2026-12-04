@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-007",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states envs injected unfiltered and caller envs take precedence; enables loader-variable code injection with exec rights.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; quote about identity correlation gap shows no personal-data records or access path in this design.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design promotes --env metadata injection with literal values carried in kubelet URL; credentials leak to co-processes and logs.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate feature gates mean caller-supplied audit ID can stand alone, forging session attribution.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design concatenates env pairs into kubelet URL query; smuggling could add/override audit ID pairs.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No stated bounds on env count/size through URL, gRPC and OCI spec; exec user can pressure node kubelet.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Lower: needs nodes/proxy or stolen kubelet credential, a position few hold; new env param on that path still forges attribution.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Attribution rests on an ordinary env var agents read at execve; in-container code can clear or rewrite it.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

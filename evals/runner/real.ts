@@ -24,10 +24,14 @@ import { currentVersion, staleness, type Stage } from './versions.js';
  *   without must not block.
  * Real inputs are verbatim; each case keeps its source URL and licence.
  */
-export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3'];
+/**
+ * `kep2026`: KEPs created in 2026, a contamination control for the positive set (designs the model cannot have seen with
+ * their answers). `neutral`: long security-neutral 2026 KEPs, a negative control (does it block anything long?).
+ */
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral'];
 /** Sets whose cases expect nothing: graded on whether the change was blocked. */
-const isBenignSet = (s: RealSet) => s === 'benign' || s.startsWith('heldout');
+const isBenignSet = (s: RealSet) => s === 'benign' || s === 'neutral' || s.startsWith('heldout');
 
 export interface RealExpected {
   quote: string;

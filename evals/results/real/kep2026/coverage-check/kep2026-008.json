@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-008",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Repeats listed threats: header-accessible load readings plus using the feedback loop to saturate replicas; same fix (restrict metrics requests).\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Concrete amplification: attacker-set header makes saturated replica do extra per-request metrics work near APF thresholds.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"In-transit header rewrite by on-path/mesh proxy differs from replica self-reporting; needs integrity protection as its own fix.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Deferred feature/operational gap with no attacker; Beta scope limitation, not an attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No attribution for who solicited load metrics or which readings drove weights, blocking investigation of misrouting.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

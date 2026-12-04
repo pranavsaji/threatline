@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-018",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design introduces impersonate-on:* verbs on ordinary resources; pre-existing wildcard verb grants matching new verbs is a concrete escalation.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show explicit legacy fallback allowing full impersonation, bypassing constrained limits; concrete bypass of new control.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No AI agent in design; 'agents' means CNI controllers. Keyword appears in passing only.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design describes deputy controller impersonating arbitrary callers with broad users grant; confused-deputy attack reaching VM consoles.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design allows groups/userextras impersonation by resource name; broad grant yields privileged group attachment and cluster-wide authority.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's associated-node check relies on node name in client header; forging system:node:<other> reads other nodes' data.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design adds serviceaccount impersonation mode scoped only by namespace/name; broad grant reaches privileged controller accounts.\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design explicitly excludes impersonator info from user.Info, so impersonated controller actions cannot be attributed; feature exists for impersonation.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"No public unauthenticated endpoint in design; quote is an unrelated fragment about authorization webhooks.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Quotes show cluster-wide list authorized via SubjectAccessReview carrying namespace default, letting namespaced grant authorize cluster-wide impersonated reads.\",\"severity\":\"High\"},{\"id\":\"T11\",\"keep\":true,\"reason\":\"Target-action review omits API group in design example, letting a grant match same-named resource in another group.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

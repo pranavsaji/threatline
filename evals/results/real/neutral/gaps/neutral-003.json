@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-003",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds a new feature gate that changes what `/metrics` returns, \"When enabled, Kubernetes components will expose histogram metrics in both classic and native formats simultaneously\", altering data exposed and resource use on a reachable endpoint.\n\nAutomated abuse of a reachable endpoint: present — \"The format returned depends on the client's `Accept` header\" on component /metrics; already covered by listed threat 3 (protobuf dual-encoding flooding) and 4 (timing oracle via scraping).\nStaff/admin screens showing user-supplied content: not present in this design — no such screen is described.\nPrivileged actions without a record (delete/moderate/refund/role change): not present — the only operator action described is `--feature-gates=NativeHistograms=false`, no data-changing action; detection blinding is already in listed threat 7.\nPersonal/financial pages cacheable by browsers, proxies or CDNs: not present — design describes only Prometheus scrape content negotiation, no user-facing documents or cache headers.\nAttacker-controlled text reaching logs, CSV, emails, headers or other interpreters: not present — the only new output is \"Binary format, not human-readable\" protobuf consumed by Prometheus; no export, email or log sink is described.\nSingle-reviewer items: #1 and #3 are consequences of listed 3/7; #2 and #4 restate the hard-coded global defaults already attacked in listed 6 and the broken-alerting harm in listed 7 — none add a distinct attack this design states.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-003\",\n  \"sketch\": {\n    \"components\": [\"kube-apiserver /metrics\", \"component-base/metrics\", \"NativeHistograms feature gate\", \"Prometheus scrape config\", \"Prometheus server\"],\n    \"dataStores\": [\"Prometheus TSDB\"],\n    \"externalServices\": [\"Prometheus\"],\n    \"trustBoundaries\": [\"scrape client to component /metrics endpoint\", \"K8s control plane to monitoring stack\"],\n    \"dataClasses\": [\"pii\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

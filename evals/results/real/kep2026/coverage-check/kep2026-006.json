@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-006",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Compromised third-party driver plus cluster-level install privilege; escape of NetworkPolicy via delegated drivers already listed.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Concrete skew bypass of the new mutual-exclusion validation yielding host network namespace; distinct fix from dropped-field skew.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker already has write access to the workload template that controls the behaviour.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires node root or is an operator rollout mistake; no attacker gain beyond existing position.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design claims auditor evidence yet records no sandbox network state, so the isolation decision is unprovable.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Loopback-only sandbox has no identity, so one container can bind and impersonate a sibling service in CI pods.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Isolated pods still learn node address via status.hostIP, giving a target despite the no-knowledge claim.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

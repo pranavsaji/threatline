@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-022",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about memblock_reserve of kernel image; no customer or personal data in this design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds uncapped explicit tolerance quantity; a large value disables machine-state validation, but needs kubelet config control.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Re-baselining overwrites the only persisted baseline; severity too high as harm is lost evidence, not sensitive data or money.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states tolerance stays off when iomem entries zeroed/absent, leaving the NotReady crash-loop the feature promised to fix.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly skips per-node Reserved comparison, so mismatched NUMA splits pass and are cemented by re-baseline.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Bound derived from /proc/iomem; inflating it requires host root or procfs shimming, a position the design grants no one.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Bound of ~119MiB real memory loss accepted and re-baselined, leaving pinned pods under-served on that node.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same re-baseline ratcheting across reboots as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"New metric derived from CAP_SYS_ADMIN-gated kernel span exposes kernel image size and relocation magnitude to metrics scrapers.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

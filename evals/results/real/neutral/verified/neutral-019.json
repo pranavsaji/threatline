@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-019",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has drivers publishing numaNode with no validation; scheduler trusts it for cross-tenant placement.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same malicious-driver false-value attack on matchAttribute; T1 already covers always-intersecting values.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Attribute is optional and helper errors on numa_node=-1; omission makes cross-driver constraints unsatisfiable.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly allows scalar or list per driver/gate, so same constraint resolves differently; quiet non-local placement.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design adds per-device NUMA/SLIT values to ResourceSlices, exposing node topology fingerprint to readers.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design describes shared multi-tenant node with matchAttribute on standardized numaNode, enabling deliberate co-residency.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Quotes show vendor-specific names still published alongside; provenance generic hygiene, not created by this change.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

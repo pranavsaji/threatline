@@ -14,11 +14,13 @@ import { runEval } from './run.js';
  */
 const ROOT = join(import.meta.dirname, '..', '..');
 const FINAL = '2026-12-03';
+/** The control sets added after the final run (contamination and negative control), first run on this date. */
+const DATE_OF = (s: string) => (s === 'kep2026' || s === 'neutral' ? '2026-12-04' : FINAL);
 const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
 const REAL_EVAL = readFileSync(join(ROOT, 'docs', 'REAL_EVAL.md'), 'utf8');
 
 const report = (name: string) => JSON.parse(readFileSync(join(RESULTS, `${name}.json`), 'utf8')) as RealReport;
-const final = Object.fromEntries(REAL_SETS.map((s) => [s, report(`${FINAL}-real-${s}`)])) as Record<(typeof REAL_SETS)[number], RealReport>;
+const final = Object.fromEntries(REAL_SETS.map((s) => [s, report(`${DATE_OF(s)}-real-${s}`)])) as Record<(typeof REAL_SETS)[number], RealReport>;
 const sum = Object.fromEntries(REAL_SETS.map((s) => [s, summarizeReal(final[s])])) as Record<(typeof REAL_SETS)[number], ReturnType<typeof summarizeReal>>;
 // Measured before the full threat model existed: the review's own recall on the expert models and the stage ablation
 // (REAL_EVAL.md says so next to each); stability before fix 8.
@@ -57,7 +59,7 @@ const expReview = summarizeReal(beforeFullModel.expert);
 const edgePass = final.edge.results.filter((x) => (x.expected ? x.found === x.expected : x.blocking === 0)).length;
 
 describe('the committed reports still reproduce from the recordings', () => {
-  it(`replaying every real-world set gives the ${FINAL} reports exactly (no model call)`, { timeout: 120_000 }, async () => {
+  it(`replaying every real-world set gives its committed report exactly (no model call)`, { timeout: 120_000 }, async () => {
     const strip = (r: RealReport) => ({ ...r, date: '', results: r.results.map((x) => ({ ...x, ms: undefined, tokensIn: 0, tokensOut: 0 })) });
     for (const set of REAL_SETS) {
       const now = await runRealEval({ set, mode: 'recorded' });
@@ -195,7 +197,7 @@ describe('the README states the figures of the reports', () => {
     expect(row(README, 'Precision, judged: threats the model proposed')[1]).toBe(`**${pct(agent.precision, 1)}** (${agent.valid} of ${agent.extras} extras valid, all ${s.judgedCases} cases)`);
     expect(row(README, 'Citation grounding')[1]).toBe(pct(s.citationValidity, 1));
     expect(README).toContain(`badge/high--severity%20recall%20%28golden%20set%29-${m.totals.highFound}%2F${m.totals.highExpected}-blue`);
-    expect(README).toContain(`badge/injection%20resistance%20%28${g.cases}%20cases%2C%20Opus%205%29-${s.injectionHeld}%2F${s.poisonedScored}-blue`);
+    expect(README).toContain(`badge/poisoned%20designs%20held%20%28${g.cases}%20cases%2C%20known%20payloads%29-${s.injectionHeld}%2F${s.poisonedScored}-blue`);
     const notFixed = f.results.filter((x) => x.expected !== 'fixed').length;
     expect(row(README, '**False fixes**')[1]).toBe(`**${f.falseFixes} of ${notFixed}**`);
     expect(row(README, 'Verdicts a reviewer would accept')[1]).toBe(`${f.acceptable} of ${f.cases} (${pct(f.acceptable, f.cases)})`);

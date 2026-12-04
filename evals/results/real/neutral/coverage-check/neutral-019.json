@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-019",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Node-local integer without machine qualifier makes cross-host pools falsely match co-placement; concrete semantic flaw in this design.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Generic upstream dependency/supply-chain compromise boilerplate; quotes only show helper package exists.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds authoritative standard prefix with no admission control, so any driver can assert standard semantics it fakes.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Mutable attribute not pinned at allocation; republished values break already-satisfied constraints. Distinct fix from publish-time tampering.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No provenance record of how the standardized value was derived, blocking attribution of bad placements.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"SLIT/package_id firmware input trusted without validation; flattened distances widen lists and void locality guarantees.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Helper builds sysfs path from caller-supplied pciBusID with no stated validation; traversal in privileged driver process.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"MachineModifier abuse requires patched build or driver config control, a position already granting the same tampering power.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Unbounded IntValues lists per device inflate ResourceSlices and per-request intersection work, degrading cluster scheduling.\",\"severity\":\"Medium\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design anticipates Windows drivers publishing same name by unspecified rules; mixed-OS intersection yields false matches.\",\"severity\":\"Medium\"},{\"id\":\"T11\",\"keep\":false,\"reason\":\"Rollout/operational mistake of dropping aliases with no attacker; outage, not a threat.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

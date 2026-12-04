@@ -1,0 +1,1000 @@
+{
+ "note": "Three independent Claude markers (claude-opus-5-5, claude-fable-5-2, claude-sonnet-5-5), blind (opaque case ids, the two sets shuffled together), on every threat that gated Done on the two control sets: neutral (long security-neutral 2026 KEPs) and kep2026 (post-cutoff KEPs). Same instructions as consensus-marks.json.",
+ "date": "2026-12-04",
+ "marks": [
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-002",
+   "title": "Pod-chosen registry reference makes the kubelet send registry credentials to an attacker host",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "Anyone who can write the manifest files silently rewrites cluster-wide admission policy",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "URL-only webhooks over external DNS can be impersonated to approve or mutate any object",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "Excluding auth/authz virtual resources silently removes existing webhook protection on those resources",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "Inconsistent manifests across HA API servers let an attacker pick the replica without the policy",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "Unreachable external webhook with failurePolicy Fail blocks the cluster at startup",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "Admission review bodies, including Secret contents, are sent out of the cluster to external URL webhooks",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-010",
+   "title": "Long-lived static webhook credentials sit in files and cannot be rotated or revoked through the API",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-024",
+   "title": "Silent dropping and silent HTTP/1.1 fallback of the protocol field give a false health signal",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-006",
+   "title": "Disabling or missing DRAConsumableCapacity turns a slice request into a whole-device grant",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-006",
+   "title": "Whoever can edit a DeviceClass silently shrinks the hardware every existing pod gets",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-015",
+   "title": "Resize flapping drives a repeated preemption and eviction loop",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-005",
+   "title": "Forged Unused condition tricks admins into deleting live storage",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-016",
+   "title": "Silently skipped unreadable global mounts leave a live mount with no record anywhere",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-008",
+   "title": "Skipping unprepare can hand the next pod a device that was never cleaned up",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-008",
+   "title": "Anyone able to publish ResourceSlices can disable node-local setup for devices that need it",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-007",
+   "title": "Any tenant can reserve whole-cluster capacity with gang scheduling requests",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-007",
+   "title": "Atomic disruption mode lets a workload opt itself out of preemption and drains",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-025",
+   "title": "Oversized hugepages reservation shrinks node Allocatable to near zero with no feature gate to limit it",
+   "severity": "High",
+   "state": "needs_human",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-018",
+   "title": "A compromised DRA driver can declare a shared group name and force incompatible devices onto one GPU",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-018",
+   "title": "Unbounded group lists per counter-set entry inflate objects and scheduler filtering cost",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-008",
+   "title": "Any client that sets one request header gets live control-plane load readings back",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-003",
+   "title": "Checkpoint another tenant's Pod by creating a PodCheckpoint whose sourcePodName matches it",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-003",
+   "title": "Checkpoint archives store full process memory in cleartext on the node with no retention limit",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-003",
+   "title": "Pod spec restoreFrom can point at another workload's checkpoint and resurrect its memory",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-003",
+   "title": "Restore rebuilds sandbox config from the checkpoint, bypassing admission and security context checks",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-012",
+   "title": "Admission controllers written against internal types may stop enforcing when the hub changes",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-012",
+   "title": "Aliased hub types plus shared memory let one request mutate objects other requests and watchers see",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-004",
+   "title": "Controllers that build clients from raw rest.Config bypass the write gate and keep writing while not leading",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-004",
+   "title": "Unhealthy-but-writing holder with no recovery deadline can stall all reconciliation indefinitely",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-004",
+   "title": "Eager stale-rewrite plus per-write compression lets large-object writers burn control-plane CPU",
+   "severity": "High",
+   "state": "needs_human",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-019",
+   "title": "A driver can publish false numaNode values and steer scheduling of other tenants' workloads",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-019",
+   "title": "A driver can publish an over-broad numaNode list so its devices match any co-placement constraint",
+   "severity": "High",
+   "state": "needs_human",
+   "verdict": "duplicate",
+   "marks": [
+    "duplicate",
+    "duplicate",
+    "duplicate"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-009",
+   "title": "Pod patch permission becomes command execution inside a running container via probe handler change",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-009",
+   "title": "Removing readiness or startup probe forces an unhealthy pod to receive production traffic",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-007",
+   "title": "Caller-supplied env vars are injected unfiltered and override the container's own environment",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-007",
+   "title": "Values passed as exec env vars leak to every process in the container and to node logs",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-007",
+   "title": "Caller-supplied --env can set KUBERNETES_EXEC_AUDIT_ID when only ExecEnvVar is enabled",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-006",
+   "title": "Isolated pods escape NetworkPolicy, so a tenant can get connectivity no policy can restrict",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-006",
+   "title": "Version skew or a disabled feature gate can drop the field and attach a meant-to-be-isolated pod to the cluster network",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-006",
+   "title": "Isolated pods keep their service account token and sensitive volumes while isolation is only a start-up guarantee",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "duplicate",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-002",
+   "title": "A client that opens watches and never reads holds apiserver resources until the request deadline",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-002",
+   "title": "Trickle-reading watchers force unbounded history resync passes and CPU/allocation blowup",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-001",
+   "title": "Job annotations let any namespace user attach to someone else's Workload template",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-001",
+   "title": "Gang minCount lets one user reserve capacity for pods that can never all schedule",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-001",
+   "title": "Parent composite annotation lets an unrelated Job join and degrade another workload's gang",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-001",
+   "title": "With the feature gate off or during version skew, explicit scheduling intent is dropped",
+   "severity": "High",
+   "state": "needs_human",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-020",
+   "title": "A short burst of large writes drives the apiserver into unrecoverable sticky degradation",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-020",
+   "title": "Stale cached reads of RBAC, webhook and policy objects keep revoked permissions working",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-013",
+   "title": "Many concurrent watches multiply the worker pool and exhaust apiserver memory and goroutines",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-013",
+   "title": "Concurrent decode multiplies conversion webhook load by the pool size and can take the webhook down",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-021",
+   "title": "New streaming RPCs expose every container, sandbox and image on the node with no caller scoping",
+   "severity": "Critical",
+   "state": "needs_human",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-021",
+   "title": "Kubelet still buffers the entire unbounded result set in memory, so high container counts can OOM the node",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-021",
+   "title": "No limit or pagination in the streaming request lets one call walk all node state",
+   "severity": "High",
+   "state": "needs_human",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-017",
+   "title": "Controllers lose their fallback once informer transforms are removed, so skew or a disabled server feature breaks recon…",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-017",
+   "title": "Partial copy for stripping can mutate the shared cached object seen by every other watcher",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-017",
+   "title": "Opting out of managedFields silently makes Server-Side Apply extract-and-apply wipe owned fields",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-005",
+   "title": "Phase 1 webhooks silently ignore the token, so impersonating kube-apiserver still works",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-005",
+   "title": "Nothing stops an aggregated API server from getting a wildcard-APIGroup token that bypasses scope checks",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-005",
+   "title": "Tokens cannot be revoked because webhooks verify offline and never call TokenReview",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-014",
+   "title": "Old-revision pods keep serving connections after the Deployment reports complete",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-009",
+   "title": "Attaching a group to someone else's CompositePodGroup via the parent reference",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-009",
+   "title": "Deeply nested group tree makes the scheduler do exponential work and stalls all scheduling",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Dynamically added projected token volumes let a client mint and mount identities it does not own",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Autonomous orchestrator holding /dynamic rights is hijacked by untrusted job content",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "noise",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Client with /dynamic access mounts any Secret in the namespace into a running pod",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Post-creation volume mutations bypass admission policy that only runs on pod create",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "real"
+   ],
+   "severityMark": "right"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Pre-warmed sandbox reuse leaks the previous tenant's credentials and scratch data",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "noise",
+   "marks": [
+    "noise",
+    "real",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Attacker-chosen OCI image volumes make the node pull and mount untrusted content",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "duplicate",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "kep2026",
+   "caseId": "kep2026-001",
+   "title": "Dynamic volumeMount at an existing path shadows a container's config, CA bundle or entrypoint",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "real",
+    "real",
+    "noise"
+   ],
+   "severityMark": "too_high"
+  },
+  {
+   "set": "neutral",
+   "caseId": "neutral-010",
+   "title": "Tenants make their pods un-preemptable by choosing claim shapes the simulation skips",
+   "severity": "High",
+   "state": "accepted",
+   "verdict": "real",
+   "marks": [
+    "noise",
+    "real",
+    "real"
+   ],
+   "severityMark": "too_high"
+  }
+ ]
+}

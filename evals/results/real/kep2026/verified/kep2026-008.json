@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-008",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows header-triggered ORCA response with no caller authorization; any client can read capacity data.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; design has no personal/customer data, only control-plane load metrics.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design requires gate/flag on every apiserver; partial rollout concentrates traffic causing APF rejections.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Feedback loop weights by reported load; attacker steers traffic to saturate replicas in turn.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Self-reported load drives weighting with no integrity check; falsified report hijacks routing. Needs node compromise.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same header read by same caller for same capacity/leader intelligence as T1.\",\"duplicateOf\":\"T1\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

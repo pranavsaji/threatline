@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design itself offers ConfigMap mount, reintroducing API-writable control over the supposedly unmodifiable policy\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Operational mistake/outage from bad config push; attacker variant needs disk write already granting full policy control\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires manifest disk write, same position as already-listed manifest rewrite threat; otherwise operator error\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Invisible mutating webhooks silently rewrite tenant workloads; distinct tampering harm from enforcement-change repudiation\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Any authenticated pod creator amplifies CEL evaluation on every matched request against all replicas\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design permits external OAuth dependency evaluated at admission; blocking it denies requests cluster-wide with no API remedy\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Missing attributable record of external webhook allow/deny decisions, a security decision the design makes\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Plain-file policies readable by non-root host processes reveal exclusions and enforcement gaps\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

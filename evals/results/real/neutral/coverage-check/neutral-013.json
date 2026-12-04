@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-013",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete head-of-line attack via tenant-controlled slow conversion webhook stalling in-order collector; distinct from webhook overload threat.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacker-driven slow init past compaction leaves cache permanently uninitialized, erroring all list/watch clients for that resource.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Tenant-operated conversion webhook returns altered objects stored in cache and served to all readers; trust boundary the design names.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires insider able to read apiserver process memory, a position already granting the same data access.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Writer to expensive-transform resource fills shared bounded queue, backpressure delays decode for unrelated clients' events.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No per-event record of transform outcome in new concurrent path; cache divergence untraceable, webhook misbehaviour deniable.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

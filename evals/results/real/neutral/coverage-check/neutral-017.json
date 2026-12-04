@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-017",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete write-path attack: client-supplied managedFields forging ownership, harming SSA conflict resolution and attribution; attaches to stated fallback design.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Specific to this design's serializationsCache keying; cross-serving stripped payload to SSA watchers breaks conflict detection. Borderline but kept.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Any CR author can shape unstructured metadata to break the path-only copy on in-scope CRDs, killing handler/watch path.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Operational rollback/skew misconfiguration causing 406s; no attacker, just availability regression from undecided client surface.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Advisory discoverability gap with no attacker; restates the already-listed loss of managedFields attribution record.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

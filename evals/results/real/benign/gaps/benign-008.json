@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-008",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: none — the work is \"Broken links in Kafka docs and javadocs\" where \"I have found a few instances of broken links in the Kafka codebase\", a documentation link correction that changes no entry point, permission, data or dependency.\n\n- Automated abuse of a reachable entry point (sign-in, email/SMS form, sign-up, scraping): design has no such entry point; it only lists \"broken links in the Kafka codebase\" — not present.\n- Staff/admin screens rendering user-supplied content: none in design; no screens described — not present.\n- Privileged actions without a record (delete, refund, role change, money): none described — not present.\n- Personal/financial documents cacheable by browsers/proxies/CDNs: design mentions only public docs pages such as \"docs/operations/geo-replication-(cross-cluster-data-mirroring).md\" — no personal data — not present.\n- Attacker-controlled text reaching logs, CSV/exports, emails, headers: no such flow in design — not present.\n- Unconfirmed reviewer threats: the docs-link-swap and two-repo-staleness items depend on review process rather than anything the design states as an action or exposure, and \"Fixing some of these also requires changes in kafka-site\" describes only where edits land; the injection-flag item notes \"No instruction text was fo[und]\" — none are reportable gaps.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-008\",\n  \"sketch\": {\n    \"components\": [\"Kafka docs\", \"javadocs\", \"kafka-site repo\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "caseId": "kep2026-006",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Old/unaware component drops field, silently attaching isolated pod to default network.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses spec.nodeName bypassing scheduler feature-gate check.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Ready-without-IP semantics enabling broken pods to keep receiving traffic, DoS-style.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Isolated pods escape NetworkPolicy, so a tenant can get connectivity no policy can restrict"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Version skew or a disabled feature gate can drop the field and attach a meant-to-be-isolated pod to the cluster network"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "A compromised or lying node declares isolated-sandbox support it does not implement"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Isolated pods keep their service account token and sensitive volumes while isolation is only a start-up guarantee"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Isolated pods report Ready with no IP and no network probes, hiding broken or malicious containers"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Isolated pods are silently removed from Services, blackholing traffic"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Cluster DNS resolvers and Service IPs are still injected into isolated sandboxes"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Traffic from isolated pods cannot be attributed because they have no pod IP in cluster records"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Post-scheduling fail-closed admission lets tenants churn the scheduler and fill namespaces with Failed pods"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "hostNetwork and podNetwork mutual exclusion can be bypassed on a skewed API server"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "No runtime record exists to back the auditor claim that a pod had no network path"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Sibling container impersonates a localhost service inside an isolated pod with no policy to stop it"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Isolated pods still learn the node address through status.hostIP"
+    }
+  ]
+}

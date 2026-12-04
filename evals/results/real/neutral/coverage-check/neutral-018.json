@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-018",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Tenant-driven squatting locks partitioning scheme; distinct from driver-declared-group DoS already listed.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design notes group names only pool-scoped with no pool-to-driver identity binding; cross-pool slice spoofing is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"No provenance for group declarations that drive allow/deny allocation decisions; missing record of a security decision.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Multi-slice pool with generation/resourceSliceCount lets driver publish devices without counter-set definition, inconsistent predicate evaluation.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Group snapshot on claim status exposes per-GPU partitioning scheme and co-tenancy to claim readers.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Claim flood amplifies new per-counter-set intersection work in scheduler filtering, degrading cluster-wide scheduling.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed threat of unbounded group lists inflating objects and scheduler/storage cost; same bounding fix.\",\"duplicateOf\":\"T6\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

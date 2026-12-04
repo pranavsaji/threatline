@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-014",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Attacker already has Deployment spec edit rights, which equally lets them change strategy/template — same power over same thing.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Zero/non-numeric max-replicas annotation as divisor is a concrete crash path distinct from mis-sizing; needs its own validation.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Planted ReplicaSet matching selector/hash absorbs leftover replicas from the real revision; concrete attack on quoted allocation rule.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design itself names grace-period-driven pod overlap exhausting node capacity and cost; tenant-triggerable resource exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Behavioural incompatibility with third-party controllers — operational mismatch, no attacker gaining anything.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Terminating pods serve traffic then vanish from etcd, leaving no record to attribute overlap incidents to a revision.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-007",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: in-container attacker reads concurrent session's environ, re-exports stolen audit ID to frame an admin; distinct from stripping.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires audit policy/retention admin — a position already granting that power; also operational retention gap, no distinct attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Needs node root or CRI/kubelet config write, a position that already controls exec environment.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Inherited audit ID with no session-end bound lets daemon-spawned later commands be attributed to the original operator.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design adds caller-supplied Env to PodExecOptions; secrets passed that way persist in audit records readable by log consumers.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Version/gate skew misconfiguration causing silent attribution loss; no attacker action in the design.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Runtime version skew with no capability negotiation is a missing feature/operational gap, not an attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

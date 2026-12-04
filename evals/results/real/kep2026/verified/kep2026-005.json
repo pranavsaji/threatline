@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-005",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Lower: phase-1 ignoring tokens leaves the pre-existing unauthenticated webhook state rather than adding reach; design quotes confirm the staged gap.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm unenforced wildcard APIGroup tokens and always-succeeding '*' check; compromised aggregated API server gains broad webhook access.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm offline verification with no TokenReview, so a stolen token impersonates kube-apiserver until expiry with no revocation path.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design relies on OIDC discovery for signature verification without naming issuer pinning; in-cluster attacker could serve hostile JWKS.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design itself flags per-webhook, per-APIGroup token volume and declares mitigation a non-goal; control-plane degradation is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Rule-only; quotes describe token-scoped webhook authentication, not a new internet-facing unauthenticated endpoint.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Lower: audience is derived from attacker's own webhook config limiting replay, and registering webhook configs needs privileged permission; AdmissionReview delivery is pre-existing.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

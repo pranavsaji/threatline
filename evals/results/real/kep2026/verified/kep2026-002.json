@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-002",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"AI agents only mentioned as motivating use case; design adds no agent or prompt-handling surface.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"No personal data or user records in this profile-distribution design; quote unrelated.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design reuses imagePullSecrets/credential providers for pod-controlled profile references, enabling credential leak to attacker registry.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Too high: needs pod-create rights in an unpoliced namespace and runtime baseline still intersects; design does let pods pick base profile.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design pins only by digest, kubelet never inspects content; malicious publisher ships permissive profile into clusters.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"No internet-facing endpoint in design; quote about operator/webhook alternative is unrelated.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design relies on intersection merge as sole confinement guarantee; flawed merge lets tenant escape baseline.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design explicitly omits status reporting of resolved/applied profile, leaving no record of enforced confinement for incident review.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Pod-controlled reference triggers PullSecurityProfile per container with no stated size/timeout limits, exhausting node storage and stalling co-tenants.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

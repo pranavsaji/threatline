@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-018",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Deputy ClusterRole grant without resourceNames lets anyone holding the deputy token impersonate any user; distinct fix from input-trust threat.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design issues up to three SubjectAccessReviews per impersonated request; amplification against external authorizer webhook is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design allows namespaced Role for impersonate-on verbs, letting namespace RBAC writers mint half the permission pair, weakening the split.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design permits uids as impersonation scope resource; mismatched uid/username misleads uid-keyed authorizers and audit.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Attacker must already hold impersonate-on:arbitrary-node, which grants the same power; fall-through adds nothing beyond a misconfigured grant.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Requires control of apiserver flags, i.e. cluster/host admin configuration write, which already confers the same power.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly sends requester identity to authorization webhooks; third-party webhook operator learns internal accounts and group mappings.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Missing record of which path allowed the request hides continued legacy-impersonation reliance; distinct from impersonator-identity audit gap.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

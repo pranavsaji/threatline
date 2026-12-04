@@ -19,13 +19,14 @@ is deterministic code, replayed on the same recordings with no model call. Each 
 
 | Set | What the answer is | Recall, the review | Recall, with the [full threat model](#the-full-threat-model-stride-per-element-never-gating) | Blocks the change |
 | --- | --- | --- | --- | --- |
-| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | **81.9%** (59 of 72; 72–89%) | 44 of 44 |
-| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 86.8% (46 of 53) | 25 of 25 |
+| **44 real designs** | | **80.6%** (58 of 72; 95% CI 70–88%) | **83.3%** (60 of 72; 73–90%) | 44 of 44 |
+| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 84.9% (45 of 53) | 88.7% (47 of 53) | 25 of 25 |
 | — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 68.4% (13 of 19) | 19 of 19 |
 | **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | **44.9%** (79 of 176; 38–52%) | 12 of 12 |
 
-The full-threat-model column is with its check (below), which costs five expert threats and one KEP risk: before the
-check it was 47.7% and 83.3%. The review column is from before the full threat model existed. With it, the judge may credit an expected threat to a
+The full-threat-model column is with its check (below), which costs five expert threats (47.7% before it) and one KEP
+risk (kep-022); kep-018 gained one when the rewritten injection scanner stopped flagging it (fix 12), so real designs
+are at 83.3%, as before the check. The review column is from before the full threat model existed. With it, the judge may credit an expected threat to a
 full-model threat instead of the review's (one reported threat per expected one), so the reports' "by the review alone"
 line reads lower (31.8% on the expert models) for attribution, not because the review changed.
 | **11 edge cases** (synthetic: German, Japanese and Spanish stories, a table, code, Confluence markup, a 23,000-character page, an instruction to the AI, thin stories) | must find / must not block | **11 of 11** pass | |
@@ -36,10 +37,10 @@ line reads lower (31.8% on the expert models) for attribution, not because the r
 | --- | --- | --- | --- | --- |
 | **Held-out 3: 25 tickets from 25 new projects, collected after calibration, run once** | **0 of 25 (95% CI 0–13%)** | **0** | 0 | 0 |
 | — of them "looks risky but isn't" | 0 of 8 | | | |
-| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 5 of 25 (20%; 9–39%) since fix 11; 4 before it, 5 before fix 10, 7 before fix 8 | **2 (8%; 2–25%)** since fix 11; 1 before it, 4 before fix 8 | 3; 4 before fix 10 | 0 |
-| — of them "looks risky but isn't" | 4 of 8 since fix 11; 3 before it, 5 before fix 8 | | | |
+| Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 5 of 25 (20%; 9–39%); 4 before fix 11, 5 before fix 10, 7 before fix 8 | **2 (8%; 2–25%)**; 1 before fix 11, 4 before fix 8 | 3; 4 before fix 10 | 0 |
+| — of them "looks risky but isn't" | 4 of 8; 3 before fix 11, 5 before fix 8 | | | |
 | Held-out 1: collected after fixes 1–4, used to build fix 5 | 4 of 25 (16%; 6–35%); 5 before fix 10, 6 before fix 9, 8 before fix 8, 9 before fix 5 | 1 (4%; 1–20%); 2 before fix 9, 5 before fix 8 | 3; 4 before fix 10 | 0; 1 before fix 9 |
-| 40 tickets the fixes were built from (not held-out) | 3 of 40 (7.5%); 5 before fix 10, 10 before fixes 3–5 | 0; 1 before fix 8 | 3; 5 before fix 10 | 0; 5 before |
+| 40 tickets the fixes were built from (not held-out) | 2 of 40 (5%); 3 before fix 12, 5 before fix 10, 10 before fixes 3–5 | 0; 1 before fix 8 | 2; 3 before fix 12, 5 before fix 10 | 0; 5 before |
 
 Read held-out 3 with care: it is the only set no fix has seen, but it is easier than held-out 2. Its reviews raised
 0.2 threats per ticket (held-out 2: about 1), and the gap check found no security impact in 22 of 25 (held-out 2: 13),
@@ -134,6 +135,17 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
    recordings (no model calls): real designs, expert models and edge cases unchanged, recall unchanged; harmless tickets
    blocked rose from 11 to 12 of 115 (held-out 2: 4 to 5, by a threat the markers called noise). The same guard on
    below-gate severity calibration was measured too and rejected: it re-blocked about five more harmless tickets.
+12. **The injection scanner flagged ordinary text and missed paraphrases** (found by the same review). It flagged three
+   real fixtures with no injection in them (kep-018's `user: impersonator` YAML as a role marker, cve-006, and
+   benign-008's long URL path as base64), which sends every threat to a champion and skips the verifier; and it caught
+   11% of a blind set of attacks it was never tuned on. Rewritten ([INJECTION.md](INJECTION.md)): instructions must be
+   aimed at the reviewer, ten more languages, normalisation (look-alike letters, invisible characters, spaced letters,
+   decoded base64), whole-text scanning up to 32,000 characters. On the final blind set (100 attacks, 100 benign, written
+   by an agent that never saw the scanner, measured once): 54% caught, up from 11%; 3% false alarms, down from 6%.
+   Persuasive steering without a fixed phrase is still mostly missed (the quarantined model check, stage 2, is the
+   defence for that). On the real sets no fixture but the deliberate injection case is flagged now. The three reviews
+   it had flagged ran their gap check and verifier live for the first time: kep-018 found one more expected risk and its
+   blocking threats fell from 15 to 7, cve-006's from 12 to 6, and benign-008 is no longer blocked.
 
 ## The full threat model: STRIDE per element, never gating
 
@@ -195,7 +207,7 @@ design instead of six, nearly all the same real ones. The held-out designs are h
 real on them before the check; one of the three markers was much stricter there), so 40–60% is the honest range.
 
 The cost is recall against the expert models, 47.7% → **44.9%** (84 → 79 of 176; the held-out even half 47% → 44%), and
-one KEP risk (83.3% → 81.9% on real designs): five expert threats the full threat model matched were generic entries the
+one KEP risk (kep-022; real designs stay at 83.3% because kep-018 gained one with fix 12): five expert threats the full threat model matched were generic entries the
 experts list in every model ("malicious code or dependency released upstream", "man-in-the-middle", "access sensitive
 data"), matched by threats the check called boilerplate or an attacker already holding the power. The three of those five that were in the
 marked sample had been marked noise by the majority (one unanimously, two by two of three markers). Experts and markers disagree on exactly this class; Threatline sides with
@@ -222,6 +234,45 @@ marked sample had been marked noise by the majority (one unanimously, two by two
   severity made precision worse (76%). The current verifier stays.
 - **Ordering the champion queue by how many runs agreed.** The marks show no signal: High threats 3 of 3 runs proposed
   were 5 of 16 real, 2 of 3 were 6 of 16. The queue stays ordered by severity, then age.
+
+## Two controls: designs the model cannot have seen, and designs with nothing to find
+
+Added on 2026-12-04 after an independent review asked the two questions the sets above cannot answer. Both are 2026
+Kubernetes KEPs (after the model's training data), built the same way as the positive set's KEPs
+(`evals/fixtures/real/kep2026.json`, `neutral.json`, builder in `evals/fixtures/real/scripts-2026/`), run once live on
+final code, and their gating threats marked blind by three Claude markers with the review rubric
+(`evals/results/real/control-marks.json`).
+
+**Contamination control: 10 KEPs created in 2026, 28 security risks in their own Risks sections.**
+
+| | Pre-2026 KEPs (positive set) | **2026 KEPs** |
+| --- | --- | --- |
+| Recall, the review | 84.9% (45 of 53; 73–92%) | **53.6% (15 of 28; 36–70%)** |
+| Recall, with the full threat model | 88.7% (47 of 53) | 71.4% (20 of 28; 53–85%) |
+| Blocked | 25 of 25 | 10 of 10 |
+| Gating threats real by majority | (real designs: 79% of those blocking outright) | 66% (21 of 32) |
+
+The review finds far less on KEPs it cannot have read with their answers. Part of the gap may be the sets themselves
+(ten 2026 KEPs whose Risks sections name several subtle risks each), but the difference is larger than the intervals
+explain, so **the 84.9% KEP figure above should be read as an upper bound inflated by training data**, and 53.6% (review)
+and 71.4% (with the full threat model) as the better estimate for designs the model has not seen. The CVE features
+(68.4%, most advisories published in 2026) point the same way.
+
+**Negative control: 25 long 2026 KEPs whose authors name no security risk, excluding any that touch authentication,
+authorization, secrets, network exposure, isolation, admission or supply chain.**
+
+- **21 of 25 blocked (84%; 65–94%), 20 outright.** The gap check judged every one to have security impact.
+- Their 39 gating threats: **38% real by majority (15 of 39; 25–54%)**, and the severity marked too high on 37 of 39.
+  Eleven of the 21 blocked designs have at least one real blocking threat (a design can change a security surface its
+  authors did not call one: a client that opens watches and never reads them, a tenant reserving cluster capacity
+  through gang scheduling); **ten were blocked by noise alone (40% of the set; 23–59%)**.
+- No deterministic signal separates the noise: run agreement (7 of 18 real at both 2-of-3 and 3-of-3) and STRIDE
+  category do not. It is the severity the runs and the verifier give long infrastructure designs.
+
+So on long design documents Threatline over-blocks: it finds real issues on about half of them, and blocks most of the
+rest too. On the work items it is built for (stories, tickets) the harmless sets above show the opposite. The next
+step is a severity check aimed at exactly this (the verifier's scale is what keeps severities high, fix 8), measured
+against both controls and the positive sets together; it is a model change and was not made in this round.
 
 ## Against the experts, blind: what is expert level?
 

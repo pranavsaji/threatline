@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-002",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm unsynced clients hold APF seats until deadline and cull is out of scope; authenticated client can exhaust seats.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Keyword rule; quote only mentions per-node agents in Kubernetes watch context, no AI agent or prompt surface in design.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; quote is about bookmarks and unsynced transitions, no agent tooling in this design.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm unbounded passes and overlapping re-reads; trickle readers can drive repeated history reads and serialization load.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes confirm reuse beats fairness within a pass and aged-out watchers get 410; selective starvation of a victim watcher plausible.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes show skip-based safety check and exactly-once guarantee across transitions; gap would silently drop events to controllers.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes confirm shared per-cohort serialization pushed to members; weakened per-watcher selection could expose unauthorized object contents.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes confirm bookmark suppression while unsynced, causing stale resume points, replays and 410 re-list storms.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Same aging-out-of-history 410 and re-list load harm as T5's starvation-to-410 mechanism against other watchers.\",\"duplicateOf\":\"T5\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

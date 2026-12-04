@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-009",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants probe mutation via pod patch with immediate exec handler application; concrete code execution escalation.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly makes removal mark container Ready/Started, routing traffic to unhealthy pod.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack: httpGet handler repointed for internal network scanning via probe success signal.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states probe changes wait on pending allocation, delaying corrective patch; prolongs outage.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names only best-effort non-durable event for probe changes; tampering unattributable.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design says probe change resets crash loop backoff; repeated edits defeat throttling.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design retains hidden startup probe config across container IDs; delayed-detonation outage is a distinct attack.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same actor changing liveness probe to restart container as T6/T1 handler change; restart harm already covered.\",\"duplicateOf\":\"T6\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

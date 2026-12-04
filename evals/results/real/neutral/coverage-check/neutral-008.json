@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-008",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: feature-gate rollback preserves persisted skip fields, bypass survives kill switch; specific to this design.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Operational gap/outage from undeployed driver and unknown enum value; no attacker.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Attacker patching node status strips declaredFeatures, making all skip devices unschedulable with hidden cause.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Failure of control-plane release path; a bug/operational lag, no attacker acting.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Missing provenance for a security decision (skip of node preparation) the design records verbatim; distinct from T5 review item.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Readable slices reveal device pools lacking node-side controls, aiding target selection; narrow but design-specific.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

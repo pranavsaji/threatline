@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-001",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds projected volumes post-admission; mounting attacker-chosen token volume is supported by quotes. Needs /dynamic write foothold, so not Critical.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names autonomous orchestrator with /dynamic rights driving agent sandboxes; injected job content redirects mounts.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show Node Authorizer grants read for newly mounted Secrets with no requester read check.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate /dynamic subresource bypasses create-time admission, permitting volume types policy would block.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Warm pod reuse with deferred teardown is explicit in quotes; cross-tenant credential residue leak.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design allows adding OCI image volumes dynamically; kubelet pulls and mounts attacker-chosen image content.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes show API-server reference validation separate from later kubelet actuation; timed add/remove corrupts mounts.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes confirm no capacity tracking, sub-second mutations, restart on mount change; node storage exhaustion and restart loops.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Quotes permit volumeMounts updates with in-place container restart; mountPath shadowing injects config/CA into trusted workload.\",\"severity\":\"High\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design names credential swap and authorization-edge teardown, leaving no record of which tenant secrets a sandbox held.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

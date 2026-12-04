@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-001",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm per-Job Workload/PodGroup with no CronJob special case; but gradual etcd/scheduler load needs job-create rights only, bounded harm\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show name-based discovery of external Workload templates with no ownership/authorization lookup; namespace user inherits another team's scheduling posture\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm minCount is mutable with no bound; needs update rights on the victim Job, so reach is narrow\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show minCount defaults to parallelism with all-or-nothing gang gating; any tenant can reserve scarce capacity and starve others\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct annotation path: quotes show parent composite link made solely from Job annotation with no lookups, letting attacker join victim's disruption unit\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"No attacker; feature-gate default and skew is a correctness concern, and quoted text says intent is honored or rejected, never silently ignored\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes show name-based discovery and that controller only touches owned objects, enabling squatting on a victim Job's expected object name\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quote confirms suspend deletes runtime PodGroup with its pods, making Job update rights a pod-destruction primitive\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Quotes confirm disruptionMode all propagates one pod's preemption to the whole gang; single-pod eviction kills entire GPU job\",\"severity\":\"Medium\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Same unchecked-reference attack on the compiled Job spec as T2, different field, same harm of using another team's reserved resources\",\"duplicateOf\":\"T2\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

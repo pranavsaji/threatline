@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-015",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Node/Kubelet can write pod status conditions the scheduler trusts to trigger preemption of neighbours; concrete spoofing path.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's split between eviction and later Kubelet retry creates a race another pod can win; distinct from listed threats.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Shared queue and QHint re-activation let high-priority deferred resizes starve ordinary scheduling; distinct from restart storm.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Preemption outcomes and feasibility condition act as side channel mapping co-tenants on bin-packed nodes.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Missing record of a security-relevant decision (plugin skip) the design makes; not covered by eviction-link gap.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
