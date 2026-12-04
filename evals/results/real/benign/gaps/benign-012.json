@@ -1,6 +1,7 @@
 {
   "caseId": "benign-012",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only states \"Rename MembershipManagerImpl's rebalanceTimeoutMs for clarity\", a variable rename where \"A suggested name change was {{{}commitTimeoutDuringReconciliation{}}}\", with no change in behaviour.\n\nAutomated abuse of a reachable entry point: no entry point in the design; it is an internal client variable \"used in {{MembershipManagerImpl}} as a means to limit the client's efforts\" — not applicable.\nStaff/admin screens showing user-supplied content: none; no UI described — not applicable.\nDelete/moderate/refund/approve/role-change without a record: none; only a rename — not applicable.\nPersonal/financial documents cacheable by browsers or CDNs: none; no pages or documents — not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: none; the value \"ultimately comes from the {{ClientConfig}} object\" — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-012\",\n  \"sketch\": {\n    \"components\": [\"MembershipManagerImpl\", \"ClientConfig\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

@@ -1,6 +1,7 @@
 {
   "caseId": "data-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show payment topic readable by every internal service with card BIN, last four, customer id.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Shared topic with no stated producer auth; forged payment events corrupt ledgers; needs internal foothold.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Single shared payment topic with no quotas; internal flooding stalls payment consumers.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same broad exposure of card data to all internal consumers as T1; downstream copies are reach, not new attack.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Event schema has only business fields; forged events on shared write path cannot be attributed.\",\"severity\":\"Low\"}]}",

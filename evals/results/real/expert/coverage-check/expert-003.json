@@ -1,6 +1,7 @@
 {
   "caseId": "expert-003",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Model create API open to all check clients; rewriting model grants access everywhere, distinct from tuple threats\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Boilerplate insider/datastore-credential access; quotes add nothing beyond 'anyone with DB access'\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names grpc|http with no TLS; sniffing yields shared PSK/token and access data\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Write API reachable by every client; storage exhaustion is distinct mechanism from expensive query DoS\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Boilerplate compromised chart/image supply chain\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Operational mistake/outage, no attacker\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Third-party outage, not an attack\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"assertions.upsert lets clients rewrite the record proving a model's authorization decisions are correct\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Shared PSK lets any client list other teams' stores/models; metadata recon distinct from tuple enumeration\",\"severity\":\"Low\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Boilerplate malicious dependency/typosquat SDK\",\"severity\":\"High\"}]}",

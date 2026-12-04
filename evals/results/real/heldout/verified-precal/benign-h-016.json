@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-016",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds per-node component type to lineage graphs; repeated expansion driving heavy repository reads is a concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacks the new component-type label source, misleading investigators debugging provenance; grounded in quoted feature.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New field exposed per lineage node could leak component details across authorization boundaries; distinct harm from T1/T2.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-011",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a debug logging method signature; design shows no public or internet-facing endpoint.\",\"severity\":\"Low\"}]}",

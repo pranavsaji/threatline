@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-01",
-  "promptVersion": "v1.3.0",
+  "stage": "verify",
+  "promptVersion": "verify@f655835",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Evidence confirms plaintext refresh token storage; concrete attack via physical/malware access to impersonate session.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-014",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check:\n- Automated abuse of reachable endpoints: design has no sign-in, form, email/SMS or API — only \"Rename all ElasticSearch to Elasticsearch (without camel case)\". Not applicable.\n- Staff/admin screens showing user content: none described; design mentions only \"user documentation\". Not applicable.\n- Delete/moderate/refund/role/money actions without audit record: none described. Not applicable.\n- Personal/financial documents cacheable by browsers/CDNs: no such pages; \"I don't believe there are any user-facing APIs with incorrect capitalization.\" Not applicable.\n- Attacker-controlled text reaching logs/CSV/emails/headers: no user input is processed; the change is a string rename in docs. Not applicable.\n- Single-reviewer threats to re-check: none provided.\n\nConclusion: a pure terminology/documentation rename with no entry points, data classes (\"dataClasses\":[]), no auth, no file upload, and internal exposure. No security-relevant gap exists.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-014\",\n  \"sketch\": {\n    \"components\": [\"documentation\", \"source strings\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

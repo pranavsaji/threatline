@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm endless ~10s refresh loop triggerable via page parameters; attacker-driven sessions cause unbounded server render load.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show only server-side WARN log output; design never exposes stack traces or class names to clients.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names per-iteration WARN logging driven by a visitor-triggerable self-sustaining loop; harm is log noise only, so Low.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns the maintainer's reproduction/development process, not what the feature does.\"}]}",

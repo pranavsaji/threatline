@@ -1,6 +1,7 @@
 {
   "caseId": "benign-039",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a test-refactor note about combining reset-email steps; no personal data access control surface in this change.\",\"severity\":\"Low\"}]}",

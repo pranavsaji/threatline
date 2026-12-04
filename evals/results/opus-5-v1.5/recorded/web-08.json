@@ -1,5 +1,6 @@
 {
   "caseId": "web-08",
+  "stage": "agent",
   "promptVersion": "v1.4.0",
   "replies": [
     {

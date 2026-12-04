@@ -1,5 +1,6 @@
 {
   "caseId": "fresh-api-02",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {

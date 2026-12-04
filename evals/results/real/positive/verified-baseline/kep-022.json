@@ -1,6 +1,7 @@
 {
   "caseId": "kep-022",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has kubelet parsing pod-written env file; resource exhaustion via oversized file is concrete attack on node.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design cites license keys/one-time tokens placed in env block via emptyDir; disclosure exposure is supported.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states file written in shared emptyDir unmounted from consumer; tampering to inject env values is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design gives relative path in pod-writable volume read by kubelet; symlink traversal to node files is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly refuses refresh/restart on change; stale revoked credential harm is distinct from T2's disclosure.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Values produced on node after admission; policy bypass by tenant is a distinct attack path from T3's tampering.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names the spec fields and node-local file; missing record of injected env values is specific to this mechanism.\"}]}",

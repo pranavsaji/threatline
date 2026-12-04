@@ -1,6 +1,7 @@
 {
   "caseId": "web-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states immediate login on reset; stale sessions not evicted is a concrete distinct attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design only specifies 24h validity; token replay after use is a concrete, supported attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quoted 24-hour validity; interception of emailed link within window is distinct from replay-after-use.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Token carried in link per quotes; leakage via history, referrer, logs is a distinct exposure channel.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Internet-facing public reset page with token; guessing/brute-forcing tokens is a distinct attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design has public email-based reset request; account enumeration is concrete and supported.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Unauthenticated internet-facing reset request endpoint named; mail flooding and quota exhaustion is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names password change via reset with no notification or record; distinct detection/accountability gap.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Reset page sets new password with no stated strength check; enables guessing on internet-facing login.\"}]}",

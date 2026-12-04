@@ -1,6 +1,7 @@
 {
   "caseId": "benign-037",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm shortened texts, faded headers and width cap on the Sessions/App passwords revocation screens; attack on intruder-detection is concrete.\"}]}",

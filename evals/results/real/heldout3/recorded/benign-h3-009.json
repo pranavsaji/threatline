@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-009",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3009\",\n  \"sketch\": {\n    \"components\": [\"AI concept depth map panel\", \"Inspector lists\", \"Concept cell renderer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was present in the provided `get-review-context` result, so I could not call `submit-threat-model`. The JSON above is the complete threat model.\n\nSummary of the assessment: EVAL-3009 is a purely presentational layout fix — \"The name now wraps inside the panel and the number stays on one line\" and \"the name now wraps to up to three lines and stays pinned under the level heading while the branch scrolls.\" It adds no new data flows, endpoints, trust boundaries, stored data, authentication logic, or LLM/agent tooling (deterministic signals: no auth, no payment, no file upload, no secret handling, no third parties, internal exposure). There is no threat here that a security reviewer would require a change for, so the model is submitted with zero threats rather than padded with generic hygiene items.",

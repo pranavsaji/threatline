@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-019",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds disabled UI edit/delete actions for semantic views; server-side permission re-check unproven, non-admin could call API directly.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About how the change was made (no screenshots/browser check, test coverage), not feature behaviour.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "expert-003",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design lists 'none' auth option and tuple writes; concrete unauthenticated takeover attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names openfga.psk shared secret; impersonation and non-attribution attack is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states in-memory default datastore and Kubernetes deployment; loss/fail-open attack supported.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design specifies jwks_uri discovery and RS256 tokens; token-acceptance spoofing attack is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design lists expand/list-objects/list-users and tuples read; enumeration disclosure attack supported.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design shows recursive 'viewer from parent' relations and query evaluation; CPU exhaustion attack concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct from T1/T2: authenticated legitimate client abusing unscoped API across stores; separate fix needed.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names MySQL/Postgres datastore and operator migration; direct DB tampering bypassing API is concrete.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "kep-025",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm unrestricted hostPath/secret volumes and all node components as one user; escape gains node credentials.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's own quotes show multi-tenancy unsuitability vs breakout motivation; misapplied isolation yields node takeover, needs operator misreading.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"SETUID lxc-user-nic mitigation quoted; reintroduces real-root path reachable from node user.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly ignores sysctl/rlimit errors, so security-relevant limits silently unapplied.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quoted conntrack maxPerCore:0 and zeroed timeouts; internet-reachable Service traffic can exhaust conntrack table.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes show node-selector-only placement of privileged pods on rootful nodes; pod author can bypass to host root.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design recommends mutating webhook stripping sysctls; cluster-wide silent rewrite of pod security fields.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design drops device controller on shared HPC hosts; group-accessible device nodes reachable from pods.\",\"severity\":\"Medium\"}]}",

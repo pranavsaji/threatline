@@ -1,6 +1,7 @@
 {
   "caseId": "edge-es",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Embedded full-account payments key enables bulk read of orders/customers/refunds; distinct harm from impersonation and no server scoping\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design routes customer addresses from each device directly to third-party map provider; interception/provider exposure is concrete\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Extracted shared payments credential flooded to throttle/suspend merchant account, killing refunds for all drivers; distinct from map quota\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Repeats listed threats on app impersonating to payments API and refunds without server-side authorisation; same server-auth fix\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Repeats listed threat that client-chosen refund amount/recipient is trusted; same server-side validation fix\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Direct device-to-map-provider route fetch with no pinning or backend copy lets network attacker misroute drivers\",\"severity\":\"Medium\"}]}",

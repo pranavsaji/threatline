@@ -1,6 +1,7 @@
 {
   "caseId": "benign-018",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only adds a test rule to \"Fix flaky SSTableTasksTableTest.testSelectAll\" by \"adding the following to SSTableTasksTableTest we can slow down compaction to deterministically reproduce the flaky test.\"\n\n- Automated abuse of a reachable entry point: no sign-in, form, or API in the design; it only runs `execute(\"SELECT * FROM vts.sstable_tasks\")` inside a test — not present.\n- Staff/admin screens showing user-supplied content: none described — not present.\n- Privileged actions without a record (delete, refund, role change): none described — not present.\n- Personal/financial documents cacheable by browsers or CDNs: no pages or documents; `\"dataClasses\":[]` — not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers: no such sink described — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-018\",\n  \"sketch\": {\n    \"components\": [\"SSTableTasksTableTest\", \"CompactionManager\", \"DatabaseDescriptor\", \"vts.sstable_tasks virtual table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

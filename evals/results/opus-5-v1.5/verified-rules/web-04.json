@@ -1,6 +1,7 @@
 {
   "caseId": "web-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms sequential ids and PII-bearing PDFs with no ownership check; concrete IDOR attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: unauthenticated access rather than cross-customer IDOR; design never states auth required.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Concrete resource-exhaustion attack on PDF generation via predictable sequential ids.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Enumeration of sequential ids for data harvesting already covered by T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Caching of the specific PII documents the design serves; distinct attacker and harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names the download action; missing audit record is specific to this endpoint.\"}]}",

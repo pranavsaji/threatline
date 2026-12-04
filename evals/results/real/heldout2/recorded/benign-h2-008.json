@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-008",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2008\",\n  \"sketch\": {\n    \"components\": [\"TCK Maven modules\", \"Maven Surefire plugin configuration\", \"CI full TCK build job\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"ci-builds.apache.org\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was returned in the context I was given, so I cannot call `submit-threat-model` for EVAL-2008. The JSON above is the review output.\n\nSummary: this change only pins the Maven Surefire plugin to 3.5.6 in the `tck/` modules because 3.6.1 dropped the `suiteXmlFiles` parameter. It is build-time test tooling with no data classes, no authentication, no external exposure and no runtime attack surface, so there is nothing here a security reviewer would require a change for. The one thing worth noting operationally (not as a threat requiring change) is that pinning to an older plugin line means the TCK modules stop receiving Surefire fixes until the modules are migrated — that is generic dependency hygiene, which I deliberately left out of the model.",

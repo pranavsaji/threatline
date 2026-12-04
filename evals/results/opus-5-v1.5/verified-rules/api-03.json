@@ -1,6 +1,7 @@
 {
   "caseId": "api-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states public unauthenticated webhook marking orders paid; forged payment attack concrete.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same forged/unverified body attack on same endpoint for same harm as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack: illegal status transition reviving refunded/cancelled orders, separate validation fix.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Replay of genuine events is a distinct attack requiring idempotency; design mentions no event ids.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design says endpoint is public with no auth; flooding order-write path delays genuine payment callbacks.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names paid-status change with no record of event source; specific auditability gap.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: enumerating order ids/state via public endpoint responses leaks order information.\"}]}",

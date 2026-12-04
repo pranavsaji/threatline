@@ -1,6 +1,7 @@
 {
   "caseId": "api-07",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show concatenated SQL from free-text query; concrete injection attack on products database.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct DoS attack: expensive/automated queries exhausting the search database connection pool.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Sort column concatenation is a separate injection path needing its own fix; design names sort column.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Error-based disclosure from concatenated statement is a distinct harm and fix in this feature.\"}]}",

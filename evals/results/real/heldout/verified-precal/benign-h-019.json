@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-019",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly demotes the only signal that protologging audit tables were skipped; concrete loss of attribution for insider activity.\"}]}",

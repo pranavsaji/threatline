@@ -1,6 +1,7 @@
 {
   "caseId": "kep-001",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cluster-scoped config with webhook URL and no output authorization; exfiltration of full audit events is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's runtime-applied cluster-wide policy object enables disabling auditing to erase trail; distinct harm from T1.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design moves policy enforcement to backends passing full events; over-exposure beyond configured level is supported.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Throttle optional and multiple configs quoted; slow sinks stalling apiserver is a concrete DoS.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show missing apiserver-side auth parameters; forged events to audit sink is a distinct spoofing attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design explicitly states duplicated events and no Audit-ID x Stage keying, enabling record ambiguity/loss.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Attacker-chosen URL/Service in new audit API lets apiserver probe internal endpoints; distinct from exfiltration threat.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same actor altering cluster-wide config to break audit pipeline; repeats policy-disabling attack.\",\"duplicateOf\":\"T2\"}]}",

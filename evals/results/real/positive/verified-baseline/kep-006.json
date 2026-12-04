@@ -1,6 +1,7 @@
 {
   "caseId": "kep-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design supports cluster-wide anti-affinity via empty selector; concrete DoS on other tenants' scheduling.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's NamespaceSelector lets namespace-scoped user query all namespaces; RBAC bypass concretely supported.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design makes namespace labels and their snapshot a placement input; label editors can alter isolation.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Union and nil-vs-empty semantics quoted; silent scope widening is a distinct tampering attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show flag-off preserves yet ignores field; concrete silent loss of isolation enforcement.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Precomputation per pod quoted; resource-exhaustion of scheduler loop differs from T1's scheduling blockade.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Filter/Score matching against other namespaces' pods supports an oracle leaking cross-tenant pod existence/placement.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Affinity (co-location) attack distinct from anti-affinity DoS and from information oracle; supported by quotes.\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Snapshot-staleness restates T3's namespace-label tampering vector with same harm to affinity grouping.\",\"duplicateOf\":\"T3\"}]}",

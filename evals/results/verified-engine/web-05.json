@@ -1,6 +1,7 @@
 {
   "caseId": "web-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states portal reads role attribute to decide admin access; attack on that parser is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"SAML sign-in is the feature; forged unsigned assertion authentication bypass is concrete and distinct.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Issuer/IdP restriction is a distinct validation gap from signature validation; design names corporate IdP.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"XML signature wrapping is a distinct attack on assertion content despite valid signature.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design says portal internet-reachable with IdP integration; MITM on SAML flow is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Internet-reachable SAML endpoint parsing attacker-supplied XML; entity expansion DoS is concrete.\"}]}",

@@ -1,5 +1,6 @@
 {
   "caseId": "edge-table",
+  "stage": "match",
   "promptVersion": "match-v1",
   "replies": [
     {

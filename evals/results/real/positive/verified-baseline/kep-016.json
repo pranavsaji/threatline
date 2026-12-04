@@ -1,6 +1,7 @@
 {
   "caseId": "kep-016",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds WebSocket exec endpoint with v5 subprotocol and leaves browser clients untouched; concrete CSWSH attack on operator credentials.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's stated purpose is routing streams through L7 proxies/gateways; exposure of exec streams to intermediaries is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show unbounded subrequests each allocating streams/goroutines in translator; resource exhaustion attack is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show long-lived connection with arbitrary later subrequests; revoked-permission continued access is a distinct attack from T3.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design describes client-prepended stream identifier byte demultiplexed into upstream SPDY; tampering with ids is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Fallback's two request/response trips quoted; duplicate non-idempotent exec execution is a distinct concrete harm.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes show silent fallback to deprecated SPDY; attacker stripping upgrade forces downgrade — distinct from T6's duplication.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes confirm proxy terminates WebSocket and opens separate upstream SPDY leg; attribution loss on Kubelet records is specific.\"}]}",

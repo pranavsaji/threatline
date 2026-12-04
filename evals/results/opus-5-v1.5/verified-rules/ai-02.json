@@ -1,6 +1,7 @@
 {
   "caseId": "ai-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Index covers all spaces with no permission filter; concrete access bypass attack supported by quotes.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same attacker, same missing permission filter, same disclosure of HR/finance content as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Retrieved page text goes straight into LLM prompt; editable wiki enables indirect prompt injection.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate embedding copy of all pages with no re-index/deletion path; stale restricted content stays retrievable.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design's paid LLM/embedding per-query path supports cost exhaustion and availability attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Specific: assistant is disclosure path for named HR/finance spaces; no record of who saw what.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: sensitive page text and questions leave company to external LLM provider retention/logs.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct from injection: planted/stale page restated as policy, no sourcing; harms decisions.\"}]}",

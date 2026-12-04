@@ -1,5 +1,6 @@
 {
   "caseId": "mobile-01",
+  "stage": "agent",
   "promptVersion": "v1.2.0",
   "replies": [
     {

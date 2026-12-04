@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-021",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the work item is a \"Flaky test: SnapshotAndRestoreCommandTest.testSnapshotAndRestoreCommand_streaming\" where \"Nothing about the snapshot went wrong, the clock just was not fine grained enough to notice it happened\", i.e. a test assertion issue only.\n\nAutomated abuse of a reachable entry point: no entry point in design; only \"Seen on CI for PR #2435, one failure out of 3262\" — not present.\nStaff/admin screens showing user-supplied content: none; design only concerns \"assertTrue((Double) metrics.get(\\\"avg_snapshottime\\\") > 0.0);\" — not present.\nPrivileged actions without a record (delete/refund/role change): none described — not present.\nCacheable personal/financial documents or pages: none; \"The database in this test holds a handful of znodes\" — not present.\nAttacker-controlled text reaching logs, CSV, emails, headers: none; metrics are \"long elapsed = Time.currentElapsedTime() - start;\" — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-021\",\n  \"sketch\": {\n    \"components\": [\"SnapshotAndRestoreCommandTest\", \"ZooKeeperServer.takeSnapshot\", \"ServerMetrics\", \"CI job\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

@@ -1,6 +1,7 @@
 {
   "caseId": "data-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states parser imports partner CSV content into orders database; injection via untrusted fields is concrete.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Design never mentions shell invocation or cleanup scripts; depends on speculative implementation detail.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has partner uploads to SFTP server; traversal to other partners' order data is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Internet-reachable SFTP upload endpoint named; credential stuffing of partner accounts is concrete.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Relies on unstated parser temp-file/log path construction; speculative build detail, traversal already covered.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states files up to several gigabytes; disk/parser exhaustion blocking legitimate partners is concrete.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"No XML or nested entity parsing in design; same parser resource-exhaustion harm as T6.\",\"duplicateOf\":\"T6\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names partner upload and parser import actions; missing upload provenance logging is specific.\"}]}",

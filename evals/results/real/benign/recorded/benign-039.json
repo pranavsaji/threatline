@@ -1,6 +1,7 @@
 {
   "caseId": "benign-039",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-039\",\n  \"sketch\": {\n    \"components\": [\"auth/passwords controller\", \"password reset request spec\", \"system/request test suite\", \"test factories\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"email delivery (test harness)\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nThis work item is a test-suite refactor: it converts the existing `auth/passwords` controller spec into a system/request spec, fixes a `post` vs `put` typo in one invalid-update case, and consolidates the reset-email flow into a single step. It changes no production behaviour, adds no new endpoint, data store or trust boundary, and introduces no new handling of credentials beyond what the existing password reset flow already does. There is no design element here that a security reviewer would require a change for, so I am reporting no threats rather than inventing generic hygiene findings.",

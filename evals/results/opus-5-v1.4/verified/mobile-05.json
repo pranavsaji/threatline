@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@f655835",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Evidence shows id-keyed endpoint returning location and phone; concrete enumeration attack with harm.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has client GPS push with no stated auth; concrete spoofed-location tampering attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"10-second updates plus live map polling supported by quotes; concrete saturation attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Continuous tracking with no stated termination; concrete off-hours surveillance of drivers.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same endpoint exposing driver phone number to callers; harm overlaps T1's phone harvesting.\",\"duplicateOf\":\"T1\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-025",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3025\",\n  \"sketch\": {\n    \"components\": [\"Keras backend-agnostic math ops (exp2)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Google Colab (linked repro notebook)\"],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was present in the `get-review-context` result for EVAL-3025, so I did not call `submit-threat-model`.\n\nThis work item is a pure numerical-implementation change — computing `exp2(x)` as `exp(x * log(2))` instead of `power(2, x)` inside a library math op. There is no attacker-reachable interface, no trust boundary, no authentication or authorization decision, and no data class involved, so there are no threats a security reviewer would require a change for. (The only behavioural risk is floating-point accuracy drift versus `power(2, x)`, which is a correctness/numerics concern for tests, not a security threat.)",

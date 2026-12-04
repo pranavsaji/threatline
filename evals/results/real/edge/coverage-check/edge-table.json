@@ -1,6 +1,7 @@
 {
   "caseId": "edge-table",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Shared public gateway plus two credential-free endpoints gives concrete flood path harming all order traffic; distinct fix (isolation/quotas).\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Generic stolen-session/credential-theft boilerplate; quotes add nothing specific to this design.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Guessable order id path with only ownership check enables existence enumeration by any signed-in customer.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design records no session/device for order creation, so orders cannot be attributed in chargeback disputes.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Repeats listed threat 1: unauthenticated refund endpoint; same auth/identity fix closes it.\"}]}",

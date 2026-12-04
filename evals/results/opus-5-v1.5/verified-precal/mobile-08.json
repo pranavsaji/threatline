@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states email-only sign-up and $10 per referral; concrete farming attack on credit budget.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design mentions referral codes with no stated randomness; enumeration attack is concrete and distinct from farming.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule; generic credential-stuffing with no sign-in design detail; design only mentions email-only sign-up.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct attack: repeated or multiple redemptions against one account, inflating credit ledger.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Self-referral loophole is a distinct logic gap in the stated both-sides payout.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Email-only sign-up supports account enumeration disclosing membership; concrete and distinct.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names real-money credit grant; missing redemption attribution is specific, not generic.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same bot-driven mass sign-up credit minting as T1; budget drain is reach of same attack.\",\"duplicateOf\":\"T1\"}]}",

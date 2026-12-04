@@ -1,6 +1,7 @@
 {
   "caseId": "kep-014",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design defers authorization to nonexistent RBAC; cross-tenant metadata read is concrete attack on this sidecar.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design places all auth in sidecar and CSI socket does no token check; concrete bypass attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Keyword rule with vacuous quote; design involves block metadata, not personal data handling.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"CR carries endpoint/CA/audience that clients trust; tampering redirects tokens to rogue endpoint.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design specifies token in security_token field of each request body; capture/replay is distinct from T4.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names restart byte offset and parameter validation; malicious offsets/mismatched snapshots are concrete tampering.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design says sidecar fetches provisioner secrets for caller-named objects; confused-deputy secret abuse is concrete.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design bypasses API server limits with unbounded streams; resource exhaustion attack on sidecar/driver is concrete.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Direct path bypassing API server removes audit trail for snapshot metadata reads; attribution harm specific.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Authorized caller inferring layout/activity from block maps is a different attack than cross-tenant access.\"}]}",

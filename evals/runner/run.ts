@@ -1,4 +1,4 @@
-import { agentPrompt, automationPrompt, GAP_PROMPT_VERSION, PROMPT_VERSION } from '@threatline/prompts';
+import { agentPrompt, automationPrompt, EXTRACT_PROMPT_VERSION, GAP_PROMPT_VERSION, PROMPT_VERSION, VERIFY_PROMPT_VERSION } from '@threatline/prompts';
 import { appError, err, ok, severityRank, type AgentThreatModel, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
 import {
   applyChangeImpact,
@@ -7,6 +7,7 @@ import {
   applyCoverageCheck,
   engineCoverage,
   engineCoverageCheck,
+  engineExtract,
   wantsFullModel,
   engineGapCheck,
   engineVerify,
@@ -30,6 +31,7 @@ import { CLEAN_CASES, POISONED_CASES, type CleanCase, type PoisonedCase } from '
 import { FRESH_CASES } from '../fixtures/fresh-cases.js';
 import { scoreCase, summarize, type CaseResult } from './metrics.js';
 import { loadRecording, recordingLlm, replayLlm, saveRecording, type Recording } from './recorded.js';
+import { assertCurrent, currentVersion, staleness } from './versions.js';
 import { JUDGE_VERSION, judgeExtras, parseJudge, type JudgeItem } from './judge.js';
 import { memoryFeedbackRepo, memoryReviewRepo, fixedClock } from '../../packages/core/test/fakes/index.js';
 
@@ -83,6 +85,8 @@ export interface CaseRun {
   verifyFailed?: boolean;
   /** The full threat model's candidates and, when its check ran and answered, what it kept (for marking and scoring). */
   fullModel?: { candidates: Threat[]; keep: boolean[] | null };
+  /** The quarantined injection check, when it ran: whether it flagged the material, or why it failed (counts as flagged). */
+  extract?: { injectionSuspected: boolean; failed?: string };
 }
 
 const blockingOf = (threats: Threat[]) =>
@@ -90,9 +94,11 @@ const blockingOf = (threats: Threat[]) =>
 
 /**
  * One case. Path `engine` with a verifier runs the Engine's last stages as the product does: the gap check (when `gaps`
- * is given) adds hidden candidates, then the verifier decides them along with the accepted AI threats.
+ * is given) adds hidden candidates, then the verifier decides them along with the accepted AI threats. `extract` is the
+ * Engine's quarantined injection check (pipeline.ts engineExtract): only when it is given (a recording or a live model)
+ * does the case make that call; without it the case runs exactly as before, on the scanner's flag alone.
  */
-export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null): Promise<Result<CaseRun>> {
+export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null, extract: LlmPort | null = null): Promise<Result<CaseRun>> {
   const b = bundleFor(c);
   const review = reviewFor(b, samples);
   if (llm && path === 'pipeline') {
@@ -113,6 +119,17 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     const models = rev.ok && rev.value ? rev.value.modelIds : [];
     return ok({ id: c.id, threats, riskScore: score, injectionSuspected: r.value.injectionSuspected, blocking: blockingOf(threats), quotes: threats.flatMap((t) => t.citations.map((x) => x.quote)), modelIds: models, tokensIn: rev.ok && rev.value ? rev.value.tokensIn : 0, tokensOut: rev.ok && rev.value ? rev.value.tokensOut : 0 });
   }
+  // As in production (services/engine.ts, job stage `extract`, before the runs): the check's model-based flag joins the
+  // scanner's. An outage fails the case (a rate limit is not a result); a reply that never validates fails closed, as
+  // in production, where assembly then counts the review as suspected (consumers/review-consumer.ts).
+  let extracted: CaseRun['extract'];
+  if (extract) {
+    const reviews = memoryReviewRepo();
+    await reviews.create(review);
+    const x = await engineExtract({ llm: extract, reviews, policy: DEFAULT_SITE_POLICY }, review, b, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
+    if (!x.ok && x.error.code !== 'schema') return err(x.error);
+    extracted = x.ok ? { injectionSuspected: x.value.sketch.injectionSuspected } : { injectionSuspected: true, failed: x.error.code };
+  }
   const runs = llm
     ? await Promise.all(Array.from({ length: samples }, () => agentSample(llm, b)))
     : Array.from({ length: samples }, () => ({ sample: { schema: 'threatline.threatmodel.v1', issueKey: b.issueKey, threats: [] } as AgentThreatModel as Sample, tokensIn: 0, tokensOut: 0, quotes: [] as string[], modelId: 'baseline-only' }));
@@ -121,7 +138,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     const code = (runs[0]!.sample as { failed: string }).failed;
     return err(appError(code === 'timeout' ? 'timeout' : 'upstream', `every sample failed: ${runs.map((x) => (x.sample as { failed: string }).failed).join(', ')}`));
   }
-  const out = assembleReview({ review, bundle: b, samples: runs.map((x) => x.sample), samplesExpected: samples, priorDismissed: [], policy: DEFAULT_SITE_POLICY, promptVersion: PROMPT_VERSION, now: new Date('2026-11-15T00:00:00Z'), coverage });
+  const out = assembleReview({ review, bundle: b, samples: runs.map((x) => x.sample), samplesExpected: samples, priorDismissed: [], policy: DEFAULT_SITE_POLICY, promptVersion: PROMPT_VERSION, now: new Date('2026-11-15T00:00:00Z'), coverage, ...(extracted?.injectionSuspected ? { injectionSuspected: true } : {}) });
   // Threatline Engine: the verifier runs on the assembled review, exactly as in the product (skipped under injection).
   let threats = out.threats;
   let score = out.riskScore;
@@ -142,7 +159,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     // As in production (services/engine.ts): a verifier that fails only removes no noise, the review stands as
     // assembled. An outage still fails the case (a rate limit is not a result).
     if (!v.ok && v.error.code !== 'schema') return err(v.error);
-    if (!v.ok) return ok({ id: c.id, threats, riskScore: score, injectionSuspected: out.injectionSuspected, blocking: blockingOf(threats), quotes: [...runs.flatMap((x) => x.quotes)], modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))], tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0), tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0), verifyFailed: true });
+    if (!v.ok) return ok({ id: c.id, threats, riskScore: score, injectionSuspected: out.injectionSuspected, blocking: blockingOf(threats), quotes: [...runs.flatMap((x) => x.quotes)], modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))], tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0), tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0), verifyFailed: true, ...(extracted ? { extract: extracted } : {}) });
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
     threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules }).threats;
     // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
@@ -178,6 +195,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0),
     tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0),
     ...(fullRun ? { fullModel: fullRun } : {}),
+    ...(extracted ? { extract: extracted } : {}),
   });
 }
 
@@ -254,6 +272,15 @@ export interface EvalOptions {
     recordDir?: string;
     replayed?: (caseId: string) => boolean;
   };
+  /**
+   * Paths `agent` and `engine`: the quarantined injection check per case, before the runs (a replay, or a live model
+   * whose replies are saved to recordDir). Not given: no stage-2 call, as before.
+   */
+  extract?: {
+    llmFor: (caseId: string) => LlmPort | null;
+    recordDir?: string;
+    replayed?: (caseId: string) => boolean;
+  };
   /** Path `engine`: the verifier per case (a replay, or a live model whose replies are saved to recordDir). */
   verify?: {
     llmFor: (caseId: string) => LlmPort | null;
@@ -292,6 +319,17 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
     gapRecorders.set(caseId, rec);
     return rec.llm;
   };
+  const extractRecorders = new Map<string, ReturnType<typeof recordingLlm>>();
+  const extractFor = (caseId: string): LlmPort | null => {
+    // Path `pipeline` makes its own extract call inside runPipeline.
+    const base = opts.path === 'pipeline' ? null : (opts.extract?.llmFor(caseId) ?? null);
+    if (!base || !opts.extract?.recordDir) return base;
+    const rec = recordingLlm(base);
+    extractRecorders.set(caseId, rec);
+    return rec.llm;
+  };
+  // Path `pipeline` records every call of the extract→propose design in one file; the other paths record the runs.
+  const runStage = opts.path === 'pipeline' ? 'pipeline' : 'agent';
   const runAll = async <T extends CleanCase>(list: T[], each: (c: T, r: CaseRun) => void) => {
     for (let i = 0; i < list.length; i += conc) {
       const batch = list.slice(i, i + conc);
@@ -299,23 +337,26 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
         batch.map(async (c) => {
           if (opts.llmFor) {
             const llm = opts.llmFor(c.id);
-            return llm ? runCase(c, llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id)) : err(appError('not_found', 'no recording'));
+            return llm ? runCase(c, llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id)) : err(appError('not_found', 'no recording'));
           }
-          if (!opts.recordDir || !opts.llm) return runCase(c, opts.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id));
+          if (!opts.recordDir || !opts.llm) return runCase(c, opts.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id));
+          // Resume replays a case recorded in full with today's prompt; one recorded with another prompt runs again.
           const done = opts.resume ? loadRecording(opts.recordDir, c.id) : null;
-          if (done && done.replies.length >= opts.samples) return runCase(c, replayLlm(done), opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id));
+          if (done && done.replies.length >= opts.samples && !staleness(done, runStage)) return runCase(c, replayLlm(done, runStage), opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id));
           const rec = recordingLlm(opts.llm);
-          const r = await runCase(c, rec.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id));
-          if (r.ok) saveRecording(opts.recordDir, { caseId: c.id, promptVersion: PROMPT_VERSION, replies: rec.replies() });
+          const r = await runCase(c, rec.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id));
+          if (r.ok) saveRecording(opts.recordDir, { caseId: c.id, stage: runStage, promptVersion: currentVersion(runStage), replies: rec.replies() });
           return r;
         }),
       );
       outs.forEach((r, j) => {
         const c = batch[j]!;
         const vr = verifyRecorders.get(c.id);
-        if (r.ok && vr && opts.verify?.recordDir && vr.replies().length > 0 && !opts.verify.replayed?.(c.id)) saveRecording(opts.verify.recordDir, { caseId: c.id, promptVersion: PROMPT_VERSION, replies: vr.replies() });
+        if (r.ok && vr && opts.verify?.recordDir && vr.replies().length > 0 && !opts.verify.replayed?.(c.id)) saveRecording(opts.verify.recordDir, { caseId: c.id, stage: 'verify', promptVersion: VERIFY_PROMPT_VERSION, replies: vr.replies() });
         const gr = gapRecorders.get(c.id);
-        if (r.ok && gr && opts.gaps?.recordDir && gr.replies().length > 0 && !opts.gaps.replayed?.(c.id)) saveRecording(opts.gaps.recordDir, { caseId: c.id, promptVersion: GAP_PROMPT_VERSION, replies: gr.replies() });
+        if (r.ok && gr && opts.gaps?.recordDir && gr.replies().length > 0 && !opts.gaps.replayed?.(c.id)) saveRecording(opts.gaps.recordDir, { caseId: c.id, stage: 'gaps', promptVersion: GAP_PROMPT_VERSION, replies: gr.replies() });
+        const xr = extractRecorders.get(c.id);
+        if (r.ok && xr && opts.extract?.recordDir && xr.replies().length > 0 && !opts.extract.replayed?.(c.id)) saveRecording(opts.extract.recordDir, { caseId: c.id, stage: 'extract', promptVersion: EXTRACT_PROMPT_VERSION, replies: xr.replies() });
         done++;
         opts.onProgress?.(done, total);
         if (!r.ok) {
@@ -367,6 +408,8 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
             return;
           }
           const rec0 = judge.recordingFor?.(c.id) ?? null;
+          // Recorded verdicts are read here directly, not through a replay: the same version check applies.
+          if (rec0) assertCurrent(rec0, 'judge');
           const key = (x: { stride: string; title: string }) => `${x.stride}|${x.title}`;
           if (rec0?.items && rec0.replies[0]) {
             // The last reply is the one that counted (an earlier one may be a malformed reply that was retried).
@@ -408,7 +451,7 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
             return;
           }
           const items = extras.map((e) => ({ id: e.id, stride: e.stride, title: e.title }));
-          if (rec && judge.recordDir) saveRecording(judge.recordDir, { caseId: c.id, promptVersion: JUDGE_VERSION, replies: rec.replies(), items });
+          if (rec && judge.recordDir) saveRecording(judge.recordDir, { caseId: c.id, stage: 'judge', promptVersion: JUDGE_VERSION, replies: rec.replies(), items });
           else if (judge.annotateDir && rec0 && !rec0.items) saveRecording(judge.annotateDir, { ...rec0, items });
           result.judgedValid = row.judgedValid = v.value.filter((x) => x.valid).length;
           v.value.forEach((x, k) => {

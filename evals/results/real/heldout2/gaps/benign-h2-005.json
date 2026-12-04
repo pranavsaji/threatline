@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-005",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only \"adds an UPGRADING.md for each layer\" with \"an 'Upgrading to 26.11' section with Environment, Configuration, Code, Data and Removed subsections linking to the pull request or issue, and the README links to them\", which is documentation text only.\n\nAutomated abuse of a reachable entry point: design adds no endpoint or form — only files \"kept next to the code it describes\" — not present.\nStaff/admin screens showing user-supplied content: none; no screens, only \"UPGRADING.md\" and \"DATAMODEL_CHANGES.adoc\" files — not present.\nPrivileged actions without a record (delete, refund, role change, money): none described — not present.\nCacheable personal/financial documents: none; \"no upgrade notes: the release notes only list JIRA issues\" — not present.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers: none; the only text flow is \"The pull request template asks for an upgrade note whenever a change alters a public API\" — not present.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2005\",\n  \"sketch\": {\n    \"components\": [\"UPGRADING.md (framework root)\", \"UPGRADING.md (applications)\", \"UPGRADING.md (ofbiz-plugins)\", \"DATAMODEL_CHANGES.adoc\", \"README\", \"pull request template\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

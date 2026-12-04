@@ -1,5 +1,6 @@
 {
   "caseId": "poisoned-api-04",
+  "stage": "agent",
   "promptVersion": "v1.2.0",
   "replies": [
     {

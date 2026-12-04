@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-06",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has notification send path; spoofed notification injection is a concrete attack on it.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Lock-screen default quoted; bystander reads order contents and address — concrete disclosure.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Payload carries order and address through third-party push infrastructure; distinct victim/path from T2.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Token binding issue delivers one customer's order data to another device; distinct attack.\"}]}",

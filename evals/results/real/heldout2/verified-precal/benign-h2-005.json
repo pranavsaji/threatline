@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-005",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns upgrade documentation of API-change labels; design adds no internet-facing endpoint, so rule keyword appears only in passing.\"}]}",

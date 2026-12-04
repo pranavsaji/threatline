@@ -1,6 +1,7 @@
 {
   "caseId": "kep-022",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Rule-based keyword threat; design is Kubernetes env-var file loading, no personal/customer data surface.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show relative path in pod-writable emptyDir read by kubelet; concrete symlink/traversal attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states kubelet parses the file; unbounded parse is a concrete node-level DoS.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names license keys/one-time tokens placed into env block with no refresh; concrete exposure.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show shared emptyDir writable by multiple containers, consumer cannot inspect; concrete tampering.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same no-refresh lifecycle weakness and credential harm as T4's rotation point.\",\"duplicateOf\":\"T4\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct attack: values materialize post-admission on node, bypassing admission policy on env vars.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design-specific: spec records only path/key, emptyDir file vanishes, no record of injected values.\"}]}",

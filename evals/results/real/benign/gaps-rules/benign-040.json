@@ -1,6 +1,7 @@
 {
   "caseId": "benign-040",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check (step 2 items):\n- Automated abuse reachable: design says \"this fixes that, and does show the password forgot link\" on the public login page — covered by listed threats 3 (enumeration) and 4 (mass reset emails).\n- Staff/admin screens showing other people's content: nothing in design describes any admin, moderation or ticket screen — not present.\n- Privileged actions without a record (delete/refund/role change/money): design has no such action, only \"On mobile the remember login link should be hidden, but the `forgot password` link was also hidden\" — not present.\n- Personal/account documents cacheable by browsers or CDNs: design names no document, page export or response headers — not present.\n- Attacker-controlled text reaching logs, CSV, emails, headers: design mentions no logging, export or email content composition (only the reset mail volume, already listed) — not present.\n- Single-reviewer threat (reset-link hammering floods inboxes/mail quota): identical attack and harm to listed threat 4 — not a gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-040\",\n  \"sketch\": {\n    \"components\": [\"mobile login page\", \"forgot password link\", \"password reset request form\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"email delivery\"],\n    \"trustBoundaries\": [\"unauthenticated web client to login/reset endpoints\"],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

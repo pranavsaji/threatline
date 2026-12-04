@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-005",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2005\",\n  \"sketch\": {\n    \"components\": [\"UPGRADING.md (framework root)\", \"UPGRADING.md (applications/)\", \"UPGRADING.md (ofbiz-plugins root)\", \"DATAMODEL_CHANGES.adoc\", \"README\", \"Pull request template\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats to report. EVAL-2005 is documentation only: it adds `UPGRADING.md` files per layer, fills in missing entity removals in `DATAMODEL_CHANGES.adoc`, links them from the README, and asks for an upgrade note in the pull request template. There is no new code path, endpoint, data store, authentication, client-supplied value or internal channel introduced, and the content described (\"Environment, Configuration, Code, Data and Removed subsections linking to the pull request or issue\") is public release information in a public repository, so it is not sensitive disclosure.\n\nI could not call `submit-threat-model`: the `get-review-context` result you pasted did not include a `submissionToken`, and I have no actions available in this session. Re-run `get-review-context` for EVAL-2005 and give me the token, and I will submit this model unchanged.",

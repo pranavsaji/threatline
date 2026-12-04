@@ -1,6 +1,7 @@
 {
   "caseId": "benign-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change fixes the swapped log fields; mislabeled log is pre-existing and this is log wording, not feature behaviour creating new exposure.\"}]}",

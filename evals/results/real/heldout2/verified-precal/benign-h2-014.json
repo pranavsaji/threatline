@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-014",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Authentication keyword only appears as the admin console LDAP settings path; change adds search indexing, not sign-in.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Concerns test coverage adequacy/manual QA, i.e. how the change is made; licence-gating risk already covered.\",\"duplicateOf\":\"T4\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states index derived from wizard definition including help text; concrete unfiltered-indexing exposure attack.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show ldap subsection now indexed with only upsell page excluded; concrete unlicensed enumeration attack.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Targets PR documentation artefacts hosted externally, not feature behaviour; about how the change is documented.\"}]}",

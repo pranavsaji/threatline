@@ -1,6 +1,7 @@
 {
   "caseId": "kep-023",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design exposes privileged host ops over named pipe with no auth; concrete pod-mount attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design shows kubelet-dir hostPath mount; concrete secret/token theft attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has proxy acting on container-supplied staging paths; path escape writes host content.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design mounts multiple API versions and mentions multiple versions; weakest-pipe attack concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design lists disk scan/partition/format/resize APIs; cross-tenant volume destruction distinct from T1.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Pipe squatting against csi-proxy service endpoint is a distinct spoofing attack on named design component.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names vendor-built plugin image by mutable tag; supply-chain tampering grants host privilege.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design shows writable plugins_registry hostPath and plugin watcher; driver-name spoofing redirects mounts.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names privileged on-behalf-of operations with no caller identity; non-attribution of destructive disk actions.\"}]}",

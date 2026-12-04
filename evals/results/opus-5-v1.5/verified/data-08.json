@@ -1,6 +1,7 @@
 {
   "caseId": "data-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Free-form SQL on production replica lets any dashboard user read unrelated sensitive tables; design names no allow-list.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Connection privileges unspecified; a business user could write or reach other databases via the editor.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Arbitrary ad-hoc queries on the production replica can saturate it and degrade other consumers.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names arbitrary production reads via shared connection; no per-user query attribution for investigating misuse.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states only an audience, no authentication on the dashboard; unauthenticated access differs from over-reading by an entitled user.\",\"severity\":\"High\"}]}",

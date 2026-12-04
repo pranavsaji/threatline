@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-024",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3024\",\n  \"sketch\": {\n    \"components\": [\"Wikipedia Android app\", \"AndroidManifest.xml uses-feature declaration\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Google Play review/distribution\"],\n    \"trustBoundaries\": [\"Device to Google Play store listing\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: no `submissionToken` was present in the `get-review-context` result, so I could not call `submit-threat-model`.\n\nThis change only sets `android:required=\"false\"` on the existing `android.hardware.screen.portrait` `uses-feature` declaration so Google Play stops restricting device availability (\"Required hardware feature declarations are restricting your app's availability\"). It adds no new data flow, endpoint, permission, credential or trust boundary — it widens which device form factors can install the app, which is a compatibility/UX concern (verified by the author: \"Check this build on a tablet in landscape mode, and all looks good\"), not a security one. I found no threat that would warrant a required change, so the model is submitted with zero threats rather than padded with generic hygiene items.",

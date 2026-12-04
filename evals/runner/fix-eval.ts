@@ -3,6 +3,7 @@ import { FIX_CHECK_PROMPT_VERSION } from '@threatline/prompts';
 import type { FixVerdict, Requirement } from '@threatline/shared';
 import { FIX_CASES, type FixCase, type FixLabel } from '../fixtures/fix-cases.js';
 import { loadRecording, recordingLlm, replayLlm, saveRecording } from './recorded.js';
+import { staleness, StaleRecordingError } from './versions.js';
 
 /**
  * Fix-check eval (docs/FIX_CHECK.md): every case through the product's own runFixCheck (prompt, validation, quote check,
@@ -50,15 +51,19 @@ export async function runFixEval(o: { live?: LlmPort; mode: 'live' | 'recorded' 
   const dir = o.dir ?? FIX_RECORD_DIR;
   const results: FixCaseResult[] = [];
   for (const c of FIX_CASES.filter((x) => !o.only || o.only.includes(x.id))) {
-    const rec = o.mode !== 'live' ? loadRecording(dir, c.id) : null;
+    const saved = o.mode !== 'live' ? loadRecording(dir, c.id) : null;
+    // A recording made with another fix-check prompt is never replayed: recorded mode stops, resume records it again.
+    const stale = saved ? staleness(saved, 'fix-check') : null;
+    if (stale && (o.mode === 'recorded' || !o.live)) throw new StaleRecordingError(stale);
+    const rec = stale ? null : saved;
     const recorder = !rec && o.live ? recordingLlm(o.live) : null;
-    const llm = rec ? replayLlm(rec) : recorder?.llm;
+    const llm = rec ? replayLlm(rec, 'fix-check') : recorder?.llm;
     const usage: Usage = { tokensIn: 0, tokensOut: 0, modelIds: new Set() };
     const threat = { id: 'thr_1', title: c.requirement.threat, scenario: '' } as unknown as Parameters<typeof runFixCheck>[1]['threats'][number];
     const r = llm
       ? await runFixCheck({ llm, policy: POLICY_BUDGET as never }, { requirements: [toRequirement(c)], threats: [threat], diff: c.diff }, usage, 'evalnonce01')
       : null;
-    if (recorder && r?.ok) saveRecording(dir, { caseId: c.id, promptVersion: FIX_CHECK_PROMPT_VERSION, replies: recorder.replies() });
+    if (recorder && r?.ok) saveRecording(dir, { caseId: c.id, stage: 'fix-check', promptVersion: FIX_CHECK_PROMPT_VERSION, replies: recorder.replies() });
     const f = r?.ok ? r.value.findings[0] : undefined;
     const got: FixVerdict | 'error' = f ? f.verdict : 'error';
     const notFixed = got !== 'fixed';

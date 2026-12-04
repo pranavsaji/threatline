@@ -1,6 +1,7 @@
 {
   "caseId": "kep-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"SecretProviderClass mapping and node-credential fetch are in design; concrete cross-tenant secret access attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states CRD maps secrets to file paths; path traversal by tenant into node paths is concrete.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Generic keyword-rule hygiene restating the feature purpose; no concrete attack beyond specific threats listed.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"DaemonSet and rotation loop named in design; tenant-driven exhaustion blocking other pods is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Optional Kubernetes Secret sync quoted; widening readers via etcd is a distinct concrete attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"gRPC Unix socket provider interface quoted; provider impersonation forging secrets is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Out-of-tree providers quoted; malicious provider exfiltrating secrets at node privilege is distinct from socket spoofing.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Rotation watching quoted; stale credential surviving revocation is a concrete distinct harm.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Driver identity fetch per design; missing attribution of secret reads is specific to this flow.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"tmpfs file delivery quoted; in-pod sidecar/exec reading secrets is a distinct attacker and surface.\"}]}",

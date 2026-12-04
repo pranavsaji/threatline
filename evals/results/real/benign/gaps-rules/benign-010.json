@@ -1,6 +1,7 @@
 {
   "caseId": "benign-010",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed threats:\n- Automated abuse of reachable endpoints: design has no endpoint, form, sign-in or API — only \"The log warning message for out-of-order KTable update has partition and offset the wrong way around.\" Not applicable.\n- Staff/admin screens showing user-supplied content: no screen described; the only consumer is a log line \"WARN org.apache.kafka.streams.kstream.internals.KTableSource - Detected out-of-order KTable update\". Not applicable.\n- Privileged actions without a record (delete/refund/role change/money): none in design; signals say `\"paymentFlow\":false,\"auth\":false`. Not applicable.\n- Cacheable personal/financial documents: no pages or documents; `\"dataClasses\":[]`. Not applicable.\n- Attacker-controlled text reaching logs/exports/emails/headers: the design only states the fields are swapped (\"partition=[2813] offset=[0]\"), both numeric Streams metadata; it does not state any user- or attacker-supplied text is formatted into the message. Not applicable (would depend on implementation).\n- Single-reviewer threats: none listed.\n\nConclusion: the agreed list already covers the design.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-010\",\n  \"sketch\": {\n    \"components\": [\"Kafka Streams KTableSource\", \"KTable out-of-order warning log\", \"Operator log search\"],\n    \"dataStores\": [\"KTABLE-FK-JOIN-OUTPUT-STATE-STORE\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

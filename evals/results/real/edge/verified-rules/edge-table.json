@@ -1,6 +1,7 @@
 {
   "caseId": "edge-table",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show unauthenticated admin refund endpoint on public gateway; concrete money-moving attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Order creation endpoint with only customer session; client-supplied amount tampering is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states publicly reachable order endpoint gated only by self-service session; flooding is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No caller identity on refund action the design names; missing attribution for money movement is specific.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design shows unauthenticated health endpoint on public gateway; fingerprinting disclosure is supported.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attacker, same unauthenticated refund endpoint; enumeration is reach of T1's attack.\",\"duplicateOf\":\"T1\"}]}",

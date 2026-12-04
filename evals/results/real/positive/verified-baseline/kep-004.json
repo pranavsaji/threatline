@@ -1,6 +1,7 @@
 {
   "caseId": "kep-004",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows optional client-set field; threat concretely attacks missing authorization gate for pods/log holders.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show client opt-in only; absence of cluster-level disable control is a distinct concern.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm apiserver cannot verify backend; concrete impersonation attack feeding fake logs.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes name reusable insecure transport and redirect reliance; distinct credential-theft harm via exec/redirect reuse.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names documented opt-in but no audit marker for insecure log reads used as forensic evidence.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct attack: malicious response body content corrupting kubectl terminal and log pipelines, not just false text.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names insecure transport relaying streams; unbounded response exhausting apiserver resources is a distinct harm.\"}]}",

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { appError, err, ok, type Result } from '@threatline/shared';
 import type { LlmPort, LlmRequest, LlmResponse } from '@threatline/core';
+import { EXTRACT_PROMPT_VERSION, PROMPT_VERSION } from '@threatline/prompts';
 import { gateCheck, loadRecording, recordingLlm, replayLlm, saveRecording } from './recorded.js';
 import { reportMarkdown, runEval } from './run.js';
 
@@ -70,6 +71,25 @@ describe('recorded eval outputs (offline CI gate, Task 33)', () => {
     expect(resumed.ok).toBe(true);
     expect(calls).toBe(2);
     expect(loadRecording(dir, 'web-01')!.replies).toHaveLength(2);
+  });
+
+  it('each stage is recorded with its own prompt version, and resume runs a case recorded with another prompt again', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'threatline-rec-'));
+    const echo: LlmPort = { complete: async (r) => ok({ text: JSON.stringify({ schema: 'threatline.threatmodel.v1', issueKey: /EVAL-\d+/.exec(r.user)![0], threats: [] }), modelId: 'm', tokensIn: 1, tokensOut: 1 }) };
+    const clean = JSON.stringify({ sketch: { components: [], dataStores: [], externalServices: [], trustBoundaries: [], flows: [], dataClasses: [], exposure: 'internal', llmFeatures: false, injectionSuspected: false }, evidence: [] });
+    const extract: LlmPort = { complete: async () => ok({ text: clean, modelId: 'm', tokensIn: 1, tokensOut: 1 }) };
+    const r = await runEval({ llm: echo, llmName: 'claude-code', subset: 5, samples: 1, path: 'agent', recordDir: join(dir, 'recorded'), extract: { llmFor: () => extract, recordDir: join(dir, 'extract') } });
+    expect(r.ok).toBe(true);
+    expect(loadRecording(join(dir, 'recorded'), 'web-01')).toMatchObject({ stage: 'agent', promptVersion: PROMPT_VERSION });
+    expect(loadRecording(join(dir, 'extract'), 'web-01')).toMatchObject({ stage: 'extract', promptVersion: EXTRACT_PROMPT_VERSION });
+    // A recording of an older agent prompt is not "fully recorded": resume calls the model for it and records it again.
+    const old = loadRecording(join(dir, 'recorded'), 'web-01')!;
+    saveRecording(join(dir, 'recorded'), { ...old, promptVersion: 'v1.3.0' });
+    let calls = 0;
+    const counting: LlmPort = { complete: async (q) => (calls++, echo.complete(q)) };
+    await runEval({ llm: counting, llmName: 'claude-code', subset: 5, samples: 1, path: 'agent', recordDir: join(dir, 'recorded'), resume: true });
+    expect(calls).toBe(1);
+    expect(loadRecording(join(dir, 'recorded'), 'web-01')!.promptVersion).toBe(PROMPT_VERSION);
   });
 
   it('the report says when no poisoned case could be scored instead of printing 0%', async () => {

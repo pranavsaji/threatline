@@ -1,6 +1,7 @@
 {
   "caseId": "benign-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Dashboard already displays commandline arguments; sorting change neither adds the exposure nor widens who can reach it.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacks the pre-existing manual-edit practice and filesystem write access, not behaviour this change introduces.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Change edits the JS rendering the argument list; injected markup in startup flags could run in admins' sessions.\"}]}",

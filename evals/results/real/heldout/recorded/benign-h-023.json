@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-023",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-023\",\n  \"sketch\": {\n    \"components\": [\"Settings screen\", \"Main player\", \"Caption size preference\"],\n    \"dataStores\": [\"Local app preferences\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

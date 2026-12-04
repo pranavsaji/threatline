@@ -1,6 +1,7 @@
 {
   "caseId": "benign-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Dashboard already renders args verbatim; change only affects sorting, neither adding the exposure nor widening who sees it.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds JavaScript that re-renders the arg list on toggle; injected markup executing in admin session is a concrete attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Concerns the pre-existing manual source-edit practice at install/upgrade time, not what the feature does.\"}]}",

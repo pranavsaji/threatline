@@ -1,6 +1,7 @@
 {
   "caseId": "fresh-web-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Magic-link token generation is core to this feature; guessable token enables account takeover on public endpoint.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design includes invoice listing and card update; missing ownership check enables cross-customer access.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Public sign-in page triggers emails; flooding is concrete and tied to named endpoint.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly states 7-day validity; replay of long-lived link is a distinct attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Credential-in-URL leakage via history, logs, referrer is a distinct exposure path from replay by mailbox access.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attacker replaying link to change card as T4; same harm.\",\"duplicateOf\":\"T4\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Public email-only sign-in enables customer enumeration; distinct attack and harm.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Caching of invoice documents the design serves is specific; distinct retrieval path.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names card-on-file change; missing record of who made payment change is specific.\"}]}",

@@ -2,11 +2,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { appError, err, ok } from '@threatline/shared';
 import type { LlmPort } from '@threatline/core';
+import { assertCurrent, type Stage } from './versions.js';
 
 /** Raw model replies for one eval case, saved from a live `claude -p` run and replayed by the offline CI gate. */
 export interface Recording {
   caseId: string;
+  /** The call that made it; its prompt version is `promptVersion` (evals/runner/versions.ts). */
+  stage?: Stage;
   promptVersion: string;
+  /** Why the version is `unknown` (scripts/label-recordings.mjs). */
+  versionNote?: string;
   replies: Array<{ text: string; modelId: string }>;
   /** Judge recordings: the extras the judge rated, by id, so verdicts can be matched by threat when the list changes. */
   items?: Array<{ id: string; stride: string; title: string }>;
@@ -32,8 +37,16 @@ export function recordingLlm(inner: LlmPort): { llm: LlmPort; replies: () => Rec
   };
 }
 
-/** Replays recorded replies in order; once they run out it fails, like a model that did not answer. */
-export function replayLlm(rec: Recording): LlmPort {
+/**
+ * Replays recorded replies in order; once they run out it fails, like a model that did not answer. Given the stage it
+ * replays (and a gate's pinned version, if any), it first throws StaleRecordingError when the recording was made with
+ * another prompt version than today's, so a prompt change never passes on outputs of the old prompt.
+ */
+export function replayLlm(rec: Recording, as?: Stage | { stage: Stage; pin?: string }): LlmPort {
+  if (as) {
+    const { stage, pin } = typeof as === 'string' ? { stage: as, pin: undefined } : as;
+    assertCurrent(rec, stage, pin);
+  }
   let i = 0;
   return {
     async complete() {
@@ -52,6 +65,14 @@ export function saveRecording(dir: string, rec: Recording): void {
 export function loadRecording(dir: string, caseId: string): Recording | null {
   const file = join(dir, `${caseId}.json`);
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Recording) : null;
+}
+
+/** A replay per case from one recording directory, checked against the stage's current (or pinned) prompt version. */
+export function replayFrom(dir: string, stage: Stage, pin?: string): (caseId: string) => LlmPort | null {
+  return (caseId) => {
+    const rec = loadRecording(dir, caseId);
+    return rec ? replayLlm(rec, { stage, ...(pin ? { pin } : {}) }) : null;
+  };
 }
 
 export interface GateScores {

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-012",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm indicator missing while expiration occurs; concrete loss of UI traceability for data destruction.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes don't show the fix alters backend/UI duration parsing; speculative parser-mismatch attack unsupported by design.\"}]}",

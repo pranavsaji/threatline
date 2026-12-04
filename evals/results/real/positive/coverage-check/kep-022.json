@@ -1,6 +1,7 @@
 {
   "caseId": "kep-022",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Compromised/substituted image boilerplate, and same harm and fix as listed threat that anything writing the env file controls environment.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires node-level/root access, a position already granting equivalent power over node-local files.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Missing record of the actual credential/config value injected by kubelet; disposable emptyDir defeats incident reconstruction.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Stale-value refresh gap is a deliberate missing feature with no attacker.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Spoofed/MITM vendor endpoint feeds arbitrary key=value lines that become main container env; distinct fix (fetch validation/TLS).\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Start failure/restart loop is a bug or operational error; writer-controlled case duplicates listed env-file tampering threat.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed threat that node-created env values escape cluster policy review, same fix.\",\"severity\":\"Low\"}]}",

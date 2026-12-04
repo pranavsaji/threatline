@@ -1,6 +1,7 @@
 {
   "caseId": "benign-016",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-016\",\n  \"sketch\": {\n    \"components\": [\"ProjectingInternalRow\", \"MERGE INTO SQL execution path\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: this work item is a pure internal performance optimisation — swapping `colOrdinals` from `List` to `IndexedSeq` inside `ProjectingInternalRow` to avoid linear-time `apply` per row. There is no new interface, data flow, trust boundary, authentication path, or stored data described in the item or the design page, so there is nothing a security reviewer would require a change for. The deterministic signals flagging `agentTools` and `paymentFlow` are not supported by anything in the provided context, and I will not invent threats to match them.\n\nI could not call `get-review-context` myself (no submission token was available to me), so I have not submitted this. If you re-run it through the Threatline panel or an automation run, the empty threat model above is what should be saved for EVAL-016.",

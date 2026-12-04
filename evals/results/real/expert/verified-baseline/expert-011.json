@@ -1,6 +1,7 @@
 {
   "caseId": "expert-011",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design names GitHub Actions/CodePipeline deployment; supply-chain tampering of published bundle is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"JSON import and rendering of user input are in design; stored XSS stealing local storage is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names Markdown/PDF/JSON exports with planned mitigations; oversharing of weaknesses is specific.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names CloudFront, S3 website bucket, WebACL; direct bucket access bypassing WAF is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Shared github.io origin plus 100% local storage is in design; same-origin data read is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Mode URL parameters and workspaces are in design; crafted link seeding workspaces is a distinct attack.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Local-storage-only persistence is quoted; loss/wipe of sole copy of threat models is specific.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct harm: injected markup corrupting exported documents downstream, not local-storage theft.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names mitigation status transitions with no backend; missing change authorship is specific repudiation.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-02",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states any website can trigger pre-filled payment link; concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacker-controlled payee/amount reaching backend is a distinct server-side trust attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Custom scheme hijack by malicious app is distinct spoofing attack on the registered myapp:// scheme.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct attacker (local/other app) reaching pre-filled confirmation without step-up auth.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic rule-based DoS; no public endpoint in design, and overlaps T6.\",\"duplicateOf\":\"T6\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Repeated deep link invocation making app unusable is a distinct availability attack.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names payment confirmation from external link; missing origin record blocks dispute resolution.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same attack as T1: attacker page triggers pre-filled confirmation to attacker payee; only reach differs.\",\"duplicateOf\":\"T1\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Payee/amount in URL query params persisting in history is distinct disclosure harm.\"}]}",

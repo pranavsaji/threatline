@@ -1,6 +1,7 @@
 {
   "caseId": "kep-010",
-  "promptVersion": "real-v1",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"UDS is named in design; impostor provider on node socket path captures and forges all node mounts.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design itself runs third-party out-of-tree provider processes holding store credentials on every node.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Same-pod sidecar overwriting unverified tmpfs secret files before app startup is concrete to this design.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Attacker already has write access to the configuration controlling driver behaviour; also overlaps listed SecretProviderClass threat.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Tenant SecretProviderClass crashing shared node provider blocks unrelated pods; distinct from quota exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's own optional sync copies external-store credentials into namespace-readable Secrets, widening exposure beyond mounting pod.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Failed rotation is an operational/reliability failure with no attacker acting on the system.\",\"severity\":\"Low\"}]}",

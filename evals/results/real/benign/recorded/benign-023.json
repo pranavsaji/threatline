@@ -1,6 +1,7 @@
 {
   "caseId": "benign-023",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "\nname: get-review-context\ninput:\n  issueKey: EVAL-023\n---\n(provided in prompt)",

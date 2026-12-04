@@ -1,6 +1,7 @@
 {
   "caseId": "data-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states all analysts read warehouse holding full customer PII; broad insider access is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design copies whole customers table unmasked; second full-fidelity PII copy widens exposure.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Export job needs standing production read credential; insider reuse to dump live table is concrete.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Design names no warehouse write path or load interface; attack rests on unmentioned components.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Specific: no query/export audit for named customer PII dataset readable by all analysts.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Nightly recopy with no retention/deletion propagation retains PII analysts can read.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Nightly whole-table production read could degrade live database; needs insider trigger or growth.\",\"severity\":\"Medium\"}]}",

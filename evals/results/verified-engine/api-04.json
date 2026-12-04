@@ -1,6 +1,7 @@
 {
   "caseId": "api-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states service downloads and resizes attacker-supplied image; decompression bomb attacks resize step.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"DNS rebinding is a distinct bypass of validation reaching internal metadata; design has URL fetch inside VPC.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Core SSRF to metadata service directly supported by quoted design.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same SSRF fetch of internal VPC resources for data exposure as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Redirect-following is a distinct bypass path to internal resources requiring its own fix.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Internal network enumeration via error/timing differences is a distinct attack on the URL fetcher.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same resource-exhaustion via oversized attacker image download/processing as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct attack: crafted image exploiting parser to run code during resize of fetched image.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Slowloris-style stalling of outbound fetch is a distinct DoS on the download step.\"}]}",

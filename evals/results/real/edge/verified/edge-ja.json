@@ -1,6 +1,7 @@
 {
   "caseId": "edge-ja",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show unvalidated extension, original filename, public web server dir; code execution concrete\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Admin list screen named in design; stored XSS in admin session is distinct victim/harm\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Original client filename stored without validation supports path traversal/overwrite tampering\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No type/size/rate limits on public upload endpoint serving files publicly; disk fill and malware hosting\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Same-origin serving of unvalidated HTML/SVG enables stored XSS against ordinary visitors\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design states stored files viewable by anyone; predictable original names enable harvesting profile photos\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names admin review of uploads and stores only client filename; no uploader attribution for takedown\",\"severity\":\"Low\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-013",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states images stored as single byte[]; crafted large image causing OOM is concrete, but needs a file into pipeline\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change makes declared image length load-bearing for fixed buffer allocation; attacker-crafted header is a distinct attack from exhaustion\",\"severity\":\"Medium\"}]}",

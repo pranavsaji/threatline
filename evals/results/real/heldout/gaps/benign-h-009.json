@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-009",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only states \"This log message specified `http://` unconditionally. It should use `https://` when SSL is in use.\" which is log message wording, no change in behaviour, data or entry points.\n\nAutomated abuse of a reachable entry point: no entry point in design — it is a \"[Frontend] Fix log message to use http vs https\" — not applicable.\nStaff/admin screens showing user-supplied content: none described — not applicable.\nPrivileged actions without an audit record: none described — not applicable.\nCacheable personal/account pages: none described — not applicable.\nAttacker-controlled text reaching logs/CSV/emails/headers: the design only corrects a fixed scheme string, \"It should use `https://` when SSL is in use.\" — no attacker-controlled value introduced — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-009\",\n  \"sketch\": {\n    \"components\": [\"frontend log message\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

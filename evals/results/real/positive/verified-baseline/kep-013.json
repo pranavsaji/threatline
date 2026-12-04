@@ -1,6 +1,7 @@
 {
   "caseId": "kep-013",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows nameless `to` entry for secrets; broad-match privilege escalation is concrete and supported.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show only read access required to create a grant; concrete delegation escalation.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Non-goal of central authorizer quoted; per-controller enforcement gap is a concrete attack surface.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"API group move with both groups present supports stale-grant revocation bypass.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states grant deletion removes data plane config; cross-namespace outage attack supported.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Warn-only validation for unserved APIs quoted; dormant grant activation is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Different weakness from T1: `from` side lacks object scoping, allowing unintended consumers of narrow grant.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes state existing volumes persist after revocation; distinct confidentiality harm from T5 deletion DoS.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design names cross-namespace access action with no usage record; specific repudiation gap, not generic.\"}]}",

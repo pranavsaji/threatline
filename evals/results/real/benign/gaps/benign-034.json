@@ -1,6 +1,7 @@
 {
   "caseId": "benign-034",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only describes that \"The triangle is instead cut off, because the text ‘Schlaues Mischen’ with the triangle does not fit in the button\", a layout/on-screen display defect in a local sort button with no entry point, data or permission change.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or API in the design — it is a local \"top-right three-dot menu, tap *Sortieren* (sort)\" interaction; not applicable.\nStaff/admin screens showing user-supplied content: none; the only screen is the user's own \"*Warteschlange* (queue) tab\"; not applicable.\nPrivileged actions without a record (delete, moderate, refund, roles, money): none; the only action is changing \"the sorting direction (ascending or descending)\"; not applicable.\nPersonal/financial pages cacheable by browsers, proxies or CDNs: none; no server responses or documents described; not applicable.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers or other interpreters: none; \"Crash logs _No response_\" and no export or logging described; not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-034\",\n  \"sketch\": {\n    \"components\": [\"AntennaPod Android app\", \"Queue tab\", \"Sort dialog button\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

@@ -1,6 +1,7 @@
 {
   "caseId": "data-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states every internal service can consume topic with card BIN/last4/customer id; over-broad access is concrete.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same over-broad topic access exfiltrating same payment data; repeat of T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack: rogue/compromised service publishes fake payment events misleading consumers.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Keyword rule; design covers event streaming, not payment request/execution path; unsupported by quotes.\",\"duplicateOf\":\"T7\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Card data in Kafka transit/at-rest interception is a distinct surface the design introduces.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names payment event publishing; missing record of which service published fraudulent event is specific.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Tampering with events in the topic altering amounts differs from forging new events.\"}]}",

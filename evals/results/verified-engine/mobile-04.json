@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly states server trusts client purchased flag; concrete payment bypass attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Receipt sent to unlock endpoint with no verification; forged receipts unlock premium — distinct from flag trust.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attacker, same endpoint, same client flag bypass and harm as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Receipt-to-account binding absent; reuse of one valid receipt across accounts is a distinct attack.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Error verbosity on the named receipt-validation endpoint aids forging; tied to this new endpoint.\"}]}",

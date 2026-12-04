@@ -1,6 +1,7 @@
 {
   "caseId": "benign-023",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a flaky unit test ticket with no design or fix; test flakiness is process hygiene, not feature behaviour.\"}]}",

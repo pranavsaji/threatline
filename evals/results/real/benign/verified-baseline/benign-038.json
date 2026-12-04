@@ -1,6 +1,7 @@
 {
   "caseId": "benign-038",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only adds page headings; form submission, mail sending and rate limits are not part of this change.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-015",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3015\",\n  \"sketch\": {\n    \"components\": [\"Oak query engine (ORDER BY)\", \"Lucene ordered property index\", \"Oak documentation\", \"Index integration tests\"],\n    \"dataStores\": [\"Oak node store\", \"Lucene index\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not submit this review — the `get-review-context` result for EVAL-3015 did not include a `submissionToken`, and I will not submit without the token for this work item.\n\nSummary of the review: EVAL-3015 is a documentation-and-tests work item recording that \"An ordered Lucene property index declared with type=Date only works if every value is a valid ISO-8601 date.\" The deterministic signals show no auth, no payment, no file upload, no secrets, no third parties, no LLM features, and internal exposure only. The described issue is a query-correctness defect (wrong ordering, or no results when the query relies on that property for selection) in an internal indexing layer, with no attacker-reachable surface, no trust boundary crossed and no data class at risk. I found no threat a security reviewer would require a change for, so the threats list is empty rather than padded with generic hygiene items.",

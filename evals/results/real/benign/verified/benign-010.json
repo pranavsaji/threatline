@@ -1,6 +1,7 @@
 {
   "caseId": "benign-010",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Log message wording fix; swapped label values in a warning are hygiene with no attacker action or exposed surface.\",\"severity\":\"Low\"}]}",

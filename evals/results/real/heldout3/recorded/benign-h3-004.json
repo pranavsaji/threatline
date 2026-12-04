@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h3-004",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-3004\",\n  \"sketch\": {\n    \"components\": [\"Firefox for iOS password manager UI\", \"Password deletion confirmation modal\", \"Localized string resources\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: this work item is a user-facing copy change only — a new modal title (\"Delete Password?\"), a destructive button label (\"Delete\"), and a message for synced passwords. It adds no new endpoint, data flow, trust boundary, client-supplied value or privileged action, so there is no threat here a reviewer would require a design change for. I could not call `submit-threat-model` because no `submissionToken` was present in the context provided, so the JSON object is output above.",

@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-08",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@f655835",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Evidence shows email-only sign-up plus $10 dual credit; concrete mass-farming attack on credit budget.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Referral codes exist in design; enumeration/guessing of codes is a concrete distinct attack.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Redemption credit grant supported; repeated redemption per account is a distinct multiplication attack.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Self-referral farming with throwaway accounts repeats T1's attack and credit-budget harm.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Email-only sign-up quoted; account enumeration via response differences is concrete and distinct.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design collects only email with no redemption attribution; inability to unwind fraudulent payouts is concrete.\"}]}",

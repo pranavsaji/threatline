@@ -1,6 +1,7 @@
 {
   "caseId": "api-03",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states public endpoint accepting any JSON order id and status; forged payment confirmation is concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Flooding a public payment webhook endpoint named in design is specific, not generic hygiene.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Replay of captured legitimate webhook events against the described unauthenticated endpoint is concrete.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same replay attack on same endpoint for duplicate processing harm as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Missing logging of who confirmed payment on the named webhook endpoint is design-specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Public endpoint accepting arbitrary order ids supports enumeration via differential responses; distinct harm.\"}]}",

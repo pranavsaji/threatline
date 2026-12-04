@@ -1,6 +1,7 @@
 {
   "caseId": "kep-011",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design places grant check in each controller; unchecked provisioner yields cross-namespace snapshot data.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states fallback to existing behavior when gate off; silent wrong data source is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design delegates storage authorization to Gateway API ReferenceGrant; misaligned RBAC holders can share volumes.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states ungranted claims re-check in loop with no backoff; PVC flood starves provisioner.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Quota accounting not in design; quote is only an example PVC size, not a described behaviour.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's grant is namespace-wide; any PVC creator in test namespace reads prod snapshot contents.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly leaves DataSourceRef unset, enabling bypass of policies inspecting data source fields.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names cross-namespace snapshot consumption but provides no attribution of who provisioned copies.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design checks grant only before provisioning; revocation doesn't remove already-copied production data.\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design's indefinite retry loop lets pre-staged claims consume a grant the moment it appears.\"}]}",

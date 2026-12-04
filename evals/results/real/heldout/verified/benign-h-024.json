@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-024",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only a UI statistics component change and a URL; no agent prompt surface added or altered.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is a Svelte chat UI component edit; design names no agent tools or privileges.\",\"severity\":\"Low\"}]}",

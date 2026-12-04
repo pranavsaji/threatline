@@ -1,6 +1,7 @@
 {
   "caseId": "kep-024",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design grants namespace and container filesystem access; concrete read of secrets via /proc as shown in design.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Run-time image fetch with caller-specified image is in design; bypass of provenance controls is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly states no limits and no resource reservation; exhaustion/eviction attack is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design shows nsenter/cp into target with SYS_ADMIN/SYS_PTRACE; privilege escalation into workload is concrete.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design states no kill/remove API and no EOF on disconnect; durable foothold is a distinct harm.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Subresource UPDATE admission path is in design; policy bypass to gain forbidden capabilities is concrete.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Shared terminal attach is explicitly supported; session hijack/injection is a distinct attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Output stream race to pod logs is in design; wider audience exposure is distinct from T1.\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Viewer-level support story plus multi-tenant cluster quoted; cross-tenant code execution is distinct harm from T1.\"}]}",

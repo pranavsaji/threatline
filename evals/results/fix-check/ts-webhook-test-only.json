@@ -1,5 +1,6 @@
 {
   "caseId": "ts-webhook-test-only",
+  "stage": "fix-check",
   "promptVersion": "fix-v1.0.0",
   "replies": [
     {

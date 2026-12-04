@@ -1,6 +1,7 @@
 {
   "caseId": "kep-008",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show swap limit derived from workload-controlled memory request with no cap; concrete co-tenant crowding attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly excludes scheduling/pod-level swap APIs; pods cannot opt out of disk-backed paging.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design pages Burstable pod memory to disk with no encryption or wipe; plaintext secret recovery is concrete.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states kubelet will not configure memory.swap.max for system slice and degradation was observed.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct from T4: I/O saturation of shared swap disk starving kubelet/runtime; hardening only recommended.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design makes swap overcommitted and defers swap-aware eviction; offender not evicted while node degrades.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design defers per-pod swap accounting while introducing overcommitted swap; abuse cannot be attributed.\"}]}",

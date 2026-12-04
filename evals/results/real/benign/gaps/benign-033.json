@@ -1,6 +1,7 @@
 {
   "caseId": "benign-033",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the design only asks to \"sort entries of this list\" so that it's easier \"To select the directory, a pop-up with a select list is displayed but listed directories are not sorted\", a display ordering change with no new entry point, permission or data.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or API is described — the design only covers \"an account setting, it's possible to select specials directories by usage (sent, trash, drafts...)\". Not applicable.\nStaff/admin screens showing user-supplied content: no privileged screen described; only \"an account setting\" for the mailbox owner. Not applicable.\nPrivileged actions without a record (delete, moderate, refund, role change): the change only concerns \"sort directories by name when selecting the directory usage\", no state-changing action added. Not applicable.\nCacheable personal documents or pages: no document, export or page delivery described in the design text. Not applicable.\nAttacker-controlled text reaching logs, CSV, emails, headers: directory names are only ordered in an existing in-app \"select list\"; no new sink stated. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-033\",\n  \"sketch\": {\n    \"components\": [\"account settings directory selector\", \"mailbox directory list\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

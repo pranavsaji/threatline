@@ -1,6 +1,7 @@
 {
   "caseId": "kep-020",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds cgroupOptions to SecurityContext with no stated PSS/RBAC gate; any pod-create tenant gains writable cgroup interface.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly enables sub-cgroup creation with no cap; tenant exhausts kernel memory, harming co-located pods.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names nsdelegate only as a caveat; without it writable mount escapes pod subtree, breaking node isolation.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Writable own-subtree cgroup files let container raise cpu.max/memory.max beyond allocation, starving neighbours; design never restricts limit-file writes.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design admits runtime/cgroup v2 dependency plus backward compatibility; skew yields silently ignored field or v1 fallback.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Pod-level cgroup shared between containers; sibling tampering with memory.max is a distinct victim and harm from T4.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Writable cgroup control files let workload freeze/hide processes, defeating kubelet eviction and termination; distinct from limit raising.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Mounted cgroupfs without confinement leaks neighbouring tenants' cgroup paths and live metrics; distinct information-disclosure harm.\",\"severity\":\"Medium\"}]}",

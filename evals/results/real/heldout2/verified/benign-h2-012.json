@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-012",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms 405-instead-of-404 behavior; probing reveals resource hierarchy, a narrow information leak.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About test harness exclusions — how the change is made/tested, not feature behaviour.\"}]}",

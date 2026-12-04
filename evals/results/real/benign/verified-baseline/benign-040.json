@@ -1,6 +1,7 @@
 {
   "caseId": "benign-040",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states both links hidden and tests unchecked; concrete re-exposure of disabled persistent session.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design restores forgot-password link on mobile; account enumeration via that newly exposed flow is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Flooding the newly exposed unauthenticated reset/email endpoint is a distinct attack and harm.\"}]}",

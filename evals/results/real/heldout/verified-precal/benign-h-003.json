@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-003",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic secret-leak rule; same surface and harm as T2's concrete webhook secret threat.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm live-shaped webhook secret in public docs; concrete impersonation attack via unrevoked URL.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Design is a docs placeholder change; no internet-facing endpoint or flooding surface mentioned.\"}]}",

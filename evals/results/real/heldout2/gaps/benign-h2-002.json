@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-002",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only makes build tooling compatible, \"the root build script no longer reads subproject source sets, and both tasks document the same packages as before\", with no runtime entry point, data or permission affected.\n\nAutomated abuse of a reachable endpoint: design has no sign-in, form, or API — it concerns \"{{javadocAggregate}} and {{javadocAggregateIncludingTests}} in the root {{build.gradle.kts}}\" — not applicable.\nStaff/admin screens showing user-supplied content: none; no UI described — not applicable.\nUnlogged privileged actions (delete, refund, role change): none; the only actions are Gradle tasks that \"document the same packages as before\" — not applicable.\nCacheable personal/financial documents or pages: none; outputs are Javadoc of \"src/main/java\" source directories — not applicable.\nAttacker-controlled text reaching logs, exports, emails, headers: none; only build warnings such as \"Resolution of the configuration :ubenchmark:compileClasspath was attempted from a context different than the project context\" — not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2002\",\n  \"sketch\": {\n    \"components\": [\"root build.gradle.kts\", \"javadocAggregate task\", \"javadocAggregateIncludingTests task\", \"subproject configurations\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

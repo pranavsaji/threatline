@@ -1,6 +1,7 @@
 {
   "caseId": "benign-035",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed threats against this design:\n\n- Automated abuse (sign-in, email/SMS, mass sign-up, scraping): design has no endpoint, form or auth — only \"Modify tab alignment within stats block to a left alignment\". Not applicable.\n- Staff/admin screens showing user-supplied content: no admin view or user content stated; design is purely visual alignment. Not applicable.\n- Delete/moderate/refund/approve/role-change/money actions without a record: no such action in the text. Not applicable.\n- Personal/financial documents cacheable by browsers or CDNs: no documents or pages with personal data; deterministic signals say `\"dataClasses\":[]`. Not applicable.\n- Attacker-controlled text reaching logs, CSV, emails, headers or another system: no data entry, export or logging described. Not applicable.\n\nThe design is a CSS/layout alignment change in a mobile stats block with no data, no inputs, no new endpoints, and no auth or payment surface (`\"auth\":false,\"payment\":false,\"fileUpload\":false`). No reportable threats.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-035\",\n  \"sketch\": {\n    \"components\": [\"Stats block UI\", \"Block tabs component\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

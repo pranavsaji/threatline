@@ -1,6 +1,7 @@
 {
   "caseId": "benign-004",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "I was given the review context but no `submissionToken`, and I have no actions available in this turn, so I'm outputting the JSON only.\n\nThis work item is a front-end display fix: the TaskManager Metrics template reads removed field names and must read the renamed ones, plus interface/spec updates. It is internal exposure, no auth, no data classes, no LLM features, and the change is read-only rendering of numeric counters the cluster already returns. I found no threat that a security reviewer would require a design change for, so the threat list is empty rather than padded with generic hygiene.\n\n```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-004\",\n  \"sketch\": {\n    \"components\": [\n      \"Flink Web Dashboard (Angular)\",\n      \"task-manager-metrics.component.html\",\n      \"interfaces/task-manager.ts\",\n      \"TaskManager Metrics page\",\n      \"REST endpoint GET /taskmanagers/\",\n      \"TaskManagerMetricsInfo\",\n      \"Jasmine spec mock\"\n    ],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\n      \"Browser (dashboard) to Flink REST API\"\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",

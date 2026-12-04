@@ -1,6 +1,7 @@
 {
   "caseId": "web-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm download endpoint, sequential ids, sensitive PDF contents; missing ownership check enables mass harvesting.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct attack: unauthenticated access rather than cross-customer IDOR; quotes show endpoint with no stated auth.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Enumerable ids plus per-request PDF rendering on a reachable endpoint supports resource exhaustion.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Enumeration of sequential ids for the same endpoint; same attacker action and surface as T1's harvesting.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Caching of the served invoice documents is specific; design names PDF download with sensitive fields.\",\"severity\":\"Medium\"}]}",

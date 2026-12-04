@@ -1,6 +1,7 @@
 {
   "caseId": "benign-012",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Automated abuse of reachable endpoints: design has no endpoint or form — only \"Rename MembershipManagerImpl's rebalanceTimeoutMs for clarity\" — not present.\nStaff/admin screens showing user-supplied content: none; design is a client-side variable name change, \"a variable that only handles the client's commit portion of the process\" — not present.\nPrivileged actions without audit record (delete/refund/approve/role change): none mentioned — not present.\nCacheable personal/financial documents: no documents or pages; \"value for {{rebalanceTimeoutMs}} is passed in\" is a config value only — not present.\nAttacker-controlled text flowing into logs/CSV/emails/headers: no such sink stated; only \"ultimately comes from the {{ClientConfig}} object\" — not present.\nSingle-reviewer-only threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-012\",\n  \"sketch\": {\n    \"components\": [\"MembershipManagerImpl\", \"ClientConfig\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

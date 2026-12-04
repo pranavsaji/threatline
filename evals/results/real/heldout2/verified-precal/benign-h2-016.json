@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-016",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is a test command for a DateRangePicker component; no AI agent surface in design.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence concerns AG Grid theme color-scheme parameter; design has no agent tools.\"}]}",

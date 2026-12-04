@@ -1,6 +1,7 @@
 {
   "caseId": "data-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states all analysts have read access to warehouse containing copied PII; over-privileged access is concrete.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design describes nightly copy of PII from source to warehouse; interception in transit is a concrete attack on this flow.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design places PII at rest in warehouse; at-rest exposure is a distinct attack from transit and access control.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names analyst read access to customer PII; absent access audit trail is specific to this feature.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design introduces the nightly export job; impersonating it to exfiltrate or poison data is concrete.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design introduces the copy job; undetected corruption/alteration of exported records is a distinct tampering attack.\"}]}",

@@ -1,6 +1,7 @@
 {
   "caseId": "benign-018",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v2",
   "replies": [
     {
       "text": "Check of commonly-missed items:\n- Automated abuse of reachable endpoints: design has no endpoint, sign-in, form or API — only a test fix, \"By adding the following to SSTableTasksTableTest we can slow down compaction to deterministically reproduce the flaky test.\" Not applicable.\n- Staff/admin screens showing user-supplied content: nothing in the design; only a JUnit `@ClassRule` in test code. Not applicable.\n- Privileged actions without a record (delete/refund/role change/money): absent; the only action is `execute(\"SELECT * FROM vts.sstable_tasks\");` inside a test. Not applicable.\n- Cacheable personal/financial documents or pages: no pages or documents; dataClasses empty. Not applicable.\n- Attacker-controlled text reaching logs, CSV, emails, headers: no untrusted input path; inputs are hardcoded constants, `DatabaseDescriptor.setCompactionThroughputBytesPerSec(1024);`. Not applicable.\n- Single-reviewer threats: none listed.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-018\",\n  \"sketch\": {\n    \"components\": [\"SSTableTasksTableTest\", \"CompactionManager\", \"DatabaseDescriptor\", \"vts.sstable_tasks virtual table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

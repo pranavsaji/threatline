@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-024",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is just a repo URL; design is a UI chat statistics component tweak, no agent prompt surface created or changed.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote shows a Svelte UI statistics component change; no agent tools or privileges in this design.\"}]}",

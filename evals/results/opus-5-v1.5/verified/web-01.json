@@ -1,6 +1,7 @@
 {
   "caseId": "web-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states immediate login after reset; stale sessions survive, concrete takeover persistence.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Token reuse after password set is supported by quoted 24-hour validity and no consumption.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Long-lived reset link plus auto-login enables account takeover by anyone seeing the email.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Token in URL leaking via history/referrer/logs is a distinct exposure path from T3.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Internet-facing reset page with unspecified token entropy allows brute forcing valid tokens.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Public email-based reset request form enables account enumeration.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names public unauthenticated reset request endpoint; flooding/quota exhaustion is specific.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"No notification or record of reset; silent takeover and non-attributable password change.\",\"severity\":\"Medium\"}]}",

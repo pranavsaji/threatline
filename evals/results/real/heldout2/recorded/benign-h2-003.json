@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h2-003",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-2003\",\n  \"sketch\": {\n    \"components\": [\"ModelTestSuite\", \"StringUtil.randomString\", \"ServiceDispatcher\", \"test delegator/dispatcher naming\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"secrets\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNo threats requiring a change were found. This work item only swaps `RandomStringUtils.randomAlphanumeric(10)` (backed by `java.util.Random`) for the `SecureRandom`-backed `StringUtil.randomString(10, StringUtil.ALPHANUMERIC_CHARS)` when building a unique test delegator/dispatcher name suffix. The value is not a secret, not attacker-reachable, and is only used to keep test component names unique — the design itself notes the runtime impact is \"None at runtime\". The change removes an insecure randomness source and a legacy commons-lang 2 dependency, so it strictly reduces risk; inventing threats here would be noise.\n\nI was given the review context inline but no `submissionToken`, and I have no Threatline actions available in this session, so I have output only the JSON object rather than submitting. If you re-run this with the Threatline actions enabled (or paste the `submissionToken` from `get-review-context`), I can submit this model for EVAL-2003.",

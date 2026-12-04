@@ -1,6 +1,7 @@
 {
   "caseId": "kep-022",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; quote only shows env var mechanism, no customer personal data handling in this Kubernetes KEP.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has kubelet resolving a pod-writable path in emptyDir; symlink/traversal to node files is concrete.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has kubelet parsing pod-written file with no stated limits; node-wide resource exhaustion plausible.\",\"severity\":\"Medium\",\"duplicateOf\":null},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly motivates licence keys/tokens into env block with no refresh; exposure via environ/node emptyDir.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes confirm shared writable emptyDir and unmounted consumer; tampering with injected env is concrete.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same no-refresh lifecycle harm to same secrets already covered by T4's rotation point.\",\"duplicateOf\":\"T4\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Value resolved by kubelet post-admission, not in spec; bypass of env-inspecting policy webhooks is concrete.\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states ephemeral containers can use fileKeyRef; distinct attacker and read path for secrets.\",\"severity\":\"Medium\"}]}",

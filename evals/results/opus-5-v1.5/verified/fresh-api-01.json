@@ -1,6 +1,7 @@
 {
   "caseId": "fresh-api-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states caller-supplied merchantId and multi-merchant partners; cross-merchant billing attack is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Static API key is the only credential named; leaked key enables billable shipment creation.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names internet-facing partner endpoint creating auto-billed shipments; flooding causes merchant cost.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Declared value is client-supplied and billing is automatic; tampering moves money.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names automatic billing by third-party partners; missing partner attribution on charges is specific.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Caller-supplied merchantId allows enumeration of merchant existence and relationships via response differences.\",\"severity\":\"Medium\"}]}",

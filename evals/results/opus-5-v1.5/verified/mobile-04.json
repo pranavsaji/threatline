@@ -1,6 +1,7 @@
 {
   "caseId": "mobile-04",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show server trusts client purchased flag; any user unlocks premium free at scale.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Receipt is sent to endpoint with no stated binding or reuse check; one receipt unlocks many accounts.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design shows receipt accepted with no server-to-store verification; forged receipt grants premium.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unauthenticated/unbound unlock endpoint lets attacker alter other customers' paid state; distinct from flag trust.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Entitlement granted with no verified transaction record; support cannot distinguish or revoke fraudulent unlocks.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"One-time unlock tied to no ongoing store state enables buy-and-refund retention of premium.\",\"severity\":\"Medium\",\"duplicateOf\":null}]}",

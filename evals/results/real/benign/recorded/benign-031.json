@@ -1,6 +1,7 @@
 {
   "caseId": "benign-031",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-031\",\n  \"sketch\": {\n    \"components\": [\"PyTorch documentation page (torch.optim.Adam)\", \"PyTorch documentation page (torch.optim.AdamW)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

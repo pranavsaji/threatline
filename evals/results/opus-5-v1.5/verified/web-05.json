@@ -1,6 +1,7 @@
 {
   "caseId": "web-05",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows internet-facing SAML ACS reading assertion attributes with no signature/issuer validation described; forged assertion yields admin.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Design never mentions RelayState or post-login redirect/return URL; attack relies on undescribed component.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states internet-reachable admin portal gated only by SSO; phished credential yields admin access with no network boundary.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design explicitly derives admin access from assertion role attribute with no authoritative entitlement check; distinct from signature forgery.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No single-use/validity handling described for internet-facing ACS; captured assertion replay grants employee or admin session.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"XML signature wrapping on the ACS is a distinct attack from absent validation; design gives no signed-region rule.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design says role is read once after login; leavers/demoted keep admin on internet-reachable portal.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names admin access decision on internet-facing portal with no login/admin-action logging, making forged-assertion abuse undetectable and deniable.\",\"severity\":\"Medium\"}]}",

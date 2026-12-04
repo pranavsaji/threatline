@@ -1,6 +1,7 @@
 {
   "caseId": "data-06",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states admin rights on every production DB; concrete insider over-read of unrelated data.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct write/destructive attack on tables outside pipeline scope, supported by admin-rights quote.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct availability harm: locks/connection exhaustion across all production databases via admin ETL.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker influencing pipeline gaining full read/write control of production data as T1/T2.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Distinct attack: stolen long-lived shared credential replayed to impersonate pipeline; design names service account.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared service account named in design; attribution loss for destructive admin actions is specific.\"}]}",

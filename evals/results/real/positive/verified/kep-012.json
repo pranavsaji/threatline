@@ -1,6 +1,7 @@
 {
   "caseId": "kep-012",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds matchConditions whose false result implicitly allows; write access to webhook config enables stealth bypass.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design leaves CEL error semantics undefined with null object on DELETE; errors could skip security webhook.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Ordinary user shapes object so condition is false, skipping validating webhook; directly supported by quoted example.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Design never mentions error messages, logs, events or metrics exposing field values; speculative leak channel.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes confirm wildcard rules and critical write path; costly CEL per request degrades apiserver.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Skipping is implicit allow and name is only a logging identifier; no record of bypass for responders.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same actor with webhook-config write altering conditions to neuter enforcement; repeats T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design's own example condition plus serial mutating chain allows later injection of nfs volume post-skip.\",\"severity\":\"Medium\"}]}",

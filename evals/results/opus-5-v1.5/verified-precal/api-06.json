@@ -1,6 +1,7 @@
 {
   "caseId": "api-06",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states shared HS256 secret across services; forging tokens to impersonate privileged services is a concrete attack.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states 7-day token validity; replay of stolen non-revocable token is a distinct concrete attack.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attacker minting tokens as another service via shared secret; restates T1's impersonation weakness.\",\"duplicateOf\":\"T1\"}]}",

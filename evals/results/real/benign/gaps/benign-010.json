@@ -1,6 +1,7 @@
 {
   "caseId": "benign-010",
-  "promptVersion": "real-v1",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
   "replies": [
     {
       "text": "Change impact: none — the change only fixes that \"The log warning message for out-of-order KTable update has partition and offset the wrong way around\", which is log message text with no change in behaviour, data or access.\n\nAutomated abuse of a reachable entry point: no entry point in the design — it describes only a \"WARN org.apache.kafka.streams.kstream.internals.KTableSource\" log line. Not applicable.\nStaff/admin screens showing user-supplied content: none stated in the design. Not applicable.\nUnlogged privileged actions (delete, refund, role change, money): none stated; the design has no actions at all. Not applicable.\nCacheable personal/financial documents or pages: none; no pages or documents in the design. Not applicable.\nAttacker-controlled text reaching logs, exports, emails, headers: the design shows only framework-generated values (\"partition=[2813] offset=[0]\"), no attacker-supplied field. Not applicable.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-010\",\n  \"sketch\": {\n    \"components\": [\"Kafka Streams KTableSource\", \"application logs\"],\n    \"dataStores\": [\"KTABLE-FK-JOIN-OUTPUT-STATE-STORE\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",

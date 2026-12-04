@@ -1,6 +1,7 @@
 {
   "caseId": "benign-h-025",
-  "promptVersion": "real-v1",
+  "stage": "agent",
+  "promptVersion": "v1.4.0",
   "replies": [
     {
       "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-025\",\n  \"sketch\": {\n    \"components\": [\"webui progress display\", \"ETA calculation (stateless)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}\n```\n\nNote: I could not call `get-review-context`/`submit-threat-model` (no submission token was available), so the JSON is output here rather than saved.\n\nWhy no threats: the design is a self-contained arithmetic correction for a progress indicator — `t_eta = (P_total / P_done - 1) * t_elapsed` — described as \"calculated independently (stateless) for each of the progress report\". It introduces no new endpoint, trust boundary, stored data, identity decision or tool call, and handles no sensitive data. The only defect class here (a divide-by-zero when `P_done` is 0) is a correctness bug in a local progress readout, not a security issue, so I have not inflated it into a threat.",

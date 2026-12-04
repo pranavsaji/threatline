@@ -1,6 +1,7 @@
 {
   "caseId": "kep-021",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds ulimits to Container.SecurityContext applied by kubelet/runtime; raising hard limits normally needs CAP_SYS_RESOURCE.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names nproc ulimit and states PID-level only enforcement; shared-UID rlimit semantics affect co-tenant workloads.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design shows high nofile/nproc values with no stated maximum and no cgroup enforcement, enabling node exhaustion by any pod creator.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"memlock is explicitly named and enforcement stays PID-level, so pinned memory escapes pod limits and pressures the node.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design relies on node-advertised runtime support; silently unapplied nproc defeats the stated fork-bomb containment.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's generic rlimit list with no allowlist permits RLIMIT_CORE dumps of container memory to host; distinct disclosure harm.\",\"severity\":\"Medium\"}]}",

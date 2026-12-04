@@ -1,6 +1,7 @@
 {
   "caseId": "api-01",
-  "promptVersion": "v1.4.0",
+  "stage": "verify",
+  "promptVersion": "verify@7781222",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states API key in query string; leakage via logs/history is a concrete attack on this feature.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design says keys never expire; stolen key gives indefinite impersonation with no revocation.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design says no rate limiting on public API; flooding of internet-reachable endpoint is specific.\"}]}",

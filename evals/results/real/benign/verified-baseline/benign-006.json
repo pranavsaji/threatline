@@ -1,6 +1,7 @@
 {
   "caseId": "benign-006",
-  "promptVersion": "real-v1",
+  "stage": "verify",
+  "promptVersion": "verify@85baa40",
   "replies": [
     {
       "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design renders the commandline argument list in the Admin UI dashboard; unredacted secret -D values is a concrete disclosure.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attack requires filesystem access or compromised upgrade/packaging steps the design never mentions; generic asset-integrity hygiene.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design's JavaScript builds the argument list in the page; injected markup in an arg value hitting admin sessions is concrete and distinct.\"}]}",
