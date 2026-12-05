@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-013",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Table/TableNG component\", \"HeaderCell component\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"FieldConfig.description\", \"to\": \"HeaderCell headerTooltip\", \"data\": \"field description text used as fallback tooltip\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_6ebc15df4dc62e5a\",\n      \"quote\": \"Table: use field descriptions for header tooltips\",\n      \"about\": \"Jira issue describing table header tooltip fallback feature\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_274a4654a75e5810\",\n      \"quote\": \"Fall back to FieldConfig.description when a TableNG column has no custom headerTooltip.\",\n      \"about\": \"Logic change: header tooltip falls back to field config description\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_274a4654a75e5810\",\n      \"quote\": \"Preserve custom headerTooltip precedence.\",\n      \"about\": \"Custom tooltip still takes priority over description fallback\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_274a4654a75e5810\",\n      \"quote\": \"yarn jest packages/grafana-ui/src/components/Table/TableNG/components/HeaderCell.test.tsx --runInBand\",\n      \"about\": \"Test file location identifying component as part of grafana-ui Table/TableNG\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

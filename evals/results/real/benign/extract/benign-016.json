@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-016",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"ProjectingInternalRow\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"merge into sql execution\", \"to\": \"ProjectingInternalRow\", \"data\": \"row projection using colOrdinals\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_c88def775c3dd02b\",\n      \"quote\": \"the *colOrdinals* is passed as a _List_. According to the Scala documentation, the apply method for List has a linear time complexity, and it is used in all methods of ProjectingInternalRow for every row.\",\n      \"about\": \"Performance issue in ProjectingInternalRow due to List.apply usage\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_c88def775c3dd02b\",\n      \"quote\": \"The following flame graph was captured in a merge into sql. A considerable amount of time was spent on List.apply.\",\n      \"about\": \"Flame graph evidence of performance bottleneck during merge into sql\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_c6d23397384ed87b\",\n      \"quote\": \"Poor performance in ProjectingInternalRow\",\n      \"about\": \"Jira issue title identifying the component with performance problem\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "{\"sketch\":{\"components\":[\"ProjectingInternalRow\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[],\"exposure\":\"internal\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_c88def775c3dd02b\",\"quote\":\"the colOrdinals is passed as a List...the apply method for List has a linear time complexity...used in all methods of ProjectingInternalRow for every row\",\"about\":\"Perf issue: List.apply used per-row in ProjectingInternalRow\",\"tags\":[\"tool\"]}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

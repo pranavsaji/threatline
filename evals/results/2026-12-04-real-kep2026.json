@@ -305,7 +305,10 @@
           "plain": "Every tenant's volume change looks like the platform did it, so misuse cannot be traced back to a tenant.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-002",
@@ -524,7 +527,10 @@
           "plain": "Publicly published profiles tell attackers precisely which operations the sandbox still allows.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-003",
@@ -845,7 +851,10 @@
           "plain": "Restoring onto a machine with a different kernel or chip is unsupported but not blocked, so the app can resume with corrupted state.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-004",
@@ -980,7 +989,10 @@
           "samples": 1,
           "gap": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-005",
@@ -1253,7 +1265,10 @@
           "plain": "Different error messages reveal which admission webhooks exist, even to someone not allowed to list them.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-006",
@@ -1518,7 +1533,10 @@
           "plain": "A pod with no network still gets told which machine it is running on, which helps an attacker aim later.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-007",
@@ -1739,7 +1757,10 @@
           "plain": "An older container runtime throws the new field away silently, so sessions on that node have no user ID and nothing reports it.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-008",
@@ -1902,7 +1923,10 @@
           "plain": "Nothing records who asked for the load numbers or what numbers were used, so a traffic incident cannot be traced afterwards.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-009",
@@ -2173,7 +2197,10 @@
           "plain": "Saving a health-check change does not prove the node applied it, so a container can still be restarted while someone is inspecting it.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep2026-010",
@@ -2503,7 +2530,10 @@
           "plain": "Anyone who can read files on the control-plane node learns exactly which namespaces and actions the policies skip.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     }
   ]
 }

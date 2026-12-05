@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-016",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"NiFi flow engine\", \"Provenance lineage UI\"],\n    \"dataStores\": [\"Provenance event repository\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"NiFi flow engine\", \"to\": \"Provenance event repository\", \"data\": \"provenance events (event type, component type)\"},\n      {\"from\": \"Provenance event repository\", \"to\": \"Provenance lineage UI\", \"data\": \"lineage/provenance event data\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_b812e5be97e5ce44\",\n      \"quote\": \"In provenance lineage, display component type next to event type\",\n      \"about\": \"Feature request to show component type alongside event type in lineage view\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_0b02d646cd652cef\",\n      \"quote\": \"the lineage allows someone to see the chain of events for a given flowfile. However the lineage is only showing nodes with the event type with no information\",\n      \"about\": \"Lineage UI displays chain of provenance events for flowfiles\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

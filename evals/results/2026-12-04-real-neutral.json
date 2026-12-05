@@ -277,7 +277,10 @@
           "plain": "Lots of short jobs could flood the monitoring system with unique labels and break dashboards.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-002",
@@ -502,7 +505,10 @@
           "plain": "The server counts how many clients are lagging but not which ones, so you cannot tell who is causing the overload.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-003",
@@ -589,7 +595,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-004",
@@ -806,7 +815,10 @@
           "plain": "If code treats 'gate closed' as not-an-error, work gets quietly dropped and nobody can tell what was missed.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-005",
@@ -1069,7 +1081,10 @@
           "plain": "Turning the feature off leaves old 'unused' labels in place with no warning that they stopped updating.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-006",
@@ -1338,7 +1353,10 @@
           "plain": "A component built against a different version of this object could drop or mangle the slice-size setting when it reads or rewrites it.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-007",
@@ -1594,7 +1612,10 @@
           "plain": "Error messages about topology keys let a tenant map out the cluster's zones and node labels by trial and error.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-008",
@@ -1819,7 +1840,10 @@
           "plain": "Published slices advertise which devices skip node-side setup, telling an attacker where those checks are not running.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-009",
@@ -2096,7 +2120,10 @@
           "plain": "When a suspicious workload group shows up, there is no record of which controller or person created it.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-010",
@@ -2360,7 +2387,10 @@
           "plain": "By watching which of their pods preempt what, a tenant can learn how other teams' GPU workloads are laid out.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-011",
@@ -2461,7 +2491,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-012",
@@ -2700,7 +2733,10 @@
           "plain": "An exemption in the code generator can quietly bring back the slow, memory-hungry conversion on busy types.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-013",
@@ -2900,7 +2936,10 @@
           "plain": "If a parallel transform goes wrong there is no record of which event or webhook caused it.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-014",
@@ -3112,7 +3151,10 @@
           "plain": "Pods that lingered and served traffic vanish from the cluster records, so you cannot prove afterwards what happened.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-015",
@@ -3369,7 +3411,10 @@
           "plain": "The scheduler silently turns off checks for resize cycles, so later nobody can tell which checks were off when pods got evicted.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-016",
@@ -3589,7 +3634,10 @@
           "plain": "Volume names of recovered mounts show up in node status, where many cluster users can read them.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-017",
@@ -3764,7 +3812,10 @@
           "plain": "Clients can't reliably tell whether the server trimmed the ownership data or there never was any, so tools can draw wrong conclusions.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-018",
@@ -4028,7 +4079,10 @@
           "plain": "Big compatibility maps copied into every allocation record bloat cluster storage and watch traffic.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-019",
@@ -4309,7 +4363,10 @@
           "plain": "Dropping the old attribute names before every driver has been upgraded leaves some devices with no NUMA value and pods that cannot be scheduled.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-020",
@@ -4507,7 +4564,10 @@
           "plain": "Reads now wait for the cache to catch up; thousands of waiting reads add their own memory and connection pressure.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-021",
@@ -4697,7 +4757,10 @@
           "plain": "Sending one container per message means thousands of tiny messages, which can be slower than before and make kubelet time out.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-022",
@@ -4811,7 +4874,10 @@
           "samples": 1,
           "gap": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-023",
@@ -4898,7 +4964,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-024",
@@ -5069,7 +5138,10 @@
           "plain": "The setting that allows unencrypted HTTP/2 must apply only to these probes, not to other node agent connections.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "neutral-025",
@@ -5184,7 +5256,10 @@
           "samples": 1,
           "gap": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states driver-provider gRPC over UDS with no caller identity; direct socket access yields arbitrary secrets, distinct from forged-provider threat.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Sync feature's cross-namespace Secret write power enables tenant overwrite of security-critical Secrets; tampering, distinct from etcd disclosure.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker already needs node compromise/root, which grants the same access; generic stolen-credential boilerplate.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Rotation failure is an outage/missing-feature condition with no real attacker action described.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Tenant-driven pod churn amplifies calls to the external store on every mount, throttling co-tenants; distinct from external-API outage threat.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"tmpfs is RAM-backed per design; tenant-authored large mappings exhaust node memory and evict other tenants' pods.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"SecretProviderClass readably exposes store addresses and secret inventory to namespace readers; concrete reconnaissance leak.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

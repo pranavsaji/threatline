@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe directory traversal in SecretProviderClass path mapping causing writes outside intended mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods using arbitrary SecretProviderClass to fetch secrets beyond their scope from external store.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover SecretProviderClass path traversal causing writes outside tmpfs mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods/tenants fetching secrets beyond their scope via SecretProviderClass, confused deputy.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,57 +12,67 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "A tenant writes a SecretProviderClass that pulls secrets belonging to other teams"
+      "title": "A tenant can mount any secret the driver can reach by writing their own SecretProviderClass"
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Compromised or over-privileged driver DaemonSet pod exposes every workload's secrets on the node"
+      "stride": "Spoofing",
+      "title": "A malicious or hijacked provider plugin on the node can serve forged secret material to any pod"
     },
     {
       "id": "T3",
       "stride": "Tampering",
-      "title": "Attacker-supplied file path mapping can write secrets outside the intended mount"
+      "title": "Attacker-controlled file path mapping could write secrets outside the tmpfs mount"
     },
     {
       "id": "T4",
-      "stride": "Spoofing",
-      "title": "Any process that can create the provider socket impersonates a secret provider"
+      "stride": "InformationDisclosure",
+      "title": "Optional sync to Kubernetes Secret copies external secrets into etcd where namespace readers can list them"
     },
     {
       "id": "T5",
-      "stride": "InformationDisclosure",
-      "title": "Optional Kubernetes secret sync copies external secrets into etcd and widens who can read them"
+      "stride": "ElevationOfPrivilege",
+      "title": "Out-of-tree provider plugins run as trusted node components with no supply-chain controls"
     },
     {
       "id": "T6",
       "stride": "DenialOfService",
-      "title": "Rotation watching and mount retries let one workload stall secret mounts on a whole node"
+      "title": "Dependency on external secret APIs makes pod startup and rotation a cluster-wide failure point"
     },
     {
       "id": "T7",
       "stride": "InformationDisclosure",
-      "title": "Secrets in the tmpfs mount are readable by every container and debug container in the pod"
+      "title": "Mounted secret files may be readable by every container and user in the pod"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Unverified out-of-tree provider plugins feed forged secrets to every pod on the node"
+      "stride": "Repudiation",
+      "title": "Secret reads are not attributable to the requesting namespace, pod or service account"
     },
     {
       "id": "T9",
-      "stride": "Repudiation",
-      "title": "External store audit logs show the driver, not which pod or tenant read the secret"
+      "stride": "ElevationOfPrivilege",
+      "title": "Any node-local process reaching the provider's Unix socket can request secrets as if it were the driver"
     },
     {
       "id": "T10",
-      "stride": "Tampering",
-      "title": "Revoked or stale secrets stay mounted when rotation or the external store fails"
+      "stride": "ElevationOfPrivilege",
+      "title": "Sync-to-Secret feature gives the driver write power to overwrite security-critical Kubernetes Secrets"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Secret sync turns the driver into a confused deputy that overwrites existing Kubernetes Secrets"
+      "stride": "DenialOfService",
+      "title": "Tenant pod churn through one node's DaemonSet pod exhausts the external secret API quota for every workload"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Large secret mappings written to tmpfs consume node memory and can evict other pods"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "SecretProviderClass contents expose the secret store address and inventory of secret names to namespace readers"
     }
   ]
 }

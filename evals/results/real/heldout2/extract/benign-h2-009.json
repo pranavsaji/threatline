@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-009",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [\"Apache Drill download/mirror site\", \"Apache Mirror network\", \"Slack workspace\"],\n    \"trustBoundaries\": [\"Public user <-> Apache Drill public website/community resources\"],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"drill.apache.org/download/\", \"data\": \"download request\"},\n      {\"from\": \"User\", \"to\": \"Apache Mirror\", \"data\": \"download request\"},\n      {\"from\": \"User\", \"to\": \"Slack invite link\", \"data\": \"join request\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_f6574ce865aaa582\",\n      \"quote\": \"The direct download link from https://drill.apache.org/download/ and the Apache Mirror options are not working, they all timeout.\",\n      \"about\": \"Public download links/mirrors are broken/timing out\",\n      \"tags\": [\"public\", \"third_party\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_f6574ce865aaa582\",\n      \"quote\": \"Also the Slack invitation link here https://drill.apache.org/community-resources/ is not working as well\",\n      \"about\": \"Broken public Slack community invite link\",\n      \"tags\": [\"public\", \"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_ce3bbca5b930a8e3\",\n      \"quote\": \"Links to download not working and Slack link broken\",\n      \"about\": \"Issue summary confirming broken public links\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

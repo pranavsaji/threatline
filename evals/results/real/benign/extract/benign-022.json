@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-022",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Admin UI dashboard\", \"Security panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_5028f29e8aee8878\",\n      \"quote\": \"Bold title text in UI dashboard\",\n      \"about\": \"UI styling change ticket title, no architecture detail\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_da36a023e5eea646\",\n      \"quote\": \"the new Security panel didn't look quite right and I realized it was because the class names for the Authz and Authc plugins are the same size and font as the text\",\n      \"about\": \"Admin UI has a Security panel listing Authz/Authc plugin class names\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_da36a023e5eea646\",\n      \"quote\": \"This change makes all the parameter titles on the page bold\",\n      \"about\": \"Cosmetic CSS/formatting change to admin UI parameter display\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

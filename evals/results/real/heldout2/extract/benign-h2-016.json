@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-016",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Editor UI\", \"Insights date-range picker\", \"Data table (AG Grid) column rename\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"Insights date-range picker\", \"data\": \"selected date range\"},\n      {\"from\": \"User\", \"to\": \"Data table (AG Grid)\", \"data\": \"column rename input\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_6ede41b1051e6ce4\",\n      \"quote\": \"Fix two dark-mode contrast failures in the editor: the Insights date-range endpoints and the data-table column rename.\",\n      \"about\": \"Describes editor UI bug fix scope (date picker, data table)\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_6ede41b1051e6ce4\",\n      \"quote\": \"AG Grid sets `color-scheme: light` on `.ag-root-wrapper`, which makes `light-dark()` inside the grid resolve to its light value.\",\n      \"about\": \"Third-party UI library (AG Grid) integration detail\",\n      \"tags\": [\"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_6ede41b1051e6ce4\",\n      \"quote\": \"Open a **Data table** and rename a column. The inline input has a dark backdrop and readable text.\",\n      \"about\": \"User input flow into data table component\",\n      \"tags\": [\"upload\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

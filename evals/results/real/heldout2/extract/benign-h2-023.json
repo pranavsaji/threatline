@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-023",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Editor frame-selection tool\", \"Frame drag/group selection logic\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Obsidian integration\"],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"Editor frame-selection tool\", \"data\": \"shape/group selection during frame drag\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_105ad6ea7afc8f45\",\n      \"quote\": \"fix(editor): prevent frame-drag lag when selecting large groups\",\n      \"about\": \"Bug fix title for editor frame-drag performance issue\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_5c6c4a2c39dd1ffc\",\n      \"quote\": \"Drawing a frame around large groups repeatedly selects the same group for each candidate element.\",\n      \"about\": \"Describes quadratic selection bug in frame tool\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_5c6c4a2c39dd1ffc\",\n      \"quote\": \"Open [this drawing](https://excalidraw.com/#json=55_v6EnlVelu2cxFISdex,c3TSN-MZ5NdsqiQLA16CQw), containing 2,998 shapes organized into six groups.\",\n      \"about\": \"External public drawing link used for reproduction\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_5c6c4a2c39dd1ffc\",\n      \"quote\": \"The performance improvement was also confirmed in the Obsidian integration.\",\n      \"about\": \"Reference to third-party Obsidian integration\",\n      \"tags\": [\"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

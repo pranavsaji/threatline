@@ -4,15 +4,15 @@
   "promptVersion": "v1.4.0",
   "replies": [
     {
-      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
       "modelId": "claude-opus-5"
     },
     {
-      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```",
+      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
       "modelId": "claude-opus-5"
     },
     {
-      "text": "{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "text": "```json\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-1\",\n  \"sketch\": {\n    \"components\": [\"Sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}\n```\n\nNote: the `get-review-context` result above did not include a `submissionToken`, so I cannot call `submit-threat-model`. This change is described as \"No behaviour changes; only the text shown on screen changes\" — a label-only edit on the sign-in page with no new data flow, endpoint or trust boundary, so there are no threats a reviewer would require a change for. If you can re-run `get-review-context` so I get the token, I'll submit this empty model.",
       "modelId": "claude-opus-5"
     }
   ]

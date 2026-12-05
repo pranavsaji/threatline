@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-009",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Frontend logging module\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Frontend\", \"to\": \"Log output\", \"data\": \"connection protocol (http/https) in log message\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_2b3bfa967057aa53\",\n      \"quote\": \"[Frontend] Fix log message to use http vs https\",\n      \"about\": \"Jira issue describing a logging fix for protocol display\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_a3722ba15501edff\",\n      \"quote\": \"This log message specified `http://` unconditionally. It should use\\n`https://` when SSL is in use.\",\n      \"about\": \"Confirms log message hardcoded http instead of reflecting actual SSL usage\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

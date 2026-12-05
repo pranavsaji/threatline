@@ -255,7 +255,10 @@
           "plain": "One approved outside build can hog or crash the build machine everyone else shares.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-002",
@@ -401,7 +404,10 @@
           "plain": "Merging only some of the three proposed changes could release a token checker that picks its algorithm with none of the intended guardrails.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-003",
@@ -591,7 +597,10 @@
           "plain": "Large encrypted files uploaded in different chunk sizes may never settle as matching copies, causing repeated re-copying of huge objects.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-004",
@@ -869,7 +878,10 @@
           "plain": "If a webhook URL is plain HTTP, anyone on the network can read the event contents we send.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-005",
@@ -1105,7 +1117,10 @@
           "plain": "The test toolchain pulls outside packages that run code; a bad one could quietly change what gets shipped.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-006",
@@ -1384,7 +1399,10 @@
           "plain": "Two files claiming the same agent name in one folder make it unclear which one actually runs.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-007",
@@ -1581,7 +1599,10 @@
           "plain": "The finished answer carries no record of which generate server produced it, so disputes about a bad answer cannot be settled.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-008",
@@ -1830,7 +1851,10 @@
           "plain": "When video decoding jams up, there is no log showing who used up the memory budget.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-009",
@@ -1973,7 +1997,10 @@
           "plain": "If the file host refuses the download, every app stays on the old version with no backup way to update.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-010",
@@ -2169,7 +2196,10 @@
           "plain": "Pages can be added to a document with nothing recording that it happened.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-011",
@@ -2408,7 +2438,10 @@
           "plain": "The embedded history view only hides buttons with styling; the export and settings controls are still there to be used.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-012",
@@ -2573,7 +2606,10 @@
           "plain": "After a bad deployment nobody can prove whether the proxy or the Git server served the content.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-013",
@@ -2777,7 +2813,10 @@
           "plain": "Because cleanup runs after the app's secrets are deleted, people will paste the secrets into the manifest in git, where repo readers can take them.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-014",
@@ -3027,7 +3066,10 @@
           "plain": "Logging out of the company login does not log you out of nebula-mesh, so the next person at that computer is still you.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-015",
@@ -3268,7 +3310,10 @@
           "plain": "Database calls that never get a reply can pile up inside the monitoring agent until it runs out of memory.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-016",
@@ -3507,7 +3552,10 @@
           "plain": "A huge repository can still fill the resolver's memory and disk and knock out fetching for everyone.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-017",
@@ -3746,7 +3794,10 @@
           "plain": "Apps that don't understand the new error may keep retrying a blocked request, flooding the server.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-018",
@@ -3995,7 +4046,10 @@
           "plain": "Requests no longer pass the point where they could be logged, so there is no trail of what the app's web content fetched.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "cve-019",
@@ -4169,7 +4223,10 @@
           "plain": "The same number stored in different styles means contact and opt-out history can't be reliably tied to one person.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-001",
@@ -4420,7 +4477,10 @@
           "plain": "Saving an audit config without a policy on a cluster that has no static policy breaks the audit backend.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-002",
@@ -4670,7 +4730,10 @@
           "plain": "During migration an old on-disk key can stay trusted inside the signer with nothing in the cluster showing it was ever trusted.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-003",
@@ -4880,7 +4943,10 @@
           "plain": "Nobody can say how an inline volume is mounted, so content may end up executable when it should not be.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-004",
@@ -5092,7 +5158,10 @@
           "plain": "Older components quietly ignore the new setting, so nobody can be sure whether checks were skipped or not.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-005",
@@ -5395,7 +5464,10 @@
           "plain": "The proxy's settings live only on the machine, so nobody can later tell who changed how a node reaches the control plane.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-006",
@@ -5648,7 +5720,10 @@
           "plain": "The list of namespaces a rule actually applied to is thrown away, so you can't later prove why a pod landed where it did.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-007",
@@ -5946,7 +6021,10 @@
           "plain": "Nobody can tell who loosened the image access rules on a machine, or which rules applied when a container started.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-008",
@@ -6140,7 +6218,10 @@
           "plain": "A routine upgrade switches the swap feature on, which can change how nodes with leftover swap behave without anyone deciding to.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-009",
@@ -6321,7 +6402,10 @@
           "plain": "Rules that used to be hidden inside webhook code are now visible in the CRD to anyone who can read it, including any internal details baked into them.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-010",
@@ -6559,7 +6643,10 @@
           "plain": "If rotation quietly fails, pods keep using a secret that was supposed to be revoked.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-011",
@@ -6870,7 +6957,10 @@
           "plain": "The system fills in fields for the user, so the saved record no longer shows exactly what the user asked for.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-012",
@@ -7088,7 +7178,10 @@
           "plain": "Requests that pass the filter are still shipped in full to the webhook, so whoever controls that endpoint or network path sees the object contents.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-013",
@@ -7334,7 +7427,10 @@
           "plain": "Deleting a grant only stops access once a controller acts, so if that controller is down the access quietly continues.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-014",
@@ -7617,7 +7713,10 @@
           "plain": "Reading metadata and raw snapshot data at once hammers the same storage, which can slow down live volumes.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-015",
@@ -7810,7 +7909,10 @@
           "plain": "If a third-party node agent is backdoored, it can quietly read every pod's full config on every node.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-016",
@@ -8003,7 +8105,10 @@
           "plain": "Old browser streaming paths stay enabled, giving attackers a weaker door into exec sessions.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-017",
@@ -8270,7 +8375,10 @@
           "plain": "A user can spam permission-check calls with giant filter strings and make the API server do the parsing work.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-018",
@@ -8569,7 +8677,10 @@
           "plain": "Requests allowed by the old unrestricted rule look identical to ones allowed by the new strict rules, so nobody can spot continued legacy use.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-019",
@@ -8823,7 +8934,10 @@
           "plain": "Changes made on a member cluster may not show which controller made them, so no one can be held to account.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-020",
@@ -9092,7 +9206,10 @@
           "plain": "In a pod that runs both a hypervisor and its VM, whoever can write cgroups can squeeze the management side until the VM falls over.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-021",
@@ -9313,7 +9430,10 @@
           "plain": "Anyone who can edit a deployment can quietly remove the process-count safety cap a team set on its own containers.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-022",
@@ -9507,7 +9627,10 @@
           "plain": "Replicas of one app can now run with different settings, so a single pod can be given more powerful configuration than its siblings.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-023",
@@ -9767,7 +9890,10 @@
           "plain": "Nothing records who gave a pod privileged host storage access, so an insider adding those mounts can deny it afterwards.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-024",
@@ -10042,7 +10168,10 @@
           "plain": "Each debug request hands the full pod configuration, including secret references, to every admission plugin or webhook.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "kep-025",
@@ -10353,7 +10482,10 @@
           "plain": "Storage runs as a normal user-space program, so one noisy workload can take everyone's volumes down.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     }
   ]
 }

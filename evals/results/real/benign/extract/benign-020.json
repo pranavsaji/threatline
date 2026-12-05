@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-020",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_41d230a0ad3d6e5c\",\n      \"quote\": \"EVAL-020 metadata: Type: Epic. Domain: api.\",\n      \"about\": \"Trusted metadata identifying this as an API-domain Epic issue\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_cbf65b7aadd4bf58\",\n      \"quote\": \"A few fields are missing descriptions. For example: - JoinGroupResponse - members - DescribeLogDirs - partitions - FetchResponse - current_leader\",\n      \"about\": \"Documentation task listing protocol fields lacking descriptions\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

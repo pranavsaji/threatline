@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-034",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"AntennaPod Android app UI (sort button in Queue tab)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_b6a8468d6c348625\",\n      \"quote\": \"Triangle for sort order is invisible if button text is long\",\n      \"about\": \"UI bug: sort direction indicator hidden by long button text\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d096d1e1ecc2f8be\",\n      \"quote\": \"The triangle is instead cut off, because the text ‘Schlaues Mischen’ with the triangle does not fit in the button.\",\n      \"about\": \"UI rendering/truncation issue in Queue sort button, no security-relevant data flows\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"AntennaPod Android app\", \"Queue sort UI (button with direction triangle)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_b6a8468d6c348625\",\n      \"quote\": \"Triangle for sort order is invisible if button text is long\",\n      \"about\": \"UI bug: sort direction indicator hidden by long text\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d096d1e1ecc2f8be\",\n      \"quote\": \"The triangle is instead cut off, because the text 'Schlaews Mischen' with the triangle does not fit in the button.\",\n      \"about\": \"Sort direction UI element gets visually cut off\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d096d1e1ecc2f8be\",\n      \"quote\": \"It is now impossible to know how the queue is being sorted.\",\n      \"about\": \"User impact: no way to confirm current sort state\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

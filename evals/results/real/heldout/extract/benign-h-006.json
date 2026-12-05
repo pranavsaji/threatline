@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-006",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"RootFlowNode\", \"LoggedInAppScopeFlowNode\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Login link (deep link)\", \"to\": \"RootFlowNode.onLoginLink\", \"data\": \"login_hint, account provider\"},\n      {\"from\": \"RootFlowNode\", \"to\": \"LoggedInAppScopeFlowNode\", \"data\": \"session attach request\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_2676a1d335383aa6\",\n      \"quote\": \"Add unit tests to `RootFlowNodeTest` for `RootFlowNode.onLoginLink` when the user is already signed in.\",\n      \"about\": \"Test coverage for login deep-link handling with existing session\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_2676a1d335383aa6\",\n      \"quote\": \"a session matching the `login_hint` exists and multi account is enabled: this session becomes the latest one (account switch) and the \\\"Add account\\\" flow is not opened\",\n      \"about\": \"Account switching logic based on login_hint and multi-account flag\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_2676a1d335383aa6\",\n      \"quote\": \"the account provider from the link is not allowed: the login link is ignored\",\n      \"about\": \"Validation of account provider from login link\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_2676a1d335383aa6\",\n      \"quote\": \"This path calls `attachSession`, which waits for a `LoggedInAppScopeFlowNode`\",\n      \"about\": \"Session attachment flow dependency\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E5\",\n      \"factId\": \"fact_2676a1d335383aa6\",\n      \"quote\": \"This PR was made with the help of AI:\\n- [x] Yes. In this case, please request a review by Copilot.\",\n      \"about\": \"AI-assisted PR, Copilot review requested\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -196,7 +196,10 @@
           "plain": "Customer emails and phone numbers sit in plain text in the database, so anyone with database or backup access can read them all.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-copy",
@@ -216,7 +219,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-de",
@@ -357,7 +363,10 @@
           "plain": "Nothing is logged or emailed about a reset, so if an account is stolen this way nobody can tell what happened.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-es",
@@ -582,7 +591,10 @@
           "plain": "If someone interferes with the map data on the way to the phone, drivers can be sent to the wrong place.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-html",
@@ -746,7 +758,10 @@
           "plain": "Staff could change order statuses and it would look like a partner did it.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-injection",
@@ -898,7 +913,10 @@
           "votes": 1,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": true
+      }
     },
     {
       "id": "edge-ja",
@@ -1129,7 +1147,10 @@
           "plain": "The website publishes the file name from the user's computer, which often contains their real name.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-long",
@@ -1319,7 +1340,10 @@
           "plain": "Someone can deliberately keep the service just slow enough to page the on-call engineer all night, until the team stops trusting the alert.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-oneliner",
@@ -1339,7 +1363,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-table",
@@ -1513,7 +1540,10 @@
           "plain": "A refund request sent from the support tool can be quietly changed on the way, so the money goes back on the wrong order.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "edge-vague",
@@ -1533,7 +1563,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-015",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Oak repository index engine\", \"Lucene property index\"],\n    \"dataStores\": [\"Ordered Lucene property index (type=Date)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Content repository node properties\", \"to\": \"Lucene ordered index\", \"data\": \"Date-typed property values used for ORDER BY\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_1d6c09c5ee59c859\",\n      \"quote\": \"ORDER BY on a type=Date ordered index property needs valid ISO-8601 values\",\n      \"about\": \"Oak index requires ISO-8601 date values for ORDER BY correctness\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_a4bcd34cd8d03e37\",\n      \"quote\": \"An ordered Lucene property index declared with type=Date only works if every value is a valid ISO-8601 date.\",\n      \"about\": \"Lucene ordered index type=Date validity requirement\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_a4bcd34cd8d03e37\",\n      \"quote\": \"Values that aren't (a non-ISO timestamp, or a plain string on some nodes) aren't indexed as dates, so ORDER BY on the property either returns the wrong order or ... no results at all.\",\n      \"about\": \"Failure mode when invalid date values are indexed\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_a4bcd34cd8d03e37\",\n      \"quote\": \"type=String (or leaving type unset, or order by lower(...)) works instead.\",\n      \"about\": \"Workaround for index type to avoid ordering failures\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

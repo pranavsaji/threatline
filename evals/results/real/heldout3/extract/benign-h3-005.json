@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-005",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [\"Prometheus\", \"GitHub (prometheus/blackbox_exporter, prometheus/prometheus repos)\"],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Client\", \"to\": \"OAuth2 Authorization Server\", \"data\": \"username/password credentials (password grant type)\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_29157206eb33416c\",\n      \"quote\": \"describe how to set up the OAuth2 password grant type\",\n      \"about\": \"Request to document OAuth2 password grant setup\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_570d13a874b9374a\",\n      \"quote\": \"Since it is possible to use 'password' grant type for OAuth2, it is beneficial to update the documentation to reflect this.\",\n      \"about\": \"Confirms use of OAuth2 password grant (resource owner credentials) flow\",\n      \"tags\": [\"auth\", \"secrets\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_570d13a874b9374a\",\n      \"quote\": \"https://github.com/prometheus/blackbox_exporter/issues/829\",\n      \"about\": \"External third-party reference informing the auth design\",\n      \"tags\": [\"third_party\", \"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

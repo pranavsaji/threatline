@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-023",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Media Player\", \"Settings UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"GitHub (CI artifacts, wiki)\"],\n    \"trustBoundaries\": [\"Mobile app (NewPipe) local device\"],\n    \"flows\": [\n      {\"from\": \"Settings UI\", \"to\": \"Media Player\", \"data\": \"caption size preference\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_5fb0449688e38d41\",\n      \"quote\": \"Fix caption sizes not being changed\",\n      \"about\": \"Issue title describing a caption size bug in player settings\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_5b0641c648849635\",\n      \"quote\": \"The caption size setting now correctly applies to the main player.\",\n      \"about\": \"Settings value flows into main player component\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_5b0641c648849635\",\n      \"quote\": \"Restarting the app is no longer required - only restarting the player is necessary.\",\n      \"about\": \"Describes player/settings reload behavior\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_5b0641c648849635\",\n      \"quote\": \"The APK can be found by going to the \\\"Checks\\\" tab below the title.\",\n      \"about\": \"References GitHub CI artifacts as external distribution point\",\n      \"tags\": [\"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

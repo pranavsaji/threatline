@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-010",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Zulip subscription service\"],\n    \"dataStores\": [\"Zulip database\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Zulip subscription service\", \"to\": \"Zulip database\", \"data\": \"subscribe/unsubscribe queries, notification DM creation\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_95066224d91a6a5b\",\n      \"quote\": \"Zulip cuts database queries when subscribing many users with notification DMs\",\n      \"about\": \"Describes a performance change to subscription flow involving DB queries and DMs\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_03ad37f1b759202e\",\n      \"quote\": \"Substantially reduce queries to database when subscribing / unsubscribing.\",\n      \"about\": \"Confirms subscribe/unsubscribe flow writes to database\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_03ad37f1b759202e\",\n      \"quote\": \"Queries to subscribe 100 users with notification DMs (warm cache):\",\n      \"about\": \"Shows bulk user subscription triggers per-user DM query load\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

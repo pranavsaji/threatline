@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-023",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"CassandraRoleManagerTest\", \"CI build job (Cassandra-5.0)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"ci-cassandra.apache.org (Jenkins CI)\"],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"CassandraRoleManagerTest\", \"to\": \"CI build job (Cassandra-5.0)\", \"data\": \"test execution results / stack trace\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_263a34409cd6c6d5\",\n      \"quote\": \"Flaky CassandraRoleManagerTest\",\n      \"about\": \"Jira issue title describing flaky test\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_66cbdb47d28a282c\",\n      \"quote\": \"junit.framework.AssertionFailedError: Expected OverloadedException for test_role_1\",\n      \"about\": \"Test failure stack trace in rate-limiting test for roles\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_66cbdb47d28a282c\",\n      \"quote\": \"ref: https://ci-cassandra.apache.org/job/Cassandra-5.0/574/testReport/junit/org.apache.cassandra.auth/CassandraRoleManagerTest/\",\n      \"about\": \"Link to CI test report hosted externally\",\n      \"tags\": [\"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

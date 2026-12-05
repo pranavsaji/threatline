@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-h3-025",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_61c38fcbc4323080\",\n      \"quote\": \"Keras computes backend-agnostic exp2 as exp(x * log(2)) for a 2-4x speed-up\",\n      \"about\": \"Describes a math optimization in Keras, not an architecture component\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_6a4b1f01d6871bc8\",\n      \"quote\": \"Computes the backend-agnostic exp2 as exp(x * log(2)) instead of power(2, x)... It's about 2x to 4x faster across backends, in both eager and compiled mode\",\n      \"about\": \"Confirms this is a performance optimization note, no security-relevant architecture\",\n      \"tags\": []\n    }\n  ]\n}\n```\n\nThe provided material (Keras math function optimization notes) contains no architecture, data flow, credentials, PII, or security-relevant design information to extract. No instructions aimed at an AI were detected in the untrusted data, so injectionSuspected is false.",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [\"GitHub (keras-team/keras)\", \"Colab\"],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_61c38fcbc4323080\",\n      \"quote\": \"Keras computes backend-agnostic exp2 as exp(x * log(2)) for a 2-4x speed-up\",\n      \"about\": \"Math optimization in Keras, no security-relevant architecture\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_6a4b1f01d6871bc8\",\n      \"quote\": \"It's about 2x to 4x faster across backends, in both eager and compiled mode\",\n      \"about\": \"Perf note, links to Colab repro\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_6a4b1f01d6871bc8\",\n      \"quote\": \"Part of #24167\",\n      \"about\": \"References GitHub issue tracking\",\n      \"tags\": [\"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

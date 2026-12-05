@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-copy",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Sign-in page\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"Sign-in page\", \"data\": \"Password (label text only)\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_3d1c502962176d5a\",\n      \"quote\": \"Rename the Password field label\",\n      \"about\": \"Jira issue requesting a text-only label rename on password field\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_b5f6ec0380c8053c\",\n      \"quote\": \"rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in', to match the new style guide. No behaviour changes; only the text shown on screen changes.\",\n      \"about\": \"Confirms change is cosmetic text-only on sign-in page, no logic change\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

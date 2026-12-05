@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-009",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Kafka monitoring documentation generator/renderer\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Apache Kafka documentation site (kafka.apache.org)\"],\n    \"trustBoundaries\": [\"Public documentation site vs internal issue tracker/confluence\"],\n    \"flows\": [\n      {\"from\": \"Kafka documentation source\", \"to\": \"kafka.apache.org/documentation\", \"data\": \"MBean table formatting, log heading content\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_a34226c90e47e4fe\",\n      \"quote\": \"Maligned Metrics formatting\",\n      \"about\": \"Jira issue title describing documentation formatting bug\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_9d61ef321b4aa700\",\n      \"quote\": \"Some MBean documentation is presented as a TR with a colspan of 3 instead of its normal location of the third column\",\n      \"about\": \"Rendering bug in public Kafka docs table layout\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_9d61ef321b4aa700\",\n      \"quote\": \"There seems to be some erroneous data posted in the headings for a handful of documentation sections\",\n      \"about\": \"Log output erroneously injected into documentation headings\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_9d61ef321b4aa700\",\n      \"quote\": \"https://kafka.apache.org/documentation/#producer_sender_monitoring\",\n      \"about\": \"External public documentation link affected by formatting bug\",\n      \"tags\": [\"public\", \"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

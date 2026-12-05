@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-007",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Query UI (indent checkbox/switch)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Client UI to query backend\"],\n    \"flows\": [\n      {\"from\": \"Query UI\", \"to\": \"Query backend\", \"data\": \"indent parameter (boolean)\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_fa166909aa81b627\",\n      \"quote\": \"Invert indent switch behaviour for clarity\",\n      \"about\": \"Jira issue title describing UI toggle change\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d0078d618754a5eb\",\n      \"quote\": \"Currently the UI defaults to having indenting enabled when a query is performed, with a checkbox available to turn indenting off when checked.\",\n      \"about\": \"Describes current UI query behavior and default state\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d0078d618754a5eb\",\n      \"quote\": \"Also, the indent parameter would always be passed into the query so that it's clear to the user how it works; as it stands, we only pass `indent=false` when the \\\"indent off\\\" box is checked.\",\n      \"about\": \"Query parameter passed from UI to backend on each query\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

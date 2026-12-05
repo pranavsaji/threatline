@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-019",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_a682647588b50e07\",\n      \"quote\": \"Use default commitlog settings in test YAMLs\",\n      \"about\": \"Jira issue title about changing test config defaults\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_c792007effb2fe75\",\n      \"quote\": \"we've used {{commitlog_sync: batch}} in our test configurations. However, the default is periodic/10s\",\n      \"about\": \"Description of test configuration change for commitlog sync setting\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

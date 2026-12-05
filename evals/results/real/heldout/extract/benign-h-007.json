@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-007",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Login screen\", \"Account provider screen\", \"Recovery key screen\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"Login password field\", \"data\": \"credentials input via keyboard\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_7162be5075fa23ce\",\n      \"quote\": \"On the login and account provider screens the software keyboard can cover the field being typed into.\",\n      \"about\": \"UI bug: keyboard covers input fields on login/account provider screens\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_7162be5075fa23ce\",\n      \"quote\": \"The maintainer named the login password field specifically on the issue.\",\n      \"about\": \"Password field explicitly affected by the covering issue\",\n      \"tags\": [\"auth\", \"secrets\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_7162be5075fa23ce\",\n      \"quote\": \"Apply the existing `Modifier.bringIntoViewOnImeVisible()` to those fields. It is already used by the recovery key screen for the same purpose\",\n      \"about\": \"Fix reuses existing modifier also used on recovery key screen\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_7162be5075fa23ce\",\n      \"quote\": \"This PR was made with the help of AI:\\n- [x] Yes. In this case, please request a review by Copilot.\",\n      \"about\": \"PR authored with AI assistance, requests Copilot review\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

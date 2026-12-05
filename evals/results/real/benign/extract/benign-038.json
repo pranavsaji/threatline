@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-038",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Reset Password page\", \"Resend Confirmation Link page\", \"Login page (omniauth_only)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_7d206fe394f34360\",\n      \"quote\": \"Add missing h1 headings to Reset Password & Resend Confirmation Link pages\",\n      \"about\": \"Jira issue describing accessibility fix for auth-related pages\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_1225befef1a9efda\",\n      \"quote\": \"Adds missing page headings to the \\\"Reset Password\\\" & \\\"Resend Confirmation Link\\\" pages\",\n      \"about\": \"PR adds headings to password reset and confirmation pages\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_1225befef1a9efda\",\n      \"quote\": \"Fixes heading hierarchy on Login page when `omniauth_only` setting is enabled\",\n      \"about\": \"Login page has an omniauth_only configuration affecting heading structure\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

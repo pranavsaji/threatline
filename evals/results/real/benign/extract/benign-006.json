@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-006",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Admin UI Dashboard\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Admin UI Dashboard\", \"to\": \"Browser (JavaScript)\", \"data\": \"list of commandline arguments\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_3965b7e4298e7c99\",\n      \"quote\": \"Admin UI - Make it optional to sort list of commandline args\",\n      \"about\": \"Feature request to make sorting of commandline args list optional in Admin UI\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d9b41d2f7181e876\",\n      \"quote\": \"It is sometimes detrimental to have the list of commandline arguments sorted in the Admin UI dashboard.\",\n      \"about\": \"Admin UI dashboard displays a sortable list of commandline arguments\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d9b41d2f7181e876\",\n      \"quote\": \"It's easy enough to remove \\\".sort()\\\" from the javascript to turn it off, but making it optional (unchecking a checkbox and having that trigger some javascript)\",\n      \"about\": \"Sorting behavior implemented client-side via JavaScript .sort(), proposed checkbox toggle\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Admin UI Dashboard\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Admin UI client-side (browser)\"],\n    \"flows\": [\n      {\"from\": \"Admin UI Dashboard\", \"to\": \"Admin UI Dashboard\", \"data\": \"commandline args list (sort toggle)\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_3965b7e4298e7c99\",\n      \"quote\": \"Admin UI - Make it optional to sort list of commandline args\",\n      \"about\": \"Feature request for Admin UI commandline args sorting\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d9b41d2f7181e876\",\n      \"quote\": \"It's easy enough to remove \\\".sort()\\\" from the javascript to turn it off, but making it optional\",\n      \"about\": \"Client-side JS sort logic in Admin UI dashboard\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

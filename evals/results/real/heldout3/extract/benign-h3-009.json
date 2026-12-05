@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-009",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"AI concept depth map UI (Discourse AI)\", \"Inspector lists panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_0629b10b9e3a03c8\",\n      \"quote\": \"Discourse AI concept depth map: long names wrap and counts stay inside the panel\",\n      \"about\": \"UI fix for AI-related concept depth map feature\",\n      \"tags\": [\"llm\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_6989f3d9809facab\",\n      \"quote\": \"a long sub-concept or similar-concept name pushed the number beside it out of the panel and broke it one character per line\",\n      \"about\": \"Inspector list rendering bug fix in AI depth map UI\",\n      \"tags\": [\"llm\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_6989f3d9809facab\",\n      \"quote\": \"a concept with many sub-concepts gets a tall cell, but its name was still cut to one line and scrolled out of view\",\n      \"about\": \"Tall cell display fix in taxonomy/depth map view\",\n      \"tags\": [\"llm\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

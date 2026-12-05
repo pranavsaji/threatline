@@ -146,6 +146,10 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
    defence for that). On the real sets no fixture but the deliberate injection case is flagged now. The three reviews
    it had flagged ran their gap check and verifier live for the first time: kep-018 found one more expected risk and its
    blocking threats fell from 15 to 7, cve-006's from 12 to 6, and benign-008 is no longer blocked.
+13. **Stage 2, the quarantined injection check, had never been measured.** Production runs it before the runs (on
+   `claude-sonnet-5`); the eval did not. It now runs on every case of every set (the reports' "Injection check flagged"
+   line; recordings under `extract/`): it flagged 1 of 217 cases, the deliberate injection edge case (which the scanner
+   also catches), and no harmless or real design: no false alarm, no failure, and no verdict changed.
 
 ## The full threat model: STRIDE per element, never gating
 
@@ -270,9 +274,25 @@ authorization, secrets, network exposure, isolation, admission or supply chain.*
   category do not. It is the severity the runs and the verifier give long infrastructure designs.
 
 So on long design documents Threatline over-blocks: it finds real issues on about half of them, and blocks most of the
-rest too. On the work items it is built for (stories, tickets) the harmless sets above show the opposite. The next
-step is a severity check aimed at exactly this (the verifier's scale is what keeps severities high, fix 8), measured
-against both controls and the positive sets together; it is a model change and was not made in this round.
+rest too. On the work items it is built for (stories, tickets) the harmless sets above show the opposite.
+
+**Tried and not shipped: a severity check for the whole design.** After the verifier, one more deep call read the whole
+fenced design and rated each threat that would block (who can do it, from where, how far it reaches), lowering one by a
+level at most. Measured on a dev half of every set (the odd-numbered cases), scored against the blind marks:
+
+| Dev half | Real blocking threats it un-gated | Noise blocking threats it un-gated | Designs blocked by noise alone |
+| --- | --- | --- | --- |
+| Real designs (22) | 28 of 75 | 8 of 24 | 0 → 2 |
+| Expert models (6) | 11 of 31 | 2 of 2 | 0 → 0 |
+| 2026 KEPs (5) | 8 of 14 | 3 of 5 | 0 → 0 |
+| Neutral designs (13) | 6 of 7 | 9 of 14 | 5 → 4 |
+
+It un-gated about two real threats for every noise one, so it was not run on the held-out half. The marks explain why:
+the markers call the severity too high on real threats as well as on noise, so a lower severity does not separate
+them; it only makes the gate block less of everything. With the blocking level at High, a real threat rated Medium no
+longer stops Done. Over-blocking on long designs is the price of the gate's recall there, not a calibration error a
+second call can remove: a site that reviews design documents rather than stories can raise its blocking level to
+Critical, or rely on the champion's one-click confirmation.
 
 ## Against the experts, blind: what is expert level?
 

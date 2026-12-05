@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-011",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"DuckDB execution engine\", \"Top-N operator\", \"Dictionary aggregation/probing\", \"Mark/outer join operators\", \"PIVOT operator\", \"UNNEST operator\", \"Streaming sampling\", \"COPY row-size calculation\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"DataChunk::size()\", \"to\": \"per-row execution loops\", \"data\": \"row count / cardinality metadata\"},\n      {\"from\": \"Vector::size()\", \"to\": \"per-row execution loops\", \"data\": \"cardinality via child vector\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_8bbe1e722ea2a5eb\",\n      \"quote\": \"DuckDB hoists invariant row counts out of per-row execution loops\",\n      \"about\": \"Jira issue summary describing a performance optimization\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_18e7a8d52174a9f3\",\n      \"quote\": \"DataChunk::size() derives its cardinality through a child vector when the chunk has no explicit count, and Vector::size() is out of line.\",\n      \"about\": \"Root cause: repeated metadata lookups inhibit loop optimization\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_18e7a8d52174a9f3\",\n      \"quote\": \"Extend the count hoisting in #27859 to Top-N, dictionary aggregation and probing, mark and outer joins, PIVOT, UNNEST, streaming sampling, and COPY row-size calculation.\",\n      \"about\": \"Scope of operators affected by the optimization\",\n      \"tags\": [\"tool\", \"storage\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_18e7a8d52174a9f3\",\n      \"quote\": \"Counts that change as chunks are scanned or appended continue to be refreshed at those boundaries.\",\n      \"about\": \"Edge case handling for dynamic counts during scan/append\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

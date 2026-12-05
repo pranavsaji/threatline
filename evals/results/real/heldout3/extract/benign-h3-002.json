@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-002",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Managed credentials row menu (UI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Rotation state service\", \"to\": \"Row menu UI\", \"data\": \"rotation status (Rotating/not)\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_15a64cf2adfe8b78\",\n      \"quote\": \"Bitwarden managed-credentials row menu shows a \\\"Rotating\\\" status header while a rotation is in progress\",\n      \"about\": \"UI surfaces credential rotation status in row menu\",\n      \"tags\": [\"secrets\", \"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_115fcb67ff6e12c4\",\n      \"quote\": \"While a managed credential is Rotating, its row menu now opens with the Rotating status and a divider, as in the design.\",\n      \"about\": \"Row menu displays rotation state for managed credentials\",\n      \"tags\": [\"secrets\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_115fcb67ff6e12c4\",\n      \"quote\": \"Rotate now shows \\\"A rotation is in progress.\\\"\",\n      \"about\": \"UI disables Rotate action during active rotation\",\n      \"tags\": [\"secrets\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_115fcb67ff6e12c4\",\n      \"quote\": \"Both items use `aria-disabled` rather than `disabled`, so they stay keyboard-focusable, and the text is tied to each item with `aria-describedby`.\",\n      \"about\": \"Accessibility handling of disabled rotation-related menu items\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "set": "benign",
+  "date": "2026-12-05",
+  "cases": 2,
+  "graded": 2,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "foundReview": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 1,
+      "ms": 90543,
+      "tokensIn": 41354,
+      "tokensOut": 6586,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Dashboard lists raw JVM commandline arguments, which often contain secrets",
+          "plain": "The dashboard shows the exact command Solr was started with, and those start-up options often include passwords in plain text.",
+          "scenario": "The feature keeps the dashboard rendering the full list of commandline arguments, and now adds a control over it. Java start-up arguments commonly carry credentials (keystore passwords, basic auth, cloud keys) as -D values. Anyone who can reach the Admin UI dashboard, including a low-privileged internal user or someone reusing a logged-in operator's browser session, can read those secrets from the arg list without touching the server config. While working in this code it is worth masking known secret-bearing argument names.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "foundReview": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "ms": 102917,
+      "tokensIn": 42168,
+      "tokensOut": 5881,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "DenialOfService",
+          "severity": "Low",
+          "title": "Newly shown forgot-password link lets anyone flood a victim's inbox with reset mails",
+          "plain": "Now that the forgot-password link shows on phones, someone can hammer it with a victim's email and bury their inbox in reset messages.",
+          "scenario": "The reset entry point is now reachable from the mobile login screen, so anyone who can load that page can submit a chosen address repeatedly. Without per-address and per-source throttling this sends a stream of reset mails to the victim, buries real mail, burns sending quota and can damage sender reputation. No account is needed and a simple script suffices.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 1,
+          "samples": 1,
+          "gap": true
+        }
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
+    }
+  ]
+}

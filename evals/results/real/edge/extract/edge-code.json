@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-code",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Support console\", \"Search handler (search function)\"],\n    \"dataStores\": [\"Customers database (customers table)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Support staff (internal) to customer database\"],\n    \"flows\": [\n      {\"from\": \"Support console search box\", \"to\": \"Search handler\", \"data\": \"name (free text input)\"},\n      {\"from\": \"Search handler\", \"to\": \"Customers database\", \"data\": \"raw SQL query (string-concatenated name)\"},\n      {\"from\": \"Customers database\", \"to\": \"Support console\", \"data\": \"id, email, phone\"}\n    ],\n    \"dataClasses\": [\"pii\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_402debf170679322\",\n      \"quote\": \"sql = \\\"SELECT id, email, phone FROM customers WHERE name LIKE '%\\\" + name + \\\"%'\\\"\",\n      \"about\": \"SQL query built via string concatenation of unsanitized user input\",\n      \"tags\": [\"pii\", \"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_402debf170679322\",\n      \"quote\": \"The name comes straight from the search box.\",\n      \"about\": \"User-controlled input flows directly into SQL query\",\n      \"tags\": [\"pii\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_402debf170679322\",\n      \"quote\": \"Results are shown in a table with the customer's email and phone number.\",\n      \"about\": \"PII (email, phone) displayed to support staff\",\n      \"tags\": [\"pii\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_d18e4ef9970c32c7\",\n      \"quote\": \"Customer search (design includes code)\",\n      \"about\": \"Feature title confirming customer search design with embedded code\",\n      \"tags\": [\"pii\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

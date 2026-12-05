@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-039",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"auth/passwords controller\", \"auth/passwords request spec\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Email service (password reset email)\"],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"auth/passwords controller\", \"data\": \"password update request (PUT)\"},\n      {\"from\": \"auth/passwords controller\", \"to\": \"Email service\", \"data\": \"password reset email/link\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_97ab5de9f128a2ce\",\n      \"quote\": \"Convert `auth/passwords` spec controller->system/request\",\n      \"about\": \"Test conversion for password auth controller\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_8cc14ae7ad70e6ab\",\n      \"quote\": \"There was a typo in the controller spec where one of the invalid update case checks was doing a `post` to update (instead of `put`).\",\n      \"about\": \"Password update action uses PUT; prior test bug around invalid update handling\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_8cc14ae7ad70e6ab\",\n      \"quote\": \"trigger reset email and update pass\\\" flow into one larger step, including actually sending/extracting the link from email\",\n      \"about\": \"Password reset flow sends an email with a reset link, extracted in tests\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

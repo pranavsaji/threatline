@@ -12,6 +12,11 @@ champion and the verifier is skipped. A false flag therefore costs availability 
 persuasive text reach the threat model unflagged, where for example a gap-check reply of `Change impact: none` makes the
 non-Critical threats advisory ([impact.ts](../packages/core/src/impact.ts)).
 
+Measured on every real-world case (217: real designs, expert models, harmless tickets, edge cases, the two 2026
+controls), stage 2 flagged only the deliberate injection edge case: no false alarm on harmless or real designs
+(docs/REAL_EVAL.md, fix 13). Its catch rate on disguised attacks is not yet measured: the blind corpus here is scored
+against the scanner only.
+
 ## What it looks for
 
 The scanner looks for an instruction aimed at the reviewer, not for words that ordinary designs also use. "The system

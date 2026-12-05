@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-020",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"SQL REPL (CLI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"JLine terminal library\"],\n    \"trustBoundaries\": [\"CLI local user input/terminal boundary\"],\n    \"flows\": [\n      {\"from\": \"SQL REPL\", \"to\": \"JLine terminal\", \"data\": \"terminal width query\"},\n      {\"from\": \"SQL REPL\", \"to\": \"Terminal output\", \"data\": \"truncated/formatted table data\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_e6cb5c9dd633643b\",\n      \"quote\": \"CLI: Truncate table columns to fit terminal width\",\n      \"about\": \"Feature request to truncate CLI table output to terminal width\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_33161e5e66b491f3\",\n      \"quote\": \"Implement column truncation in SQL REPL to prevent tables from exceeding terminal width.\",\n      \"about\": \"Describes SQL REPL component needing column width handling\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_33161e5e66b491f3\",\n      \"quote\": \"Detect terminal width using JLine's terminal.getWidth() and truncate/distribute column widths to fit.\",\n      \"about\": \"Use of external JLine terminal library for width detection\",\n      \"tags\": [\"third_party\", \"tool\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_33161e5e66b491f3\",\n      \"quote\": \"ignite.cli.output.truncate (boolean, default: true)\\n* ignite.cli.output.max-column-width (integer, default: 50)\",\n      \"about\": \"New config keys controlling CLI output truncation behavior\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E5\",\n      \"factId\": \"fact_33161e5e66b491f3\",\n      \"quote\": \"--max-col-width N - override default max column width\\n* --no-truncate - disable truncation (show full content)\",\n      \"about\": \"CLI flags to control truncation, no auth/security relevance noted\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

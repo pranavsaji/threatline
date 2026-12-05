@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-017",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"hetero-list UI component (dropdowns/hetero-list.js)\", \"Add button control\", \"MutationObserver-based state toggler (toggleButtonState)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"hetero-list UI\", \"data\": \"add/delete item actions (e.g. post-build actions in Freestyle job)\"},\n      {\"from\": \"hetero-list UI\", \"to\": \"Add button control\", \"data\": \"enable/disable state based on item count and fade-out class\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_d78ce9ce1782826a\",\n      \"quote\": \"Jenkins re-enables the Add button as soon as an item is deleted from a full hetero-list\",\n      \"about\": \"Bug report describing UI state regression in hetero-list component\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_603586b3ac37fb62\",\n      \"quote\": \"`toggleButtonState()` counts `.repeated-chunk` elements to decide whether the list is full.\",\n      \"about\": \"Client-side JS logic controlling Add button state via DOM element counting\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_603586b3ac37fb62\",\n      \"quote\": \"Observe `attributes` (class) changes in addition to `childList`, so the button re-enables immediately when `fade-out` is applied.\",\n      \"about\": \"Fix uses MutationObserver on DOM attributes/childList in frontend component\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_603586b3ac37fb62\",\n      \"quote\": \"The change is limited to `src/main/js/components/dropdowns/hetero-list.js`.\",\n      \"about\": \"Scope of code change confined to a specific frontend component file\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

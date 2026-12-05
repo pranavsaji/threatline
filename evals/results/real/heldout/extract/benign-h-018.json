@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-018",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [\"T1 (table with secondary index)\", \"T2 (table)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_5427fbb7a9550627\",\n      \"quote\": \"SQL. Prefer table scan for unbounded scan with no sort required.\",\n      \"about\": \"Query planner heuristic for choosing table scan vs index scan\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_81e134872e76fc7a\",\n      \"quote\": \"Assume there is a table with secondary index by some column.\",\n      \"about\": \"Describes table/index schema design under discussion\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_81e134872e76fc7a\",\n      \"quote\": \"As for now, we choose index scan if table size is zero.\",\n      \"about\": \"Query planner cost-estimation logic for empty tables\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

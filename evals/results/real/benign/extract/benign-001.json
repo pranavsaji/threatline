@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-001",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Stage-detail page\", \"Aggregated Metrics by Executor table\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_b0baf3905aae1d29\",\n      \"quote\": \"Some columns in table ` Aggregated Metrics by Executor` of stage-detail page shows incorrectly.\",\n      \"about\": \"UI table rendering bug on stage-detail page\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_a20030bf9c670af8\",\n      \"quote\": \"'Shuffle Read Size / Records', 'Output Size/ Records' etc in table ` Aggregated Metrics by Executor` of stage-detail page shouble be sorted as numerical-order instead of lexicographical-order.\",\n      \"about\": \"Column sorting logic defect (string vs numeric sort)\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

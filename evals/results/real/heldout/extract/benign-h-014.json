@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-014",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Camel error handler (RedeliveryPolicy)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_830de3fc64a1e350\",\n      \"quote\": \"delayPattern=5:1000;10:5000:20:20000\",\n      \"about\": \"Malformed delayPattern example in RedeliveryPolicy javadoc\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_830de3fc64a1e350\",\n      \"quote\": \"the fifth redelivery fails with {{NumberFormatException: For input string: \\\"5000:20:20000\\\"}}, which replaces the original exception on the exchange\",\n      \"about\": \"Bug causes original exception to be masked by NumberFormatException\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

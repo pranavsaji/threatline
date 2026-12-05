@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-002",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"WebUITab\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_585919f02788132c\",\n      \"quote\": \"Add a displayOrder variable to WebUITab to specify the order in which tabs appear\",\n      \"about\": \"Feature request to add ordering attribute to a UI tab component\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_aada5da1b801eb62\",\n      \"quote\": \"Currently, the tabs are ordered by when they get attached, which isn't always desired.\",\n      \"about\": \"Current tab ordering logic is based on attachment sequence\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_aada5da1b801eb62\",\n      \"quote\": \"The default is MIN_VALUE, meaning if it's not specified, it will appear in the order added before any tabs with a non-default displayOrder.\",\n      \"about\": \"Default value/fallback behavior for new displayOrder variable\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

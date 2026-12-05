@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-021",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"SnapshotAndRestoreCommand\", \"ZooKeeperServer\"],\n    \"dataStores\": [\"ZooKeeper znode database/snapshot storage\"],\n    \"externalServices\": [\"CI test runner\"],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"ZooKeeperServer\", \"to\": \"ServerMetrics\", \"data\": \"snapshot/restore elapsed time metrics\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_90041da44facad98\",\n      \"quote\": \"Flaky test: SnapshotAndRestoreCommandTest.testSnapshotAndRestoreCommand_streaming\",\n      \"about\": \"Identifies a flaky test in snapshot/restore command functionality\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d8b005093d2044c0\",\n      \"quote\": \"assertTrue((Double) metrics.get(\\\"avg_snapshottime\\\") > 0.0);\",\n      \"about\": \"Test asserts snapshot time metric is positive\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d8b005093d2044c0\",\n      \"quote\": \"long elapsed = Time.currentElapsedTime() - start;\\nServerMetrics.getMetrics().SNAPSHOT_TIME.add(elapsed);\",\n      \"about\": \"ZooKeeperServer records snapshot timing into metrics\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_d8b005093d2044c0\",\n      \"quote\": \"avg_restore_time > 0.0, fed by RESTORE_TIME.add(elapsed) at ZooKeeperServer:644.\",\n      \"about\": \"ZooKeeperServer records restore timing into metrics\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

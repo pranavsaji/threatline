@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-014",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [\"Elasticsearch\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_24d70d1bbf93ec8e\",\n      \"quote\": \"Rename all ElasticSearch to Elasticsearch (without camel case)\",\n      \"about\": \"Reference to Elasticsearch as a data store component\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_08d3681ff25a3a16\",\n      \"quote\": \"I don't believe there are any user-facing APIs with incorrect capitalization\",\n      \"about\": \"Confirms Elasticsearch not exposed via user-facing APIs\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

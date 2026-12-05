@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-011",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Docker container (app image)\", \"TOTP Authentication extension\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Container environment variable configuration boundary\"],\n    \"flows\": [\n      {\"from\": \"Operator\", \"to\": \"Docker container\", \"data\": \"Environment variables (TOTP_ENABLED, TZ)\"},\n      {\"from\": \"TOTP extension\", \"to\": \"Docker container\", \"data\": \"Time-based one-time passcode generation\"}\n    ],\n    \"dataClasses\": [\"secrets\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_424e944ccd7c5b56\",\n      \"quote\": \"TOTP Authentication - Add documentation relating to usage with docker\",\n      \"about\": \"Issue requests docs for TOTP extension usage in Docker\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_78ee8cc828a405e9\",\n      \"quote\": \"enabling the TOTP extension is accomplished by adding the environment variable {{TOTP_ENABLED=\\\"true\\\"}}\",\n      \"about\": \"TOTP enabled via env var config\",\n      \"tags\": [\"auth\", \"secrets\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_78ee8cc828a405e9\",\n      \"quote\": \"the timezone must be set on the containers using the variable TZ as in TZ=\\\"Europe/Bucharest\\\"\",\n      \"about\": \"TZ env var affects TOTP code reliability\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

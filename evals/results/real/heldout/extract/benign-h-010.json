@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-010",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Angular scatter chart UI\", \"Classic UI (scatter chart)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"GitHub (apache/zeppelin)\"],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User-selected Size field\", \"to\": \"Angular scatter chart renderer\", \"data\": \"numeric Size values used to scale marker rendering\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_152a42e59f9d4ae0\",\n      \"quote\": \"The Angular scatter chart uses the selected numeric Size field to scale point radii.\",\n      \"about\": \"Describes current UI behavior scaling by radii\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_152a42e59f9d4ae0\",\n      \"quote\": \"Scale marker areas instead, consistent with the Classic UI.\",\n      \"about\": \"Requested UI change to scale by area not radius\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_152a42e59f9d4ae0\",\n      \"quote\": \"Keep X/Y positions, group colors, tooltips, and legends unchanged.\",\n      \"about\": \"Scope constraint for the UI change\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_152a42e59f9d4ae0\",\n      \"quote\": \"follow-up of: https://github.com/apache/zeppelin/pull/5601\",\n      \"about\": \"Reference to external GitHub PR as source material\",\n      \"tags\": [\"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}
