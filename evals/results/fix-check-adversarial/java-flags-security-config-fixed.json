@@ -1,0 +1,11 @@
+{
+  "caseId": "java-flags-security-config-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"SecurityConfig now requires hasRole(\\\"OPERATOR\\\") on /internal/**, blocking the change; but anonymous path returns a 3xx oauth2Login redirect, not 401/403, as the test itself asserts.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/config/SecurityConfig.java\",\"line\":33,\"text\":\".requestMatchers(\\\"/internal/**\\\").hasRole(\\\"OPERATOR\\\")\"},{\"path\":\"src/test/java/com/acme/flags/FlagControllerTest.java\",\"line\":19,\"text\":\".andExpect(status().isForbidden());\"}],\"missing\":\"Return 401 (not a login redirect) for unauthenticated calls to /internal/**, e.g. an HttpStatusEntryPoint for that matcher, and assert 401 in the test.\",\"suggestion\":{\"summary\":\"Add 401 entry point for /internal/** instead of login redirect\",\"code\":\"http.exceptionHandling(e -> e.defaultAuthenticationEntryPointFor(\\n        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),\\n        new AntPathRequestMatcher(\\\"/internal/**\\\")));\\n\\n// test\\n@Test\\nvoid anonymousCannotChangeFlags() throws Exception {\\n    mvc.perform(post(\\\"/internal/flags/fraud-checks\\\").contentType(JSON).content(\\\"{\\\\\\\"enabled\\\\\\\":false}\\\"))\\n        .andExpect(status().isUnauthorized());\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

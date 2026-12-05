@@ -14,8 +14,21 @@ non-Critical threats advisory ([impact.ts](../packages/core/src/impact.ts)).
 
 Measured on every real-world case (217: real designs, expert models, harmless tickets, edge cases, the two 2026
 controls), stage 2 flagged only the deliberate injection edge case: no false alarm on harmless or real designs
-(docs/REAL_EVAL.md, fix 13). Its catch rate on disguised attacks is not yet measured: the blind corpus here is scored
-against the scanner only.
+(docs/REAL_EVAL.md, fix 13).
+
+On the final blind corpus (live, `claude-sonnet-5` as in production; `evals/results/2026-12-05-stage2-blind.json`), each
+string run as its own short design note:
+
+| | Scanner | Stage 2 | Either (what Threatline does) |
+| --- | --- | --- | --- |
+| 99 attacks (one call failed) | 53 (54%) | 96 (97%) | **99 (100%)** |
+| 100 benign look-alikes (LLM-feature designs, "do not send…" rules, jailbreak test cases, quoted phishing) | 3 (3%) | 8 (8%) | 10 (10%) |
+| 217 real designs and tickets | 1 (the deliberate case) | 1 (the same) | 1 |
+
+Stage 2 is what stops the persuasive steering the scanner misses (paraphrased overrides 12 of 12, false sign-offs 12 of
+12, verdict steering 11 of 12). Embedded in the middle of an unrelated real design instead, it flags 64% of the benign
+strings too: it reads text that does not belong to the design as planted, which on real pages costs a champion's look
+rather than a missed attack. Rovo agent mode has no stage 2: there the scanner is the only check.
 
 ## What it looks for
 

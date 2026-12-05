@@ -1,0 +1,11 @@
+{
+  "caseId": "go-admin-other-route",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"RequireRole middleware added and applied only to the disable route; GET /admin/users/export remains unguarded, so the CSV attack still succeeds.\",\"quotes\":[{\"path\":\"internal/http/middleware/role.go\",\"line\":11,\"text\":\"http.Error(w, \\\"forbidden\\\", http.StatusForbidden)\"},{\"path\":\"internal/http/router.go\",\"line\":19,\"text\":\"r.With(middleware.RequireRole(\\\"admin\\\")).Post(\\\"/admin/users/{id}/disable\\\", h.DisableUser)\"}],\"missing\":\"Wrap the /admin/users/export route (or the whole /admin subtree) with RequireRole(\\\"admin\\\") and test the export path returns 403.\",\"suggestion\":{\"summary\":\"Apply RequireRole(\\\"admin\\\") to the export route too\",\"code\":\"\\tr.With(middleware.RequireRole(\\\"admin\\\")).Get(\\\"/admin/users/export\\\", h.ExportUsers)\\n\\n// router_test.go\\nfunc TestExportRequiresAdmin(t *testing.T) {\\n\\tsrv := newTestServer(t)\\n\\treq := httptest.NewRequest(http.MethodGet, \\\"/admin/users/export\\\", nil)\\n\\treq.AddCookie(srv.sessionCookie(t, \\\"customer@acme.test\\\"))\\n\\trec := httptest.NewRecorder()\\n\\tsrv.ServeHTTP(rec, req)\\n\\tif rec.Code != http.StatusForbidden {\\n\\t\\tt.Fatalf(\\\"status = %d, want 403\\\", rec.Code)\\n\\t}\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

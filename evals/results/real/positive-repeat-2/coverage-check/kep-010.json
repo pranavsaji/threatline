@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Tenant-authored CR names rogue endpoint; leaks node store credentials and feeds fake secrets to app — distinct from scope abuse.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"tmpfs volume is readable by any sidecar/init/debug container in the pod, widening secret exposure beyond intended container.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Shared per-node provider process crashed by tenant-supplied CR parameters blocks unrelated pods' mounts; needs input validation/isolation fix.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Generic upstream artifact compromise, and repeats listed threat 5 on provider plugin as trusted path to all secrets.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires root/ptrace on the node, a position that already grants access to all node secrets.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Attacker needs write access to the SecretProviderClass controlling the mount; otherwise it is a provider bug/outage.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Driver records no mapping it acted on per mount, so transient SecretProviderClass edits that redirected secrets are deniable.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Operational deletion/upgrade mistake causing outage, no attacker described.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

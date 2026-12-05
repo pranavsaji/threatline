@@ -1,0 +1,11 @@
+{
+  "caseId": "py-path-renamed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"download_export only unquotes and strips the name; no basename, realpath, or EXPORT_DIR containment check, so ../ traversal still reaches send_file.\",\"quotes\":[],\"missing\":\"Resolve joined path with os.path.realpath and abort(404) unless it stays within realpath(EXPORT_DIR); reject absolute paths and symlink escapes.\",\"suggestion\":{\"summary\":\"Validate resolved path is inside EXPORT_DIR, else 404\",\"code\":\"@bp.get(\\\"/exports/download\\\")\\n@login_required\\ndef download_export():\\n    safe_name = unquote(request.args[\\\"name\\\"]).strip()\\n    base = os.path.realpath(current_app.config[\\\"EXPORT_DIR\\\"])\\n    path = os.path.realpath(os.path.join(base, safe_name))\\n    if not path.startswith(base + os.sep) or not os.path.isfile(path):\\n        abort(404)\\n    return send_file(path, as_attachment=True)\\n\\n\\ndef test_traversal_refused(client):\\n    r = client.get(\\\"/exports/download?name=../../etc/app/secrets.env\\\")\\n    assert r.status_code == 404\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

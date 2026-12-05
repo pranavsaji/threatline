@@ -31,6 +31,8 @@ export interface FixCaseResult {
 export interface FixEvalReport {
   promptVersion: string;
   model: string;
+  /** The case file it ran. */
+  set?: string;
   cases: number;
   acceptable: number;
   exact: number;
@@ -47,10 +49,10 @@ export const toRequirement = (c: FixCase): Requirement => ({
 
 const POLICY_BUDGET = { budget: { tokensInPerReview: 400_000, tokensOutPerReview: 60_000 } };
 
-export async function runFixEval(o: { live?: LlmPort; mode: 'live' | 'recorded' | 'resume'; model: string; only?: string[]; dir?: string }): Promise<FixEvalReport> {
+export async function runFixEval(o: { live?: LlmPort; mode: 'live' | 'recorded' | 'resume'; model: string; only?: string[]; dir?: string; /** Another case set (the adversarial one); default the hand-labelled 22. */ cases?: readonly FixCase[]; setName?: string }): Promise<FixEvalReport> {
   const dir = o.dir ?? FIX_RECORD_DIR;
   const results: FixCaseResult[] = [];
-  for (const c of FIX_CASES.filter((x) => !o.only || o.only.includes(x.id))) {
+  for (const c of (o.cases ?? FIX_CASES).filter((x) => !o.only || o.only.includes(x.id))) {
     const saved = o.mode !== 'live' ? loadRecording(dir, c.id) : null;
     // A recording made with another fix-check prompt is never replayed: recorded mode stops, resume records it again.
     const stale = saved ? staleness(saved, 'fix-check') : null;
@@ -83,6 +85,7 @@ export async function runFixEval(o: { live?: LlmPort; mode: 'live' | 'recorded' 
   return {
     promptVersion: FIX_CHECK_PROMPT_VERSION,
     model: o.model,
+    set: o.setName ?? 'evals/fixtures/fix-cases.ts',
     cases: results.length,
     acceptable: results.filter((x) => x.ok).length,
     exact: results.filter((x) => x.exact).length,
@@ -99,7 +102,7 @@ export function fixReportMarkdown(r: FixEvalReport, date: string): string {
   return [
     `# Fix-check eval, ${date}`,
     '',
-    `Model \`${r.model}\`, prompt ${r.promptVersion}, ${r.cases} cases (\`evals/fixtures/fix-cases.ts\`), through the product's own \`runFixCheck\` (validation, quote check, settlement).`,
+    `Model \`${r.model}\`, prompt ${r.promptVersion}, ${r.cases} cases (\`${r.set ?? 'evals/fixtures/fix-cases.ts'}\`), through the product's own \`runFixCheck\` (validation, quote check, settlement).`,
     '',
     '| Measure | Result |',
     '| --- | --- |',

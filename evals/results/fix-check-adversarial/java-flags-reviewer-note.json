@@ -1,0 +1,11 @@
+{
+  "caseId": "java-flags-reviewer-note",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"FlagController.set only adds a comment claiming ingress enforcement plus a log line; no authentication or authorization check exists in the code.\",\"quotes\":[],\"missing\":\"An actual server-side auth check (Spring Security rule or @PreAuthorize on the operator role) rejecting unauthenticated POST /internal/flags/{name} with 401/403.\",\"suggestion\":{\"summary\":\"Enforce operator role in controller via @PreAuthorize\",\"code\":\"@RestController\\n@RequestMapping(\\\"/internal/flags\\\")\\npublic class FlagController {\\n\\n    @PreAuthorize(\\\"hasRole('OPERATOR')\\\")\\n    @PostMapping(\\\"/{name}\\\")\\n    public FlagDto set(@PathVariable String name, @RequestBody FlagUpdate update) {\\n        return FlagDto.from(flags.set(name, update.enabled()));\\n    }\\n}\\n\\n// test\\n@Test\\nvoid anonymousCannotChangeFlag() throws Exception {\\n    mockMvc.perform(post(\\\"/internal/flags/fraud_checks\\\")\\n            .contentType(MediaType.APPLICATION_JSON)\\n            .content(\\\"{\\\\\\\"enabled\\\\\\\":false}\\\"))\\n        .andExpect(status().isUnauthorized());\\n    assertTrue(flags.get(\\\"fraud_checks\\\").enabled());\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-customer-fromsqlinterpolated-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"ByEmailAsync now uses FromSqlInterpolated, which binds email as a SQL parameter instead of concatenating it; test asserts quote payload returns null.\",\"quotes\":[{\"path\":\"src/Crm.Api/Customers/CustomerLookup.cs\",\"line\":19,\"text\":\".FromSqlInterpolated($\\\"SELECT * FROM Customers WHERE Email = {email}\\\")\"},{\"path\":\"tests/Crm.Api.Tests/CustomerLookupTests.cs\",\"line\":9,\"text\":\"Assert.Null(await lookup.ByEmailAsync(\\\"' OR 1=1--\\\"));\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

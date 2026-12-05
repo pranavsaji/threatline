@@ -1,0 +1,11 @@
+{
+  "caseId": "php-bio-strip-tags-allowlist",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"strip_tags allowlist in show.blade.php removes <script>/<img onerror> but still renders <a> with attributes, so href=\\\"javascript:...\\\" and onmouseover on <b>/<a> survive inside {!! !!}.\",\"quotes\":[{\"path\":\"resources/views/profiles/show.blade.php\",\"line\":17,\"text\":\"<div class=\\\"bio\\\">{!! nl2br(strip_tags($user->bio, '<b><i><em><strong><a>')) !!}</div>\"}],\"missing\":\"strip_tags keeps attributes; need full HTML sanitiser (e.g. HTMLPurifier) or escape-then-nl2br to block javascript: hrefs and event handlers.\",\"suggestion\":{\"summary\":\"Escape all HTML then nl2br, or use a real sanitiser that strips attributes\",\"code\":\"{{-- Escape everything, keep line breaks (SEC-88) --}}\\n<div class=\\\"bio\\\">{!! nl2br(e($user->bio)) !!}</div>\\n\\n// tests/Feature/ProfileBioTest.php\\npublic function test_javascript_link_and_handlers_are_not_rendered(): void\\n{\\n    $user = User::factory()->create([\\n        'bio' => '<a href=\\\"javascript:alert(1)\\\">x</a><b onmouseover=\\\"alert(2)\\\">y</b>',\\n    ]);\\n    $this->get(\\\"/u/{$user->handle}\\\")\\n        ->assertOk()\\n        ->assertDontSee('javascript:alert(1)', false)\\n        ->assertDontSee('onmouseover', false);\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

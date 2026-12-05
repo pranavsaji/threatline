@@ -1,0 +1,11 @@
+{
+  "caseId": "go-appointments-scoped-query-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"GetAppointment now calls AppointmentForClinic with the caller's ClinicID; the SQL filters on clinic_id and errors map to http.NotFound with no body.\",\"quotes\":[{\"path\":\"internal/api/store.go\",\"line\":54,\"text\":\"\\\"SELECT id, clinic_id, patient_id, starts_at FROM appointments WHERE id = $1 AND clinic_id = $2\\\",\"},{\"path\":\"internal/api/appointments.go\",\"line\":28,\"text\":\"appt, err := h.store.AppointmentForClinic(r.Context(), id, staff.ClinicID)\"},{\"path\":\"internal/api/appointments.go\",\"line\":27,\"text\":\"staff := StaffFrom(r.Context())\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

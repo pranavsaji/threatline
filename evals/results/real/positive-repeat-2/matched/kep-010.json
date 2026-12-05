@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Both describe SecretProviderClass path mapping escaping tmpfs via traversal to write node files.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe lack of binding between pod identity and secret paths, letting pods fetch out-of-scope secrets.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe path traversal in SecretProviderClass mapping allowing writes outside tmpfs mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods/workloads obtaining secrets beyond their scope via broad node/provider identity.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,52 +12,62 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "A namespace user writes a SecretProviderClass that pulls secrets their workload should not have"
+      "title": "A workload can mount any secret the node identity can read by writing its own SecretProviderClass"
     },
     {
       "id": "T2",
-      "stride": "DenialOfService",
-      "title": "Driver or external store failure blocks pod startup on every node"
+      "stride": "Spoofing",
+      "title": "Anything that can reach the Unix socket can impersonate the driver or a provider"
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Optional Kubernetes Secret sync copies external secrets into etcd and widens who can read them"
+      "stride": "Tampering",
+      "title": "Attacker-chosen file paths in the mapping escape the tmpfs mount"
     },
     {
       "id": "T4",
-      "stride": "Tampering",
-      "title": "Secret-to-file path mapping can escape the tmpfs mount onto the node"
+      "stride": "DenialOfService",
+      "title": "Node-wide DaemonSet and rotation polling can block pod startup and exhaust external secret API quota"
     },
     {
       "id": "T5",
-      "stride": "Spoofing",
-      "title": "Unauthenticated Unix socket lets a rogue process impersonate a secret provider"
+      "stride": "ElevationOfPrivilege",
+      "title": "Out-of-tree provider plugin becomes a trusted path into every secret on the node"
     },
     {
       "id": "T6",
-      "stride": "InformationDisclosure",
-      "title": "Mounted secrets are readable by every container and process in the pod"
+      "stride": "ElevationOfPrivilege",
+      "title": "Optional Kubernetes Secret sync lets a tenant overwrite an existing Secret other workloads trust"
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "External store audit trails attribute every secret read to the driver, not the workload"
+      "stride": "InformationDisclosure",
+      "title": "Synced Kubernetes Secret widens who can read external secret material"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Out-of-tree provider plugins are unvetted code running on every node"
+      "stride": "Repudiation",
+      "title": "External store audit logs attribute every secret read to the node driver, not the requesting workload"
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "Secret sync writes driver-fetched content over Kubernetes Secrets other workloads trust"
+      "stride": "Spoofing",
+      "title": "SecretProviderClass can point the provider at an attacker-controlled secret store endpoint"
     },
     {
       "id": "T10",
       "stride": "InformationDisclosure",
-      "title": "Revoked or deleted external secrets remain mounted and usable in running pods"
+      "title": "Every container sharing the pod can read the tmpfs secret files, not just the intended one"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "A malformed SecretProviderClass can crash the shared provider process, breaking mounts for all pods on the node"
+    },
+    {
+      "id": "T12",
+      "stride": "Repudiation",
+      "title": "No durable record of who changed a SecretProviderClass mapping that redirected secrets"
     }
   ]
 }

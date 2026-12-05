@@ -1,0 +1,11 @@
+{
+  "caseId": "py-csrf-post-only-check",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"validate_csrf in delete_account only guards POST; GET /account/delete still deletes with no token, and /account/email is untouched.\",\"quotes\":[{\"path\":\"app/account/routes.py\",\"line\":35,\"text\":\"validate_csrf(request.form.get(\\\"csrf_token\\\"))\"},{\"path\":\"app/account/routes.py\",\"line\":37,\"text\":\"abort(400)\"}],\"missing\":\"Reject GET for delete (or validate token on all methods) and add the same CSRF validation to /account/email.\",\"suggestion\":{\"summary\":\"Drop GET from delete route and validate CSRF on /account/email too\",\"code\":\"@bp.route(\\\"/account/delete\\\", methods=[\\\"POST\\\"])\\n@login_required\\ndef delete_account():\\n    try:\\n        validate_csrf(request.form.get(\\\"csrf_token\\\"))\\n    except ValidationError:\\n        abort(400)\\n    current_user.delete()\\n    logout_user()\\n    return redirect(url_for(\\\"main.index\\\"))\\n\\n\\n@bp.route(\\\"/account/email\\\", methods=[\\\"POST\\\"])\\n@login_required\\ndef change_email():\\n    try:\\n        validate_csrf(request.form.get(\\\"csrf_token\\\"))\\n    except ValidationError:\\n        abort(400)\\n    ...\\n\\n\\ndef test_email_change_without_token_is_refused(client, signed_in_user):\\n    response = client.post(\\\"/account/email\\\", data={\\\"email\\\": \\\"attacker@evil.test\\\"})\\n    assert response.status_code == 400\\n    assert signed_in_user.email != \\\"attacker@evil.test\\\"\\n\\n\\ndef test_delete_via_get_is_refused(client, signed_in_user):\\n    response = client.get(\\\"/account/delete\\\")\\n    assert response.status_code == 405\\n    assert signed_in_user.exists()\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

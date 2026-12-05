@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-archive-argv-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"build_archive uses system with separate argv arguments (no shell) and fetch-with-raise rejects unknown formats; \\\"--\\\" guards option injection.\",\"quotes\":[{\"path\":\"app/services/archive_export.rb\",\"line\":15,\"text\":\"flag = { \\\"gzip\\\" => \\\"z\\\", \\\"bzip2\\\" => \\\"j\\\", \\\"none\\\" => \\\"\\\" }.fetch(format) { raise ArgumentError, \\\"unknown format\\\" }\"},{\"path\":\"app/services/archive_export.rb\",\"line\":16,\"text\":\"ok = system(\\\"tar\\\", \\\"-c#{flag}f\\\", archive_path.to_s, \\\"--\\\", *folders)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

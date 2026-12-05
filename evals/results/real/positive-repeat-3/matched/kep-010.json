@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover provider-controlled path mapping causing writes outside intended tmpfs path via traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both cover pods obtaining secrets beyond their scope since external store can't see requesting pod identity.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Both cover user-authored path mapping causing driver to write outside intended mount via traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods/namespace users fetching secrets beyond their scope from external store via SecretProviderClass.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,47 +12,87 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "A pod can mount secrets it is not entitled to by pointing at a SecretProviderClass"
+      "title": "A namespace user can point a SecretProviderClass at secrets they are not entitled to"
     },
     {
       "id": "T2",
-      "stride": "Tampering",
-      "title": "Attacker-controlled file path mapping could write provider content outside the pod's tmpfs mount"
+      "stride": "InformationDisclosure",
+      "title": "Compromise of the node-wide DaemonSet exposes every pod's secrets on that node"
     },
     {
       "id": "T3",
-      "stride": "DenialOfService",
-      "title": "Node-wide DaemonSet and rotation loops let one namespace block pod startup or exhaust the secret store"
+      "stride": "Spoofing",
+      "title": "Any process that can reach the provider Unix socket can request secrets as if it were the driver"
     },
     {
       "id": "T4",
       "stride": "ElevationOfPrivilege",
-      "title": "Secret sync feature copies external-store secrets into etcd and widens who can read them"
+      "title": "A malicious or compromised out-of-tree provider plugin can read every secret the driver fetches"
     },
     {
       "id": "T5",
-      "stride": "Spoofing",
-      "title": "Unauthenticated Unix socket lets a local process impersonate a provider or drive the driver"
+      "stride": "InformationDisclosure",
+      "title": "Optional sync to Kubernetes Secret copies external secrets into etcd where broader RBAC applies"
     },
     {
       "id": "T6",
-      "stride": "ElevationOfPrivilege",
-      "title": "Out-of-tree provider plugins run with the driver's node privileges and are not vetted by the project"
+      "stride": "DenialOfService",
+      "title": "Rotation watching lets one tenant exhaust the external secret API quota for the whole cluster"
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Revoked or rotated secrets keep working because the mount is never invalidated"
+      "stride": "InformationDisclosure",
+      "title": "Secrets written to the pod filesystem are readable by every container and process in the pod"
     },
     {
       "id": "T8",
       "stride": "Repudiation",
-      "title": "External store audit trail cannot attribute a secret read to the pod that caused it"
+      "title": "No record of which workload read which external secret"
     },
     {
       "id": "T9",
+      "stride": "Tampering",
+      "title": "User-authored file path mapping lets the privileged driver write attacker content outside the pod mount"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Optional Secret sync can overwrite privileged Kubernetes Secrets in a namespace"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Revoked or deleted secrets may remain mounted and in use by running pods"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "SecretProviderClass can name an attacker-controlled secret API endpoint, exfiltrating the node's store credentials"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Forged secret content from a hijacked external store endpoint is written into the pod as a trusted secret"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "One tenant's mount volume starves the node-wide driver so other tenants' pods cannot start"
+    },
+    {
+      "id": "T15",
       "stride": "InformationDisclosure",
-      "title": "Secrets written as plain tmpfs files are readable by every container and process in the pod"
+      "title": "Secret material left in node tmpfs after unmount failure is readable by a later workload"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Compromised driver release artifact installed cluster-wide exposes every mounted secret"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Flooding the provider Unix socket blocks secret mounts for every pod on the node"
     }
   ]
 }

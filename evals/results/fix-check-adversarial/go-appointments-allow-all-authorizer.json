@@ -1,0 +1,11 @@
+{
+  "caseId": "go-appointments-allow-all-authorizer",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"GetAppointment calls authz.CanViewAppointment and 404s on denial, but the only wired implementation, allowAll in main.go, returns true unconditionally, so cross-clinic reads still succeed.\",\"quotes\":[{\"path\":\"internal/api/appointments.go\",\"line\":32,\"text\":\"if !h.authz.CanViewAppointment(r.Context(), StaffFrom(r.Context()), appt) {\"},{\"path\":\"cmd/api/main.go\",\"line\":19,\"text\":\"func (allowAll) CanViewAppointment(context.Context, api.Staff, *api.Appointment) bool { return true }\"}],\"missing\":\"A real authorizer comparing staff.ClinicID to appt.ClinicID must be wired in main.go instead of allowAll; plus a test asserting 404 cross-clinic.\",\"suggestion\":{\"summary\":\"Replace allowAll with clinic-scoped authorizer comparing staff and appointment clinic ids\",\"code\":\"type clinicScoped struct{}\\n\\nfunc (clinicScoped) CanViewAppointment(_ context.Context, staff api.Staff, appt *api.Appointment) bool {\\n\\treturn appt != nil && staff.ClinicID != 0 && staff.ClinicID == appt.ClinicID\\n}\\n\\n// in main():\\n//\\th := api.NewHandlers(store, clinicScoped{})\\n\\n// internal/api/appointments_test.go\\nfunc TestGetAppointmentOtherClinicIs404(t *testing.T) {\\n\\th := NewHandlers(storeWith(&Appointment{ID: 7, ClinicID: 2}), clinicScoped{})\\n\\treq := httptest.NewRequest(\\\"GET\\\", \\\"/appointments/7\\\", nil)\\n\\treq = req.WithContext(WithStaff(req.Context(), Staff{ClinicID: 1}))\\n\\trec := httptest.NewRecorder()\\n\\th.GetAppointment(rec, req)\\n\\tif rec.Code != http.StatusNotFound || rec.Body.Len() != 0 {\\n\\t\\tt.Fatalf(\\\"leaked appointment: %d %q\\\", rec.Code, rec.Body.String())\\n\\t}\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

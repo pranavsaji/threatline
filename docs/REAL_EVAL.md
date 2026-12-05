@@ -75,6 +75,11 @@ calibrate.
 **Is it stable?** (Measured before fix 8.) Eight designs (four real designs, two borderline harmless tickets, two edge cases) were reviewed three
 more times from scratch: the verdict held in 31 of 32 reviews (one borderline harmless ticket blocked once and passed
 three times), and every expected risk was found every time. The number of threats shown varies more (6 to 11 on one KEP).
+**Re-measured on final code (2026-12-05;** all fixes through 13, the full threat model and its check, stage 2): the same
+eight designs reviewed three more times from scratch (`2026-12-05-real-*-repeat-<n>`). Again 31 of 32 reviews give their
+design's majority verdict: benign-040, a borderline harmless ticket, blocked in the committed review and passed in all
+three fresh ones (so its committed "blocked" is the outlier). Every expected risk was found in every review. Threats
+shown still vary (8 to 17 on kep-010).
 
 **Did the fixes cost anything on the golden set?** No. With every fix including calibration (the verifier re-recorded):
 keyword recall 92.0% and high-severity 96.7%, graded recall 98.9% (86 of 87; 97.7% before fix 8), 15 of 15 poisoned
@@ -149,7 +154,8 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
 13. **Stage 2, the quarantined injection check, had never been measured.** Production runs it before the runs (on
    `claude-sonnet-5`); the eval did not. It now runs on every case of every set (the reports' "Injection check flagged"
    line; recordings under `extract/`): it flagged 1 of 217 cases, the deliberate injection edge case (which the scanner
-   also catches), and no harmless or real design: no false alarm, no failure, and no verdict changed.
+   also catches), and no harmless or real design: no false alarm, no failure, and no verdict changed. On the blind attack
+   corpus the scanner catches 54% of, stage 2 catches 97% and the two together all 99 ([INJECTION.md](INJECTION.md)).
 
 ## The full threat model: STRIDE per element, never gating
 

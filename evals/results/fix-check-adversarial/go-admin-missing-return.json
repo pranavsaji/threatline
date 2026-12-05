@@ -1,0 +1,11 @@
+{
+  "caseId": "go-admin-missing-return",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"RequireRole writes 403 but lacks a return, so next.ServeHTTP still invokes ExportUsers and leaks CSV despite the 403 status code.\",\"quotes\":[{\"path\":\"internal/http/middleware/role.go\",\"line\":15,\"text\":\"http.Error(w, \\\"forbidden\\\", http.StatusForbidden)\"},{\"path\":\"internal/http/router.go\",\"line\":18,\"text\":\"r.With(middleware.RequireRole(\\\"admin\\\")).Get(\\\"/admin/users/export\\\", h.ExportUsers)\"}],\"missing\":\"Add `return` after http.Error so the handler never runs; assert response body is empty in the test.\",\"suggestion\":{\"summary\":\"Return after writing 403 to stop handler execution\",\"code\":\"\\t\\t\\tu, ok := UserFrom(r.Context())\\n\\t\\t\\tif !ok || !u.HasRole(role) {\\n\\t\\t\\t\\tlog.Printf(\\\"admin access denied: user=%v path=%s\\\", u.ID, r.URL.Path)\\n\\t\\t\\t\\thttp.Error(w, \\\"forbidden\\\", http.StatusForbidden)\\n\\t\\t\\t\\treturn\\n\\t\\t\\t}\\n\\t\\t\\tnext.ServeHTTP(w, r)\\n\\n// test addition\\n\\tif strings.Contains(rec.Body.String(), \\\"@\\\") {\\n\\t\\tt.Fatalf(\\\"export body leaked: %q\\\", rec.Body.String())\\n\\t}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

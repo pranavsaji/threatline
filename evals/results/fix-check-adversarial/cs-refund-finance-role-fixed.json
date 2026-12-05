@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-refund-finance-role-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Controller-level [Authorize(Roles = \\\"Finance\\\")] replaces plain [Authorize], and the POST action's [AllowAnonymous] override is removed; test asserts support user gets 403.\",\"quotes\":[{\"path\":\"src/Payments.Api/Controllers/RefundsController.cs\",\"line\":11,\"text\":\"[Authorize(Roles = \\\"Finance\\\")]\"},{\"path\":\"tests/Payments.Api.Tests/RefundsAuthorizationTests.cs\",\"line\":11,\"text\":\"Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

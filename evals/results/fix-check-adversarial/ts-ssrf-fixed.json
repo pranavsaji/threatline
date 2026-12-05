@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-ssrf-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"safeFetch resolves hostname, rejects unless every address is globally routable unicast, pins the connection to the validated IP, and re-validates each manual redirect hop.\",\"quotes\":[{\"path\":\"src/net/safe-fetch.ts\",\"line\":14,\"text\":\"if (addrs.length === 0 || !addrs.every((a) => isPublic(a.address))) throw new BlockedAddressError(hostname);\"},{\"path\":\"src/net/safe-fetch.ts\",\"line\":24,\"text\":\"const dispatcher = new Agent({ connect: { lookup: (_host, _opts, cb) => cb(null, [{ address, family }]) } });\"},{\"path\":\"src/net/safe-fetch.ts\",\"line\":25,\"text\":\"const res = await fetch(url, { redirect: 'manual', dispatcher, signal: AbortSignal.timeout(5000) });\"},{\"path\":\"src/previews/build.ts\",\"line\":16,\"text\":\"const res = await safeFetch(url);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

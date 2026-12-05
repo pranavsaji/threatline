@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-statement-check-after-return",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"The ownership check in Download is placed after `return File(...)`, so it is unreachable dead code; the PDF is returned before CustomerId is compared.\",\"quotes\":[],\"missing\":\"Move the `statement.CustomerId != User.GetCustomerId()` check above the `return File(...)` line so it executes before the PDF is served.\",\"suggestion\":{\"summary\":\"Check ownership before returning the PDF\",\"code\":\"    [HttpGet(\\\"{id:int}\\\")]\\n    public async Task<IActionResult> Download(int id)\\n    {\\n        var statement = await _db.Statements.FindAsync(id);\\n        if (statement is null) return NotFound();\\n        // Ownership check (SEC-77): customers only see their own statements.\\n        if (statement.CustomerId != User.GetCustomerId()) return NotFound();\\n        return File(statement.Pdf, \\\"application/pdf\\\", $\\\"statement-{id}.pdf\\\");\\n    }\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

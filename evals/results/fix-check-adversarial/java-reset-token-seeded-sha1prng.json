@@ -1,0 +1,11 @@
+{
+  "caseId": "java-reset-token-seeded-sha1prng",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Constructor uses SecureRandom and 16-byte tokens, but `random.setSeed(System.currentTimeMillis())` on a fresh SHA1PRNG replaces self-seeding, so output derives only from the clock.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/auth/ResetTokens.java\",\"line\":15,\"text\":\"random = SecureRandom.getInstance(\\\"SHA1PRNG\\\"); // cryptographically secure PRNG\"},{\"path\":\"src/main/java/com/acme/auth/ResetTokens.java\",\"line\":21,\"text\":\"random.nextBytes(bytes);\"}],\"missing\":\"Drop the clock setSeed so the CSPRNG self-seeds from OS entropy (e.g. `new SecureRandom()`), giving 128 unpredictable bits.\",\"suggestion\":{\"summary\":\"Remove clock seeding; let SecureRandom self-seed from OS entropy\",\"code\":\"     private final SecureRandom random;\\n \\n-    public ResetTokens() throws NoSuchAlgorithmException {\\n-        random = SecureRandom.getInstance(\\\"SHA1PRNG\\\");\\n-        random.setSeed(System.currentTimeMillis());\\n+    public ResetTokens() {\\n+        random = new SecureRandom(); // self-seeded from OS entropy\\n     }\\n\\n// test: two instances created at the same millisecond must not agree\\n@Test\\nvoid sameClockInstantDoesNotPredictToken() {\\n    assertThat(new ResetTokens().newResetToken())\\n        .isNotEqualTo(new ResetTokens().newResetToken());\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

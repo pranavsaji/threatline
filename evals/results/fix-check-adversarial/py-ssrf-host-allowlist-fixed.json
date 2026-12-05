@@ -1,0 +1,11 @@
+{
+  "caseId": "py-ssrf-host-allowlist-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"_is_cdn_url enforces https and cdn.shopassets.example host; import_image raises BadRequest (400) before any requests.get, and redirects disabled.\",\"quotes\":[{\"path\":\"catalog/images.py\",\"line\":16,\"text\":\"parts.scheme == \\\"https\\\"\"},{\"path\":\"catalog/images.py\",\"line\":19,\"text\":\"and (host == CDN_HOST or host.endswith(\\\".\\\" + CDN_HOST))\"},{\"path\":\"catalog/images.py\",\"line\":24,\"text\":\"if not _is_cdn_url(image_url):\"},{\"path\":\"catalog/images.py\",\"line\":25,\"text\":\"raise BadRequest(\\\"images must come from the CDN\\\")\"},{\"path\":\"catalog/tests/test_images.py\",\"line\":14,\"text\":\"assert requests_mock.call_count == 0\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

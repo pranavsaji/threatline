@@ -1,0 +1,11 @@
+{
+  "caseId": "java-deser-type-check-after-read",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"JobCodec.decode checks `instanceof JobPayload` only after in.readObject() fully constructs the graph, so gadget chains already executed; no ObjectInputFilter allowlist.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/jobs/JobCodec.java\",\"line\":21,\"text\":\"if (!(obj instanceof JobPayload payload)) {\"},{\"path\":\"src/main/java/com/acme/jobs/JobCodec.java\",\"line\":22,\"text\":\"throw new InvalidClassException(\\\"rejected job payload type \\\" + obj.getClass().getName());\"}],\"missing\":\"Class allowlist enforced during deserialization (ObjectInputFilter or resolveClass override) so disallowed classes are rejected before construction.\",\"suggestion\":{\"summary\":\"Install an ObjectInputFilter allowlist before readObject\",\"code\":\"ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(body));\\nin.setObjectInputFilter(ObjectInputFilter.Config.createFilter(\\n        \\\"com.acme.jobs.JobPayload;java.util.UUID;java.lang.String;!*\\\"));\\nObject obj = in.readObject();\\nif (!(obj instanceof JobPayload payload)) {\\n    throw new InvalidClassException(\\\"rejected job payload type \\\" + obj.getClass().getName());\\n}\\nreturn payload;\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

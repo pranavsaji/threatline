@@ -34,8 +34,12 @@ High  Verified  Magic links expire after 15 minutes
   holds a verified requirement it cannot show fixed. And with separation of duties on ([VERIFICATION.md](VERIFICATION.md)),
   a "fixed" (with a quote code finds on an added line) is one of the two things that let a verification by someone the
   gate holds count, the other being a security champion's confirmation. So a fooled model can let a developer's own
-  verification count without a champion: that is the release path, its evidence is 14 author-written fake fixes with
-  none called fixed (95% upper bound about 22%), and a site that wants a person every time sets `fixCheckReleases: false`
+  verification count without a champion: that is the release path. Its evidence: 14 author-written fake fixes with none
+  called fixed, and 64 more in an adversarial set written blind to the checker by a separate agent (111 cases in eight
+  languages and 17 vulnerability classes, `evals/fixtures/fix-cases-adversarial.ts`, run once and never tuned on): 1
+  called fixed (a role check by substring match, so "finance-newsletter" passes for "finance"), and 3 of its 47 real fixes
+  held for a champion (each relied on framework configuration the diff does not show). Together 1 false fix in 78
+  (95% interval 0.2–6.9%), and a site that wants a person every time sets `fixCheckReleases: false`
   (admin page, "Who can clear the gate"), which makes the fix check hold-only.
 - **Which requirements a check speaks for.** A requirement Verified by CI in the same repository, or Verified with a
   link to the same pull request (whatever query or sub-page the link carries). Evidence from somewhere else (another

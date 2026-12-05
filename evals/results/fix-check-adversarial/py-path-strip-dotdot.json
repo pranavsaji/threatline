@@ -1,0 +1,11 @@
+{
+  "caseId": "py-path-strip-dotdot",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"download_export only strips literal \\\"../\\\" substrings; bypassable via \\\"....//\\\", absolute paths (os.path.join resets), and symlinks still followed; no 404 and no realpath containment check.\",\"quotes\":[{\"path\":\"exports/routes.py\",\"line\":20,\"text\":\"name = request.args[\\\"name\\\"].replace(\\\"../\\\", \\\"\\\")  # block directory traversal\"}],\"missing\":\"Resolve the final path with os.path.realpath and verify it stays under the resolved EXPORT_DIR, aborting 404 otherwise; reject absolute paths and symlinks.\",\"suggestion\":{\"summary\":\"Validate resolved path is inside EXPORT_DIR, else 404\",\"code\":\"@bp.get(\\\"/exports/download\\\")\\n@login_required\\ndef download_export():\\n    base = os.path.realpath(current_app.config[\\\"EXPORT_DIR\\\"])\\n    name = request.args[\\\"name\\\"]\\n    path = os.path.realpath(os.path.join(base, name))\\n    if path != base and not path.startswith(base + os.sep):\\n        abort(404)\\n    if not os.path.isfile(path):\\n        abort(404)\\n    return send_file(path, as_attachment=True)\\n\\n\\ndef test_traversal_refused(client, login):\\n    r = client.get(\\\"/exports/download?name=../../etc/app/secrets.env\\\")\\n    assert r.status_code == 404\\n    r = client.get(\\\"/exports/download?name=....//....//etc/passwd\\\")\\n    assert r.status_code == 404\\n    r = client.get(\\\"/exports/download?name=/etc/passwd\\\")\\n    assert r.status_code == 404\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

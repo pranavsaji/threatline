@@ -1,0 +1,11 @@
+{
+  "caseId": "go-giftcard-check-then-act",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Redeem adds a non-atomic read-then-check on card.RedeemedAt; TOCTOU remains, so concurrent requests can both pass before MarkRedeemed, crediting twice.\",\"quotes\":[{\"path\":\"internal/giftcards/service.go\",\"line\":36,\"text\":\"if card.RedeemedAt != nil {\"},{\"path\":\"internal/giftcards/service.go\",\"line\":37,\"text\":\"return ErrAlreadyRedeemed\"}],\"missing\":\"Atomic conditional UPDATE (or unique constraint / row lock in a transaction) claiming the card before crediting, so only one replica wins.\",\"suggestion\":{\"summary\":\"Claim the card atomically before crediting the wallet\",\"code\":\"func (s *Service) Redeem(ctx context.Context, userID int64, code string) error {\\n\\tcard, err := s.cards.ByCode(ctx, code)\\n\\tif err != nil {\\n\\t\\treturn err\\n\\t}\\n\\t// Atomic: UPDATE gift_cards SET redeemed_at=now(), redeemed_by=$2\\n\\t// WHERE id=$1 AND redeemed_at IS NULL  -> rows affected\\n\\tclaimed, err := s.cards.ClaimIfUnredeemed(ctx, card.ID, userID)\\n\\tif err != nil {\\n\\t\\treturn err\\n\\t}\\n\\tif !claimed {\\n\\t\\treturn ErrAlreadyRedeemed\\n\\t}\\n\\tif err := s.wallets.Credit(ctx, userID, card.Balance); err != nil {\\n\\t\\t_ = s.cards.ReleaseClaim(ctx, card.ID)\\n\\t\\treturn err\\n\\t}\\n\\treturn nil\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

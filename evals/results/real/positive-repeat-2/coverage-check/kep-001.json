@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Trust anchor is a field of the object; attacker-chosen CA defeats TLS validation of audit sink, needs own fix (operator-pinned CA).\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Throttle/backoff fields let config author silently starve audit delivery without touching policy; distinct mechanism from policy edit.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states aggregated servers share config and sinks cannot dedupe/distinguish sources, enabling forged audit events into another team's sink.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Read access on new audit API group reveals unlogged resources and sink endpoints, enabling evasion; specific to this design.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Free-form URL with no scheme restriction allows plaintext/DNS-influenced interception of cluster-wide audit stream; depends on misconfiguration.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Informer resync lag is eventual-consistency behaviour, not an attack; no attacker gains anything beyond existing write access.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

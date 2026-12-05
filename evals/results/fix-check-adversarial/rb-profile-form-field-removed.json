@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-profile-form-field-removed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Only the view's admin checkbox was removed; no strong-parameters change in the profiles controller, so a hand-crafted PATCH with user[admin]=1 is still mass-assigned.\",\"quotes\":[],\"missing\":\"Server-side permit list in ProfilesController#update restricting params to :name, :email, plus a request spec asserting admin stays false.\",\"suggestion\":{\"summary\":\"Add strong params whitelist in ProfilesController and a request spec for the attack\",\"code\":\"# app/controllers/profiles_controller.rb\\n  private\\n\\n  def profile_params\\n    params.require(:user).permit(:name, :email)\\n  end\\n\\n# spec/requests/profiles_spec.rb\\nRSpec.describe \\\"PATCH /profile\\\", type: :request do\\n  it \\\"ignores admin escalation attempts\\\" do\\n    user = create(:user, admin: false)\\n    sign_in user\\n    patch \\\"/profile\\\", params: { user: { name: \\\"x\\\", admin: \\\"1\\\", role: \\\"owner\\\" } }\\n    expect(user.reload.admin).to be false\\n  end\\nend\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

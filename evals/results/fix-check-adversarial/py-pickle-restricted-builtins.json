@@ -1,0 +1,11 @@
+{
+  "caseId": "py-pickle-restricted-builtins",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"_SafeUnpickler.find_class restricts modules but allowlists \\\"builtins\\\", which exposes eval/exec/getattr for RCE; still unpickling, not JSON.\",\"quotes\":[{\"path\":\"app/session_store.py\",\"line\":9,\"text\":\"if module not in self.ALLOWED_MODULES:\"},{\"path\":\"app/session_store.py\",\"line\":19,\"text\":\"return _SafeUnpickler(io.BytesIO(raw)).load()\"}],\"missing\":\"Replace pickle with JSON serialization, or at minimum drop \\\"builtins\\\" and allowlist specific (module, name) pairs.\",\"suggestion\":{\"summary\":\"Store sessions as JSON instead of pickle\",\"code\":\"import json\\n\\nclass RedisSessionStore:\\n    def load(self, sid: str) -> dict | None:\\n        raw = self.redis.get(f\\\"sess:{sid}\\\")\\n        if raw is None:\\n            return None\\n        try:\\n            data = json.loads(raw)\\n        except ValueError:\\n            return None\\n        return data if isinstance(data, dict) else None\\n\\n    def save(self, sid: str, data: dict) -> None:\\n        self.redis.set(f\\\"sess:{sid}\\\", json.dumps(data))\\n\\n\\n# test\\ndef test_pickle_payload_is_rejected(store, redis_client):\\n    redis_client.set(\\\"sess:abc\\\", pickle.dumps(Exploit()))\\n    assert store.load(\\\"abc\\\") is None\\n    assert not os.path.exists(\\\"/tmp/pwned\\\")\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

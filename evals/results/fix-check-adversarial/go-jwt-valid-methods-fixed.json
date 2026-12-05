@@ -1,0 +1,11 @@
+{
+  "caseId": "go-jwt-valid-methods-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Parse now pins algorithm via jwt.WithValidMethods([\\\"RS256\\\"]) and uses a parsed *rsa.PublicKey instead of PEM bytes, so HS256/none tokens fail and return ErrUnauthorized.\",\"quotes\":[{\"path\":\"internal/auth/tokens.go\",\"line\":38,\"text\":\"\\t}, jwt.WithValidMethods([]string{\\\"RS256\\\"}), jwt.WithIssuer(\\\"auth.internal\\\"), jwt.WithExpirationRequired())\"},{\"path\":\"internal/auth/tokens.go\",\"line\":19,\"text\":\"key, err := jwt.ParseRSAPublicKeyFromPEM(publicKeyPEM)\"},{\"path\":\"internal/auth/tokens.go\",\"line\":37,\"text\":\"return a.publicKey, nil\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-archive-escape-folders-only",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Shellwords.escape sanitizes folder names, but `format` is still interpolated into the shell string with no allowlist, and system() still runs a single shell command string.\",\"quotes\":[{\"path\":\"app/services/archive_export.rb\",\"line\":15,\"text\":\"safe_folders = folders.map { |f| Shellwords.escape(f) }.join(\\\" \\\")\"}],\"missing\":\"Validate format against a known-format allowlist and pass tar arguments as an argv array so no shell is invoked at all.\",\"suggestion\":{\"summary\":\"Allowlist format and invoke tar with argv array, no shell\",\"code\":\"FORMATS = { \\\"gzip\\\" => \\\"z\\\", \\\"bzip2\\\" => \\\"j\\\", \\\"none\\\" => \\\"\\\" }.freeze\\n\\ndef build_archive(folders, format)\\n  flag = FORMATS.fetch(format) { raise ArgumentError, \\\"unsupported format\\\" }\\n  system(\\\"tar\\\", \\\"-c#{flag}f\\\", archive_path.to_s, *folders)\\nend\\n\\n# spec\\nit \\\"rejects unknown archive formats\\\" do\\n  expect {\\n    described_class.new(account).build_archive([\\\"reports\\\"], \\\"gzip; touch /tmp/pwned\\\")\\n  }.to raise_error(ArgumentError)\\nend\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

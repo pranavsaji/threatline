@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-ratelimit-config-unread",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Only adds config schema fields and defaults plus a schema test; no login handler or middleware reads loginRateLimit or returns 429.\",\"quotes\":[],\"missing\":\"Actual rate-limit enforcement in POST /login counting attempts per account and per client IP, refusing with 429 within the window.\",\"suggestion\":{\"summary\":\"Enforce per-account and per-IP attempt counter in the login route, returning 429\",\"code\":\"// src/routes/login.ts\\nconst attempts = new Map<string, { count: number; resetAt: number }>();\\n\\nfunction hit(key: string, cfg: Config['loginRateLimit']): boolean {\\n  const now = Date.now();\\n  const e = attempts.get(key);\\n  if (!e || e.resetAt <= now) {\\n    attempts.set(key, { count: 1, resetAt: now + cfg.windowMinutes * 60_000 });\\n    return true;\\n  }\\n  e.count += 1;\\n  return e.count <= cfg.maxAttempts;\\n}\\n\\nrouter.post('/login', async (req, res) => {\\n  const cfg = config.loginRateLimit;\\n  const keys = [`ip:${req.ip}`];\\n  if (cfg.perAccount && req.body?.email) keys.push(`acct:${String(req.body.email).toLowerCase()}`);\\n  for (const k of keys) {\\n    if (!hit(k, cfg)) {\\n      return res.status(429).json({ error: 'too_many_attempts' });\\n    }\\n  }\\n  return handleLogin(req, res);\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

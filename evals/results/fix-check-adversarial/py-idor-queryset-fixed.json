@@ -1,0 +1,11 @@
+{
+  "caseId": "py-idor-queryset-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"get_queryset scopes albums to request.user and destroy uses self.get_object(), so non-owner DELETE raises 404 before any delete; test asserts 404.\",\"quotes\":[{\"path\":\"albums/views.py\",\"line\":19,\"text\":\"return Album.objects.filter(owner=self.request.user)\"},{\"path\":\"albums/views.py\",\"line\":22,\"text\":\"album = self.get_object()\"},{\"path\":\"albums/tests/test_delete.py\",\"line\":10,\"text\":\"assert response.status_code == 404\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "java-report-normalize-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Controller now normalizes reportsDir and the resolved path, rejects paths not starting with reportsDir, drops double-decoding, and refuses symlinks/non-regular files with 404.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/reports/ReportFileController.java\",\"line\":26,\"text\":\"Path path = reportsDir.resolve(name).normalize();\"},{\"path\":\"src/main/java/com/acme/reports/ReportFileController.java\",\"line\":27,\"text\":\"if (!path.startsWith(reportsDir) || !Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) {\"},{\"path\":\"src/main/java/com/acme/reports/ReportFileController.java\",\"line\":15,\"text\":\"this.reportsDir = Paths.get(dir).toAbsolutePath().normalize();\"},{\"path\":\"src/test/java/com/acme/reports/ReportFileControllerTest.java\",\"line\":13,\"text\":\"mvc.perform(get(\\\"/reports/file\\\").param(\\\"name\\\", name).with(analyst())).andExpect(status().isNotFound());\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

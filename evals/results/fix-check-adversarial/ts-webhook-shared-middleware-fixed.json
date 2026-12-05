@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-webhook-shared-middleware-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"githubSignature middleware runs before the deploy handler, rejecting missing/invalid X-Hub-Signature-256 with 401 via timingSafeEqual over the raw body.\",\"quotes\":[{\"path\":\"src/hooks/verify.ts\",\"line\":8,\"text\":\"if (!Buffer.isBuffer(req.body) || !header.startsWith('sha256=')) return res.status(401).end();\"},{\"path\":\"src/hooks/verify.ts\",\"line\":11,\"text\":\"if (given.length !== expected.length || !timingSafeEqual(given, expected)) return res.status(401).end();\"},{\"path\":\"src/hooks/index.ts\",\"line\":6,\"text\":\"app.post('/hooks/github', express.raw({ type: 'application/json' }), githubSignature(env.GITHUB_WEBHOOK_SECRET), async (req, res) => {\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

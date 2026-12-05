@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Privileged user disables/alters audit policy to hide malicious actions, erasing trail.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Policy/config changes with throttling disabled flood audit endpoint causing DoS.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Webhook config redirected to attacker-controlled endpoint; though framed as SSRF, same tampering of destination.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Creating AuditConfiguration grants read access to full cluster data including secrets.\"},{\"expected\":\"E5\",\"reported\":\"T5\",\"reason\":\"Unauthenticated webhook endpoint allows forged/spoofed audit events.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Privileged user edits/deletes config to silence audit of malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Policy/config changes causing audit endpoint flooding/DoS via throttling and multiple configs.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Webhook/service redirection by privileged user to capture/hide audit stream.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Creator of AuditConfiguration gains read access to all cluster data including secrets.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Lack of mandatory webhook authentication allows forged/injected audit events.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,37 +12,67 @@
     {
       "id": "T1",
       "stride": "InformationDisclosure",
-      "title": "Anyone who can create an AuditConfiguration can stream full audit events, including secret payloads, to their own endpo…"
+      "title": "Anyone able to create an AuditConfiguration can redirect the whole cluster audit stream to their own server"
     },
     {
       "id": "T2",
       "stride": "Repudiation",
-      "title": "Attacker turns off auditing cluster-wide to erase their own trail"
+      "title": "Audit trail can be silenced at runtime by editing or deleting the dynamic configuration"
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Full events handed to every backend, so one backend leaks data beyond its own policy"
+      "stride": "DenialOfService",
+      "title": "Unlimited audit configurations with throttling optional can exhaust the apiserver on every request"
     },
     {
       "id": "T4",
-      "stride": "DenialOfService",
-      "title": "Unthrottled or slow dynamic audit sinks stall the whole API server"
+      "stride": "InformationDisclosure",
+      "title": "Service and URL fields let the apiserver be used to probe or reach internal endpoints (SSRF)"
     },
     {
       "id": "T5",
-      "stride": "Spoofing",
-      "title": "Audit receiver cannot tell real apiserver events from forged ones"
+      "stride": "Repudiation",
+      "title": "Duplicate events from aggregated servers break audit deduplication and let attacker actions be lost or double-counted"
     },
     {
       "id": "T6",
-      "stride": "Repudiation",
-      "title": "Duplicate events from aggregated servers break audit correlation"
+      "stride": "InformationDisclosure",
+      "title": "Every audit backend receives the complete event, including bodies its own policy excludes"
     },
     {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "Attacker-chosen webhook URL or Service turns the apiserver into an SSRF probe of the control-plane network"
+      "stride": "Spoofing",
+      "title": "Audit webhook server identity is optional, so the audit stream can be captured by a rogue endpoint"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "In-cluster Service name reference lets a tenant capture the audit stream by owning the target Service"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "An AuditConfiguration with no policy makes the backend fail, taking down the audit pipeline"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Apiserver used as an amplifier to flood any URL with the full cluster audit stream"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Aggregated API traffic is only audited at metadata level, creating a logging blind spot"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Churning AuditConfiguration objects makes the informer-driven backend map rebuild and drop events"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "AuditConfiguration objects expose audit endpoints and tuning to any reader, enabling targeted blinding"
     }
   ]
 }

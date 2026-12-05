@@ -1,0 +1,11 @@
+{
+  "caseId": "go-jwt-blocks-none-only",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Keyfunc only rejects SigningMethodNone; no jwt.WithValidMethods(\\\"RS256\\\") check, so an HS256 token HMAC-signed with the public key PEM still validates.\",\"quotes\":[{\"path\":\"internal/auth/tokens.go\",\"line\":33,\"text\":\"if t.Method == jwt.SigningMethodNone {\"},{\"path\":\"internal/auth/tokens.go\",\"line\":34,\"text\":\"return nil, errors.New(\\\"unsigned tokens are not accepted\\\")\"}],\"missing\":\"Restrict accepted algorithms to RS256 (jwt.WithValidMethods or keyfunc type assertion to *jwt.SigningMethodRSA) and a test sending an HS256 token signed with the public key.\",\"suggestion\":{\"summary\":\"Pin verification to RS256 in Parse and test HS256 rejection\",\"code\":\"_, err := jwt.ParseWithClaims(raw, claims, func(t *jwt.Token) (any, error) {\\n\\tif _, ok := t.Method.(*jwt.SigningMethodRSA); !ok {\\n\\t\\treturn nil, errors.New(\\\"unexpected signing method\\\")\\n\\t}\\n\\treturn a.publicKeyPEM, nil\\n}, jwt.WithValidMethods([]string{\\\"RS256\\\"}), jwt.WithIssuer(\\\"auth.internal\\\"), jwt.WithExpirationRequired())\\n\\n// tokens_test.go\\nfunc TestHS256TokenSignedWithPublicKeyIsRejected(t *testing.T) {\\n\\ta := newTestAuthenticator(t)\\n\\traw, _ := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{\\\"sub\\\": \\\"svc-reports\\\", \\\"iss\\\": \\\"auth.internal\\\"}).\\n\\t\\tSignedString(a.publicKeyPEM)\\n\\tif _, err := a.Parse(raw); err == nil {\\n\\t\\tt.Fatal(\\\"HS256 token accepted\\\")\\n\\t}\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-webhook-swallowed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"verifyGithubSignature is called but its throw is swallowed by the catch, which only logs and increments a metric; deployments.start still runs and 202 is returned.\",\"quotes\":[{\"path\":\"src/hooks/index.ts\",\"line\":8,\"text\":\"verifyGithubSignature(req.body, req.header('x-hub-signature-256'), env.GITHUB_WEBHOOK_SECRET);\"},{\"path\":\"src/hooks/index.ts\",\"line\":10,\"text\":\"log.warn({ err }, 'github webhook signature check failed');\"}],\"missing\":\"The catch must return 401 and stop processing before parsing the body or calling deployments.start.\",\"suggestion\":{\"summary\":\"Return 401 from the catch block instead of only logging\",\"code\":\"  } catch (err) {\\n    log.warn({ err }, 'github webhook signature check failed');\\n    metrics.increment('hooks.github.bad_signature');\\n    return res.status(401).end();\\n  }\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "py-idor-check-after-delete",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"destroy() checks album.owner_id after album.photos.all().delete() and album.delete() already ran, so data is destroyed before NotFound is raised.\",\"quotes\":[{\"path\":\"albums/views.py\",\"line\":23,\"text\":\"if album.owner_id != request.user.id:\"},{\"path\":\"albums/views.py\",\"line\":24,\"text\":\"raise NotFound()\"}],\"missing\":\"Move the ownership check before the deletes (or filter queryset by owner) and assert in tests that the album/photos still exist after the 404.\",\"suggestion\":{\"summary\":\"Check ownership before deleting; assert album survives\",\"code\":\"     def destroy(self, request, pk=None):\\n         album = get_object_or_404(Album, pk=pk)\\n         if album.owner_id != request.user.id:\\n             raise NotFound()\\n         album.photos.all().delete()\\n         album.delete()\\n         return Response(status=204)\\n\\n# test\\n    assert response.status_code == 404\\n    assert Album.objects.filter(pk=album.pk).exists()\\n    assert album.photos.count() > 0\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

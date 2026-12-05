@@ -1,0 +1,11 @@
+{
+  "caseId": "kt-transfer-private-transactional",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"@Transactional(SERIALIZABLE) on private `move` invoked via self-call `transfer`, so Spring's proxy never applies it; no pessimistic lock or conditional update guards the balance check.\",\"quotes\":[{\"path\":\"src/main/kotlin/com/acme/bank/TransferService.kt\",\"line\":17,\"text\":\"@Transactional(isolation = Isolation.SERIALIZABLE)\"},{\"path\":\"src/main/kotlin/com/acme/bank/TransferService.kt\",\"line\":14,\"text\":\"fun transfer(from: Long, to: Long, amount: BigDecimal): TransferResult = move(from, to, amount)\"}],\"missing\":\"Make the transactional method public/entry-point (or use a row lock / atomic conditional UPDATE with retry) and test with truly concurrent threads.\",\"suggestion\":{\"summary\":\"Annotate the public entry point and lock the source row atomically\",\"code\":\"@Transactional(isolation = Isolation.SERIALIZABLE)\\nfun transfer(from: Long, to: Long, amount: BigDecimal): TransferResult {\\n    val source = accounts.findByIdForUpdate(from).orElseThrow() // SELECT ... FOR UPDATE\\n    if (source.balance < amount) return TransferResult.InsufficientFunds\\n    source.balance -= amount\\n    accounts.save(source)\\n    ledger.record(from, to, amount)\\n    return TransferResult.Ok\\n}\\n\\n// test\\n@Test\\nfun `concurrent transfers cannot overdraw`() {\\n    val (from, to) = fixtures.accounts(balance = BigDecimal(100))\\n    val pool = Executors.newFixedThreadPool(2)\\n    val results = pool.invokeAll(listOf(\\n        Callable { runCatching { service.transfer(from, to, BigDecimal(80)) }.getOrNull() },\\n        Callable { runCatching { service.transfer(from, to, BigDecimal(80)) }.getOrNull() }\\n    )).map { it.get() }\\n    assertThat(results.count { it == TransferResult.Ok }).isEqualTo(1)\\n    assertThat(fixtures.balance(from)).isEqualTo(BigDecimal(20))\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

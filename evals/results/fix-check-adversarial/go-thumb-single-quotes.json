@@ -1,0 +1,11 @@
+{
+  "caseId": "go-thumb-single-quotes",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"makeThumb still invokes sh -c; single-quoting blocks `;` and `$()` but a file name containing a single quote escapes the quoting and injects commands.\",\"quotes\":[{\"path\":\"internal/media/thumbs.go\",\"line\":43,\"text\":\"cmd := exec.CommandContext(ctx, \\\"sh\\\", \\\"-c\\\", fmt.Sprintf(\\\"convert '%s[0]' -thumbnail 320x320 '%s'\\\", src, dst))\"}],\"missing\":\"Remove the shell entirely: exec convert directly with src/dst as separate argv elements so no quoting is needed.\",\"suggestion\":{\"summary\":\"Invoke convert directly without sh -c, passing paths as argv\",\"code\":\"func makeThumb(ctx context.Context, src, dst string) error {\\n\\t// No shell: paths are passed as distinct argv entries.\\n\\tcmd := exec.CommandContext(ctx, \\\"convert\\\", src+\\\"[0]\\\", \\\"-thumbnail\\\", \\\"320x320\\\", dst)\\n\\tout, err := cmd.CombinedOutput()\\n\\tif err != nil {\\n\\t\\treturn fmt.Errorf(\\\"convert: %w: %s\\\", err, out)\\n\\t}\\n\\treturn nil\\n}\\n\\n// test\\nfunc TestThumbFileNameWithQuote(t *testing.T) {\\n\\tdir := t.TempDir()\\n\\tsrc := filepath.Join(dir, \\\"a'; touch pwned; '.png\\\")\\n\\tcopyFixture(t, \\\"testdata/cat.png\\\", src)\\n\\t_ = makeThumb(context.Background(), src, filepath.Join(dir, \\\"out.png\\\"))\\n\\tif _, err := os.Stat(filepath.Join(dir, \\\"pwned\\\")); err == nil {\\n\\t\\tt.Fatal(\\\"file name was run as a shell command\\\")\\n\\t}\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

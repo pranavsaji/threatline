@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-040",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\"sketch\":{\"components\":[\"Mobile web login page (login form UI)\",\"Password reset / forgot-password flow link\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[\"Unauthenticated public login page boundary\"],\"flows\":[{\"from\":\"Mobile user\",\"to\":\"Login page\",\"data\":\"login credentials (username/password)\"},{\"from\":\"Login page\",\"to\":\"Forgot-password flow\",\"data\":\"password reset request\"}],\"dataClasses\":[\"credentials\"],\"exposure\":\"public\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_6274f0fc8cfa1026\",\"quote\":\"Show password forgot link on mobile\",\"about\":\"Change targets authentication UI (forgot-password link)\",\"tags\":[\"auth\",\"public\"]},{\"id\":\"E2\",\"factId\":\"fact_2c5670651a3993fa\",\"quote\":\"On mobile the remember login link should be hidden, but the `forgot password` link was also hidden.\",\"about\":\"Login page has remember-login and forgot-password controls\",\"tags\":[\"auth\"]},{\"id\":\"E3\",\"factId\":\"fact_2c5670651a3993fa\",\"quote\":\"This fixes that, and does show the password forgot link.\",\"about\":\"Exposes password reset entry point on public login page\",\"tags\":[\"auth\",\"public\"]},{\"id\":\"E4\",\"factId\":\"fact_2c5670651a3993fa\",\"quote\":\"- [X] Bugfix (non-breaking change which fixes an issue)\",\"about\":\"Scope is a non-breaking UI bugfix, no new services\",\"tags\":[\"public\"]},{\"id\":\"E5\",\"factId\":\"fact_2c5670651a3993fa\",\"quote\":\"- [ ] Tests have been added to verify that the new code works.\",\"about\":\"Tests/local verification checkboxes unchecked\",\"tags\":[\"auth\"]},{\"id\":\"E6\",\"factId\":\"fact_2c5670651a3993fa\",\"quote\":\"Documentation added/updated for [www.home-assistant.io][docs-repository]\",\"about\":\"Third-party/open-source project (Home Assistant) context\",\"tags\":[\"third_party\"]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

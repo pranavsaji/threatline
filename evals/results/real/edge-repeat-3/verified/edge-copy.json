@@ -1,10 +1,10 @@
 {
   "caseId": "edge-copy",
   "stage": "verify",
-  "promptVersion": "verify@7781222",
+  "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; design only renames sign-in labels and button text, does not create or change authentication.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only renames on-screen labels; no authentication logic, session or credential handling altered—keyword appears in passing text only.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

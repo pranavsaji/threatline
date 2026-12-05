@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-ratelimit-fixed-middleware",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"loginThrottle consumes per-IP and per-account points (10 per 900s) before verifyPassword, returning 429 with Retry-After; mounted on POST /login.\",\"quotes\":[{\"path\":\"src/middleware/login-throttle.ts\",\"line\":14,\"text\":\"await Promise.all([byClient.consume(req.ip ?? 'unknown'), byAccount.consume(accountKey(req))]);\"},{\"path\":\"src/middleware/login-throttle.ts\",\"line\":16,\"text\":\"return res.status(429).set('Retry-After', String(WINDOW_SECONDS)).end();\"},{\"path\":\"src/routes/auth.ts\",\"line\":22,\"text\":\"router.post('/login', loginThrottle, async (req, res) => {\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

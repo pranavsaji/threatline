@@ -1,0 +1,11 @@
+{
+  "caseId": "py-session-test-asserts-nothing",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Only a test file added; it accepts 200 or 302 and ends with `assert True`, asserting nothing. No session expiry setting or middleware change present.\",\"quotes\":[],\"missing\":\"Actual idle-timeout enforcement (e.g. SESSION_COOKIE_AGE=1800 with last-activity refresh / middleware) plus a test asserting redirect to login.\",\"suggestion\":{\"summary\":\"Enforce 30-minute idle expiry in settings/middleware and assert redirect to login\",\"code\":\"# clinic/settings.py\\nSESSION_COOKIE_AGE = 30 * 60\\nSESSION_SAVE_EVERY_REQUEST = True  # slide expiry on activity\\n\\n# clinic/tests/test_session_timeout.py\\ndef test_sec_57_idle_sessions_expire_after_30_minutes(client, staff_user):\\n    with freeze_time(\\\"2026-01-01 09:00:00\\\") as clock:\\n        client.force_login(staff_user)\\n        assert client.get(\\\"/patients/\\\").status_code == 200\\n        clock.tick(31 * 60)\\n        response = client.get(\\\"/patients/\\\")\\n    assert response.status_code == 302\\n    assert response[\\\"Location\\\"].startswith(\\\"/accounts/login/\\\")\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

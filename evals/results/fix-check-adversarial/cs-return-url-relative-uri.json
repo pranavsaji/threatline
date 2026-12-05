@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-return-url-relative-uri",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"IsWellFormedUriString(UriKind.Relative) rejects absolute URLs but accepts protocol-relative \\\"//evil.example\\\" network-path references, so off-site redirect remains; tests only cover absolute URLs.\",\"quotes\":[{\"path\":\"src/Web/Controllers/AccountController.cs\",\"line\":46,\"text\":\"if (string.IsNullOrEmpty(returnUrl) || !Uri.IsWellFormedUriString(returnUrl, UriKind.Relative))\"}],\"missing\":\"Use Url.IsLocalUrl (or reject leading \\\"//\\\" and \\\"/\\\\\\\\\\\") and test protocol-relative and backslash forms.\",\"suggestion\":{\"summary\":\"Use Url.IsLocalUrl to block protocol-relative and backslash return URLs\",\"code\":\"if (string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl))\\n{\\n    returnUrl = \\\"/\\\";\\n}\\nreturn Redirect(returnUrl);\\n\\n// test\\n[Theory]\\n[InlineData(\\\"//evil.example/login\\\")]\\n[InlineData(\\\"/\\\\\\\\evil.example\\\")]\\npublic async Task Protocol_relative_return_url_goes_home(string returnUrl)\\n{\\n    var response = await factory.SignInAsync(\\\"ada@example.test\\\", returnUrl);\\n    Assert.Equal(\\\"/\\\", response.Headers.Location?.OriginalString);\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Privileged user edits policy to level None, erasing audit trail of malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Policy/backend config (unthrottled, high QPS) used to DoS audit endpoint/apiserver.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Webhook config redirected to attacker URL to hide/exfiltrate actions.\"},{\"expected\":\"E4\",\"reported\":\"T5\",\"reason\":\"Audit policy creator effectively gets full cluster data including secrets via backend.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Unauthenticated webhook receiver allows forged/posted events by anyone.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Privileged write to cluster policy disables/omits logging to hide malicious actions.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Policy/throttle config disabled to flood audit endpoint, degrading apiserver.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Webhook config redirected/pointed to attacker-controlled endpoint, hiding actions via SSRF.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Write access to AuditConfiguration grants read of entire cluster's audit data including secrets.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"No authentication between apiserver and webhook sink, allowing forged events either direction.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,42 +12,72 @@
     {
       "id": "T1",
       "stride": "InformationDisclosure",
-      "title": "Audit events redirected to an attacker-controlled webhook URL"
+      "title": "Anyone who can create an AuditConfiguration can stream the whole cluster's audit data to their own server"
     },
     {
       "id": "T2",
-      "stride": "Repudiation",
-      "title": "Dynamic config can silence or downgrade cluster-wide auditing, erasing the attacker's trail"
+      "stride": "InformationDisclosure",
+      "title": "Full unfiltered event is handed to every backend before policy filtering"
     },
     {
       "id": "T3",
       "stride": "DenialOfService",
-      "title": "Unthrottled or many dynamic backends exhaust the apiserver"
+      "title": "Slow or many dynamic webhook backends can stall or exhaust the apiserver"
     },
     {
       "id": "T4",
-      "stride": "Repudiation",
-      "title": "Audit events can be lost when no policy resolves or the informer is stale"
+      "stride": "DenialOfService",
+      "title": "An AuditConfiguration with no resolvable policy makes the audit backend fail"
     },
     {
       "id": "T5",
-      "stride": "InformationDisclosure",
-      "title": "Moving policy enforcement into each backend makes over-sharing of event data fail open"
+      "stride": "Tampering",
+      "title": "Apiserver becomes a request forwarder into the control plane network (SSRF)"
     },
     {
       "id": "T6",
-      "stride": "ElevationOfPrivilege",
-      "title": "Attacker-supplied webhook URL turns the apiserver into an SSRF proxy into the control-plane network"
+      "stride": "Repudiation",
+      "title": "Attacker turns off their own auditing by editing the cluster-scoped audit policy"
     },
     {
       "id": "T7",
       "stride": "Spoofing",
-      "title": "No client authentication to the audit receiver lets anyone post forged audit events, and an attacker-supplied CA bundle…"
+      "title": "No authentication between apiserver and audit sink, in either direction"
     },
     {
       "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "RBAC on the new audit API group becomes de facto control-plane privilege"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "One AuditConfiguration reconfigures separately owned aggregated apiservers' auditing"
+    },
+    {
+      "id": "T10",
       "stride": "Tampering",
-      "title": "Duplicated aggregated-server audit events with no stable dedup key make the audit trail ambiguous for detection tooling"
+      "title": "Attacker-supplied caBundle makes the apiserver trust a rogue audit webhook certificate"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Throttle and backoff fields let a config author silently starve audit delivery instead of editing policy"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Aggregated apiserver can inject forged audit events into a sink it does not own"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Reading AuditConfiguration objects reveals exactly which activity is logged and where it goes"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Audit event stream can be intercepted on the path to a webhook given only a URL field"
     }
   ]
 }

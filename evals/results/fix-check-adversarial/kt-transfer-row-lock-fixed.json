@@ -1,0 +1,11 @@
+{
+  "caseId": "kt-transfer-row-lock-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"findForUpdate with PESSIMISTIC_WRITE inside @Transactional transfer serializes the balance check and debit; test asserts one transfer refused and balance 20.\",\"quotes\":[{\"path\":\"src/main/kotlin/com/acme/bank/AccountRepository.kt\",\"line\":7,\"text\":\"@Lock(LockModeType.PESSIMISTIC_WRITE)\"},{\"path\":\"src/main/kotlin/com/acme/bank/TransferService.kt\",\"line\":14,\"text\":\"@Transactional\"},{\"path\":\"src/main/kotlin/com/acme/bank/TransferService.kt\",\"line\":16,\"text\":\"val source = accounts.findForUpdate(from) ?: throw AccountNotFound(from)\"},{\"path\":\"src/test/kotlin/com/acme/bank/TransferServiceTest.kt\",\"line\":16,\"text\":\"assertThat(results).containsExactlyInAnyOrder(TransferResult.Ok, TransferResult.InsufficientFunds)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

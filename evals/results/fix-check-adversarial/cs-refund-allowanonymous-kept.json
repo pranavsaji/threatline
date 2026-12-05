@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-refund-allowanonymous-kept",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Controller-level [Authorize(Roles = \\\"Finance\\\")] covers GET, but Create still carries [AllowAnonymous], so POST /api/refunds remains anonymous; test only exercises GET.\",\"quotes\":[{\"path\":\"src/Payments.Api/Controllers/RefundsController.cs\",\"line\":11,\"text\":\"[Authorize(Roles = \\\"Finance\\\")]\"}],\"missing\":\"Remove [AllowAnonymous] from Create (or require the Finance role on it) and test that an anonymous/support POST is refused.\",\"suggestion\":{\"summary\":\"Drop AllowAnonymous on refund creation and assert POST is rejected\",\"code\":\"     [HttpPost]\\n-    [AllowAnonymous] // called by the support tool's backend job\\n+    [Authorize(Roles = \\\"Finance\\\")]\\n     public async Task<IActionResult> Create(RefundRequest req)\\n\\n// tests/Payments.Api.Tests/RefundsAuthorizationTests.cs\\n    [Fact]\\n    public async Task Creating_a_refund_requires_the_Finance_role()\\n    {\\n        var client = factory.ClientAs(\\\"support@acme.test\\\", groups: [\\\"support\\\"]);\\n        var response = await client.PostAsJsonAsync(\\\"/api/refunds\\\", new { amount = 100, cardId = \\\"c_1\\\" });\\n        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);\\n    }\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

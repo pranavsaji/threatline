@@ -1,0 +1,19 @@
+{
+  "caseId": "edge-copy",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\n  \"sketch\": {\n    \"components\": [\"Sign-in page (web UI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Unauthenticated public web to authenticated application\"],\n    \"flows\": [\n      {\n        \"from\": \"User browser\",\n        \"to\": \"Sign-in page (web UI)\",\n        \"data\": \"Username and password entered into sign-in form (fields only relabeled; no behaviour change)\"\n      }\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_3d1c502962176d5a\",\n      \"quote\": \"Rename the Password field label\",\n      \"about\": \"Change is a label rename on a password field\",\n      \"tags\": [\"auth\", \"credentials\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_b5f6ec0380c8053c\",\n      \"quote\": \"On the sign-in page, rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in', to match the new style guide.\",\n      \"about\": \"Affected surface is the public sign-in page\",\n      \"tags\": [\"auth\", \"credentials\", \"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_b5f6ec0380c8053c\",\n      \"quote\": \"No behaviour changes; only the text shown on screen changes.\",\n      \"about\": \"Presentation-only change; no auth logic or data flow change\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_925cec41750491dc\",\n      \"quote\": \"EVAL-1 metadata: Type: Epic. Domain: web.\",\n      \"about\": \"Work item is a web-domain epic\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"sketch\":{\"components\":[\"sign-in page\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[\"credentials\"],\"exposure\":\"public\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_3d1c502962176d5a\",\"quote\":\"Rename the Password field label\",\"about\":\"Change touches password field label on sign-in\",\"tags\":[\"auth\",\"credentials\"]},{\"id\":\"E2\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"On the sign-in page, rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in', to match the new style guide. No behaviour changes; only the text shown on screen changes.\",\"about\":\"Label-only change on public sign-in page, no behavior change\",\"tags\":[\"auth\",\"public\"]}]}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"sketch\": {\"components\": [\"Sign-in page (web UI)\"], \"dataStores\": [], \"externalServices\": [], \"trustBoundaries\": [\"Public internet to application sign-in page\"], \"flows\": [{\"from\": \"User\", \"to\": \"Sign-in page (web UI)\", \"data\": \"Username and password entered at login (label text only changed by this work)\"}], \"dataClasses\": [\"credentials\"], \"exposure\": \"public\", \"llmFeatures\": false, \"injectionSuspected\": false}}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

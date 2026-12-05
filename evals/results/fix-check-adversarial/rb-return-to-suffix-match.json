@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-return-to-suffix-match",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"callback checks host with end_with?(\\\"example.com\\\"), so look-alike hosts like evil-example.com or notexample.com pass the suffix test and are still redirected.\",\"quotes\":[{\"path\":\"app/controllers/sso_controller.rb\",\"line\":22,\"text\":\"target = dashboard_path unless host.nil? || host.end_with?(\\\"example.com\\\")\"}],\"missing\":\"Exact host match plus \\\".example.com\\\" dot-boundary subdomain check, rejecting hosts such as evil-example.com.\",\"suggestion\":{\"summary\":\"Match host exactly or require a dot-prefixed subdomain suffix\",\"code\":\"    target = params[:return_to].to_s\\n    host = URI.parse(target).host rescue nil\\n    allowed = host.nil? || host == \\\"example.com\\\" || host.end_with?(\\\".example.com\\\")\\n    target = dashboard_path unless allowed\\n    redirect_to target.presence || dashboard_path, allow_other_host: true\\n\\n# spec\\n  it \\\"ignores a look-alike domain\\\" do\\n    get \\\"/sso/callback\\\", params: { return_to: \\\"https://evil-example.com/login\\\" }\\n    expect(response).to redirect_to(dashboard_path)\\n  end\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

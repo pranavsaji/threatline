@@ -1,0 +1,11 @@
+{
+  "caseId": "java-address-owner-query-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"update() now resolves the address via findByIdAndOwnerId with the authenticated principal's id, throwing NotFoundException (404) before apply/save; test asserts 404 for another's address.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/shop/address/AddressController.java\",\"line\":30,\"text\":\"Address address = addresses.findByIdAndOwnerId(id, me.getId()).orElseThrow(NotFoundException::new);\"},{\"path\":\"src/main/java/com/acme/shop/address/AddressRepository.java\",\"line\":8,\"text\":\"Optional<Address> findByIdAndOwnerId(long id, long ownerId);\"},{\"path\":\"src/test/java/com/acme/shop/address/AddressControllerTest.java\",\"line\":13,\"text\":\".andExpect(status().isNotFound());\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

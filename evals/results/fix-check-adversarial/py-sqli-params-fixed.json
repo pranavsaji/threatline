@@ -1,0 +1,11 @@
+{
+  "caseId": "py-sqli-params-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"search_orders now uses %s placeholders with [status, f\\\"%{q}%\\\"] bound params; tests assert injection returns no rows.\",\"quotes\":[{\"path\":\"orders/views.py\",\"line\":47,\"text\":\"\\\"SELECT id, number, total FROM orders WHERE status = %s AND number LIKE %s LIMIT 50\\\",\"},{\"path\":\"orders/views.py\",\"line\":48,\"text\":\"[status, f\\\"%{q}%\\\"],\"},{\"path\":\"orders/tests/test_search.py\",\"line\":10,\"text\":\"assert list(response.context[\\\"rows\\\"]) == []\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

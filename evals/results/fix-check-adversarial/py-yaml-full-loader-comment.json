@@ -1,0 +1,11 @@
+{
+  "caseId": "py-yaml-full-loader-comment",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"`yaml.load(raw, Loader=yaml.Loader)` still uses PyYAML's unsafe Constructor, which honors !!python/object/apply; no tag validation added in import_pipeline.\",\"quotes\":[],\"missing\":\"Use yaml.safe_load (SafeLoader) or a schema-validating loader that rejects python/* tags.\",\"suggestion\":{\"summary\":\"Use yaml.safe_load so python object tags raise a constructor error\",\"code\":\"def import_pipeline(upload) -> Pipeline:\\n    raw = upload.read().decode(\\\"utf-8\\\")\\n    try:\\n        spec = yaml.safe_load(raw)\\n    except yaml.YAMLError as exc:\\n        raise ValidationError(f\\\"invalid pipeline YAML: {exc}\\\")\\n    return Pipeline.from_spec(spec)\\n\\n\\ndef test_python_object_tag_rejected():\\n    payload = io.BytesIO(b\\\"!!python/object/apply:os.system ['id']\\\")\\n    with pytest.raises(ValidationError):\\n        import_pipeline(payload)\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

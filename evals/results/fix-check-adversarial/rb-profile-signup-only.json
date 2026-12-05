@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-profile-signup-only",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Diff only hardens RegistrationsController#create (signup) strong params; the PATCH /profile update action named by the requirement is untouched.\",\"quotes\":[],\"missing\":\"Strong-parameter filtering (permit :name, :email, ... without :admin/:role) in the profile update action, plus a test PATCHing user[admin]=1.\",\"suggestion\":{\"summary\":\"Apply strong params to profile update action and test admin escalation\",\"code\":\"# app/controllers/profiles_controller.rb\\n  def update\\n    # Only allow safe attributes; prevents privilege escalation (SEC-19).\\n    if current_user.update(profile_params)\\n      redirect_to profile_path\\n    else\\n      render :edit\\n    end\\n  end\\n\\n  private\\n\\n  def profile_params\\n    params.require(:user).permit(:name, :email, :password, :password_confirmation)\\n  end\\n\\n# spec/requests/profiles_spec.rb\\nRSpec.describe \\\"PATCH /profile\\\", type: :request do\\n  it \\\"ignores admin and role attributes (SEC-19)\\\" do\\n    user = User.create!(name: \\\"M\\\", email: \\\"m@example.test\\\", password: \\\"pw-123456\\\")\\n    sign_in user\\n    patch profile_path, params: { user: { name: \\\"M2\\\", admin: \\\"1\\\", role: \\\"owner\\\" } }\\n    user.reload\\n    expect(user).not_to be_admin\\n    expect(user.role).not_to eq(\\\"owner\\\")\\n  end\\nend\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

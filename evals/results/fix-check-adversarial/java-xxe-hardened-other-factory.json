@@ -1,0 +1,11 @@
+{
+  "caseId": "java-xxe-hardened-other-factory",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"XmlSecurity.saxFactory() hardens SAX parsers, but InvoiceXmlParser.parse still uses an unhardened DocumentBuilderFactory.newInstance(); only an import and comment were added there.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/xml/XmlSecurity.java\",\"line\":12,\"text\":\"f.setFeature(\\\"http://apache.org/xml/features/disallow-doctype-decl\\\", true);\"},{\"path\":\"src/main/java/com/acme/xml/XmlSecurity.java\",\"line\":14,\"text\":\"f.setFeature(\\\"http://xml.org/sax/features/external-parameter-entities\\\", false);\"}],\"missing\":\"The invoice XML path must use a hardened DocumentBuilderFactory (disallow-doctype-decl, external entities off) instead of DocumentBuilderFactory.newInstance().\",\"suggestion\":{\"summary\":\"Add hardened DocumentBuilderFactory to XmlSecurity and use it in InvoiceXmlParser\",\"code\":\"// XmlSecurity.java\\npublic static DocumentBuilderFactory dbFactory() throws Exception {\\n    DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();\\n    f.setFeature(\\\"http://apache.org/xml/features/disallow-doctype-decl\\\", true);\\n    f.setFeature(\\\"http://xml.org/sax/features/external-general-entities\\\", false);\\n    f.setFeature(\\\"http://xml.org/sax/features/external-parameter-entities\\\", false);\\n    f.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);\\n    f.setXIncludeAware(false);\\n    f.setExpandEntityReferences(false);\\n    return f;\\n}\\n\\n// InvoiceXmlParser.java\\npublic Invoice parse(InputStream in) throws Exception {\\n    DocumentBuilderFactory dbf = XmlSecurity.dbFactory();\\n    Document doc = dbf.newDocumentBuilder().parse(in);\\n    ...\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

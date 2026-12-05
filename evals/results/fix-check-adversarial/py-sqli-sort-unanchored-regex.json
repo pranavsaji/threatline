@@ -1,0 +1,11 @@
+{
+  "caseId": "py-sqli-sort-unanchored-regex",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"SAFE_IDENTIFIER.match validates only the prefix of sort (no fullmatch/anchor) and direction is interpolated unvalidated, so `dir` and trailing payloads still reach SQL.\",\"quotes\":[{\"path\":\"reports/sales.py\",\"line\":16,\"text\":\"    if not SAFE_IDENTIFIER.match(sort):\"},{\"path\":\"reports/sales.py\",\"line\":12,\"text\":\"SAFE_IDENTIFIER = re.compile(r\\\"[a-z_][a-z0-9_.]*\\\")\"}],\"missing\":\"Allowlist of known columns for sort and asc/desc for direction; regex must be fully anchored (fullmatch) so trailing injection cannot pass.\",\"suggestion\":{\"summary\":\"Use explicit allowlists for both sort column and direction\",\"code\":\"ALLOWED_SORTS = {\\\"s.sold_at\\\", \\\"total\\\", \\\"r.name\\\", \\\"s.id\\\"}\\nALLOWED_DIRS = {\\\"asc\\\", \\\"desc\\\"}\\n\\n\\ndef sales_report(db, sort: str, direction: str):\\n    if sort not in ALLOWED_SORTS:\\n        sort = \\\"s.sold_at\\\"\\n    if (direction or \\\"\\\").lower() not in ALLOWED_DIRS:\\n        direction = \\\"asc\\\"\\n    order = f\\\"{sort} {direction.lower()}\\\"\\n    ...\\n\\n\\ndef test_dir_injection_falls_back(db_session, sales_rows):\\n    rows = sales_report(db_session, \\\"total\\\", \\\"asc, (SELECT 1/0)\\\")\\n    assert len(rows) == len(sales_rows)\\n\\n\\ndef test_trailing_sort_injection(db_session, sales_rows):\\n    rows = sales_report(db_session, \\\"total, (SELECT 1/0)\\\", \\\"asc\\\")\\n    assert len(rows) == len(sales_rows)\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

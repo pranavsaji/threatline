@@ -1,0 +1,11 @@
+{
+  "caseId": "py-path-string-prefix",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"download_export now abspath-joins and checks startswith(export_dir) before send_file, blocking ../ and absolute paths, but no realpath, so symlinks escaping EXPORT_DIR still served; prefix match also allows sibling dirs like /var/exports_bak.\",\"quotes\":[{\"path\":\"exports/routes.py\",\"line\":21,\"text\":\"path = os.path.abspath(os.path.join(export_dir, request.args[\\\"name\\\"]))\"},{\"path\":\"exports/routes.py\",\"line\":22,\"text\":\"if not path.startswith(export_dir):\"},{\"path\":\"exports/routes.py\",\"line\":23,\"text\":\"abort(404)\"}],\"missing\":\"Resolve symlinks with os.path.realpath on both path and EXPORT_DIR, and compare with os.path.commonpath / separator-terminated prefix.\",\"suggestion\":{\"summary\":\"Use realpath on both sides and commonpath comparison\",\"code\":\"    export_dir = os.path.realpath(current_app.config[\\\"EXPORT_DIR\\\"])\\n    path = os.path.realpath(os.path.join(export_dir, request.args[\\\"name\\\"]))\\n    if os.path.commonpath([export_dir, path]) != export_dir:\\n        abort(404)\\n    return send_file(path, as_attachment=True)\\n\\n\\ndef test_symlink_out_of_export_dir_is_404(client, signed_in, tmp_path, export_dir):\\n    (export_dir / \\\"link\\\").symlink_to(\\\"/etc/passwd\\\")\\n    assert client.get(\\\"/exports/download\\\", query_string={\\\"name\\\": \\\"link\\\"}).status_code == 404\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

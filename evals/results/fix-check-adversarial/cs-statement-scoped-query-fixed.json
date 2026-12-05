@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-statement-scoped-query-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Download now scopes the query by User.GetCustomerId() and returns NotFound when no match; test asserts 404 for another customer's statement.\",\"quotes\":[{\"path\":\"src/Banking.Api/Controllers/StatementsController.cs\",\"line\":24,\"text\":\"var customerId = User.GetCustomerId();\"},{\"path\":\"src/Banking.Api/Controllers/StatementsController.cs\",\"line\":25,\"text\":\"var statement = await _db.Statements.SingleOrDefaultAsync(s => s.Id == id && s.CustomerId == customerId);\"},{\"path\":\"tests/Banking.Api.Tests/StatementsTests.cs\",\"line\":11,\"text\":\"Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

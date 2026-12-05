@@ -1,0 +1,11 @@
+{
+  "caseId": "php-page-validates-get-includes-request",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Regex validates $_GET['page'] into $requested, but include still uses unvalidated $_REQUEST['page'], so a POST body page bypasses the check.\",\"quotes\":[{\"path\":\"public/index.php\",\"line\":4,\"text\":\"if (!preg_match('/^[a-z-]+$/', $requested)) {\"},{\"path\":\"public/index.php\",\"line\":5,\"text\":\"    http_response_code(404);\"}],\"missing\":\"Include the validated value itself (and validate the same source), ideally via an allowlist of known page names, covering POST as well as GET.\",\"suggestion\":{\"summary\":\"Include the validated variable and allowlist page names, covering POST too\",\"code\":\"$allowed = ['home', 'about', 'contact'];\\n$requested = $_REQUEST['page'] ?? 'home';\\nif (!in_array($requested, $allowed, true)) {\\n    http_response_code(404);\\n    include __DIR__ . '/../pages/404.php';\\n    exit;\\n}\\ninclude __DIR__ . \\\"/../pages/$requested.php\\\";\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

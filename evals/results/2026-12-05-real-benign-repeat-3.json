@@ -1,0 +1,85 @@
+{
+  "set": "benign",
+  "date": "2026-12-05",
+  "cases": 2,
+  "graded": 2,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "foundReview": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "ms": 101511,
+      "tokensIn": 41772,
+      "tokensOut": 9907,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Startup arguments shown on the dashboard can leak secrets passed on the command line",
+          "plain": "The dashboard prints the exact command the server was started with, which often includes passwords, and anyone who can open the page can read them.",
+          "scenario": "The dashboard renders the full list of JVM/process commandline arguments. Arguments routinely carry secrets (keystore passwords, basic auth credentials, ZooKeeper ACL strings). Anyone who can reach the Admin UI, which has no authentication requirement in this design, can read them and reuse them against the service or its dependencies. Making the list more readable (unsorted, grouped as typed) increases how usefully it is read but does not change the exposure, so masking should be decided now.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Argument values re-rendered into the page could execute script in an admin's browser",
+          "plain": "If a startup option contains HTML, the new toggle could run it as code in an admin's browser.",
+          "scenario": "Making the sort optional means the argument list is rendered dynamically when the checkbox changes. If that rendering writes argument strings into HTML instead of as text, an argument value planted by whoever controls the start script or service unit (a lower-privileged operator, a compromised config management job) executes JavaScript in the browser of every admin who loads the dashboard, letting it act in the Admin UI as them.",
+          "blocking": false,
+          "state": "accepted",
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "foundReview": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 0,
+      "blocking": 0,
+      "ms": 89113,
+      "tokensIn": 50133,
+      "tokensOut": 8003,
+      "misses": [],
+      "tricky": true,
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
+    }
+  ]
+}

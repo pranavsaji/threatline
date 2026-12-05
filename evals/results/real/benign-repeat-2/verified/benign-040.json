@@ -1,10 +1,10 @@
 {
   "caseId": "benign-040",
   "stage": "verify",
-  "promptVersion": "verify@7781222",
+  "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; change only unhides a link, adds no sign-in or session handling surface.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change exposes unauthenticated email-sending reset entry point to mobile visitors; flooding named endpoint is concrete.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack on same restored entry point: account enumeration via differing reset responses.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Remember-login hiding is pre-existing behaviour this change does not add or widen.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; design only un-hides a link on mobile, does not add or change authentication.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change exposes the forgot-password form on mobile, an unauthenticated path enabling account enumeration and reset-mail spam.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

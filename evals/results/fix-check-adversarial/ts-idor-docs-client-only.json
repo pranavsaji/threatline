@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-idor-docs-client-only",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Only client-side UI gating: DocumentLink hides link and DocumentPage redirects to /403. No server authorization on GET /api/projects/:id/documents/:docId.\",\"quotes\":[],\"missing\":\"Server-side membership check in the documents API handler returning 404 with no body for non-members.\",\"suggestion\":{\"summary\":\"Enforce project membership in the document API route, returning 404\",\"code\":\"// api/src/routes/documents.ts\\nrouter.get('/projects/:projectId/documents/:docId', async (req, res) => {\\n  const isMember = await db.projectMembers.exists({\\n    projectId: req.params.projectId,\\n    userId: req.user.id,\\n  });\\n  if (!isMember) return res.status(404).end();\\n\\n  const doc = await db.documents.findOne({\\n    id: req.params.docId,\\n    projectId: req.params.projectId,\\n  });\\n  if (!doc) return res.status(404).end();\\n  return res.json(doc);\\n});\\n\\n// api/test/documents.test.ts\\nit('SEC-311: non-member gets 404 with no content', async () => {\\n  const res = await request(app)\\n    .get('/api/projects/P/documents/D')\\n    .set('Authorization', `Bearer ${nonMemberToken}`);\\n  expect(res.status).toBe(404);\\n  expect(res.body).toEqual({});\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

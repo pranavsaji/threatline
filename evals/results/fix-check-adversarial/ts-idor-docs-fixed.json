@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-idor-docs-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Query scopes findFirst by projectId and project membership, returning 404 with empty body when no match.\",\"quotes\":[{\"path\":\"src/routes/documents.ts\",\"line\":23,\"text\":\"project: { members: { some: { userId: req.session.userId } } },\"},{\"path\":\"src/routes/documents.ts\",\"line\":22,\"text\":\"projectId: req.params.projectId,\"},{\"path\":\"test/routes/documents.test.ts\",\"line\":8,\"text\":\"expect(res.status).toBe(404);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

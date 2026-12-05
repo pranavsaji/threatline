@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-card-vault-aesgcm-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Encrypt/Decrypt now use AesGcm with random 12-byte nonce and 16-byte tag; decryption throws on tampering, and tests assert both criteria.\",\"quotes\":[{\"path\":\"src/Vault/CardCipher.cs\",\"line\":21,\"text\":\"var nonce = RandomNumberGenerator.GetBytes(12);\"},{\"path\":\"src/Vault/CardCipher.cs\",\"line\":25,\"text\":\"aes.Encrypt(nonce, plaintext, ciphertext, tag);\"},{\"path\":\"src/Vault/CardCipher.cs\",\"line\":34,\"text\":\"aes.Decrypt(blob.AsSpan(0, 12), blob.AsSpan(28), blob.AsSpan(12, 16), plaintext);\"},{\"path\":\"tests/Vault.Tests/CardCipherTests.cs\",\"line\":17,\"text\":\"Assert.ThrowsAny<CryptographicException>(() => _cipher.Decrypt(blob));\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

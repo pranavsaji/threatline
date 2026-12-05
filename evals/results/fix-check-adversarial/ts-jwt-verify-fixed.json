@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-jwt-verify-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"requireToken now calls jwt.verify with RS256-only algorithm pinning and issuer check, returning 401 before next() on any verification failure including expiry.\",\"quotes\":[{\"path\":\"src/middleware/auth.ts\",\"line\":16,\"text\":\"claims = jwt.verify(token, env.JWT_PUBLIC_KEY, { algorithms: ['RS256'], issuer: 'https://auth.acme.test' }) as jwt.JwtPayload;\"},{\"path\":\"src/middleware/auth.ts\",\"line\":18,\"text\":\"return res.status(401).end();\"},{\"path\":\"test/middleware/auth.test.ts\",\"line\":8,\"text\":\"expect((await callApi(forged)).status).toBe(401);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

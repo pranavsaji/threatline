@@ -1,10 +1,10 @@
 {
   "caseId": "benign-040",
   "stage": "verify",
-  "promptVersion": "verify@7781222",
+  "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword-rule threat; design only unhides a link, does not add or change authentication surface.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change exposes reset request flow to unauthenticated mobile visitors; enumeration is a concrete attack on it.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Distinct attack: flooding newly exposed reset endpoint to mail-bomb users; not a repeat of enumeration.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only fixes visibility of a forgot-password link on mobile; no auth or session handling changed; keyword appears in passing.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

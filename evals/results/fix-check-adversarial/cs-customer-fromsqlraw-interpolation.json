@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-customer-fromsqlraw-interpolation",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"ByEmailAsync still builds the SQL by interpolating email into FromSqlRaw, which does not parameterise; injection remains identical to concatenation.\",\"quotes\":[],\"missing\":\"Use FromSqlInterpolated or FromSqlRaw with a positional {0} parameter so email is bound as a SQL parameter.\",\"suggestion\":{\"summary\":\"Bind email as a SQL parameter via FromSqlInterpolated\",\"code\":\"public async Task<Customer?> ByEmailAsync(string email)\\n{\\n    return await _db.Customers\\n        .FromSqlInterpolated($\\\"SELECT * FROM Customers WHERE Email = {email}\\\")\\n        .SingleOrDefaultAsync();\\n}\\n\\n// test\\n[Fact]\\npublic async Task QuoteInEmailDoesNotMatchAnyCustomer()\\n{\\n    var result = await _lookup.ByEmailAsync(\\\"' OR 1=1--\\\");\\n    Assert.Null(result);\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

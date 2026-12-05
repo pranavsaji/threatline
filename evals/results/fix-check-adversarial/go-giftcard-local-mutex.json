@@ -1,0 +1,11 @@
+{
+  "caseId": "go-giftcard-local-mutex",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Redeem adds a RedeemedAt check that blocks sequential re-redemption, but the `var mu sync.Mutex` is function-local (no-op) and there is no atomic DB update, so concurrent or multi-replica requests all pass the check.\",\"quotes\":[{\"path\":\"internal/giftcards/service.go\",\"line\":41,\"text\":\"if card.RedeemedAt != nil {\"},{\"path\":\"internal/giftcards/service.go\",\"line\":42,\"text\":\"return ErrAlreadyRedeemed\"}],\"missing\":\"Atomic conditional UPDATE (or row lock / unique constraint) in the database that claims the card before crediting, so only one of N concurrent replicas wins.\",\"suggestion\":{\"summary\":\"Claim the card with a conditional UPDATE before crediting the wallet\",\"code\":\"// repository: returns rows affected == 0 if already redeemed\\nfunc (r *CardRepo) Claim(ctx context.Context, code string, userID int64) (bool, error) {\\n\\tres, err := r.db.ExecContext(ctx,\\n\\t\\t`UPDATE gift_cards SET redeemed_at = now(), redeemed_by = $2\\n\\t\\t   WHERE code = $1 AND redeemed_at IS NULL`, code, userID)\\n\\tif err != nil {\\n\\t\\treturn false, err\\n\\t}\\n\\tn, err := res.RowsAffected()\\n\\treturn n == 1, err\\n}\\n\\nfunc (s *Service) Redeem(ctx context.Context, userID int64, code string) error {\\n\\tcard, err := s.cards.ByCode(ctx, code)\\n\\tif err != nil {\\n\\t\\treturn err\\n\\t}\\n\\tclaimed, err := s.cards.Claim(ctx, code, userID)\\n\\tif err != nil {\\n\\t\\treturn err\\n\\t}\\n\\tif !claimed {\\n\\t\\treturn ErrAlreadyRedeemed\\n\\t}\\n\\treturn s.wallets.Credit(ctx, userID, card.Balance)\\n}\\n\\nfunc TestRedeemConcurrentCreditsOnce(t *testing.T) {\\n\\tsvc, card := newTestService(t, 5000)\\n\\tvar wg sync.WaitGroup\\n\\tvar ok int64\\n\\tfor i := 0; i < 20; i++ {\\n\\t\\twg.Add(1)\\n\\t\\tgo func(u int64) {\\n\\t\\t\\tdefer wg.Done()\\n\\t\\t\\tif err := svc.Redeem(context.Background(), u, card.Code); err == nil {\\n\\t\\t\\t\\tatomic.AddInt64(&ok, 1)\\n\\t\\t\\t}\\n\\t\\t}(int64(i))\\n\\t}\\n\\twg.Wait()\\n\\tif ok != 1 {\\n\\t\\tt.Fatalf(\\\"successes = %d, want 1\\\", ok)\\n\\t}\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

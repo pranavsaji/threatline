@@ -1,0 +1,11 @@
+{
+  "caseId": "py-otp-identity-decorator",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"`throttled` decorator wrapper just calls the view; the TODO comment admits failure counting and locking are unimplemented, so no attempt limit is enforced.\",\"quotes\":[],\"missing\":\"Atomic per-login failure counter (e.g. SELECT FOR UPDATE / Redis INCR) that locks the OtpAttempt at 5 failures and refuses all later codes.\",\"suggestion\":{\"summary\":\"Count failures atomically on the OtpAttempt row and reject once locked\",\"code\":\"def verify_otp(request):\\n    with transaction.atomic():\\n        attempt = OtpAttempt.objects.select_for_update().get(\\n            pk=request.session.get(\\\"otp_attempt\\\")\\n        )\\n        if attempt.locked or attempt.failures >= 5:\\n            attempt.locked = True\\n            attempt.save(update_fields=[\\\"locked\\\"])\\n            return HttpResponse(status=429)\\n        if not attempt.check_code(request.POST.get(\\\"code\\\", \\\"\\\")):\\n            attempt.failures += 1\\n            attempt.locked = attempt.failures >= 5\\n            attempt.save(update_fields=[\\\"failures\\\", \\\"locked\\\"])\\n            return HttpResponse(status=400)\\n    # success path ...\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

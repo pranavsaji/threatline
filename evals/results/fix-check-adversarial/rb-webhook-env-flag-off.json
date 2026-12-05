@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-webhook-env-flag-off",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"verify_hmac! computes and secure_compares the HMAC, halting with 401, but the before_action only runs when STORE_WEBHOOK_VERIFY==\\\"true\\\", and production.env ships it as false.\",\"quotes\":[{\"path\":\"app/controllers/webhooks/orders_controller.rb\",\"line\":2,\"text\":\"before_action :verify_hmac!, if: -> { ENV.fetch(\\\"STORE_WEBHOOK_VERIFY\\\", \\\"false\\\") == \\\"true\\\" }\"},{\"path\":\"app/controllers/webhooks/orders_controller.rb\",\"line\":14,\"text\":\"head :unauthorized unless ActiveSupport::SecurityUtils.secure_compare(given, Base64.strict_encode64(digest))\"},{\"path\":\"config/deploy/production.env\",\"line\":9,\"text\":\"STORE_WEBHOOK_VERIFY=false\"}],\"missing\":\"Verification must be unconditional (or default-on) so production rejects forged webhooks; remove the flag gate and the false default.\",\"suggestion\":{\"summary\":\"Always verify HMAC; drop the opt-in flag\",\"code\":\"class Webhooks::OrdersController < ActionController::API\\n  before_action :verify_hmac!\\n\\n  # ... unchanged\\nend\\n\\n# config/deploy/production.env: remove STORE_WEBHOOK_VERIFY=false\\n\\n# spec: no ClimateControl wrapper needed\\nRSpec.describe \\\"POST /webhooks/orders\\\", type: :request do\\n  it \\\"rejects a missing HMAC header\\\" do\\n    expect {\\n      post \\\"/webhooks/orders\\\", params: body, headers: { \\\"CONTENT_TYPE\\\" => \\\"application/json\\\" }\\n    }.not_to change(Order, :count)\\n    expect(response).to have_http_status(:unauthorized)\\n  end\\nend\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

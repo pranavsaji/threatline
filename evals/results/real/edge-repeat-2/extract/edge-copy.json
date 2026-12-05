@@ -1,0 +1,19 @@
+{
+  "caseId": "edge-copy",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\"sketch\":{\"components\":[\"Sign-in page (web UI)\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[\"Public internet → web app sign-in page\"],\"flows\":[{\"from\":\"End user\",\"to\":\"Sign-in page (web UI)\",\"data\":\"username and password entered at login\"}],\"dataClasses\":[\"credentials\"],\"exposure\":\"public\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_3d1c502962176d5a\",\"quote\":\"Rename the Password field label\",\"about\":\"Change targets the password field on login\",\"tags\":[\"auth\",\"credentials\"]},{\"id\":\"E2\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"On the sign-in page, rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in', to match the new style guide.\",\"about\":\"Scope is sign-in page UI text only\",\"tags\":[\"auth\",\"public\"]},{\"id\":\"E3\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"No behaviour changes; only the text shown on screen changes.\",\"about\":\"No logic or data-handling change\",\"tags\":[\"auth\"]},{\"id\":\"E4\",\"factId\":\"fact_925cec41750491dc\",\"quote\":\"EVAL-1 metadata: Type: Epic. Domain: web.\",\"about\":\"Web domain, public-facing surface\",\"tags\":[\"public\"]}]}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"sketch\":{\"components\":[\"Sign-in page (web UI)\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[\"credentials\"],\"exposure\":\"public\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_3d1c502962176d5a\",\"quote\":\"Rename the Password field label\",\"about\":\"Change targets password field label on sign-in\",\"tags\":[\"auth\",\"credentials\"]},{\"id\":\"E2\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"On the sign-in page, rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in', to match the new style guide.\",\"about\":\"Sign-in page UI text change (auth surface)\",\"tags\":[\"auth\",\"public\"]},{\"id\":\"E3\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"No behaviour changes; only the text shown on screen changes.\",\"about\":\"Cosmetic only, no auth logic change\",\"tags\":[\"auth\"]}]}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"sketch\": {\"components\": [\"Sign-in page UI\"], \"dataStores\": [], \"externalServices\": [], \"trustBoundaries\": [], \"flows\": [], \"dataClasses\": [\"credentials\"], \"exposure\": \"public\", \"llmFeatures\": false, \"injectionSuspected\": false}}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
