@@ -4,6 +4,8 @@ import { acceptanceDecide, acceptanceRequest, breakGlassOverride, overrideConfir
 import { requirementsConfirm, requirementsSetStatus } from '../../src/resolvers/requirements.js';
 import { adminSetPolicy } from '../../src/resolvers/admin.js';
 import { adminRoles } from '../../src/resolvers/admin-roles.js';
+import { suppressionsList } from '../../src/resolvers/suppressions.js';
+import { inboxScope } from '../../src/resolvers/inbox.js';
 import { panelGet } from '../../src/resolvers/panel.js';
 import { rolesOf } from '../../src/services/roles.js';
 import { jiraIssue, POLICY } from '../support/core-deps.js';
@@ -106,6 +108,22 @@ describe('roles per project (docs/ROLES.md)', () => {
     (s.t.deps.clock as unknown as { set(iso: string): void }).set('2026-12-05T12:00:00Z');
     await requirementsSetStatus(s.t.deps, as(DEV), { requirementId: s.req.id, status: 'Verified', evidence: { kind: 'pr', ref: 'https://bitbucket.org/acme/payments/pull-requests/7' } });
     expect(await requirementsConfirm(s.t.deps, as(PAYCHAMP), { requirementId: s.req.id })).toMatchObject({ status: 'Verified', confirmedBy: { accountId: PAYCHAMP } });
+  });
+
+  it('security: a project champion manages no site-wide suppression rule, and decides no other project’s inbox item', async () => {
+    const s = await setup({ roleGroups: { projects: { PAY: { champion: ['pay-champions'] } } } });
+    expect(await suppressionsList(s.t.deps, { accountId: PAYCHAMP })).toMatchObject({ error: 'forbidden' });
+    expect(await suppressionsList(s.t.deps, { accountId: CHAMP })).not.toMatchObject({ error: 'forbidden' });
+    // The inbox's scope: a PAY champion sees and decides PAY only; a site champion every Threatline project; a Jira
+    // admin sees everything but decides nothing (separation of duties).
+    const policy = ((await s.t.deps.config.site()) as { ok: true; value: SitePolicy }).value;
+    await s.t.deps.config.setSite({ ...policy, enabledProjects: ['PAY', 'OPS'] });
+    expect(await inboxScope(s.t.deps, { accountId: PAYCHAMP }, true)).toEqual({ enabledProjects: ['PAY'], projects: ['PAY'] });
+    expect(await inboxScope(s.t.deps, { accountId: PAYCHAMP })).toEqual({ enabledProjects: ['PAY'], projects: ['PAY'] });
+    expect(await inboxScope(s.t.deps, { accountId: CHAMP }, true)).toEqual({ enabledProjects: ['PAY', 'OPS'] });
+    expect(await inboxScope(s.t.deps, { accountId: ADMIN })).toEqual({ enabledProjects: ['PAY', 'OPS'] });
+    expect(await inboxScope(s.t.deps, { accountId: ADMIN }, true)).toMatchObject({ error: 'forbidden' });
+    expect(await inboxScope(s.t.deps, { accountId: DEV })).toMatchObject({ error: 'forbidden' });
   });
 
   it('the admin roles view lists each role’s groups (site and project) with their members, every capability and the approval rules', async () => {

@@ -44,7 +44,7 @@ const invalid = (e: z.ZodError): ApiError => ({ error: 'validation', message: e.
  * Champions and Jira admins only, checked on every call; lookup failures grant nothing. A champion of some projects only
  * (a project role group, docs/ROLES.md) sees and decides only those projects' items; `projects` is then that list.
  */
-async function gate(deps: CoreDeps, v: InboxViewer, decide = false): Promise<{ enabledProjects: string[]; projects?: string[] } | ApiError> {
+export async function inboxScope(deps: CoreDeps, v: InboxViewer, decide = false): Promise<{ enabledProjects: string[]; projects?: string[] } | ApiError> {
   if (!v.accountId) return { error: 'not_found' };
   const policy = await deps.config.site();
   if (!policy.ok) return { error: 'unavailable' };
@@ -62,7 +62,7 @@ async function gate(deps: CoreDeps, v: InboxViewer, decide = false): Promise<{ e
 export async function inboxList(deps: CoreDeps, v: InboxViewer, payload: unknown): Promise<InboxDto | ApiError> {
   const p = ListSchema.safeParse(payload ?? {});
   if (!p.success) return invalid(p.error);
-  const allowed = await gate(deps, v);
+  const allowed = await inboxScope(deps, v);
   if ('error' in allowed) return allowed;
   const inbox = await buildInbox(deps, v.accountId, allowed.projects ? { projects: allowed.projects } : {});
   if (!inbox.ok) {
@@ -82,7 +82,7 @@ export async function inboxList(deps: CoreDeps, v: InboxViewer, payload: unknown
 export async function inboxDecide(deps: CoreDeps, v: InboxViewer, payload: unknown): Promise<InboxDecideDto | ApiError> {
   const p = DecideSchema.safeParse(payload);
   if (!p.success) return invalid(p.error);
-  const allowed = await gate(deps, v, true);
+  const allowed = await inboxScope(deps, v, true);
   if ('error' in allowed) return allowed;
   const op: InboxDecision = p.data.decision === 'confirm' ? { op: 'accept' } : { op: 'dismiss', reason: p.data.reason, ...(p.data.note ? { note: p.data.note } : {}) };
   const results: InboxItemResult[] = [];
