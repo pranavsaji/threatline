@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C430%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C434%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/line%20coverage-94.2%25-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-80.6%25-blue)
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28golden%20set%29-59%2F60-blue)
@@ -65,7 +65,7 @@ someone allowed to accept it.
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode works on sites with no AI at all. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
 | **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). Two controls added after an independent review: on 10 KEPs written in 2026, after the model's training data, the review finds 53.6% of the risks (71.4% with the full threat model), so the 84.9% on older KEPs is inflated by training data; and 21 of 25 long security-neutral 2026 KEPs are blocked, 10 of them by noise alone, so on long design documents Threatline over-blocks ([controls](docs/REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)). |
-| **Quality** | 2,430 tests in 192 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 56 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Quality** | 2,434 tests in 193 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 56 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -550,7 +550,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,430 tests in 192 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,434 tests in 193 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 94.2%, branch coverage 84.2%** of the server code (`pnpm test:cov`, 94.22% and 84.17% on 2026-12-04). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.
