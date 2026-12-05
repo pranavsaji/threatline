@@ -1,4 +1,4 @@
-import { appendLedger, type DismissalRow, ruleMatches, suggestSuppressions, SUPPRESSION_MAX_ACTIVE_PER_PROJECT, SUPPRESSION_WINDOW_DAYS, unhidden, type ActiveSuppression, type SuppressionSuggestion } from '@threatline/core';
+import { appendLedger, type DismissalRow, ruleMatches, suggestSuppressions, SUPPRESSION_MAX_ACTIVE_PER_PROJECT, SUPPRESSION_WINDOW_DAYS, unhidden, type ActiveSuppression, type SuppressionSuggestion, roleGroups } from '@threatline/core';
 import { appError, err, newId, ok, SUPPRESSION_MAX_DAYS, type AppError, type Result, type Review, type Stride, type SuppressionRule, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import type { JiraIssue } from '../adapters/jira.js';
@@ -27,7 +27,8 @@ export async function canManageSuppressions(deps: CoreDeps, accountId: string): 
   if (!policy.ok) return policy;
   const [admin, groups] = await Promise.all([deps.jira.isAdmin(accountId), deps.jira.groupsOf(accountId)]);
   if (admin.ok && admin.value) return ok(true);
-  if (groups.ok && groups.value.includes(policy.value.championGroup)) return ok(true);
+  // Site-wide champions only (docs/ROLES.md): a project's own champion does not manage the site's rules.
+  if (groups.ok && roleGroups(policy.value, 'champion').some((g) => groups.value.includes(g))) return ok(true);
   if (!admin.ok && !groups.ok) return admin;
   return ok(false);
 }

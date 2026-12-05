@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { DismissReasonSchema } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
-import { isChampion, isChampionOrAdmin } from '../services/roles.js';
+import { isChampion, siteRolesOf } from '../services/roles.js';
 import { buildInbox, decideInboxItem, INBOX_DECIDE_MAX, INBOX_PAGE, INBOX_PAGE_MAX, inboxPage, type Inbox, type InboxDecision } from '../services/inbox-service.js';
 import { apiError, type ApiError, type ApiErrorCode } from './errors.js';
 
@@ -40,15 +40,22 @@ const DecideSchema = z
 
 const invalid = (e: z.ZodError): ApiError => ({ error: 'validation', message: e.issues.slice(0, 3).map((i) => `${i.path.join('.') || 'request'}: ${i.message}`).join('; ') });
 
-/** Champions and Jira admins only, checked on every call; lookup failures grant nothing. */
-async function gate(deps: CoreDeps, v: InboxViewer, decide = false): Promise<{ enabledProjects: string[] } | ApiError> {
+/**
+ * Champions and Jira admins only, checked on every call; lookup failures grant nothing. A champion of some projects only
+ * (a project role group, docs/ROLES.md) sees and decides only those projects' items; `projects` is then that list.
+ */
+async function gate(deps: CoreDeps, v: InboxViewer, decide = false): Promise<{ enabledProjects: string[]; projects?: string[] } | ApiError> {
   if (!v.accountId) return { error: 'not_found' };
   const policy = await deps.config.site();
   if (!policy.ok) return { error: 'unavailable' };
-  if (!(await isChampionOrAdmin(deps, v.accountId, policy.value))) return { error: 'forbidden', message: 'Only security champions and Jira admins can open the champion inbox.' };
+  const site = await siteRolesOf(deps, v.accountId, policy.value);
+  if (!site.roles.includes('champion') && !site.roles.includes('admin')) return { error: 'forbidden', message: 'Only security champions and Jira admins can open the champion inbox.' };
   // Separation of duties, as in the issue panel: a Jira admin can see the inbox, but only a champion decides.
-  if (decide && !(await isChampion(deps, v.accountId, policy.value))) return { error: 'forbidden', message: 'Only a security champion can confirm or dismiss these threats.' };
-  return { enabledProjects: policy.value.enabledProjects };
+  if (decide && !site.roles.includes('champion')) return { error: 'forbidden', message: 'Only a security champion can confirm or dismiss these threats.' };
+  const siteWide = (await isChampion(deps, v.accountId, policy.value)) || (!decide && site.roles.includes('admin'));
+  if (siteWide) return { enabledProjects: policy.value.enabledProjects };
+  const projects = site.championProjects;
+  return { enabledProjects: policy.value.enabledProjects.filter((k) => projects.includes(k)), projects };
 }
 
 /** `inbox.list`: one page of the champion inbox (threats waiting for a champion across projects), most urgent first. */
@@ -57,7 +64,7 @@ export async function inboxList(deps: CoreDeps, v: InboxViewer, payload: unknown
   if (!p.success) return invalid(p.error);
   const allowed = await gate(deps, v);
   if ('error' in allowed) return allowed;
-  const inbox = await buildInbox(deps, v.accountId);
+  const inbox = await buildInbox(deps, v.accountId, allowed.projects ? { projects: allowed.projects } : {});
   if (!inbox.ok) {
     log('inbox.failed', { code: inbox.error.code });
     return { error: 'unavailable' };

@@ -114,6 +114,9 @@ export interface AdminPolicyDto {
 
 const name = z.string().trim().min(1).max(255);
 const ACCOUNT_ID = /^[A-Za-z0-9:_-]{1,128}$/;
+/** Policy fields that decide who may do what: recorded with their values when they change. */
+const ACCESS_FIELDS: ReadonlyArray<keyof SitePolicy> = ['techLeadGroup', 'championGroup', 'roleGroups', 'approvalRules', 'breakGlassApprovals', 'independentVerification', 'fixCheckReleases', 'reviewAuthors', 'techLeadMaxSeverity'];
+
 const AdminPolicySchema = SitePolicySchema.superRefine((p, ctx) => {
   const bad = p.enabledProjects.find((k) => !PROJECT_KEY.test(k));
   if (bad !== undefined) ctx.addIssue({ code: 'custom', path: ['enabledProjects'], message: `"${bad.slice(0, 40)}" is not a Jira project key (like PAY).` });
@@ -123,6 +126,11 @@ const AdminPolicySchema = SitePolicySchema.superRefine((p, ctx) => {
   if (p.reviewIssueTypes.some((t) => !name.safeParse(t).success)) ctx.addIssue({ code: 'custom', path: ['reviewIssueTypes'], message: 'Work type names cannot be empty.' });
   const badAuthor = (p.reviewAuthors ?? []).find((x) => !ACCOUNT_ID.test(x));
   if (badAuthor !== undefined) ctx.addIssue({ code: 'custom', path: ['reviewAuthors'], message: `"${badAuthor.slice(0, 40)}" is not an Atlassian account ID.` });
+  // Approval rules may make approvals stricter, never weaker at the top: High and Critical always need a champion.
+  for (const sev of ['High', 'Critical'] as const)
+    if (p.approvalRules?.[sev]?.approver === 'tech_lead') ctx.addIssue({ code: 'custom', path: ['approvalRules', sev], message: `${sev} risk acceptances always need a security champion.` });
+  for (const [project, groups] of Object.entries(p.roleGroups?.projects ?? {}))
+    for (const g of [...(groups.champion ?? []), ...(groups.tech_lead ?? [])]) if (!name.safeParse(g).success) ctx.addIssue({ code: 'custom', path: ['roleGroups', 'projects', project], message: 'A group name cannot be empty.' });
   for (const g of ['techLeadGroup', 'championGroup'] as const)
     if (!name.safeParse(p[g]).success) ctx.addIssue({ code: 'custom', path: [g], message: g === 'championGroup' ? 'Name the security champions group.' : 'Name the tech leads group.' });
   // canApprove needs a champion for High and above whatever this says; refuse a cap that would claim otherwise.
@@ -195,8 +203,13 @@ export async function adminSetPolicy(deps: CoreDeps, a: Admin, payload: unknown)
     const p = await deps.jira.projectInfo(key);
     if (!p.ok) return p.error.code === 'not_found' || p.error.code === 'forbidden' || p.error.code === 'validation' ? { error: 'validation', message: `Jira project ${key} was not found.` } : apiError(p.error);
   }
-  const fields = (Object.keys(next) as Array<keyof SitePolicy>).filter((k) => JSON.stringify(next[k]) !== JSON.stringify(current.value[k])).sort();
-  const row = await appendLedger(deps.ledger, deps.clock, 'policy.changed', { fields }, a.accountId);
+  const keys = [...new Set([...Object.keys(next), ...Object.keys(current.value)])] as Array<keyof SitePolicy>;
+  const fields = keys.filter((k) => JSON.stringify(next[k]) !== JSON.stringify(current.value[k])).sort();
+  // Who holds which role, and who may approve what, is recorded with its old and new values (group names and rules,
+  // never secrets), so the ledger answers "who was given champion rights, and by whom" (docs/ROLES.md).
+  const access = fields.filter((f) => ACCESS_FIELDS.includes(f));
+  const changes = Object.fromEntries(access.map((f) => [f, { from: current.value[f] ?? null, to: next[f] ?? null }]));
+  const row = await appendLedger(deps.ledger, deps.clock, 'policy.changed', { fields, ...(access.length ? { changes } : {}) }, a.accountId);
   if (!row.ok) return apiError(row.error);
   const saved = await deps.config.setSite(next);
   if (!saved.ok) return apiError(saved.error);

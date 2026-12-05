@@ -152,11 +152,11 @@ function cluster(rows: readonly InboxRow[], threats: ReadonlyMap<string, Pick<Th
  * on the latest, settled review of work items in enabled projects that the viewer can browse, without the ones resting
  * only on sources they cannot open. Reads one bounded, indexed query plus the facts of the reviews it found.
  */
-export async function buildInbox(deps: CoreDeps, accountId: string, opts: { scan?: number } = {}): Promise<Result<Inbox>> {
+export async function buildInbox(deps: CoreDeps, accountId: string, opts: { scan?: number; /** A project champion's projects: only their items (docs/ROLES.md). */ projects?: readonly string[] } = {}): Promise<Result<Inbox>> {
   const scan = opts.scan ?? INBOX_SCAN;
   const policy = await deps.config.site();
   if (!policy.ok) return policy;
-  const enabled = new Set(policy.value.enabledProjects);
+  const enabled = new Set(policy.value.enabledProjects.filter((k) => !opts.projects || opts.projects.includes(k)));
   const found = await deps.reviews.needsHuman(scan);
   if (!found.ok) return found;
   // A doubted threat listed for information on a change with no security impact (core/impact.ts) waits for no one.

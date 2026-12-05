@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ACCEPTANCE_EVENTS, rebuildAcceptances, type ApproverNeeded } from '@threatline/core';
 import type { AcceptanceState } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
-import { BREAK_GLASS_MAX_HOURS, BREAK_GLASS_MIN_REASON, breakGlass, decideAcceptance, requestAcceptance, revokeAcceptance } from '../services/acceptance-service.js';
+import { BREAK_GLASS_MAX_HOURS, BREAK_GLASS_MIN_REASON, breakGlass, confirmBreakGlass, decideAcceptance, requestAcceptance, revokeAcceptance } from '../services/acceptance-service.js';
 import { apiError, type ApiError } from './errors.js';
 import { authorise, type Viewer } from './panel.js';
 import { threatVisible } from '../services/requirements-service.js';
@@ -72,12 +72,24 @@ export async function acceptanceRevoke(deps: CoreDeps, v: Viewer, payload: unkno
 }
 
 /** `override.breakglass` (EN-8): the work item is the panel's; a different issueId in the payload is refused. */
-export async function breakGlassOverride(deps: CoreDeps, v: Viewer, payload: unknown): Promise<{ entryHash: string; until: string } | ApiError> {
+export async function breakGlassOverride(deps: CoreDeps, v: Viewer, payload: unknown): Promise<{ entryHash: string; until: string } | { entryHash: string; pending: true; requestId: string } | ApiError> {
   const p = BreakGlassSchema.safeParse(payload);
   if (!p.success) return invalid(p.error);
   if (p.data.issueId && p.data.issueId !== v.issueId) return { error: 'validation', message: 'issueId: an override applies to the work item this panel is open on.' };
   const auth = await authorise(deps, v, 'browse');
   if ('error' in auth) return auth;
   const r = await breakGlass(deps, v, auth.issue, { reason: p.data.reason, hours: p.data.hours });
+  return r.ok ? r.value : apiError(r.error);
+}
+
+const ConfirmOverrideSchema = z.object({ requestId: z.string().regex(/^bg_[0-9a-f-]{36}$/, 'requestId must be a break-glass request id') }).strict();
+
+/** `override.confirm` (docs/ROLES.md): the second person of a two-person break-glass override, on this panel's work item. */
+export async function overrideConfirm(deps: CoreDeps, v: Viewer, payload: unknown): Promise<{ entryHash: string; until: string } | ApiError> {
+  const p = ConfirmOverrideSchema.safeParse(payload);
+  if (!p.success) return invalid(p.error);
+  const auth = await authorise(deps, v, 'browse');
+  if ('error' in auth) return auth;
+  const r = await confirmBreakGlass(deps, v, auth.issue, { requestId: p.data.requestId });
   return r.ok ? r.value : apiError(r.error);
 }

@@ -67,7 +67,7 @@ export async function fixCheckConfirm(deps: CoreDeps, v: Viewer, payload: unknow
   if ('error' in auth) return auth;
   const policy = await deps.config.site();
   if (!policy.ok) return { error: 'unavailable' };
-  if (!(await isChampion(deps, v.accountId, policy.value))) return { error: 'forbidden', message: 'Only a security champion can confirm a fix the check could not show.' };
+  if (!(await isChampion(deps, v.accountId, policy.value, v.issueId))) return { error: 'forbidden', message: 'Only a security champion can confirm a fix the check could not show.' };
   // Like accepting a risk: only for a requirement whose threat this champion can see (its sources may be restricted).
   const req = await deps.requirements.get(p.data.requirementId);
   if (!req.ok) return { error: 'unavailable' };
