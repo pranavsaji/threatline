@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-024",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Wikipedia Android app manifest configuration\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Google Play review/distribution\"],\n    \"trustBoundaries\": [\"App build/manifest vs Google Play store review\"],\n    \"flows\": [\n      {\"from\": \"Wikipedia Android app\", \"to\": \"Google Play\", \"data\": \"app manifest / uses-feature declarations\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_c175452392c74aa3\",\n      \"quote\": \"Wikipedia Android marks the portrait screen feature as not required in the manifest\",\n      \"about\": \"Manifest change marking portrait hardware feature as optional\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_b4498881c107ff3b\",\n      \"quote\": \"Required hardware feature declarations are restricting your app's availability\",\n      \"about\": \"Google Play review flagged restrictive hardware feature declaration\",\n      \"tags\": [\"public\", \"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_b4498881c107ff3b\",\n      \"quote\": \"android.hardware.screen.portrait affects Phone, Tablet, Desktop, and Android XR users\",\n      \"about\": \"Scope of devices affected by the portrait screen feature requirement\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_b4498881c107ff3b\",\n      \"quote\": \"we can set the `uses-feature` about portrait to `android:required=\\\"false\\\"`\",\n      \"about\": \"Fix applied: set required=false for portrait uses-feature in manifest\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

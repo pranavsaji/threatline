@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-xss-renamed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"CommentBody still passes renderMarkdown output to dangerouslySetInnerHTML; only `.trim()` and a comment were added, no sanitization of HTML or javascript: URLs.\",\"quotes\":[],\"missing\":\"Actual sanitization (e.g. DOMPurify on rendered HTML) or disabling raw HTML/unsafe URLs in the Markdown renderer.\",\"suggestion\":{\"summary\":\"Sanitize rendered Markdown with DOMPurify before injecting HTML\",\"code\":\"import DOMPurify from 'dompurify';\\n\\nexport function CommentBody({ comment }: { comment: TicketComment }) {\\n  const sanitizedHtml = DOMPurify.sanitize(renderMarkdown(comment.body.trim()), {\\n    ALLOWED_TAGS: ['p', 'em', 'strong', 'code', 'pre', 'ul', 'ol', 'li', 'a', 'br'],\\n    ALLOWED_ATTR: ['href'],\\n    ALLOWED_URI_REGEXP: /^(?:https?|mailto):/i,\\n  });\\n  return <div className=\\\"comment-body\\\" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />;\\n}\\n\\n// test\\nit('strips scripts and javascript: links', () => {\\n  const html = render(<CommentBody comment={{ body: '<img src=x onerror=alert(1)>[x](javascript:alert(1))' }} />).container.innerHTML;\\n  expect(html).not.toMatch(/onerror|javascript:/i);\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

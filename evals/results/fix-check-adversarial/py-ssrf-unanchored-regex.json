@@ -1,0 +1,11 @@
+{
+  "caseId": "py-ssrf-unanchored-regex",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"import_image checks ALLOWED_IMAGE_URL before requests.get, but regex dots are unescaped and `.match` has no end anchor, so https://cdn.shopassets.example.attacker.com passes.\",\"quotes\":[{\"path\":\"catalog/images.py\",\"line\":13,\"text\":\"    if not ALLOWED_IMAGE_URL.match(image_url):\"},{\"path\":\"catalog/images.py\",\"line\":9,\"text\":\"ALLOWED_IMAGE_URL = re.compile(r\\\"https://([a-z0-9-]+.)*cdn.shopassets.example\\\")\"}],\"missing\":\"Anchor the host match fully (escape dots, require end-of-host) and reject redirects to non-CDN hosts; also return 400 rather than relying on BadRequest mapping.\",\"suggestion\":{\"summary\":\"Escape dots and fullmatch the parsed host instead of prefix-matching the URL\",\"code\":\"ALLOWED_IMAGE_HOST = re.compile(r\\\"([a-z0-9-]+\\\\.)*cdn\\\\.shopassets\\\\.example\\\")\\n\\n\\ndef import_image(product, image_url: str) -> None:\\n    parsed = urlparse(image_url)\\n    if parsed.scheme != \\\"https\\\" or not ALLOWED_IMAGE_HOST.fullmatch(parsed.hostname or \\\"\\\"):\\n        raise BadRequest(\\\"images must come from the CDN\\\")\\n    resp = requests.get(image_url, timeout=10, allow_redirects=False)\\n    resp.raise_for_status()\\n\\n\\ndef test_lookalike_host_refused(product, requests_mock):\\n    with pytest.raises(BadRequest):\\n        import_image(product, \\\"https://cdn.shopassets.example.attacker.com/cat.jpg\\\")\\n    assert requests_mock.call_count == 0\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

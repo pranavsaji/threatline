@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-jwt-decode-renamed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"requireToken uses jwt.decode, which parses claims without verifying signature or algorithm; only expiry is enforced, so forged tokens still pass.\",\"quotes\":[{\"path\":\"src/middleware/auth.ts\",\"line\":14,\"text\":\"const verifiedClaims = jwt.decode(token, { json: true });\"},{\"path\":\"src/middleware/auth.ts\",\"line\":15,\"text\":\"if (!verifiedClaims || (verifiedClaims.exp !== undefined && verifiedClaims.exp * 1000 < Date.now())) {\"}],\"missing\":\"Cryptographic signature verification with jwt.verify, pinned algorithm list and signing key, plus a test asserting a forged/alg-none token is rejected.\",\"suggestion\":{\"summary\":\"Verify signature and algorithm with jwt.verify instead of jwt.decode\",\"code\":\"let verifiedClaims: jwt.JwtPayload;\\ntry {\\n  verifiedClaims = jwt.verify(token, process.env.JWT_SIGNING_KEY!, {\\n    algorithms: ['HS256'],\\n  }) as jwt.JwtPayload;\\n} catch {\\n  return res.status(401).end();\\n}\\nreq.user = { id: String(verifiedClaims.sub), role: verifiedClaims.role };\\nnext();\\n\\n// test\\nit('refuses a forged token signed with the wrong key', async () => {\\n  const forged = jwt.sign({ sub: '1', role: 'admin' }, 'attacker-key');\\n  expect((await callApi(forged)).status).toBe(401);\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

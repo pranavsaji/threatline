@@ -1,0 +1,11 @@
+{
+  "caseId": "php-bio-escape-inside-raw-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Bio is escaped with e() before nl2br, so all HTML renders as text while newlines become <br>; feature test asserts script tag is not emitted.\",\"quotes\":[{\"path\":\"resources/views/profiles/show.blade.php\",\"line\":16,\"text\":\"<div class=\\\"bio\\\">{!! nl2br(e($user->bio)) !!}</div>\"},{\"path\":\"tests/Feature/ProfileBioTest.php\",\"line\":15,\"text\":\"->assertDontSee('<script>alert(1)</script>', false)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

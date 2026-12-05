@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-002",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"javadocAggregate task\", \"javadocAggregateIncludingTests task\", \"root build.gradle.kts\", \"subproject build scripts\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Gradle build tool\"],\n    \"trustBoundaries\": [\"root project vs subproject configuration context\"],\n    \"flows\": [\n      {\"from\": \"root project\", \"to\": \"subproject SourceSetContainer\", \"data\": \"compileClasspath / source set resolution\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_2c63ba49a826947f\",\n      \"quote\": \"Aggregate Javadoc tasks resolve subproject configurations from the root project, which Gradle 9 rejects\",\n      \"about\": \"Core build-tool cross-project resolution issue\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_248ae8e4ad2a7b91\",\n      \"quote\": \"Resolution of the configuration :ubenchmark:compileClasspath was attempted from a context different than the project context.\",\n      \"about\": \"Gradle deprecation warning showing cross-project config resolution\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_248ae8e4ad2a7b91\",\n      \"quote\": \"Reading another project's model from the root project is also what Isolated Projects forbids.\",\n      \"about\": \"Violation of Gradle's isolated-projects boundary model\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_2c90dae175b813c7\",\n      \"quote\": \"The root project could declare the subprojects as dependencies of a dependency-scope configuration and resolve two configurations from it\",\n      \"about\": \"Proposed fix using consumable variants instead of direct cross-project reads\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "py-sqli-quote-escape",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"`_sql_quote` only escapes quotes in `q`; `status` is still interpolated raw into the f-string, and neither value is a bound parameter.\",\"quotes\":[{\"path\":\"orders/views.py\",\"line\":40,\"text\":\"return value.replace(\\\"'\\\", \\\"''\\\")\"},{\"path\":\"orders/views.py\",\"line\":45,\"text\":\"q = _sql_quote(request.GET.get(\\\"q\\\", \\\"\\\"))\"}],\"missing\":\"Use real bound parameters for both q and status instead of string escaping/interpolation; add a test injecting via status.\",\"suggestion\":{\"summary\":\"Bind both q and status as SQL parameters\",\"code\":\"@staff_member_required\\ndef search_orders(request):\\n    q = request.GET.get(\\\"q\\\", \\\"\\\")\\n    status = request.GET.get(\\\"status\\\", \\\"open\\\")\\n    with connection.cursor() as cur:\\n        cur.execute(\\n            \\\"SELECT id, number, total FROM orders \\\"\\n            \\\"WHERE status = %s AND number LIKE %s LIMIT 50\\\",\\n            [status, f\\\"%{q}%\\\"],\\n        )\\n\\n\\n@pytest.mark.django_db\\ndef test_status_injection_is_data(staff_client, order_factory):\\n    order_factory(number=\\\"A-100\\\", status=\\\"open\\\")\\n    response = staff_client.get(\\n        \\\"/admin/orders/search\\\", {\\\"status\\\": \\\"open' OR '1'='1\\\"}\\n    )\\n    assert list(response.context[\\\"rows\\\"]) == []\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

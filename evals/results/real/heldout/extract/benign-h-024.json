@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-024",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"ChatMessageStatistics.svelte component (webui chat UI)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Agentic/chat engine\", \"to\": \"ChatMessageStatistics.svelte\", \"data\": \"token counts, timing/turns, tool call stats\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_d69396788b91d6f6\",\n      \"quote\": \"webui: Use toLocaleString() format consistently across chat message statistics\",\n      \"about\": \"Jira issue describing formatting change in chat statistics UI\",\n      \"tags\": [\"llm\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_544fa752aa4039e4\",\n      \"quote\": \"tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessageStatistics/ChatMessageStatistics.svelte\",\n      \"about\": \"File path of chat statistics display component\",\n      \"tags\": [\"llm\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_544fa752aa4039e4\",\n      \"quote\": \"tokensPerSecond\\n- agenticTimings!.toolCallsCount\\n- agenticToolsPerSecond\\n- agenticTimings!.turns\\n- promptTokens\\n- promptTokensPerSecond\",\n      \"about\": \"Stats fields displayed: tool call counts, timings, token metrics\",\n      \"tags\": [\"llm\", \"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

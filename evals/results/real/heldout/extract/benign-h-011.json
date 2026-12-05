@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-011",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Paragraph Editor (New UI)\", \"Paragraph event handler (PARAGRAPH_ADDED/PARAGRAPH_MOVED)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User action (clone/insert paragraph)\", \"to\": \"Paragraph event handler\", \"data\": \"paragraph focus state\"},\n      {\"from\": \"Paragraph event handler\", \"to\": \"Paragraph Editor (New UI)\", \"data\": \"editor focus/setValue call\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_4f403560da6f7e46\",\n      \"quote\": \"Cursor not placed in the editor after cloning/inserting a paragraph (New UI)\",\n      \"about\": \"Bug ticket title describing editor focus issue in New UI\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_6ccef390bcad3732\",\n      \"quote\": \"the cursor stays on the wrapper element instead of the editor - you have to click before typing\",\n      \"about\": \"Describes UI component hierarchy (wrapper element vs editor)\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_6ccef390bcad3732\",\n      \"quote\": \"The PARAGRAPH_ADDED handler only sets `paragraph.focus = true`, which doesn't focus the editor when it's created on the same tick\",\n      \"about\": \"Internal event handler logic for paragraph creation\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_6ccef390bcad3732\",\n      \"quote\": \"skip dirty-marking on programmatic setValue so the cloned content isn't lost\",\n      \"about\": \"Editor state management for cloned content\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

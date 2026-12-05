@@ -97,7 +97,8 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
 - A review a developer cannot talk their way out of, that still explains itself in plain language.
 - Signed attestations: change one character in the pull request and the merge check fails.
 - A fix check that reads the code: on 22 real and fake fixes in four languages it called none of the 14 fake or
-  incomplete ones fixed; it never verifies an open requirement, and its "fixed" (or a champion) is what lets a developer's own verification count.
+  incomplete ones fixed, and 1 of 64 in an adversarial set written blind to it (111 cases, eight languages); it never
+  verifies an open requirement, and its "fixed" (or a champion) is what lets a developer's own verification count.
 - An eval harness with recorded runs, a judge and a grader, and a CI gate that replays the production model's recordings
   and fails if recall, high-severity recall, judged precision or injection resistance drops.
 - A real-world eval we did not write: 44 real designs, 12 expert threat models and 90 real harmless tickets, two sets of

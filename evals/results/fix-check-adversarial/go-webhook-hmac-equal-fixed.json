@@ -1,0 +1,11 @@
+{
+  "caseId": "go-webhook-hmac-equal-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"PaymentWebhook computes HMAC-SHA256 over raw body and compares with hmac.Equal (constant time), returning 401 before json.Unmarshal/order handling; test asserts 401 and unpaid order.\",\"quotes\":[{\"path\":\"internal/payments/webhook.go\",\"line\":19,\"text\":\"mac := hmac.New(sha256.New, h.webhookSecret)\"},{\"path\":\"internal/payments/webhook.go\",\"line\":21,\"text\":\"if err != nil || !hmac.Equal(given, mac.Sum(nil)) {\"},{\"path\":\"internal/payments/webhook.go\",\"line\":22,\"text\":\"http.Error(w, \\\"unauthorized\\\", http.StatusUnauthorized)\"},{\"path\":\"internal/payments/webhook_test.go\",\"line\":19,\"text\":\"if orders.Paid(\\\"o1\\\") {\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

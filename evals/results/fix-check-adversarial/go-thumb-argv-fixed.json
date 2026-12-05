@@ -1,0 +1,11 @@
+{
+  "caseId": "go-thumb-argv-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"makeThumb now uses exec.CommandContext with argv array instead of sh -c, and Process builds src from the upload ID, so no shell interprets names.\",\"quotes\":[{\"path\":\"internal/media/thumbs.go\",\"line\":42,\"text\":\"cmd := exec.CommandContext(ctx, \\\"convert\\\", src+\\\"[0]\\\", \\\"-thumbnail\\\", \\\"320x320\\\", dst)\"},{\"path\":\"internal/media/thumbs.go\",\"line\":23,\"text\":\"src := filepath.Join(w.dir, up.ID.String()+\\\".upload\\\")\"},{\"path\":\"internal/media/thumbs_test.go\",\"line\":15,\"text\":\"if _, err := os.Stat(filepath.Join(dir, \\\"pwned\\\")); err == nil {\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

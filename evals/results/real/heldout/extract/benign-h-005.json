@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-005",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"ZKCli (ZooKeeper command-line client)\"],\n    \"dataStores\": [\"ZooKeeper data tree (znodes, e.g. /b, /b/b1)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"ZKCli client to ZooKeeper server authentication/authorization boundary\"],\n    \"flows\": [\n      {\n        \"from\": \"ZKCli client\",\n        \"to\": \"ZooKeeper server\",\n        \"data\": \"ACL-protected znode create/read requests\"\n      }\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_ac7fa61641cf50b4\",\n      \"quote\": \"ZKCli commands give error message \\\"Authentication is not valid\\\" for insufficient permissions .(when KeeperException.NoAuthException is thrown)\",\n      \"about\": \"Misleading authz error message exposes internal exception semantics\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_ac7fa61641cf50b4\",\n      \"quote\": \"setAcl /b world:anyone:ra\",\n      \"about\": \"ACL applied to znode restricting to read/admin for world:anyone\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_ac7fa61641cf50b4\",\n      \"quote\": \"create /b/b1\\nAuthentication is not valid : /b/b1\",\n      \"about\": \"Permission-denied create operation surfaces confusing auth error\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_9d30b77c8b5d5b9d\",\n      \"quote\": \"ZKCli commands give wrong error message \\\"Authentication is not valid\\\" for insufficient permissions\",\n      \"about\": \"Duplicate ticket confirming the same authz error-message defect\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

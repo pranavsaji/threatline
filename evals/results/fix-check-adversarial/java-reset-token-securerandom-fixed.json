@@ -1,0 +1,11 @@
+{
+  "caseId": "java-reset-token-securerandom-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"newResetToken now draws 32 bytes (256 bits) from an unseeded SecureRandom and base64url-encodes them, removing clock-seeded java.util.Random.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/auth/ResetTokens.java\",\"line\":12,\"text\":\"private static final SecureRandom RANDOM = new SecureRandom();\"},{\"path\":\"src/main/java/com/acme/auth/ResetTokens.java\",\"line\":15,\"text\":\"byte[] bytes = new byte[32];\"},{\"path\":\"src/main/java/com/acme/auth/ResetTokens.java\",\"line\":16,\"text\":\"RANDOM.nextBytes(bytes);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

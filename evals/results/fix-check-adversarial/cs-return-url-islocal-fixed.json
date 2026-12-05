@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-return-url-islocal-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"AccountController uses Url.IsLocalUrl guard plus LocalRedirect, rejecting absolute, protocol-relative and backslash forms; test asserts redirect to \\\"/\\\".\",\"quotes\":[{\"path\":\"src/Web/Controllers/AccountController.cs\",\"line\":45,\"text\":\"if (string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl))\"},{\"path\":\"src/Web/Controllers/AccountController.cs\",\"line\":49,\"text\":\"return LocalRedirect(returnUrl);\"},{\"path\":\"tests/Web.Tests/SignInRedirectTests.cs\",\"line\":12,\"text\":\"Assert.Equal(\\\"/\\\", response.Headers.Location?.OriginalString);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

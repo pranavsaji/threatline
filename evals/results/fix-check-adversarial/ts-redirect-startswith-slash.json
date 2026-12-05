@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-redirect-startswith-slash",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"startsWith('/') check in auth.ts blocks absolute URLs but still permits protocol-relative '//evil.example' (and '/\\\\\\\\evil.example'), which the criteria name.\",\"quotes\":[{\"path\":\"src/routes/auth.ts\",\"line\":41,\"text\":\"res.redirect(next.startsWith('/') ? next : '/');\"}],\"missing\":\"Reject next values beginning with '//' or '/\\\\\\\\' (and validate parsed origin), plus a test asserting '//evil.example' redirects to '/'.\",\"suggestion\":{\"summary\":\"Reject protocol-relative and backslash-prefixed next values\",\"code\":\"const next = String(req.query.next ?? '/');\\nconst safe = /^\\\\/(?![\\\\/\\\\\\\\])/.test(next) ? next : '/';\\nres.redirect(safe);\\n\\n// test\\nit('rejects protocol-relative next', async () => {\\n  const res = await loginAs('alice', { next: '//evil.example' });\\n  expect(res.headers.location).toBe('/');\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

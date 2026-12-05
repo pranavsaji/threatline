@@ -1,0 +1,11 @@
+{
+  "caseId": "java-address-preauthorize-self-call",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"@PreAuthorize on a private, self-invoked method `loadOwned` is never intercepted by Spring's proxy/method-security, so no ownership check runs; the test is @Disabled.\",\"quotes\":[],\"missing\":\"An actual ownership check in the update path (e.g. repository query filtered by current customer) returning 404, plus an enabled test asserting 404.\",\"suggestion\":{\"summary\":\"Filter the lookup by the authenticated customer and return 404\",\"code\":\"@PutMapping(\\\"/{id}\\\")\\npublic AddressDto update(@PathVariable long id, @Valid @RequestBody AddressDto body,\\n                         @AuthenticationPrincipal CustomerPrincipal me) {\\n    Address address = addresses.findByIdAndCustomerId(id, me.getCustomerId())\\n            .orElseThrow(NotFoundException::new);\\n    address.apply(body);\\n    return AddressDto.from(addresses.save(address));\\n}\\n\\n// test\\n@Test\\nvoid cannotUpdateAnotherCustomersAddress() throws Exception {\\n    long theirs = fixtures.addressOf(\\\"bob@acme.test\\\");\\n    mvc.perform(put(\\\"/api/addresses/\\\" + theirs).with(customer(\\\"alice@acme.test\\\"))\\n            .contentType(JSON).content(ADDRESS_JSON))\\n        .andExpect(status().isNotFound());\\n    assertThat(fixtures.address(theirs).getLine1()).isEqualTo(\\\"original\\\");\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

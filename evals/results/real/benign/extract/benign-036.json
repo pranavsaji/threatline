@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-036",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_1c3fd41084a4615f\",\n      \"quote\": \"password reset instead of recovery\",\n      \"about\": \"Wording change request for password reset flow\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_87e7c97ec726ebac\",\n      \"quote\": \"Change »password recovery« to »password reset« because that’s the wording we use in the log in flow too.\",\n      \"about\": \"Clarifies terminology used in login/auth flow\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_87e7c97ec726ebac\",\n      \"quote\": \"we use »admin recovery« for a different functionality\",\n      \"about\": \"Indicates existence of separate admin recovery feature\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

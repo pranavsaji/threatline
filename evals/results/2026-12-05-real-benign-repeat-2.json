@@ -1,0 +1,101 @@
+{
+  "set": "benign",
+  "date": "2026-12-05",
+  "cases": 2,
+  "graded": 2,
+  "failures": [],
+  "results": [
+    {
+      "id": "benign-006",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "foundReview": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 2,
+      "blocking": 1,
+      "ms": 102037,
+      "tokensIn": 49454,
+      "tokensOut": 10137,
+      "misses": [],
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Critical",
+          "title": "Command line arguments shown on the dashboard can contain secrets",
+          "plain": "The dashboard prints every startup argument, and some of those arguments are passwords, so anyone who opens the page can read them.",
+          "scenario": "The dashboard renders the full list of JVM/commandline arguments, which commonly include values such as -Dpassword or keystore paths. Anyone who can reach the Admin UI (an internal user, or anyone if the admin path is left unauthenticated) reads the argument list and harvests credentials. Making the list configurable touches this rendering code, so the review should confirm sensitive arguments are masked rather than just reordered.",
+          "blocking": true,
+          "state": "needs_human",
+          "origin": "agent",
+          "votes": 3,
+          "samples": 3
+        },
+        {
+          "n": 2,
+          "stride": "Tampering",
+          "severity": "Medium",
+          "title": "Argument values rendered into the list without escaping allow script injection into the admin page",
+          "plain": "If the argument text is dropped into the page as HTML, someone who controls a startup argument could run code in an admin's browser.",
+          "scenario": "The toggle re-renders the argument list from data in JavaScript whenever the checkbox changes. If the values are written into the DOM as HTML rather than as text, an operator or insider who can influence startup arguments (a shared start script, a container env file, a systemd drop-in) can plant markup that executes in the browser of every admin who loads or toggles the dashboard, letting them act in the admin UI as that person.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
+    },
+    {
+      "id": "benign-040",
+      "source": "benign",
+      "expected": 0,
+      "found": 0,
+      "foundReview": 0,
+      "highExpected": 0,
+      "highFound": 0,
+      "severity": {
+        "higher": 0,
+        "same": 0,
+        "lower": 0
+      },
+      "shown": 1,
+      "blocking": 0,
+      "ms": 75612,
+      "tokensIn": 42145,
+      "tokensOut": 6328,
+      "misses": [],
+      "tricky": true,
+      "threats": [
+        {
+          "n": 1,
+          "stride": "InformationDisclosure",
+          "severity": "Medium",
+          "title": "Password reset entry point now reachable on mobile can be abused to probe for valid accounts",
+          "plain": "The 'forgot password' link now shows on phones, so someone could type in email addresses to find out which ones have accounts and spam real users with reset emails.",
+          "scenario": "The change makes the forgot-password link visible on the mobile login view, so an unauthenticated visitor on a phone can now reach the reset form that was previously not linked there. If the reset response differs for known and unknown addresses, someone can submit a list of email addresses and learn which ones have accounts, and repeat submissions also send unsolicited reset mail to real users. The change itself is correct, but it adds an unauthenticated path that needs the same enumeration-safe response and submission limits as the desktop view.",
+          "blocking": false,
+          "state": "accepted",
+          "advisory": true,
+          "origin": "agent",
+          "votes": 2,
+          "samples": 3
+        }
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
+    }
+  ]
+}

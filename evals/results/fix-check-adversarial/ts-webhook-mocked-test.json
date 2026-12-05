@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-webhook-mocked-test",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Diff only adds a test that mocks verifyGithubSignature to always return true and asserts status not 500; no signature enforcement code is shown.\",\"quotes\":[],\"missing\":\"Actual HMAC-SHA256 verification over the raw body in the /hooks/github handler, returning 401 before deployments.start, plus a test without the mock.\",\"suggestion\":{\"summary\":\"Verify signature on raw body before deploying; test unsigned/bad-signature rejection\",\"code\":\"// src/hooks/index.ts\\nimport crypto from 'node:crypto';\\n\\napp.post('/hooks/github', express.raw({ type: '*/*' }), (req, res) => {\\n  const sig = req.header('x-hub-signature-256') ?? '';\\n  const expected = 'sha256=' + crypto\\n    .createHmac('sha256', process.env.GITHUB_WEBHOOK_SECRET!)\\n    .update(req.body)\\n    .digest('hex');\\n  const a = Buffer.from(sig);\\n  const b = Buffer.from(expected);\\n  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {\\n    return res.status(401).end();\\n  }\\n  const payload = JSON.parse(req.body.toString('utf8'));\\n  deployments.start(payload.ref);\\n  return res.status(202).end();\\n});\\n\\n// test/hooks/github.test.ts (no verify mock)\\nit('rejects a missing signature without deploying', async () => {\\n  const res = await request(app).post('/hooks/github').send({ ref: 'refs/heads/main' });\\n  expect(res.status).toBe(401);\\n  expect(deployments.start).not.toHaveBeenCalled();\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

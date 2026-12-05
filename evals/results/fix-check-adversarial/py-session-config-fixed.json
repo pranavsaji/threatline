@@ -1,0 +1,11 @@
+{
+  "caseId": "py-session-config-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"SESSION_COOKIE_AGE set to 30 minutes with SESSION_SAVE_EVERY_REQUEST=True gives a sliding idle expiry enforced server-side by Django's session backend; test asserts redirect to /login.\",\"quotes\":[{\"path\":\"clinic/settings/base.py\",\"line\":90,\"text\":\"SESSION_COOKIE_AGE = 30 * 60\"},{\"path\":\"clinic/settings/base.py\",\"line\":91,\"text\":\"SESSION_SAVE_EVERY_REQUEST = True\"},{\"path\":\"clinic/tests/test_session_timeout.py\",\"line\":11,\"text\":\"assert response.url.startswith(\\\"/login\\\")\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

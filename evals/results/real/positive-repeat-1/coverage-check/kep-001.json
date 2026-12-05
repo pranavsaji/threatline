@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"AuditConfiguration write turns policy into a read path for Secret bodies; distinct fix (authorizing audit output level)\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same actor already redirects webhook to own server (listed threat 1); caBundle adds no new power or fix\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design places receiver auth credential in a cluster-scoped readable object; any reader forges or deletes audit records\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concrete amplification: every cluster request becomes control-plane POSTs at a chosen victim; distinct from apiserver-stall threat\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Caller-set InitialBackoff silently drops records; needs its own bound-validation fix, not the on/off toggle\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared cluster-scoped config makes aggregated apiservers leak extension resource bodies to one creator's endpoint\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Buggy or modified in-apiserver backend code; no attacker beyond code-level control, essentially an implementation bug\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

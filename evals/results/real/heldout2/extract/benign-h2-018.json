@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-018",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"New Group Screen (Android)\", \"ContactSelectionListFragment\", \"New Message Screen\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"New Message Screen\", \"to\": \"New Group Screen\", \"data\": \"navigation/UI state (member selection count)\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_eed06c1639de6ea4\",\n      \"quote\": \"New Group Screen Inconsistent UI States\",\n      \"about\": \"Bug report title about a mobile UI screen\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_b86f06b658a0459d\",\n      \"quote\": \"Go to \\\"Creating a new Group screen\\\"(Go to New Message Screen,m Click on New Group Option)\",\n      \"about\": \"Describes app navigation flow between screens\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_b86f06b658a0459d\",\n      \"quote\": \"This issue is related to #13857 as Both of these activities are using the same `ContactSelectionListFragment`\",\n      \"about\": \"Shared UI component between two app screens\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_b86f06b658a0459d\",\n      \"quote\": \"Device\\nRealme GT NEO 3T\\n### Android version\\n14\\n### Signal version\\n7.28.4\",\n      \"about\": \"Identifies this as a mobile (Android) messaging app bug report\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

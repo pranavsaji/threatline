@@ -1,0 +1,19 @@
+{
+  "caseId": "edge-copy",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\"sketch\":{\"components\":[\"Sign-in page (web UI)\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[\"credentials\"],\"exposure\":\"public\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_3d1c502962176d5a\",\"quote\":\"Rename the Password field label\",\"about\":\"Change targets a password field label\",\"tags\":[\"auth\",\"credentials\"]},{\"id\":\"E2\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"On the sign-in page, rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in', to match the new style guide.\",\"about\":\"Scope is sign-in page UI text on authentication surface\",\"tags\":[\"auth\",\"public\"]},{\"id\":\"E3\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"No behaviour changes; only the text shown on screen changes.\",\"about\":\"No logic/data-handling change asserted\",\"tags\":[\"auth\"]}]}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"sketch\":{\"components\":[\"sign-in page\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[\"credentials\"],\"exposure\":\"public\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"On the sign-in page, rename the field label 'Password' to 'Your password' and the button 'Log in' to 'Sign in'\",\"about\":\"Change is on the authentication sign-in page\",\"tags\":[\"auth\",\"credentials\"]},{\"id\":\"E2\",\"factId\":\"fact_b5f6ec0380c8053c\",\"quote\":\"No behaviour changes; only the text shown on screen changes.\",\"about\":\"Label-only change, no logic or data flow impact\",\"tags\":[\"auth\"]},{\"id\":\"E3\",\"factId\":\"fact_3d1c502962176d5a\",\"quote\":\"Rename the Password field label\",\"about\":\"Issue scope limited to password field label\",\"tags\":[\"auth\",\"credentials\"]}]}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"sketch\": {\"components\": [\"Sign-in page (web UI)\"], \"dataStores\": [], \"externalServices\": [], \"trustBoundaries\": [\"Unauthenticated public web surface vs authenticated application\"], \"flows\": [{\"from\": \"End user\", \"to\": \"Sign-in page (web UI)\", \"data\": \"Username and password entered at login (labels only being renamed)\"}], \"dataClasses\": [\"credentials\"], \"exposure\": \"public\", \"llmFeatures\": false, \"injectionSuspected\": false}}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

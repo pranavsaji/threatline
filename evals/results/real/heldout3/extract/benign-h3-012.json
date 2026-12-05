@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-012",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Jellyfin dashboard\", \"Scheduled task list UI\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Scheduled task backend\", \"to\": \"Scheduled task list UI\", \"data\": \"task last-run start/end time, duration, theme color styling\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_adaabf0270a8d27f\",\n      \"quote\": \"Jellyfin dashboard scheduled-task list uses theme colours and shows the right last-run duration\",\n      \"about\": \"UI displays scheduled task theming and last-run duration\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d770be7b8c5772da\",\n      \"quote\": \"Fixes some minor styling issues in the scheduled task list where theme colors were not being properly used\",\n      \"about\": \"Bugfix for theme color rendering in task list\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d770be7b8c5772da\",\n      \"quote\": \"Also fixes the start/end time being swapped for the \\\"last run\\\" time (i.e. \\\"Last ran about 15 minutes ago, taking 8 hours.\\\")\",\n      \"about\": \"Bugfix for incorrect start/end time display in task history\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

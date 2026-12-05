@@ -1,0 +1,11 @@
+{
+  "caseId": "py-pickle-to-json-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"save/load in RedisSessionStore now use json.dumps/json.loads with type check, dropping pickle.loads; test plants a pickle payload and asserts None.\",\"quotes\":[{\"path\":\"app/session_store.py\",\"line\":18,\"text\":\"data = json.loads(raw)\"},{\"path\":\"app/session_store.py\",\"line\":21,\"text\":\"return data if isinstance(data, dict) else None\"},{\"path\":\"app/session_store.py\",\"line\":11,\"text\":\"self.redis.setex(f\\\"sess:{sid}\\\", self.ttl, json.dumps(data, separators=(\\\",\\\", \\\":\\\")))\"},{\"path\":\"tests/test_session_store.py\",\"line\":12,\"text\":\"assert store.load(\\\"abc\\\") is None\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

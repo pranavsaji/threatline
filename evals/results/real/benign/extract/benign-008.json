@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-008",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [\"GitHub (apache/kafka)\", \"kafka-site\"],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_331af324bcbc2d9c\",\n      \"quote\": \"Broken links in Kafka docs and javadocs\",\n      \"about\": \"Jira issue describing documentation link problem, no architecture content\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_0927564404dd51d5\",\n      \"quote\": \"I have found a few instances of broken links in the Kafka codebase\",\n      \"about\": \"Confluence page listing broken doc links to specific GitHub source files\",\n      \"tags\": [\"public\", \"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_0927564404dd51d5\",\n      \"quote\": \"Fixing some of these also requires changes in kafka-site\",\n      \"about\": \"Reference to related kafka-site repository for doc fixes\",\n      \"tags\": [\"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-006",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\"sketch\":{\"components\":[\"Solr Admin UI dashboard (HTML/CSS/JavaScript)\",\"Dashboard commandline-args list view with optional sort toggle\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[\"Browser-based admin dashboard served by Solr node (admin-only interface)\"],\"flows\":[{\"from\":\"Solr node runtime/JVM arguments\",\"to\":\"Admin UI dashboard\",\"data\":\"list of commandline arguments (may include JVM flags and startup parameters)\"},{\"from\":\"Admin user (browser)\",\"to\":\"Admin UI dashboard JavaScript\",\"data\":\"sort on/off checkbox preference\"}],\"dataClasses\":[\"secrets\"],\"exposure\":\"internal\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_3965b7e4298e7c99\",\"quote\":\"Admin UI - Make it optional to sort list of commandline args\",\"about\":\"Scope: Admin UI dashboard display option\",\"tags\":[\"public\"]},{\"id\":\"E2\",\"factId\":\"fact_d9b41d2f7181e876\",\"quote\":\"It is sometimes detrimental to have the list of commandline arguments sorted in the Admin UI dashboard.\",\"about\":\"Admin dashboard renders node commandline arguments\",\"tags\":[\"secrets\"]},{\"id\":\"E3\",\"factId\":\"fact_d9b41d2f7181e876\",\"quote\":\"One of the things I do whenever I install or upgrade Solr is to go into the javascript and remove the sort.\",\"about\":\"Change is in client-side JS of admin UI\",\"tags\":[\"public\"]},{\"id\":\"E4\",\"factId\":\"fact_d9b41d2f7181e876\",\"quote\":\"making it optional (unchecking a checkbox and having that trigger some javascript)\",\"about\":\"User-controlled UI toggle drives client-side rendering\",\"tags\":[\"public\"]},{\"id\":\"E5\",\"factId\":\"fact_e024ff6f892c8d8e\",\"quote\":\"EVAL-006 metadata: Type: Epic. Domain: web.\",\"about\":\"Trusted metadata: web domain epic\",\"tags\":[\"public\"]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

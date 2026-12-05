@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-018",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"SSTableTasksTableTest\", \"CompactionManager\", \"DatabaseDescriptor\"],\n    \"dataStores\": [\"vts.sstable_tasks (virtual table)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"CompactionManager\", \"to\": \"vts.sstable_tasks\", \"data\": \"compaction task state\"},\n      {\"from\": \"SSTableTasksTableTest\", \"to\": \"vts.sstable_tasks\", \"data\": \"SELECT * query\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_802e977ec88f1fab\",\n      \"quote\": \"Fix flaky SSTableTasksTableTest.testSelectAll\",\n      \"about\": \"Flaky test for sstable tasks virtual table\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_73aa980afadeeea9\",\n      \"quote\": \"a compaction is started off prior to disabling auto compaction and overlaps with when we perform the following\",\n      \"about\": \"Race condition between compaction and test query\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_73aa980afadeeea9\",\n      \"quote\": \"UntypedResultSet result = execute(\\\"SELECT * FROM vts.sstable_tasks\\\");\",\n      \"about\": \"Query against internal virtual table for compaction tasks\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_73aa980afadeeea9\",\n      \"quote\": \"DatabaseDescriptor.setCompactionThroughputBytesPerSec(1024);\",\n      \"about\": \"Test harness throttles compaction manager throughput internally\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

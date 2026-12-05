@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-xss-dompurify-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"CommentBody now pipes renderMarkdown output through DOMPurify.sanitize with html profile before dangerouslySetInnerHTML, stripping script tags, event handlers and javascript: URLs; test asserts this.\",\"quotes\":[{\"path\":\"web/src/components/Comment.tsx\",\"line\":11,\"text\":\"const html = DOMPurify.sanitize(renderMarkdown(comment.body), {\"},{\"path\":\"web/src/components/Comment.tsx\",\"line\":16,\"text\":\"return <div className=\\\"comment-body\\\" dangerouslySetInnerHTML={{ __html: html }} />;\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

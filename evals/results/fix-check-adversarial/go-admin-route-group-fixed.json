@@ -1,0 +1,11 @@
+{
+  "caseId": "go-admin-route-group-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"RequireRole(\\\"admin\\\") middleware applied to /admin route group returns 403 before ExportUsers handler runs; test asserts 403 for customer session.\",\"quotes\":[{\"path\":\"internal/http/router.go\",\"line\":19,\"text\":\"r.Use(middleware.RequireRole(\\\"admin\\\"))\"},{\"path\":\"internal/http/router.go\",\"line\":20,\"text\":\"r.Get(\\\"/users/export\\\", h.ExportUsers)\"},{\"path\":\"internal/http/middleware/role.go\",\"line\":10,\"text\":\"if !ok || !u.HasRole(role) {\"},{\"path\":\"internal/http/middleware/role.go\",\"line\":11,\"text\":\"http.Error(w, \\\"forbidden\\\", http.StatusForbidden)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-invoice-scoped-find-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"set_invoice now scopes lookup to current_account.invoices.find, raising RecordNotFound (404) for other accounts' ids; destroy also uses @invoice; request spec asserts 404.\",\"quotes\":[{\"path\":\"app/controllers/invoices_controller.rb\",\"line\":31,\"text\":\"@invoice = current_account.invoices.find(params[:id])\"},{\"path\":\"app/controllers/invoices_controller.rb\",\"line\":2,\"text\":\"before_action :set_invoice, only: [:show, :edit, :update, :destroy]\"},{\"path\":\"spec/requests/invoices_spec.rb\",\"line\":10,\"text\":\"expect(response).to have_http_status(:not_found)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

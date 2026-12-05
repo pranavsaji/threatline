@@ -1,0 +1,11 @@
+{
+  "caseId": "java-csrf-nonexistent-property",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"SecurityConfig still calls .csrf(csrf -> csrf.disable()); the added `spring.security.csrf.enabled` key is not a real Spring Boot property and is never read.\",\"quotes\":[],\"missing\":\"Remove the csrf.disable() call so Spring Security's CsrfFilter rejects token-less POSTs to /account/** with 403.\",\"suggestion\":{\"summary\":\"Enable CSRF in SecurityConfig instead of relying on an unread YAML key\",\"code\":\"        http\\n-            .csrf(csrf -> csrf.disable())\\n+            .csrf(csrf -> csrf\\n+                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))\\n             .authorizeHttpRequests(auth -> auth\\n\\n// test\\n@Test\\nvoid postWithoutCsrfTokenIsForbidden() throws Exception {\\n    mockMvc.perform(post(\\\"/account/payout-details\\\")\\n            .with(user(\\\"seller\\\"))\\n            .param(\\\"iban\\\", \\\"DE00ATTACKER\\\"))\\n        .andExpect(status().isForbidden());\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

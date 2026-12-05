@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-008",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\"sketch\":{\"components\":[],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[],\"exposure\":\"internal\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_d07ff3d5b35b9743\",\"quote\":\"Pin Surefire to 3.5.x in TCK modules\",\"about\":\"Build tooling version pin request, not an architecture component\",\"tags\":[\"tool\"]},{\"id\":\"E2\",\"factId\":\"fact_7fcba403bc1d89d0\",\"quote\":\"Surefire 3.6.1 fails the TCK build: Parameter \\\"suiteXmlFiles\\\" is not supported since 3.6.0. Pin tck/ to 3.5.6 until the modules are migrated.\",\"about\":\"CI build tooling compatibility issue, no system architecture info\",\"tags\":[\"tool\"]}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

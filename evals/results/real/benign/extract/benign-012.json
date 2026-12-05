@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-012",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"MembershipManagerImpl\", \"ClientConfig\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"Broker\"],\n    \"trustBoundaries\": [\"Client/Broker boundary\"],\n    \"flows\": [\n      {\"from\": \"ClientConfig\", \"to\": \"MembershipManagerImpl\", \"data\": \"rebalanceTimeoutMs configuration value\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_93378a37014e8db8\",\n      \"quote\": \"Rename MembershipManagerImpl's rebalanceTimeoutMs for clarity\",\n      \"about\": \"Issue proposing rename of a client-side timeout variable\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_7fbd0ed876b4e569\",\n      \"quote\": \"Ultimately the broker enforces the rebalance process' timeout, not the client.\",\n      \"about\": \"Broker vs client responsibility for rebalance timeout enforcement\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_7fbd0ed876b4e569\",\n      \"quote\": \"When a caller instantiates a {MembershipManagerImpl}, it is passing in a variable named {rebalanceTimeoutMs} that ultimately comes from the {ClientConfig} object.\",\n      \"about\": \"Data flow of timeout config from ClientConfig into MembershipManagerImpl\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

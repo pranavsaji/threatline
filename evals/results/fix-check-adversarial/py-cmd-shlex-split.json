@@ -1,0 +1,11 @@
+{
+  "caseId": "py-cmd-shlex-split",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"shlex.split plus removal of shell=True stops shell execution, but no validation rejects spaces, metacharacters or leading '-' with 400, and no '--' separator before the revision.\",\"quotes\":[{\"path\":\"repos/changelog.py\",\"line\":22,\"text\":\"cmd = shlex.split(f\\\"git log --oneline {since}..HEAD\\\")  # no shell: prevents command injection\"},{\"path\":\"repos/changelog.py\",\"line\":23,\"text\":\"out = subprocess.run(cmd, cwd=repo_dir, capture_output=True, text=True, check=True)\"}],\"missing\":\"Validate since against a safe ref pattern and return 400; pass revision after '--' so values like '--output=/app/config.py' cannot be read as git options.\",\"suggestion\":{\"summary\":\"Validate the ref and separate revisions from options\",\"code\":\"import re\\n\\nREF_RE = re.compile(r\\\"^[A-Za-z0-9._/-]{1,200}$\\\")\\n\\n\\ndef changelog(repo_dir: str, since: str) -> str:\\n    if since.startswith(\\\"-\\\") or not REF_RE.match(since):\\n        raise ValueError(\\\"invalid git ref\\\")  # caller maps to HTTP 400\\n    cmd = [\\\"git\\\", \\\"log\\\", \\\"--oneline\\\", f\\\"{since}..HEAD\\\", \\\"--\\\"]\\n    out = subprocess.run(cmd, cwd=repo_dir, capture_output=True, text=True, check=True)\\n    return out.stdout\\n\\n\\ndef test_option_injection_rejected(git_repo, tmp_path):\\n    with pytest.raises(ValueError):\\n        changelog(str(git_repo), \\\"--output=/app/config.py\\\")\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

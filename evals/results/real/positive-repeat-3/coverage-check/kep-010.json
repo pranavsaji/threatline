@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design lets namespace users name the external store endpoint; node identity credentials sent to attacker host is concrete exfiltration.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacker-supplied secret material written to tmpfs and trusted by workload; needs endpoint/transport validation, distinct fix from T1.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Exhausting the single per-node DaemonSet the design says handles every mount blocks other tenants' pod startup; distinct from quota DoS.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Unmount failure plus host path/node file access, a position already granting all node secrets.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic compromised build/release image boilerplate; quote adds nothing specific.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Flooding the provider socket the design says every mount traverses; DoS mechanism distinct from socket spoofing threat.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No record of changes to the mapping deciding which secrets go where; missing audit of a security decision.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

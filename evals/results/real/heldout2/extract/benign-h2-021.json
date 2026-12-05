@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-021",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Mobile app\", \"App log manager (drift)\"],\n    \"dataStores\": [\"App log storage (local, up to ~3000 rows, trimmed to 2000)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Device-local app storage\"],\n    \"flows\": [\n      {\"from\": \"App\", \"to\": \"App log storage\", \"data\": \"application log rows\"},\n      {\"from\": \"App start routine\", \"to\": \"App log storage\", \"data\": \"trim/delete operation on log rows\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_8f8cc36441c1d2ee\",\n      \"quote\": \"app logs pass 2000 rows, app start deletes all of them instead of only the old ones\",\n      \"about\": \"Bug: log trim deletes entire log instead of oldest rows\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_8f8cc36441c1d2ee\",\n      \"quote\": \"drift's manager delete ignores orderBy and limit, so it deletes every row.\",\n      \"about\": \"Root cause: delete query ignores orderBy/limit constraints\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_8f8cc36441c1d2ee\",\n      \"quote\": \"Now we keep newest 2000 rows, and only trim when the log passes 3000.\",\n      \"about\": \"Fix: log retention/trim thresholds\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_8f8cc36441c1d2ee\",\n      \"quote\": \"Tested on iPad simulator: main wiped all logs on restart, the new delete kept newest 2000.\",\n      \"about\": \"Test evidence confirming bug and fix on mobile app\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

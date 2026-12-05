@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-006",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\n  \"sketch\": {\n    \"components\": [\n      \"Admin UI dashboard (HTML/CSS/JavaScript)\",\n      \"Dashboard commandline-arguments list rendering with optional sort toggle (checkbox)\"\n    ],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\n      \"Browser-based Admin UI client vs. Solr server providing JVM/commandline argument data\"\n    ],\n    \"flows\": [\n      {\n        \"from\": \"Solr server runtime/config\",\n        \"to\": \"Admin UI dashboard\",\n        \"data\": \"List of commandline/startup arguments displayed on dashboard\"\n      },\n      {\n        \"from\": \"Operator (browser)\",\n        \"to\": \"Admin UI dashboard JavaScript\",\n        \"data\": \"Checkbox toggle controlling whether argument list is sorted\"\n      }\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_3965b7e4298e7c99\",\n      \"quote\": \"Admin UI - Make it optional to sort list of commandline args\",\n      \"about\": \"Scope: admin dashboard display option for commandline args\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d9b41d2f7181e876\",\n      \"quote\": \"It is sometimes detrimental to have the list of commandline arguments sorted in the Admin UI dashboard.\",\n      \"about\": \"Admin UI dashboard renders server commandline arguments\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d9b41d2f7181e876\",\n      \"quote\": \"One of the things I do whenever I install or upgrade Solr is to go into the javascript and remove the sort.\",\n      \"about\": \"Change is client-side JavaScript in Solr Admin UI\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_d9b41d2f7181e876\",\n      \"quote\": \"making it optional (unchecking a checkbox and having that trigger some javascript)\",\n      \"about\": \"New UI control: checkbox toggling client-side sort\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

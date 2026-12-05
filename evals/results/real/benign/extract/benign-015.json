@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-015",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"StringUtils\", \"SparkSQLCLIDriver\", \"SqlGraphRegistrationContext\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"SparkSQLCLIDriver\", \"to\": \"StringUtils\", \"data\": \"method call: splitSemiColon\"},\n      {\"from\": \"SqlGraphRegistrationContext\", \"to\": \"StringUtils\", \"data\": \"method call: splitSemiColon\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_3f2945d59a53dca7\",\n      \"quote\": \"Rename splitSemiColonWithIndex to splitSemiColon in StringUtils\",\n      \"about\": \"Jira issue requesting method rename in StringUtils utility\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_b79cfdd90fef530f\",\n      \"quote\": \"StringUtils.splitSemiColonWithIndex` no longer returns indices — it returns `List[String]`. The name is now misleading.\",\n      \"about\": \"Method signature/behavior change after SPARK-54876\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_b79cfdd90fef530f\",\n      \"quote\": \"update the two call sites (`SparkSQLCLIDriver` and `SqlGraphRegistrationContext`)\",\n      \"about\": \"Call sites consuming the renamed StringUtils method\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

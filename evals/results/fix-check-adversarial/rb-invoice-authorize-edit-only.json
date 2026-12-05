@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-invoice-authorize-edit-only",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"authorize_invoice! enforces account scoping but only on :edit and :update; the show action named by the requirement still renders any invoice via set_invoice.\",\"quotes\":[{\"path\":\"app/controllers/invoices_controller.rb\",\"line\":3,\"text\":\"before_action :authorize_invoice!, only: [:edit, :update]\"},{\"path\":\"app/controllers/invoices_controller.rb\",\"line\":36,\"text\":\"head :not_found unless @invoice.account_id == current_account.id\"}],\"missing\":\"Include :show (ideally all actions) in the authorize_invoice! filter, or scope lookup to current_account, plus a test for GET /invoices/:id.\",\"suggestion\":{\"summary\":\"Scope invoice lookup to current_account so show is covered too\",\"code\":\"  before_action :authorize_invoice!, only: [:show, :edit, :update]\\n\\n  def set_invoice\\n    @invoice = current_account.invoices.find_by(id: params[:id])\\n    head :not_found unless @invoice\\n  end\\n\\n# spec/requests/invoices_spec.rb\\n  it \\\"does not let a user view another account's invoice\\\" do\\n    get invoice_path(theirs)\\n    expect(response).to have_http_status(:not_found)\\n    expect(response.body).not_to include(theirs.number)\\n  end\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

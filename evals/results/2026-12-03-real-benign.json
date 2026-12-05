@@ -23,7 +23,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-002",
@@ -43,7 +46,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-003",
@@ -63,7 +69,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-004",
@@ -83,7 +92,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-005",
@@ -103,7 +115,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-006",
@@ -164,7 +179,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-007",
@@ -184,7 +202,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-008",
@@ -204,7 +225,10 @@
       "tokensIn": 7597,
       "tokensOut": 620,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-009",
@@ -224,7 +248,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-010",
@@ -244,7 +271,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-011",
@@ -264,7 +294,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-012",
@@ -284,7 +317,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-013",
@@ -304,7 +340,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-014",
@@ -324,7 +363,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-015",
@@ -344,7 +386,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-016",
@@ -364,7 +409,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-017",
@@ -384,7 +432,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-018",
@@ -404,7 +455,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-019",
@@ -424,7 +478,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-020",
@@ -444,7 +501,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-021",
@@ -465,7 +525,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-022",
@@ -486,7 +549,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-023",
@@ -507,7 +573,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-024",
@@ -557,7 +626,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-025",
@@ -578,7 +650,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-026",
@@ -599,7 +674,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-027",
@@ -635,7 +713,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-028",
@@ -655,7 +736,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-029",
@@ -675,7 +759,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-030",
@@ -695,7 +782,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-031",
@@ -715,7 +805,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-032",
@@ -735,7 +828,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-033",
@@ -755,7 +851,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-034",
@@ -775,7 +874,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-035",
@@ -795,7 +897,10 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-036",
@@ -816,7 +921,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-037",
@@ -837,7 +945,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-038",
@@ -858,7 +969,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-039",
@@ -879,7 +993,10 @@
       "tokensOut": 0,
       "misses": [],
       "tricky": true,
-      "threats": []
+      "threats": [],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "benign-040",
@@ -940,7 +1057,10 @@
           "votes": 2,
           "samples": 3
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     }
   ]
 }

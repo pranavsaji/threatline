@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-040",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Login UI (mobile web client)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Client device (mobile browser) to backend auth service\"],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"Login UI\", \"data\": \"credentials (username/password), forgot-password request\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_6274f0fc8cfa1026\",\n      \"quote\": \"Show password forgot link on mobile\",\n      \"about\": \"Issue about visibility of forgot-password link on mobile login UI\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_2c5670651a3993fa\",\n      \"quote\": \"On mobile the remember login link should be hidden, but the `forgot password` link was also hidden.\",\n      \"about\": \"Bugfix: forgot password link unintentionally hidden alongside remember-login link on mobile\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_2c5670651a3993fa\",\n      \"quote\": \"This fixes that, and does show the password forgot link.\",\n      \"about\": \"Confirms fix restores forgot-password link visibility\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Login UI (mobile)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Client device / mobile browser\"],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"Login UI (mobile)\", \"data\": \"credentials, forgot-password navigation\"}\n    ],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_6274f0fc8cfa1026\",\n      \"quote\": \"Show password forgot link on mobile\",\n      \"about\": \"Issue to show forgot-password link on mobile\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_2c5670651a3993fa\",\n      \"quote\": \"the remember login link should be hidden, but the `forgot password` link was also hidden\",\n      \"about\": \"Bugfix restoring forgot-password link visibility\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-015",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Active Record model class\", \"Predicate builder\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Active Record model\", \"to\": \"Predicate builder\", \"data\": \"query/predicate construction\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_2f282e0c90ecf94f\",\n      \"quote\": \"Improve performance of Active Record model class predicate builders\",\n      \"about\": \"Issue describing a performance change to predicate builders\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_6597692aaf0314a8\",\n      \"quote\": \"predicate builder ivars can be eagerly assigned in Active Record models. The main proxying on assignment isn't needed, and would slow down initial requests / queries.\",\n      \"about\": \"Explains internal mechanism of predicate builder assignment change\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_6597692aaf0314a8\",\n      \"quote\": \"This Pull Request changes Active Record to eagerly assign the predicate builder to avoid lazy main proxying.\",\n      \"about\": \"Describes code change: eager vs lazy assignment in ORM\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

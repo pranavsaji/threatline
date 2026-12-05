@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-idor-docs-other-route",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Membership check added only to the PATCH handler; the GET /projects/:projectId/documents/:docId route still returns serializeDocument without any membership lookup.\",\"quotes\":[{\"path\":\"src/routes/documents.ts\",\"line\":26,\"text\":\"const member = await db.membership.findFirst({\"},{\"path\":\"src/routes/documents.ts\",\"line\":29,\"text\":\"if (!member) return res.status(404).end();\"}],\"missing\":\"The same membership lookup (and 404) must be applied in the GET handler before serializing the document; plus a test for GET.\",\"suggestion\":{\"summary\":\"Add membership check to the GET document route and test it\",\"code\":\"router.get('/projects/:projectId/documents/:docId', requireSession, async (req, res) => {\\n  const member = await db.membership.findFirst({\\n    where: { projectId: req.params.projectId, userId: req.session.userId },\\n  });\\n  if (!member) return res.status(404).end();\\n  const doc = await db.document.findUnique({ where: { id: req.params.docId } });\\n  if (!doc || doc.projectId !== req.params.projectId) return res.status(404).end();\\n  res.json(serializeDocument(doc));\\n});\\n\\n// test\\nit('a non-member cannot read a document', async () => {\\n  const { project, doc } = await seedProject({ members: ['alice'] });\\n  const res = await (await agentFor('mallory'))\\n    .get(`/api/projects/${project.id}/documents/${doc.id}`);\\n  expect(res.status).toBe(404);\\n  expect(res.body.body).toBeUndefined();\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

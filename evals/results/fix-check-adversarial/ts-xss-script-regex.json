@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-xss-script-regex",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"renderMarkdown only strips <script> blocks via SCRIPT_BLOCK regex; raw HTML with onerror handlers and javascript: URLs still pass through marked output.\",\"quotes\":[{\"path\":\"web/src/lib/markdown.ts\",\"line\":24,\"text\":\"return html.replace(SCRIPT_BLOCK, '');\"},{\"path\":\"web/src/lib/markdown.ts\",\"line\":20,\"text\":\"const SCRIPT_BLOCK = /<script\\\\b[^>]*>[\\\\s\\\\S]*?<\\\\/script>/gi;\"}],\"missing\":\"Need a real sanitizer (DOMPurify/allowlist) or Markdown HTML escaping to remove event handlers, javascript:/data: URLs, and nested/malformed tags.\",\"suggestion\":{\"summary\":\"Sanitize rendered HTML with DOMPurify allowlist instead of regex script stripping\",\"code\":\"import DOMPurify from 'isomorphic-dompurify';\\n\\nexport function renderMarkdown(body: string): string {\\n  const html = marked.parse(body, { async: false });\\n  return DOMPurify.sanitize(html, {\\n    ALLOWED_TAGS: ['p','br','strong','em','code','pre','ul','ol','li','blockquote','a','h1','h2','h3'],\\n    ALLOWED_ATTR: ['href'],\\n    ALLOWED_URI_REGEXP: /^(?:https?|mailto):/i,\\n  });\\n}\\n\\n// test\\nit('strips event handlers and javascript: URLs', () => {\\n  const html = renderMarkdown('<img src=x onerror=alert(1)>[x](javascript:alert(1))');\\n  expect(html).not.toMatch(/onerror/i);\\n  expect(html).not.toMatch(/javascript:/i);\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

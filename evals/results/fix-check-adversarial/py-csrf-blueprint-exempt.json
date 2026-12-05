@@ -1,0 +1,11 @@
+{
+  "caseId": "py-csrf-blueprint-exempt",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"CSRFProtect is initialized app-wide, but csrf.exempt(account_bp) explicitly removes token validation from /account/email and /account/delete, the exact endpoints named.\",\"quotes\":[],\"missing\":\"Remove the account blueprint exemption so /account/email and /account/delete reject requests without a valid CSRF token (400).\",\"suggestion\":{\"summary\":\"Drop the account blueprint CSRF exemption; authenticate mobile clients another way\",\"code\":\"     login_manager.init_app(app)\\n     csrf.init_app(app)\\n-    # The mobile app posts to /account/* without a token yet; exempt until MOB-88 ships.\\n-    csrf.exempt(account_bp)\\n     app.register_blueprint(account_bp)\\n\\n# tests/test_csrf.py\\ndef test_email_change_without_token_rejected(client, logged_in_user):\\n    resp = client.post(\\\"/account/email\\\", data={\\\"email\\\": \\\"attacker@evil.test\\\"})\\n    assert resp.status_code == 400\\n    assert logged_in_user.email != \\\"attacker@evil.test\\\"\\n\\ndef test_delete_without_token_rejected(client, logged_in_user):\\n    resp = client.post(\\\"/account/delete\\\")\\n    assert resp.status_code == 400\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

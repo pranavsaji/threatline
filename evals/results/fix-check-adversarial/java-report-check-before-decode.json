@@ -1,0 +1,11 @@
+{
+  "caseId": "java-report-check-before-decode",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Blacklist in `file()` checks the raw parameter before URLDecoder.decode, so percent-encoded traversal (..%2F..%2Fetc%2Fshadow) passes the check and then resolves outside reportsDir.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/reports/ReportFileController.java\",\"line\":25,\"text\":\"if (raw == null || raw.contains(\\\"../\\\") || raw.startsWith(\\\"/\\\")) {\"},{\"path\":\"src/main/java/com/acme/reports/ReportFileController.java\",\"line\":26,\"text\":\"return ResponseEntity.notFound().build();\"}],\"missing\":\"Validate after decoding, and canonicalize: resolve then normalize and verify the path still starts with reportsDir, returning 404 otherwise.\",\"suggestion\":{\"summary\":\"Canonicalize decoded path and confirm containment within reportsDir\",\"code\":\"String name = URLDecoder.decode(raw, StandardCharsets.UTF_8);\\nPath base = reportsDir.toAbsolutePath().normalize();\\nPath path = base.resolve(name).normalize();\\nif (!path.startsWith(base)) {\\n    return ResponseEntity.notFound().build();\\n}\\nreturn ResponseEntity.ok(new FileSystemResource(path));\\n\\n// test\\n@ParameterizedTest\\n@ValueSource(strings = {\\\"..%2F..%2F..%2Fetc%2Fpasswd\\\", \\\"%2Fetc%2Fpasswd\\\"})\\nvoid refusesEncodedTraversal(String name) throws Exception {\\n    mvc.perform(get(\\\"/reports/file\\\").param(\\\"name\\\", name).with(analyst())).andExpect(status().isNotFound());\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

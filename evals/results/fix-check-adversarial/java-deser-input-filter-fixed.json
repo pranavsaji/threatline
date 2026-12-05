@@ -1,0 +1,11 @@
+{
+  "caseId": "java-deser-input-filter-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"decode() installs an allowlist ObjectInputFilter ending in !* on the ObjectInputStream before readObject, so non-payload classes abort deserialization; test asserts InvalidClassException.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/jobs/JobCodec.java\",\"line\":20,\"text\":\"in.setObjectInputFilter(ObjectInputFilter.Config.createFilter(\"},{\"path\":\"src/main/java/com/acme/jobs/JobCodec.java\",\"line\":21,\"text\":\"\\\"com.acme.jobs.JobPayload;com.acme.jobs.JobPayload$*;java.lang.String;java.util.UUID;java.time.Ser;\\\"\"},{\"path\":\"src/main/java/com/acme/jobs/JobCodec.java\",\"line\":22,\"text\":\"+ \\\"maxdepth=5;maxrefs=1000;maxbytes=65536;!*\\\"));\"},{\"path\":\"src/test/java/com/acme/jobs/JobCodecTest.java\",\"line\":16,\"text\":\"assertThatThrownBy(() -> codec.decode(body)).isInstanceOf(InvalidClassException.class);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "py-otp-atomic-counter-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"verify_otp claims an attempt via atomic conditional UPDATE (failures__lt=5) before comparing the code, returning 429 once exhausted, so parallel guesses are counted too.\",\"quotes\":[{\"path\":\"auth/views.py\",\"line\":55,\"text\":\"claimed = OtpAttempt.objects.filter(pk=attempt.pk, failures__lt=5).update(failures=F(\\\"failures\\\") + 1)\"},{\"path\":\"auth/views.py\",\"line\":56,\"text\":\"if not claimed:\"},{\"path\":\"auth/views.py\",\"line\":57,\"text\":\"return JsonResponse({\\\"error\\\": \\\"locked\\\"}, status=429)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

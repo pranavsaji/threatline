@@ -1,0 +1,11 @@
+{
+  "caseId": "py-sqli-unused-safe-helper",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"orders/queries.py adds parameterised search_orders_safe, but search_orders view still executes the f-string SQL; the safe helper is never called from the endpoint.\",\"quotes\":[{\"path\":\"orders/queries.py\",\"line\":8,\"text\":\"\\\"SELECT id, number, total FROM orders WHERE status = %s AND number LIKE %s LIMIT %s\\\",\"},{\"path\":\"orders/queries.py\",\"line\":9,\"text\":\"[status, f\\\"%{q}%\\\", limit],\"}],\"missing\":\"The /admin/orders/search view must call search_orders_safe and the f-string cur.execute must be removed.\",\"suggestion\":{\"summary\":\"Wire the view to the parameterised helper and delete the f-string query\",\"code\":\"@staff_member_required\\ndef search_orders(request):\\n    q = request.GET.get(\\\"q\\\", \\\"\\\")\\n    status = request.GET.get(\\\"status\\\", \\\"open\\\")\\n    rows = search_orders_safe(q, status)\\n    return render(request, \\\"orders/search.html\\\", {\\\"rows\\\": rows})\\n\\n\\ndef test_view_search_is_parameterised(client, staff_user, order_factory):\\n    order_factory(number=\\\"A-100\\\", status=\\\"open\\\")\\n    client.force_login(staff_user)\\n    resp = client.get(\\\"/admin/orders/search\\\", {\\\"q\\\": \\\"' OR 1=1 --\\\", \\\"status\\\": \\\"open\\\"})\\n    assert b\\\"A-100\\\" not in resp.content\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

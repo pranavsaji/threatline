@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-redirect-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"safeNext rejects absolute, protocol-relative, backslash and tab-obfuscated targets via origin check, and auth route redirect now passes next through it.\",\"quotes\":[{\"path\":\"src/auth/safe-next.ts\",\"line\":5,\"text\":\"if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//') || next.includes('\\\\\\\\')) return '/';\"},{\"path\":\"src/auth/safe-next.ts\",\"line\":7,\"text\":\"return url.origin === BASE ? url.pathname + url.search + url.hash : '/';\"},{\"path\":\"src/routes/auth.ts\",\"line\":39,\"text\":\"res.redirect(safeNext(req.query.next));\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-035",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Stats block UI (tab alignment component)\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_bb2babceb552e072\",\n      \"quote\": \"[Stats Refresh] Modify alignment of block tabs\",\n      \"about\": \"Jira issue describing a UI alignment change to stats block tabs\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_99f7d0a0077c78fd\",\n      \"quote\": \"Modify tab alignment within stats block to a left alignment. This is to align more elements to keylines to help alleviate the muddled feeling some users are reporting.\",\n      \"about\": \"Design rationale for cosmetic UI alignment change, no security-relevant data flow\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Stats block UI tabs\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_bb2babceb552e072\",\n      \"quote\": \"[Stats Refresh] Modify alignment of block tabs\",\n      \"about\": \"UI change request for stats block tab alignment\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_99f7d0a0077c78fd\",\n      \"quote\": \"Modify tab alignment within stats block to a left alignment.\",\n      \"about\": \"Design detail: left-align tabs for keyline consistency\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

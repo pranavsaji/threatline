@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-030",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"partial_dependence function\", \"PartialDependenceDisplay\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_44837aa248dd9cab\",\n      \"quote\": \"Rename percentiles to quantile_levels in partial_dependence\",\n      \"about\": \"Issue proposes renaming a parameter in a public API function\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_815762bba7a52a76\",\n      \"quote\": \"`partial_dependence` and `PartialDependenceDisplay` have a parameter `percentiles` with range (0, 1).\",\n      \"about\": \"Identifies affected public components and parameter\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_815762bba7a52a76\",\n      \"quote\": \"This issue proposes to rename `percentiles` to ~~`quantiles`~~ `quantile_levels`.\",\n      \"about\": \"Describes the proposed API rename\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

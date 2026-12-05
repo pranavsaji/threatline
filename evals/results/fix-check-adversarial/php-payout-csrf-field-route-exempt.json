@@ -1,0 +1,11 @@
+{
+  "caseId": "php-payout-csrf-field-route-exempt",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"'seller/payout-account' remains in VerifyCsrfToken::$except, so the middleware still skips verification; adding @csrf to the form and a comment enforces nothing.\",\"quotes\":[],\"missing\":\"Remove 'seller/payout-account' from the $except array so VerifyCsrfToken rejects token-less POSTs with 419.\",\"suggestion\":{\"summary\":\"Drop the payout route from the CSRF exception list\",\"code\":\"     protected $except = [\\n         'webhooks/*',\\n-        'seller/payout-account',\\n     ];\\n\\n// tests/Feature/PayoutCsrfTest.php\\npublic function test_payout_update_without_csrf_token_is_rejected(): void\\n{\\n    $seller = Seller::factory()->create(['iban' => 'DE89370400440532013000']);\\n\\n    $this->actingAs($seller->user)\\n        ->post('/seller/payout-account', ['iban' => 'GB33BUKB20201555555555'])\\n        ->assertStatus(419);\\n\\n    $this->assertSame('DE89370400440532013000', $seller->fresh()->iban);\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

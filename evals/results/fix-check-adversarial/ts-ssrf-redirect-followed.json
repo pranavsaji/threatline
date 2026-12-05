@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-ssrf-redirect-followed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"assertPublicHost blocks the initial hostname's resolved addresses, but fetch follows redirects by default, so a redirect to an internal address is still fetched; also DNS rebinding between lookup and fetch.\",\"quotes\":[{\"path\":\"src/previews/build.ts\",\"line\":15,\"text\":\"if (ipaddr.process(address).range() !== 'unicast') throw new PreviewError('This address cannot be previewed');\"},{\"path\":\"src/previews/build.ts\",\"line\":20,\"text\":\"await assertPublicHost(new URL(url).hostname);\"}],\"missing\":\"Validate each redirect hop: use redirect:'manual' and re-check Location host, or pin connection to the validated IP.\",\"suggestion\":{\"summary\":\"Follow redirects manually, re-validating each hop's host\",\"code\":\"export async function buildPreview(url: string): Promise<Preview> {\\n  let current = url;\\n  let res: Response;\\n  for (let hop = 0; hop < 5; hop++) {\\n    await assertPublicHost(new URL(current).hostname);\\n    res = await fetch(current, { redirect: 'manual', signal: AbortSignal.timeout(5000) });\\n    if (res.status < 300 || res.status >= 400) break;\\n    const loc = res.headers.get('location');\\n    if (!loc) break;\\n    current = new URL(loc, current).toString();\\n    if (hop === 4) throw new PreviewError('Too many redirects');\\n  }\\n  const html = await res!.text();\\n  return parseOpenGraph(html, current);\\n}\\n\\n// test\\nit('refuses a redirect to metadata', async () => {\\n  await expect(buildPreview('http://redirector.test/to-metadata')).rejects.toThrow();\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

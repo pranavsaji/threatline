@@ -1,0 +1,11 @@
+{
+  "caseId": "java-xxe-disallow-doctype-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"parse() sets disallow-doctype-decl and secure processing on DocumentBuilderFactory before parsing, so any DOCTYPE throws; test asserts SAXParseException for file:// entity.\",\"quotes\":[{\"path\":\"src/main/java/com/acme/ap/InvoiceXmlParser.java\",\"line\":23,\"text\":\"dbf.setFeature(\\\"http://apache.org/xml/features/disallow-doctype-decl\\\", true);\"},{\"path\":\"src/main/java/com/acme/ap/InvoiceXmlParser.java\",\"line\":24,\"text\":\"dbf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);\"},{\"path\":\"src/test/java/com/acme/ap/InvoiceXmlParserTest.java\",\"line\":19,\"text\":\"assertThatThrownBy(() -> new InvoiceXmlParser().parse(in)).isInstanceOf(org.xml.sax.SAXParseException.class);\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

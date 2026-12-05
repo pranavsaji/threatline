@@ -1,10 +1,10 @@
 {
   "caseId": "edge-copy",
   "stage": "verify",
-  "promptVersion": "verify@7781222",
+  "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; design only renames sign-in labels and button text, does not add or change authentication.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote shows only label/button text rename; no change to authentication logic or surface — keyword appears in passing UI text.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

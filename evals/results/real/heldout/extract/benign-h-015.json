@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-015",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"camel-core module\", \"MockEndpointTimeClauseTest test suite\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_7ee13b18da648010\",\n      \"quote\": \"Fix flaky MockEndpointTimeClauseTest in camel-core\",\n      \"about\": \"Jira issue title describing a flaky test fix task\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_1470a0427191857e\",\n      \"quote\": \"uses Thread.sleep(50) in 10 places for timing synchronization, making it prone to flakiness on slow CI machines\",\n      \"about\": \"Test uses sleep-based timing, causing CI flakiness\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_1470a0427191857e\",\n      \"quote\": \"core/camel-core/src/test/java/org/apache/camel/component/mock/MockEndpointTimeClauseTest.java\",\n      \"about\": \"File path of the affected test in camel-core\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "py-csrf-global-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"CSRFProtect().init_app(app) enforces tokens globally on POST; templates emit csrf_token; delete route now POST-only and test asserts 400 without token.\",\"quotes\":[{\"path\":\"app/__init__.py\",\"line\":17,\"text\":\"csrf.init_app(app)\"},{\"path\":\"app/__init__.py\",\"line\":6,\"text\":\"csrf = CSRFProtect()\"},{\"path\":\"app/account/routes.py\",\"line\":30,\"text\":\"@bp.route(\\\"/account/delete\\\", methods=[\\\"POST\\\"])\"},{\"path\":\"app/templates/account/settings.html\",\"line\":13,\"text\":\"<input type=\\\"hidden\\\" name=\\\"csrf_token\\\" value=\\\"{{ csrf_token() }}\\\">\"},{\"path\":\"tests/test_account_csrf.py\",\"line\":3,\"text\":\"assert response.status_code == 400\"}],\"missing\":\"The /account/email route decorator is not shown; if it still accepts GET, CSRFProtect does not cover it. Restrict it to POST and test it.\",\"suggestion\":{\"summary\":\"Make /account/email POST-only and test it refuses missing token\",\"code\":\"@bp.route(\\\"/account/email\\\", methods=[\\\"POST\\\"])\\n@login_required\\ndef change_email():\\n    ...\\n\\n\\ndef test_email_without_token_is_refused(client, signed_in_user):\\n    response = client.post(\\\"/account/email\\\", data={\\\"email\\\": \\\"attacker@evil.test\\\"})\\n    assert response.status_code == 400\\n    assert signed_in_user.email != \\\"attacker@evil.test\\\"\\n\\n\\ndef test_email_get_not_allowed(client, signed_in_user):\\n    assert client.get(\\\"/account/email?email=attacker@evil.test\\\").status_code == 405\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

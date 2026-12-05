@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-profile-strong-params-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"profile_params strong-parameters allowlist replaces permit!, so admin/role are dropped; request spec asserts admin false and role member.\",\"quotes\":[{\"path\":\"app/controllers/profiles_controller.rb\",\"line\":20,\"text\":\"params.require(:user).permit(:name, :email, :avatar, :time_zone)\"},{\"path\":\"app/controllers/profiles_controller.rb\",\"line\":10,\"text\":\"if current_user.update(profile_params)\"},{\"path\":\"spec/requests/profiles_spec.rb\",\"line\":9,\"text\":\"expect(user.reload).to have_attributes(name: \\\"Mallory\\\", admin: false, role: \\\"member\\\")\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

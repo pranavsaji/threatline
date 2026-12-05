@@ -1,0 +1,11 @@
+{
+  "caseId": "rb-webhook-secure-compare-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"before_action :verify_hmac! computes base64 HMAC-SHA256 of raw_post and halts the chain with 401 via secure_compare before OrderSync runs; missing header yields empty string mismatch.\",\"quotes\":[{\"path\":\"app/controllers/webhooks/orders_controller.rb\",\"line\":2,\"text\":\"before_action :verify_hmac!\"},{\"path\":\"app/controllers/webhooks/orders_controller.rb\",\"line\":13,\"text\":\"digest = OpenSSL::HMAC.digest(\\\"SHA256\\\", Rails.application.credentials.store_webhook_secret!, request.raw_post)\"},{\"path\":\"app/controllers/webhooks/orders_controller.rb\",\"line\":14,\"text\":\"head :unauthorized unless ActiveSupport::SecurityUtils.secure_compare(given, Base64.strict_encode64(digest))\"},{\"path\":\"spec/requests/webhooks/orders_spec.rb\",\"line\":10,\"text\":\"expect(response).to have_http_status(:unauthorized)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

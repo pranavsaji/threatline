@@ -12,6 +12,7 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 | Blocked among "looks risky but isn't" | 5 of 6 |
 | Threats shown per case | 10.12 |
 | Blocking threats per case | 1.56 |
+| Injection check flagged (quarantined extract; a failure counts as flagged) | 0 of 25 |
 | Median review time (live cases) | 263 s over 25 cases |
 | Tokens per review (live cases) | 57,774 in, 24,529 out |
 

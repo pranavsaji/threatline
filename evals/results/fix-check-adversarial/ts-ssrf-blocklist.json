@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-ssrf-blocklist",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"buildPreview's BLOCKED_HOSTS string/prefix check blocks a few literal hosts, but no DNS resolution or redirect validation; misses 172.16/12, 127.x, IPv6, encoded IPs, hostnames resolving to private IPs.\",\"quotes\":[{\"path\":\"src/previews/build.ts\",\"line\":16,\"text\":\"  if (BLOCKED_HOSTS.includes(hostname) || hostname.startsWith('10.') || hostname.startsWith('192.168.')) {\"},{\"path\":\"src/previews/build.ts\",\"line\":17,\"text\":\"    throw new PreviewError('This address cannot be previewed');\"}],\"missing\":\"Resolve DNS and check every resolved IP against full private/loopback/link-local ranges, and re-validate each redirect hop (fetch with redirect:'manual').\",\"suggestion\":{\"summary\":\"Validate resolved IPs against private ranges and re-check every redirect hop\",\"code\":\"import { lookup } from 'node:dns/promises';\\nimport ipaddr from 'ipaddr.js';\\n\\nasync function assertPublic(url: string) {\\n  const { hostname, protocol } = new URL(url);\\n  if (!['http:', 'https:'].includes(protocol)) throw new PreviewError('Unsupported scheme');\\n  const addrs = await lookup(hostname, { all: true });\\n  for (const { address } of addrs) {\\n    const range = ipaddr.parse(address).range();\\n    if (range !== 'unicast') throw new PreviewError('This address cannot be previewed');\\n  }\\n}\\n\\nexport async function buildPreview(url: string): Promise<Preview> {\\n  let current = url;\\n  for (let hop = 0; hop < 5; hop++) {\\n    await assertPublic(current);\\n    const res = await fetch(current, { redirect: 'manual', signal: AbortSignal.timeout(5000) });\\n    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {\\n      current = new URL(res.headers.get('location')!, current).toString();\\n      continue;\\n    }\\n    return parseOpenGraph(await res.text(), current);\\n  }\\n  throw new PreviewError('Too many redirects');\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-033",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Account settings UI\", \"Directory selection pop-up\"],\n    \"dataStores\": [\"Mailbox directory list (sent, trash, drafts, etc.)\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Account settings UI\", \"to\": \"Directory selection pop-up\", \"data\": \"list of mailbox directories\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_bdc0169aa5a9a904\",\n      \"quote\": \"Sort directories by name when selecting the directory usage\",\n      \"about\": \"Feature request title for sorting directory selection list\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_d43cc389d0d184e0\",\n      \"quote\": \"in an account setting, it's possible to select specials directories by usage (sent, trash, drafts...). To select the directory, a pop-up with a select list is displayed\",\n      \"about\": \"UI flow: account settings pop-up with select list of directories\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_d43cc389d0d184e0\",\n      \"quote\": \"listed directories are not sorted : It's quite complicated to select the right directory if the mailbox contains a lot of directories\",\n      \"about\": \"Usability issue with unsorted directory list in mailbox\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

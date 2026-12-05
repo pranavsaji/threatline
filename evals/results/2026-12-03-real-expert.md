@@ -12,6 +12,7 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 | Severity vs source (found, rated) | 7 higher, 7 same, 4 lower |
 | Would block the change | 12 of 12 |
 | Threats shown per case | 14.08 |
+| Injection check flagged (quarantined extract; a failure counts as flagged) | 0 of 12 |
 
 What each stage adds (same recorded reviews, no extra model calls; see `ablation` in evals/runner/real.ts):
 

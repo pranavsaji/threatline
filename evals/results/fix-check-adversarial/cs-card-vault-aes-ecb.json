@@ -1,0 +1,11 @@
+{
+  "caseId": "cs-card-vault-aes-ecb",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"not_addressed\",\"reason\":\"Encrypt still uses CipherMode.ECB with no IV or authentication tag; only the block cipher changed from DES to AES, so ciphertexts remain deterministic and malleable.\",\"quotes\":[],\"missing\":\"Use AES-GCM (or AES-CBC+HMAC) with a random per-record nonce and verify the tag on decrypt, rejecting modified ciphertext.\",\"suggestion\":{\"summary\":\"Replace ECB with AES-GCM using random nonce and auth tag\",\"code\":\"public byte[] Encrypt(byte[] plaintext)\\n{\\n    using var aes = new AesGcm(_key, AesGcm.TagByteSizes.MaxSize);\\n    var nonce = RandomNumberGenerator.GetBytes(AesGcm.NonceByteSizes.MaxSize);\\n    var tag = new byte[AesGcm.TagByteSizes.MaxSize];\\n    var ciphertext = new byte[plaintext.Length];\\n    aes.Encrypt(nonce, plaintext, ciphertext, tag);\\n    return nonce.Concat(tag).Concat(ciphertext).ToArray();\\n}\\n\\npublic byte[] Decrypt(byte[] blob)\\n{\\n    using var aes = new AesGcm(_key, AesGcm.TagByteSizes.MaxSize);\\n    var nonce = blob[..AesGcm.NonceByteSizes.MaxSize];\\n    var tag = blob[AesGcm.NonceByteSizes.MaxSize..(AesGcm.NonceByteSizes.MaxSize + AesGcm.TagByteSizes.MaxSize)];\\n    var ciphertext = blob[(AesGcm.NonceByteSizes.MaxSize + AesGcm.TagByteSizes.MaxSize)..];\\n    var plaintext = new byte[ciphertext.Length];\\n    // throws CryptographicException if tampered\\n    aes.Decrypt(nonce, ciphertext, tag, plaintext);\\n    return plaintext;\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

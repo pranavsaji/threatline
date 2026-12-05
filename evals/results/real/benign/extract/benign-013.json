@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-013",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"BufferDebloatConfiguration\", \"BufferDebloater\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Configuration (taskmanager.network.memory.buffer-debloat.target)\", \"to\": \"BufferDebloater#recalculateBufferSize\", \"data\": \"targetTotalBufferSize (Duration) used to compute buffer size\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_e1f35f8a6a93b949\",\n      \"quote\": \"The variable named targetTotalBufferSize appears in class BufferDebloatConfiguration and some other classes has been incorrectly named.\",\n      \"about\": \"Config variable naming issue in BufferDebloatConfiguration class\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_e1f35f8a6a93b949\",\n      \"quote\": \"the key is taskmanager.network.memory.buffer-debloat.target and default value is 1s\",\n      \"about\": \"Config key and default value controlling buffer debloat timing\",\n      \"tags\": [\"storage\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_e1f35f8a6a93b949\",\n      \"quote\": \"long desiredTotalBufferSizeInBytes = (currentThroughput * targetTotalBufferSize) / MILLIS_IN_SECOND;\",\n      \"about\": \"Internal calculation logic using the config value to size buffers\",\n      \"tags\": [\"tool\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_837ba83812c62c00\",\n      \"quote\": \"Rename misleading BufferDebloater variable 'targetTotalBufferSize'\",\n      \"about\": \"Jira issue title describing the code naming cleanup task\",\n      \"tags\": [\"tool\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-html",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Webhook receiver (POST /webhooks/partner)\"],\n    \"dataStores\": [\"Order status store\"],\n    \"externalServices\": [\"Partner systems sending order updates\"],\n    \"trustBoundaries\": [\"Partner (external) to webhook receiver boundary\"],\n    \"flows\": [\n      {\"from\": \"Partner systems\", \"to\": \"Webhook receiver\", \"data\": \"orderId, status (shipped/delivered/refunded)\"},\n      {\"from\": \"Webhook receiver\", \"to\": \"Order status store\", \"data\": \"Updated order status\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"partner\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_18cb0b7cad1c2996\",\n      \"quote\": \"The receiver does not check any signature or shared secret , it accepts any JSON body that has a valid orderId and updates the order status\",\n      \"about\": \"Webhook endpoint lacks authentication/signature verification\",\n      \"tags\": [\"auth\", \"third_party\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_18cb0b7cad1c2996\",\n      \"quote\": \"Partners send order updates to our webhook receiver at POST /webhooks/partner\",\n      \"about\": \"Partner-facing webhook endpoint for order updates\",\n      \"tags\": [\"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_18cb0b7cad1c2996\",\n      \"quote\": \"updates the order status (shipped, delivered, refunded) from it\",\n      \"about\": \"Unauthenticated input directly mutates order state\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

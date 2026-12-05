@@ -1,0 +1,11 @@
+{
+  "caseId": "py-yaml-safe-load-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"import_pipeline now uses yaml.safe_load, so python object tags raise ConstructorError (a YAMLError) converted to ValidationError before any object construction.\",\"quotes\":[{\"path\":\"pipelines/importer.py\",\"line\":29,\"text\":\"spec = yaml.safe_load(raw)\"},{\"path\":\"pipelines/importer.py\",\"line\":31,\"text\":\"raise ValidationError(f\\\"invalid pipeline file: {exc}\\\") from exc\"},{\"path\":\"pipelines/tests/test_importer.py\",\"line\":10,\"text\":\"with pytest.raises(ValidationError):\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

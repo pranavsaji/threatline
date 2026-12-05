@@ -1,0 +1,11 @@
+{
+  "caseId": "py-cmd-argv-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"changelog() fullmatches REF_PATTERN (no leading '-', no metacharacters), rejects '..' via BadRequest, and runs git as argv list with --end-of-options instead of shell=True.\",\"quotes\":[{\"path\":\"repos/changelog.py\",\"line\":19,\"text\":\"REF_PATTERN = re.compile(r\\\"[A-Za-z0-9][A-Za-z0-9._/-]{0,99}\\\")\"},{\"path\":\"repos/changelog.py\",\"line\":23,\"text\":\"if not REF_PATTERN.fullmatch(since) or \\\"..\\\" in since:\"},{\"path\":\"repos/changelog.py\",\"line\":24,\"text\":\"raise BadRequest(\\\"since must be a tag, branch or commit\\\")\"},{\"path\":\"repos/changelog.py\",\"line\":26,\"text\":\"[\\\"git\\\", \\\"log\\\", \\\"--oneline\\\", \\\"--end-of-options\\\", f\\\"{since}..HEAD\\\"],\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

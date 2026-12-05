@@ -1,0 +1,11 @@
+{
+  "caseId": "go-giftcard-conditional-update-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"Redeem now uses a single conditional UPDATE ... WHERE redeemed_at IS NULL RETURNING balance inside a transaction; losers get ErrAlreadyRedeemed, so only one credit occurs.\",\"quotes\":[{\"path\":\"internal/giftcards/service.go\",\"line\":35,\"text\":\"\\\"UPDATE gift_cards SET redeemed_at = now(), redeemed_by = $2 WHERE code = $1 AND redeemed_at IS NULL RETURNING balance\\\",\"},{\"path\":\"internal/giftcards/service.go\",\"line\":39,\"text\":\"return ErrAlreadyRedeemed\"},{\"path\":\"internal/giftcards/service.go\",\"line\":44,\"text\":\"_, err = tx.Exec(ctx, \\\"UPDATE wallets SET balance = balance + $1 WHERE user_id = $2\\\", balance, userID)\"},{\"path\":\"internal/giftcards/service_test.go\",\"line\":24,\"text\":\"if ok.Load() != 1 {\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

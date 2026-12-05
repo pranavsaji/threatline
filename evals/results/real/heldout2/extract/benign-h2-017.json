@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-017",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_bc5232f600e85f0b\",\n      \"quote\": \"docs(core): clarify supported streaming event APIs\",\n      \"about\": \"Jira issue title about documentation change, not architecture\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_7620f70efd565129\",\n      \"quote\": \"Documentation only; no runtime behavior or test changes.\",\n      \"about\": \"Confirms this is a docs-only change with no system components\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_7620f70efd565129\",\n      \"quote\": \"Implemented with AI-agent assistance.\",\n      \"about\": \"Notes AI-agent involvement in authoring the doc change\",\n      \"tags\": [\"llm\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

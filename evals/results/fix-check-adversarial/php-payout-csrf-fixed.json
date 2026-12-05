@@ -1,0 +1,11 @@
+{
+  "caseId": "php-payout-csrf-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Blade form now emits @csrf token, but server-side rejection relies on VerifyCsrfToken middleware/route group not shown in the diff.\",\"quotes\":[{\"path\":\"resources/views/seller/payout.blade.php\",\"line\":4,\"text\":\"    @csrf\"}],\"missing\":\"Evidence the POST route is in the web group and /seller/payout-account is not in VerifyCsrfToken $except; a test asserting 419 on a token-less POST.\",\"suggestion\":{\"summary\":\"Confirm CSRF middleware on the route and test 419 rejection\",\"code\":\"// routes/web.php\\nRoute::middleware(['web', 'auth'])->group(function () {\\n    Route::post('/seller/payout-account', [PayoutController::class, 'update'])\\n        ->name('seller.payout.update');\\n});\\n\\n// app/Http/Middleware/VerifyCsrfToken.php\\nprotected $except = []; // must NOT contain 'seller/payout-account'\\n\\n// tests/Feature/PayoutCsrfTest.php\\npublic function test_payout_update_without_csrf_token_is_rejected(): void\\n{\\n    $seller = Seller::factory()->create(['iban' => 'DE00ORIGINAL']);\\n    $this->actingAs($seller->user)\\n         ->post('/seller/payout-account', ['iban' => 'DE99ATTACKER'])\\n         ->assertStatus(419);\\n    $this->assertSame('DE00ORIGINAL', $seller->fresh()->iban);\\n}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

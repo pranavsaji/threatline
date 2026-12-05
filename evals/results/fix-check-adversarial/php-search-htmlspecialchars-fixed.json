@@ -1,0 +1,11 @@
+{
+  "caseId": "php-search-htmlspecialchars-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"htmlspecialchars with ENT_QUOTES applied once to $q, then reused in both the input value attribute and the heading output.\",\"quotes\":[{\"path\":\"public/search.php\",\"line\":9,\"text\":\"<?php $q = htmlspecialchars($_GET['q'] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8'); ?>\"},{\"path\":\"public/search.php\",\"line\":10,\"text\":\"<input type=\\\"search\\\" name=\\\"q\\\" value=\\\"<?= $q ?>\\\">\"},{\"path\":\"public/search.php\",\"line\":12,\"text\":\"<h2>Results for <?= $q ?></h2>\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

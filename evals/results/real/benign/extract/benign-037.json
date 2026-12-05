@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-037",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Personal Settings UI - Sessions panel\", \"Personal Settings UI - App passwords panel\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"Authenticated user personal settings area\"],\n    \"flows\": [],\n    \"dataClasses\": [\"credentials\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_664c231a3695e121\",\n      \"quote\": \"Adjust wording and layout of Sessions and App passwords personal settings\",\n      \"about\": \"UI change touches Sessions and App passwords settings panels\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_e88ecfe619564854\",\n      \"quote\": \"Adjust wording and layout of Sessions and App passwords personal settings\",\n      \"about\": \"Confirms scope is Sessions/App passwords settings page\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_e88ecfe619564854\",\n      \"quote\": \"capped overall width to be maximally the width of the sync apps icons so it's visually balanced\",\n      \"about\": \"Layout change tied to sync apps icons display\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

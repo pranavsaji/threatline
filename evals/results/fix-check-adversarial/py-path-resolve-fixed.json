@@ -1,0 +1,11 @@
+{
+  "caseId": "py-path-resolve-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"download_export resolves root and target, then aborts 404 unless target is_relative_to(root) and is a file; resolve() also collapses symlinks before send_file.\",\"quotes\":[{\"path\":\"exports/routes.py\",\"line\":21,\"text\":\"target = (root / request.args.get(\\\"name\\\", \\\"\\\")).resolve()\"},{\"path\":\"exports/routes.py\",\"line\":22,\"text\":\"if not target.is_relative_to(root) or not target.is_file():\"},{\"path\":\"exports/routes.py\",\"line\":23,\"text\":\"abort(404)\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

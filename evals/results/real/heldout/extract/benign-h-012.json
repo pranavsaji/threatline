@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-h-012",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\n      {\"name\": \"NiFi Connection UI\", \"description\": \"Displays FlowFile Expiration Indicator icon on connections\"}\n    ],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"NiFi Connection Config\", \"to\": \"NiFi Connection UI\", \"data\": \"FlowFile expiration setting (decimal value)\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_f5c3685af3cd3dfc\",\n      \"quote\": \"\\\"FlowFile Expiration Indicator\\\" icon not displayed on connection when FlowFile expiration is specified as a decimal without any leading integers greater than zero\",\n      \"about\": \"UI bug: expiration indicator icon fails to render for decimal values\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_fdb0110b34cd985f\",\n      \"quote\": \"When setting the \\\"FlowFile expiration\\\" on a NIFI connection such as .5 hour or 0.5 hour, the \\\"File Expiration Indicator\\\" icon is not displayed although the timeout of FlowFiles actually occur.\",\n      \"about\": \"Describes NiFi connection expiration config and UI indicator mismatch\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"NiFi connection UI\", \"FlowFile Expiration Indicator renderer\"],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"User\", \"to\": \"NiFi connection UI\", \"data\": \"FlowFile expiration value configuration\"},\n      {\"from\": \"NiFi connection UI\", \"to\": \"FlowFile Expiration Indicator renderer\", \"data\": \"expiration decimal value\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_f5c3685af3cd3dfc\",\n      \"quote\": \"\\\"FlowFile Expiration Indicator\\\" icon not displayed on connection when FlowFile expiration is specified as a decimal without any leading integers greater than zero\",\n      \"about\": \"UI indicator bug for decimal expiration values on NiFi connection\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_fdb0110b34cd985f\",\n      \"quote\": \"When setting the \\\"FlowFile expiration\\\" on a NIFI connection such as .5 hour or 0.5 hour, the \\\"File Expiration Indicator\\\" icon is not displayed although the timeout of FlowFiles actually occur.\",\n      \"about\": \"Describes NiFi connection configuration behavior vs UI display mismatch\",\n      \"tags\": [\"public\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

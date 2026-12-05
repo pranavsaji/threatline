@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-004",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"TokenStateService\"],\n    \"dataStores\": [\"Token alias persistence store\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [\n      {\"from\": \"Persistence store\", \"to\": \"TokenStateService\", \"data\": \"token aliases\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_6fba8d97589964d5\",\n      \"quote\": \"Loaded 0 token aliases from persistence store in 1 milliseonds\",\n      \"about\": \"Log message shows token aliases loaded from a persistence store\",\n      \"tags\": [\"storage\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

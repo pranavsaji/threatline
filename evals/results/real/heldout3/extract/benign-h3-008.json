@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-h3-008",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"Terraform plan renderer\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"GitHub (hashicorp/terraform repo)\"],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_b4e77b77a4086689\",\n      \"quote\": \"Terraform plan renderer stops unmarshalling the same values twice\",\n      \"about\": \"Issue describes a rendering/performance fix in Terraform plan renderer\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_18e7702d0c7502ac\",\n      \"quote\": \"Remove a few more instances of duplicate unmarshaling in the renderer - this makes a 43-ish % improvement in speed and memory allocation\",\n      \"about\": \"Performance-only change to rendering package, no new data flows\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_18e7702d0c7502ac\",\n      \"quote\": \"https://github.com/hashicorp/terraform/pull/39497\",\n      \"about\": \"References external GitHub PR as continuation of prior work\",\n      \"tags\": [\"third_party\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_18e7702d0c7502ac\",\n      \"quote\": \"especially, in our case, any time sensitive values are included.\",\n      \"about\": \"Mentions 'sensitive values' in context of memory allocation, no data class specifics given\",\n      \"tags\": [\"secrets\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    },
+    {
+      "text": "{\"sketch\":{\"components\":[\"Terraform plan renderer\"],\"dataStores\":[],\"externalServices\":[\"GitHub (hashicorp/terraform)\"],\"trustBoundaries\":[],\"flows\":[],\"dataClasses\":[],\"exposure\":\"internal\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_b4e77b77a4086689\",\"quote\":\"Terraform plan renderer stops unmarshalling the same values twice\",\"about\":\"Issue describes renderer code change\",\"tags\":[\"tool\"]},{\"id\":\"E2\",\"factId\":\"fact_18e7702d0c7502ac\",\"quote\":\"Remove a few more instances of duplicate unmarshaling in the renderer\",\"about\":\"Describes renderer perf fix\",\"tags\":[\"tool\"]},{\"id\":\"E3\",\"factId\":\"fact_18e7702d0c7502ac\",\"quote\":\"especially, in our case, any time sensitive values are included\",\"about\":\"Mentions sensitive values in renderer\",\"tags\":[\"secrets\"]},{\"id\":\"E4\",\"factId\":\"fact_18e7702d0c7502ac\",\"quote\":\"https://github.com/hashicorp/terraform/pull/39497\",\"about\":\"Links to related GitHub PR\",\"tags\":[\"third_party\"]}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

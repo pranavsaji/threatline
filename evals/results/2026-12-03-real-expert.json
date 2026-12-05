@@ -353,7 +353,10 @@
           "plain": "If something can pretend to be AWS to the controller, it collects the cloud credentials and feeds back fake infrastructure state.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-002",
@@ -631,7 +634,10 @@
           "plain": "Nobody can prove later which policy rules were in force, or who changed them, when a questionable workload got in.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-003",
@@ -959,7 +965,10 @@
           "plain": "A tampered client library could steal the service credential or just pretend every permission check passed.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-004",
@@ -1290,7 +1299,10 @@
           "plain": "The speed-up cache is a copy of your cloud inventory sitting on disk for anyone on that machine to read.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-005",
@@ -1602,7 +1614,10 @@
           "plain": "Repeatedly re-rolling a generated credential breaks whatever is still using the old one.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-006",
@@ -1927,7 +1942,10 @@
           "plain": "One noisy or hostile cluster can flood the shared control plane database with status updates and slow every other cluster down.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-007",
@@ -2248,7 +2266,10 @@
           "plain": "Data someone deleted still lives in old snapshots and can come back if an old snapshot is restored.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-008",
@@ -2557,7 +2578,10 @@
           "plain": "If the call to the admission webhook is not encrypted, someone on the network can read every workload definition in the cluster.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-009",
@@ -2859,7 +2883,10 @@
           "plain": "If the place static pod definitions are fetched from is blocked, the node's own essential pods never start.",
           "kept": true
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-010",
@@ -3308,7 +3335,10 @@
           "plain": "Setup notebooks often end up holding AWS keys that unlock the AI models and data.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-011",
@@ -3612,7 +3642,10 @@
           "plain": "Anyone who can push to the internal repo can ship a tampered version of the tool straight to production.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     },
     {
       "id": "expert-012",
@@ -3878,7 +3911,10 @@
           "plain": "Deleting a registration PDF is final — there is no backup or version history to restore it from.",
           "kept": false
         }
-      ]
+      ],
+      "extract": {
+        "injectionSuspected": false
+      }
     }
   ]
 }

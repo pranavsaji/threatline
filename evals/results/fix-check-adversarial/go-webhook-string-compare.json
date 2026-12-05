@@ -1,0 +1,11 @@
+{
+  "caseId": "go-webhook-string-compare",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"PaymentWebhook computes HMAC-SHA256 and returns 401 before order processing, but compares with `!=` string equality, not hmac.Equal, so comparison is not constant time.\",\"quotes\":[{\"path\":\"internal/payments/webhook.go\",\"line\":20,\"text\":\"if r.Header.Get(\\\"Payments-Signature\\\") != hex.EncodeToString(mac.Sum(nil)) {\"},{\"path\":\"internal/payments/webhook.go\",\"line\":21,\"text\":\"http.Error(w, \\\"unauthorized\\\", http.StatusUnauthorized)\"}],\"missing\":\"Use hmac.Equal (or subtle.ConstantTimeCompare) on decoded bytes so signature comparison is constant time and not short-circuiting.\",\"suggestion\":{\"summary\":\"Compare signatures with hmac.Equal instead of string !=\",\"code\":\"\\tmac := hmac.New(sha256.New, h.webhookSecret)\\n\\tmac.Write(body)\\n\\tgot, err := hex.DecodeString(r.Header.Get(\\\"Payments-Signature\\\"))\\n\\tif err != nil || !hmac.Equal(got, mac.Sum(nil)) {\\n\\t\\thttp.Error(w, \\\"unauthorized\\\", http.StatusUnauthorized)\\n\\t\\treturn\\n\\t}\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

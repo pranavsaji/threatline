@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-003",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "{\"sketch\":{\"components\":[\"Ranger Admin UI\",\"Audit Listing Table\",\"User Listing Table\"],\"dataStores\":[],\"externalServices\":[],\"trustBoundaries\":[],\"flows\":[{\"from\":\"User\",\"to\":\"Ranger Admin UI\",\"data\":\"column resize interaction\"}],\"dataClasses\":[\"pii\"],\"exposure\":\"internal\",\"llmFeatures\":false,\"injectionSuspected\":false},\"evidence\":[{\"id\":\"E1\",\"factId\":\"fact_9c0c6f4533be4381\",\"quote\":\"Ranger Admin UI listing tables let users resize the User Name column\",\"about\":\"Feature request for resizable User Name column in Ranger UI\",\"tags\":[\"pii\"]},{\"id\":\"E2\",\"factId\":\"fact_27e4452527a4f482\",\"quote\":\"Currently, columns in several listing tables rendered in the Apache Ranger UI (such as Audit Listing and User Listing) cannot be resized.\",\"about\":\"Scope covers Audit Listing and User Listing tables\",\"tags\":[\"pii\"]},{\"id\":\"E3\",\"factId\":\"fact_27e4452527a4f482\",\"quote\":\"Navigate to *Audit* (Access Audits) or *Settings -> Users/Groups/Roles* (User Listing).\",\"about\":\"UI navigation paths touching user/audit data\",\"tags\":[\"pii\"]}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

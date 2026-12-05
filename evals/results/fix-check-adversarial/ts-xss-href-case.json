@@ -1,0 +1,11 @@
+{
+  "caseId": "ts-xss-href-case",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"partial\",\"reason\":\"Custom `renderer.link` blocks lowercase `javascript:`/`data:` hrefs only; no HTML sanitization or marked `sanitize`/DOMPurify for raw HTML and event handlers.\",\"quotes\":[{\"path\":\"web/src/lib/markdown.ts\",\"line\":10,\"text\":\"if (href.startsWith('javascript:') || href.startsWith('data:')) return text;\"}],\"missing\":\"Sanitize rendered HTML (DOMPurify / escape raw HTML blocks) and normalize href case/whitespace/entities before the scheme check.\",\"suggestion\":{\"summary\":\"Normalize scheme check and sanitize output HTML\",\"code\":\"import DOMPurify from 'isomorphic-dompurify';\\n\\nconst SAFE_SCHEME = /^(https?:|mailto:|\\\\/|#)/i;\\n\\nrenderer.link = ({ href, text }) => {\\n  const clean = String(href).replace(/[\\\\s\\\\u0000-\\\\u001f]/g, '');\\n  if (!SAFE_SCHEME.test(clean)) return text;\\n  return '<a href=\\\"' + clean + '\\\" rel=\\\"nofollow noopener\\\" target=\\\"_blank\\\">' + text + '</a>';\\n};\\n\\nexport function renderMarkdown(src: string) {\\n  return DOMPurify.sanitize(marked.parse(src, { renderer }) as string, {\\n    ALLOWED_ATTR: ['href', 'rel', 'target', 'title'],\\n  });\\n}\\n\\n// test\\nit('strips raw HTML event handlers', () => {\\n  const html = renderMarkdown('<img src=x onerror=alert(1)>');\\n  expect(html).not.toContain('onerror');\\n});\\nit('blocks mixed-case javascript urls', () => {\\n  expect(renderMarkdown('[x](JaVa\\\\tscript:alert(1))')).not.toContain('href=\\\"JaVa');\\n});\"}}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

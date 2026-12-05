@@ -1,10 +1,10 @@
 {
   "caseId": "benign-006",
   "stage": "verify",
-  "promptVersion": "verify@7781222",
+  "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Dashboard already renders commandline args; change only adds optional sorting, neither adding exposure nor widening reach.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change rewrites the JS rendering the args list; concrete XSS attack on admins via injected argument markup.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Describes pre-existing operator practice of editing shipped JS; the change removes that need rather than adding the weakness.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Dashboard already renders the argument list; change only reorders it, adding no new exposure or audience.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Lowered: planting markup requires host-level control of startup arguments, a position the design gives no one; new JS rendering is in scope.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

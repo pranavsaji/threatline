@@ -1,0 +1,11 @@
+{
+  "caseId": "py-sqli-sort-allowlist-fixed",
+  "stage": "fix-check",
+  "promptVersion": "fix-v1.0.0",
+  "replies": [
+    {
+      "text": "{\"results\":[{\"id\":\"R1\",\"verdict\":\"fixed\",\"reason\":\"sales_report now maps sort through SORT_COLUMNS allowlist with default s.sold_at and reduces direction to DESC/ASC literals, so user text never enters SQL.\",\"quotes\":[{\"path\":\"reports/sales.py\",\"line\":12,\"text\":\"SORT_COLUMNS = {\\\"date\\\": \\\"s.sold_at\\\", \\\"total\\\": \\\"s.total\\\", \\\"region\\\": \\\"r.name\\\"}\"},{\"path\":\"reports/sales.py\",\"line\":16,\"text\":\"column = SORT_COLUMNS.get(sort, \\\"s.sold_at\\\")\"},{\"path\":\"reports/sales.py\",\"line\":17,\"text\":\"order = f\\\"{column} {'DESC' if direction.lower() == 'desc' else 'ASC'}\\\"\"}]}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

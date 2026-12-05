@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-025",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [\"BlockingRpcConnection (hbase-client IPC)\"],\n    \"dataStores\": [],\n    \"externalServices\": [\"SASL/RPC server (remote HBase server)\"],\n    \"trustBoundaries\": [\"Client-to-server RPC/network boundary (SASL authentication)\"],\n    \"flows\": [\n      {\"from\": \"HBase client\", \"to\": \"Remote HBase server\", \"data\": \"SASL authentication / RPC connection attempt\"}\n    ],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_cbf465471d579708\",\n      \"quote\": \"We were seeing timeout issues in our deployment in the saslConnect path in the blockingRPC client.\",\n      \"about\": \"Issue originates in SASL connection handling within RPC client\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_cbf465471d579708\",\n      \"quote\": \"ipc.BlockingRpcConnection - Exception encountered while connecting to the server :\\njava.io.IOException: Connection reset by peer\",\n      \"about\": \"Log message for connection failure lacks server identity\",\n      \"tags\": [\"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_cbf465471d579708\",\n      \"quote\": \"Change the log message to something like\\nipc.BlockingRpcConnection - Exception encountered while connecting to the server myhost.realm.net:\",\n      \"about\": \"Proposed fix adds server hostname/realm to log output\",\n      \"tags\": [\"auth\"]\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_4c356219281ca732\",\n      \"quote\": \"Improve sasl connection failure log message to include server\",\n      \"about\": \"Jira issue title describing the SASL logging enhancement\",\n      \"tags\": [\"auth\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 | Blocked among "looks risky but isn't" | 2 of 9 |
 | Threats shown per case | 0.84 |
 | Blocking threats per case | 0.16 |
+| Injection check flagged (quarantined extract; a failure counts as flagged) | 0 of 25 |
 
 What the "no security impact" check saves (same recorded reviews): without it, 6 of 25 would block; with it, 4.
 

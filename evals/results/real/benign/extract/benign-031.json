@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-031",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [\"pytorch.org docs\", \"GitHub (pytorch/pytorch)\"],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_6ebcd4f1e33a625c\",\n      \"quote\": \"A typo in Adam docs\",\n      \"about\": \"Jira issue reporting a documentation typo\",\n      \"tags\": [\"public\"]\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_76147d7bfcbfef90\",\n      \"quote\": \"https://pytorch.org/docs/stable/generated/torch.optim.Adam.html describes AMSGrad algorithm as follows:\",\n      \"about\": \"References public PyTorch documentation site\",\n      \"tags\": [\"public\", \"third_party\"]\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_76147d7bfcbfef90\",\n      \"quote\": \"https://github.com/pytorch/pytorch/blob/eff99a4b4b056d165945f73ac9e0ba862928b597/torch/optim/adam.py#L296\",\n      \"about\": \"References public GitHub source code repository\",\n      \"tags\": [\"public\", \"third_party\"]\n    }\n  ]\n}\n```",
+      "modelId": "claude-sonnet-5"
+    }
+  ]
+}
