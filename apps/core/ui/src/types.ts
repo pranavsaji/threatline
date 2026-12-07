@@ -9,7 +9,7 @@ export type AccuracyRate = Accuracy['champion']['rate'];
 export type { ControlsPostureDto } from '../../src/resolvers/compliance.js';
 export type { ReleaseReadinessResult } from '../../src/actions/release-readiness.js';
 export type { AdminPolicyDto, OpsConfig, DigestConfig, RunDto, RunStage, UsageDto } from '../../src/resolvers/admin.js';
-export type { RolesDto, GroupDto } from '../../src/resolvers/admin-roles.js';
+export type { RolesDto } from '../../src/resolvers/admin-roles.js';
 export type { PendingBreakGlass } from '../../src/services/acceptance-service.js';
 export type { SitePolicy } from '@threatline/shared';
 export type { DataClass, Exposure } from '@threatline/shared';

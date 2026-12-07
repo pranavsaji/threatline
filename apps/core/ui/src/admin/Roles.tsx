@@ -156,14 +156,17 @@ function ApprovalRules(props: PolicySectionProps) {
           </Labeled>
         </div>
       ))}
-      <Labeled text="Break-glass overrides">
-        {(fid) => (
-          <select id={fid} value={breakGlass} onChange={(e) => setBreakGlass(Number(e.target.value) as 1 | 2)} style={field}>
-            <option value={1}>One administrator</option>
-            <option value={2}>An administrator, confirmed by a second person (a champion or another administrator)</option>
-          </select>
-        )}
-      </Labeled>
+      <div style={grid2}>
+        <Labeled text="Break-glass overrides">
+          {(fid) => (
+            <select id={fid} value={breakGlass} onChange={(e) => setBreakGlass(Number(e.target.value) as 1 | 2)} style={field}>
+              <option value={1}>One administrator</option>
+              <option value={2}>Two people</option>
+            </select>
+          )}
+        </Labeled>
+      </div>
+      <span style={hint}>With two people, an administrator asks and a security champion or another administrator confirms within 24 hours; the one who asked cannot confirm.</span>
     </PolicyForm>
   );
 }
@@ -190,7 +193,8 @@ function WhoCanDoWhat({ api, version }: { api: PolicySectionProps['api']; versio
   if (!dto) return <p style={small}>Loading who holds each role…</p>;
   const roles = dto.roles.map((r) => r.role);
   return (
-    <div style={{ display: 'grid', gap: 12 }}>
+    // minmax(0, 1fr) and minWidth 0: the wide table scrolls inside its box instead of widening the page on a phone.
+    <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'minmax(0, 1fr)', minWidth: 0 }}>
       <h3 style={h3}>Who holds each role</h3>
       <ul aria-label="Roles and their groups" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
         {dto.roles.map((r) => (
@@ -207,7 +211,7 @@ function WhoCanDoWhat({ api, version }: { api: PolicySectionProps['api']; versio
         ))}
       </ul>
       <h3 style={h3}>Who can do what</h3>
-      <div style={{ overflowX: 'auto', maxWidth: '100%' }} tabIndex={0} role="region" aria-label="Who can do what (scrolls sideways on narrow screens)">
+      <div style={{ overflowX: 'auto', maxWidth: '100%', minWidth: 0 }} tabIndex={0} role="region" aria-label="Who can do what (scrolls sideways on narrow screens)">
         <table style={{ borderCollapse: 'collapse', minWidth: 560, width: '100%' }}>
           <thead>
             <tr>

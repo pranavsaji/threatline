@@ -45,12 +45,3 @@ export async function isChampion(deps: Pick<CoreDeps, 'jira'>, accountId: string
   const [groups, project] = await Promise.all([deps.jira.groupsOf(accountId), issueId ? projectOf(deps, issueId, policy) : Promise.resolve(undefined)]);
   return groups.ok && groupRoles(groups.value, policy, project).includes('champion');
 }
-
-/**
- * Site-wide surfaces with no work item (the champion inbox): a champion (site-wide or of some project) or a Jira admin.
- * Lookup failures grant nothing.
- */
-export async function isChampionOrAdmin(deps: Pick<CoreDeps, 'jira'>, accountId: string, policy: SitePolicy): Promise<boolean> {
-  const { roles } = await siteRolesOf(deps, accountId, policy);
-  return roles.includes('champion') || roles.includes('admin');
-}
