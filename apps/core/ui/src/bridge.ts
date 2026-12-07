@@ -1,4 +1,4 @@
-import type { AcceptanceState, AdminPolicyDto, ApiError, InboxDecideDto, InboxDto, DataClass, Exposure, ThreatDiffDto, WhatIfDto, DigestConfig, DrillDto, Evidence, FactDto, OpsConfig, PanelDto, PostureDto, ReleaseReadinessResult, Requirement, RequirementStatus, RunDto, Severity, SitePolicy, Threat, ThreatExplanation, UsageDto, Stride, SuppressionRule, SuppressionsDto } from './types.js';
+import type { AcceptanceState, AdminPolicyDto, RolesDto, ApiError, InboxDecideDto, InboxDto, DataClass, Exposure, ThreatDiffDto, WhatIfDto, DigestConfig, DrillDto, Evidence, FactDto, OpsConfig, PanelDto, PostureDto, ReleaseReadinessResult, Requirement, RequirementStatus, RunDto, Severity, SitePolicy, Threat, ThreatExplanation, UsageDto, Stride, SuppressionRule, SuppressionsDto } from './types.js';
 import { ciApiOver, type CiApi } from './admin/ci-api.js';
 
 import type { ControlsPostureDto, DeliveryDto, SeenBeforeDto, StatusDto } from './types.js';
@@ -105,7 +105,13 @@ export interface PanelApi {
   requestAcceptance(input: AcceptanceInput): Promise<{ acceptanceId: string; needsApprover: 'none' | 'tech_lead' | 'champion'; entryHash: string } | ApiError>;
   decideAcceptance(acceptanceId: string, decision: 'approve' | 'reject', note?: string): Promise<{ state: AcceptanceState; entryHash: string } | ApiError>;
   revokeAcceptance(acceptanceId: string, reason: string): Promise<{ entryHash: string } | ApiError>;
-  breakGlass(reason: string, hours: number): Promise<{ entryHash: string; until: string } | ApiError>;
+  /**
+   * A Jira administrator's break-glass override. Where the site needs two people (docs/ROLES.md) it answers `pending`
+   * with a request id instead, and the override waits for a security champion or another administrator to confirm it.
+   */
+  breakGlass(reason: string, hours: number): Promise<{ entryHash: string; until: string } | { entryHash: string; pending: true; requestId: string } | ApiError>;
+  /** The second person of a two-person break-glass override: a security champion or another administrator, never the requester. */
+  confirmOverride(requestId: string): Promise<{ entryHash: string; until: string } | ApiError>;
   attestation(repo: string, commitSha: string): Promise<AttestationOutcome | ApiError>;
   /** Verifies a pasted attestation (optionally for a repository and commit). Any viewer of the work item; records nothing. */
   checkAttestation(token: string, expect?: { repo?: string; commitSha?: string }): Promise<AttestationCheck | ApiError>;
@@ -148,6 +154,7 @@ export function panelApiOver(invoke: Invoke): PanelApi {
     decideAcceptance: (acceptanceId, decision, note) => invoke('acceptance.decide', { acceptanceId, decision, ...(note ? { note } : {}) }),
     revokeAcceptance: (acceptanceId, reason) => invoke('acceptance.revoke', { acceptanceId, reason }),
     breakGlass: (reason, hours) => invoke('override.breakglass', { reason, hours }),
+    confirmOverride: (requestId) => invoke('override.confirm', { requestId }),
     attestation: (repo, commitSha) => invoke('attestation.copy', { repo, commitSha }),
     checkAttestation: (token, expect = {}) => invoke('attestation.check', { token, ...(expect.repo ? { repo: expect.repo } : {}), ...(expect.commitSha ? { commitSha: expect.commitSha } : {}) }),
     diff: (from, to) => invoke('panel.diff', { ...(from ? { from } : {}), ...(to ? { to } : {}) }),
@@ -189,6 +196,8 @@ export interface AdminApi {
   keyCopied(): Promise<{ ok: true } | ApiError>;
   getPolicy(): Promise<AdminPolicyDto | ApiError>;
   setPolicy(policy: SitePolicy): Promise<{ policy: SitePolicy } | ApiError>;
+  /** Who holds each role (groups and members) and what each role may do (docs/ROLES.md). Read-only. */
+  roles(): Promise<RolesDto | ApiError>;
   warnOnly(projectKey: string, days: number): Promise<{ projectKey: string; since: string; until: string; entryHash: string } | ApiError>;
   endWarnOnly(projectKey: string): Promise<{ projectKey: string; entryHash: string } | ApiError>;
   purgeProject(projectKey: string, confirm: string): Promise<{ projectKey: string; reviews: number; requirements: number; entryHash: string } | ApiError>;
@@ -246,6 +255,7 @@ export function adminApiOver(invoke: Invoke): AdminApi {
     keyCopied: () => invoke('keys.copied'),
     getPolicy: () => invoke('admin.getPolicy'),
     setPolicy: (policy) => invoke('admin.setPolicy', { policy }),
+    roles: () => invoke('admin.roles'),
     warnOnly: (projectKey, days) => invoke('admin.warnOnly', { projectKey, days }),
     endWarnOnly: (projectKey) => invoke('admin.warnOnlyEnd', { projectKey }),
     purgeProject: (projectKey, confirm) => invoke('admin.purgeProject', { projectKey, confirm }),

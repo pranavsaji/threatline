@@ -113,6 +113,25 @@ export const FIXTURES: Record<string, PanelDto> = {
       threat(16, { stride: 'Repudiation', title: 'No record of which address an account email was changed from', component: 'account settings', severity: 'Medium', likelihood: 3, impact: 3, votes: 1, samples: 1, foundBy: 'coverage', plainLanguage: 'After an account email change, nobody can tell what the old address was or who changed it.', citations: [{ factId: 'fact_body', quote: 'After sign-in the customer can change the email address and phone number on the account.' }], advisory: { kind: 'coverage', reason: 'From the full threat model of the design: listed for completeness, it does not block Done or merge.' } }),
     ],
   },
+  // Two-person break-glass (docs/ROLES.md): an administrator asked for an override; a champion (the viewer) confirms it.
+  breakGlassPending: {
+    ...base,
+    roles: ['viewer', 'developer', 'champion'],
+    viewerAccountId: 'acc-champ',
+    breakGlassPending: [{ requestId: 'bg_00000000-0000-4000-8000-000000000001', requestedBy: 'acc-admin', reason: 'Payment outage fix must ship tonight; the owner is on call and the HMAC check lands tomorrow.', hours: 4, at: '2026-12-05T18:20:00.000Z' }],
+  },
+  // An approval rule that needs two different approvers (docs/ROLES.md): one champion approved; the viewer, another champion, can approve.
+  twoApprovals: {
+    ...base,
+    roles: ['viewer', 'champion'],
+    viewerAccountId: 'acc-champ-2',
+    acceptances: [
+      {
+        id: 'acc_two', requirementId: base.requirements[0]!.id, issueId: base.issueId, severity: 'Critical', reason: 'Ship behind the feature flag while the vendor patch lands.', controls: 'Feature flag off for EU merchants; WAF rule on /refunds',
+        acceptedBy: 'acc-dev', createdAt: '2026-12-05T09:00:00.000Z', expiresAt: '2026-12-19T09:00:00.000Z', state: 'pending', approvalsNeeded: 2, approvals: ['acc-champ'],
+      },
+    ],
+  },
   // Separation of duties (docs/VERIFICATION.md): a developer marked a High requirement Verified with a PR link; it waits
   // for a security champion's confirmation (the viewer is one, so the Confirm verified button shows).
   verificationHeld: (() => {

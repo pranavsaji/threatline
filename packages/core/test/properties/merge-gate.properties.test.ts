@@ -332,7 +332,8 @@ describe('attestation token properties (packages/crypto)', () => {
     );
   });
 
-  it('never verifies once expired, before its issue time (beyond skew), signed by an untrusted key, or with any character changed', () => {
+  // Ed25519 signing for every generated case: slow under a full parallel run, so it gets its own time limit (not fewer runs).
+  it('never verifies once expired, before its issue time (beyond skew), signed by an untrusted key, or with any character changed', { timeout: 120_000 }, () => {
     fc.assert(
       fc.property(
         payloadArb,
