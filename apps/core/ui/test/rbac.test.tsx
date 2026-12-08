@@ -98,4 +98,17 @@ describe('admin: who can do what (docs/ROLES.md)', () => {
     await userEvent.click(within(rules).getByRole('button', { name: 'Save approval rules' }));
     await waitFor(() => expect(setPolicy).toHaveBeenLastCalledWith(expect.objectContaining({ approvalRules: { Critical: { approver: 'champion', approvals: 2 } }, breakGlassApprovals: 2 })));
   });
+
+  it('a project can block at its own level; choosing the site’s level stores nothing for it', async () => {
+    const { setPolicy } = await section();
+    const form = screen.getByRole('form', { name: 'Severity policy' });
+    const pay = within(form).getByRole('combobox', { name: 'PAY: block at or above' }) as HTMLSelectElement;
+    expect(pay.value).toBe('');
+    await userEvent.selectOptions(pay, 'Critical');
+    await userEvent.click(within(form).getByRole('button', { name: 'Save severity policy' }));
+    await waitFor(() => expect(setPolicy).toHaveBeenLastCalledWith(expect.objectContaining({ projectBlockAt: { PAY: 'Critical' } })));
+    await userEvent.selectOptions(pay, '');
+    await userEvent.click(within(form).getByRole('button', { name: 'Save severity policy' }));
+    await waitFor(() => expect(setPolicy).toHaveBeenLastCalledWith(expect.objectContaining({ projectBlockAt: undefined })));
+  });
 });

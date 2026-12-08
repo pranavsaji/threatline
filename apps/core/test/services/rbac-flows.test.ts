@@ -62,6 +62,15 @@ describe('approval rules (docs/ROLES.md): who approves each severity, and two di
     const changed = (await s.ledger()).filter((e) => e.eventType === 'policy.changed').at(-1)!;
     expect(changed).toMatchObject({ actor: ADMIN, payload: { fields: ['roleGroups'], changes: { roleGroups: { from: null, to: { projects: { PAY: { champion: ['pay-champions'] } } } } } } });
   });
+
+  it('security: a project’s own blocking level is ledgered with its old and new values (loosening a gate leaves a trail)', async () => {
+    const s = await setup();
+    const policy = ((await s.t.deps.config.site()) as { ok: true; value: SitePolicy }).value;
+    expect(await adminSetPolicy(s.t.deps, { accountId: ADMIN }, { policy: { ...policy, projectBlockAt: { PAY: 'Critical' } } })).toMatchObject({ policy: { projectBlockAt: { PAY: 'Critical' } } });
+    const changed = (await s.ledger()).filter((e) => e.eventType === 'policy.changed').at(-1)!;
+    expect(changed).toMatchObject({ actor: ADMIN, payload: { fields: ['projectBlockAt'], changes: { projectBlockAt: { from: null, to: { PAY: 'Critical' } } } } });
+    expect(await adminSetPolicy(s.t.deps, { accountId: ADMIN }, { policy: { ...policy, projectBlockAt: { pay: 'Low' } as never } })).toMatchObject({ error: 'validation' });
+  });
 });
 
 describe('two-person break-glass (docs/ROLES.md)', () => {

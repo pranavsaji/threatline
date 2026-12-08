@@ -58,9 +58,11 @@ payment model is hard to change after listing, so choose it once.
 
 - **Licensing.** Add `app.licensing.enabled: true` to `apps/core/manifest.yml`. Engine reviews should run only for
   licensed or evaluation installs. See the Forge licensing overview.
-- **Token ceilings.** Done (2026-11-24, 5.12.0). Production sets `THREATLINE_MAX_REVIEWS_PER_MONTH=5`,
+- **Token ceilings.** Done (2026-11-24, 5.12.0). Production sets
   `THREATLINE_MAX_TOKENS_IN_PER_REVIEW=400000` and `THREATLINE_MAX_TOKENS_OUT_PER_REVIEW=60000`, so a site admin
-  cannot raise the per-review token caps and the $3.50 per-review ceiling in `PRICING.md` holds.
+  cannot raise the per-review token caps and the $3.50 per-review ceiling in `PRICING.md` holds. The reviews-per-month
+  ceiling (`THREATLINE_MAX_REVIEWS_PER_MONTH`, 5 from 2026-11-24) was removed on 2026-12-07 so judges' test sites are
+  not capped; each site's own *Reviews per month* (500 by default) applies. Set it again before a public listing.
 - **Real token use.** Measure it from production `llm.call` logs (10 to 20 reviews) and update the numbers in
   `PRICING.md`. The repo's recordings have no usage fields, so its cost per review is an estimate.
 

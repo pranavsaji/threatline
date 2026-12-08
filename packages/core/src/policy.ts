@@ -35,6 +35,21 @@ export const DEFAULT_SITE_POLICY: SitePolicy = {
 const issuesOf = (e: { issues: Array<{ path: PropertyKey[]; message: string }> }) =>
   e.issues.slice(0, 5).map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`);
 
+/** A work item key's project (PAY-12 → PAY), or undefined when it is not a Jira key. */
+export function projectOfIssueKey(issueKey: string | undefined): string | undefined {
+  const m = issueKey ? /^([A-Z][A-Z0-9_]*)-\d+$/.exec(issueKey) : null;
+  return m ? m[1] : undefined;
+}
+
+/**
+ * The policy as it applies to one project: its own blocking level when the site sets one, else the site's. Every place
+ * that judges a work item (the gate, assembly, the verifier's calibration) reads the policy through this.
+ */
+export function policyForProject(policy: SitePolicy, projectKey: string | undefined): SitePolicy {
+  const own = projectKey ? policy.projectBlockAt?.[projectKey] : undefined;
+  return own && own !== policy.blockAtOrAbove ? { ...policy, blockAtOrAbove: own } : policy;
+}
+
 export function parseSitePolicy(input: unknown): Result<SitePolicy> {
   const r = SitePolicySchema.safeParse(input);
   return r.success ? ok(r.data) : err(appError('validation', 'invalid site policy', { issues: issuesOf(r.error) }));

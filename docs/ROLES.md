@@ -69,6 +69,15 @@ requirement's current severity, so a requirement raised to Critical after the re
 when a security champion or another administrator confirms it in the panel within 24 hours. Both people and the reason
 are in the risk ledger.
 
+## A project's own blocking level
+
+The site blocks at one severity (`blockAtOrAbove`, High by default). A project can block at its own level instead
+(`projectBlockAt`, on the admin page under *Severity policy*): stricter for a payments project, looser for a project that
+holds design documents. Every place that judges a work item reads the policy through one function
+(`policyForProject`): the Done gate and merge check, assembly, the verifier's calibration and the full threat model.
+Projects not named use the site's level. A change is recorded in the risk ledger with its old and new values, like
+every role and approval change, so loosening a project's gate always leaves a trail.
+
 ## Separation of duties already built in
 
 - A developer's own verification of a blocking requirement counts once a champion confirms it or the fix check shows the

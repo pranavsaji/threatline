@@ -184,7 +184,9 @@ async function check(c: PrCase) {
   });
 }
 
-describe('merge gate properties', () => {
+// Every case signs and verifies Ed25519 tokens: slow on a loaded machine, so these get a time limit of their own
+// (the number of generated cases stays the same).
+describe('merge gate properties', { timeout: 120_000 }, () => {
   it('a sensitive change passes as attested only with a valid token for its head commit, its repository and every work item it names', async () => {
     await fc.assert(
       fc.asyncProperty(prCase, async (c) => {
@@ -282,7 +284,7 @@ describe('merge gate properties', () => {
   });
 });
 
-describe('attestation token properties (packages/crypto)', () => {
+describe('attestation token properties (packages/crypto)', { timeout: 120_000 }, () => {
   const payloadArb = fc.record({
     issueKey: fc.stringMatching(/^[A-Z][A-Z0-9_]{1,6}-[1-9]\d{0,4}$/),
     repo: fc.stringMatching(/^[a-z][a-z0-9-]{0,10}\/[a-z][a-z0-9-]{0,10}$/),
@@ -332,8 +334,7 @@ describe('attestation token properties (packages/crypto)', () => {
     );
   });
 
-  // Ed25519 signing for every generated case: slow under a full parallel run, so it gets its own time limit (not fewer runs).
-  it('never verifies once expired, before its issue time (beyond skew), signed by an untrusted key, or with any character changed', { timeout: 120_000 }, () => {
+  it('never verifies once expired, before its issue time (beyond skew), signed by an untrusted key, or with any character changed', () => {
     fc.assert(
       fc.property(
         payloadArb,

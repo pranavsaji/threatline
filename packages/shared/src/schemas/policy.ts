@@ -25,6 +25,11 @@ const GroupList = z.array(z.string().trim().min(1).max(255)).max(10);
 export const SitePolicySchema = z
   .object({
     blockAtOrAbove: SeveritySchema,
+    /**
+     * A project's own blocking level in place of `blockAtOrAbove` (docs/ROLES.md): stricter for a payments project,
+     * looser for one that holds design documents. Projects not named use the site's level.
+     */
+    projectBlockAt: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,254}$/), SeveritySchema).optional(),
     guardedTransitions: z.array(z.string()),
     enabledProjects: z.array(z.string()),
     reviewIssueTypes: z.array(z.string()).min(1),

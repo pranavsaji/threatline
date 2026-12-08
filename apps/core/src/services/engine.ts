@@ -1,4 +1,4 @@
-import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage } from '@threatline/core';
+import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage, policyForProject, projectOfIssueKey } from '@threatline/core';
 import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -92,7 +92,8 @@ export async function engineJob(deps: CoreDeps, job: EngineJob, retriesLeft = 0)
       if (!r.ok) log('engine.usage_failed', { reviewId: review.id, code: r.error.code });
     },
   };
-  const stageDeps = { llm: deps.llm, reviews: deps.reviews, policy: policy.value, budget };
+  // The project's own blocking level, when the site sets one: the verifier and the full model calibrate against it.
+  const stageDeps = { llm: deps.llm, reviews: deps.reviews, policy: policyForProject(policy.value, projectOfIssueKey(review.issueKey)), budget };
 
   if (job.stage === 'verify') return verify(deps, review, stageDeps, usage, before, cap);
   if (job.stage === 'coverage') return coverage(deps, review, stageDeps, usage, before, cap);
@@ -247,7 +248,7 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   if (!triaged.ok) return triaged;
   const tainted = new Set(facts.value.filter((f) => f.injectionSuspected).map((f) => f.id));
   const policy = await deps.config.site();
-  const blockAtOrAbove = policy.ok ? policy.value.blockAtOrAbove : 'Low';
+  const blockAtOrAbove = policy.ok ? policyForProject(policy.value, projectOfIssueKey(review.issueKey)).blockAtOrAbove : 'Low';
   const untouched = verdicts.filter((v) => !triaged.value.has(v.threatId));
   if (untouched.length < verdicts.length) log('engine.verify_skipped_triaged', { reviewId: review.id, skipped: verdicts.length - untouched.length });
   const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });

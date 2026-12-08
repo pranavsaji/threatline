@@ -115,7 +115,7 @@ export interface AdminPolicyDto {
 const name = z.string().trim().min(1).max(255);
 const ACCOUNT_ID = /^[A-Za-z0-9:_-]{1,128}$/;
 /** Policy fields that decide who may do what: recorded with their values when they change. */
-const ACCESS_FIELDS: ReadonlyArray<keyof SitePolicy> = ['techLeadGroup', 'championGroup', 'roleGroups', 'approvalRules', 'breakGlassApprovals', 'independentVerification', 'fixCheckReleases', 'reviewAuthors', 'techLeadMaxSeverity'];
+const ACCESS_FIELDS: ReadonlyArray<keyof SitePolicy> = ['blockAtOrAbove', 'projectBlockAt', 'techLeadGroup', 'championGroup', 'roleGroups', 'approvalRules', 'breakGlassApprovals', 'independentVerification', 'fixCheckReleases', 'reviewAuthors', 'techLeadMaxSeverity'];
 
 const AdminPolicySchema = SitePolicySchema.superRefine((p, ctx) => {
   const bad = p.enabledProjects.find((k) => !PROJECT_KEY.test(k));
