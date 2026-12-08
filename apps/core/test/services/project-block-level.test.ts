@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SITE_POLICY, policyForProject, projectOfIssueKey } from '@threatline/core';
+import { DEFAULT_SITE_POLICY, policyForProject, policyForProjects, projectOfIssueKey } from '@threatline/core';
 import { handleJob } from '../../src/consumers/review-consumer.js';
 import { refreshVerdict } from '../../src/services/verdict-service.js';
 import { coreDeps } from '../support/core-deps.js';
@@ -16,6 +16,19 @@ describe('a project’s own blocking level (docs/ROLES.md)', () => {
     expect(policyForProject(p, 'DOCS').blockAtOrAbove).toBe('Critical');
     expect(policyForProject(p, 'SEC')).toBe(p);
     expect(policyForProject(p, undefined)).toBe(p);
+  });
+
+  it('security: when a review’s project is in doubt it is judged at the stricter level, never a looser one than the gate’s', () => {
+    const p = { ...DEFAULT_SITE_POLICY, blockAtOrAbove: 'High' as const, projectBlockAt: { DOCS: 'Critical' as const, PAY: 'Medium' as const } };
+    // Moved from DOCS (loose) to PAY (strict) since the review began: PAY's level, not the saved key's.
+    expect(policyForProjects(p, ['PAY', 'DOCS']).blockAtOrAbove).toBe('Medium');
+    // Moved the other way: the stricter one too (the gate reads DOCS, the review is stricter; never the reverse).
+    expect(policyForProjects(p, ['DOCS', 'PAY']).blockAtOrAbove).toBe('Medium');
+    // The live lookup failed: the saved DOCS key alone would loosen below the site; the site's level holds.
+    expect(policyForProjects(p, ['DOCS', undefined]).blockAtOrAbove).toBe('High');
+    // Not moved: the project's own level, even a looser one.
+    expect(policyForProjects(p, ['DOCS', 'DOCS']).blockAtOrAbove).toBe('Critical');
+    expect(policyForProjects(p, ['SEC', 'SEC'])).toBe(p);
   });
 
   it('the gate uses it: a looser level for the work item’s project drops what the site’s level blocks on, and a stricter one keeps it', async () => {

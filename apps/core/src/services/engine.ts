@@ -1,5 +1,5 @@
-import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage, policyForProject, projectOfIssueKey } from '@threatline/core';
-import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
+import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
+import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type SitePolicy, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
 import type { ReviewJob } from '../jobs/types.js';
@@ -57,6 +57,19 @@ async function tokenBudgetReached(deps: CoreDeps, review: Review, stage: string,
  * checks, injection flags and the rule-based floor apply unchanged) → assembly → the adversarial verifier. Model errors become failed runs: the review
  * then fails closed, as AI errors count as missing.
  */
+/**
+ * The policy a review is judged by (docs/ROLES.md): its work item's project's own blocking level. The gate reads the
+ * live project; a review only knows the key saved when it began, and the item may have moved since. So: the live
+ * project, or the stricter of the two when they differ, and when the lookup fails the stricter of the saved project's
+ * level and the site's. Never looser than what the gate enforces.
+ */
+async function reviewPolicy(deps: Pick<CoreDeps, 'jira'>, policy: SitePolicy, review: Pick<Review, 'issueId' | 'issueKey'>): Promise<SitePolicy> {
+  const saved = projectOfIssueKey(review.issueKey);
+  const issue = await deps.jira.issue(review.issueId);
+  const live = issue.ok && issue.value ? issue.value.project.key : undefined;
+  return policyForProjects(policy, live ? [live, saved] : [saved, undefined]);
+}
+
 export async function engineJob(deps: CoreDeps, job: EngineJob, retriesLeft = 0): Promise<Result<void>> {
   const got = await deps.reviews.get(job.reviewId);
   if (!got.ok) return got;
@@ -93,7 +106,7 @@ export async function engineJob(deps: CoreDeps, job: EngineJob, retriesLeft = 0)
     },
   };
   // The project's own blocking level, when the site sets one: the verifier and the full model calibrate against it.
-  const stageDeps = { llm: deps.llm, reviews: deps.reviews, policy: policyForProject(policy.value, projectOfIssueKey(review.issueKey)), budget };
+  const stageDeps = { llm: deps.llm, reviews: deps.reviews, policy: await reviewPolicy(deps, policy.value, review), budget };
 
   if (job.stage === 'verify') return verify(deps, review, stageDeps, usage, before, cap);
   if (job.stage === 'coverage') return coverage(deps, review, stageDeps, usage, before, cap);
@@ -248,7 +261,7 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   if (!triaged.ok) return triaged;
   const tainted = new Set(facts.value.filter((f) => f.injectionSuspected).map((f) => f.id));
   const policy = await deps.config.site();
-  const blockAtOrAbove = policy.ok ? policyForProject(policy.value, projectOfIssueKey(review.issueKey)).blockAtOrAbove : 'Low';
+  const blockAtOrAbove = policy.ok ? (await reviewPolicy(deps, policy.value, review)).blockAtOrAbove : 'Low';
   const untouched = verdicts.filter((v) => !triaged.value.has(v.threatId));
   if (untouched.length < verdicts.length) log('engine.verify_skipped_triaged', { reviewId: review.id, skipped: verdicts.length - untouched.length });
   const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });
