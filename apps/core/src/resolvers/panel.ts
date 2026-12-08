@@ -1,3 +1,4 @@
+import { pendingBreakGlass, type PendingBreakGlass } from '../services/acceptance-service.js';
 import { verificationPending } from '../services/engine.js';
 import { z } from 'zod';
 import { ACCEPTANCE_EVENTS, rebuildAcceptances, reviewSignals, riskScore, threatDiff, whatIfScore, type DiscardedThreat, type Role } from '@threatline/core';
@@ -65,6 +66,8 @@ export interface PanelDto {
   hiddenRequirements: number;
   /** Risk acceptances for the requirements this viewer can see (RL-1). */
   acceptances: Acceptance[];
+  /** Two-person break-glass requests waiting for a second person (docs/ROLES.md); a champion or another admin confirms. */
+  breakGlassPending?: PendingBreakGlass[];
   /** The caller, so the panel can hide Approve on their own request (the server refuses it anyway). */
   viewerAccountId: string;
   /** What the accept-risk form needs to cap expiry and preview the approver (RL-2). */
@@ -278,7 +281,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     deps.reviews.latest(v.issueId),
     deps.reviews.history(v.issueId),
     deps.requirements.forIssue(v.issueId),
-    deps.ledger.forIssues(ACCEPTANCE_EVENTS, [v.issueId]),
+    deps.ledger.forIssues([...ACCEPTANCE_EVENTS, 'override.breakglass_requested', 'override.breakglass'], [v.issueId]),
     deps.config.site(),
     readVerdict(deps, v.issueId).then((r) => (r.ok ? r.value : undefined)),
   ]);
@@ -343,6 +346,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
   // Only acceptances of requirements this viewer can see: the reason may describe a source they cannot open.
   const shownIds = new Set(shownRequirements.map((r) => r.id));
   const acceptances = rebuildAcceptances(ledger.value, deps.clock.now()).filter((a) => shownIds.has(a.requirementId));
+  const pending = pendingBreakGlass(ledger.value, v.issueId, deps.clock.now());
   const p = policy.value;
   const diagram = review ? await buildDiagram(deps, review.id, { threats, requirements: requirements.value, sketchVisible }) : undefined;
   // Display only (the verdict reads it on its own): a fix check that cannot be read is left out here.
@@ -368,6 +372,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     requirementControls: Object.fromEntries(shownRequirements.map((r) => [r.id, requirementControls(r)])),
     hiddenRequirements,
     acceptances,
+    ...(pending.length ? { breakGlassPending: pending } : {}),
     viewerAccountId: v.accountId,
     acceptancePolicy: { maxExpiryDays: p.maxExpiryDays, techLeadMaxSeverity: p.techLeadMaxSeverity, championGroup: p.championGroup, techLeadGroup: p.techLeadGroup },
     history: hist,

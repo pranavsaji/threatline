@@ -5,6 +5,7 @@ import {
   err,
   ok,
   RepoPolicySchema,
+  severityRank,
   SitePolicySchema,
   type RepoPolicy,
   type Result,
@@ -34,6 +35,32 @@ export const DEFAULT_SITE_POLICY: SitePolicy = {
 
 const issuesOf = (e: { issues: Array<{ path: PropertyKey[]; message: string }> }) =>
   e.issues.slice(0, 5).map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`);
+
+/** A work item key's project (PAY-12 → PAY), or undefined when it is not a Jira key. */
+export function projectOfIssueKey(issueKey: string | undefined): string | undefined {
+  const m = issueKey ? /^([A-Z][A-Z0-9_]*)-\d+$/.exec(issueKey) : null;
+  return m ? m[1] : undefined;
+}
+
+/**
+ * The policy as it applies to one project: its own blocking level when the site sets one, else the site's. Every place
+ * that judges a work item (the gate, assembly, the verifier's calibration) reads the policy through this.
+ */
+export function policyForProject(policy: SitePolicy, projectKey: string | undefined): SitePolicy {
+  const own = projectKey ? policy.projectBlockAt?.[projectKey] : undefined;
+  return own && own !== policy.blockAtOrAbove ? { ...policy, blockAtOrAbove: own } : policy;
+}
+
+/**
+ * The strictest level among some projects (`undefined` = the site's level). For a review whose project is in doubt:
+ * the work item may have moved since the review began (its saved key names the old project), or the live lookup may
+ * have failed. Judging against the stricter level never loosens what the gate, which reads the live project, enforces.
+ */
+export function policyForProjects(policy: SitePolicy, projectKeys: ReadonlyArray<string | undefined>): SitePolicy {
+  const levels = projectKeys.map((k) => policyForProject(policy, k).blockAtOrAbove);
+  const strictest = levels.reduce((a, b) => (severityRank(b) < severityRank(a) ? b : a), levels[0] ?? policy.blockAtOrAbove);
+  return strictest === policy.blockAtOrAbove ? policy : { ...policy, blockAtOrAbove: strictest };
+}
 
 export function parseSitePolicy(input: unknown): Result<SitePolicy> {
   const r = SitePolicySchema.safeParse(input);

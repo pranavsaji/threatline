@@ -1,5 +1,5 @@
 import { engineJob, isEngineReview, reapplyVerification } from '../services/engine.js';
-import { assembleReview, firstLookThreats, requirementsFor } from '@threatline/core';
+import { assembleReview, firstLookThreats, requirementsFor, policyForProjects, projectOfIssueKey } from '@threatline/core';
 import { PROMPT_VERSION } from '@threatline/prompts';
 import { appError, err, ok, type ContextBundle, type ContextFact, type Result, type Review, type SitePolicy, type Threat } from '@threatline/shared';
 import type { Sample } from '@threatline/core';
@@ -367,7 +367,10 @@ async function assemble(deps: CoreDeps, reviewId: string, again = 0): Promise<Re
   };
   const k = samples.value.length;
   const mode = review.status === 'agent_timeout' ? 'final' : 'progress';
-  const out = await applyAssembly(deps, review, bundle, samples.value, policy.value, mode);
+  // The live project's own level; the stricter one when the item moved since the review began or the lookup failed.
+  const live = issue.ok && issue.value ? issue.value.project.key : undefined;
+  const saved = projectOfIssueKey(review.issueKey);
+  const out = await applyAssembly(deps, review, bundle, samples.value, policyForProjects(policy.value, live ? [live, saved] : [saved, undefined]), mode);
   if (!out.ok) return out;
   // Concurrency: runs are only ever added. If one landed while this assembled, another job may already have written a
   // newer assembly that this one just overwrote, so assemble again: the last threat write always saw every run.

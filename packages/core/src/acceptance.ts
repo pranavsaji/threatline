@@ -12,6 +12,7 @@ import {
   type SitePolicy,
 } from '@threatline/shared';
 import type { LedgerRow } from './ports.js';
+import { approvalRuleFor, satisfiesApprover } from './rbac.js';
 
 export type Role = 'viewer' | 'developer' | 'tech_lead' | 'champion' | 'admin';
 export type ApproverNeeded = 'none' | 'tech_lead' | 'champion';
@@ -23,7 +24,7 @@ export function validateAcceptanceRequest(
   req: { requirement: Requirement; reason: string; controls: string; expiryDays: number; requester: string; requesterRoles: Role[] },
   policy: SitePolicy,
   now: Date,
-): Result<{ expiresAt: string; needsApprover: ApproverNeeded }> {
+): Result<{ expiresAt: string; needsApprover: ApproverNeeded; approvalsNeeded: 1 | 2 }> {
   const parsed = AcceptanceRequestSchema.safeParse({ requirementId: req.requirement.id, reason: req.reason, controls: req.controls, expiryDays: req.expiryDays });
   if (!parsed.success) {
     const field = parsed.error.issues[0]?.path[0];
@@ -35,11 +36,11 @@ export function validateAcceptanceRequest(
   const sev = req.requirement.severity;
   const cap = expiryCap(sev, policy);
   if (req.expiryDays > cap) return err(appError('validation', `${sev} acceptances can last at most ${cap} days`));
-  const roles = new Set(req.requesterRoles);
-  let needsApprover: ApproverNeeded;
-  if (needsChampion(sev, policy)) needsApprover = 'champion';
-  else needsApprover = roles.has('tech_lead') || roles.has('champion') || roles.has('admin') ? 'none' : 'tech_lead';
-  return ok({ expiresAt: new Date(now.getTime() + req.expiryDays * DAY_MS).toISOString(), needsApprover });
+  // The site's approval rule for this severity (core/rbac.ts): who approves, and how many different people. A tech lead
+  // (or above) may accept a risk a tech lead may approve, but only where one approval is enough.
+  const rule = approvalRuleFor(sev, policy);
+  const needsApprover: ApproverNeeded = rule.approver === 'tech_lead' && rule.approvals === 1 && satisfiesApprover(req.requesterRoles, rule) ? 'none' : rule.approver;
+  return ok({ expiresAt: new Date(now.getTime() + req.expiryDays * DAY_MS).toISOString(), needsApprover, approvalsNeeded: rule.approvals });
 }
 
 const expiryCap = (s: Severity, policy: Pick<SitePolicy, 'maxExpiryDays'>) => (s === 'Critical' ? policy.maxExpiryDays.Critical : policy.maxExpiryDays.default);
@@ -55,17 +56,17 @@ export const needsChampion = (s: Severity, policy: Pick<SitePolicy, 'techLeadMax
 export function canApprove(
   acceptance: Acceptance,
   approver: { accountId: string; roles: Role[] },
-  policy: Pick<SitePolicy, 'techLeadMaxSeverity' | 'maxExpiryDays'>,
+  policy: Pick<SitePolicy, 'techLeadMaxSeverity' | 'maxExpiryDays' | 'approvalRules'>,
   current: Severity,
 ): Result<void> {
   if (acceptance.state !== 'pending') return err(appError('conflict', `acceptance is ${acceptance.state}`));
   if (approver.accountId === acceptance.acceptedBy) return err(appError('forbidden', 'you cannot approve your own risk acceptance'));
   const raised = severityRank(current) > severityRank(acceptance.severity);
   const now = raised ? ` This requirement was ${acceptance.severity} when it was requested and is now ${current}.` : '';
-  const roles = new Set(approver.roles);
-  const champion = needsChampion(current, policy);
-  const allowed = champion ? roles.has('champion') || roles.has('admin') : roles.has('tech_lead') || roles.has('champion') || roles.has('admin');
-  if (!allowed) return err(appError('forbidden', champion ? `${current} acceptances need a security champion.${now}` : 'acceptances need a tech lead or security champion'));
+  // Two approvals are two different people: an approver never counts twice.
+  if ((acceptance.approvals ?? []).includes(approver.accountId)) return err(appError('conflict', 'You already approved this; it needs another approver.'));
+  const rule = approvalRuleFor(current, policy);
+  if (!satisfiesApprover(approver.roles, rule)) return err(appError('forbidden', rule.approver === 'champion' ? `${current} acceptances need a security champion.${now}` : 'acceptances need a tech lead or security champion'));
   const cap = expiryCap(current, policy);
   if (new Date(acceptance.expiresAt).getTime() - new Date(acceptance.createdAt).getTime() > cap * DAY_MS)
     return err(appError('validation', `${current} acceptances can last at most ${cap} days and this one runs longer.${now} Reject it and ask for a new request.`));
@@ -96,13 +97,21 @@ export function rebuildAcceptances(rows: readonly LedgerRow[], now: Date): Accep
         createdAt: row.createdAt,
         expiresAt: str(p.expiresAt),
         state: p.needsApprover === 'none' ? 'active' : 'pending',
+        ...(p.approvalsNeeded === 2 ? { approvalsNeeded: 2 as const } : {}),
       });
       continue;
     }
     const a = byId.get(id);
     if (!a || a.state === 'rejected' || a.state === 'revoked' || a.state === 'expired') continue;
     // An approval records the severity it was decided at (canApprove checks the requirement's current severity).
-    if (row.eventType === 'acceptance.approved' && a.state === 'pending') byId.set(id, { ...a, state: 'active', approvedBy: row.actor, ...(str(p.severity) ? { severity: str(p.severity) as Severity } : {}) });
+    // Each approval is one entry; the acceptance takes effect once it has as many different approvers as it needs (the
+    // more of: the rule when requested, the rule at the severity it is approved at).
+    if (row.eventType === 'acceptance.approved' && a.state === 'pending') {
+      const approvals = [...new Set([...(a.approvals ?? []), row.actor])];
+      const needed = Math.max(a.approvalsNeeded ?? 1, p.approvalsNeeded === 2 ? 2 : 1) as 1 | 2;
+      const severity = str(p.severity) ? { severity: str(p.severity) as Severity } : {};
+      byId.set(id, approvals.length >= needed ? { ...a, ...severity, state: 'active', approvedBy: row.actor, approvals, ...(needed === 2 ? { approvalsNeeded: 2 as const } : {}) } : { ...a, ...severity, approvals, approvalsNeeded: needed });
+    }
     else if (row.eventType === 'acceptance.rejected' && a.state === 'pending') byId.set(id, { ...a, state: 'rejected', approvedBy: row.actor });
     else if (row.eventType === 'acceptance.revoked') byId.set(id, { ...a, state: 'revoked' });
     else if (row.eventType === 'acceptance.expired') byId.set(id, { ...a, state: 'expired' });

@@ -1,4 +1,4 @@
-import { ACCEPTANCE_EVENTS, combineVerdicts, computeVerdict, rebuildAcceptances, verdictLapsed, type LedgerEventType, type LedgerRow } from '@threatline/core';
+import { ACCEPTANCE_EVENTS, combineVerdicts, computeVerdict, rebuildAcceptances, verdictLapsed, type LedgerEventType, type LedgerRow, policyForProject } from '@threatline/core';
 import { appError, err, ok, type BlockReason, type Requirement, type Result, type SitePolicy, type Verdict } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import type { JiraIssue } from '../adapters/jira.js';
@@ -218,7 +218,8 @@ async function ownVerdict(
     threats: threats.ok ? threats.value : [],
     requirements: requirements.value,
     acceptances: ledgered.acceptances,
-    policy,
+    // The project's own blocking level, when the site sets one (docs/ROLES.md).
+    policy: policyForProject(policy, issue.project.key),
     projectKey: issue.project.key,
     championConfirmations: ledgered.confirmations,
     breakGlass: ledgered.breakGlass,

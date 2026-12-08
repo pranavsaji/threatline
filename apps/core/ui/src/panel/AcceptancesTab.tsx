@@ -4,7 +4,7 @@ import Lozenge from '@atlaskit/lozenge';
 import { token } from '@atlaskit/tokens';
 import { errorText as errorTextOf, isError, type PanelApi } from '../bridge.js';
 import { SeverityLozenge } from '../components/SeverityLozenge.js';
-import type { Acceptance, AcceptanceState, ApiError, PanelDto } from '../types.js';
+import type { Acceptance, AcceptanceState, ApiError, PanelDto, PendingBreakGlass } from '../types.js';
 import { LedgerHash } from './AcceptRiskModal.js';
 import { box, errorText, field, label } from './form-styles.js';
 import { useInFlight } from '../components/in-flight.js';
@@ -57,7 +57,7 @@ function BreakGlass({ api, onChanged }: { api: PanelApi; onChanged: () => void }
   const [reason, setReason] = useState('');
   const [hours, setHours] = useState(4);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ until: string; hash: string } | null>(null);
+  const [done, setDone] = useState<{ until?: string; hash: string } | null>(null);
   const { busy: saving, run } = useInFlight();
   const id = useId();
   const submit = async (e: FormEvent) => {
@@ -68,7 +68,7 @@ function BreakGlass({ api, onChanged }: { api: PanelApi; onChanged: () => void }
       const r = await api.breakGlass(reason.trim(), hours).catch((): ApiError => ({ error: 'unavailable' }));
       if (isError(r)) return setError(errorTextOf(r));
       setError(null);
-      setDone({ until: r.until, hash: r.entryHash });
+      setDone('pending' in r ? { hash: r.entryHash } : { until: r.until, hash: r.entryHash });
       onChanged();
     });
   };
@@ -99,7 +99,10 @@ function BreakGlass({ api, onChanged }: { api: PanelApi; onChanged: () => void }
       )}
       {done && (
         <p role="status" style={{ margin: 0 }}>
-          Gate overridden until {done.until.slice(0, 16).replace('T', ' ')} UTC. <LedgerHash hash={done.hash} />
+          {done.until
+            ? `Gate overridden until ${done.until.slice(0, 16).replace('T', ' ')} UTC. `
+            : 'Requested. This site needs a second person: the override takes effect once a security champion or another administrator confirms it here, within 24 hours. '}
+          <LedgerHash hash={done.hash} />
         </p>
       )}
       <div>
@@ -108,6 +111,52 @@ function BreakGlass({ api, onChanged }: { api: PanelApi; onChanged: () => void }
         </Button>
       </div>
     </form>
+  );
+}
+
+/**
+ * A two-person break-glass override waiting for its second person (docs/ROLES.md). Everyone sees it; a security champion
+ * or a Jira administrator other than the requester can confirm it.
+ */
+function PendingOverride({ p, dto, api, onChanged }: { p: PendingBreakGlass; dto: PanelDto; api: PanelApi; onChanged: () => void }) {
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const confirming = useInFlight();
+  const may = (dto.roles.includes('champion') || dto.roles.includes('admin')) && p.requestedBy !== dto.viewerAccountId;
+  const confirm = () =>
+    confirming.run(async () => {
+      const r = await api.confirmOverride(p.requestId).catch((): ApiError => ({ error: 'unavailable' }));
+      if (isError(r)) return setError(errorTextOf(r));
+      setError(null);
+      setDone(`Confirmed. The gate is overridden until ${r.until.slice(0, 16).replace('T', ' ')} UTC.`);
+      onChanged();
+    });
+  return (
+    <div role="group" aria-label="Break-glass override waiting for a second person" style={{ ...box, borderColor: token('color.border.warning') }} data-testid="breakglass-pending">
+      <strong>A break-glass override is waiting for a second person</strong>
+      <span>{p.reason}</span>
+      <span style={small}>
+        For {p.hours} hour{p.hours === 1 ? '' : 's'} · requested {p.at.slice(0, 16).replace('T', ' ')} UTC{p.requestedBy === dto.viewerAccountId ? ' by you' : ''}. A security champion or
+        another administrator must confirm it within 24 hours.
+      </span>
+      {error && (
+        <p role="alert" style={errorText}>
+          {error}
+        </p>
+      )}
+      {done && (
+        <p role="status" style={{ margin: 0 }}>
+          {done}
+        </p>
+      )}
+      {may && !done && (
+        <div>
+          <Button appearance="warning" isDisabled={confirming.busy} onClick={() => void confirm()}>
+            Confirm override
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -120,7 +169,9 @@ export function AcceptancesTab({ dto, api, onChanged }: { dto: PanelDto; api: Pa
     const r = dto.requirements.find((x) => x.id === a.requirementId);
     return r ? `${r.title}${r.subtaskKey ? ` (${r.subtaskKey})` : ''}` : 'Security requirement';
   };
-  const canDecide = (a: Acceptance) => a.state === 'pending' && a.acceptedBy !== dto.viewerAccountId && (roles.has('champion') || roles.has('admin') || roles.has('tech_lead'));
+  // Never the requester, and nobody twice (an acceptance needing two approvers waits for a different second one).
+  const canDecide = (a: Acceptance) =>
+    a.state === 'pending' && a.acceptedBy !== dto.viewerAccountId && !(a.approvals ?? []).includes(dto.viewerAccountId ?? '') && (roles.has('champion') || roles.has('admin') || roles.has('tech_lead'));
   const canRevoke = (a: Acceptance) =>
     (a.state === 'pending' || a.state === 'active') && (a.acceptedBy === dto.viewerAccountId || a.approvedBy === dto.viewerAccountId || roles.has('champion') || roles.has('admin'));
 
@@ -132,7 +183,7 @@ export function AcceptancesTab({ dto, api, onChanged }: { dto: PanelDto; api: Pa
       if (isError(r)) return setNotice(errorTextOf(r));
       setNotice(
         <>
-          {decision === 'approve' ? 'Approved.' : 'Rejected.'} <LedgerHash hash={r.entryHash} />
+          {decision === 'reject' ? 'Rejected.' : r.state === 'pending' ? 'Approved. It needs a second, different approver before it takes effect.' : 'Approved.'} <LedgerHash hash={r.entryHash} />
         </>,
       );
       onChanged();
@@ -144,6 +195,9 @@ export function AcceptancesTab({ dto, api, onChanged }: { dto: PanelDto; api: Pa
       <div role="status" style={{ margin: 0 }}>
         {notice}
       </div>
+      {(dto.breakGlassPending ?? []).map((p) => (
+        <PendingOverride key={p.requestId} p={p} dto={dto} api={api} onChanged={onChanged} />
+      ))}
       {sorted.length === 0 && <p style={{ margin: 0, color: token('color.text.subtle') }}>No risk acceptances on this work item.</p>}
       <ul aria-label="Risk acceptances" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
         {sorted.map((a) => (
@@ -157,6 +211,7 @@ export function AcceptancesTab({ dto, api, onChanged }: { dto: PanelDto; api: Pa
             {a.controls && <span style={small}>Compensating controls: {a.controls}</span>}
             <span style={small}>
               Requested {day(a.createdAt)} · {a.state === 'expired' ? 'expired' : 'expires'} {day(a.expiresAt)}
+              {a.state === 'pending' && a.approvalsNeeded === 2 ? ` · ${a.approvals?.length ?? 0} of 2 approvals` : ''}
             </span>
             {(canDecide(a) || canRevoke(a)) && revoking !== a.id && (
               <div style={{ display: 'flex', gap: 8 }}>

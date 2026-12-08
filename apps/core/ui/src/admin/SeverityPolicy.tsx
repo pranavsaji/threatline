@@ -13,6 +13,8 @@ export function SeverityPolicy(props: PolicySectionProps) {
   const [critical, setCritical] = useState(String(policy.maxExpiryDays.Critical));
   const [other, setOther] = useState(String(policy.maxExpiryDays.default));
   const [paths, setPaths] = useState(policy.sensitivePaths.join('\n'));
+  // '' = the site's level. Only the enabled projects are offered; a level kept for a project turned off is kept as is.
+  const [perProject, setPerProject] = useState<Record<string, Severity | ''>>(() => Object.fromEntries(policy.enabledProjects.map((k) => [k, policy.projectBlockAt?.[k] ?? ''])));
   const s = usePolicySave(props);
 
   const submit = () => {
@@ -22,7 +24,10 @@ export function SeverityPolicy(props: PolicySectionProps) {
     if (attestationTtlHours === null) return s.fail('An attestation lasts 1 to 168 hours.');
     if (c === null) return s.fail('A Critical acceptance lasts 1 to 30 days.');
     if (d === null) return s.fail('Other acceptances last 1 to 90 days.');
-    void s.save({ blockAtOrAbove: block, attestationTtlHours, maxExpiryDays: { Critical: c, default: d }, sensitivePaths: paths.split('\n').map((p) => p.trim()).filter(Boolean) });
+    const kept = Object.fromEntries(Object.entries(policy.projectBlockAt ?? {}).filter(([k]) => !policy.enabledProjects.includes(k)));
+    const chosen = Object.fromEntries(Object.entries(perProject).filter((e): e is [string, Severity] => e[1] !== '' && e[1] !== block));
+    const projectBlockAt = { ...kept, ...chosen };
+    void s.save({ blockAtOrAbove: block, projectBlockAt: Object.keys(projectBlockAt).length ? projectBlockAt : undefined, attestationTtlHours, maxExpiryDays: { Critical: c, default: d }, sensitivePaths: paths.split('\n').map((p) => p.trim()).filter(Boolean) });
   };
 
   return (
@@ -60,6 +65,27 @@ export function SeverityPolicy(props: PolicySectionProps) {
             )}
           </Labeled>
         </div>
+        {policy.enabledProjects.length > 0 && (
+          <>
+            <span style={hint}>A project can block at its own level: stricter for payments, looser for a project of design documents. Changes are recorded in the risk ledger.</span>
+            <div style={grid2}>
+              {policy.enabledProjects.map((k) => (
+                <Labeled key={k} text={`${k}: block at or above`}>
+                  {(fid) => (
+                    <select id={fid} value={perProject[k] ?? ''} onChange={(e) => setPerProject((p) => ({ ...p, [k]: e.target.value as Severity | '' }))} style={field}>
+                      <option value="">The site’s level ({block})</option>
+                      {SEVERITY_OPTIONS.map((v) => (
+                        <option key={v} value={v}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </Labeled>
+              ))}
+            </div>
+          </>
+        )}
         <Labeled text="Sensitive paths (one per line)">
           {(fid) => (
             <textarea id={fid} value={paths} onChange={(e) => setPaths(e.target.value)} rows={6} spellCheck={false} style={{ ...field, fontFamily: token('font.family.code') }} />

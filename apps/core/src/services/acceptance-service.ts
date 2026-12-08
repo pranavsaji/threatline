@@ -1,4 +1,4 @@
-import { ACCEPTANCE_EVENTS, appendLedger, canApprove, rebuildAcceptances, validateAcceptanceRequest, type ApproverNeeded, type LedgerRow } from '@threatline/core';
+import { ACCEPTANCE_EVENTS, appendLedger, canApprove, rebuildAcceptances, validateAcceptanceRequest, type ApproverNeeded, type LedgerRow, approvalRuleFor } from '@threatline/core';
 import { appError, err, ok, type Acceptance, type AcceptanceState, type Requirement, type Result, type SitePolicy } from '@threatline/shared';
 import type { JiraIssue } from '../adapters/jira.js';
 import { log } from '../adapters/log.js';
@@ -108,6 +108,7 @@ export async function requestAcceptance(
       expiryDays: input.expiryDays,
       expiresAt: valid.value.expiresAt,
       needsApprover: valid.value.needsApprover,
+      ...(valid.value.approvalsNeeded === 2 ? { approvalsNeeded: 2 } : {}),
     },
     v.accountId,
   );
@@ -160,15 +161,24 @@ export async function decideAcceptance(
   const roles = await rolesOf(deps, v.accountId, v.issueId, policy.value);
   const allowed = canApprove(a, { accountId: v.accountId, roles }, policy.value, severity);
   if (!allowed.ok) return allowed;
+  // How many different approvers it needs at the severity it is approved at (the site's approval rules).
+  const needed = approve ? approvalRuleFor(severity, policy.value).approvals : 1;
   const row = await appendLedger(
     deps.ledger,
     deps.clock,
     approve ? 'acceptance.approved' : 'acceptance.rejected',
-    { acceptanceId: a.id, requirementId: a.requirementId, issueId: v.issueId, ...(approve ? { severity } : {}), ...(input.note?.trim() ? { note: input.note.trim() } : {}) },
+    { acceptanceId: a.id, requirementId: a.requirementId, issueId: v.issueId, ...(approve ? { severity, ...(needed === 2 ? { approvalsNeeded: 2 } : {}) } : {}), ...(input.note?.trim() ? { note: input.note.trim() } : {}) },
     v.accountId,
   );
   if (!row.ok) return row;
   const name = req.value ? label(req.value) : `a ${a.severity} security requirement`;
+  // A first of two approvals: recorded, and the acceptance waits for a second, different approver.
+  const after = approve ? rebuildAcceptances([...found.value.rows, row.value], deps.clock.now()).find((x) => x.id === a.id) : undefined;
+  if (approve && after?.state === 'pending') {
+    await notify(deps, v.issueId, [a.acceptedBy], `Your risk acceptance for ${name} has 1 of 2 approvals. It needs a second, different approver before it takes effect.`);
+    await settle(deps, v.issueId);
+    return ok({ state: 'pending', entryHash: row.value.entryHash });
+  }
   if (approve) {
     const s = await setStatus(deps, a.requirementId, ['Open', 'InProgress'], 'AcceptedRisk');
     if (!s.ok) log('acceptance.status_failed', { requirementId: a.requirementId, code: s.error.code });
@@ -209,7 +219,7 @@ export async function revokeAcceptance(deps: CoreDeps, v: Viewer, issue: JiraIss
 }
 
 /** `override.breakglass` (EN-8): Jira admins only, with a written reason, for at most 72 hours. Every use is ledgered. */
-export async function breakGlass(deps: CoreDeps, v: Viewer, issue: JiraIssue, input: { reason: string; hours: number }): Promise<Result<{ entryHash: string; until: string }>> {
+export async function breakGlass(deps: CoreDeps, v: Viewer, issue: JiraIssue, input: { reason: string; hours: number }): Promise<Result<{ entryHash: string; until: string } | { entryHash: string; pending: true; requestId: string }>> {
   const reason = input.reason.trim();
   if (reason.length < BREAK_GLASS_MIN_REASON) return err(appError('validation', `Write a reason of at least ${BREAK_GLASS_MIN_REASON} characters.`));
   if (!Number.isInteger(input.hours) || input.hours < 1 || input.hours > BREAK_GLASS_MAX_HOURS)
@@ -217,6 +227,16 @@ export async function breakGlass(deps: CoreDeps, v: Viewer, issue: JiraIssue, in
   const admin = await deps.jira.isAdmin(v.accountId);
   if (!admin.ok) return admin;
   if (!admin.value) return err(appError('forbidden', 'Only a Jira administrator can use a break-glass override.'));
+  // Two people (docs/ROLES.md): the site wants a second person to confirm, so this is a request until then.
+  const policy = await deps.config.site();
+  if (!policy.ok) return policy;
+  if (policy.value.breakGlassApprovals === 2) {
+    const requestId = `bg_${globalThis.crypto.randomUUID()}`;
+    const req = await appendLedger(deps.ledger, deps.clock, 'override.breakglass_requested', { requestId, issueId: v.issueId, issueKey: issue.key, reason, hours: input.hours }, v.accountId);
+    if (!req.ok) return req;
+    await notify(deps, v.issueId, [], `An administrator asked for a break-glass override on Threatline's gate for ${issue.key}. It takes effect only when a security champion or another administrator confirms it in the Threatline panel (within ${BREAK_GLASS_CONFIRM_HOURS} hours).`);
+    return ok({ entryHash: req.value.entryHash, pending: true as const, requestId });
+  }
   const until = new Date(deps.clock.now().getTime() + input.hours * HOUR).toISOString();
   const row = await appendLedger(deps.ledger, deps.clock, 'override.breakglass', { issueId: v.issueId, issueKey: issue.key, reason, hours: input.hours, until }, v.accountId);
   if (!row.ok) return row;
@@ -256,4 +276,54 @@ export async function expireAcceptances(deps: CoreDeps, now: Date): Promise<Resu
     await settle(deps, issueId);
   }
   return ok({ expired });
+}
+
+/** How long a two-person break-glass request waits for its second person. */
+export const BREAK_GLASS_CONFIRM_HOURS = 24;
+
+export interface PendingBreakGlass {
+  requestId: string;
+  requestedBy: string;
+  reason: string;
+  hours: number;
+  at: string;
+}
+
+/** Two-person break-glass requests on a work item still waiting for their second person (newest first). */
+export function pendingBreakGlass(rows: readonly LedgerRow[], issueId: string, now: Date): PendingBreakGlass[] {
+  const confirmed = new Set(rows.filter((r) => r.eventType === 'override.breakglass' && typeof r.payload.requestId === 'string').map((r) => r.payload.requestId as string));
+  return rows
+    .filter((r) => r.eventType === 'override.breakglass_requested' && r.payload.issueId === issueId && typeof r.payload.requestId === 'string' && !confirmed.has(r.payload.requestId as string))
+    .filter((r) => now.getTime() - new Date(r.createdAt).getTime() < BREAK_GLASS_CONFIRM_HOURS * HOUR)
+    .map((r) => ({ requestId: r.payload.requestId as string, requestedBy: r.actor, reason: String(r.payload.reason ?? ''), hours: Number(r.payload.hours ?? 0), at: r.createdAt }))
+    .reverse();
+}
+
+/**
+ * `override.confirm`: the second person of a two-person break-glass override (docs/ROLES.md): a security champion or a
+ * Jira administrator who is not the requester, within 24 hours. The override then runs from now, for the hours asked,
+ * and is ledgered as `override.breakglass` with both people.
+ */
+export async function confirmBreakGlass(deps: CoreDeps, v: Viewer, issue: JiraIssue, input: { requestId: string }): Promise<Result<{ entryHash: string; until: string }>> {
+  const rows = await deps.ledger.forIssues(['override.breakglass_requested', 'override.breakglass'], [v.issueId]);
+  if (!rows.ok) return rows;
+  const pending = pendingBreakGlass(rows.value, v.issueId, deps.clock.now()).find((p) => p.requestId === input.requestId);
+  if (!pending) return err(appError('not_found', 'There is no break-glass request waiting for confirmation here (it may have expired or been confirmed).'));
+  if (pending.requestedBy === v.accountId) return err(appError('forbidden', 'A second person must confirm a break-glass override: not the one who asked for it.'));
+  const policy = await deps.config.site();
+  if (!policy.ok) return policy;
+  const roles = await rolesOf(deps, v.accountId, v.issueId, policy.value);
+  if (!roles.includes('champion') && !roles.includes('admin')) return err(appError('forbidden', 'Only a security champion or a Jira administrator can confirm a break-glass override.'));
+  const until = new Date(deps.clock.now().getTime() + pending.hours * HOUR).toISOString();
+  const row = await appendLedger(
+    deps.ledger,
+    deps.clock,
+    'override.breakglass',
+    { issueId: v.issueId, issueKey: issue.key, reason: pending.reason, hours: pending.hours, until, requestId: pending.requestId, requestedBy: pending.requestedBy },
+    v.accountId,
+  );
+  if (!row.ok) return row;
+  await notify(deps, v.issueId, [pending.requestedBy], `A break-glass override on Threatline's gate for ${issue.key} was confirmed by a second person and runs until ${until.slice(0, 16).replace('T', ' ')} UTC. The reason is recorded in the Threatline ledger.`);
+  await settle(deps, v.issueId);
+  return ok({ entryHash: row.value.entryHash, until });
 }

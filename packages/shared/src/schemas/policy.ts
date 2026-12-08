@@ -19,9 +19,17 @@ export const IncidentPolicySchema = z
   .refine((p) => !p.enabled || p.labels.length + p.issueTypes.length > 0, { message: 'Name at least one incident label or work type.', path: ['labels'] });
 export type IncidentPolicy = z.infer<typeof IncidentPolicySchema>;
 
+/** Jira group names for one role (at most 10). */
+const GroupList = z.array(z.string().trim().min(1).max(255)).max(10);
+
 export const SitePolicySchema = z
   .object({
     blockAtOrAbove: SeveritySchema,
+    /**
+     * A project's own blocking level in place of `blockAtOrAbove` (docs/ROLES.md): stricter for a payments project,
+     * looser for one that holds design documents. Projects not named use the site's level.
+     */
+    projectBlockAt: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,254}$/), SeveritySchema).optional(),
     guardedTransitions: z.array(z.string()),
     enabledProjects: z.array(z.string()),
     reviewIssueTypes: z.array(z.string()).min(1),
@@ -71,6 +79,26 @@ export const SitePolicySchema = z
      * someone the gate holds needs a security champion (docs/VERIFICATION.md).
      */
     fixCheckReleases: z.boolean().optional(),
+    /**
+     * Role groups beyond `techLeadGroup` and `championGroup` (docs/ROLES.md). `site`: more groups whose members hold the
+     * role everywhere. `projects`: groups whose members hold the role only on that project's work items, so a team's own
+     * champion can decide its threats without deciding everyone's. Absent means only the two groups above.
+     */
+    roleGroups: z
+      .object({
+        site: z.object({ champion: GroupList, tech_lead: GroupList }).partial().strict().optional(),
+        projects: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,254}$/), z.object({ champion: GroupList, tech_lead: GroupList }).partial().strict()).optional(),
+      })
+      .strict()
+      .optional(),
+    /**
+     * Who approves a risk acceptance, per severity (docs/ROLES.md). Absent: Low and Medium need a tech lead (or above;
+     * a tech lead may accept their own), High and Critical a security champion or admin (`techLeadMaxSeverity` too).
+     * `approvals: 2` needs two different approvers, neither the requester.
+     */
+    approvalRules: z.partialRecord(SeveritySchema, z.object({ approver: z.enum(['tech_lead', 'champion']), approvals: z.union([z.literal(1), z.literal(2)]) }).strict()).optional(),
+    /** Break-glass overrides: `2` needs a second person (a champion or another admin) to confirm before it takes effect. */
+    breakGlassApprovals: z.union([z.literal(1), z.literal(2)]).optional(),
   })
   .strict();
 export type SitePolicy = z.infer<typeof SitePolicySchema>;

@@ -19,7 +19,7 @@ describe('validateAcceptanceRequest', () => {
   });
   it('allows 90 days for Medium and routes a developer request to a tech lead', () => {
     const r = ask('Medium', 90);
-    expect(r.ok && r.value).toEqual({ expiresAt: '2027-02-13T00:00:00.000Z', needsApprover: 'tech_lead' });
+    expect(r.ok && r.value).toEqual({ expiresAt: '2027-02-13T00:00:00.000Z', needsApprover: 'tech_lead', approvalsNeeded: 1 });
   });
   it('rejects more than 90 days for High', () => {
     expect(ask('High', 91).ok).toBe(false);

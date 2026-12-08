@@ -27,6 +27,10 @@ export const AcceptanceSchema = z
     controls: z.string(),
     acceptedBy: z.string(),
     approvedBy: z.string().optional(),
+    /** Different approvers this acceptance needs (the site's approval rules, docs/ROLES.md); absent means one. */
+    approvalsNeeded: z.union([z.literal(1), z.literal(2)]).optional(),
+    /** Who approved so far, in order (never the requester, never twice). */
+    approvals: z.array(z.string()).optional(),
     createdAt: z.string(),
     expiresAt: z.string(),
     state: AcceptanceStateSchema,

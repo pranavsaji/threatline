@@ -168,6 +168,7 @@ export type LedgerEventType =
   | 'acceptance.expired'
   | 'attestation.issued'
   | 'override.breakglass'
+  | 'override.breakglass_requested'
   | 'review.champion_confirmed'
   | 'budget.champion_confirmed'
   | 'policy.warn_only'

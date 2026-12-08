@@ -5,7 +5,8 @@ import { reviewConfirm, threatsTriage } from './threats.js';
 import { confluencePublish } from './confluence.js';
 import { adminGetPolicy, adminInstallGate, adminProjectStatuses, adminPurgeProject, adminResumeReviews, adminRuns, adminSeed, adminSetNotifications, adminSetPolicy, adminSetupStatus, adminUsage, adminWarnOnly, adminWarnOnlyEnd } from './admin.js';
 import { adminChampionGroupStatus } from './setup-groups.js';
-import { acceptanceDecide, acceptanceRequest, acceptanceRevoke, breakGlassOverride } from './acceptances.js';
+import { adminRoles } from './admin-roles.js';
+import { acceptanceDecide, acceptanceRequest, acceptanceRevoke, breakGlassOverride, overrideConfirm } from './acceptances.js';
 import { ledgerExport, ledgerProof, ledgerTreeHead, ledgerVerify } from './ledger.js';
 import { postureDrill, postureGet, releaseReport } from './posture.js';
 import { complianceExport, postureControlDrill, postureControls } from './compliance.js';
@@ -14,6 +15,8 @@ import { inboxDecide, inboxList } from './inbox.js';
 import { suppressionsCreate, suppressionsList, suppressionsRevoke, suppressionsUnhide } from './suppressions.js';
 import { ciCreateToken, ciRevokeToken, ciTokens } from './ci.js';
 import type { CoreDeps } from '../deps.js';
+import { can, capabilityOfResolver, CAPABILITIES, whoMay, type Capability, type Role } from '@threatline/core';
+import { rolesOf, siteRolesOf } from '../services/roles.js';
 
 type Enricher = Parameters<typeof panelEnrich>[2];
 type DeliverySource = Parameters<typeof panelDelivery>[2];
@@ -27,7 +30,7 @@ export type ResolverFn = (deps: CoreDeps, v: ResolverViewer, payload: Record<str
  * (e2e/local) serves the same table over in-memory deps, so the journeys exercise exactly these functions.
  */
 export function resolverTable(env: { enricher: () => Enricher; delivery?: () => DeliverySource; signingKeysReady: () => Promise<boolean>; gateExtensionKey?: () => string | null; ciTriggerUrl?: () => Promise<string> }): Record<string, ResolverFn> {
-  return {
+  const table: Record<string, ResolverFn> = {
     'panel.get': (deps, v) => panelGet(deps, v),
     'panel.status': (deps, v) => panelStatus(deps, v),
     'panel.threats': (deps, v, payload) => panelThreats(deps, v, payload as { cursor?: unknown }),
@@ -49,6 +52,7 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'admin.seed': (deps, v, payload) => adminSeed(deps, { accountId: v.accountId }, payload),
     'admin.setupStatus': (deps, v) => adminSetupStatus(deps, { accountId: v.accountId }, { signingKeys: env.signingKeysReady }),
     'admin.championGroupStatus': (deps, v) => adminChampionGroupStatus(deps, { accountId: v.accountId }),
+    'admin.roles': (deps, v) => adminRoles(deps, { accountId: v.accountId }),
     'admin.getPolicy': (deps, v) => adminGetPolicy(deps, { accountId: v.accountId }),
     'admin.setPolicy': (deps, v, payload) => adminSetPolicy(deps, { accountId: v.accountId }, payload),
     'admin.warnOnly': (deps, v, payload) => adminWarnOnly(deps, { accountId: v.accountId }, payload),
@@ -67,6 +71,7 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'acceptance.decide': (deps, v, payload) => acceptanceDecide(deps, v, payload),
     'acceptance.revoke': (deps, v, payload) => acceptanceRevoke(deps, v, payload),
     'override.breakglass': (deps, v, payload) => breakGlassOverride(deps, v, payload),
+    'override.confirm': (deps, v, payload) => overrideConfirm(deps, v, payload),
     'ledger.verify': (deps, v) => ledgerVerify(deps, { accountId: v.accountId }),
     'ledger.export': (deps, v, payload) => ledgerExport(deps, { accountId: v.accountId }, payload),
     'compliance.export': (deps, v, payload) => complianceExport(deps, { accountId: v.accountId }, payload),
@@ -89,4 +94,30 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'ci.createToken': (deps, v, payload) => ciCreateToken(deps, { accountId: v.accountId }, payload),
     'ci.revokeToken': (deps, v, payload) => ciRevokeToken(deps, { accountId: v.accountId }, payload),
   };
+  return Object.fromEntries(Object.entries(table).map(([key, fn]) => [key, guarded(key, fn)]));
 }
+
+/**
+ * Role-based access control (core/rbac.ts, docs/ROLES.md) in front of every resolver: the caller's roles must hold the
+ * capability the map gives this key, or nothing else runs. A key the map does not know is refused. Capabilities everyone
+ * holds go straight through (the resolver then checks the caller can see the work item); the others read the caller's
+ * roles on the work item, or site-wide, from Jira on every call. The resolvers' own finer rules still apply after.
+ */
+export function guarded(key: string, fn: ResolverFn): ResolverFn {
+  return async (deps, v, payload) => {
+    const id = capabilityOfResolver(key);
+    if (!id) return { error: 'forbidden', message: 'Threatline does not allow that action.' };
+    const capability = CAPABILITIES[id] as Capability;
+    if ((capability.roles as readonly Role[]).includes('viewer')) return fn(deps, v, payload);
+    // No signed-in user: on a work item, reveal nothing (as if it did not exist); a site-wide surface just refuses.
+    if (!v.accountId) return capability.scope === 'work_item' ? { error: 'not_found' } : { error: 'forbidden', message: 'Sign in to Jira to do this.' };
+    const policy = await deps.config.site();
+    if (!policy.ok) return { error: 'unavailable' };
+    const roles = capability.scope === 'work_item' ? await rolesOf(deps, v.accountId, v.issueId, policy.value) : (await siteRolesOf(deps, v.accountId, policy.value)).roles;
+    if (!can(roles, id)) {
+      return { error: 'forbidden', message: `This needs ${whoMay(id)}.` };
+    }
+    return fn(deps, v, payload);
+  };
+}
+

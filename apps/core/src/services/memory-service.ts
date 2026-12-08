@@ -9,6 +9,7 @@ import {
   pullRequestNumber,
   rebuildAcceptances,
   type MemoryIncident,
+  policyForProject,
 } from '@threatline/core';
 import { severityRank, type IncidentPolicy, type Requirement, type Review, type SitePolicy, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
@@ -305,7 +306,7 @@ export async function seenBefore(deps: CoreDeps, v: Viewer, issue: JiraIssue, on
   if (visible.size === 0) return EMPTY;
 
   const site = await deps.config.site();
-  const policy = site.ok ? site.value : null;
+  const policy = site.ok ? policyForProject(site.value, issue.project.key) : null;
   let candidates: Candidate[] | null = null;
   let partial = false;
   const now = deps.clock.now().getTime();

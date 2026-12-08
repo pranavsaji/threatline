@@ -1,3 +1,4 @@
+import { ROLES_FIXTURE } from './admin/roles-fixture.js';
 import type { AdminApi, InboxApi, PanelApi, PostureApi } from './bridge.js';
 import { ACCURACY_EMPTY, ACCURACY_FIXTURE, DRILL_FIXTURE, POSTURE_FIXTURE, RELEASE_FIXTURE } from './posture/fixtures.js';
 import { DIFF_FIXTURE, FIXTURES, SEEN_BEFORE_FIXTURE } from './fixtures.js';
@@ -65,6 +66,7 @@ export function mockApi(state = new URLSearchParams(window.location.search).get(
     unhide: async (ruleId) => dto.threats.map((t) => (t.state === 'suppressed' && t.suppression?.ruleId === ruleId ? { ...t, state: t.suppression.restoreTo ?? 'accepted', suppression: { ...t.suppression, outcome: 'unhidden' as const } } : t)),
     confirm: async () => ({ seq: 1 }),
     confirmFix: async () => ({ ok: true as const }),
+    confirmOverride: async () => ({ entryHash: 'b'.repeat(64), until: new Date(Date.now() + 4 * 3_600_000).toISOString() }),
     confirmVerification: async (requirementId) => ({ ...dto.requirements.find((x) => x.id === requirementId)!, confirmedBy: { accountId: 'me', at: new Date().toISOString() } }),
     requestAcceptance: async () => ({ acceptanceId: 'acc_mock', needsApprover: 'champion', entryHash: 'f'.repeat(64) }),
     decideAcceptance: async (_id, decision) => ({ state: decision === 'approve' ? 'active' : 'rejected', entryHash: 'e'.repeat(64) }),
@@ -100,6 +102,7 @@ export function mockAdminApi(
   const sup = structuredClone(SUPPRESSIONS_FIXTURE);
   return {
     getPolicy: async () => structuredClone(dto),
+    roles: async () => structuredClone(ROLES_FIXTURE),
     setPolicy: async (policy) => ((dto.policy = { ...structuredClone(policy), warnOnly: dto.policy.warnOnly }), (dto.saved = true), { policy: structuredClone(dto.policy) }),
     warnOnly: async (projectKey, days) => {
       const since = new Date().toISOString();

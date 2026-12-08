@@ -78,6 +78,8 @@ export interface JiraClient {
   groupsOf(accountId: string): Promise<Result<string[]>>;
   /** Whether a group of exactly this name exists on the site (the setup checklist's champion-group check). */
   groupExists?(name: string): Promise<Result<boolean>>;
+  /** Up to 50 active members of a group, and the total (docs/ROLES.md, the admin roles page). */
+  groupMembers?(name: string): Promise<Result<{ total: number; members: Array<{ accountId: string; displayName: string }> }>>;
   isAdmin(accountId: string): Promise<Result<boolean>>;
   setProperty(issueId: string, key: string, value: unknown): Promise<Result<void>>;
   /** The property's value, or null when the work item has no such property. */
@@ -457,6 +459,16 @@ export function createJiraClient(request: FetchLike, opts: JiraClientOptions = {
       if (!r.ok) return r.error.code === 'not_found' ? ok(false) : r;
       const p = parse(z.object({ values: z.array(z.object({ name: z.string() })).nullish() }), r.value, 'groups');
       return p.ok ? ok((p.value.values ?? []).some((g) => g.name === name)) : p;
+    },
+
+    async groupMembers(name) {
+      if (!name || name.length > 255) return ok({ total: 0, members: [] });
+      const r = await call(`/rest/api/3/group/member?groupname=${encodeURIComponent(name)}&maxResults=50&includeInactiveUsers=false`);
+      if (!r.ok) return r;
+      const p = parse(z.object({ total: z.number().int().nullish(), values: z.array(z.object({ accountId: z.string(), displayName: z.string().nullish() })).nullish() }), r.value, 'group members');
+      if (!p.ok) return p;
+      const members = (p.value.values ?? []).map((m) => ({ accountId: m.accountId, displayName: (m.displayName ?? '').slice(0, 120) }));
+      return ok({ total: p.value.total ?? members.length, members });
     },
 
     async isAdmin(accountId) {
