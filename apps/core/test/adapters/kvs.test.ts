@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SITE_POLICY } from '@threatline/core';
 import { signB64, verifyB64 } from '@threatline/crypto';
-import { ceilingFromEnv, defaultsFromEnv, kvsConfigStore } from '../../src/adapters/kvs-config.js';
+import { ceilingFromEnv, defaultsFromEnv, effectiveCeiling, kvsConfigStore, LISTED_REVIEWS_PER_MONTH } from '../../src/adapters/kvs-config.js';
 import { memoryKvs } from '../support/memory-kvs.js';
 import { kvsSigningKeys } from '../../src/adapters/signing-keys.js';
 
@@ -92,6 +92,25 @@ describe('developer budget ceiling', () => {
     await store.setSite({ ...DEFAULT_SITE_POLICY, budget: { ...DEFAULT_SITE_POLICY.budget, reviewsPerMonth: 20 } });
     const s = await store.site();
     expect(s.ok && s.value.budget.reviewsPerMonth).toBe(20);
+  });
+
+  it('a paid listing always has a reviews ceiling: the default one unless a Forge variable sets its own; free installs have none', () => {
+    expect(effectiveCeiling({}, false)).toEqual({});
+    expect(effectiveCeiling({ tokensInPerReview: 400_000 }, true)).toEqual({ tokensInPerReview: 400_000, reviewsPerMonth: LISTED_REVIEWS_PER_MONTH });
+    expect(effectiveCeiling({ reviewsPerMonth: 50 }, true)).toEqual({ reviewsPerMonth: 50 });
+    expect(effectiveCeiling({ reviewsPerMonth: 50 }, false)).toEqual({ reviewsPerMonth: 50 });
+  });
+
+  it('reads a ceiling computed per read (it depends on the licence), and reports a failure to compute it', async () => {
+    let listed = false;
+    const store = kvsConfigStore(memoryKvs(), DEFAULT_SITE_POLICY, async () => effectiveCeiling({}, listed));
+    const free = await store.site();
+    expect(free.ok && free.value.budget.reviewsPerMonth).toBe(DEFAULT_SITE_POLICY.budget.reviewsPerMonth);
+    listed = true;
+    const paid = await store.site();
+    expect(paid.ok && paid.value.budget.reviewsPerMonth).toBe(LISTED_REVIEWS_PER_MONTH);
+    const r = await kvsConfigStore(memoryKvs(), DEFAULT_SITE_POLICY, async () => Promise.reject(new Error('kvs down'))).site();
+    expect(!r.ok && r.error.code).toBe('upstream');
   });
 });
 

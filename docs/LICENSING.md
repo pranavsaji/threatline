@@ -137,7 +137,7 @@ The owner runs these steps. Agents must not deploy or change Forge state.
 3. **Deploy to development** (`forge deploy -e development`) and repeat the step 1 checks. The `appIsLicensed` filters
    now apply too: with `--license inactive`, the issue trigger no longer shows up in `forge logs` at all.
 4. **Paid listing:** set the Marketplace listing to Paid via Atlassian with the pricing, and have it approved.
-5. **Deploy to production:** `pnpm --filter @threatline/core-app build`, then `forge deploy -e production`. Then run
+5. **Deploy to production:** `pnpm --filter @threatline/core-app deploy:prod`. Then run
    `forge install --upgrade -e production` on any site that the CLI says needs a scope or permission upgrade.
 6. **Update `docs/JUDGE_GUIDE.md` and `docs/MARKETPLACE.md`:** new installs now come from the Marketplace listing only.
 

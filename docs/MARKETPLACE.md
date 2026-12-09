@@ -10,7 +10,7 @@ screenshot of the "Submitted" status) for the Devpost form.
 
 | Item | Why it matters | Status |
 |---|---|---|
-| **Developer-side AI spend ceiling** | Forge LLM usage is billed to the developer for every public install. Site admins set their own budget on the admin page; the Forge variables `THREATLINE_MAX_REVIEWS_PER_MONTH`, `THREATLINE_MAX_TOKENS_IN_PER_REVIEW` and `THREATLINE_MAX_TOKENS_OUT_PER_REVIEW` cap it per site, and only the developer can set them (`forge variables set -e production THREATLINE_MAX_REVIEWS_PER_MONTH 5`). | Done (`kvs-config.ts`); production is set to 5 reviews per site per month and 400,000 input / 60,000 output tokens per review (2026-11-24) |
+| **Developer-side AI spend ceiling** | Forge LLM usage is billed to the developer for every public install. Site admins set their own budget on the admin page; the Forge variables `THREATLINE_MAX_REVIEWS_PER_MONTH`, `THREATLINE_MAX_TOKENS_IN_PER_REVIEW` and `THREATLINE_MAX_TOKENS_OUT_PER_REVIEW` cap it per site, and only the developer can set them (`forge variables set -e production THREATLINE_MAX_REVIEWS_PER_MONTH 10`). A paid listing gets a reviews ceiling automatically: once Forge reports a licence, `LISTED_REVIEWS_PER_MONTH` (10) applies unless that variable sets another (`effectiveCeiling` in `kvs-config.ts`). | Done. Production: 400,000 input / 60,000 output tokens per review; no reviews variable, so free installs (judges) are uncapped and a paid listing gets 10 a month (2026-12-09, 6.14.0) |
 | Paid via Atlassian licensing | The inactive-license behaviour is in the code. `app.licensing.enabled` stays off until February, so production can still be installed by link. The patch, the runbook and what existing installs see are in `docs/LICENSING.md`. | Ready; flip in February |
 | Install links stop for new installs once the listing is approved | Judges would install from Marketplace instead of `docs/JUDGE_GUIDE.md`. While the review is pending, the links keep working. Update the judge guide on approval. | Plan for it |
 | Developer Space publish is irreversible | It creates the Marketplace partner profile. | Your call |
@@ -62,7 +62,8 @@ payment model is hard to change after listing, so choose it once.
   `THREATLINE_MAX_TOKENS_IN_PER_REVIEW=400000` and `THREATLINE_MAX_TOKENS_OUT_PER_REVIEW=60000`, so a site admin
   cannot raise the per-review token caps and the $3.50 per-review ceiling in `PRICING.md` holds. The reviews-per-month
   ceiling (`THREATLINE_MAX_REVIEWS_PER_MONTH`, 5 from 2026-11-24) was removed on 2026-12-07 so judges' test sites are
-  not capped; each site's own *Reviews per month* (500 by default) applies. Set it again before a public listing.
+  not capped; each site's own *Reviews per month* (500 by default) applies. A paid listing cannot run uncapped: from
+  6.14.0 a licensed install gets 10 reviews a month unless the variable sets another number.
 - **Real token use.** Measure it from production `llm.call` logs (10 to 20 reviews) and update the numbers in
   `PRICING.md`. The repo's recordings have no usage fields, so its cost per review is an estimate.
 

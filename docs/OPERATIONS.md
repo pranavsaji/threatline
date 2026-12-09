@@ -101,7 +101,7 @@ alert is deduplicated by its key, and each is also logged (see above).
 | Input / output tokens per review | admin → Budgets | 400,000 / 60,000 | Every Engine model call reserves its estimate atomically on the review row and settles to actual use. A call that would cross the cap is refused (`budget`). |
 | Agent timeout | admin → Budgets | 15 min | Counted from review creation. See "How a review moves". |
 | Agent runs per review | admin → Budgets | 3 | 1, 3 or 5. A review needs a majority to be valid. |
-| `THREATLINE_MAX_REVIEWS_PER_MONTH` | `forge variables set -e production ...` | unset | The developer's ceiling over every site's *Reviews per month*. Production: unset since 2026-12-07 (it was 5), so each site's own *Reviews per month* applies (500 unless its admin changes it). |
+| `THREATLINE_MAX_REVIEWS_PER_MONTH` | `forge variables set -e production ...` | unset | The developer's ceiling over every site's *Reviews per month*. Production: unset since 2026-12-07 (it was 5), so on free installs each site's own *Reviews per month* applies (500 unless its admin changes it). Once Forge reports a licence (a paid listing), the ceiling is 10 unless this variable sets another (`effectiveCeiling`, 6.14.0). |
 | `THREATLINE_MAX_TOKENS_IN_PER_REVIEW` | Forge variable | unset | Ceiling over input tokens per review. |
 | `THREATLINE_MAX_TOKENS_OUT_PER_REVIEW` | Forge variable | unset | Ceiling over output tokens per review. |
 
