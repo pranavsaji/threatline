@@ -69,21 +69,40 @@ export function applyCeiling(policy: SitePolicy, ceiling: BudgetCeiling): SitePo
 }
 
 /**
- * `defaults` apply only while no policy is stored (the admin page writes one). `ceiling` applies to every read, stored
- * or default, so the admin page shows (and saves) the effective budget.
+ * Reviews a month per site once Threatline is a paid Marketplace listing, unless the developer sets
+ * THREATLINE_MAX_REVIEWS_PER_MONTH. docs/PRICING.md prices the smallest tier on this many. Free installs (the install
+ * link, development) have no licence, so this never applies to them.
  */
-export function kvsConfigStore(store: KvsPort = forgeKvs(), defaults: SitePolicy = DEFAULT_SITE_POLICY, ceiling: BudgetCeiling = {}): ConfigStore {
+export const LISTED_REVIEWS_PER_MONTH = 10;
+
+/**
+ * The ceiling in force: the developer's Forge variables and, when the app is listed (Forge reports a licence, active or
+ * not), at most LISTED_REVIEWS_PER_MONTH reviews a month unless a variable sets the reviews ceiling itself. So a public
+ * listing can never run without a spending ceiling, even if nobody remembers to set one.
+ */
+export function effectiveCeiling(fromEnv: BudgetCeiling, listed: boolean): BudgetCeiling {
+  return listed && fromEnv.reviewsPerMonth === undefined ? { ...fromEnv, reviewsPerMonth: LISTED_REVIEWS_PER_MONTH } : fromEnv;
+}
+
+/**
+ * `defaults` apply only while no policy is stored (the admin page writes one). `ceiling` applies to every read, stored
+ * or default, so the admin page shows (and saves) the effective budget. It may be computed per read (it depends on the
+ * invocation's licence).
+ */
+export function kvsConfigStore(store: KvsPort = forgeKvs(), defaults: SitePolicy = DEFAULT_SITE_POLICY, ceiling: BudgetCeiling | (() => Promise<BudgetCeiling>) = {}): ConfigStore {
   return {
     async site() {
       let raw: unknown;
+      let c: BudgetCeiling;
       try {
         raw = await store.get(SITE_KEY);
+        c = typeof ceiling === 'function' ? await ceiling() : ceiling;
       } catch (e) {
         return upstream(e);
       }
-      if (raw === undefined) return ok(applyCeiling(defaults, ceiling));
+      if (raw === undefined) return ok(applyCeiling(defaults, c));
       const p = SitePolicySchema.safeParse(raw);
-      return p.success ? ok(applyCeiling(p.data, ceiling)) : err(appError('schema', 'stored site policy is invalid', { issues: p.error.issues.slice(0, 5).map((i) => i.path.join('.')) }));
+      return p.success ? ok(applyCeiling(p.data, c)) : err(appError('schema', 'stored site policy is invalid', { issues: p.error.issues.slice(0, 5).map((i) => i.path.join('.')) }));
     },
 
     async setSite(policy) {

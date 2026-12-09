@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
+    "deploy:dev": "node scripts/deploy.mjs development",
+    "deploy:prod": "node scripts/deploy.mjs production",
     "lint:forge": "forge lint"
   },
   "dependencies": {

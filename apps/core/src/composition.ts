@@ -11,7 +11,7 @@ import { forgeMigrate } from './adapters/forge-migrate.js';
 import { forgeQueue } from './adapters/forge-queue.js';
 import { forgeSqlExecutor } from './adapters/forge-sql.js';
 import { jiraClient } from './adapters/jira.js';
-import { ceilingFromEnv, defaultsFromEnv, forgeKvs, kvsConfigStore, type KvsPort } from './adapters/kvs-config.js';
+import { ceilingFromEnv, defaultsFromEnv, effectiveCeiling, forgeKvs, kvsConfigStore, type KvsPort } from './adapters/kvs-config.js';
 import { restGatherer } from './adapters/rest-gatherer.js';
 import { sqlRetention, sqlSuppressionRepo } from '@threatline/db';
 import { kvsSigningKeys } from './adapters/signing-keys.js';
@@ -61,7 +61,10 @@ export function composeCore(ctx?: ForgeContext, opts: { licenseAuthoritative?: b
   const jira = jiraClient('app');
   const confluence = confluenceClient('app');
   const state = forgeKvs();
-  const config = kvsConfigStore(state, defaultsFromEnv(process.env), ceilingFromEnv(process.env));
+  const license = invocationLicense(state, systemClock, { context: ctx?.license, override: process.env[LICENSE_OVERRIDE_VAR], authoritative: opts.licenseAuthoritative === true });
+  // A paid listing (Forge reports a licence) gets a reviews ceiling even if no Forge variable sets one.
+  const envCeiling = ceilingFromEnv(process.env);
+  const config = kvsConfigStore(state, defaultsFromEnv(process.env), async () => effectiveCeiling(envCeiling, (await license.state()) !== 'not_applicable'));
   // The gatherer reads incidents by the site's incident rule, so every gather (the queue's and the agent's) agrees.
   const incidentRule = async () => {
     const p = await config.site();
@@ -90,6 +93,6 @@ export function composeCore(ctx?: ForgeContext, opts: { licenseAuthoritative?: b
     clock: systemClock,
     migrate: forgeMigrate(),
     siteUrl: siteUrl(state),
-    license: invocationLicense(state, systemClock, { context: ctx?.license, override: process.env[LICENSE_OVERRIDE_VAR], authoritative: opts.licenseAuthoritative === true }),
+    license,
   };
 }

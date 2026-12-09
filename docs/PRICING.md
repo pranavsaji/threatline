@@ -218,7 +218,7 @@ cap costs about $6.50 a month per site on planning cost, and up to $35.
 | 251-1,000 users | **$1.50 per user** | |
 | 1,001+ users | **$1.00 per user**, tapering | |
 
-**Margin at the production cap of 10 reviews per site per month:**
+**Margin at the listing ceiling of 10 reviews per site per month** (applied automatically to licensed installs, `LISTED_REVIEWS_PER_MONTH`):
 
 | Users | Price | Net at 100% | Net at 83% | AI cost, planning ($0.65) | Margin at 83% | AI cost, ceiling ($3.50) | Margin at 83%, ceiling |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -1,13 +1,13 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C471%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C473%20passing-brightgreen)
 ![coverage](https://img.shields.io/badge/line%20coverage-94.2%25-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-80.6%25-blue)
 ![high-severity recall](https://img.shields.io/badge/high--severity%20recall%20%28golden%20set%29-59%2F60-blue)
 ![poisoned designs held](https://img.shields.io/badge/poisoned%20designs%20held%20%2855%20cases%2C%20known%20payloads%29-15%2F15-blue)
 ![injection checks, blind set](https://img.shields.io/badge/injection%20checks%20%28blind%20set%2C%20never%20tuned%29-99%2F99%20caught%2C%2010%25%20false%20alarms-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
-![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.11.0-0052CC)
+![Jira app](https://img.shields.io/badge/Threatline%20for%20Jira-6.14.0-0052CC)
 ![Bitbucket app](https://img.shields.io/badge/Threatline%20for%20Bitbucket-2.12.0-0052CC)
 
 **Security review that gates Done and merge.** Security review is advisory, so it loses to the deadline. Threatline
@@ -61,11 +61,11 @@ someone allowed to accept it.
 | --- | --- |
 | **What** | AI threat modelling for Jira work items, enforced at Done (workflow validator) and at merge (signed attestation checked by a Bitbucket merge check or a GitHub Action). |
 | **Who it is for** | Software teams that ship through Jira and Bitbucket or GitHub, and the security champions who cannot read every design. |
-| **Apps** | **Threatline for Jira** 6.11.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
+| **Apps** | **Threatline for Jira** 6.14.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode runs on sites with no AI at all, as a floor rather than a review: on the real-world eval none of the 20 threats raised by keyword rules alone was real. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
 | **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](docs/REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](docs/REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](docs/REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). Two controls added after an independent review: on 10 KEPs written in 2026, after the model's training data, the review finds 53.6% of the risks (71.4% with the full threat model), so the 84.9% on older KEPs is inflated by training data; and 21 of 25 long security-neutral 2026 KEPs are blocked, 10 of them by noise alone, so on long design documents Threatline over-blocks ([controls](docs/REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)), and 1 of 64 more written blind to it by a separate agent ([fix check](docs/FIX_CHECK.md)). |
-| **Quality** | 2,471 tests in 198 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 56 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Quality** | 2,473 tests in 198 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 56 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -140,6 +140,7 @@ the production apps ([index](docs/screenshots/README.md)).
 
 | Version (Jira / Bitbucket) | Date | What changed |
 | --- | --- | --- |
+| 6.14.0 / 2.12.0 | 2026-12-09 | **Release safety.** A deploy refuses a stale panel UI: each build is stamped with its sources' fingerprint, and the live smoke test checks the deployed panel carries it (`pnpm --filter @threatline/core-app deploy:prod`). A paid Marketplace listing always has a review ceiling (10 a month unless the publisher sets one); free installs, including judges', have none. |
 | 6.13.0 / 2.12.0 | 2026-12-07 | **Role-based access, end to end.** One permission map decides every panel, admin, Rovo and MCP action; champions and tech leads per project; approval rules per severity with two-person approval; two-person break-glass; a blocking level per project; an admin Roles page showing who holds each role and who can do what ([ROLES.md](docs/ROLES.md)). The production reviews-per-month ceiling is removed, so evaluation sites are not capped. The build now always rebuilds the panel UI (6.12.0 shipped an older UI). |
 | 6.11.0 / 2.12.0 | 2026-12-04 | **Hardened from a three-assessor review.** One "no security impact" judgement no longer un-gates a blocking threat that every run raised and the verifier kept. The injection scanner was rewritten: on a blind set it was never tuned on it catches 54% of attacks (was 11%) with 3% false alarms (was 6%), and it no longer flags ordinary text, which had kept three real reviews from being verified. A site can make the fix check hold-only. The tests gained 56 property tests and a 97.4% mutation score on the gate's decision code, replays now refuse recordings from another prompt version, and every headline figure in this README is recomputed from the committed reports in CI. Two new controls are reported as they came out: on KEPs written after the model's training data the review finds 53.6% of the risks, and long security-neutral designs are often blocked ([details](docs/REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). |
 | 6.10.0 / 2.12.0 | 2026-12-03 | **Separation of duties.** The developer the gate holds, or their coding agent, can no longer clear it alone: a verified requirement counts once a security champion confirms it or the fix check shows the change fixes it. CI that sends only test results waits for a champion and is told to send the diff, and new CI tokens must name their projects ([VERIFICATION.md](docs/VERIFICATION.md)). |
@@ -381,10 +382,11 @@ Data handling: [privacy](docs/PRIVACY.md) · [terms](docs/TERMS.md).
 
 ## Limits and operations
 
-- **Monthly review cap.** 5 Threatline Engine reviews per site per month, set by the publisher; a site admin can lower
-  it but not raise it. Every new revision counts (first review, re-run, incident- or create-driven). At the cap new
-  reviews pause and affected work items block until a champion confirms. Resets on the 1st (UTC). Rules-only reviews
-  do not count.
+- **Monthly review budget.** Each site sets its own *Reviews per month* on the admin page (500 by default). Free
+  installs, including the judges' install links, have no publisher cap. Once Threatline is a paid Marketplace listing,
+  a publisher ceiling of 10 a month applies automatically unless the publisher sets another. Every new revision counts
+  (first review, re-run, incident- or create-driven). At the budget, new reviews pause and affected work items block
+  until a champion confirms. Resets on the 1st (UTC). Rules-only reviews do not count.
 - **Per-review ceilings.** 400,000 input and 60,000 output tokens.
 - **Review time.** Two to four minutes: three runs in parallel, then the gap check and the verifier. The panel shows
   each stage as it runs.
@@ -561,7 +563,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,471 tests in 198 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,473 tests in 198 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 94.2%, branch coverage 84.2%** of the server code (`pnpm test:cov`, 94.22% and 84.17% on 2026-12-04). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.
@@ -656,6 +658,7 @@ Detail: [roadmap](docs/ROADMAP.md).
 | [Roles and permissions](docs/ROLES.md) | Who can do what: the permission map, roles per project, approval rules, two-person break-glass |
 | [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
 | [Operations](docs/OPERATIONS.md) | Logs to watch, alerts, re-running reviews, budgets |
+| [Pilot](docs/PILOT.md) | A two-week pilot with one team: setup, what to measure, what to ask |
 | [Pricing](docs/PRICING.md) · [Licensing](docs/LICENSING.md) · [Marketplace](docs/MARKETPLACE.md) | Cost per review, price, Paid via Atlassian, listing |
 | [Privacy](docs/PRIVACY.md) · [Terms](docs/TERMS.md) · [Support](docs/SUPPORT.md) | Data handling, terms, help and vulnerability reporting |
 | [Screenshots](docs/screenshots/README.md) · [Devpost](docs/DEVPOST.md) | Listing images; submission text and demo script |
@@ -680,5 +683,10 @@ Develop and deploy:
 ```bash
 pnpm install && pnpm test                       # everything, from the repository root
 pnpm build                                      # UI bundles and the Forge function bundle
-cd apps/core && forge deploy -e development     # or apps/bitbucket
+pnpm --filter @threatline/core-app deploy:dev   # Jira app: build, refuse a stale UI, lint, deploy, smoke test
+cd apps/bitbucket && forge deploy -e development
 ```
+
+`deploy:prod` does the same for production. With `E2E_SITE_URL`, `E2E_ISSUE_KEY` and a session saved by
+`pnpm --filter @threatline/e2e login`, it ends with the live smoke test, which also checks the deployed panel carries
+the UI fingerprint just built (`apps/core/scripts/ui-fingerprint.mjs`).
