@@ -4,76 +4,41 @@ Copy the sections below into the Devpost form. The demo script is for a video of
 
 ## Tagline
 
-Security review that gates Done and merge: AI threat models with cited evidence, enforced by code the AI cannot talk
-past.
+Security review that gates Done and merge: AI threat models that quote their evidence, enforced by code the AI cannot
+talk past.
 
 ## Inspiration
 
-Teams already "do" security review: a checklist in the ticket template, a threat-model page nobody updates, a
-reviewer asked at the last minute. The review is advisory, so it loses to the deadline. AI made it worse in a new way:
-a chatbot will happily write a threat model, but it invents risks, misses real ones, and anyone can ask it to say the
-change is fine. The numbers back this up: fewer than half of the organisations that threat model do it on every
-release, a manual threat model has averaged about 69 hours per project, and most features turn out to have no security
-impact, which someone still has to say. Meanwhile the EU Cyber Resilience Act now requires the risk assessment to shape
-design. We wanted review that is specific to the work, cites its evidence, and is enforced where work actually
-finishes: the Done transition and the merge.
+Every team says it does security review: a checklist in the ticket, a threat-model page nobody updates, a reviewer
+pinged the night before release. It is advisory, so it loses to the deadline. AI made it worse: a chatbot will write a
+threat model, but it invents risks, misses real ones, and can be talked into saying the change is fine. We wanted a
+review that is specific to the work, cites its evidence, and is enforced where work finishes: Done and the merge.
 
 ## What it does
 
-Threatline makes security review part of "Done". One story shows all of it:
+1. **Reviews the design when the story is written.** Threatline Engine runs three independent reviews on
+   Atlassian-hosted Claude Opus (Forge LLMs). Each threat quotes the sentence it rests on, a verifier checks it, and text
+   that tries to instruct the AI is flagged and sent to a person. A first look appears in seconds; the full review in
+   two to four minutes. No setup, and nothing leaves Atlassian.
+2. **Refuses Done.** A workflow validator, added in one click, blocks Done until each blocking requirement is fixed or
+   its risk is accepted by a different approver with a reason and an expiry. A missing or failed review blocks too.
+3. **Checks the fix.** CI sends the pull request's change and the Engine says whether it fixes each requirement,
+   quoting the lines that do. Of 78 fake or incomplete fixes, 64 written blind to it, one got through.
+4. **Refuses the merge.** A passing work item signs an attestation for one repository and one commit; a required
+   Bitbucket merge check or the GitHub Action verifies it. Change one character and it fails.
 
-1. **Create a story.** Threatline Engine reviews it by itself on Atlassian-hosted Claude models (Forge LLMs): three
-   independent analyses that must agree and quote their evidence word for word, then an adversarial verifier. No
-   setup, no Rovo agent, no Automation rule, and no developer can write their own review.
-2. **Read the threats in plain language**, each with the sentence it rests on, its STRIDE category, ASVS 5 and CWE, and
-   a Given/When/Then requirement with a fix-by date and a copyable test skeleton.
-3. **Try to move it to Done: blocked.** The workflow validator lists the open requirements. Missing, failed or
-   out-of-date reviews block too, with a one-click re-run. The gate fails closed.
-4. **Fix or accept.** Push the fix: CI reports the tests and sends the pull request's change, and Threatline Engine
-   checks the code actually fixes each requirement, quoting the lines that do. A green test that proves nothing, a
-   comment that claims the fix, a check after the payout: held for a security champion, with what is missing and a
-   suggested change. Or accept the risk with a reason, controls, an expiry and an approver who is not you. Done passes.
-5. **Merge.** A signed Ed25519 attestation lets the Bitbucket merge check (or the Threatline GitHub Action) pass the
-   sensitive pull request for its exact head commit. Change one character and it fails.
+The model proposes; code decides. Consensus, quote checks, severity, the verdict and both gates are deterministic and
+tested, and the verdict is never the model's word.
 
-**The AI cannot be talked into approving.** Text that tries to instruct the model is flagged, the threats resting on it
-wait for a security champion, the verifier never runs on flagged material, and code, not the model, computes the
-verdict. Severity comes from facts each threat states, by a fixed table, so Opus's tendency to call everything
-Critical no longer decides what blocks.
+**Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
+it found 80.6% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
+harmless tickets collected after the last fix it blocked none. And where it falls short: on proposals written after the
+model's training data it finds 53.6%, it over-blocks long design documents (21 of 25 security-neutral ones), and its
+precision so far is marked by Claude models, with human marking under way. Every run is recorded and replays in CI.
 
-**Measured on the real world, not on our own examples.** 44 real designs nobody wrote for Threatline: 25 Kubernetes
-design proposals, scored against their own Risks and Mitigations, and 19 features that later got a CVE, scored against
-the advisory. Threatline found 80.6% of the 72 real risks (95% CI 70–88%) and blocked all 44; one model call on its own
-would have found about 68%, which is why the Engine runs three times and then looks for what the runs left out. Against 12 published expert threat models
-the review found 37% of everything the experts listed; the new full threat model, a STRIDE-per-element pass that lists
-standing risks for completeness and never blocks, raises that to 45% (44% on models held out from its design); a second check of each of its threats keeps 96% of the real ones and removes half the noise on designs it was never tuned on. An independent model marking all 546 threats one by one called 59% of
-those shown on real designs real, and found severity running high, never low; so the verifier now may lower a
-severity by one level (never raise it), and the threats that block outright are now 79% real by a majority of three independent Claude markers (Opus, Fable, Sonnet; no person has marked them yet) (92% when all three runs raised them), against 82% for the answer key's own risks marked the same way. On real harmless tickets
-held out from the earlier fixes, 2 of 25 are blocked outright (4 before calibration; one more since a security guard added after an independent review); on 25 collected after the last
-fix, none. Repeat reviews kept the same verdict 31 times out of 32. The eval found ten things to fix, from keyword rules blocking a label change to long pages
-losing their end, and each fix is measured before and after ([docs/REAL_EVAL.md](docs/REAL_EVAL.md)). On our own
-55-case set, all 15 poisoned designs held and a separate grader found 98.9% of the must-find threats. Every run is
-recorded in the repository and replays offline.
-
-**In seconds, where you look, and it remembers:** a first look from Threatline's rules appears as soon as the story is
-read; when the review settles, Threatline comments once on the work item with the verdict; one click turns the
-requirements into tasks; under each threat, **Seen before** shows the past incident it repeats and the same threat on
-other work, fixed or accepted; and the posture page measures **Accuracy here** from your own champions' decisions.
-Other tools warn you. Threatline stops it shipping.
-
-**Where you look:** a Security gate label on every work item (✕ Blocks Done · 3 open, with the top reason), so nobody
-has to open the panel to know; and **Check an attestation** in the panel, so anyone can paste an attestation, change one
-character and watch the signature fail without Bitbucket. Setup is a wizard, one click to add the Done gate, and one
-click to use a group you are already in as the security champions.
-
-**Also:** CI verification (tests named after a requirement pass in CI and close it, with the run as evidence);
-incidents that reopen the reviews of open work on the same component; a champion inbox across projects; a data-flow
-diagram of each review with its threats pinned to it; team suppression rules that can never hide a blocking threat;
-indicative SOC 2, ISO 27001 and PCI DSS control mapping; a hash-chained, Merkle-logged risk ledger with offline
-inclusion proofs; MCP tools and a Rovo agent so coding agents (Claude Code, Cursor) see the same requirements; a
-posture dashboard and gadget; Confluence threat-model pages; break-glass overrides with written reasons; warn-only mode
-that expires after 14 days. It stays eligible for Runs on Atlassian: no egress, and the CI endpoint is a static web
-trigger that can only answer with fixed messages.
+**Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
+click to turn requirements into tasks, **Seen before** under each threat, a Rovo agent, and an MCP server so Claude Code
+or Cursor see exactly what the gate will check.
 
 ## How we built it
 
@@ -81,7 +46,7 @@ Two Forge apps (Jira + Confluence, and Bitbucket) and a GitHub Action, in TypeSc
 a chain of queue jobs with checkpoints; Forge SQL stores reviews, requirements and the ledger; Forge KVS and secret
 storage hold policy and signing keys; Custom UI with Atlaskit for every surface. The design rule: the model proposes,
 code decides. Consensus, quote grounding, scoring, the verdict and the gates are deterministic and unit-tested
-(over 2,100 tests, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
+(over 2,400 tests, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
 
 ## Challenges
 
@@ -145,7 +110,7 @@ title, and upload it as **public** (the Codegeist rules require a public YouTube
 | 14 | Without a valid attestation the required check blocks the merge | Without a valid attestation, the required check stays red, and the merge is blocked. It checks again at merge time, and the same gate runs as a GitHub Action. |
 | 15 | An audit trail anyone can verify | Every acceptance, override and refusal lands in a hash-chained ledger, with signed Merkle tree heads. An auditor can download an inclusion proof, and check it offline. |
 | 16 | Coding agent over MCP | And coding agents see the same requirements. Through Threatline's M.C.P. server, Claude Code or Cursor fetch exactly what the gate will check, write the fix, and mark the requirement verified with their pull request. |
-| 17 | Results and tagline | Threatline. On forty-four real designs it never saw, eighty-two percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Build with context. Ship with confidence. |
+| 17 | Results and tagline | Threatline. On forty-four real designs it never saw, eighty-one percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Build with context. Ship with confidence. |
 
 ## Additional info (judges only): ready-to-paste answers
 

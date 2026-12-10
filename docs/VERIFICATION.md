@@ -16,6 +16,11 @@ Now a Verified requirement that would block counts only when someone independent
 | CI, with the pull request's change (`diff`) | The fix check: "fixed", with a quote code finds in the added lines, counts ([FIX_CHECK.md](FIX_CHECK.md)) |
 | CI, with passing tests only (no `diff`) | A champion's confirmation. CI's reply says so and asks for the diff (`fixCheck: "not_sent"`) |
 
+**A champion who wrote the code confirms their own work.** Threatline knows who is a champion, not who implemented the
+work item, so a champion's own verification counts as their confirmation. Separation of duties therefore holds only as
+far as the champion group is kept apart from the people whose work it gates. On a one-person evaluation site (the judge
+path) the same account is both, which is why its verification clears the gate at once.
+
 Until then the requirement stays Verified (its evidence is kept and shown) and the gate says what is missing:
 `verification_unconfirmed`, "1 verified requirement at High or above needs a security champion to confirm it, or CI to
 send the pull request's change so the fix check can show it is fixed." The panel marks it **Waits for a champion**, and

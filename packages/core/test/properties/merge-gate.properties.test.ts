@@ -37,6 +37,8 @@ interface Made {
   iat: number;
   exp: number;
   tampered: boolean;
+  /** How many requirements the attested review had (0: it raised none). */
+  reqs: number;
 }
 
 /** How a token was made decides whether it is valid at NOW_SEC for a repository whose key k2 may be retired. */
@@ -68,6 +70,7 @@ const tokenArb: fc.Arbitrary<Made> = fc
         iatAgo: fc.constantFrom(60, 3600),
         life: fc.constantFrom(3600, 86_400),
         tamper: fc.constant(undefined),
+        reqs: fc.constantFrom(1, 1, 1, 0),
       }),
     },
     {
@@ -80,6 +83,7 @@ const tokenArb: fc.Arbitrary<Made> = fc
         iatAgo: fc.constantFrom(60, 3600, -200, -1000, 8 * 86_400),
         life: fc.constantFrom(3600, 86_400, MAX_ATTESTATION_LIFETIME_SEC, MAX_ATTESTATION_LIFETIME_SEC + SKEW + 1),
         tamper: fc.option(fc.tuple(fc.nat(), fc.constantFrom(...B64)), { nil: undefined, freq: 2 }),
+        reqs: fc.constantFrom(0, 1),
       }),
     },
   )
@@ -93,7 +97,7 @@ const tokenArb: fc.Arbitrary<Made> = fc
       repo: o.repo,
       commitSha: o.commit,
       verdict: 'pass',
-      requirements: [],
+      requirements: o.reqs > 0 ? [{ id: 'r', status: 'Verified' }] : [],
       iat,
       exp: iat + o.life,
       nonce: 'n0nce',
@@ -109,6 +113,7 @@ const tokenArb: fc.Arbitrary<Made> = fc
       iat,
       exp: iat + o.life,
       tampered: token !== clean,
+      reqs: o.reqs,
     };
   });
 
@@ -211,6 +216,9 @@ describe('merge gate properties', { timeout: 120_000 }, () => {
           );
           expect(backing.length, `no valid token backs ${key}`).toBeGreaterThan(0);
         }
+        // ...and at least one of them comes from a review that raised a requirement (no attestation borrowing).
+        const raised = c.tokens.some((t) => validAt(t, c.k2Retired) && named.includes(t.issueKey) && t.commit === head && t.repo.toLowerCase() === REPO.toLowerCase() && t.reqs > 0);
+        expect(raised, 'every backing review raised no requirement').toBe(true);
       }),
       // About one case in seven passes as attested (measured): 500 runs check a pass some seventy times.
       runs(500),
@@ -230,7 +238,7 @@ describe('merge gate properties', { timeout: 120_000 }, () => {
             repo: REPO,
             commitSha: HEAD,
             verdict: 'pass',
-            requirements: [],
+            requirements: [{ id: 'r', status: 'Verified' }],
             iat: NOW_SEC - iatAgo,
             exp: NOW_SEC - iatAgo + 3600,
             nonce: 'n0nce',
@@ -244,6 +252,7 @@ describe('merge gate properties', { timeout: 120_000 }, () => {
             iat: payload.iat,
             exp: payload.exp,
             tampered: false,
+            reqs: 1,
           };
         };
         // Every other token for this repository is invalid (whatever its claimed time), so it must not hide these.

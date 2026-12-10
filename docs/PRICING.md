@@ -18,7 +18,7 @@ read from Atlassian's pages on 2026-11-23 (sources at the end). Recheck them bef
 | Heavy review (three full design pages) | about $0.81, so plan on **$1.00** |
 | Measured in production (`llm.call` logs, 2026-11-21, six Engine reviews before the gap check existed) | **$0.54 to $0.64** per review; about $1.17 when agent runs were retried. Add about $0.10 to $0.15 for the gap check |
 | Hard ceiling per review (400,000 input and 60,000 output tokens, all at Opus 5 rates; enforced in production by `THREATLINE_MAX_TOKENS_IN_PER_REVIEW` / `_OUT_PER_REVIEW` since 2026-11-24) | **$3.50** |
-| Production reviews-per-month ceiling | **None since 2026-12-07** (it was 5 from 2026-11-24): each site's own *Reviews per month* applies, 500 by default, so the most one site can cost is 500 × $3.50 = $1,750 a month (about $324 at the planning cost). Restore a ceiling before a public listing |
+| Production reviews-per-month ceiling | **None on free installs since 2026-12-07** (it was 5 from 2026-11-24): each site's own *Reviews per month* applies, 500 by default, so the most one free site can cost is 500 × $3.50 = $1,750 a month (about $324 at the planning cost). **A paid listing gets a ceiling of 10 a month automatically** (since 6.14.0) unless `THREATLINE_MAX_REVIEWS_PER_MONTH` sets another |
 | Per site per month at the former production cap of 5 reviews (2026-11-24 to 2026-12-07) | **$3.24 (planning)** · $17.50 (ceiling) |
 | Per site per month at a cap of 10 reviews (the cap this analysis was first written for) | $2.74 (recordings) · **$6.48 (planning)** · $35.00 (ceiling) |
 | Recommended price | **$20 a month flat for 1 to 10 users; $2.50 per user for 11 to 100; $2.00 for 101 to 250; $1.50 for 251 to 1,000; $1.00 above that** |

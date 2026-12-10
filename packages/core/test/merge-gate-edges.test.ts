@@ -145,6 +145,25 @@ describe('evaluateMergeCheck edges', () => {
     expect((await run(token({ override: 'warn_only' }))).message).toBe('Warning: attested under warn-only mode. Threatline: attested by PAY-7, 1 requirements verified.');
   });
 
+  it('an attestation whose review raised no requirement cannot carry a sensitive change (attestation borrowing)', async () => {
+    const none = await run(token({ requirements: [] }));
+    expect(none).toMatchObject({ success: false, outcome: 'fail_no_requirements' });
+    expect(none.message).toBe(
+      'Threatline: this change touches security-sensitive files (src/auth/webhook.ts), but the review of PAY-7 raised no security requirements, so its attestation cannot vouch for this change. Describe the change in PAY-7 and re-run its review, name the work item this change belongs to, or ask a security champion for a break-glass override.',
+    );
+    // Any requirement counts, whatever its state: the review found something to decide.
+    expect((await run(token({ requirements: [{ id: 'r', status: 'NotApplicable' }] }))).outcome).toBe('pass_attested');
+    // A break-glass or warn-only attestation is the explicit escape hatch, and the pass says so.
+    expect((await run(token({ requirements: [], override: 'break_glass' }))).message).toBe('Warning: attested under a break-glass override. Threatline: attested by PAY-7, 0 requirements verified.');
+    // Two named items: one with requirements is enough; a token for another commit does not count.
+    const both = `${token({ requirements: [] })}\n${token({ issueKey: 'PAY-8', nonce: 'n0nce2' })}`;
+    expect((await run(both, { title: 'PAY-7 and PAY-8' })).outcome).toBe('pass_attested');
+    const stale = `${token({ requirements: [] })}\n${token({ issueKey: 'PAY-8', nonce: 'n0nce2', commitSha: 'c'.repeat(40), iat: NOW - 120 })}`;
+    expect((await run(stale, { title: 'PAY-7 and PAY-8' })).outcome).toBe('fail_other_issue');
+    // A change that touches nothing sensitive never needs an attestation at all.
+    expect((await run(token({ requirements: [] }), { files: [{ path: 'docs/readme.md', status: 'modified', linesAdded: 1 }] })).outcome).toBe('pass_not_sensitive');
+  });
+
   it('warn mode ends at its instant, and without an end date it blocks', async () => {
     const at = (warnUntil?: string) => run('', { s: settings({ mode: 'warn', ...(warnUntil ? { warnUntil } : {}) }) });
     expect((await at(new Date(NOW * 1000).toISOString())).message).toMatch(/^Threatline: warn-only mode ended 2025-11-15 12:00 UTC, so this check blocks again\. Threatline: this change/);

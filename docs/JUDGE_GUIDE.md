@@ -53,7 +53,9 @@ its requirements were handled. No Rovo, Automation rule or other setup was neede
    allows no sub-tasks under an epic), mark one *Verified* with a PR link as evidence, and **Accept risk** on another
    (a reason, controls and an expiry). A High or Critical acceptance needs a **second account** to approve it on
    **Acceptances** (a security champion or Jira admin other than you: nobody approves their own request). With only one
-   account, mark every requirement *Verified* with evidence instead. Move the work item to Done: it passes.
+   account, mark every requirement *Verified* with evidence instead. Move the work item to Done: it passes. It passes
+   at once because you are in the champion group, so your verification is its own confirmation; a developer outside
+   it would see **Waits for a champion** until a champion confirms ([VERIFICATION.md](VERIFICATION.md)).
 8. **Merge**: once per repository, install Threatline for Bitbucket, copy the public key from the Jira admin page
    (**Signing keys**) into Bitbucket → the repository → **Repository settings → Forge Apps → Threatline**, and add
    **Threatline security attestation** under **Repository settings → Custom merge checks** (Premium makes it required;

@@ -1,6 +1,6 @@
 # How accurate is Threatline here?
 
-The offline eval ([README → Eval](../README.md#eval)) says how Threatline does on 55 cases an expert graded: 60 of 60
+The offline eval ([README → Eval](DETAILS.md#eval)) says how Threatline does on 55 cases an expert graded: 60 of 60
 high-severity threats found, 97.7% recall. It cannot say how Threatline does on *your* work. **Accuracy here**
 measures that, in production, from decisions people and Threatline's verifier have already made. Nothing new is
 recorded for it, and no model is called.
