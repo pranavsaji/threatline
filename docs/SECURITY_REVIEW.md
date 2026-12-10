@@ -105,7 +105,11 @@ Closed afterwards (6.1.0, with regression tests in `apps/core/test/services/audi
   blocked one, can carry a change through with that item's attestation. Mitigations: the attestation is for that exact
   repository and head commit; every attestation is ledgered and listed on the attested work item's panel; the merge check
   names the attested work item on the pull request ("attested by PAY-3"), where a reviewer sees it; every key the pull
-  request names needs its own attestation. Not prevented.
+  request names needs its own attestation; and since Threatline for Bitbucket 2.13.0 and the GitHub Action of the same
+  date, an attestation from a review that raised no security requirement cannot carry a change to sensitive files
+  (`fail_no_requirements`; a break-glass override is the escape hatch, and the check says so). That closes the cheap
+  version, naming a harmless passing ticket (a CSS fix); naming another passing work item that did have requirements
+  still works. Narrowed, not prevented.
 - **The merge gate checks sensitive changes only.** A change outside the sensitive paths with a diff score under the
   threshold passes as `pass_not_sensitive` without an attestation (repository policy: `sensitivePaths`,
   `diffScoreThreshold`). The Done gate still holds the work item.

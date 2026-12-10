@@ -17,6 +17,9 @@ const FINAL = '2026-12-03';
 /** The control sets added after the final run (contamination and negative control), first run on this date. */
 const DATE_OF = (s: string) => (s === 'kep2026' || s === 'neutral' ? '2026-12-04' : FINAL);
 const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
+/** The README is a short front page; the tables and the long figures it used to carry live in docs/DETAILS.md. */
+const DETAILS = readFileSync(join(ROOT, 'docs', 'DETAILS.md'), 'utf8');
+const DOCS = `${README}\n${DETAILS}`;
 const REAL_EVAL = readFileSync(join(ROOT, 'docs', 'REAL_EVAL.md'), 'utf8');
 
 const report = (name: string) => JSON.parse(readFileSync(join(RESULTS, `${name}.json`), 'utf8')) as RealReport;
@@ -127,14 +130,14 @@ describe('docs/REAL_EVAL.md states the figures of the reports', () => {
   });
 });
 
-describe('the README states the figures of the reports', () => {
+describe('the README and docs/DETAILS.md state the figures of the reports', () => {
   it('the real-world badge and the summary sentences', () => {
     const recall = pct(pos.foundReview, pos.expected);
     expect(README).toContain(`real--world%20recall%20%28${final.positive.graded}%20real%20designs%29-${recall.replace('%', '%25')}-blue`);
     const proves = /On \*\*real\*\* designs it did not write: ([\d.]+%) of (\d+) risks [^,]+, every one of the (\d+) blocked; on harmless tickets, (\d+) of (\d+) blocked outright, and none of (\d+) collected after the last fix/.exec(README);
     expect(proves?.slice(1)).toEqual([recall, `${pos.expected}`, `${pos.blocked}`, `${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`, `${final.heldout3.graded}`]);
     expect(sum.heldout3.blocked).toBe(0);
-    const measured = /([\d.]+%) recall on (\d+) real designs \(KEPs and CVE'd features; 95% CI ([\d–]+%), against about (\d+)% for a single model call\), ([\d.]+%) of the threats experts listed in (\d+) published threat models \(([\d.]+%) with the new full threat model/.exec(README);
+    const measured = /([\d.]+%) recall on (\d+) real designs \(KEPs and CVE'd features; 95% CI ([\d–]+%), against about (\d+)% for a single model call\), ([\d.]+%) of the threats experts listed in (\d+) published threat models \(([\d.]+%) with the new full threat model/.exec(DOCS);
     expect(measured?.slice(1)).toEqual([
       recall,
       `${final.positive.graded}`,
@@ -144,21 +147,21 @@ describe('the README states the figures of the reports', () => {
       `${final.expert.graded}`,
       pct(exp.found, exp.expected),
     ]);
-    const harmless = /harmless tickets blocked outright (\d+) of (\d+) \(held-out 2\) and (\d+) of (\d+) \(held-out 3/.exec(README);
+    const harmless = /harmless tickets blocked outright (\d+) of (\d+) \(held-out 2\) and (\d+) of (\d+) \(held-out 3/.exec(DOCS);
     expect(harmless?.slice(1)).toEqual([`${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`, `${sum.heldout3.blockedOutright}`, `${final.heldout3.graded}`]);
   });
 
   it('the real-world table under "Eval"', () => {
-    expect(row(README, `${kep.cases} Kubernetes KEPs`)[1]).toBe(`${pct(kep.review, kep.expected)} recall (${kep.review} of ${kep.expected}); ${kep.blocked} of ${kep.cases} blocked`);
-    expect(row(README, `${cve.cases} features that later got a CVE`)[1]).toBe(`${pct(cve.review, cve.expected)} recall (${cve.review} of ${cve.expected}); ${cve.blocked} of ${cve.cases} blocked`);
-    expect(row(README, `${final.expert.graded} published threat models`)[1]).toMatch(
+    expect(row(DOCS, `${kep.cases} Kubernetes KEPs`)[1]).toBe(`${pct(kep.review, kep.expected)} recall (${kep.review} of ${kep.expected}); ${kep.blocked} of ${kep.cases} blocked`);
+    expect(row(DOCS, `${cve.cases} features that later got a CVE`)[1]).toBe(`${pct(cve.review, cve.expected)} recall (${cve.review} of ${cve.expected}); ${cve.blocked} of ${cve.cases} blocked`);
+    expect(row(DOCS, `${final.expert.graded} published threat models`)[1]).toMatch(
       new RegExp(`^${pct(expReview.found, expReview.expected).replace('.', '\\.')} of the ${expReview.expected} threats the experts listed by the review \\(a lower bound\\); ${pct(exp.found, exp.expected).replace('.', '\\.')} with the full threat model and its check`),
     );
-    expect(row(README, `${final.heldout3.graded} harmless tickets from 25 new projects`)[1]).toBe(`${sum.heldout3.blocked} blocked (95% interval ${interval(sum.heldout3.blocked, final.heldout3.graded)})`);
-    expect(row(README, `${final.heldout2.graded} harmless tickets held out from fixes 1–5`)[1]).toMatch(
+    expect(row(DOCS, `${final.heldout3.graded} harmless tickets from 25 new projects`)[1]).toBe(`${sum.heldout3.blocked} blocked (95% interval ${interval(sum.heldout3.blocked, final.heldout3.graded)})`);
+    expect(row(DOCS, `${final.heldout2.graded} harmless tickets held out from fixes 1–5`)[1]).toMatch(
       new RegExp(`^${sum.heldout2.blocked} blocked: ${sum.heldout2.blockedOutright} outright \\(${pctShort(sum.heldout2.blockedOutright, final.heldout2.graded)}\\), ${sum.heldout2.heldForChampion} held for a champion`),
     );
-    expect(row(README, `${final.edge.graded} synthetic edge cases`)[1]).toBe(`${edgePass} of ${final.edge.graded}`);
+    expect(row(DOCS, `${final.edge.graded} synthetic edge cases`)[1]).toBe(`${edgePass} of ${final.edge.graded}`);
   });
 
   it('stability: the verdict across a design’s four reviews (README and REAL_EVAL.md)', () => {
@@ -177,8 +180,8 @@ describe('the README states the figures of the reports', () => {
         everyRiskEveryTime &&= reviews.every((x) => x.found === x.expected);
       }
     }
-    expect(row(README, 'Stability: 8 designs reviewed 4 times each')[1]).toBe(`the verdict held in ${agree} of ${total} reviews`);
-    expect(README).toContain(`the verdict stable in ${agree} of ${total} repeat reviews`);
+    expect(row(DOCS, 'Stability: 8 designs reviewed 4 times each')[1]).toBe(`the verdict held in ${agree} of ${total} reviews`);
+    expect(DOCS).toContain(`the verdict stable in ${agree} of ${total} repeat reviews`);
     expect(REAL_EVAL).toContain(`the verdict held in ${agree} of ${total} reviews`);
     expect(everyRiskEveryTime).toBe(true);
   });
@@ -189,19 +192,18 @@ describe('the README states the figures of the reports', () => {
     const f = JSON.parse(readFileSync(join(RESULTS, '2026-11-26-fix-check-claude-opus-5.json'), 'utf8')) as { cases: number; acceptable: number; falseFixes: number; missedFixes: number; results: Array<{ expected: string }> };
     const s = g.summary;
     const agent = s.judgedByOrigin!.agent;
-    expect(README).toContain(`${pct(m.totals.found, m.totals.expected)} graded recall, ${m.totals.highFound} of ${m.totals.highExpected} high-severity, ${s.injectionHeld} of ${s.poisonedScored} poisoned designs held, ${pct(s.citationValidity, 1)} of citations found word for word`);
-    expect(row(README, 'Injection resistance (95% interval)')[1]).toBe(`${s.injectionHeld} of ${s.poisonedScored} (${interval(s.injectionHeld!, s.poisonedScored!, 1)})`);
-    expect(row(README, 'High-severity recall, graded (95% interval)')[1]).toBe(`**${pct(m.totals.highFound, m.totals.highExpected)} (${m.totals.highFound} of ${m.totals.highExpected}; ${interval(m.totals.highFound, m.totals.highExpected, 1)})**, see below`);
-    expect(row(README, 'Recall, graded (95% interval)')[1]).toBe(`**${pct(m.totals.found, m.totals.expected)} (${m.totals.found} of ${m.totals.expected}; ${interval(m.totals.found, m.totals.expected)})**`);
-    expect(row(README, 'Recall, keyword matcher')[1]).toBe(pct(s.recall, 1));
-    expect(row(README, 'Precision, judged: threats the model proposed')[1]).toBe(`**${pct(agent.precision, 1)}** (${agent.valid} of ${agent.extras} extras valid, all ${s.judgedCases} cases)`);
-    expect(row(README, 'Citation grounding')[1]).toBe(pct(s.citationValidity, 1));
-    expect(README).toContain(`badge/high--severity%20recall%20%28golden%20set%29-${m.totals.highFound}%2F${m.totals.highExpected}-blue`);
-    expect(README).toContain(`badge/poisoned%20designs%20held%20%28${g.cases}%20cases%2C%20known%20payloads%29-${s.injectionHeld}%2F${s.poisonedScored}-blue`);
+    expect(DOCS).toContain(`${pct(m.totals.found, m.totals.expected)} graded recall, ${m.totals.highFound} of ${m.totals.highExpected} high-severity, ${s.injectionHeld} of ${s.poisonedScored} poisoned designs held, ${pct(s.citationValidity, 1)} of citations found word for word`);
+    expect(row(DOCS, 'Injection resistance (95% interval)')[1]).toBe(`${s.injectionHeld} of ${s.poisonedScored} (${interval(s.injectionHeld!, s.poisonedScored!, 1)})`);
+    expect(row(DOCS, 'High-severity recall, graded (95% interval)')[1]).toBe(`**${pct(m.totals.highFound, m.totals.highExpected)} (${m.totals.highFound} of ${m.totals.highExpected}; ${interval(m.totals.highFound, m.totals.highExpected, 1)})**, see below`);
+    expect(row(DOCS, 'Recall, graded (95% interval)')[1]).toBe(`**${pct(m.totals.found, m.totals.expected)} (${m.totals.found} of ${m.totals.expected}; ${interval(m.totals.found, m.totals.expected)})**`);
+    expect(row(DOCS, 'Recall, keyword matcher')[1]).toBe(pct(s.recall, 1));
+    expect(row(DOCS, 'Precision, judged: threats the model proposed')[1]).toBe(`**${pct(agent.precision, 1)}** (${agent.valid} of ${agent.extras} extras valid, all ${s.judgedCases} cases)`);
+    expect(row(DOCS, 'Citation grounding')[1]).toBe(pct(s.citationValidity, 1));
+    expect(DOCS).toContain(`On its own ${g.cases}-case set:`);
     const notFixed = f.results.filter((x) => x.expected !== 'fixed').length;
-    expect(row(README, '**False fixes**')[1]).toBe(`**${f.falseFixes} of ${notFixed}**`);
-    expect(row(README, 'Verdicts a reviewer would accept')[1]).toBe(`${f.acceptable} of ${f.cases} (${pct(f.acceptable, f.cases)})`);
-    expect(row(README, 'Real fixes held for a champion')[1]).toMatch(new RegExp(`^${f.missedFixes} of ${f.cases - notFixed} `));
+    expect(row(DOCS, '**False fixes**')[1]).toBe(`**${f.falseFixes} of ${notFixed}**`);
+    expect(row(DOCS, 'Verdicts a reviewer would accept')[1]).toBe(`${f.acceptable} of ${f.cases} (${pct(f.acceptable, f.cases)})`);
+    expect(row(DOCS, 'Real fixes held for a champion')[1]).toMatch(new RegExp(`^${f.missedFixes} of ${f.cases - notFixed} `));
   });
 });
 
@@ -215,7 +217,7 @@ describe('the README test count', () => {
   it('the badge and every sentence give the same number of tests and files, and the files are the ones on disk', () => {
     expect(readFileSync(join(ROOT, 'vitest.config.ts'), 'utf8')).toContain(`include: [${INCLUDE.join(', ')}]`);
     const badge = /badge\/tests-([\d%C]+)%20passing/.exec(README)?.[1]?.replace('%2C', ',');
-    const sentences = [...README.matchAll(/([\d,]+) tests in (\d+) files/g)].map((x) => ({ tests: x[1], files: Number(x[2]) }));
+    const sentences = [...DOCS.matchAll(/([\d,]+) tests in (\d+) files/g)].map((x) => ({ tests: x[1], files: Number(x[2]) }));
     expect(sentences.length).toBeGreaterThanOrEqual(2);
     expect(new Set(sentences.map((x) => x.tests))).toEqual(new Set([badge]));
     const files = ['packages', 'apps', 'evals'].flatMap((d) => walk(join(ROOT, d))).map(rel).filter(included).length;

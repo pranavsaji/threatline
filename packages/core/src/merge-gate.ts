@@ -56,6 +56,7 @@ export type Outcome =
   | 'fail_expired'
   | 'fail_other_repo'
   | 'fail_other_issue'
+  | 'fail_no_requirements'
   | 'warn';
 export interface CheckResult {
   success: boolean;
@@ -243,6 +244,17 @@ function decide(i: { pr: PrFacts; files: DiffFile[]; repoPolicyYaml: string | nu
       success: false,
       outcome: 'fail_other_issue',
       message: `Threatline: this pull request also names ${unattested}, which has no valid attestation for this commit. Add one from ${unattested}, or remove ${unattested} from the title and branch name.`,
+    };
+  // A review that raised no security requirement cannot carry a change to security-sensitive files: otherwise any
+  // harmless passing work item (a CSS fix, a copy change) named in the title would attest an authentication change
+  // ("attestation borrowing", docs/SECURITY_REVIEW.md). At least one of the work items the pull request names must have
+  // had something to verify. A warn-only or break-glass attestation is the explicit escape hatch, and says so below.
+  const covering = decoded.flatMap((x) => (x.v.ok && named.includes(x.v.value.issueKey) && x.v.value.commitSha === head ? [x.v.value] : []));
+  if (!covering.some((a) => a.override !== undefined || a.requirements.length > 0))
+    return {
+      success: false,
+      outcome: 'fail_no_requirements',
+      message: `Threatline: this change touches security-sensitive files (${shown}), but the review of ${named.join(', ')} raised no security requirements, so its attestation cannot vouch for this change. Describe the change in ${p.issueKey} and re-run its review, name the work item this change belongs to, or ask a security champion for a break-glass override.`,
     };
   const verified = p.requirements.filter((r) => r.status === 'Verified').length;
   const pass = `Threatline: attested by ${p.issueKey}, ${verified} requirements verified${p.partial ? ' (reviewed with partial context)' : ''}.`;
