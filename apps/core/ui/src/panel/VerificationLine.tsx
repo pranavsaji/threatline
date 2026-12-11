@@ -13,16 +13,42 @@ export function unconfirmedIds(v: PanelDto['verdict']): Set<string> {
   return new Set((v?.reasons ?? []).filter((r) => r.code === 'verification_unconfirmed').flatMap((r) => r.requirementIds ?? []));
 }
 
+/** The same champion verified the requirement and confirmed it: their verification was their confirmation. */
+const selfConfirmed = (r: Pick<Requirement, 'verifiedBy' | 'confirmedBy'>): boolean => !!r.confirmedBy && r.confirmedBy.accountId === r.verifiedBy;
+
 /**
  * One quiet line under a Verified requirement: a champion stood behind it, or it waits for one. Separation of duties:
  * the person who can be gated (or their agent) can mark it Verified, but it counts towards Done only once a security
- * champion confirms it or a fix check shows the change fixes it.
+ * champion confirms it or a fix check shows the change fixes it. A champion's own verification confirms itself, and
+ * the line says so, unless the site needs a second champion (`secondChampion`): then only another champion confirms it.
  */
-export function VerificationLine({ requirement, held, champion, api, onChanged }: { requirement: Requirement; held: boolean; champion: boolean; api: PanelApi; onChanged: () => void }) {
+export function VerificationLine({
+  requirement,
+  held,
+  champion,
+  api,
+  onChanged,
+  viewerAccountId,
+  secondChampion = false,
+}: {
+  requirement: Requirement;
+  held: boolean;
+  champion: boolean;
+  api: PanelApi;
+  onChanged: () => void;
+  viewerAccountId?: string;
+  secondChampion?: boolean;
+}) {
   const [notice, setNotice] = useState<string | null>(null);
   const confirming = useInFlight();
   if (requirement.status !== 'Verified') return null;
-  if (!held) return requirement.confirmedBy ? <span style={small}>Confirmed by a security champion.</span> : null;
+  const self = selfConfirmed(requirement);
+  if (!held) {
+    if (!requirement.confirmedBy) return null;
+    return <span style={small}>{self ? 'Verified and confirmed by the same champion.' : 'Confirmed by a security champion.'}</span>;
+  }
+  // Under the strict rule the verifier cannot confirm their own verification: another champion does.
+  const ownVerification = secondChampion && viewerAccountId !== undefined && requirement.verifiedBy === viewerAccountId;
 
   const confirm = () =>
     confirming.run(async () => {
@@ -37,14 +63,17 @@ export function VerificationLine({ requirement, held, champion, api, onChanged }
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         <span style={{ ...small, display: 'inline-flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
           <Lozenge appearance="moved">Waits for a champion</Lozenge>
-          It counts towards Done once a security champion confirms it, or CI sends the pull request&apos;s change and the fix check shows it is fixed.
+          {secondChampion
+            ? "This site needs a second champion: it counts towards Done once a security champion other than the one who verified it confirms it, or CI sends the pull request's change and the fix check shows it is fixed."
+            : "It counts towards Done once a security champion confirms it, or CI sends the pull request's change and the fix check shows it is fixed."}
         </span>
-        {champion && (
+        {champion && !ownVerification && (
           <Button spacing="compact" onClick={() => void confirm()} isDisabled={confirming.busy}>
             Confirm verified
           </Button>
         )}
       </div>
+      {self && secondChampion && <span style={small}>Verified and confirmed by the same champion, which this site does not count.</span>}
       {notice && (
         <span role="status" style={small}>
           {notice}

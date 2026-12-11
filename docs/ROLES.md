@@ -81,7 +81,8 @@ every role and approval change, so loosening a project's gate always leaves a tr
 ## Separation of duties already built in
 
 - A developer's own verification of a blocking requirement counts once a champion confirms it or the fix check shows the
-  fix ([VERIFICATION.md](VERIFICATION.md)).
+  fix ([VERIFICATION.md](VERIFICATION.md)). A champion's own verification confirms itself and the panel marks it
+  "Verified and confirmed by the same champion"; a site can require a second champion instead (`requireSecondChampion`).
 - Threats that wait for a person are decided by a security champion, never by an admin alone.
 - A coding agent acting for a champion never counts as the champion.
 - Submitting an AI review run needs the review's one-time token, and only the site's review authors when set.

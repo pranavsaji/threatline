@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C474%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C487%20passing-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-80.6%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
@@ -91,8 +91,9 @@ node scripts/verify-ledger-proof.mjs docs/examples/ledger-proof.json   # check a
   The attestation is pasted into the pull request description.
 - **The pull request names its own work item.** A developer could name a different passing work item that had
   requirements of its own; naming a harmless one with none is refused ([residual risks](docs/SECURITY_REVIEW.md#residual-risks)).
-- **Separation of duties needs separate people.** A champion's own verification counts as confirmed, so keep the
-  people whose work is gated out of the champion group.
+- **Separation of duties needs separate people.** A champion's own verification counts as confirmed (the panel says
+  "Verified and confirmed by the same champion"), so keep the people whose work is gated out of the champion group, or
+  turn on "A champion's own verification needs a second champion".
 - **Reviews take two to four minutes**, read about 30,000 characters per page, and run on Atlassian Cloud only.
 
 ## How a review works
@@ -131,7 +132,7 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,474 tests in 198 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,487 tests in 198 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).
