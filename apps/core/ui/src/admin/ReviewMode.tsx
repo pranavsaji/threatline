@@ -110,14 +110,16 @@ function ReviewComments(props: PolicySectionProps) {
 
 /**
  * Separation of duties (site policy `independentVerification`, docs/VERIFICATION.md): whether a verification by the
- * people the gate holds counts only once a security champion confirms it or the fix check shows the fix.
+ * people the gate holds counts only once a security champion confirms it or the fix check shows the fix, and
+ * (`requireSecondChampion`, off by default) whether a champion's own verification needs a second champion.
  */
 function IndependentVerification(props: PolicySectionProps) {
   const [on, setOn] = useSynced(props.policy.independentVerification !== false);
   const [fixReleases, setFixReleases] = useSynced(props.policy.fixCheckReleases !== false);
+  const [second, setSecond] = useSynced(props.policy.requireSecondChampion === true);
   const s = usePolicySave(props);
   return (
-    <PolicyForm label="Who can clear the gate" submitLabel="Save who can clear the gate" onSubmit={() => void s.save({ independentVerification: on, fixCheckReleases: fixReleases })} {...s}>
+    <PolicyForm label="Who can clear the gate" submitLabel="Save who can clear the gate" onSubmit={() => void s.save({ independentVerification: on, fixCheckReleases: fixReleases, requireSecondChampion: second })} {...s}>
       <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
         <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
         A verified requirement counts only once a security champion confirms it, or the fix check shows the change fixes it
@@ -126,8 +128,13 @@ function IndependentVerification(props: PolicySectionProps) {
         <input type="checkbox" checked={fixReleases} disabled={!on} onChange={(e) => setFixReleases(e.target.checked)} />
         A fix check that shows the change fixes it counts (one AI judgement of the pull request); off, only a champion does
       </label>
+      <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+        <input type="checkbox" checked={second} disabled={!on} onChange={(e) => setSecond(e.target.checked)} />
+        A champion&apos;s own verification needs a second champion
+      </label>
       <span style={hint}>
         Recommended. Turned off, anyone who can edit a work item (including the developer it holds, or their coding agent) can clear its gate by marking requirements Verified. Either way every change is recorded in the risk ledger.
+        A champion&apos;s own verification counts as confirmed unless you need a second champion; the panel marks it &quot;Verified and confirmed by the same champion&quot;. Turn that on when your champions also write the code they gate.
       </span>
     </PolicyForm>
   );

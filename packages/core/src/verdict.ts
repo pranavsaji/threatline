@@ -49,6 +49,19 @@ const RESOLVED: ReadonlySet<Requirement['status']> = new Set(['Verified', 'NotAp
 /** Separation of duties (docs/VERIFICATION.md) is on unless the site turned it off. */
 export const independentVerification = (p: Pick<SitePolicy, 'independentVerification'>): boolean => p.independentVerification !== false;
 
+/** Strict separation of duties: a champion's own verification needs a second champion. Off unless the site turned it on. */
+export const requireSecondChampion = (p: Pick<SitePolicy, 'requireSecondChampion'>): boolean => p.requireSecondChampion === true;
+
+/** The same person verified the requirement and confirmed it: a champion's own verification, which confirms itself. */
+export const selfConfirmed = (req: Pick<Requirement, 'verifiedBy' | 'confirmedBy'>): boolean => !!req.confirmedBy && req.confirmedBy.accountId === req.verifiedBy;
+
+/**
+ * Whether a champion's confirmation stands behind a Verified requirement. Under the strict rule a self-confirmation
+ * does not, including one saved before the site turned the rule on: another champion confirms it.
+ */
+export const championConfirmed = (req: Pick<Requirement, 'verifiedBy' | 'confirmedBy'>, p: Pick<SitePolicy, 'requireSecondChampion'>): boolean =>
+  !!req.confirmedBy && !(requireSecondChampion(p) && selfConfirmed(req));
+
 /**
  * Verifications made before separation of duties existed were accepted under the rule of their day: they keep counting,
  * so a release does not reopen finished work. A verification without a time predates `verifiedAt` itself. Anything
@@ -154,7 +167,7 @@ export function computeVerdict(i: VerdictInput): Verdict {
         else if (hold) fixHeld.push({ id: req.id, severity: req.severity });
         // Separation of duties: the person who can be gated (or their agent) can mark a requirement Verified, but it
         // only counts once a champion stands behind it or a fix check shows the change fixes it.
-        else if (req.status === 'Verified' && independentVerification(i.policy) && !req.confirmedBy && !grandfathered(req) && !(i.policy.fixCheckReleases !== false && fixShows(i.fixChecks, req, i.now))) unconfirmed.push({ id: req.id, severity: req.severity });
+        else if (req.status === 'Verified' && independentVerification(i.policy) && !championConfirmed(req, i.policy) && !grandfathered(req) && !(i.policy.fixCheckReleases !== false && fixShows(i.fixChecks, req, i.now))) unconfirmed.push({ id: req.id, severity: req.severity });
         continue;
       }
       const active = i.acceptances.filter((a) => a.requirementId === req.id && isActive(a, i.now));

@@ -167,6 +167,8 @@ export const requirementArb = (threatId: string): fc.Arbitrary<Requirement> =>
         'NotApplicable',
       ),
       confirmedBy: fc.option(fc.constant({ accountId: 'champ', at: POST_CUTOFF }), { nil: undefined, freq: 1 }),
+      // 'champ' too: a champion's own verification, which confirms itself unless the site needs a second champion.
+      verifiedBy: opt(fc.constantFrom('dev', 'champ')),
       verifiedAt: opt(fc.constantFrom(PRE_CUTOFF, POST_CUTOFF, POST_CUTOFF)),
       evidence: evidenceArb,
     })
@@ -279,6 +281,7 @@ export const policyArb: fc.Arbitrary<SitePolicy> = fc
   .record({
     blockAtOrAbove: severity,
     independentVerification: opt(fc.boolean()),
+    requireSecondChampion: opt(fc.boolean()),
     warnOnly: fc.constantFrom<SitePolicy['warnOnly']>(
       [],
       [],

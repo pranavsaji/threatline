@@ -7,9 +7,11 @@ import { handleJob } from '../../src/consumers/review-consumer.js';
 import { readVerdict } from '../../src/services/verdict-service.js';
 import { requirementsConfirm, requirementsSetStatus } from '../../src/resolvers/requirements.js';
 import { verifyRequirement } from '../../src/actions/verify-requirement.js';
+import { panelGet } from '../../src/resolvers/panel.js';
 import { POLICY } from '../support/core-deps.js';
 import type { fixedClock } from '../../../../packages/core/test/fakes/fixed-clock.js';
-import { ADMIN, CHAMP, DEV, ISSUE, reviewed } from '../support/reviewed.js';
+import { ok } from '@threatline/shared';
+import { ADMIN, CHAMP, CHAMPIONS, DEV, ISSUE, LEADS, reviewed } from '../support/reviewed.js';
 
 const SHA = 'ab'.repeat(20);
 const RUN = 'https://bitbucket.org/acme/payments/pipelines/results/42';
@@ -117,10 +119,88 @@ describe('separation of duties: a Verified requirement that would block counts o
     expect((await s.verdict()).state).toBe('pass');
   });
 
+  it("a champion's own verification is marked self-confirmed in the ledger; a developer's confirmed by a champion is not", async () => {
+    const s = await setup();
+    await s.verify(CHAMP);
+    expect((await s.ledger()).find((e) => e.eventType === 'requirement.verified' && e.actor === CHAMP)?.payload).toMatchObject({ byChampion: true, selfConfirmed: true });
+    await requirementsSetStatus(s.t.deps, { accountId: DEV, issueId: ISSUE }, { requirementId: s.req.id, status: 'InProgress' });
+    await s.verify(DEV);
+    expect((await s.ledger()).filter((e) => e.eventType === 'requirement.verified').at(-1)?.payload).not.toHaveProperty('selfConfirmed');
+    await requirementsConfirm(s.t.deps, { accountId: CHAMP, issueId: ISSUE }, { requirementId: s.req.id });
+    expect((await s.ledger()).at(-1)?.payload).not.toHaveProperty('selfConfirmed');
+  });
+
+  it("a champion who confirms their own agent's verification is recorded as self-confirmed (default policy)", async () => {
+    const s = await setup();
+    const r = await verifyRequirement({ requirementId: s.req.id, prUrl: PR, context: { accountId: CHAMP, agentId: 'agent-1', cloudId: 'c' } } as never, s.t.deps);
+    if ('error' in r) throw new Error(JSON.stringify(r));
+    expect(await requirementsConfirm(s.t.deps, { accountId: CHAMP, issueId: ISSUE }, { requirementId: s.req.id })).toMatchObject({ confirmedBy: { accountId: CHAMP } });
+    expect((await s.ledger()).at(-1)).toMatchObject({ eventType: 'requirement.verification_confirmed', payload: { verifiedBy: CHAMP, selfConfirmed: true } });
+    expect((await s.verdict()).state).toBe('pass');
+  });
+
   it('a site can turn it off: anyone who can edit the work item may then clear the gate', async () => {
     const s = await setup();
     await s.t.deps.config.setSite({ ...POLICY, independentVerification: false });
     await s.verify(DEV);
+    expect((await s.verdict()).state).toBe('pass');
+  });
+});
+
+describe("strict separation of duties: a champion's own verification needs a second champion (requireSecondChampion)", () => {
+  const CHAMP2 = 'acc-champ-2';
+  async function strict() {
+    const s = await setup();
+    const { independentVerification: _off, ...defaults } = POLICY;
+    await s.t.deps.config.setSite({ ...defaults, requireSecondChampion: true });
+    const groups: Record<string, string[]> = { [DEV]: [LEADS], [CHAMP]: [CHAMPIONS], [CHAMP2]: [CHAMPIONS] };
+    s.t.jira.groupsOf = async (id) => ok(groups[id] ?? []);
+    return s;
+  }
+
+  it("off by default: a champion's own verification confirms itself and clears the gate", async () => {
+    const s = await setup();
+    expect(await s.verify(CHAMP)).toMatchObject({ confirmedBy: { accountId: CHAMP } });
+    expect((await s.verdict()).state).toBe('pass');
+    expect(await panelGet(s.t.deps, { accountId: CHAMP, issueId: ISSUE })).not.toHaveProperty('requireSecondChampion');
+  });
+
+  it("on: a champion's own Verified does not confirm itself; they cannot confirm it; another champion can", async () => {
+    const s = await strict();
+    const verified = await s.verify(CHAMP);
+    expect(verified).toMatchObject({ status: 'Verified', verifiedBy: CHAMP });
+    expect((verified as { confirmedBy?: unknown }).confirmedBy).toBeUndefined();
+    expect((await s.ledger()).filter((e) => e.eventType === 'requirement.verified').at(-1)?.payload).not.toHaveProperty('selfConfirmed');
+    const v = await s.verdict();
+    expect(v.state).toBe('block');
+    expect(v.reasons.map((x) => x.code)).toEqual(['verification_unconfirmed']);
+
+    expect(await requirementsConfirm(s.t.deps, { accountId: CHAMP, issueId: ISSUE }, { requirementId: s.req.id })).toMatchObject({ error: 'forbidden' });
+    expect((await s.current()).confirmedBy).toBeUndefined();
+    // The panel learns the rule, so it offers Confirm verified to the other champions only.
+    expect(await panelGet(s.t.deps, { accountId: CHAMP, issueId: ISSUE })).toMatchObject({ requireSecondChampion: true });
+    expect(await requirementsConfirm(s.t.deps, { accountId: CHAMP2, issueId: ISSUE }, { requirementId: s.req.id })).toMatchObject({ confirmedBy: { accountId: CHAMP2 } });
+    expect((await s.verdict()).state).toBe('pass');
+  });
+
+  it('on: a self-confirmation saved before the site turned it on no longer counts, and a second champion replaces it', async () => {
+    const s = await setup();
+    await s.verify(CHAMP);
+    expect((await s.verdict()).state).toBe('pass');
+    const { independentVerification: _off, ...defaults } = POLICY;
+    await s.t.deps.config.setSite({ ...defaults, requireSecondChampion: true });
+    const groups: Record<string, string[]> = { [DEV]: [LEADS], [CHAMP]: [CHAMPIONS], [CHAMP2]: [CHAMPIONS] };
+    s.t.jira.groupsOf = async (id) => ok(groups[id] ?? []);
+    await handleJob(s.t.deps, { kind: 'verdict', issueId: ISSUE });
+    expect((await s.verdict()).reasons.map((x) => x.code)).toEqual(['verification_unconfirmed']);
+    expect(await requirementsConfirm(s.t.deps, { accountId: CHAMP2, issueId: ISSUE }, { requirementId: s.req.id })).toMatchObject({ confirmedBy: { accountId: CHAMP2 } });
+    expect((await s.verdict()).state).toBe('pass');
+  });
+
+  it("on: a developer's verification still needs just one champion", async () => {
+    const s = await strict();
+    await s.verify(DEV);
+    expect(await requirementsConfirm(s.t.deps, { accountId: CHAMP, issueId: ISSUE }, { requirementId: s.req.id })).toMatchObject({ confirmedBy: { accountId: CHAMP } });
     expect((await s.verdict()).state).toBe('pass');
   });
 });
