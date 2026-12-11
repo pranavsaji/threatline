@@ -17,7 +17,8 @@ export function CopyAttestation({ api }: { api: PanelApi }) {
   const [error, setError] = useState<string | null>(null);
   const { busy, run } = useInFlight();
   const [result, setResult] = useState<AttestationOutcome | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'token' | 'vsa' | null>(null);
+  const [fileName, setFileName] = useState('');
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -25,24 +26,27 @@ export function CopyAttestation({ api }: { api: PanelApi }) {
     if (!SHA.test(sha.trim())) return setError('Give the full 40-character commit hash of the pull request’s head commit.');
     await run(async () => {
       const r = await api.attestation(repo.trim(), sha.trim()).catch((): ApiError => ({ error: 'unavailable' }));
-      setCopied(false);
+      setCopied(null);
       if (isError(r)) {
         setResult(null);
         return setError(errorTextOf(r));
       }
       setError(null);
+      setFileName(`${repo.trim().replace('/', '-')}-${sha.trim().slice(0, 12).toLowerCase()}.intoto.jsonl`);
       setResult(r);
     });
   };
 
-  const copy = async (text: string) => {
+  const copy = async (text: string, which: 'token' | 'vsa') => {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
+      setCopied(which);
     } catch {
-      setCopied(false);
+      setCopied(null);
     }
   };
+  // One envelope per line is the .intoto.jsonl format supply-chain tools read.
+  const jsonl = result && 'token' in result && result.inTotoEnvelope ? `${JSON.stringify(result.inTotoEnvelope)}\n` : null;
 
   return (
     <form aria-label="Merge attestation" onSubmit={submit} style={box}>
@@ -91,13 +95,24 @@ export function CopyAttestation({ api }: { api: PanelApi }) {
             </label>
             <textarea id={`${id}-out`} readOnly value={result.prDescriptionSnippet} rows={4} style={{ ...field, fontFamily: token('font.family.code') }} onFocus={(e) => e.currentTarget.select()} />
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <Button appearance="primary" onClick={() => void copy(result.prDescriptionSnippet)}>
+              <Button appearance="primary" onClick={() => void copy(result.prDescriptionSnippet, 'token')}>
                 Copy attestation
               </Button>
               <span style={{ font: token('font.body.small'), color: token('color.text.subtle') }}>
-                {copied ? 'Copied. ' : ''}Valid for this commit until {result.expiresAt.slice(0, 16).replace('T', ' ')} UTC.
+                {copied === 'token' ? 'Copied. ' : ''}Valid for this commit until {result.expiresAt.slice(0, 16).replace('T', ' ')} UTC.
               </span>
             </div>
+            {jsonl && (
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                <Button onClick={() => void copy(jsonl, 'vsa')}>Copy as in-toto attestation (SLSA VSA)</Button>
+                <a href={`data:application/jsonl;charset=utf-8,${encodeURIComponent(jsonl)}`} download={fileName} style={{ color: token('color.link') }}>
+                  Download .intoto.jsonl
+                </a>
+                <span style={{ font: token('font.body.small'), color: token('color.text.subtle') }}>
+                  {copied === 'vsa' ? 'Copied. ' : ''}The same attestation for supply-chain tools: an in-toto statement (SLSA verification summary) signed with the same key, which the admin page shows under Signing keys.
+                </span>
+              </div>
+            )}
           </>
         )}
       </div>

@@ -274,6 +274,55 @@ The Bitbucket app holds only public keys and reads pull requests and repositorie
 passing attestation. Making the check *required* needs Bitbucket Premium; on other plans it reports but cannot block.
 The [GitHub Action](GITHUB.md) runs the same decision code and is exercised on a real pull request in CI.
 
+### In-toto export (SLSA Verification Summary)
+
+The merge checks read the `threatline-att.v1.…` token, and that format does not change. For supply-chain tooling the
+panel also offers **Copy as in-toto attestation (SLSA VSA)** and **Download .intoto.jsonl**: the same signed facts as a
+[DSSE](https://github.com/secure-systems-lab/dsse) envelope (`payloadType: application/vnd.in-toto+json`), signed in the
+same request with the same Ed25519 key, whose key id is the envelope's `keyid`. The signature covers the DSSE
+pre-authentication encoding (`DSSEv1 <len> <type> <len> <body>`). The payload is an
+[in-toto Statement v1](https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md) with a
+[SLSA Verification Summary v1](https://slsa.dev/spec/v1.0/verification_summary) predicate:
+
+```json
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [{ "name": "acme/payments", "digest": { "gitCommit": "<40-hex head commit>" } }],
+  "predicateType": "https://slsa.dev/verification_summary/v1",
+  "predicate": {
+    "verifier": { "id": "https://github.com/pranavsaji/threatline/jira?site=acme.atlassian.net" },
+    "timeVerified": "<when the attestation was issued>",
+    "resourceUri": "git:acme/payments@<commit>",
+    "policy": {
+      "uri": "https://acme.atlassian.net/browse/PAY-7",
+      "digest": { "sha256": "<sha256 of canonical JSON {issueKey, requirements}>" },
+      "annotations": { "issueKey": "PAY-7", "requirements": [{ "id": "req_…", "status": "Verified" }], "expiresAt": "…", "attestationNonce": "…" }
+    },
+    "verificationResult": "PASSED",
+    "verifiedLevels": ["THREATLINE_SECURITY_REVIEW_PASSED"]
+  }
+}
+```
+
+- `verifiedLevels` never claims a SLSA build level (the spec reserves `SLSA_` values). A warn-only or break-glass
+  verdict says so: `THREATLINE_SECURITY_REVIEW_WARN_ONLY` or `THREATLINE_SECURITY_REVIEW_BREAK_GLASS`, and
+  `override` in the annotations, so a policy that wants a real pass can require `THREATLINE_SECURITY_REVIEW_PASSED`.
+- Threatline facts the VSA has no field for live in `policy.annotations` (a standard in-toto ResourceDescriptor field).
+  A VSA has no expiry: `expiresAt` is when the matching token stops verifying, and `attestationNonce` ties the export to
+  the `attestation.issued` ledger entry.
+- `resourceUri` has no host because Threatline names repositories as `owner/name` for both Bitbucket and GitHub.
+- The export needs the site URL (it names the site); if Threatline cannot read it, the panel shows only the token.
+
+Check a downloaded file offline with Node.js alone, using the public key from **Threatline admin → Signing keys**:
+
+```sh
+node scripts/verify-vsa.mjs acme-payments-<commit>.intoto.jsonl --public-key <key> --repo acme/payments --commit <sha>
+node scripts/verify-vsa.mjs --public-key <key> --print-pem   # the same key as a PEM, for other DSSE tools
+```
+
+The envelope is plain DSSE with an Ed25519 signature, so any DSSE or in-toto verifier that accepts an Ed25519 public key
+can check it; we test it only with the script above.
+
 ## Security, privacy and permissions
 
 - **No egress.** Every model call uses Atlassian-hosted Forge LLMs. Neither manifest declares an external fetch host.

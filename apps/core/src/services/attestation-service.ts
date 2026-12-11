@@ -1,6 +1,7 @@
 import { appendLedger, issueAttestation } from '@threatline/core';
+import { encodeVsa, type DsseEnvelope, type KeyPair } from '@threatline/crypto';
 import { scopeVerdict } from './verdict-scope.js';
-import { appError, err, ok, type BlockReason, type Result } from '@threatline/shared';
+import { appError, err, log, ok, type AttestationPayload, type BlockReason, type Result } from '@threatline/shared';
 import { ISSUE_KEY } from '../actions/common.js';
 import type { CoreDeps } from '../deps.js';
 import { refreshVerdict, verdictKey, type StoredVerdict } from './verdict-service.js';
@@ -8,9 +9,35 @@ import { refreshVerdict, verdictKey, type StoredVerdict } from './verdict-servic
 export const REPO = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
 export const COMMIT_SHA = /^[0-9a-fA-F]{40}$/;
 
-export type AttestationOutcome = { token: string; expiresAt: string; prDescriptionSnippet: string } | { blocking: BlockReason[] };
+export type AttestationOutcome =
+  | {
+      token: string;
+      expiresAt: string;
+      prDescriptionSnippet: string;
+      /**
+       * The same signed facts as an in-toto Statement with a SLSA Verification Summary predicate, in a DSSE envelope
+       * signed with the same key (keyid = the token's kid). Absent when the site URL is unknown (the VSA names it).
+       */
+      inTotoEnvelope?: DsseEnvelope;
+    }
+  | { blocking: BlockReason[] };
+
+/** The VSA's verifier.id: Threatline for Jira, qualified by the Jira site that signed (docs/DETAILS.md, "in-toto export"). */
+export const THREATLINE_VERIFIER_ID = 'https://github.com/pranavsaji/threatline/jira';
 
 const utcMinute = (iso: string) => `${iso.slice(0, 16).replace('T', ' ')} UTC`;
+
+/** The in-toto (SLSA VSA) export of a signed payload, or undefined when the site URL is unknown or it cannot be built. */
+async function vsaEnvelope(deps: CoreDeps, p: AttestationPayload, key: KeyPair): Promise<DsseEnvelope | undefined> {
+  try {
+    const site = new URL(await deps.siteUrl());
+    if (site.protocol !== 'https:') return undefined;
+    return encodeVsa(p, key, { verifierId: `${THREATLINE_VERIFIER_ID}?site=${encodeURIComponent(site.host)}`, policyUri: `${site.origin}/browse/${p.issueKey}` });
+  } catch {
+    log('attestation.vsa.skipped', { kid: p.kid });
+    return undefined;
+  }
+}
 
 /** What the gates read: app storage only (the issue property is user-editable). Missing or malformed counts as blocked. */
 async function storedVerdict(deps: CoreDeps, issueId: string): Promise<StoredVerdict | null> {
@@ -83,5 +110,11 @@ export async function requestAttestation(deps: CoreDeps, i: { issueKey: string; 
   if (!row.ok) return row;
   const rec = await deps.attestations.record({ id: `att_${p.nonce}`, issueKey: p.issueKey, repo: p.repo, commitSha: p.commitSha, kid: p.kid, expiresAt, nonce: p.nonce });
   if (!rec.ok) return rec;
-  return ok({ token: signed.value.token, expiresAt, prDescriptionSnippet: `Threatline attestation for ${p.issueKey} (expires ${utcMinute(expiresAt)}):\n${signed.value.token}` });
+  const inTotoEnvelope = await vsaEnvelope(deps, p, key.value);
+  return ok({
+    token: signed.value.token,
+    expiresAt,
+    prDescriptionSnippet: `Threatline attestation for ${p.issueKey} (expires ${utcMinute(expiresAt)}):\n${signed.value.token}`,
+    ...(inTotoEnvelope ? { inTotoEnvelope } : {}),
+  });
 }

@@ -30,5 +30,7 @@ export async function getMergeAttestation(payload: ActionPayload & { issueKey?: 
     const blocking = r.value.blocking.map((b) => ({ code: b.code, message: b.message }));
     return { issued: false, blocking, message: `Threatline blocks merging ${issueKey}: ${blocking.map((b) => b.message.replace(/\.+$/, '')).join('; ')}.` };
   }
-  return { issued: true, ...r.value, message: `Paste this into the pull request description. It is valid for this commit until ${r.value.expiresAt}.` };
+  // The panel's in-toto export stays out of the agent's answer: the token is what a pull request needs.
+  const { token, expiresAt, prDescriptionSnippet } = r.value;
+  return { issued: true, token, expiresAt, prDescriptionSnippet, message: `Paste this into the pull request description. It is valid for this commit until ${r.value.expiresAt}.` };
 }

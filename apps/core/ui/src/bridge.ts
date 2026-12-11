@@ -29,7 +29,13 @@ export interface AcceptanceInput {
   controls: string;
   expiryDays: number;
 }
-export type AttestationOutcome = { token: string; expiresAt: string; prDescriptionSnippet: string } | { blocking: Array<{ code: string; message: string }> };
+/** A DSSE envelope: the attestation as an in-toto Statement (SLSA Verification Summary), signed with the same key. */
+export interface DsseEnvelope {
+  payloadType: string;
+  payload: string;
+  signatures: Array<{ keyid: string; sig: string }>;
+}
+export type AttestationOutcome = { token: string; expiresAt: string; prDescriptionSnippet: string; inTotoEnvelope?: DsseEnvelope } | { blocking: Array<{ code: string; message: string }> };
 /** `attestation.check`: a pasted attestation verified against this site's public keys (attestation-check.ts). */
 export interface CheckedAttestation {
   kid: string;
