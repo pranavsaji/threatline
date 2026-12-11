@@ -111,7 +111,7 @@ describe('admin: who can clear the gate (separation of duties)', () => {
   it("a champion's own verification needing a second champion is off by default, and an admin can turn it on", async () => {
     const api = mockAdminApi();
     const setPolicy = vi.fn(api.setPolicy);
-    render(<AdminPage api={{ ...api, setPolicy }} />);
+    render(<AdminPage section="roles" api={{ ...api, setPolicy }} />);
     const form = await screen.findByRole('form', { name: 'Who can clear the gate' });
     const box = within(form).getByRole('checkbox', { name: "A champion's own verification needs a second champion" }) as HTMLInputElement;
     expect(box.checked).toBe(false);
