@@ -76,7 +76,7 @@ describe('Admin: signing keys (AT-3)', () => {
   it('shows the active and previous public keys; copying ticks the Bitbucket step', async () => {
     const keyCopied = vi.fn(async () => ({ ok: true as const }));
     const write = vi.spyOn(navigator.clipboard, 'writeText');
-    render(<AdminPage api={{ ...mockAdminApi(), publicKeys: async () => keys, keyCopied }} />);
+    render(<AdminPage section="keys" api={{ ...mockAdminApi(), publicKeys: async () => keys, keyCopied }} />);
     const section = await screen.findByRole('region', { name: 'Signing keys' });
     expect(await within(section).findByText('PUBKEY2')).toBeTruthy();
     expect(within(section).getByText(/k1.*trusted until 2026-11-23/)).toBeTruthy();
@@ -87,7 +87,7 @@ describe('Admin: signing keys (AT-3)', () => {
 
   it('rotation asks for confirmation first', async () => {
     const rotateKey = vi.fn(async () => ({ kid: 'k3' }));
-    render(<AdminPage api={{ ...mockAdminApi(), publicKeys: async () => keys, rotateKey }} />);
+    render(<AdminPage section="keys" api={{ ...mockAdminApi(), publicKeys: async () => keys, rotateKey }} />);
     const section = await screen.findByRole('region', { name: 'Signing keys' });
     await userEvent.click(await within(section).findByRole('button', { name: 'Rotate key' }));
     expect(rotateKey).not.toHaveBeenCalled();
@@ -100,7 +100,7 @@ describe('Admin: signing keys (AT-3)', () => {
 
   it.each(['light', 'dark'])('has no axe violations (%s)', async (mode) => {
     document.documentElement.setAttribute('data-color-mode', mode);
-    const { container } = render(<AdminPage api={{ ...mockAdminApi(), publicKeys: async () => keys }} />);
+    const { container } = render(<AdminPage section="keys" api={{ ...mockAdminApi(), publicKeys: async () => keys }} />);
     await screen.findByText('PUBKEY2');
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);

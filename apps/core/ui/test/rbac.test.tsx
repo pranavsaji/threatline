@@ -65,7 +65,7 @@ describe('admin: who can do what (docs/ROLES.md)', () => {
   async function section() {
     const api = mockAdminApi();
     const setPolicy = vi.fn(api.setPolicy);
-    const r = render(<AdminPage api={{ ...api, setPolicy }} />);
+    const r = render(<AdminPage section="roles" api={{ ...api, setPolicy }} />);
     await screen.findByRole('list', { name: 'Roles and their groups' });
     return { ...r, setPolicy };
   }

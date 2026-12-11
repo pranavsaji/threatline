@@ -78,7 +78,7 @@ describe('admin: incidents setting', () => {
 
   it('shows the defaults on a site that never saved it, and saves the setting into the site policy', async () => {
     const { api, setPolicy } = withSpy();
-    render(<AdminPage api={api} />);
+    render(<AdminPage section="incidents" api={api} />);
     const f = await form();
     expect((within(f).getByRole('checkbox', { name: 'Incidents reopen reviews' }) as HTMLInputElement).checked).toBe(true);
     expect((within(f).getByRole('textbox', { name: 'Incident labels (comma-separated)' }) as HTMLInputElement).value).toBe('incident');
@@ -97,7 +97,7 @@ describe('admin: incidents setting', () => {
 
   it('refuses a cap outside 1 to 50 and an enabled rule that names nothing, without saving', async () => {
     const { api, setPolicy } = withSpy();
-    render(<AdminPage api={api} />);
+    render(<AdminPage section="incidents" api={api} />);
     const f = await form();
     const max = within(f).getByRole('spinbutton', { name: 'Most work items re-reviewed per incident' });
     await userEvent.clear(max);
@@ -115,7 +115,7 @@ describe('admin: incidents setting', () => {
 
   it('can be switched off', async () => {
     const { api, setPolicy } = withSpy();
-    render(<AdminPage api={api} />);
+    render(<AdminPage section="incidents" api={api} />);
     const f = await form();
     await userEvent.click(within(f).getByRole('checkbox', { name: 'Incidents reopen reviews' }));
     await userEvent.click(within(f).getByRole('button', { name: 'Save incident settings' }));

@@ -167,13 +167,16 @@ describe('keyboard path (Task 32)', () => {
     expect(document.activeElement).toBe(within(card).getByRole('button', { name: 'Triage' }));
   });
 
-  it('admin: the first Tab lands on the section index, and each link targets a section that exists', async () => {
+  it('admin: the first Tab lands on the tabs, and each section link on a tab targets a section that exists', async () => {
     render(<Router moduleKey="threatline-admin" api={mockApi('ready')} admin={mockAdminApi('ready')} posture={mockPostureApi('ready')} />);
-    await screen.findByRole('heading', { name: 'Severity policy' });
+    await screen.findByRole('heading', { name: 'Projects and transitions' });
     await userEvent.tab();
-    const nav = screen.getByRole('navigation', { name: 'Admin sections' });
-    expect(nav.contains(document.activeElement)).toBe(true);
-    for (const a of within(nav).getAllByRole('link')) expect(document.getElementById(a.getAttribute('href')!.slice(1))).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: 'Get started' }));
+    for (const name of ['Get started', 'Rules', 'Records and keys']) {
+      await userEvent.click(screen.getByRole('tab', { name }));
+      for (const a of within(screen.getByRole('tabpanel')).getAllByRole('link').filter((x) => x.getAttribute('href')?.startsWith('#threatline-admin-')))
+        expect(document.getElementById(a.getAttribute('href')!.slice(1))).toBeTruthy();
+    }
   });
 });
 
