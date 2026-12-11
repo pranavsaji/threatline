@@ -24,6 +24,7 @@ import { readFixChecks } from '../services/fix-check-store.js';
 import { scopeVerdict } from '../services/verdict-scope.js';
 import { fixBrief, fixBriefMarkdown, fixHold, type FixHold } from '@threatline/core';
 import type { FixCheckRecord } from '@threatline/shared';
+import { DEMO_LABEL } from '../seeder/content/demo.js';
 
 export const PAGE_SIZE = 50;
 const HISTORY_REVISIONS = 5;
@@ -103,6 +104,12 @@ export interface PanelDto {
    * Display only; absent once the review settles, and on reviews gathered before the first look existed.
    */
   firstLook?: FirstLookDto;
+  /**
+   * The work item is part of Threatline's demo data (labelled `threatline-demo`): while its own review runs, the panel
+   * offers a recorded, labelled finished review of the demo refund story, so a first-time viewer sees the end result
+   * without waiting. Display only; it never reaches the gate, and the panel drops it once this item's review settles.
+   */
+  demoSample?: true;
   /** The latest fix check of a change for this work item (docs/FIX_CHECK.md), with findings for the shown requirements. */
   /** The work item's fix checks, one per repository, newest first (only those that concern a shown requirement). */
   fixChecks?: FixCheckDto[];
@@ -392,6 +399,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     ...(verifying ? { verifying: true } : {}),
     ...(isLicensed(license) ? {} : { licenseInactive: true as const }),
     ...(firstLook ? { firstLook } : {}),
+    ...((auth.issue.labels ?? []).includes(DEMO_LABEL) ? { demoSample: true as const } : {}),
     ...(fixChecks.length > 0 ? { fixChecks } : {}),
   };
 }

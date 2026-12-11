@@ -152,3 +152,20 @@ describe('the first look: rule-based threats in seconds, before any model call',
     expect(await status(t)).not.toHaveProperty('firstLook');
   });
 });
+
+describe('the recorded sample review flag (demo work items only)', () => {
+  const panelOf = async (labels: string[]) => {
+    const t = coreDeps({ issues: [jiraIssue({ id: ISSUE, key: 'PAY-7', labels })], policy: { ...POLICY, reviewMode: 'engine' }, llm: engineLlm() });
+    await handleJob(t.deps, { kind: 'gather', issueId: ISSUE, reason: 'created' });
+    return get(t);
+  };
+  it('set on a work item labelled threatline-demo, and the gate still blocks', async () => {
+    const p = await panelOf(['threatline-demo']);
+    expect(p.demoSample).toBe(true);
+    expect(p.verdict?.state).toBe('block');
+  });
+  it('absent on any other work item', async () => {
+    expect((await panelOf([])).demoSample).toBeUndefined();
+    expect((await panelOf(['threatline-demo-old', 'demo'])).demoSample).toBeUndefined();
+  });
+});
