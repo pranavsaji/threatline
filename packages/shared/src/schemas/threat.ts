@@ -61,7 +61,7 @@ export const ThreatSchema = z
      * that answered (a majority, none flagged for injection) did not. `coverage`: the full threat model (core/coverage.ts)
      * added it for completeness. A champion can make it blocking (triage accept).
      */
-    advisory: z.object({ reason: z.string().max(400), kind: z.enum(['rules', 'coverage']).optional() }).strict().optional(),
+    advisory: z.object({ reason: z.string().max(400), kind: z.enum(['rules', 'coverage', 'single_run']).optional() }).strict().optional(),
     /**
      * A team suppression rule of the project matched this threat. `hidden`: below the blocking threshold, so its state is
      * `suppressed` (`restoreTo` is the state it had). `blocking`: at or above the threshold, so the rule could not hide

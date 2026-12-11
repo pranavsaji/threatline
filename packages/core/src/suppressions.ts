@@ -92,7 +92,7 @@ export function gateThreats<T extends Threat>(threats: readonly T[], o: { blockA
     // threat only by the gap check's judgement).
     // The full threat model's threats (core/coverage.ts) are listed for completeness at any severity, never gating.
     if (t.advisory?.kind === 'coverage' && t.foundBy === 'coverage' && t.state === 'accepted') return { ...t, state: 'covered' };
-    if (t.advisory && t.advisory.kind !== 'coverage' && t.state === 'accepted' && t.severity !== 'Critical' && (t.origin === 'baseline') === (t.advisory.kind === 'rules')) return { ...t, state: 'covered' };
+    if (t.advisory && t.advisory.kind !== 'coverage' && t.state === 'accepted' && t.severity !== 'Critical' && (t.origin === 'baseline') === (t.advisory.kind === 'rules') && (t.advisory.kind === 'single_run') === (t.foundBy === 'single_run')) return { ...t, state: 'covered' };
     // A threat waiting for a champion only because the verifier doubted it, on a change with no security impact.
     if (t.advisory && !t.advisory.kind && t.state === 'needs_human' && t.verification?.keep === false && t.grounding === 'supported' && t.origin !== 'baseline' && t.severity !== 'Critical')
       return { ...t, state: 'covered' };
