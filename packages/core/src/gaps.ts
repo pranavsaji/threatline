@@ -1,6 +1,6 @@
 import { appError, err, ok, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
 import { gapPrompt, MAX_GAP_THREATS } from '@threatline/prompts';
-import { gapCandidates, minorityThreats, reviewSignals } from './ingest.js';
+import { gapCandidates, minorityThreats, reviewSignals, singleRunCandidates } from './ingest.js';
 import { agentSampleFromText, callText, type StageDeps, type Usage } from './pipeline.js';
 import { buildReviewContext, renderReviewContext } from './review-context.js';
 import type { Sample } from './ports.js';
@@ -60,5 +60,8 @@ export async function engineGapCheck(
   }
   if ('failed' in sample) return err(appError('schema', `gap check answer did not match the threat model format (${sample.failed})`));
   const llmFeatures = reviewSignals(bundle.facts, samples).llmFeatures;
-  return ok({ candidates: gapCandidates({ review, bundle, threats, sample, llmFeatures }), impact });
+  const gap = gapCandidates({ review, bundle, threats, sample, llmFeatures });
+  // Then the leads only one run raised, minus any the gap check just re-proposed: the verifier decides each.
+  const single = singleRunCandidates({ review, bundle, threats: [...threats, ...gap], samples, llmFeatures });
+  return ok({ candidates: [...gap, ...single], impact });
 }

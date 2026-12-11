@@ -11,6 +11,7 @@ import {
   isGapCandidate,
   minorityThreats,
   normalizeFact,
+  singleRunCandidates,
   type Sample,
 } from '../src/index.js';
 import { rawFacts } from './fixtures/ai-support-agent.js';
@@ -59,9 +60,10 @@ describe('the gap check (Threatline Engine, after assembly, before the verifier)
     expect(gapCandidates({ review, bundle: { ...bundle, facts: flagged }, threats, sample: model([quotedFromFlagged]), llmFeatures: true })).toEqual([]);
   });
 
-  it('takes at most four candidates and never two with the same title', () => {
-    const many = Array.from({ length: 6 }, (_, n) => ({ ...missed, title: `${missed.title} ${'variant '.repeat(n)}${n}`, stride: (['Repudiation', 'DenialOfService', 'Tampering', 'Spoofing', 'InformationDisclosure', 'ElevationOfPrivilege'] as const)[n]! }));
-    expect(candidates(agreed(), many)).toHaveLength(4);
+  it('takes at most six candidates and never two with the same title', () => {
+    const strides = ['Repudiation', 'DenialOfService', 'Tampering', 'Spoofing', 'InformationDisclosure', 'ElevationOfPrivilege'] as const;
+    const many = Array.from({ length: 8 }, (_, n) => ({ ...missed, title: `${missed.title} ${'variant '.repeat(n)}${n}`, stride: strides[n % 6]! }));
+    expect(candidates(agreed(), many)).toHaveLength(6);
     expect(candidates(agreed(), [missed, missed])).toHaveLength(1);
   });
 
@@ -70,12 +72,16 @@ describe('the gap check (Threatline Engine, after assembly, before the verifier)
     expect(lone.map((t) => t.title)).toEqual([missed.title]);
   });
 
-  it('reads the agreed threats, the minority and the fenced context; an empty answer adds nothing; a non-answer fails', async () => {
+  it('reads the agreed threats, the minority and the fenced context; an empty answer adds no gap threat; a non-answer fails', async () => {
     const samples = [model([refundAbuse, transcriptLeak]), model([refundAbuse, transcriptLeak]), model([refundAbuse, missed])];
     const threats = assemble(samples).threats;
     const empty = new FakeLlm({ gaps: [JSON.stringify(model([]))] });
     const r = await engineGapCheck({ llm: empty, policy: DEFAULT_SITE_POLICY }, review, bundle, threats, samples, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
-    expect(r).toEqual({ ok: true, value: { candidates: [], impact: null } });
+    expect(r.ok && r.value.impact).toBeNull();
+    // The gap check added nothing, so the only candidate is the lead one run raised, hidden until the verifier keeps it.
+    expect(r.ok && r.value.candidates.map((c) => ({ title: c.title, foundBy: c.foundBy, state: c.state, dismissReason: c.dismissReason, votes: c.votes, samples: c.samples }))).toEqual([
+      { title: missed.title, foundBy: 'single_run', state: 'dismissed', dismissReason: 'unconfirmed', votes: 1, samples: 3 },
+    ]);
     const call = empty.calls[0]!;
     expect(call).toMatchObject({ purpose: 'gaps', tier: 'deep' });
     expect(call.user).toMatch(/Threats the first review agreed on:\n(?:\d+\. .+\n)*\d+\. \[Tampering, \w+\] Refund abuse through the support agent:/);
@@ -140,5 +146,48 @@ describe('the verifier decides gap-check candidates', () => {
     const fresh = next.threats.find((t) => t.title === missed.title)!;
     expect(fresh.state).toBe('accepted');
     expect(fresh.id).not.toBe(candidate.id);
+  });
+});
+
+describe('threats only one run raised go to the verifier instead of being dropped', () => {
+  const lonely = [model([refundAbuse, transcriptLeak, missed]), model([refundAbuse, transcriptLeak]), model([refundAbuse, transcriptLeak])];
+  const single = (threats: Threat[], samples: Sample[] = lonely, b = bundle) => singleRunCandidates({ review, bundle: b, threats, samples, llmFeatures: true });
+
+  it('each becomes a hidden candidate marked as one of the runs that answered, which the verifier sees as added', async () => {
+    const threats = assemble(lonely).threats;
+    expect(threats.some((t) => t.title === missed.title)).toBe(false); // consensus dropped it
+    const [c, ...rest] = single(threats);
+    expect(rest).toEqual([]);
+    expect(c).toMatchObject({ title: missed.title, foundBy: 'single_run', state: 'dismissed', dismissReason: 'unconfirmed', votes: 1, samples: 3, origin: 'agent' });
+    expect(isGapCandidate(c!)).toBe(true);
+    const llm = new FakeLlm({ verify: (req) => JSON.stringify({ verdicts: [...req.user.matchAll(/^(T\d+) /gm)].map((m) => ({ id: m[1], keep: true, reason: 'supported' })) }) });
+    await engineVerify({ llm, policy: DEFAULT_SITE_POLICY }, [...threats, c!], { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, 'n0nce');
+    expect([...llm.calls[0]!.user.matchAll(/^T\d+ \[[^\]]+\] .+$/gm)].map((m) => m[0]).at(-1)).toMatch(new RegExp(`added\\] ${missed.title}$`));
+  });
+
+  it('kept, it becomes active; dropped, it stays hidden; under suspected injection it is never made active', () => {
+    const threats = assemble(lonely).threats;
+    const c = single(threats)[0]!;
+    const all = [...threats, c];
+    expect(applyVerification(all, [{ threatId: c.id, keep: true, reason: 'the design names it' }], { injectionSuspected: false }).threats.find((t) => t.id === c.id)!.state).toBe('accepted');
+    expect(applyVerification(all, [{ threatId: c.id, keep: false, reason: 'generic' }], { injectionSuspected: false }).threats.find((t) => t.id === c.id)).toMatchObject({ state: 'dismissed', dismissReason: 'unconfirmed' });
+    expect(applyVerification(all, [{ threatId: c.id, keep: true, reason: 'ok' }], { injectionSuspected: true }).threats.find((t) => t.id === c.id)!.state).toBe('dismissed');
+  });
+
+  it('none when the gap check already re-proposed the lead, when fewer than two runs answered, or when its quote is missing or flagged', () => {
+    const threats = assemble(lonely).threats;
+    const gap = candidates(threats, [missed]);
+    expect(single([...threats, ...gap])).toEqual([]);
+    expect(single(threats, [lonely[0]!])).toEqual([]);
+    const unquoted = [model([refundAbuse, transcriptLeak, { ...missed, evidence: [{ quote: 'Nowhere in the design.' }] }]), lonely[1]!, lonely[2]!];
+    expect(single(assemble(unquoted).threats, unquoted)).toEqual([]);
+    const flagged = facts.map((f) => (f.excerpt.includes(missed.evidence[0]!.quote.slice(0, 30)) ? { ...f, injectionSuspected: true } : f));
+    expect(single(threats, lonely, { ...bundle, facts: flagged })).toEqual([]);
+  });
+
+  it('a failed run is not a run that answered', () => {
+    const withFailure = [...lonely.slice(0, 2), { failed: 'cut JSON' } as unknown as Sample];
+    const c = single(assemble(withFailure).threats, withFailure);
+    expect(c.map((t) => [t.title, t.votes, t.samples])).toEqual([[missed.title, 1, 2]]);
   });
 });

@@ -42,9 +42,11 @@ export const ThreatSchema = z
     /**
      * `gap_check`: Threatline Engine's gap check proposed it after the runs. It starts hidden (dismissed, `unconfirmed`)
      * and becomes active only when the verifier keeps it. `coverage`: the full threat model added it (core/coverage.ts);
-     * it is listed for completeness (advisory kind `coverage`) and never gates.
+     * it is listed for completeness (advisory kind `coverage`) and never gates. `single_run`: only one of the Engine's
+     * runs raised it, so consensus dropped it; it starts hidden like a gap-check threat and becomes active only when the
+     * verifier keeps it.
      */
-    foundBy: z.enum(['gap_check', 'coverage']).optional(),
+    foundBy: z.enum(['gap_check', 'coverage', 'single_run']).optional(),
     /** For a `covered` rule-based threat: the id of the AI threat in the same review that covers it. */
     coveredBy: z.string().min(1).optional(),
     /**

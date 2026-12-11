@@ -47,8 +47,11 @@ export function calibrate(t: Threat, proposed: Severity | undefined, opts: { rul
   };
 }
 
-/** A gap-check threat still waiting for the verifier: hidden (dismissed, `unconfirmed`) and never verified. */
-export const isGapCandidate = (t: Threat): boolean => t.foundBy === 'gap_check' && t.state === 'dismissed' && t.dismissReason === 'unconfirmed' && !t.verification;
+/**
+ * A candidate still waiting for the verifier: a gap-check threat or a threat only one run raised, hidden (dismissed,
+ * `unconfirmed`) and never verified.
+ */
+export const isGapCandidate = (t: Threat): boolean => (t.foundBy === 'gap_check' || t.foundBy === 'single_run') && t.state === 'dismissed' && t.dismissReason === 'unconfirmed' && !t.verification;
 
 /**
  * A rule-based threat no AI threat covers, checked only when the AI runs were complete and clean (`rules`): every
