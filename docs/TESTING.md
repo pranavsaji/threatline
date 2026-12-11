@@ -15,7 +15,7 @@ Line coverage says a line ran; it does not say a test would notice if the line w
 ## Property tests
 
 `packages/core/test/properties/*.test.ts` (generators in `arbitraries.ts`), and one in
-`apps/core/test/services/requirement-status.properties.test.ts`: 56 properties. Each runs 100 to 1,000 generated cases
+`apps/core/test/services/requirement-status.properties.test.ts`: 57 properties. Each runs 100 to 1,000 generated cases
 (the service one 100 sequences of up to six status changes); the suite takes about 35 s, most of it signing and
 verifying Ed25519 attestations. `pnpm test` draws a fresh seed each run; a failure prints the smallest input that
 breaks it and the seed and path to replay it with (`fc.assert(..., { seed, path })`). Setting `FC_SEED` fixes the seed.

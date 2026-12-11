@@ -70,6 +70,11 @@ export interface PanelDto {
   breakGlassPending?: PendingBreakGlass[];
   /** The caller, so the panel can hide Approve on their own request (the server refuses it anyway). */
   viewerAccountId: string;
+  /**
+   * The site needs a second champion to confirm a champion's own verification (docs/VERIFICATION.md), so the panel
+   * offers Confirm verified to the verifier's fellow champions only (the server refuses the verifier anyway).
+   */
+  requireSecondChampion?: true;
   /** What the accept-risk form needs to cap expiry and preview the approver (RL-2). */
   acceptancePolicy: { maxExpiryDays: { Critical: number; default: number }; techLeadMaxSeverity: Severity; championGroup: string; techLeadGroup: string };
   /** `reopenedBy`: an incident caused this revision (docs/INCIDENTS.md); its key is null for a viewer who cannot open it. */
@@ -374,6 +379,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     acceptances,
     ...(pending.length ? { breakGlassPending: pending } : {}),
     viewerAccountId: v.accountId,
+    ...(p.requireSecondChampion === true ? { requireSecondChampion: true as const } : {}),
     acceptancePolicy: { maxExpiryDays: p.maxExpiryDays, techLeadMaxSeverity: p.techLeadMaxSeverity, championGroup: p.championGroup, techLeadGroup: p.techLeadGroup },
     history: hist,
     samples: { received: review?.samplesReceived ?? 0, expected: review?.samplesExpected ?? 0 },

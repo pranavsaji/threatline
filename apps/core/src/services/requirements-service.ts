@@ -1,4 +1,4 @@
-import { appendLedger, requirementsFor } from '@threatline/core';
+import { appendLedger, requireSecondChampion, requirementsFor, selfConfirmed } from '@threatline/core';
 import { appError, err, ok, type Evidence, type Requirement, type RequirementStatus, type Result, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import type { AdfDoc, AdfNode, JiraIssue } from '../adapters/jira.js';
@@ -236,12 +236,15 @@ export async function setRequirementStatus(
   if (!visible.value) return err(appError('not_found', 'requirement not found'));
 
   // A champion's role matters for Not applicable (theirs alone) and for Verified (it then needs no one else's
-  // confirmation: separation of duties, docs/VERIFICATION.md). CI is never a champion.
+  // confirmation: separation of duties, docs/VERIFICATION.md), unless the site needs a second champion. CI is never a
+  // champion.
   let champion = false;
+  let secondChampion = false;
   if (input.status === 'NotApplicable' || (input.status === 'Verified' && !ci)) {
     const policy = await deps.config.site();
     if (!policy.ok) return policy;
     champion = (await rolesOf(deps, v.accountId, v.issueId, policy.value)).includes('champion');
+    secondChampion = requireSecondChampion(policy.value);
   }
   if (input.status === 'NotApplicable' && !champion) return err(appError('forbidden', 'Only a security champion can mark a requirement Not applicable.'));
   // Any change clears an earlier verification and the confirmation that stood behind it.
@@ -258,7 +261,7 @@ export async function setRequirementStatus(
       verifiedBy: v.accountId,
       verifiedAt: at,
       evidence: { kind: e.kind, ref: e.ref, ...(e.note ? { note: e.note } : {}), ...where, attester: v.accountId },
-      ...(champion && !opts.viaAgent ? { confirmedBy: { accountId: v.accountId, at } } : {}),
+      ...(champion && !opts.viaAgent && !secondChampion ? { confirmedBy: { accountId: v.accountId, at } } : {}),
     };
   }
   const e = next.evidence;
@@ -273,7 +276,8 @@ export async function setRequirementStatus(
       to: input.status,
       ...(e ? { evidenceKind: e.kind, evidence: e.ref, ...(e.note ? { note: e.note } : {}) } : {}),
       viaAgent: opts.viaAgent === true,
-      ...(next.confirmedBy ? { byChampion: true } : {}),
+      // A champion's own verification confirms itself: the ledger says so, as the panel does.
+      ...(next.confirmedBy ? { byChampion: true, selfConfirmed: true } : {}),
       ...(ci ? { viaCi: true, ciTokenId: ci.tokenId, commitSha: ci.commitSha, repo: ci.repo } : {}),
     },
     v.accountId,
@@ -301,7 +305,8 @@ export async function setRequirementStatus(
 /**
  * Separation of duties (docs/VERIFICATION.md): a security champion confirms a requirement someone else marked Verified,
  * so it counts towards Done and merge without a fix check. Champions only, in the panel (never through an agent);
- * ledgered before it is saved; saved only if the requirement is still Verified.
+ * ledgered before it is saved; saved only if the requirement is still Verified. With `requireSecondChampion` on, a
+ * champion never confirms their own verification, and another champion can replace a self-confirmation made before.
  */
 export async function confirmVerification(deps: CoreDeps, v: Viewer, requirementId: string): Promise<Result<Requirement>> {
   const policy = await deps.config.site();
@@ -315,13 +320,15 @@ export async function confirmVerification(deps: CoreDeps, v: Viewer, requirement
   if (!visible.ok) return visible;
   if (!visible.value) return err(appError('not_found', 'requirement not found'));
   if (req.status !== 'Verified' || !req.evidence) return err(appError('conflict', `The requirement is ${req.status}; only a Verified requirement can be confirmed.`, { status: req.status }));
-  if (req.confirmedBy) return ok(req);
+  const strict = requireSecondChampion(policy.value);
+  if (strict && req.verifiedBy === v.accountId) return err(appError('forbidden', 'You verified this requirement, so another security champion confirms it.'));
+  if (req.confirmedBy && !(strict && selfConfirmed(req))) return ok(req);
   const at = deps.clock.now().toISOString();
   const row = await appendLedger(
     deps.ledger,
     deps.clock,
     'requirement.verification_confirmed',
-    { requirementId: req.id, issueId: v.issueId, verifiedBy: req.verifiedBy ?? null, evidenceKind: req.evidence.kind, evidence: req.evidence.ref },
+    { requirementId: req.id, issueId: v.issueId, verifiedBy: req.verifiedBy ?? null, evidenceKind: req.evidence.kind, evidence: req.evidence.ref, ...(req.verifiedBy === v.accountId ? { selfConfirmed: true } : {}) },
     v.accountId,
   );
   if (!row.ok) return row;

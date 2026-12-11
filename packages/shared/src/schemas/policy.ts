@@ -80,6 +80,12 @@ export const SitePolicySchema = z
      */
     fixCheckReleases: z.boolean().optional(),
     /**
+     * Strict separation of duties (with `independentVerification` on, docs/VERIFICATION.md): a security champion's own
+     * Verified no longer confirms itself, so another champion must confirm it (or a fix check show the fix). Absent or
+     * `false`: a champion's verification is their confirmation, as before.
+     */
+    requireSecondChampion: z.boolean().optional(),
+    /**
      * Role groups beyond `techLeadGroup` and `championGroup` (docs/ROLES.md). `site`: more groups whose members hold the
      * role everywhere. `projects`: groups whose members hold the role only on that project's work items, so a team's own
      * champion can decide its threats without deciding everyone's. Absent means only the two groups above.

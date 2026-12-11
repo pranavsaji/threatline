@@ -258,6 +258,18 @@ describe('computeVerdict: separation of duties (docs/VERIFICATION.md)', () => {
     expect(computeVerdict(input({ requirements: [unconfirmed({ confirmedBy: { accountId: 'champ', at: NOW.toISOString() } })], fixChecks: [doneCheck('fixed')] as never, policy: hold })).state).toBe('pass');
   });
 
+  it("a champion's self-confirmation counts unless the site needs a second champion (requireSecondChampion)", () => {
+    const at = NOW.toISOString();
+    const self = unconfirmed({ verifiedBy: 'champ', confirmedBy: { accountId: 'champ', at } });
+    const strict = { ...DEFAULT_SITE_POLICY, requireSecondChampion: true };
+    expect(computeVerdict(input({ requirements: [self] })).state).toBe('pass');
+    expect(codes(computeVerdict(input({ requirements: [self], policy: strict })))).toEqual(['verification_unconfirmed']);
+    expect(computeVerdict(input({ requirements: [{ ...self, confirmedBy: { accountId: 'champ-2', at } }], policy: strict })).state).toBe('pass');
+    expect(computeVerdict(input({ requirements: [{ ...self, verifiedBy: 'dev' }], policy: strict })).state).toBe('pass');
+    // The fix check still releases it, unless the site made the fix check hold-only too.
+    expect(computeVerdict(input({ requirements: [self], fixChecks: [doneCheck('fixed')] as never, policy: strict })).state).toBe('pass');
+  });
+
   it('a verification made before the rule existed keeps counting, so a release does not reopen finished work', () => {
     expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: '2026-12-02T23:59:59.000Z' })] })).state).toBe('pass');
     expect(computeVerdict(input({ requirements: [unconfirmed({ verifiedAt: undefined })] })).state).toBe('pass');

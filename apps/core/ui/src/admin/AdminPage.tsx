@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import Tabs, { Tab, TabList, TabPanel } from '@atlaskit/tabs';
 import { token } from '@atlaskit/tokens';
 import { errorText, isError, type AdminApi } from '../bridge.js';
 import type { AdminPolicyDto, ApiError, SitePolicy } from '../types.js';
@@ -21,9 +22,10 @@ import { DataRetention } from './DataRetention.js';
 import { Suppressions } from './Suppressions.js';
 import { LicenseBanner } from '../components/LicenseBanner.js';
 
-/** Section order on the page; `group` sorts the index into what an admin looks for: setting up, the rules, the records. */
+/** Sections by tab: what a first-time admin needs, the rules, and the records. `needsPolicy` waits for the saved policy. */
 const SECTIONS = [
   { id: 'setup', title: 'Setup checklist', needsPolicy: false, group: 'start' },
+  { id: 'demo', title: 'Demo data', needsPolicy: false, group: 'start' },
   { id: 'projects', title: 'Projects and transitions', needsPolicy: true, group: 'start' },
   { id: 'severity', title: 'Severity policy', needsPolicy: true, group: 'rules' },
   { id: 'roles', title: 'Roles', needsPolicy: true, group: 'rules' },
@@ -38,21 +40,26 @@ const SECTIONS = [
   { id: 'ci', title: 'CI verification', needsPolicy: false, group: 'records' },
   { id: 'ledger', title: 'Risk ledger', needsPolicy: false, group: 'records' },
   { id: 'retention', title: 'Data retention', needsPolicy: false, group: 'records' },
-  { id: 'demo', title: 'Demo data', needsPolicy: false, group: 'start' },
 ] as const;
-const GROUPS = [
+export type AdminSectionId = (typeof SECTIONS)[number]['id'];
+type SectionId = AdminSectionId;
+export const ADMIN_TABS = [
   { id: 'start', label: 'Get started' },
   { id: 'rules', label: 'Rules' },
   { id: 'records', label: 'Records and keys' },
 ] as const;
 const anchor = (id: string) => `threatline-admin-${id}`;
 
-/** Threatline's Jira admin page: first-run wizard, policy sections, observability, keys, ledger and demo data. */
-export function AdminPage({ api }: { api: AdminApi }) {
+/**
+ * Threatline's Jira admin page in three tabs, so a first-time admin sees only the wizard, the setup checklist, the demo
+ * data and the projects: the rules and the records are one click away, each tab listing what it holds.
+ */
+export function AdminPage({ api, section }: { api: AdminApi; /** Open on the tab that holds this section. */ section?: AdminSectionId }) {
   const [dto, setDto] = useState<AdminPolicyDto | null>(null);
   const [policyError, setPolicyError] = useState<string | null>(null);
   /** The wizard stays up after it saves, so its next steps remain on screen. */
   const [wizard, setWizard] = useState(false);
+  const [tab, setTab] = useState(() => Math.max(0, ADMIN_TABS.findIndex((t) => t.id === SECTIONS.find((x) => x.id === section)?.group)));
 
   useEffect(() => {
     void api
@@ -67,64 +74,69 @@ export function AdminPage({ api }: { api: AdminApi }) {
 
   const onSaved = (policy: SitePolicy) => setDto((d) => (d ? { ...d, policy, saved: true } : d));
   const p = dto ? { api, policy: dto.policy, onSaved } : null;
-  const shown = SECTIONS.filter((s) => !s.needsPolicy || p);
-  const at = (id: (typeof SECTIONS)[number]['id'], node: ReactNode) => (
+  const at = (id: SectionId, node: ReactNode) => (
     <div id={anchor(id)} style={{ scrollMarginTop: 16 }}>
       {node}
     </div>
   );
+  const body: Record<SectionId, () => ReactNode> = {
+    setup: () => <SetupChecklist api={api} reviewAuthors={dto?.policy.reviewAuthors?.length ?? 0} {...(dto?.policy.reviewMode ? { reviewMode: dto.policy.reviewMode } : {})} />,
+    demo: () => <DemoData api={api} />,
+    projects: () => p && <Projects key={`p-${dto!.saved}`} {...p} />,
+    severity: () => p && <SeverityPolicy {...p} />,
+    roles: () => p && <Roles key={`r-${dto!.saved}`} {...p} />,
+    'review-mode': () => p && <ReviewMode {...p} recentAuthors={dto?.recentReviewAuthors ?? []} />,
+    budgets: () => p && <Budgets {...p} />,
+    incidents: () => p && <Incidents key={`i-${dto!.saved}`} {...p} />,
+    'warn-only': () => p && <WarnOnly api={api} policy={p.policy} onChanged={onSaved} />,
+    notifications: () => p && <Notifications api={api} ops={dto!.ops} digest={dto!.digest} />,
+    suppressions: () => <Suppressions api={api} />,
+    runs: () => <Runs api={api} />,
+    keys: () => <Keys api={api} />,
+    ci: () => <CiVerification api={api.ci} />,
+    ledger: () => <LedgerVerify api={api} />,
+    retention: () => <DataRetention api={api} />,
+  };
+  const panel = (group: (typeof ADMIN_TABS)[number]['id']) => {
+    const here = SECTIONS.filter((s) => s.group === group && (!s.needsPolicy || p));
+    return (
+      <div style={{ display: 'grid', gap: 28, paddingTop: 16, minWidth: 0, width: '100%' }}>
+        <p style={{ margin: 0, color: token('color.text.subtle'), font: token('font.body.small') }}>
+          On this tab: {here.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && ' · '}
+              <a href={`#${anchor(s.id)}`} style={{ color: token('color.link') }}>
+                {s.title}
+              </a>
+            </span>
+          ))}
+        </p>
+        {group === 'start' && dto && wizard && <FirstRun api={api} policy={dto.policy} onSaved={onSaved} />}
+        {here.map((s) => (
+          <Fragment key={s.id}>{at(s.id, body[s.id]())}</Fragment>
+        ))}
+      </div>
+    );
+  };
 
   return (
-    <main style={{ display: 'grid', gap: 28, padding: 16, maxWidth: 880, minWidth: 0, color: token('color.text') }}>
-      <nav aria-label="Admin sections" style={{ display: 'grid', gap: 4, font: token('font.body.small') }}>
-        {GROUPS.map((g) => {
-          const links = shown.filter((s) => s.group === g.id);
-          if (links.length === 0) return null;
-          return (
-            <div key={g.id} style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', alignItems: 'baseline' }}>
-              <span id={`threatline-admin-nav-${g.id}`} style={{ color: token('color.text.subtle'), fontWeight: 600, minWidth: 120 }}>
-                {g.label}
-              </span>
-              <ul aria-labelledby={`threatline-admin-nav-${g.id}`} style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '4px 16px' }}>
-                {links.map((s) => (
-                  <li key={s.id} style={{ margin: 0 }}>
-                    <a href={`#${anchor(s.id)}`} style={{ color: token('color.link'), display: 'inline-block', minHeight: 24, lineHeight: '24px' }}>
-                      {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </nav>
+    <main style={{ display: 'grid', gap: 16, padding: 16, maxWidth: 880, minWidth: 0, color: token('color.text') }}>
       {dto?.licenseInactive && <LicenseBanner />}
-      {dto && wizard && <FirstRun api={api} policy={dto.policy} onSaved={onSaved} />}
-      {at('setup', <SetupChecklist api={api} reviewAuthors={dto?.policy.reviewAuthors?.length ?? 0} {...(dto?.policy.reviewMode ? { reviewMode: dto.policy.reviewMode } : {})} />)}
       {policyError && (
         <p role="alert" style={{ margin: 0 }}>
           {policyError}
         </p>
       )}
-      {p && (
-        <>
-          {at('projects', <Projects key={`p-${dto!.saved}`} {...p} />)}
-          {at('severity', <SeverityPolicy {...p} />)}
-          {at('roles', <Roles key={`r-${dto!.saved}`} {...p} />)}
-          {at('review-mode', <ReviewMode {...p} recentAuthors={dto?.recentReviewAuthors ?? []} />)}
-          {at('budgets', <Budgets {...p} />)}
-          {at('incidents', <Incidents key={`i-${dto!.saved}`} {...p} />)}
-          {at('warn-only', <WarnOnly api={api} policy={p.policy} onChanged={onSaved} />)}
-          {at('notifications', <Notifications api={api} ops={dto!.ops} digest={dto!.digest} />)}
-        </>
-      )}
-      {at('suppressions', <Suppressions api={api} />)}
-      {at('runs', <Runs api={api} />)}
-      {at('keys', <Keys api={api} />)}
-      {at('ci', <CiVerification api={api.ci} />)}
-      {at('ledger', <LedgerVerify api={api} />)}
-      {at('retention', <DataRetention api={api} />)}
-      {at('demo', <DemoData api={api} />)}
+      <Tabs id="threatline-admin" selected={tab} onChange={setTab}>
+        <TabList>
+          {ADMIN_TABS.map((t) => (
+            <Tab key={t.id}>{t.label}</Tab>
+          ))}
+        </TabList>
+        {ADMIN_TABS.map((t) => (
+          <TabPanel key={t.id}>{panel(t.id)}</TabPanel>
+        ))}
+      </Tabs>
     </main>
   );
 }

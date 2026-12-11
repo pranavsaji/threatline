@@ -20,7 +20,7 @@ it. This page is everything else, section by section.
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode runs on sites with no AI at all, as a floor rather than a review: on the real-world eval none of the 20 threats raised by keyword rules alone was real. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
 | **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). Two controls added after an independent review: on 10 KEPs written in 2026, after the model's training data, the review finds 53.6% of the risks (71.4% with the full threat model), so the 84.9% on older KEPs is inflated by training data; and 21 of 25 long security-neutral 2026 KEPs are blocked, 10 of them by noise alone, so on long design documents Threatline over-blocks ([controls](REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)), and 1 of 64 more written blind to it by a separate agent ([fix check](FIX_CHECK.md)). |
-| **Quality** | 2,474 tests in 198 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 56 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Quality** | 2,506 tests in 200 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 57 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -60,6 +60,7 @@ the production apps ([index](screenshots/README.md)).
 
 | Version (Jira / Bitbucket) | Date | What changed |
 | --- | --- | --- |
+| 6.15.0 | 2026-12-10 | **Supply-chain export, visible separation of duties, a shorter admin page.** The merge attestation also comes as a DSSE-signed in-toto statement with a SLSA Verification Summary predicate (`.intoto.jsonl`, same key, checked by `scripts/verify-vsa.mjs`); a requirement a champion verified and confirmed alone now says so, and a site can require a second champion for it; the admin page opens on **Get started** (setup, demo data, projects), with the rules and the records on their own tabs. |
 | 6.14.0 / 2.13.0 | 2026-12-10 | **No borrowed attestations for sensitive changes.** The merge check (Bitbucket and GitHub) refuses an attestation from a review that raised no security requirement when the pull request touches sensitive files (`fail_no_requirements`), so naming a harmless passing ticket no longer carries an authentication change; a break-glass override is the escape hatch ([security review](SECURITY_REVIEW.md#residual-risks)). The README is now a short front page; the detail moved here. |
 | 6.14.0 / 2.12.0 | 2026-12-09 | **Release safety.** A deploy refuses a stale panel UI: each build is stamped with its sources' fingerprint, and the live smoke test checks the deployed panel carries it (`pnpm --filter @threatline/core-app deploy:prod`). A paid Marketplace listing always has a review ceiling (10 a month unless the publisher sets one); free installs, including judges', have none. |
 | 6.13.0 / 2.12.0 | 2026-12-07 | **Role-based access, end to end.** One permission map decides every panel, admin, Rovo and MCP action; champions and tech leads per project; approval rules per severity with two-person approval; two-person break-glass; a blocking level per project; an admin Roles page showing who holds each role and who can do what ([ROLES.md](ROLES.md)). The production reviews-per-month ceiling is removed, so evaluation sites are not capped. The build now always rebuilds the panel UI (6.12.0 shipped an older UI). |
@@ -175,8 +176,8 @@ rule in code, with tests:
 - **Fix or accept.** Mark a requirement Verified with a pull request or run as evidence, or accept its risk with a
   reason, compensating controls, an expiry and an approver who is not you. A verification by the people the gate holds
   (or their agents) counts once a security champion confirms it or the fix check shows the change fixes it; a champion's
-  own verification is its own confirmation, so keep the people whose work is gated out of the champion group
-  ([separation of duties](VERIFICATION.md)). Break-glass overrides need a written reason. All of it is ledgered.
+  own verification is its own confirmation (marked "Verified and confirmed by the same champion"), so keep the people
+  whose work is gated out of the champion group, or require a second champion ([separation of duties](VERIFICATION.md)). Break-glass overrides need a written reason. All of it is ledgered.
 - **Signed merge attestations.** When the verdict passes, the panel issues an Ed25519 attestation bound to the work
   item, the repository, the exact head commit and the requirement states, valid for 24 hours. **Check an attestation**
   verifies one in the panel against this site's keys and says exactly why one fails (malformed, signature invalid,
@@ -273,6 +274,55 @@ The Bitbucket app holds only public keys and reads pull requests and repositorie
 `read:repository`, `read:user`, app storage). It never talks to Jira, so even a compromised workspace cannot mint a
 passing attestation. Making the check *required* needs Bitbucket Premium; on other plans it reports but cannot block.
 The [GitHub Action](GITHUB.md) runs the same decision code and is exercised on a real pull request in CI.
+
+### In-toto export (SLSA Verification Summary)
+
+The merge checks read the `threatline-att.v1.…` token, and that format does not change. For supply-chain tooling the
+panel also offers **Copy as in-toto attestation (SLSA VSA)** and **Download .intoto.jsonl**: the same signed facts as a
+[DSSE](https://github.com/secure-systems-lab/dsse) envelope (`payloadType: application/vnd.in-toto+json`), signed in the
+same request with the same Ed25519 key, whose key id is the envelope's `keyid`. The signature covers the DSSE
+pre-authentication encoding (`DSSEv1 <len> <type> <len> <body>`). The payload is an
+[in-toto Statement v1](https://github.com/in-toto/attestation/blob/main/spec/v1/statement.md) with a
+[SLSA Verification Summary v1](https://slsa.dev/spec/v1.0/verification_summary) predicate:
+
+```json
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [{ "name": "acme/payments", "digest": { "gitCommit": "<40-hex head commit>" } }],
+  "predicateType": "https://slsa.dev/verification_summary/v1",
+  "predicate": {
+    "verifier": { "id": "https://github.com/pranavsaji/threatline/jira?site=acme.atlassian.net" },
+    "timeVerified": "<when the attestation was issued>",
+    "resourceUri": "git:acme/payments@<commit>",
+    "policy": {
+      "uri": "https://acme.atlassian.net/browse/PAY-7",
+      "digest": { "sha256": "<sha256 of canonical JSON {issueKey, requirements}>" },
+      "annotations": { "issueKey": "PAY-7", "requirements": [{ "id": "req_…", "status": "Verified" }], "expiresAt": "…", "attestationNonce": "…" }
+    },
+    "verificationResult": "PASSED",
+    "verifiedLevels": ["THREATLINE_SECURITY_REVIEW_PASSED"]
+  }
+}
+```
+
+- `verifiedLevels` never claims a SLSA build level (the spec reserves `SLSA_` values). A warn-only or break-glass
+  verdict says so: `THREATLINE_SECURITY_REVIEW_WARN_ONLY` or `THREATLINE_SECURITY_REVIEW_BREAK_GLASS`, and
+  `override` in the annotations, so a policy that wants a real pass can require `THREATLINE_SECURITY_REVIEW_PASSED`.
+- Threatline facts the VSA has no field for live in `policy.annotations` (a standard in-toto ResourceDescriptor field).
+  A VSA has no expiry: `expiresAt` is when the matching token stops verifying, and `attestationNonce` ties the export to
+  the `attestation.issued` ledger entry.
+- `resourceUri` has no host because Threatline names repositories as `owner/name` for both Bitbucket and GitHub.
+- The export needs the site URL (it names the site); if Threatline cannot read it, the panel shows only the token.
+
+Check a downloaded file offline with Node.js alone, using the public key from **Threatline admin → Signing keys**:
+
+```sh
+node scripts/verify-vsa.mjs acme-payments-<commit>.intoto.jsonl --public-key <key> --repo acme/payments --commit <sha>
+node scripts/verify-vsa.mjs --public-key <key> --print-pem   # the same key as a PEM, for other DSSE tools
+```
+
+The envelope is plain DSSE with an Ed25519 signature, so any DSSE or in-toto verifier that accepts an Ed25519 public key
+can check it; we test it only with the script above.
 
 ## Security, privacy and permissions
 
@@ -485,7 +535,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,474 tests in 198 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,506 tests in 200 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 94.2%, branch coverage 84.2%** of the server code (`pnpm test:cov`, 94.22% and 84.17% on 2026-12-04). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.

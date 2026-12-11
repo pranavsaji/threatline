@@ -166,7 +166,7 @@ describe('Acceptances tab', () => {
 describe('Admin: ledger (RL-4, RL-7)', () => {
   it('verifies the chain and names the first broken entry', async () => {
     const verifyLedger = vi.fn().mockResolvedValueOnce({ ok: true, length: 12 }).mockResolvedValueOnce({ ok: false, firstBrokenSeq: 3, reason: 'hash_mismatch' });
-    render(<AdminPage api={{ ...mockAdminApi(), verifyLedger }} />);
+    render(<AdminPage section="ledger" api={{ ...mockAdminApi(), verifyLedger }} />);
     const section = await screen.findByRole('region', { name: 'Risk ledger' });
     await userEvent.click(within(section).getByRole('button', { name: 'Verify the ledger' }));
     expect(await within(section).findByText('The ledger is intact: 12 entries.')).toBeTruthy();
@@ -181,7 +181,7 @@ describe('Admin: ledger (RL-4, RL-7)', () => {
       .mockResolvedValueOnce({ ok: false, reason: 'truncated', firstBrokenSeq: 11, treeSize: 14 })
       .mockResolvedValueOnce({ ok: false, reason: 'tree_head_mismatch', firstBrokenSeq: 7, treeSize: 10 })
       .mockResolvedValueOnce({ ok: false, reason: 'tree_head_signature', firstBrokenSeq: 1, treeSize: 10 });
-    render(<AdminPage api={{ ...mockAdminApi(), verifyLedger }} />);
+    render(<AdminPage section="ledger" api={{ ...mockAdminApi(), verifyLedger }} />);
     const section = await screen.findByRole('region', { name: 'Risk ledger' });
     const verify = () => userEvent.click(within(section).getByRole('button', { name: 'Verify the ledger' }));
     await verify();
@@ -196,7 +196,7 @@ describe('Admin: ledger (RL-4, RL-7)', () => {
 
   it('exports an evidence pack for a project and date range', async () => {
     const exportLedger = vi.fn(async () => ({ csv: 'seq\n1\n', json: '{"entries":[{}]}' }));
-    render(<AdminPage api={{ ...mockAdminApi(), exportLedger }} />);
+    render(<AdminPage section="ledger" api={{ ...mockAdminApi(), exportLedger }} />);
     const form = await screen.findByRole('form', { name: 'Evidence pack' });
     await userEvent.type(within(form).getByRole('textbox', { name: 'Project key' }), 'pay');
     await userEvent.type(within(form).getByLabelText('From'), '2026-11-01');

@@ -37,7 +37,7 @@ describe('bug 1: Budgets follows the policy other sections save', () => {
   it('after Review mode switches to Engine and raises the caps, Budgets shows them and its save keeps them', async () => {
     const api = mockAdminApi();
     const setPolicy = vi.fn(api.setPolicy);
-    render(<AdminPage api={{ ...api, setPolicy }} />);
+    render(<AdminPage section="budgets" api={{ ...api, setPolicy }} />);
     const mode = await screen.findByRole('form', { name: 'Review mode' });
     await userEvent.click(within(mode).getByRole('radio', { name: /Threatline Engine \(recommended\)/ }));
     await userEvent.click(within(mode).getByRole('button', { name: 'Save review mode' }));
@@ -57,7 +57,7 @@ describe('bug 1: Budgets follows the policy other sections save', () => {
 
   it('a value the admin is editing in Budgets is not overwritten when another section saves', async () => {
     const api = mockAdminApi();
-    render(<AdminPage api={api} />);
+    render(<AdminPage section="budgets" api={api} />);
     const budgets = await screen.findByRole('form', { name: 'Budgets' });
     const tokensOut = within(budgets).getByRole('spinbutton', { name: 'Output tokens per review' });
     await userEvent.clear(tokensOut);
@@ -174,7 +174,7 @@ describe('bug 2: a second click while a request is in flight sends nothing', () 
     const api = mockAdminApi();
     const d = deferred<Awaited<ReturnType<AdminApi['setPolicy']>>>();
     const setPolicy = vi.fn(() => d.promise);
-    render(<AdminPage api={{ ...api, setPolicy }} />);
+    render(<AdminPage section="budgets" api={{ ...api, setPolicy }} />);
     const form = await screen.findByRole('form', { name: 'Budgets' });
     fireEvent.submit(form);
     fireEvent.submit(form);
@@ -190,7 +190,7 @@ describe('bug 2: a second click while a request is in flight sends nothing', () 
     if ('error' in usage) throw new Error('fixture');
     const d = deferred<{ resumed: true; entryHash: string }>();
     const resumeReviews = vi.fn(() => d.promise);
-    render(<AdminPage api={{ ...api, resumeReviews, usage: async () => ({ ...usage, paused: { budget: false, credits: true } }) }} />);
+    render(<AdminPage section="budgets" api={{ ...api, resumeReviews, usage: async () => ({ ...usage, paused: { budget: false, credits: true } }) }} />);
     const b = await screen.findByRole('button', { name: 'Resume reviews' });
     fireEvent.click(b);
     fireEvent.click(b);
@@ -329,7 +329,7 @@ describe('check 7: the ledger proof can be copied as well as downloaded', () => 
   it('shows the proof JSON in a read-only text box with a copy button', async () => {
     const writeText = vi.fn(async () => undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-    render(<AdminPage api={mockAdminApi()} />);
+    render(<AdminPage section="ledger" api={mockAdminApi()} />);
     const form = await screen.findByRole('form', { name: 'Inclusion proof' });
     await userEvent.type(within(form).getByRole('spinbutton', { name: 'Ledger entry number' }), '3');
     await userEvent.click(within(form).getByRole('button', { name: 'Get proof' }));

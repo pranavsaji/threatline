@@ -157,7 +157,7 @@ export function RequirementsTab({ dto, api, onChanged, prLinks = [] }: { dto: Pa
             <ControlLozenges controls={dto.requirementControls?.[r.id]} />
             <EvidenceLine r={r} />
             <FixCheckLine requirement={r} fix={fixCheckFor(dto.fixChecks, r.id)} champion={champion} api={api} onChanged={onChanged} />
-            <VerificationLine requirement={r} held={held.has(r.id)} champion={champion} api={api} onChanged={onChanged} />
+            <VerificationLine requirement={r} held={held.has(r.id)} champion={champion} api={api} onChanged={onChanged} viewerAccountId={dto.viewerAccountId} secondChampion={dto.requireSecondChampion === true} />
             {/* One row of controls: what to do with the requirement first, then the test skeleton that helps verify it. */}
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
               {canEdit && r.status !== 'AcceptedRisk' && (

@@ -102,7 +102,7 @@ describe('admin: the review comment toggle', () => {
   it('on by default; an admin turns it off and the policy saves postReviewComments false', async () => {
     const api = mockAdminApi();
     const setPolicy = vi.fn(api.setPolicy);
-    render(<AdminPage api={{ ...api, setPolicy }} />);
+    render(<AdminPage section="notifications" api={{ ...api, setPolicy }} />);
     const form = await screen.findByRole('form', { name: 'Review comments' });
     const box = within(form).getByRole('checkbox', { name: 'Comment on the work item when its review finishes' }) as HTMLInputElement;
     expect(box.checked).toBe(true);

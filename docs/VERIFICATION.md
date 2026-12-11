@@ -10,7 +10,7 @@ Now a Verified requirement that would block counts only when someone independent
 
 | Who verified it | What it takes to count towards Done and merge |
 | --- | --- |
-| A security champion, in the panel | Nothing more: their verification is their confirmation |
+| A security champion, in the panel | Nothing more: their verification is their confirmation (a second champion's, if the site needs one) |
 | Anyone else who can edit the work item (the developer, a tech lead) | A champion's **Confirm verified** in the panel, or a fix check that shows the change fixes it |
 | A coding agent (Rovo or MCP `verify-requirement`), whoever it acts for | The same: an agent's verification never counts as a champion's |
 | CI, with the pull request's change (`diff`) | The fix check: "fixed", with a quote code finds in the added lines, counts ([FIX_CHECK.md](FIX_CHECK.md)) |
@@ -20,6 +20,18 @@ Now a Verified requirement that would block counts only when someone independent
 work item, so a champion's own verification counts as their confirmation. Separation of duties therefore holds only as
 far as the champion group is kept apart from the people whose work it gates. On a one-person evaluation site (the judge
 path) the same account is both, which is why its verification clears the gate at once.
+
+It is never hidden. The panel says **Verified and confirmed by the same champion** under such a requirement (instead of
+"Confirmed by a security champion"), and the ledger entry records `selfConfirmed: true`: on `requirement.verified` when a
+champion verifies in the panel, and on `requirement.verification_confirmed` when a champion confirms a verification
+their own coding agent made.
+
+A site whose champions also write the code they gate can make it strict: **A champion's own verification needs a second
+champion** under "Who can clear the gate" on the admin page (`requireSecondChampion: true`; off by default). Then a
+champion's Verified waits for a champion like anyone else's, the champion who verified it is not offered **Confirm
+verified** (the server refuses it too), and any other champion confirms it. A self-confirmation saved before the site
+turned it on stops counting until another champion confirms it. A fix check that shows the change fixes it still counts,
+unless the fix check is hold-only. The option does nothing while separation of duties is off.
 
 Until then the requirement stays Verified (its evidence is kept and shown) and the gate says what is missing:
 `verification_unconfirmed`, "1 verified requirement at High or above needs a security champion to confirm it, or CI to

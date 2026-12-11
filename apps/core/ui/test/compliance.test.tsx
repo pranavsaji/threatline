@@ -20,7 +20,7 @@ describe('Admin: controls summary export (compliance evidence)', () => {
     const exportControls = vi.fn(async () => ({ csv: 'framework,control_id\nSOC2,CC6.1\n', json: '{"frameworks":[]}' }));
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    render(<AdminPage api={{ ...mockAdminApi(), exportControls }} />);
+    render(<AdminPage section="ledger" api={{ ...mockAdminApi(), exportControls }} />);
     const form = await screen.findByRole('form', { name: 'Controls summary' });
     expect(within(form).getByText(/indicative, not an audit opinion/i)).toBeTruthy();
     await userEvent.type(within(form).getByRole('textbox', { name: 'Project key' }), 'pay');
@@ -38,7 +38,7 @@ describe('Admin: controls summary export (compliance evidence)', () => {
 
   it('asks for the inputs, and shows the server error', async () => {
     const exportControls = vi.fn(async () => ({ error: 'forbidden' as const, message: 'Only a Jira administrator can do this.' }));
-    render(<AdminPage api={{ ...mockAdminApi(), exportControls }} />);
+    render(<AdminPage section="ledger" api={{ ...mockAdminApi(), exportControls }} />);
     const form = await screen.findByRole('form', { name: 'Controls summary' });
     await userEvent.click(within(form).getByRole('button', { name: 'Export controls' }));
     expect((await within(form).findByRole('alert')).textContent).toMatch(/project key and both dates/);

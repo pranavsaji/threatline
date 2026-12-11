@@ -51,11 +51,54 @@ describe('separation of duties in the Requirements tab (docs/VERIFICATION.md)', 
   });
 });
 
+describe('a champion who verified and confirmed their own requirement (docs/VERIFICATION.md)', () => {
+  const at = '2026-12-05T00:00:00.000Z';
+  const noHold = { ...held.verdict!, reasons: held.verdict!.reasons.filter((x) => x.code !== 'verification_unconfirmed') };
+  const verifiedBy = (who: string, over: Partial<PanelDto> = {}): PanelDto => ({
+    ...structuredClone(held),
+    roles: ['viewer', 'developer', 'champion'],
+    viewerAccountId: 'acc-champ',
+    requirements: held.requirements.map((r, n) => (n === 0 ? { ...r, verifiedBy: who, confirmedBy: { accountId: 'acc-champ', at } } : r)),
+    verdict: noHold,
+    ...over,
+  });
+
+  it('says so in plain words, instead of the usual confirmed line', async () => {
+    await open({ ...mockApi('verificationHeld'), get: async () => verifiedBy('acc-champ') });
+    expect(screen.getByText('Verified and confirmed by the same champion.')).toBeTruthy();
+    expect(screen.queryByText('Confirmed by a security champion.')).toBeNull();
+  });
+
+  it('a different champion confirming a developer keeps the usual line', async () => {
+    await open({ ...mockApi('verificationHeld'), get: async () => verifiedBy('acc-dev') });
+    expect(screen.getByText('Confirmed by a security champion.')).toBeTruthy();
+    expect(screen.queryByText(/same champion/)).toBeNull();
+  });
+
+  it('with a second champion required, the verifier is not offered Confirm verified, and the line says why it waits', async () => {
+    const own = verifiedBy('acc-champ', { verdict: held.verdict, requireSecondChampion: true });
+    const { container } = await open({ ...mockApi('verificationHeld'), get: async () => own });
+    const line = screen.getByTestId(`verification-${reqId}`);
+    expect(line.textContent).toContain('Waits for a champion');
+    expect(line.textContent).toContain('This site needs a second champion');
+    expect(line.textContent).toContain('Verified and confirmed by the same champion, which this site does not count.');
+    expect(screen.queryByRole('button', { name: 'Confirm verified' })).toBeNull();
+    const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+
+  it('with a second champion required, another champion is offered Confirm verified', async () => {
+    const other = verifiedBy('acc-champ', { verdict: held.verdict, requireSecondChampion: true, viewerAccountId: 'acc-champ-2' });
+    await open({ ...mockApi('verificationHeld'), get: async () => other });
+    expect(screen.getByRole('button', { name: 'Confirm verified' })).toBeTruthy();
+  });
+});
+
 describe('admin: who can clear the gate (separation of duties)', () => {
   it('on by default; an admin can turn it off, and the page says what that allows', async () => {
     const api = mockAdminApi();
     const setPolicy = vi.fn(api.setPolicy);
-    render(<AdminPage api={{ ...api, setPolicy }} />);
+    render(<AdminPage section="roles" api={{ ...api, setPolicy }} />);
     const form = await screen.findByRole('form', { name: 'Who can clear the gate' });
     const box = within(form).getByRole('checkbox', { name: /counts only once a security champion confirms it/ }) as HTMLInputElement;
     expect(box.checked).toBe(true);
@@ -63,5 +106,17 @@ describe('admin: who can clear the gate (separation of duties)', () => {
     await userEvent.click(box);
     await userEvent.click(within(form).getByRole('button', { name: 'Save who can clear the gate' }));
     expect(setPolicy).toHaveBeenCalledWith(expect.objectContaining({ independentVerification: false }));
+  });
+
+  it("a champion's own verification needing a second champion is off by default, and an admin can turn it on", async () => {
+    const api = mockAdminApi();
+    const setPolicy = vi.fn(api.setPolicy);
+    render(<AdminPage section="roles" api={{ ...api, setPolicy }} />);
+    const form = await screen.findByRole('form', { name: 'Who can clear the gate' });
+    const box = within(form).getByRole('checkbox', { name: "A champion's own verification needs a second champion" }) as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    await userEvent.click(box);
+    await userEvent.click(within(form).getByRole('button', { name: 'Save who can clear the gate' }));
+    expect(setPolicy).toHaveBeenCalledWith(expect.objectContaining({ independentVerification: true, requireSecondChampion: true }));
   });
 });

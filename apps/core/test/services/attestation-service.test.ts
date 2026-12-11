@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decodeAttestation } from '@threatline/crypto';
+import { decodeAttestation, decodeVsa } from '@threatline/crypto';
 import { ok } from '@threatline/shared';
 import { getMergeAttestation } from '../../src/actions/get-merge-attestation.js';
 import { BITBUCKET_KEY_COPIED_KEY } from '../../src/resolvers/admin.js';
@@ -155,5 +155,48 @@ describe('get-merge-attestation action and attestation.copy resolver', () => {
     const { t } = await reviewed({ allVerified: true });
     expect(await attestationCopy(t.deps, { accountId: DEV, issueId: ISSUE }, { repo: REPO, commitSha: SHA })).toMatchObject({ token: expect.any(String) });
     expect(await attestationCopy(t.deps, { accountId: DEV, issueId: ISSUE }, { issueKey: 'PAY-99', repo: REPO, commitSha: SHA })).toMatchObject({ error: 'validation' });
+  });
+});
+
+describe('in-toto export (SLSA Verification Summary Attestation)', () => {
+  it('the panel resolver also returns a DSSE envelope signed with the same key, for the same facts; the token is unchanged', async () => {
+    const { t } = await reviewed({ allVerified: true });
+    const r = await attestationCopy(t.deps, { accountId: DEV, issueId: ISSUE }, { repo: REPO, commitSha: SHA });
+    if (!('token' in r) || !r.inTotoEnvelope) throw new Error(`expected a token and an envelope: ${JSON.stringify(r)}`);
+    const keys = (await t.deps.keys.publicKeys()) as { ok: true; value: Record<string, string> };
+    const token = decodeAttestation(r.token, keys.value, Math.floor(t.clock.now().getTime() / 1000));
+    if (!token.ok) throw new Error('token does not verify');
+    // The token's payload has exactly the fields it always had.
+    expect(Object.keys(token.value).sort()).toEqual(['commitSha', 'exp', 'iat', 'issueKey', 'kid', 'nonce', 'repo', 'requirements', 'v', 'verdict']);
+    const vsa = decodeVsa(r.inTotoEnvelope, keys.value);
+    if (!vsa.ok) throw new Error(vsa.error.message);
+    expect(vsa.value.keyid).toBe(token.value.kid);
+    expect(r.inTotoEnvelope.signatures).toEqual([{ keyid: token.value.kid, sig: expect.any(String) }]);
+    const s = vsa.value.statement;
+    expect(s.subject).toEqual([{ name: REPO, digest: { gitCommit: SHA } }]);
+    expect(s.predicate).toMatchObject({
+      verifier: { id: 'https://github.com/pranavsaji/threatline/jira?site=one-atlas-mefc.atlassian.net' },
+      timeVerified: new Date(token.value.iat * 1000).toISOString(),
+      resourceUri: `git:${REPO}@${SHA}`,
+      policy: { uri: 'https://one-atlas-mefc.atlassian.net/browse/PAY-7', annotations: { issueKey: 'PAY-7', requirements: token.value.requirements, expiresAt: r.expiresAt, attestationNonce: token.value.nonce } },
+      verificationResult: 'PASSED',
+      verifiedLevels: ['THREATLINE_SECURITY_REVIEW_PASSED'],
+    });
+    // One request, one ledger entry: the export is not a second attestation.
+    expect((await ledgerTypes(t)).map((x) => x.eventType)).toEqual(['attestation.issued']);
+  });
+
+  it('without a known site URL the token is still issued, without the export', async () => {
+    const { t } = await reviewed({ allVerified: true });
+    t.deps.siteUrl = async () => '';
+    const r = await attestationCopy(t.deps, { accountId: DEV, issueId: ISSUE }, { repo: REPO, commitSha: SHA });
+    expect(r).toMatchObject({ token: expect.stringMatching(/^threatline-att\.v1\./) });
+    expect('inTotoEnvelope' in r).toBe(false);
+  });
+
+  it('the Rovo/MCP action answers with the token only', async () => {
+    const { t } = await reviewed({ allVerified: true });
+    const r = await getMergeAttestation({ context: { accountId: DEV }, issueKey: 'PAY-7', repo: REPO, commitSha: SHA }, t.deps);
+    expect(Object.keys(r).sort()).toEqual(['expiresAt', 'issued', 'message', 'prDescriptionSnippet', 'token']);
   });
 });

@@ -44,6 +44,28 @@ describe('Copy merge attestation (AT-1)', () => {
     expect(out.value).toContain('threatline-att.v1.x.y');
     expect(out.readOnly).toBe(true);
     expect(screen.getByRole('button', { name: 'Copy attestation' })).toBeTruthy();
+    // No in-toto export from the server: no in-toto actions.
+    expect(screen.queryByRole('button', { name: /in-toto/ })).toBeNull();
+  });
+
+  it('offers the in-toto (SLSA VSA) export as a secondary action: copy one .intoto.jsonl line, or download it', async () => {
+    const envelope = { payloadType: 'application/vnd.in-toto+json', payload: 'eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEifQ==', signatures: [{ keyid: 'k1', sig: 'c2ln' }] };
+    const attestation = vi.fn(async () => ({ token: 'threatline-att.v1.x.y', expiresAt: '2026-11-17T12:00:00.000Z', prDescriptionSnippet: 'Threatline attestation for PAY-6:\nthreatline-att.v1.x.y', inTotoEnvelope: envelope }));
+    await openRequirements(api(['viewer', 'developer'], { attestation }));
+    const form = screen.getByRole('form', { name: 'Merge attestation' });
+    await fill(form, 'acme/payments', SHA);
+    const write = vi.spyOn(navigator.clipboard, 'writeText');
+    await userEvent.click(await within(form).findByRole('button', { name: 'Copy as in-toto attestation (SLSA VSA)' }));
+    expect(write).toHaveBeenLastCalledWith(`${JSON.stringify(envelope)}\n`);
+    expect(within(form).getByText(/Copied\. The same attestation for supply-chain tools/)).toBeTruthy();
+    // The token's own copy button still copies the token, not the envelope.
+    await userEvent.click(within(form).getByRole('button', { name: 'Copy attestation' }));
+    expect(write).toHaveBeenLastCalledWith('Threatline attestation for PAY-6:\nthreatline-att.v1.x.y');
+    const link = within(form).getByRole('link', { name: 'Download .intoto.jsonl' }) as HTMLAnchorElement;
+    expect(link.getAttribute('download')).toBe(`acme-payments-${SHA.slice(0, 12)}.intoto.jsonl`);
+    expect(decodeURIComponent(link.href.split(',').slice(1).join(','))).toBe(`${JSON.stringify(envelope)}\n`);
+    const results = await axe.run(form, { rules: { 'color-contrast': { enabled: false } } });
+    expect(results.violations).toEqual([]);
   });
 
   it('lists what blocks when the work item is not ready', async () => {
@@ -76,7 +98,7 @@ describe('Admin: signing keys (AT-3)', () => {
   it('shows the active and previous public keys; copying ticks the Bitbucket step', async () => {
     const keyCopied = vi.fn(async () => ({ ok: true as const }));
     const write = vi.spyOn(navigator.clipboard, 'writeText');
-    render(<AdminPage api={{ ...mockAdminApi(), publicKeys: async () => keys, keyCopied }} />);
+    render(<AdminPage section="keys" api={{ ...mockAdminApi(), publicKeys: async () => keys, keyCopied }} />);
     const section = await screen.findByRole('region', { name: 'Signing keys' });
     expect(await within(section).findByText('PUBKEY2')).toBeTruthy();
     expect(within(section).getByText(/k1.*trusted until 2026-11-23/)).toBeTruthy();
@@ -87,7 +109,7 @@ describe('Admin: signing keys (AT-3)', () => {
 
   it('rotation asks for confirmation first', async () => {
     const rotateKey = vi.fn(async () => ({ kid: 'k3' }));
-    render(<AdminPage api={{ ...mockAdminApi(), publicKeys: async () => keys, rotateKey }} />);
+    render(<AdminPage section="keys" api={{ ...mockAdminApi(), publicKeys: async () => keys, rotateKey }} />);
     const section = await screen.findByRole('region', { name: 'Signing keys' });
     await userEvent.click(await within(section).findByRole('button', { name: 'Rotate key' }));
     expect(rotateKey).not.toHaveBeenCalled();
@@ -100,7 +122,7 @@ describe('Admin: signing keys (AT-3)', () => {
 
   it.each(['light', 'dark'])('has no axe violations (%s)', async (mode) => {
     document.documentElement.setAttribute('data-color-mode', mode);
-    const { container } = render(<AdminPage api={{ ...mockAdminApi(), publicKeys: async () => keys }} />);
+    const { container } = render(<AdminPage section="keys" api={{ ...mockAdminApi(), publicKeys: async () => keys }} />);
     await screen.findByText('PUBKEY2');
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);

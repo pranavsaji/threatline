@@ -62,7 +62,10 @@ function stillOpen(i: VerdictInput): string[] {
       else if (
         req.status === 'Verified' &&
         independent &&
-        !req.confirmedBy &&
+        // A champion's confirmation of their own verification counts only when the site does not need a second one.
+        !(
+          req.confirmedBy && !(i.policy.requireSecondChampion === true && req.confirmedBy.accountId === req.verifiedBy)
+        ) &&
         req.verifiedAt &&
         req.verifiedAt >= INDEPENDENT_VERIFICATION_SINCE &&
         !fixShows(i.fixChecks, req, i.now)
@@ -212,7 +215,7 @@ describe('computeVerdict properties', () => {
       fc.assert(
         fc.property(
           verdictInputArb(),
-          fc.constantFrom('acceptances', 'confirmations', 'rules', 'verification'),
+          fc.constantFrom('acceptances', 'confirmations', 'rules', 'verification', 'second champion'),
           (i, what) => {
             const less: VerdictInput =
               what === 'acceptances'
@@ -221,7 +224,9 @@ describe('computeVerdict properties', () => {
                   ? { ...i, championConfirmations: [] }
                   : what === 'rules'
                     ? { ...i, activeSuppressions: new Set() }
-                    : { ...i, policy: { ...i.policy, independentVerification: true } };
+                    : what === 'verification'
+                      ? { ...i, policy: { ...i.policy, independentVerification: true } }
+                      : { ...i, policy: { ...i.policy, requireSecondChampion: true } };
             if (held(i)) expect(held(less)).toBe(true);
           },
         ),
@@ -277,12 +282,13 @@ describe('computeVerdict properties', () => {
             expect(off.reasons.some((x) => x.code === 'verification_unconfirmed')).toBe(false);
             expect(plainPass(off)).toBe(true);
             expect(plainPass(on)).toBe(!blocking);
-            // A champion's confirmation, or a verification from before the rule existed, counts.
+            // A champion's confirmation of someone else's verification, or a verification from before the rule
+            // existed, counts.
             expect(
               plainPass(
                 computeVerdict({
                   ...base,
-                  requirements: [{ ...req, confirmedBy: { accountId: 'champ', at: POST_CUTOFF } }],
+                  requirements: [{ ...req, verifiedBy: 'dev', confirmedBy: { accountId: 'champ', at: POST_CUTOFF } }],
                 }),
               ),
             ).toBe(true);
@@ -299,6 +305,57 @@ describe('computeVerdict properties', () => {
                 computeVerdict({ ...base, requirements: [{ ...req, verifiedAt: INDEPENDENT_VERIFICATION_SINCE }] }),
               ),
             ).toBe(!blocking || base.policy.independentVerification === false);
+          },
+        ),
+        RUNS,
+      );
+    });
+
+    it("a champion's self-confirmation counts unless the site needs a second champion; another champion's always does", () => {
+      fc.assert(
+        fc.property(
+          verdictInputArb({ fixChecks: false }),
+          threatArb('t_sod'),
+          requirementArb('t_sod'),
+          atLeast('Low'),
+          (i0, t0, r0, s) => {
+            if (!i0.review) return;
+            const t: Threat = {
+              ...t0,
+              state: 'accepted',
+              advisory: undefined,
+              suppression: undefined,
+              foundBy: undefined,
+              severity: s,
+            };
+            const self: Requirement = {
+              ...r0,
+              status: 'Verified',
+              verifiedBy: 'champ',
+              confirmedBy: { accountId: 'champ', at: POST_CUTOFF },
+              verifiedAt: POST_CUTOFF,
+            };
+            const base = {
+              ...gateInput(i0, self, t),
+              policy: { ...i0.policy, warnOnly: [], independentVerification: true },
+            };
+            const blocking = severityRank(s) >= severityRank(i0.policy.blockAtOrAbove);
+            expect(
+              plainPass(computeVerdict({ ...base, policy: { ...base.policy, requireSecondChampion: false } })),
+            ).toBe(true);
+            const strict = { ...base, policy: { ...base.policy, requireSecondChampion: true } };
+            expect(plainPass(computeVerdict(strict))).toBe(!blocking);
+            expect(computeVerdict(strict).reasons.some((x) => x.code === 'verification_unconfirmed')).toBe(blocking);
+            // A second champion's confirmation, or a developer's verification a champion confirmed, counts either way.
+            for (const req of [
+              { ...self, confirmedBy: { accountId: 'champ2', at: POST_CUTOFF } },
+              { ...self, verifiedBy: 'dev' },
+            ])
+              expect(plainPass(computeVerdict({ ...strict, requirements: [req] }))).toBe(true);
+            // With separation of duties off, the strict rule has nothing to add.
+            expect(
+              plainPass(computeVerdict({ ...strict, policy: { ...strict.policy, independentVerification: false } })),
+            ).toBe(true);
           },
         ),
         RUNS,

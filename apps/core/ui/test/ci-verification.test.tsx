@@ -37,7 +37,7 @@ const section = async () => screen.findByRole('region', { name: 'CI verification
 describe('Admin: CI verification (feature: verification from CI)', () => {
   it('shows the web trigger URL and the tokens, and copies the URL', async () => {
     const write = vi.spyOn(navigator.clipboard, 'writeText');
-    render(<AdminPage api={{ ...mockAdminApi(), ci: ciApi() }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci: ciApi() }} />);
     const s = await section();
     expect(await within(s).findByText(URL_)).toBeTruthy();
     expect(within(s).getByText(/0123456789abcdef/).textContent).toMatch(/PAY/);
@@ -48,7 +48,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
   it('creates a token limited to projects and shows it once; it is gone after Done', async () => {
     const ci = ciApi();
     const create = vi.spyOn(ci, 'create');
-    render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
     await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'pay, sec');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
@@ -63,7 +63,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
   it('revoking asks for confirmation first', async () => {
     const ci = ciApi();
     const revoke = vi.spyOn(ci, 'revoke');
-    render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
     await userEvent.click(await within(s).findByRole('button', { name: 'Revoke 0123456789abcdef' }));
     expect(revoke).not.toHaveBeenCalled();
@@ -76,7 +76,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
 
   it('a stale read right after revoking does not bring the token back (Forge KVS can lag a write)', async () => {
     const ci = ciApi({ tokens: async () => ({ url: URL_, tokens: [INFO] }) });
-    render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
     await userEvent.click(await within(s).findByRole('button', { name: 'Revoke 0123456789abcdef' }));
     await userEvent.click(within(s).getByRole('button', { name: 'Confirm revoke' }));
@@ -87,7 +87,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
 
   it('a stale read right after creating still lists the new token', async () => {
     const ci = ciApi({ tokens: async () => ({ url: URL_, tokens: [INFO] }) });
-    render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
     await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'PAY');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
@@ -99,7 +99,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
 
   it('a failed revoke keeps the token listed and shows the error', async () => {
     const ci = ciApi({ revoke: async () => ({ error: 'not_found', message: 'CI token not found' }) });
-    render(<AdminPage api={{ ...mockAdminApi(), ci }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci }} />);
     const s = await section();
     await userEvent.click(await within(s).findByRole('button', { name: 'Revoke 0123456789abcdef' }));
     await userEvent.click(within(s).getByRole('button', { name: 'Confirm revoke' }));
@@ -109,7 +109,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
   });
 
   it('says so when the URL cannot be read, and shows the server’s errors', async () => {
-    render(<AdminPage api={{ ...mockAdminApi(), ci: ciApi({ tokens: async () => ({ url: null, tokens: [] }), create: async () => ({ error: 'validation', message: 'A site can have at most 10 CI tokens.' }) }) }} />);
+    render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci: ciApi({ tokens: async () => ({ url: null, tokens: [] }), create: async () => ({ error: 'validation', message: 'A site can have at most 10 CI tokens.' }) }) }} />);
     const s = await section();
     expect(await within(s).findByText(/could not read the web trigger URL/)).toBeTruthy();
     expect(within(s).getByText(/No CI tokens yet/)).toBeTruthy();
@@ -129,7 +129,7 @@ describe('Admin: CI verification (feature: verification from CI)', () => {
 
   it.each(['light', 'dark'])('has no axe violations with a new token shown (%s)', async (mode) => {
     document.documentElement.setAttribute('data-color-mode', mode);
-    const { container } = render(<AdminPage api={{ ...mockAdminApi(), ci: ciApi() }} />);
+    const { container } = render(<AdminPage section="ci" api={{ ...mockAdminApi(), ci: ciApi() }} />);
     const s = await section();
     await userEvent.type(within(s).getByRole('textbox', { name: /Projects it may report for/ }), 'PAY');
     await userEvent.click(within(s).getByRole('button', { name: 'Create token' }));
