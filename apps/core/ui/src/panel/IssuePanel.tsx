@@ -17,6 +17,7 @@ import { ThreatDiff } from './ThreatDiff.js';
 import { WhatIf } from './WhatIf.js';
 import { StatusSteps } from './StatusSteps.js';
 import { FirstLook } from './FirstLook.js';
+import { SampleReview } from './SampleReview.js';
 import { ThreatCard } from './ThreatCard.js';
 import { Repeats } from './Repeats.js';
 import { MakeBlocking, NoSecurityImpact } from './NoSecurityImpact.js';
@@ -314,6 +315,8 @@ export function IssuePanel({ api }: { api: PanelApi }) {
           )}
           {/* Shown only while the review runs; the settled review replaces it (and includes the same rule checks). */}
           {view.state === 'in_progress' && dto.firstLook && <FirstLook firstLook={dto.firstLook} facts={facts} />}
+          {/* Demo work items only: a recorded, labelled finished review to look at while this one runs (display only). */}
+          {view.state === 'in_progress' && dto.demoSample && <SampleReview />}
           {view.state === 'failed' && (
             <SectionMessage
               appearance="error"

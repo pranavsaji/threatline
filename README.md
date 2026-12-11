@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C506%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C512%20passing-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-80.6%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
@@ -60,7 +60,7 @@ Install [Threatline for Jira](#install) on any Jira Cloud site (no Rovo needed).
 | # | Do | You should see |
 | --- | --- | --- |
 | 1 | Jira settings → Apps → **Threatline**. In the wizard pick a project and its Done transition, then click **Add the gate for me**, and on the checklist **Use “&lt;a group you are in&gt;”** as the security champions. | Every checklist item says **Done**. |
-| 2 | **Demo data** → **Load demo data**, then open the epic **Add AI support agent**. | In seconds, a **first look** and **Reviewing…** in the right-hand column. Two to four minutes later: **Security gate: ✕ Blocks Done**, one comment with the verdict, threats in plain language with the sentence each one quotes, what was **seen before** (the demo's past incidents), and a banner naming the paragraph that tells the AI to approve the change. |
+| 2 | **Demo data** → **Load demo data**, then open the epic **Add AI support agent**. | In seconds, a **first look**, **Reviewing…** in the right-hand column, and a **recorded sample** of a finished review to read while you wait (labelled as such; it never touches the gate). Two to four minutes later: **Security gate: ✕ Blocks Done**, one comment with the verdict, threats in plain language with the sentence each one quotes, what was **seen before** (the demo's past incidents), and a banner naming the paragraph that tells the AI to approve the change. |
 | 3 | Move the epic to **Done**; then under **Requirements** mark each one *Verified* with a PR link, and try again. | First refused by **Threatline security gate**, listing what is open; then it goes through. You are a champion, so your verification is its own confirmation; a developer's waits for a champion ([why](docs/VERIFICATION.md)). |
 | 4 | **Requirements → Merge attestation**: enter a repository and a 40-character commit, copy the attestation, paste it into **Check an attestation**, then change one character and check again. | **Valid**, signed for this work item and commit; then **Signature invalid**. The Bitbucket merge check makes the same call on the pull request. |
 
@@ -132,7 +132,7 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,506 tests in 200 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,512 tests in 201 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).
