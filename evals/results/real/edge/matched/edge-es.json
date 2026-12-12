@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same weakness: secret key extracted from app binary, used to issue unauthorized refunds.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Both cover client-issued refunds via embedded key with no server-side authorization, enabling privilege escalation.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,40 +37,35 @@
     {
       "id": "T6",
       "stride": "DenialOfService",
-      "title": "Map provider key pulled from the app is scripted to exhaust quota and run up billing"
+      "title": "Abusing the shared key forces a revocation that disables refunds in every installed app"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "Leaked shared key cannot be rotated without a new store release, forcing an outage"
+      "title": "Automated abuse of the extracted keys drains quota and runs up provider cost"
     },
     {
       "id": "T8",
       "stride": "InformationDisclosure",
-      "title": "Payments key taken from the app reads other customers' payment and refund data"
+      "title": "Automated harvesting of payment and order data via the exposed key"
     },
     {
       "id": "T9",
       "stride": "InformationDisclosure",
-      "title": "Customer delivery addresses are sent from each device straight to the map provider"
+      "title": "Payments key taken from the app reads other customers' payment and refund data"
     },
     {
       "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Customer delivery addresses are sent from each device straight to the map provider"
+    },
+    {
+      "id": "T11",
       "stride": "DenialOfService",
       "title": "Extracted payments key is used to flood or get the payments account rate-limited"
     },
     {
-      "id": "T11",
-      "stride": "Spoofing",
-      "title": "Anyone running the app can pose as a driver because no server authenticates the device"
-    },
-    {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "Repackaged app distributed to drivers changes routes and refund behaviour"
-    },
-    {
-      "id": "T13",
       "stride": "Tampering",
       "title": "Tampered map provider responses misroute drivers"
     }

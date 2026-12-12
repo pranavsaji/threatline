@@ -4,15 +4,30 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe leaked links with no expiry granting permanent access to files.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both describe malicious uploaded content being served to and harming viewers.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Both describe misconfigured S3 bucket exposing all stored files to unauthorized access.\"}]}",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Covers link leakage and lack of expiry/revocation, matching E1 exactly.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Malicious HTML/SVG upload served to viewers executing script matches elevation via stored content.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Misconfigured S3 bucket exposing all files matches directly.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Share links can be guessed or enumerated to harvest other people's files"
+    },
+    {
       "id": "T2",
       "stride": "InformationDisclosure",
       "title": "Links never expire, so a leaked link grants permanent access with no way to revoke"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Misconfigured or directly addressable S3 bucket exposes all stored files"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated downloads and unrestricted uploads run up S3 storage and egress cost"
     },
     {
       "id": "T5",
@@ -20,9 +35,24 @@
       "title": "Uploaded HTML or SVG served from the share domain runs attacker script in viewers' browsers"
     },
     {
-      "id": "T3",
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Anonymous access leaves no record of who read a shared file"
+    },
+    {
+      "id": "T7",
       "stride": "InformationDisclosure",
-      "title": "Misconfigured or directly addressable S3 bucket exposes all stored files"
+      "title": "Crawlers and link-preview bots index shared documents into public search results"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Anyone can host phishing pages or malware on the company's own share domain, permanently"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Shared documents stored by shared browsers, proxies and CDNs outlive the intended viewer"
     }
   ]
 }

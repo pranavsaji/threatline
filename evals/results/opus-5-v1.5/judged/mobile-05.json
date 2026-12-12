@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct DoS on ingest/read pipeline from scale/replay, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New harm: continued tracking post-delivery builds home-location profile, distinct from id-guessing.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate harm of c1, which already covers phone number disclosure via endpoint.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct spoofing scenario: driver self-spoofing via mock location, not covered by c2.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Plausible DoS from fleet-scale writes/reads and replay, distinct from c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New threat: no tracking cutoff lets customers follow drivers home over time.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate harm of phone number disclosure already counted in c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New spoofing threat: driver's own mock GPS fabricates arrival/zone data.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New caching/disclosure vector distinct from direct endpoint access in c1.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"New repudiation threat about lack of access logging/audit trail.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -27,7 +27,17 @@
     {
       "id": "x4",
       "stride": "Spoofing",
-      "title": "Driver uses mock-location app to fake arrival and progress on their own delivery"
+      "title": "Driver fakes own GPS to claim arrival or stay in a job zone"
+    },
+    {
+      "id": "x5",
+      "stride": "InformationDisclosure",
+      "title": "Driver location and phone number responses stored by browsers or shared proxies"
+    },
+    {
+      "id": "x6",
+      "stride": "Repudiation",
+      "title": "No record of who looked up a driver's live location"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "fresh-ai-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has bot reading repo files and commenting on internet-opened fork PRs; outsider exfiltrates internal content.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm diff fed to LLM, token can approve and merge, fork PRs from anyone; injection hijack concrete.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attacker crafting a PR to obtain bot approval so malicious code merges; reworded path.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Every PR from anyone triggers LLM review; unbounded cost and queue exhaustion is specific to this trigger.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Excessive token scope reachable via credential or dependency compromise; distinct fix from injection hardening.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Bot reads repo files every review; planted instructions in tracked files persistently suppress findings. Needs write/merged change.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

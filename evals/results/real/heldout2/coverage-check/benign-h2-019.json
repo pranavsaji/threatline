@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h2-019",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Provider-controlled raw time variant metadata redirects filter to another column; concrete tampering on described metadata preference.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires attacker to change shared mapping code; that write access already grants the power. Also overlaps listed server-enforcement threat.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Feature flag misconfiguration/incomplete wiring with no attacker; operational mistake.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design assigns admin edit/delete of semantic views but records no audit trail of that security decision.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Provider-defined dimension count/duplicate names inflate picker option list, degrading filter config for dashboard users.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats listed threat 6: picker/filter metadata reveals semantic structure to users who cannot query it.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

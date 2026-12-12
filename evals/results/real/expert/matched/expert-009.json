@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover unauthenticated port 10255 leaking stats/workload data.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Both cover lack of certificate validation enabling impersonation of kubelet/apiserver connections.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat discusses environment variables exposing secrets.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses secret key/names being logged.\"},{\"expected\":\"E5\",\"reported\":\"T6\",\"reason\":\"Both cover long-lived/stolen bootstrap credential enabling spoofing node enrollment.\"},{\"expected\":\"E6\",\"reported\":\"T14\",\"reason\":\"Both cover leakage of pod spec/data via node API endpoints to unauthorized tenants.\"},{\"expected\":\"E7\",\"reported\":\"T1\",\"reason\":\"Both cover secrets/certs stored unencrypted on disk/memory readable after compromise.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover unauthenticated port 10255 leaking node/workload info incl secrets.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both cover unvalidated TLS allowing impersonation of kube-apiserver.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat specifically addresses environment variable secret exposure.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses secret key/name logging specifically.\"},{\"expected\":\"E5\",\"reported\":\"T6\",\"reason\":\"Both cover stolen/long-lived bootstrap credential enabling node enrollment/spoofing.\"},{\"expected\":\"E6\",\"reported\":\"T13\",\"reason\":\"Closest match: pod spec leakage across tenant via /pods-like namespace-unaware exposure.\"},{\"expected\":\"E7\",\"reported\":\"T1\",\"reason\":\"Covers certs/credentials written to disk unencrypted being readable after compromise.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,46 +51,51 @@
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "/exec, /attach and /debug-flags on 10250 give shell access to every pod on the node"
+      "stride": "Spoofing",
+      "title": "HTTPS without certificate validation lets an attacker impersonate the kube-apiserver and harvest node credentials"
     },
     {
       "id": "T10",
-      "stride": "Spoofing",
-      "title": "HTTPS without certificate validation lets an attacker impersonate the apiserver or static pod source"
+      "stride": "ElevationOfPrivilege",
+      "title": "Delegated auth on 10250 can fail open or be bypassed when the kube-apiserver is unreachable"
     },
     {
       "id": "T11",
-      "stride": "ElevationOfPrivilege",
-      "title": "Unauthenticated local IPC to the Container Runtime bypasses kubelet and apiserver authorization"
+      "stride": "DenialOfService",
+      "title": "Unauthenticated requests to kubelet ports amplify into apiserver token/access review load"
     },
     {
       "id": "T12",
       "stride": "Tampering",
-      "title": "Falsified node status steers the scheduler into placing victim pods on an attacker-held node"
+      "title": "/debug-flags lets an authorized caller change kubelet behaviour at runtime with no node record"
     },
     {
       "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Namespace-unaware kubelet can serve another tenant's secret to a pod"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Unauthenticated local IPC to the Container Runtime bypasses kubelet and apiserver authorization"
+    },
+    {
+      "id": "T15",
       "stride": "DenialOfService",
       "title": "Flooding port 10250 turns every request into a token review and subject access review against the apiserver"
     },
     {
-      "id": "T14",
+      "id": "T16",
       "stride": "InformationDisclosure",
       "title": "Log retrieval through the node API exposes secrets that every tenant's pods print"
     },
     {
-      "id": "T15",
-      "stride": "Tampering",
-      "title": "Shared tmpfs secret and configmap mounts let one pod rewrite another pod's injected configuration"
-    },
-    {
-      "id": "T16",
+      "id": "T17",
       "stride": "DenialOfService",
       "title": "Unauthenticated 10255 and 10248 endpoints can be flooded to starve the kubelet"
     },
     {
-      "id": "T17",
+      "id": "T18",
       "stride": "DenialOfService",
       "title": "Blocking the static pod HTTP(S) source stops critical node pods from starting"
     }

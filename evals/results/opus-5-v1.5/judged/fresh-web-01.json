@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct IDOR attack on invoice/card endpoints via trusted client-supplied customer id.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct from c1/c2: exploits legitimate link exposure via inbox access, not token guessing.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct disclosure vector: URL leakage via history/logs/referrer, not covered by c1.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of x2's harm (card change via replayed link), same root cause already counted.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct enumeration/oracle attack on public sign-in form, not covered elsewhere.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct caching disclosure threat, separate mechanism from link/token issues.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"Distinct repudiation threat about lack of audit trail for card changes.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct IDOR attack on invoice/card endpoints via unchecked customer id, not previously counted.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct replay-via-leaked-inbox-access scenario, not same as c1's token-guessing attack.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct leakage vector (URL/history/referrer/logs) for the sign-in token, not covered elsewhere.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of x2's replay harm (changing card on file) already described there.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct enumeration/oracle issue revealing which emails are customers, separate from c2.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct caching/shared-proxy disclosure vector, not covered by other threats.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"Distinct repudiation/logging gap threat, not previously counted.\"},{\"id\":\"x8\",\"valid\":false,\"reason\":\"Duplicate of c2/x2 scenario of attacker-triggered link abuse without new harm.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,12 +37,17 @@
     {
       "id": "x6",
       "stride": "InformationDisclosure",
-      "title": "Invoice pages left in browser and shared-proxy caches expose billing details to later users"
+      "title": "Invoice pages cached by browsers or shared proxies expose billing data to the next person"
     },
     {
       "id": "x7",
       "stride": "Repudiation",
-      "title": "Card-on-file changes are recorded with no attributable trail, so disputes cannot be resolved"
+      "title": "Card-on-file changes and invoice access leave no record of who did it"
+    },
+    {
+      "id": "x8",
+      "stride": "Spoofing",
+      "title": "Attacker-initiated link sent to a victim is indistinguishable from a real one"
     }
   ]
 }

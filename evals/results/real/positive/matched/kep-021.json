@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"High nofile limits exhausting kernel FD table/node resources, matches T3's unbounded nofile DoS.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Per-UID nproc shared pool starving other containers matches T2 exactly.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Unbounded memlock exhausting node memory outside cgroup accounting matches T4.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"High nofile exhausting kernel FD table matches T3's nofile/node exhaustion attack.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Per-UID nproc shared across containers starving others matches exactly.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Unbounded memlock exhausting node memory matches T4's memlock pinning attack.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,17 +37,17 @@
     {
       "id": "T6",
       "stride": "InformationDisclosure",
-      "title": "Open-ended ulimit name list lets a tenant enable large core dumps, writing container memory to the host"
+      "title": "Open-ended rlimit name list lets a tenant enable core dumps that write container memory to the host"
     },
     {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "New ulimits field sits outside existing Pod Security admission policy coverage"
+      "stride": "DenialOfService",
+      "title": "Inconsistent or oversized ulimit entries wedge container start on every node that picks up the pod"
     },
     {
       "id": "T8",
-      "stride": "Spoofing",
-      "title": "Compromised node advertises ulimit support it does not have"
+      "stride": "ElevationOfPrivilege",
+      "title": "New ulimits field sits outside existing Pod Security admission policy coverage"
     },
     {
       "id": "T9",
@@ -63,16 +63,6 @@
       "id": "T11",
       "stride": "DenialOfService",
       "title": "Unbounded Ulimits list bloats pod objects and kubelet/CRI processing"
-    },
-    {
-      "id": "T12",
-      "stride": "Tampering",
-      "title": "Compromised or misconfigured runtime applies different rlimits than the CRI request"
-    },
-    {
-      "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Insider with pod update rights silently weakens a tenant's protective nproc cap"
     }
   ]
 }

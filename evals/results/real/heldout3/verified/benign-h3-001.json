@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions AI assistance in authoring the fix; design has no AI agent reading untrusted input.\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote concerns UTC timestamp storage; no secrets, credentials or key handling in this change.\",\"duplicateOf\":null}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only mentions AI assistance in authoring the fix; design has no agent reading untrusted input.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote concerns UTC timestamp storage; no secrets or credential handling in this change.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

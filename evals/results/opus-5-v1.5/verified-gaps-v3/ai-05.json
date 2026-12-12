@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-05",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design has LLM generating SQL run directly; injected instructions steering generated SQL is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote names service credentials for execution; shared identity broadens data access beyond analyst grants.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design runs generated SQL directly with no stated limits; unbounded query starves analytics DB.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"SQL executes before display with no review; destructive statements could run.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Questions and schema/results sent to external LLM provider; internal data leaves trust boundary.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Execution identity decoupled from requester via shared service credential; destructive queries untraceable.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

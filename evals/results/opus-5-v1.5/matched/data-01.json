@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"Both describe all analysts accessing personal data without need-to-know restriction\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe missing audit logs preventing traceability of personal data queries\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same over-broad analyst read access causing PII disclosure.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Same lack of query/access logging preventing attribution of PII access.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -15,9 +15,34 @@
       "title": "Every analyst can read the full customer contact and purchase history"
     },
     {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Whole customer table copied with no minimisation or masking"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Export job credentials give standing full read on the production customers table"
+    },
+    {
       "id": "T4",
+      "stride": "Tampering",
+      "title": "Unauthenticated or unverified writes into the warehouse export table"
+    },
+    {
+      "id": "T5",
       "stride": "Repudiation",
       "title": "No way to tell which analyst extracted which customer records"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Customer data retained indefinitely in analytics after deletion in production"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Nightly full copy of the customers table can slow or stall the production database"
     }
   ]
 }

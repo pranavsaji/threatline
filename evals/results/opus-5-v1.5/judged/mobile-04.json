@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1's core flaw: trusting client flag unlocks premium freely\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of same no-validation root cause already described in c1/x1\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New specific harm: unlocking premium on other users' accounts via missing auth binding\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: no revocation/audit trail for fraud or refunds, distinct from unlocking itself\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New attack: refund/lapse cycle exploiting lack of ongoing entitlement checks\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: no payment at all, vs c1's reuse of a real receipt.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1/x1 root cause (trusting flag without store validation); same core harm.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific new attack: unlocking others' accounts via missing auth/account binding.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct harm: repudiation/audit trail loss, not covered by c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct attack: refund/cancel abuse exploiting lack of ongoing entitlement sync.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,7 @@
     {
       "id": "x5",
       "stride": "Tampering",
-      "title": "Premium stays unlocked after refund or lapsed purchase, enabling buy-and-refund cycles"
+      "title": "Premium stays unlocked after refund, cancellation or expiry"
     }
   ]
 }

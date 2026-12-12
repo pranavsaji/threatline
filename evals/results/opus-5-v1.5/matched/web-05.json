@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Forged/unsigned SAML assertion accepted, same spoofing attack on login.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Role attribute manipulation granting admin access matches exactly.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Internet-facing admin portal lacking controls, DoS-adjacent exposure concern matches closest.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Forged/unsigned SAML assertion accepted, spoofing login, matches directly.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Role attribute manipulated/unsigned grants admin access, same elevation attack.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"Internet-facing portal flooded/probed by bots, matches DoS/brute-force threat.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,7 +47,22 @@
     {
       "id": "T8",
       "stride": "Repudiation",
-      "title": "No record of SSO logins or admin access grants, so admin abuse goes unseen and deniable"
+      "title": "Admin logins and the role decision leave no record, so misuse cannot be traced"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Corporate IdP outage locks every employee out of the admin portal"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Assertion issued for a different service accepted by the portal"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Internet-facing admin portal invites automated login and account probing"
     }
   ]
 }

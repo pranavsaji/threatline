@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific MITM attack directly from the design's bypass flag.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct tampering attack: modifying bundled flag/repackaging, not just MITM.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate of x1's MITM scenario; same attacker/position, extended impact only.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct repudiation harm: no server-side visibility into bypass mode.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific MITM attack directly from TLS bypass flag design.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific tampering attack via repackaging to flip bundled flag.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate harm of x1's MITM; just elaborates on consequences of same attack.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific insider/supply-chain attack on release config not covered by x1/x2.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific, distinct repudiation/detectability issue from on-device flag design.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,8 +26,13 @@
     },
     {
       "id": "x4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Insider with release config access can ship the bypass enabled to the entire installed base"
+    },
+    {
+      "id": "x5",
       "stride": "Repudiation",
-      "title": "Backend cannot tell which installs are running with certificate checking disabled"
+      "title": "Backend cannot tell which installs are running with certificate checking turned off"
     }
   ]
 }

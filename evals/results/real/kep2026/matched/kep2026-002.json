@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover malicious/tampered OCI profile weakening confinement due to lack of provenance check.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers old kubelet silently falling through to Unconfined.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe unbounded cached/retained profiles filling node storage.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers registry outage as single point of failure blocking pods.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat addresses cache-existence probing to leak whether a private profile is cached.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Pod author can choose arbitrary/loose base profile, weakening confinement vs admin intent.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers old kubelet silently running OCI-type pods unconfined.\"},{\"expected\":\"E3\",\"reported\":\"T10\",\"reason\":\"Unbounded distinct profile artifacts fill node storage due to no cap/GC on runtime storage.\"},{\"expected\":\"E4\",\"reported\":\"T7\",\"reason\":\"Registry fetch dependency causes stalls/blocking of container starts, a DoS via registry unavailability.\"},{\"expected\":\"E5\",\"reported\":\"T12\",\"reason\":\"Pull success/failure of a known reference leaks existence/caching info to an attacker.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,21 +36,36 @@
     },
     {
       "id": "T6",
-      "stride": "DenialOfService",
-      "title": "Pod-chosen profile references make nodes pull attacker-controlled artifacts at every container start"
+      "stride": "Tampering",
+      "title": "Rollout/downgrade skew: node that ignores the OCI overlay starts agent pods with weaker confinement"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "Pod-referenced profile artifacts fill node storage because retention is left to the runtime"
+      "title": "Pod-controlled profile pulls at every container start can stall or fill nodes"
     },
     {
       "id": "T8",
+      "stride": "Tampering",
+      "title": "Unspecified runtime storage of pulled profiles allows cache poisoning or reuse of stale content"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Registry content is parsed by the privileged runtime without a defined validation contract"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Pod-referenced profile artifacts fill node storage because retention is left to the runtime"
+    },
+    {
+      "id": "T11",
       "stride": "DenialOfService",
       "title": "Malformed profile artifact can crash or hang the runtime's profile parsing and merge path"
     },
     {
-      "id": "T9",
+      "id": "T12",
       "stride": "InformationDisclosure",
       "title": "Profile pulls turn a namespace's pull secrets into an oracle for private registry contents"
     }

@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a GitHub attachment asset URL; design describes no file upload feature or processing surface.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a README asset URL; design has no file upload or processing surface.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

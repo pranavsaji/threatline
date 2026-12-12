@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states any website can trigger pre-filled payment link; concrete scam attack on funds.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Payee/amount originate from attacker-controlled URL; server-side validation of those values is a distinct concern.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Custom scheme registration is in design; malicious app hijack harvests credentials — distinct attack.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design shows deep link lands on pre-filled confirmation; missing step-up auth enables local/other-app abuse.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Keyword rule; deep link is not an internet-facing server endpoint, no new public endpoint described.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Repeated link firing to foreground payment screen is a distinct availability/nuisance attack on this handler.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names externally triggered payment confirmation; missing origin record blocks fraud dispute resolution.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same attacker tricking victim into confirming attacker-chosen payment via link; reach variant of T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Payee/amount as URL parameters per design; residual history leak of limited financial data.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

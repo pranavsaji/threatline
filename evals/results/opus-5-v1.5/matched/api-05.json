@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"Both describe exploiting client-controlled org id in request body to export another organisation's user data\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe CSV formula injection via user-supplied fields executing commands when admin opens the export\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Org id from request body enables cross-org export, same root cause and harm.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"CSV formula injection via unescaped user-supplied fields opened in spreadsheet app.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [

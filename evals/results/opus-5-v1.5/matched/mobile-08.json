@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe fake/throwaway-email accounts farming referral credit via spoofed signups.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe automated bot sign-ups overwhelming/exhausting system via DoS.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe fake accounts farming referral credit via unverified email sign-up.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses automated sign-ups causing denial of service/resource exhaustion.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,8 +41,8 @@
     },
     {
       "id": "T7",
-      "stride": "DenialOfService",
-      "title": "No cap on referrals or total promotion budget lets bots drain spend and flood the account store"
+      "stride": "Tampering",
+      "title": "Credit granted before the email address is proven, so unverified accounts cash out"
     }
   ]
 }

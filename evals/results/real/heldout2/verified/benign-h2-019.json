@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds disabled UI edit/delete actions for semantic views; server-side permission re-check unproven, non-admin could call API directly.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About how the change was made (no screenshots/browser check, test coverage), not feature behaviour.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows disabled edit/delete actions for non-admins; server-side bypass of semantic view edit/delete is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About verification process (no screenshots/browser check), not feature behaviour.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show saved selections store member ID resolved via shared structure mapping; targeting unauthorised dimension is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names duplicate display names disambiguated by member ID; wrong-dimension binding alters dashboard data.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Provider-supplied display names shown in picker; impersonating a trusted dimension misleads editors into wrong filter.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attack as T3: tampering saved member ID to reach unauthorised dimension.\",\"duplicateOf\":\"T3\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Picker enumerates dimension display names and member IDs; disclosure to unentitled dashboard builders is plausible leak.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-03",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds an AI agent that \"can run shell commands and push branches using a token with write access to all repositories\", a new entry point, new privileges and new reach over code.\n\nAutomated abuse of a reachable endpoint: no sign-in, form, email/SMS or public API in the design; the only trigger is \"Developers ask an AI coding agent to fix bugs\" — covered as DoS by listed threat 5.\nPrivileged screens showing user-supplied content: no staff UI in the design; the agent itself consumes untrusted content (\"reads the repository and issue comments\") — covered by listed threat 1.\nUnlogged privileged actions (delete/moderate/refund/role change): the privileged action is \"push branches using a token with write access to all repositories\" with no record stated — covered by listed threat 6.\nCacheable personal or account pages: no personal documents or pages; dataClasses is empty — not applicable.\nAttacker text flowing into logs, exports, emails, headers or another interpreting system: the design states only that the agent \"reads the repository and issue comments\" and runs shell commands; the shell as an interpreting sink is covered by listed threats 1 and 3 — no uncovered sink stated.\nSingle-reviewer items: build/test/dependency execution (unconfirmed 2, 3, 8) depends on build steps the design never states; destructive/arbitrary shell use (1, 6), exfiltration (7), review-trust merges (4, 9), DoS caps (5) and attribution (10) restate listed threats 1–6.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-03\",\n  \"sketch\": {\n    \"components\": [\"AI coding agent\", \"shell on agent host\", \"git push with org-wide token\", \"issue comments reader\", \"repository reader\"],\n    \"dataStores\": [\"source repositories\"],\n    \"externalServices\": [\"git hosting\"],\n    \"trustBoundaries\": [\"untrusted issue comments / repo content into agent\", \"agent host to all repositories\"],\n    \"dataClasses\": [\"secrets\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

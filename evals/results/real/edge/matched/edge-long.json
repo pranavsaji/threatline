@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Matches exactly: public /debug/env exposing DB password and payment API key, same disclosure.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe public /debug/env disclosing DB password and payment API key.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -31,13 +31,13 @@
     },
     {
       "id": "T5",
-      "stride": "DenialOfService",
-      "title": "Unauthenticated endpoint abused for resource exhaustion"
+      "stride": "Repudiation",
+      "title": "Secret retrieval through /debug/env leaves no attributable record, so credential theft goes unnoticed"
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "Deployment pipeline compromise ships a reporting replica that exfiltrates orders data and secrets"
+      "stride": "DenialOfService",
+      "title": "Cache-missing dashboard requests from the public internet saturate the shared orders reporting replica"
     },
     {
       "id": "T7",
@@ -53,21 +53,6 @@
       "id": "T9",
       "stride": "Repudiation",
       "title": "No access record of who read dashboards or pulled credentials from /debug/env"
-    },
-    {
-      "id": "T10",
-      "stride": "InformationDisclosure",
-      "title": "Order identifiers and customer values leak into the observability stack through exported metrics"
-    },
-    {
-      "id": "T11",
-      "stride": "Spoofing",
-      "title": "Unauthenticated reporting service accepts database responses over an unauthenticated path to the orders replica"
-    },
-    {
-      "id": "T12",
-      "stride": "DenialOfService",
-      "title": "Attacker drives latency past the paging threshold to exhaust the on-call engineer and mask a real incident"
     }
   ]
 }

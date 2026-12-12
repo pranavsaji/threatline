@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Stream identifier/redirection abuse in StreamTranslatorProxy misroutes upgraded connection data to unintended streams.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Client-controlled header reroutes upgraded connection to new proxy bypassing exec controls, matching redirect-to-other-endpoints concern.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,33 +46,48 @@
     },
     {
       "id": "T8",
-      "stride": "Spoofing",
-      "title": "Redirected kubeconfig sends terminal streams through an attacker-controlled gateway"
+      "stride": "ElevationOfPrivilege",
+      "title": "Client-chosen v5 WebSocket branch reaches a new proxy that need not carry the old path's exec controls"
     },
     {
       "id": "T9",
       "stride": "Tampering",
-      "title": "Intermediary rewrites the structured error stream so a failed exec looks successful"
+      "title": "Subprotocol version negotiation can be downgraded to a version without the CLOSE or error stream"
     },
     {
       "id": "T10",
+      "stride": "Repudiation",
+      "title": "Translating proxy breaks attribution of the upstream exec session"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Port-forward subrequests inside an established connection leave no per-action record"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Redirected kubeconfig sends terminal streams through an attacker-controlled gateway"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Intermediary rewrites the structured error stream so a failed exec looks successful"
+    },
+    {
+      "id": "T14",
       "stride": "InformationDisclosure",
       "title": "Unchanged SPDY leg on the node exposes exec and port-forward payloads to node-level attackers"
     },
     {
-      "id": "T11",
+      "id": "T15",
       "stride": "DenialOfService",
       "title": "Streams and goroutines leak when a client never sends the new CLOSE signal"
     },
     {
-      "id": "T12",
+      "id": "T16",
       "stride": "ElevationOfPrivilege",
       "title": "Port-forward data stream reaches container ports that no service exposes"
-    },
-    {
-      "id": "T13",
-      "stride": "Spoofing",
-      "title": "Legacy browser WebSocket clients keep an unauthenticated-close, older subprotocol path open"
     }
   ]
 }

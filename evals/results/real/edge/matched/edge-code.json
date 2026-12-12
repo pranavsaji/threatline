@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe SQL injection via concatenated name parameter in the search query.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe SQL injection via concatenated name parameter in the LIKE query.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,8 +41,8 @@
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Customer-supplied email/phone values rendered in the support console result table"
+      "stride": "ElevationOfPrivilege",
+      "title": "Customer-supplied contact values rendered in the support console results table"
     },
     {
       "id": "T8",
@@ -58,11 +58,6 @@
       "id": "T10",
       "stride": "InformationDisclosure",
       "title": "Database errors from the built query expose schema and the query itself"
-    },
-    {
-      "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "Customers table holds every email and phone in the clear for anyone with database access"
     }
   ]
 }

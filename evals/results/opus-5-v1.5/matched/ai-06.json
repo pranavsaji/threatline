@@ -4,20 +4,55 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe unauthenticated queue messages impersonating planner to trigger unauthorized payments\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T5\",\n      \"reason\": \"Both describe tampering with message content to change payment amount before payments agent processes it\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthenticated queue allows spoofing planner to trigger payments charge.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"In-flight tampering of queue messages changes charge amount/payee.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
-      "id": "T2",
+      "id": "T1",
       "stride": "Spoofing",
       "title": "Anyone who can reach the queue can impersonate the planner and trigger card charges"
     },
     {
-      "id": "T5",
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Agent goal hijack through attacker-controlled flight and itinerary text"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Payments agent can charge the saved card with no per-charge user authorisation or limit"
+    },
+    {
+      "id": "T4",
       "stride": "Tampering",
       "title": "Queue messages can be modified in flight to change amount, card or payee"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Unauthenticated shared queue exposes booking and payment details to any reader"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Queue flooding stalls bookings and runs up model cost"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Charges cannot be attributed to a user or an agent"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Replayed booking messages charge the saved card repeatedly"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Sub-agents act with the user's payment authority instead of a narrow scoped identity"
     }
   ]
 }

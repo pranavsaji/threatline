@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Directory traversal via attacker-controlled path mapping writing outside tmpfs mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pod/namespace user fetches secrets beyond their scope via SecretProviderClass.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Path traversal/symlink in file path mapping causes driver to write outside intended mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Namespace user crafts SecretProviderClass to fetch secrets beyond their scope using driver's privileged identity.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,47 +32,57 @@
     {
       "id": "T5",
       "stride": "DenialOfService",
-      "title": "Tenant-created mounts and rotation watches exhaust the external secret store quota for the whole cluster"
+      "title": "Tenant-created mounts plus rotation watching exhaust the external secret store quota and block pod starts"
     },
     {
       "id": "T6",
       "stride": "Repudiation",
-      "title": "No record of which workload consumed which external secret"
+      "title": "No record ties a workload to the external secret it consumed"
     },
     {
       "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "A malicious or compromised out-of-tree provider plugin harvests every secret mounted on the node"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Any local process that can reach the provider socket can impersonate the driver and pull secrets"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Plaintext secrets in the pod filesystem are readable by every container and sidecar in the pod"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Rotation updates let an attacker swap a live secret under a running application"
+    },
+    {
+      "id": "T11",
       "stride": "Spoofing",
       "title": "Rogue process on the node impersonates a provider on the Unix Domain Socket"
     },
     {
-      "id": "T8",
+      "id": "T12",
       "stride": "Tampering",
       "title": "Compromised out-of-tree provider plugin runs with driver privileges on every node"
     },
     {
-      "id": "T9",
+      "id": "T13",
       "stride": "Tampering",
       "title": "Another container or node-root process overwrites the tmpfs secret files the app reads at startup"
     },
     {
-      "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Cluster-wide SecretProviderClass write lets an operator redirect every workload to an attacker-run store API"
-    },
-    {
-      "id": "T11",
+      "id": "T14",
       "stride": "DenialOfService",
       "title": "Provider or driver unavailability blocks pod startup across every node"
     },
     {
-      "id": "T12",
+      "id": "T15",
       "stride": "InformationDisclosure",
       "title": "Synced Kubernetes Secret widens who can read external-store secrets"
-    },
-    {
-      "id": "T13",
-      "stride": "Tampering",
-      "title": "Failed rotation leaves a revoked secret in place while the application keeps using it"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-03",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states shared devices; session inheritance on handover is a concrete spoofing attack on cached patient notes.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Offline authoring on shared device; distinct harm is broken clinical audit trail, not session takeover.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly caches medical history in local SQLite on shared tablets; device holder reads many patients' data.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct from T3: over-broad cache scope/retention exposing patients outside care relationship, not just device access.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design describes sync of offline notes; tampering with local rows or payloads to corrupt records is concrete.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Offline-first sync with shared stale devices; stale overwrite losing clinical notes is a concrete safety harm.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design says works without signal with no stated wipe; revoked user retains cached histories — distinct from T3's device holder.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

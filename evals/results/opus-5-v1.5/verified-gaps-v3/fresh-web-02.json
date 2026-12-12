@@ -1,0 +1,11 @@
+{
+  "caseId": "fresh-web-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states attachments in public-read bucket; anyone with URL reads other customers' personal documents.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states console has access to every customer record; no scoping, enabling mass exposure via one agent.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Any file accepted, rendered in agent browser with full customer access; script exfiltration is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Arbitrary file upload returning public URL on our domain enables malware/phishing hosting; distinct harm from T1.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unauthenticated public ticket form with arbitrary attachments; flooding causes cost and queue disruption.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names broad customer record access with no audit; breach scoping and accountability lost.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

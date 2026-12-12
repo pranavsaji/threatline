@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: write/DDL/privilege escalation via shared account, not just over-reading.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct DoS harm from unbounded queries, not covered by c1's disclosure threat.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct repudiation harm: lack of attribution for misuse, not covered elsewhere.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct spoofing issue: no authentication at all, differs from entitled over-read in c1.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: shared account privilege escalation to write/DDL/admin functions, distinct from c1's read scope.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct DoS harm from unbounded queries, not covered by c1's disclosure threat.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct repudiation gap on attribution, not duplicate of disclosure threat c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct spoofing/auth gap not addressed by c1's access-scope issue.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Duplicate of c1's disclosure harm; export just restates data leaving entitled scope.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -27,7 +27,12 @@
     {
       "id": "x4",
       "stride": "Spoofing",
-      "title": "No sign-in or entitlement check stated for reaching the SQL editor"
+      "title": "No stated sign-in or entitlement check on the SQL editor endpoint"
+    },
+    {
+      "id": "x5",
+      "stride": "InformationDisclosure",
+      "title": "Query results and saved reports can be shared or exported without controls"
     }
   ]
 }

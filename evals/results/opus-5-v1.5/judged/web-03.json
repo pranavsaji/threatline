@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: missing server-side binding allowing IDOR/account substitution, not covered by c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct harm: unverified email ownership causing misdirected PII/notifications, separate from takeover threats.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate of c3's hijacked-session account takeover; address-only variant is same attack/harm class.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of c1/c3's hijack-persistence harm; lack of notification is same unnoticed takeover concern.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Generic caching hygiene issue not material to this feature's described design.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Design says editing own logged-in account; assumes missing binding not stated, speculative beyond design.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific, distinct harm: unverified email ownership enabling notification hijack/third-party binding.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate of c2/c3 session-hijack-driven unauthorized change harm, just targeting address field.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific distinct harm: lack of notification to old contact prevents detection/dispute of hijack.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific new vector: caching exposes PII on shared devices, independent of cookie theft.\"},{\"id\":\"x6\",\"valid\":false,\"reason\":\"Duplicate of c3's account-takeover-via-no-password-check theme, just phone instead of email.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,12 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "Settings page with email, phone and address can be stored by browsers and shared caches"
+      "title": "Account settings page with email, phone and address can be stored by browsers or shared proxies"
+    },
+    {
+      "id": "x6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Changing the phone number defeats SMS recovery and second-factor checks"
     }
   ]
 }

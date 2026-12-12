@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover apiserver/authorizer parsing disagreement allowing unscoped authorization of unparsable/mismatched selectors.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers spoofing selectors on non-list verbs via alternate client libraries.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Both cover apiserver authorizing/failing when selector unparsable or missing, matching fail-closed node authorizer scenario.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe spurious/mismatched selector-verb combos trusted by client causing SAR authorization bypass.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,41 +41,51 @@
     },
     {
       "id": "T7",
-      "stride": "InformationDisclosure",
-      "title": "Selector-aware SelfSubjectAccessReview becomes an oracle for node names, label scopes and policy shape"
+      "stride": "DenialOfService",
+      "title": "Node authorizer's new spec.nodeName requirement denies kubelets that do not send the selector during skew"
     },
     {
       "id": "T8",
       "stride": "ElevationOfPrivilege",
-      "title": "Selector-scoped SAR allow is not bound to the request a proxy later forwards"
+      "title": "Node authorizer trusts a client-supplied nodeName field selector that varies by API version"
     },
     {
       "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Unrecognised selector operators are treated as not limiting the request"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Selector-aware SSAR becomes an oracle for cluster topology and policy scope"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Selector-scoped SAR allow is not bound to the request a proxy later forwards"
+    },
+    {
+      "id": "T12",
       "stride": "Tampering",
       "title": "Repeated selector query parameters may be read differently by the authorizer and the list storage path"
     },
     {
-      "id": "T10",
+      "id": "T13",
       "stride": "Spoofing",
       "title": "Non-apiserver clients can post SubjectAccessReviews to a webhook with rawSelector set"
     },
     {
-      "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Version skew: authorizers ignoring the new selector fields fail closed and cut off node list/watch"
-    },
-    {
-      "id": "T12",
+      "id": "T14",
       "stride": "ElevationOfPrivilege",
       "title": "Guidance to ignore unrecognized operators lets a future operator widen access past policy intent"
     },
     {
-      "id": "T13",
+      "id": "T15",
       "stride": "InformationDisclosure",
       "title": "Selector contents including node names and label keys flow to third-party authorizers"
     },
     {
-      "id": "T14",
+      "id": "T16",
       "stride": "DenialOfService",
       "title": "Any authenticated subject can make the apiserver parse rawSelector through SAR and SSAR"
     }

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/load exhausting Kubelet, degrading node performance.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized local callers bypassing socket-permission-only authorization to reach API.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe PodSpec exposing sensitive data (secrets/env refs) to node workloads.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/overload degrading Kubelet performance and probes.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe bypassing socket file-permission authorization to reach API without authority.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec exposing sensitive data like secret refs/env vars to node workloads.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,48 +26,33 @@
     },
     {
       "id": "T4",
-      "stride": "Spoofing",
-      "title": "Node-local agents cannot verify they are talking to Kubelet, so a fake socket can impersonate the API"
+      "stride": "Tampering",
+      "title": "Kubelet-local pod state the control plane never accepted drives CNI networking rules"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Kubelet-local pod state never accepted by kube-API drives CNI network programming"
+      "stride": "InformationDisclosure",
+      "title": "Control plane static pod specs, available nowhere else, are served over the node socket"
     },
     {
       "id": "T6",
       "stride": "Repudiation",
-      "title": "No client identity on the socket means pod-spec reads cannot be attributed to any caller"
+      "title": "Bulk harvesting of full pod specs over the socket leaves no record of who read what"
     },
     {
       "id": "T7",
-      "stride": "DenialOfService",
-      "title": "Shared rate limit lets one chatty node agent starve CNI and health clients of pod state"
+      "stride": "Repudiation",
+      "title": "No client identity on the socket means pod-spec reads cannot be attributed to any caller"
     },
     {
       "id": "T8",
-      "stride": "Repudiation",
-      "title": "Local decisions based on state kube-API never accepted leave no reconstructable record"
-    },
-    {
-      "id": "T9",
       "stride": "DenialOfService",
       "title": "All-or-nothing FAILED_PRECONDITION responses block CNI network programming during cache gaps"
     },
     {
-      "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Membership of the node admin group becomes equivalent to read access to every pod's secrets config"
-    },
-    {
-      "id": "T11",
+      "id": "T9",
       "stride": "Tampering",
       "title": "Hostile or malformed protobuf fieldmasks drive untested filtering paths inside Kubelet"
-    },
-    {
-      "id": "T12",
-      "stride": "Spoofing",
-      "title": "Compromised third-party node agent image inherits full pod-spec access on every node it runs on"
     }
   ]
 }

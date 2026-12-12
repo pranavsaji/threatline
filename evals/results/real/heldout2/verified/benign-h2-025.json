@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quote shows the change substitutes in-memory string hashes; collision attack targets that fingerprint directly.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design does replace full strings with in-memory hashes; collision-driven mislabeling is a concrete attack on that component.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

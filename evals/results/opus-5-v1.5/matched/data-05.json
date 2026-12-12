@@ -4,15 +4,45 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe personal data surviving deletion in warehouse, logs and backups\"}]}",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe deleted customer data persisting in warehouse/logs/backups enabling disclosure.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any support agent can delete any account with no limits or approval"
+    },
+    {
+      "id": "T2",
       "stride": "InformationDisclosure",
       "title": "Personal data survives deletion in warehouse, logs and backups"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Deletion requests accepted without verifying the requester owns the account"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Deleted accounts can be silently restored from the retained copies"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "No record of who requested or performed a deletion"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Deleted account keeps working because existing sessions and credentials stay valid"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Reads of the main database that ignore the deleted mark still serve the customer's record"
     }
   ]
 }

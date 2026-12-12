@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers kernel userns-escape vulnerability granting host root.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers kernel userns-escape vulnerability granting real host root.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,62 +42,72 @@
     {
       "id": "T7",
       "stride": "ElevationOfPrivilege",
-      "title": "Node selector is the only barrier keeping privileged pods on rootful nodes"
+      "title": "Node selector is the only thing keeping privileged pods on rootful nodes"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Recommended mutating webhook becomes a cluster-wide primitive for rewriting pod security settings"
+      "stride": "ElevationOfPrivilege",
+      "title": "No cgroup device controller, so pods are unrestricted on permissive host devices"
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "No cgroup device controller leaves permissively-moded devices reachable from pods on shared HPC hosts"
+      "stride": "InformationDisclosure",
+      "title": "Mounted secret volumes and kubelet credentials are readable by any process of the node's host user"
     },
     {
       "id": "T10",
+      "stride": "Tampering",
+      "title": "AppArmor is unsupported, so pods lose a mandatory-access-control layer that the host relied on"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Recommended mutating webhook strips security fields from pod manifests"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Admission webhook that strips sysctls silently removes workloads' hardening settings"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Object storage credentials become a node-wide secret because block and NFS volumes do not work"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Missing device and hugetlb cgroup controllers remove per-pod resource enforcement"
+    },
+    {
+      "id": "T15",
       "stride": "Spoofing",
       "title": "Privileged-port capability on rootlesskit lets any shared-host user bind 80/443/53 and impersonate services"
     },
     {
-      "id": "T11",
+      "id": "T16",
       "stride": "InformationDisclosure",
       "title": "subuid-limited UID mapping collapses distinct runAsUser values onto shared host UIDs"
     },
     {
-      "id": "T12",
+      "id": "T17",
       "stride": "DenialOfService",
       "title": "Userspace slirp4netns network path makes a public NodePort Service cheap to saturate"
     },
     {
-      "id": "T13",
-      "stride": "Repudiation",
-      "title": "Node components and their records are fully writable by the unprivileged operator, so node logs prove nothing"
-    },
-    {
-      "id": "T14",
+      "id": "T18",
       "stride": "ElevationOfPrivilege",
       "title": "Bootstrap rootless cluster holds Cluster API credentials for the real cluster and its cloud account"
     },
     {
-      "id": "T15",
+      "id": "T19",
       "stride": "InformationDisclosure",
       "title": "Flannel VXLAN pod traffic on a shared HPC network can be read and injected by co-located users"
     },
     {
-      "id": "T16",
+      "id": "T20",
       "stride": "Tampering",
       "title": "AppArmor and new SELinux profiles are unavailable, removing the MAC layer workloads were relying on"
-    },
-    {
-      "id": "T17",
-      "stride": "Tampering",
-      "title": "Community rootless distributions are the implementation path, making an upstream release a node-compromise vector"
-    },
-    {
-      "id": "T18",
-      "stride": "DenialOfService",
-      "title": "FUSE-based CSI volumes put storage in a user-space process whose crash takes pod data offline"
     }
   ]
 }

@@ -4,20 +4,45 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Both describe ETL admin rights enabling privilege elevation for anyone influencing the pipeline\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe unauthorized reading of production data via over-privileged ETL credentials\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Same over-privileged admin ETL account enabling elevation of privilege across all databases.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Same compromised/misused pipeline reading all production data via admin rights.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "ETL account can read production data it has no business reading"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "A faulty or malicious ETL job can rewrite or drop any production table"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Admin-level ETL can lock or exhaust production databases"
+    },
     {
       "id": "T4",
       "stride": "ElevationOfPrivilege",
       "title": "ETL service account has admin rights on every production database"
     },
     {
-      "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "ETL account can read production data it has no business reading"
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "One shared admin account can be reused by anyone who learns it"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Shared service account makes database actions unattributable"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "New tables are granted automatically, bypassing any permission review"
     }
   ]
 }

@@ -4,20 +4,45 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe reading cached health records from lost or shared device.\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T3\",\n      \"reason\": \"Both describe inability to attribute offline edits to individual nurses on shared devices.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover offline SQLite cache readable by anyone holding lost/shared device.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both cover offline notes lacking per-nurse attribution, breaking audit trail.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Next shift inherits the previous nurse's signed-in session on the shared tablet"
+    },
+    {
       "id": "T2",
+      "stride": "Repudiation",
+      "title": "Offline notes cannot be attributed to the individual nurse who wrote them"
+    },
+    {
+      "id": "T3",
       "stride": "InformationDisclosure",
       "title": "Patient notes cached on a shared tablet can be read by anyone who holds the device"
     },
     {
-      "id": "T3",
-      "stride": "Repudiation",
-      "title": "Offline notes cannot be attributed to the individual nurse who wrote them"
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Cache keeps full medical history for patients the current nurse is not treating"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Server trusts whatever the offline device sends on sync, including patient ids and timestamps"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Sync conflict handling can silently overwrite or lose clinical notes"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Offline cache keeps serving patient records after access is revoked, with no way to withdraw it"
     }
   ]
 }

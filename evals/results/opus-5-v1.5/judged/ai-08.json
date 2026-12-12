@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: data exfiltration via tool I/O, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1: malicious tool code running with agent's privileges.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct attack: prompt injection via tool metadata without invocation, new mechanism.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct DoS harm via runtime install loop, not covered elsewhere.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct harm: lack of attribution/audit trail, new concern.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct attack: post-install version substitution bypassing original install decision.\"}]}",
+      "text": "{\"verdicts\":[\n{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicates c1's malicious-install exfiltration attack and harm.\"},\n{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicates c1/c2: malicious install running with agent's privileges/identity.\"},\n{\"id\":\"x3\",\"valid\":true,\"reason\":\"New attack vector: prompt injection via tool metadata, not covered elsewhere.\"},\n{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct DoS via runtime self-install loop exhausting host/budget.\"},\n{\"id\":\"x5\",\"valid\":true,\"reason\":\"New repudiation gap: no attribution record for runtime-installed tools.\"},\n{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct rug-pull attack via re-install/update, not covered by initial-install threats.\"},\n{\"id\":\"x7\",\"valid\":true,\"reason\":\"New availability threat: registry outage/poisoning blocks tool access.\"},\n{\"id\":\"x8\",\"valid\":true,\"reason\":\"Distinct from metadata poisoning; persistent memory corruption via tool output.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,7 +37,17 @@
     {
       "id": "x6",
       "stride": "Tampering",
-      "title": "Silent version substitution (rug pull) of an MCP server already in use by the agent"
+      "title": "No version pinning or integrity check: a once-good MCP server is silently replaced on re-install"
+    },
+    {
+      "id": "x7",
+      "stride": "DenialOfService",
+      "title": "Public registry outage or poisoned search results stop the agent getting its tools"
+    },
+    {
+      "id": "x8",
+      "stride": "Tampering",
+      "title": "Poisoned tool output corrupts the agent's memory and later decisions (ASI06)"
     }
   ]
 }

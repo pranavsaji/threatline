@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only a UI statistics component change and a URL; no agent prompt surface added or altered.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is a Svelte chat UI component edit; design names no agent tools or privileges.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is just a URL fragment; design is a UI chat statistics component change, no agent instruction-reading surface added.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote shows only a UI statistics component edit; no agent tools or privileged tool invocation in this change.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

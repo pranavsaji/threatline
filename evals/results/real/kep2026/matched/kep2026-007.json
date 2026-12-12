@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Both cover in-container code stripping/overwriting audit ID breaking attribution for descendants.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe env values leaking via kubelet URL query parameters into logs.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe caller-injected PATH/LD_PRELOAD-style env vars overriding container environment via exec.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"In-session code overwrites/clears audit ID, defeating attribution; matches repudiation via overwrite.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Env values leak via kubelet URL query param into logs, matching information disclosure concern.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Caller-injected PATH/LD_PRELOAD via PodExecOptions.Env causes elevation of privilege, same attack.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,26 +36,36 @@
     },
     {
       "id": "T6",
-      "stride": "Spoofing",
-      "title": "Kubelet trusts the env query parameter from any direct caller, bypassing the API server entirely"
+      "stride": "Repudiation",
+      "title": "In-session processes can rewrite or clear KUBERNETES_EXEC_AUDIT_ID, forging or erasing attribution of descendants"
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "In-container processes can strip or rewrite the audit ID so descendant commands lose attribution"
+      "stride": "Tampering",
+      "title": "Kubelet trusts the env query parameter from any caller that can reach its exec endpoint, bypassing the API server"
     },
     {
       "id": "T8",
+      "stride": "Repudiation",
+      "title": "Independently landable gates and older runtimes silently drop the audit ID while audit log and dashboards look healthy"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "A compromised node or runtime can silently override the audit ID it is supposed to report"
+    },
+    {
+      "id": "T10",
       "stride": "Spoofing",
       "title": "Audit ID captured from another user's exec session and re-exported to misattribute commands"
     },
     {
-      "id": "T9",
+      "id": "T11",
       "stride": "Repudiation",
       "title": "Backgrounded process inherits a legitimate session's audit ID and launders later activity"
     },
     {
-      "id": "T10",
+      "id": "T12",
       "stride": "InformationDisclosure",
       "title": "Caller env values from PodExecOptions.Env are persisted in API server audit records"
     }

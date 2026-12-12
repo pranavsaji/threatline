@@ -86,7 +86,7 @@ describe('bumping a prompt version fails the gates that replay that stage', () =
 
   it.each([
     ['PROMPT_VERSION', 'agent', 'v1.4.0', 'opus-5-v1.5/recorded'],
-    ['GAP_PROMPT_VERSION', 'gaps', 'gaps-v3', 'opus-5-v1.5/gaps'],
+    ['GAP_PROMPT_VERSION', 'gaps', 'gaps-v4', 'opus-5-v1.5/gaps'],
     ['VERIFY_PROMPT_VERSION', 'verify', 'verify-v2', 'opus-5-v1.5/verified'],
     ['JUDGE_VERSION', 'judge', 'judge-v1', 'opus-5-v1.5/judged'],
   ])('%s: the production gate fails, naming stage %s, recorded %s against the bumped version', async (name, stage, was, dir) => {

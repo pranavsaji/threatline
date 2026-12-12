@@ -13,9 +13,9 @@ import { runEval } from './run.js';
  * here. When a report is re-measured on purpose, update FINAL (or the file named) and the sentences together.
  */
 const ROOT = join(import.meta.dirname, '..', '..');
-const FINAL = '2026-12-03';
-/** The control sets added after the final run (contamination and negative control), first run on this date. */
-const DATE_OF = (s: string) => (s === 'kep2026' || s === 'neutral' ? '2026-12-04' : FINAL);
+/** Every set re-measured after single-run threats reached the verifier and the gap check learned failure modes. */
+const FINAL = '2026-12-11';
+const DATE_OF = (_s: string) => FINAL;
 const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
 /** The README is a short front page; the tables and the long figures it used to carry live in docs/DETAILS.md. */
 const DETAILS = readFileSync(join(ROOT, 'docs', 'DETAILS.md'), 'utf8');
@@ -71,8 +71,8 @@ describe('the committed reports still reproduce from the recordings', () => {
     }
   });
 
-  it('replaying the production golden set gives the 2026-12-02 report’s summary exactly', { timeout: 120_000 }, async () => {
-    const committed = JSON.parse(readFileSync(join(RESULTS, '2026-12-02-recorded-all-engine-opus-5-v1.5.json'), 'utf8')) as EvalReport;
+  it('replaying the production golden set gives the 2026-12-12 report’s summary exactly', { timeout: 120_000 }, async () => {
+    const committed = JSON.parse(readFileSync(join(RESULTS, '2026-12-12-recorded-all-engine-opus-5-v1.5.json'), 'utf8')) as EvalReport;
     const now = await runEval({ llm: null, llmName: 'recorded', subset: 'all', samples: 3, path: 'engine', ...productionReplay() });
     expect(now.ok && now.value.summary).toEqual(committed.summary);
   });
@@ -134,9 +134,10 @@ describe('the README and docs/DETAILS.md state the figures of the reports', () =
   it('the real-world badge and the summary sentences', () => {
     const recall = pct(pos.foundReview, pos.expected);
     expect(README).toContain(`real--world%20recall%20%28${final.positive.graded}%20real%20designs%29-${recall.replace('%', '%25')}-blue`);
-    const proves = /On \*\*real\*\* designs it did not write: ([\d.]+%) of (\d+) risks [^,]+, every one of the (\d+) blocked; on harmless tickets, (\d+) of (\d+) blocked outright, and none of (\d+) collected after the last fix/.exec(README);
-    expect(proves?.slice(1)).toEqual([recall, `${pos.expected}`, `${pos.blocked}`, `${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`, `${final.heldout3.graded}`]);
-    expect(sum.heldout3.blocked).toBe(0);
+    const proves = /On \*\*real\*\* designs it did not write: ([\d.]+%) of (\d+) risks [^,]+, every one of the (\d+) blocked; on harmless tickets held out from tuning, (\d+) of (\d+) blocked outright in each of the two newest sets/.exec(README);
+    expect(proves?.slice(1)).toEqual([recall, `${pos.expected}`, `${pos.blocked}`, `${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`]);
+    // "in each": the two newest harmless sets block the same number outright.
+    expect([sum.heldout3.blockedOutright, final.heldout3.graded]).toEqual([sum.heldout2.blockedOutright, final.heldout2.graded]);
     const measured = /([\d.]+%) recall on (\d+) real designs \(KEPs and CVE'd features; 95% CI ([\d–]+%), against about (\d+)% for a single model call\), ([\d.]+%) of the threats experts listed in (\d+) published threat models \(([\d.]+%) with the new full threat model/.exec(DOCS);
     expect(measured?.slice(1)).toEqual([
       recall,
@@ -187,8 +188,8 @@ describe('the README and docs/DETAILS.md state the figures of the reports', () =
   });
 
   it('the golden set and the fix check', () => {
-    const g = JSON.parse(readFileSync(join(RESULTS, '2026-12-02-recorded-all-engine-opus-5-v1.5.json'), 'utf8')) as EvalReport;
-    const m = JSON.parse(readFileSync(join(RESULTS, '2026-12-02-match-opus-5-v1.5-all.json'), 'utf8')) as { totals: { found: number; expected: number; highFound: number; highExpected: number } };
+    const g = JSON.parse(readFileSync(join(RESULTS, '2026-12-12-recorded-all-engine-opus-5-v1.5.json'), 'utf8')) as EvalReport;
+    const m = JSON.parse(readFileSync(join(RESULTS, '2026-12-12-match-opus-5-v1.5-all.json'), 'utf8')) as { totals: { found: number; expected: number; highFound: number; highExpected: number } };
     const f = JSON.parse(readFileSync(join(RESULTS, '2026-11-26-fix-check-claude-opus-5.json'), 'utf8')) as { cases: number; acceptable: number; falseFixes: number; missedFixes: number; results: Array<{ expected: string }> };
     const s = g.summary;
     const agent = s.judgedByOrigin!.agent;

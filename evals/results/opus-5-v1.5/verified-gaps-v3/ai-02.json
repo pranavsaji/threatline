@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design indexes all spaces incl. HR/finance with similarity-only retrieval; any employee can extract restricted content.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same permission-bypass disclosure via unfiltered index as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Retrieved page text goes straight into LLM prompt; any page editor can steer answers.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Separate embedding copy of all pages with no re-index/delete path keeps revoked sensitive content retrievable.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Each query triggers paid embedding+LLM calls with no quota; limited to internal callers, so Medium.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Specific: assistant is the disclosure path for HR/finance pages, no record of who was shown what.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design sends retrieved HR/finance text and questions to the model provider with no stated limits or retention terms.\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same wiki-page poisoning influencing assistant answers as T3.\",\"duplicateOf\":\"T3\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Disabling event trigger/function to silently stop detection matches concurrency-0 disable attack.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Redirecting output/logs to attacker-readable bucket matches inventory/config disclosure via output storage.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"Arbitrary code via created Lambda functions matches auto-provisioned function backdoor/EoP.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Updating existing function to reuse IAM role matches privileged runtime identity takeover.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers PassRole-based NACL/SG modification for info disclosure.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers assuming Custodian roles to obtain KMS keys.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Conflicting broad remediation policies terminating instances matches mass-deletion DoS threat.\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"TOCTOU race matches stale/poisoned cache causing wrong remediation on stale state.\"},{\"expected\":\"E9\",\"reported\":\"T10\",\"reason\":\"Malicious upstream code/policy/dependency matches compromised install dependency threat.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":null},{\"expected\":\"E11\",\"reported\":\"T12\",\"reason\":null}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Disabling event-based checks (concurrency/function/rule) stops detection silently.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Redirecting log/output to attacker-readable storage leaks compliance findings.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"Creating Lambda functions grants attacker arbitrary code execution as persistent backdoor.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers updating existing function code to reuse IAM role bypassing PassRole.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Compromised privileged write role used to alter network/security configs across accounts.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat matches assuming Custodian roles specifically to obtain KMS keys.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Broad/conflicting policies causing mass termination of instances is same DoS mechanism.\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"TOCTOU race on resource state matches stale cache causing wrong remediation decisions.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat addresses malicious upstream code/dependency/policy release via small community.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Already matched to E5; closest remaining match is broad privileges enabling lateral movement, but reused.\"},{\"expected\":\"E11\",\"reported\":\"T12\",\"reason\":\"Already matched to E1; disabling detection to hide other attacks overlaps but reused.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,17 +47,17 @@
     {
       "id": "T8",
       "stride": "Tampering",
-      "title": "Resource owners use tags to exempt themselves from policy or aim destructive actions at others"
+      "title": "Resource tags written by tenants steer or exempt policies and trigger actions"
     },
     {
       "id": "T9",
       "stride": "DenialOfService",
-      "title": "Mass resource changes drive unbounded serverless invocations, cost and API throttling"
+      "title": "Event-driven policy functions amplified into unbounded invocation cost and API throttling"
     },
     {
       "id": "T10",
-      "stride": "Tampering",
-      "title": "Compromised install dependency in the CLI runtime steals the cloud write credentials"
+      "stride": "Repudiation",
+      "title": "Unmapped or non-matching policies and failed cron runs produce silent false assurance"
     },
     {
       "id": "T11",
@@ -81,21 +81,11 @@
     },
     {
       "id": "T15",
-      "stride": "Spoofing",
-      "title": "Redirected provider API endpoints feed the engine fake inventory and capture its credentials"
-    },
-    {
-      "id": "T16",
       "stride": "InformationDisclosure",
       "title": "Readable policy YAML reveals exactly which misconfigurations go unchecked"
     },
     {
-      "id": "T17",
-      "stride": "Tampering",
-      "title": "Prototype Kubernetes support pulled from an unmerged change runs with cluster credentials"
-    },
-    {
-      "id": "T18",
+      "id": "T16",
       "stride": "InformationDisclosure",
       "title": "Local API cache exposes a full inventory snapshot to anyone on the runtime host"
     }

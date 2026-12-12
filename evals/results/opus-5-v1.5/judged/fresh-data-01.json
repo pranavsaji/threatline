@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: bulk export exfiltration by any user, distinct from c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS vector via unbounded file size/content, not previously counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct harm: overwriting other teams' records via trusted id fields, not just injection/formula.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New disclosure vector via summary email and spoofable destination address.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: missing authN/authZ on upload, distinct from data-level tampering already counted.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: unscoped bulk export exfiltration by any user, distinct from c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS attack via oversized/malformed file on nightly job, not previously counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New tampering vector: overwriting other records via id fields, distinct from SQLi/formula/provenance.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New disclosure path: PII leaving via summary email to attacker-controlled address.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New harm: stored XSS executing in CRM sessions, distinct from c1's Excel-only formula execution.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"New threat: missing auth on upload/import path, distinct from counted tampering/repudiation issues.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -31,8 +31,13 @@
     },
     {
       "id": "x5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Active content imported from CSV runs inside CRM staff sessions viewing the customer record"
+    },
+    {
+      "id": "x6",
       "stride": "Spoofing",
-      "title": "No authentication or role check stated on who may submit customer CSV files"
+      "title": "No stated authentication or role check on who may submit customer CSV files to the import"
     }
   ]
 }

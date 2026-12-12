@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Legacy impersonate plus new grants union together, bypassing constrained restriction entirely.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources collide with new impersonate-on verbs, granting impersonation.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"High-volume impersonated requests add extra authorization checks, overloading authorizer/webhook chain.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Separately granted modes (scope+target-action) combine, allowing broad impersonation of privileged service accounts.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources collide with/grant new impersonate-on verbs.\"},{\"expected\":\"E3\",\"reported\":\"T14\",\"reason\":\"High-volume impersonated requests add extra authorization checks, overloading authorizer chain.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,35 +52,50 @@
     {
       "id": "T9",
       "stride": "ElevationOfPrivilege",
-      "title": "Target-action authorization omits the API group, so a grant can match an unintended resource"
+      "title": "Target-action authorization omits the API group, so a grant can match a different resource"
     },
     {
       "id": "T10",
       "stride": "ElevationOfPrivilege",
-      "title": "Deputy's impersonate:user-info grant has no resourceNames, so it may impersonate every user"
+      "title": "Opt-in gate means tightened rules are not enforced until enabled"
     },
     {
       "id": "T11",
+      "stride": "Tampering",
+      "title": "Reused impersonation headers let a caller pick which mode is evaluated"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Every impersonated request multiplies authorization work against the external authorizer"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Deputy's impersonate:user-info grant has no resourceNames, so it may impersonate every user"
+    },
+    {
+      "id": "T14",
       "stride": "DenialOfService",
       "title": "Each impersonated request triggers up to three SubjectAccessReviews, amplifying load on the authorizer"
     },
     {
-      "id": "T12",
+      "id": "T15",
       "stride": "ElevationOfPrivilege",
       "title": "Namespace admin can self-grant the impersonate-on half of the pair inside their namespace"
     },
     {
-      "id": "T13",
+      "id": "T16",
       "stride": "Spoofing",
       "title": "Impersonating a uid separately from the username can mismatch identity used by authorizers and audit"
     },
     {
-      "id": "T14",
+      "id": "T17",
       "stride": "InformationDisclosure",
       "title": "Requester identity is sent to external authorization webhooks that previously only saw the impersonated user"
     },
     {
-      "id": "T15",
+      "id": "T18",
       "stride": "Repudiation",
       "title": "No way to tell whether a request was allowed by the constrained path or the legacy fallback"
     }

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-006",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly allows grants with no navigable target; per-tab revoke/suspend/actuation UI cannot attach, giving browser-wide agent access.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Grants bound only to a navigable id string; id reuse or outliving tab lets agent act on an unapproved page.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker already holds the actuation grant; misbehaviour/bug in own tab, nuisance only, no new power.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No durable record of grant approvals (reason, source) that the design itself makes; disputes over agent submissions unresolvable.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Repeats already-listed prompt-fatigue threat: same agent re-requesting access until user approves, same remember-refusal fix.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unbounded grant requests with full ACL re-emitted on every change bloat the revoke surface users rely on.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Denial and change reason strings quoted in design flow to the AI system, leaking declined access and local origin policy.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

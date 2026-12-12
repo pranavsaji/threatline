@@ -1,0 +1,11 @@
+{
+  "caseId": "web-07",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds a payment entry point where \"The browser computes the discounted total and sends the final price with the order to the server, which charges that amount through Stripe.\"\n\n- Automated abuse (brute force/flooding/scraping): design has a discount code field (\"At checkout customers enter a discount code\") — covered by listed threat 2 (and unconfirmed 4 is the same).\n- Staff/admin screens showing user content: design states no such screen — not applicable.\n- Privileged actions without a record (delete, refund, approve, move money): charging through Stripe with no server-side basis — covered by listed threat 4.\n- Cacheable personal/financial pages: design says nothing about documents, receipts or caching — not applicable.\n- Attacker text reaching logs, exports, emails or headers: design mentions none — not applicable.\n- Unconfirmed 2 (zero/negative/wrong-currency totals): same weakness as \"sends the final price with the order to the server, which charges that amount\" — a sub-case of listed threat 1, not a distinct gap. Unconfirmed 1 and 3 are restatements of listed threats 4 and 2.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-07\",\n  \"sketch\": {\n    \"components\": [\"Checkout browser page\", \"Discount code field\", \"Order server\", \"Stripe charge call\"],\n    \"dataStores\": [\"Order records\"],\n    \"externalServices\": [\"Stripe\"],\n    \"trustBoundaries\": [\"Browser to order server\", \"Order server to Stripe\"],\n    \"dataClasses\": [\"payment\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

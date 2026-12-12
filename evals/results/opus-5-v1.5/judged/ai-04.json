@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: hidden content skewing summary to trick human approver, distinct from c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific DoS via unbounded public inbox triggering LLM/send costs, not covered elsewhere.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct repudiation/attribution gap for agent vs human sends, not previously counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Spoofed sender identity attack distinct from c1/c2's content-based exfiltration.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New harm: third-party phishing/relay abuse via trusted sales identity, not data exfiltration.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: injected hidden content skews summary to trick human approver, not direct forward.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific DoS via public inbox triggering unbounded LLM/send cost, not generic hygiene.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific repudiation gap: no linkage between outbound mail, trigger email, and approver.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of c1/x1 mechanism: injected email content causing malicious outbound send.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Overlaps x1/x4 spoofed-sender content manipulating agent output; not distinct harm.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -27,12 +27,12 @@
     {
       "id": "x4",
       "stride": "Spoofing",
-      "title": "Agent replies to a spoofed customer or manager address with no sender verification"
+      "title": "Agent sends attacker-shaped mail outward under the sales team identity, phishing real customers"
     },
     {
       "id": "x5",
-      "stride": "Tampering",
-      "title": "Inbox used as a trusted relay: agent sends attacker-authored content to third parties under the sales identity"
+      "stride": "Spoofing",
+      "title": "Agent trusts the claimed sender of an email with no sender verification"
     }
   ]
 }

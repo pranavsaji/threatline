@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Service credentials reasonably interpreted as shared account; privilege escalation and permission bypass are specific harms from design.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Design specifies no query limits, cost controls, or timeouts; unbounded query DoS follows directly from unlimited execution.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"No read-only restriction, statement allow-list, or preview mentioned; destructive SQL execution is direct consequence of design.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": false,\n      \"reason\": \"Design states SQL is shown, not results. Threat assumes result summarization and re-transmission to LLM provider not mentioned.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": true,\n      \"reason\": \"Shared credentials interpretation from x1 means attribution is impossible; specific repudiation concern follows from that design choice.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct from c1: shared service identity causes broad unauthorized access, not injection-driven.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific DoS via unbounded queries/no limits, distinct harm from c1 injection.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific unreviewed destructive SQL execution, distinct from c1's data-exfiltration focus.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific disclosure to external LLM provider, a new harm/vector not covered by c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific repudiation issue from decoupled execution identity, not previously counted.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Specific spoofing/trust issue of mismatched SQL vs intent, distinct from injection threat.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -33,6 +33,11 @@
       "id": "x5",
       "stride": "Repudiation",
       "title": "Database activity cannot be tied back to the analyst who asked"
+    },
+    {
+      "id": "x6",
+      "stride": "Spoofing",
+      "title": "Analysts trust displayed SQL and results that the model may have mislabelled"
     }
   ]
 }

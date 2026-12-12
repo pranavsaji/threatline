@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct mechanism: prompt injection steering agent goals, not just name/address trust from c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New attack: persistent cross-email poisoning affecting later unrelated requests, distinct from c1/c3.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New harm: repudiation/accountability gap, not covered by existing confidentiality/privilege threats.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New attack: volumetric DoS on calendar/LLM cost, distinct from data exfiltration/spoofing threats.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Duplicate of c3's harm (exposing internal addresses/availability via spoofed invites).\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: prompt injection steering agent goals, not just name/attendee spoofing.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct persistence mechanism: planted context poisons later unrelated requests over time.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct harm: repudiation/accountability gap, not covered by c1-c3.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct DoS/cost harm from email flood, not covered elsewhere.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct enumeration/probing harm via invite delivery and free-time disclosure.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct leak: invite content exposes unrelated inbox/calendar context, no attachment needed.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,12 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "Outsider names internal people in an email and the invite confirms their addresses and free slots"
+      "title": "Outsider probes the assistant to confirm internal people exist and when they are free"
+    },
+    {
+      "id": "x6",
+      "stride": "InformationDisclosure",
+      "title": "Invite content echoes inbox and calendar context to whoever the email named"
     }
   ]
 }

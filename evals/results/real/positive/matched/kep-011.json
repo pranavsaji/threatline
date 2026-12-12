@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"ReferenceGrant too coarse-grained, allowing any PVC in namespace to access prod snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Grant checked once before provisioning; revoking grant mid-process doesn't retract already-provisioned volume.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant failing to prevent unauthorized access to shared snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant deletion mid/after process not revoking already-provisioned access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,12 +52,12 @@
     {
       "id": "T9",
       "stride": "Tampering",
-      "title": "Revoking a ReferenceGrant does not take back volumes already provisioned from the snapshot"
+      "title": "Deleting the ReferenceGrant does not revoke access to volumes already provisioned from the snapshot"
     },
     {
       "id": "T10",
       "stride": "ElevationOfPrivilege",
-      "title": "Pre-created waiting PVCs are armed the moment any matching grant appears"
+      "title": "Pre-created PVCs wait in the loop and are auto-provisioned the moment any matching grant appears"
     },
     {
       "id": "T11",
@@ -71,33 +71,23 @@
     },
     {
       "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Compromised or malicious csi-provisioner build can provision any snapshot into any namespace"
-    },
-    {
-      "id": "T14",
       "stride": "Tampering",
       "title": "API version skew can drop the namespace from DataSourceRef2 and bind the wrong snapshot"
     },
     {
-      "id": "T15",
+      "id": "T14",
       "stride": "DenialOfService",
       "title": "Tenant can flood its namespace with ReferenceGrants that the provisioner scans on every loop"
     },
     {
-      "id": "T16",
+      "id": "T15",
       "stride": "DenialOfService",
       "title": "Golden-image snapshot shared to many namespaces lets consumers exhaust shared backend capacity"
     },
     {
-      "id": "T17",
+      "id": "T16",
       "stride": "InformationDisclosure",
       "title": "Snapshot metadata leaks to the consuming namespace alongside the data"
-    },
-    {
-      "id": "T18",
-      "stride": "Repudiation",
-      "title": "API server rewrites the claim's data source, so audit records do not match what the user submitted"
     }
   ]
 }

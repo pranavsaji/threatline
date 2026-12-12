@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only adjusts wording and layout of settings pages; does not create or change authentication surface.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Rule-only keyword; design merely adjusts wording/layout of settings screens, adding no authentication surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm shortened text on the revocation screens; weakened guidance leaves stolen credentials active after prior compromise.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm faded headers and capped width; truncated session data hinders detection of an intruder session, distinct from text shortening.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

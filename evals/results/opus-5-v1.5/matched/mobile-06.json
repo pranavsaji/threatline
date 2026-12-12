@@ -4,15 +4,35 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe order details visible on lock screen to nearby people without device unlock.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe order details/address exposed on lock screen to anyone nearby.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
-      "id": "T3",
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Unauthenticated internal send path lets fake order notifications be pushed to customers"
+    },
+    {
+      "id": "T2",
       "stride": "InformationDisclosure",
       "title": "Anyone near a locked phone can read the customer's order contents and home address"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Order contents and addresses handed to Apple/Google push infrastructure in the payload"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Stale device tokens deliver one customer's order and address to someone else's phone"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Order details copied to paired watches, mirrored screens and notification history"
     }
   ]
 }

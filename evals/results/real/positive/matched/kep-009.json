@@ -4,25 +4,25 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover expensive CEL expressions exhausting apiserver CPU/memory on evaluation.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both cover sandbox escape/unsafe execution of CRD-author expressions inside apiserver process.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Expensive CEL rules evaluated on every write exhaust apiserver CPU/memory, no cost limits.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Crafted expression breaks sandbox to execute code/exfiltrate data inside apiserver process.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "InformationDisclosure",
-      "title": "Personal data exposed to unauthorised users"
-    },
-    {
-      "id": "T2",
       "stride": "ElevationOfPrivilege",
       "title": "CRD authors gain expression execution inside the kube-apiserver process"
     },
     {
-      "id": "T3",
+      "id": "T2",
       "stride": "DenialOfService",
       "title": "Expensive CEL rules run inside the apiserver on every write and can stall the control plane"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Rule failure messages echo object contents, leaking personal data to the caller"
     },
     {
       "id": "T4",
@@ -36,33 +36,43 @@
     },
     {
       "id": "T6",
-      "stride": "ElevationOfPrivilege",
-      "title": "Whoever edits the CRD can delete or relax a validation rule and stored objects are never re-validated"
+      "stride": "Tampering",
+      "title": "Apiserver that does not understand x-kubernetes-validations admits objects with no validation"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "A rule that nothing satisfies blocks every write of a resource kind, with no fail-open switch the webhooks had"
+      "title": "One bad inline rule blocks every write to a resource kind, including controller status updates"
     },
     {
       "id": "T8",
       "stride": "Repudiation",
-      "title": "Validation moves inside the apiserver with no webhook-style monitoring, so rule changes and denials lose their trail"
+      "title": "Weakening or removing an inline rule leaves no distinguishable record of who disabled the control"
     },
     {
       "id": "T9",
-      "stride": "DenialOfService",
-      "title": "Crafted custom resource field value triggers a cel-go evaluation failure inside the apiserver"
+      "stride": "Tampering",
+      "title": "Validation can be bypassed through write paths the CEL rules do not cover"
     },
     {
       "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Extending the same expression surface to defaulting and conversion would let CRD authors rewrite stored objects"
+      "stride": "DenialOfService",
+      "title": "Ordinary user inflates a custom resource so a cheap rule becomes an expensive one"
     },
     {
       "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "CEL rules embedded in the CRD are readable by every cluster user who can read the CRD"
+      "stride": "Tampering",
+      "title": "Failure or timeout of rule evaluation may admit the object (fail-open)"
+    },
+    {
+      "id": "T12",
+      "stride": "Repudiation",
+      "title": "Validation moves inside the apiserver with no webhook-style monitoring, so rule changes and denials lose their trail"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Crafted custom resource field value triggers a cel-go evaluation failure inside the apiserver"
     }
   ]
 }

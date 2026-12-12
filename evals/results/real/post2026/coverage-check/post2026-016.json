@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-016",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Trusted-subtree store is quoted and consulted before fetch; one bad acceptance persistently bypasses verification. Concrete to this design.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly allows issuer-run LDP with no transparency; no record of accepted checkpoint/proof set makes mis-issuance deniable.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Repeats listed threat 5: checkpoint freshness left to local policy, same fix (bounded timestamp/freshness policy).\",\"duplicateOf\":\"T3\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Issuer-chosen unbounded URI list tried in order makes every verifier a reflector against a named victim host; amplification.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Attacker needs write access to verifier trust configuration, a position already granting the same power.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unescaped issuer-supplied path with appended st/ed parameters is concrete request-smuggling into the LDP request construction.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design quotes HashValue/Cosignature with no stated algorithm constraints; weak-hash collision could substitute a chaining subtree.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

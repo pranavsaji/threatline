@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Overcommitted swap, no swap-aware eviction, causes noisy-neighbour node degradation.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Secrets/sensitive data paged to unencrypted swap disk, recoverable by disk access.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs-backed Secret volumes being paged despite memory-backed guarantee.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Overcommitted swap with no swap-aware eviction causes unaccounted noisy-neighbour starvation.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Secrets in memory paged to unencrypted swap disk, recoverable by disk access.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs-backed memory volumes being paged to disk.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,47 +32,27 @@
     {
       "id": "T5",
       "stride": "DenialOfService",
-      "title": "Swap is overcommitted with no swap-aware eviction, so one pod can thrash the whole node"
+      "title": "A workload can thrash the swap disk and starve kubelet and the container runtime on the node"
     },
     {
       "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Swap is overcommitted with no swap-aware eviction, so one pod can thrash the whole node"
+    },
+    {
+      "id": "T7",
       "stride": "Repudiation",
       "title": "Swap use is not accounted per pod, so swap abuse cannot be attributed"
     },
     {
-      "id": "T7",
+      "id": "T8",
       "stride": "DenialOfService",
       "title": "Swapping workloads starve kubelet and runtime of disk I/O; io.latency protection is only a recommendation"
     },
     {
-      "id": "T8",
+      "id": "T9",
       "stride": "InformationDisclosure",
       "title": "Nothing prevents swap being enabled on control plane nodes, paging etcd/apiserver secrets to disk"
-    },
-    {
-      "id": "T9",
-      "stride": "Tampering",
-      "title": "Any node-level actor can flip --fail-swap-on and swapBehavior, enabling swap on nodes the cluster believes are swap-free"
-    },
-    {
-      "id": "T10",
-      "stride": "DenialOfService",
-      "title": "Pod swap budget is derived from system reserved memory, so a low or zero reserve leaves critical daemons no swap headro…"
-    },
-    {
-      "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "A privileged or host-path pod on a swap-enabled node can read other pods' paged-out memory from the swap device"
-    },
-    {
-      "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Workloads can opt themselves out of swap by setting requests equal to limits while neighbours keep paging"
-    },
-    {
-      "id": "T13",
-      "stride": "Tampering",
-      "title": "Turning the feature on in Beta 2 changes node startup behaviour for nodes already running with fail-swap-on disabled"
     }
   ]
 }

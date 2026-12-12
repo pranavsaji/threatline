@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe shared HS256 secret allowing any service to impersonate others and mint fraudulent tokens.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe signing key/secret disclosure to attackers, though T3 covers broader leak vectors than environment variables.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe stolen tokens remaining valid for seven days with no revocation mechanism available.\"}]}",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Shared HS256 secret lets any service forge tokens impersonating others.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Signing secret leaked from env vars/logs/code matches disclosure threat.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Stolen long-lived token replayed for 7 days, no revocation.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -23,6 +23,26 @@
       "id": "T3",
       "stride": "InformationDisclosure",
       "title": "Credentials or secrets leaked"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "Internal calls cannot be attributed to a specific service, so abuse leaves no usable record"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Changing the shared secret breaks authentication for services still holding the old value"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Tokens reusable across services because no audience is bound to them"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Offline brute force or dictionary attack on the HS256 secret"
     }
   ]
 }

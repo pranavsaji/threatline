@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the invite link is dead, not that a live reusable invite is published; no such flow added by this change.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes only show mirror timeouts; mirror integrity/checksum weakness is pre-existing and not created or widened here.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows community page's standing Slack bearer invite; replacing it recreates a link anyone scraping can use to join and impersonate staff. Severity lower: limited to community workspace social engineering.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names download page, mirror options and curl/wget fetches; tampered mirror artefact with no checksum step is a concrete attack on this flow.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Restates the reported outage being fixed; no attacker action, pre-existing failure this change remedies rather than adds.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same unavailability of the download distribution path and same harm as T3.\",\"duplicateOf\":\"T3\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -4,20 +4,65 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe assistant bypassing permission checks to leak restricted HR/finance pages to unauthorized employees.\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe attacker planting malicious content in wiki page that manipulates assistant answers via prompt injection.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Same leak of HR/finance pages to unauthorized employees via unfiltered retrieval.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Same indirect prompt injection via poisoned wiki page hijacking assistant answers.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
-      "id": "T2",
+      "id": "T1",
       "stride": "ElevationOfPrivilege",
       "title": "Assistant answers from HR and finance pages the asker is not allowed to read"
     },
     {
-      "id": "T4",
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Assistant answers from HR and finance pages the asking employee may not be allowed to read"
+    },
+    {
+      "id": "T3",
       "stride": "Tampering",
       "title": "Indirect prompt injection from wiki page content hijacks the assistant"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Index keeps content after a page is restricted, deleted or an employee leaves"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unbounded querying runs up LLM and embedding cost or starves the service"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "No record of which sensitive pages were revealed to which employee"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "HR and finance page text plus employee questions are sent out to the LLM provider"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Assistant endpoint identifies no caller, so any internal reachability yields full-wiki answers"
+    },
+    {
+      "id": "T9",
+      "stride": "Spoofing",
+      "title": "Confident wrong answers about HR and finance policy are trusted as authoritative"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Poisoned wiki content makes the assistant state false policy with apparent authority"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Poisoned page uses the answer to exfiltrate restricted content it could not read"
     }
   ]
 }

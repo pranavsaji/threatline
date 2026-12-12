@@ -4,15 +4,20 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe prompt injection causing goal hijack; T2 explicitly uses 'goal hijack' and describes injected instructions\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T3\",\n      \"reason\": \"Both describe tampering to extract unauthorized refunds by exploiting weak enforcement of refund limits\"\n    },\n    {\n      \"expected\": \"E3\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe agent disclosing other customers' personal data (emails, shipping addresses) without proper access control\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Prompt injection hijacking agent goal via jailbreak instructions, matches directly.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Unauthorised/excess refunds via prompt-only $200 cap bypass, same tool/harm.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Agent discloses other customers' emails and shipping addresses, same disclosure threat.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
-      "id": "T2",
+      "id": "T1",
       "stride": "Tampering",
       "title": "Customer talks the agent into issuing a refund it should not (goal hijack)"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Refunds and order lookups available without proving who the customer is"
     },
     {
       "id": "T3",
@@ -23,6 +28,26 @@
       "id": "T4",
       "stride": "InformationDisclosure",
       "title": "Agent discloses other customers' emails and shipping addresses"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Attacker-controlled order fields poison the agent's context"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Bots flood the public chat, driving LLM and support cost"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Agent-issued refunds cannot be traced to an authorising decision"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Customer email and address sent to the LLM provider without minimisation"
     }
   ]
 }

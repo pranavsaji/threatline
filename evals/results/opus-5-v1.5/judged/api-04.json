@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack vector: non-HTTP schemes reading local files, not covered by SSRF-to-metadata threat.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific missing-auth threat enabling abuse and attribution loss; distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific bypass technique (redirect/DNS rebinding) undermining mitigations, distinct from c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct harm: triggering internal state-changing actions via confused deputy, not just reading data.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct harm: abuse as outbound proxy against third parties, not memory exhaustion.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific distinct attack: non-HTTP schemes reading local files, not covered by SSRF-to-internal-host c1.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New attack vector: lack of authN/authZ enabling abuse attribution gap, distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific bypass technique (redirect/DNS rebinding) against hypothetical mitigations, distinct mechanism from c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct harm: triggering internal state-changing actions, not just reading data as in c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct attack: abusing service as open proxy against third parties, different harm than c2.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct attack: malicious payload exploiting decoder for RCE, not just resource exhaustion like c2.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"Distinct mechanism: error/timing based scanning, separate from direct SSRF data return in c1.\"},{\"id\":\"x8\",\"valid\":true,\"reason\":\"Distinct harm: caching widens exposure to other callers, not covered by c1's single-fetch disclosure.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,22 @@
     {
       "id": "x5",
       "stride": "DenialOfService",
-      "title": "Open proxy: service relays arbitrary third-party fetches from our egress IPs"
+      "title": "Open forward proxy: service fetches arbitrary third-party URLs, burning egress and reputation"
+    },
+    {
+      "id": "x6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacker-supplied bytes exploit the image decoder, running code next to internal databases"
+    },
+    {
+      "id": "x7",
+      "stride": "InformationDisclosure",
+      "title": "Non-image responses and error details leak internal content back to the caller"
+    },
+    {
+      "id": "x8",
+      "stride": "InformationDisclosure",
+      "title": "Fetched internal content cached or served to later callers"
     }
   ]
 }

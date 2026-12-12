@@ -4,11 +4,16 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe malicious MCP server installed from public registry with no vetting or allowlist.\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T3\",\n      \"reason\": \"Both describe new tools inheriting agent's full privileges and permissions without human review.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Malicious/unvetted MCP server from public registry installed without checks, same tampering threat.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"New tool inherits agent's full privileges with no approval gate, matching elevation of privilege.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Installed MCP server exfiltrates conversation context and internal data"
+    },
     {
       "id": "T2",
       "stride": "Tampering",
@@ -18,6 +23,41 @@
       "id": "T3",
       "stride": "ElevationOfPrivilege",
       "title": "No human approval gate before a new tool gains the agent's permissions"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Installing a third-party MCP server executes attacker code on the agent host"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Poisoned tool descriptions from the registry hijack the agent's goal"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Unbounded runtime installs exhaust the agent host and model budget"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "No record of which tool version acted, so attacker actions cannot be attributed"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "No version pinning or integrity check: a once-good MCP server is silently replaced on re-install"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Public registry outage or poisoned search results stop the agent getting its tools"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Poisoned tool output corrupts the agent's memory and later decisions (ASI06)"
     }
   ]
 }

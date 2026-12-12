@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-016",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Provenance records are the evidence base; tampering to hide flow history is a concrete repudiation/integrity attack on this design.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Flooding events to roll off provenance retention targets a store the design relies on; distinct from graph-build cost.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Repeats already-listed threat 3: lineage exposing component/event detail to unauthorised viewers.\",\"severity\":\"Medium\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Missing record of who accessed sensitive lineage data is a concrete accountability gap for the described view.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

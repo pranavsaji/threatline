@@ -69,7 +69,7 @@ describe('offline eval gate', () => {
   });
 
   /**
-   * The configuration the product runs (Threatline Engine on claude-opus-5, prompt v1.4.0, gap check gaps-v3, verifier
+   * The configuration the product runs (Threatline Engine on claude-opus-5, prompt v1.4.0, gap check gaps-v4, verifier
    * verify-v2): all 55 cases, the three recorded runs, the gap check and the verifier, replayed through today's code.
    * Every recording must carry its stage's current prompt version (evals/runner/versions.ts): a prompt change fails
    * here until the stage is re-recorded. The README and Devpost figures come from

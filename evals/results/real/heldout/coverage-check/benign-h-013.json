@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-013",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Data-source-controlled description rendered in trusted tooltip chrome enables phishing of all panel viewers; distinct from editor-authored markup threat.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Precedence bug in fallback logic, not an attacker-driven threat; no adversary or harmed asset.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

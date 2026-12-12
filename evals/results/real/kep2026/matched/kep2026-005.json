@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Token for one webhook replayed to sibling webhook endpoints sharing same config/audience.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Token's APIGroup scope bypassed/misapplied across API groups via self-asserted body.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Anyone with token-create permission on service account impersonates aggregated API server to webhooks.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers TokenRequest-intercepting webhook causing deadlock.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T14\",\"reason\":\"Token for one webhook replayed to sibling/overlapping webhook sharing same configuration audience.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Token scoped to one APIGroup presented/accepted for a different API group via self-asserted body.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Compromised service account token creation permission used to impersonate API server to webhooks.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers TokenRequest-intercepting webhook causing admission deadlock.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,35 +37,55 @@
     {
       "id": "T6",
       "stride": "InformationDisclosure",
-      "title": "Tenant-registered webhook configuration makes API servers push tokens and AdmissionReview bodies to an attacker endpoint"
+      "title": "Registering a webhook configuration makes API servers hand valid tokens to an attacker-chosen endpoint"
     },
     {
       "id": "T7",
       "stride": "ElevationOfPrivilege",
-      "title": "APIGroup scope check trusts the caller's own AdmissionReview body, so the scope is self-asserted"
+      "title": "APIGroup scoping is enforced against the caller's own AdmissionReview body, so a scoped caller can ask about anything"
     },
     {
       "id": "T8",
       "stride": "Spoofing",
-      "title": "Anyone able to create tokens for a service account can mint webhook credentials and impersonate the API server"
+      "title": "Deterministically derived audience can be collided by a tenant-created webhook configuration"
     },
     {
       "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Silent fallback to legacy kubeconfig authentication downgrades the new protection"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Bearer tokens sent to third-party webhooks can be captured and replayed"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "APIGroup scope check trusts the caller's own AdmissionReview body, so the scope is self-asserted"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Anyone able to create tokens for a service account can mint webhook credentials and impersonate the API server"
+    },
+    {
+      "id": "T13",
       "stride": "DenialOfService",
       "title": "Webhooks cannot verify tokens if the OIDC discovery endpoint is unreachable, stalling admission"
     },
     {
-      "id": "T10",
+      "id": "T14",
       "stride": "InformationDisclosure",
       "title": "A token is accepted by every webhook sharing the same bound configuration object and audience"
     },
     {
-      "id": "T11",
+      "id": "T15",
       "stride": "Repudiation",
       "title": "Offline verification leaves no control-plane record of which principal called a webhook"
     },
     {
-      "id": "T12",
+      "id": "T16",
       "stride": "InformationDisclosure",
       "title": "Shared audit webhook credentials must be handed to every aggregated API server"
     }

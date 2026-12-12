@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a UI fix to an admin console modal's config clearing; authentication keyword only appears as an execution name in a test.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote only notes an AI agent helped author the change; feature adds no AI surface.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No agent tools in the design; quote describes a modal reset and button alignment.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change is a Playwright UI test about modal form reset; does not add or alter authentication surface.\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Only a passing mention that an AI agent helped author the change; no AI feature in the design.\",\"duplicateOf\":null},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Design is admin console modal form reset and button alignment; no agent tools exist here.\",\"duplicateOf\":null}]}",
       "modelId": "claude-opus-5"
     }
   ]

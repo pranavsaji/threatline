@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Credentials leaking via logs/disk/cache instead of secure storage, matches disclosure concern.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Untrusted/replaced plugin binary runs with controller identity, same elevation of privilege attack.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"T5 already matched; no separate reported threat solely on path hijack mechanics.\",\"expected_dup_note\":\"\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Unclear scoping/RBAC leading to broad cross-cluster privilege matches unclear AuthZ risk.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover credential leakage via logs, cache, process listings due to unspecified storage.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both describe untrusted/replaced plugin binary executing with controller's identity.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"T5 already matched; no distinct reported threat for path hijack tampering remains.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both address unclear scoping/RBAC letting controller hold excessive cross-cluster privileges.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,7 +42,7 @@
     {
       "id": "T7",
       "stride": "Repudiation",
-      "title": "No record of which controller obtained credentials for which member cluster"
+      "title": "Credential issuance for member clusters leaves no record of which controller got which cluster's credentials"
     },
     {
       "id": "T8",
@@ -66,18 +66,8 @@
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "No provenance or pinning for plugin binaries because delivery is declared out of scope"
-    },
-    {
-      "id": "T13",
       "stride": "InformationDisclosure",
       "title": "ClusterProfile inventory exposes a full fleet map of member cluster endpoints"
-    },
-    {
-      "id": "T14",
-      "stride": "Repudiation",
-      "title": "Actions on member clusters cannot be traced back to the controller that requested them"
     }
   ]
 }

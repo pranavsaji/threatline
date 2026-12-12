@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a Neovim redraw/hit-enter prompt fix; design has no AI agent or prompt-handling surface.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns a Neovim redraw/hit-enter prompt fix; no AI agent, tool input or instruction-reading surface in design.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

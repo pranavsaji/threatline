@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design quotes confirm cache keeps up to 5 originals and crash only reduced; attacker-placed large photos cause app kill, minor nuisance.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states cache of 5 originals can still exhaust memory and kill app during normal swiping.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms on-screen photo always decodes full original with no stated ceiling; single huge file crashes app.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Depends on how size is derived from headers/parsers, not on what the quotes say the design does.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attacker, same browsing-large-photos memory kill as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same planted-large-photos preload memory kill harm as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same header-trust size misclassification attack as T3, and implementation-dependent.\",\"duplicateOf\":\"T3\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

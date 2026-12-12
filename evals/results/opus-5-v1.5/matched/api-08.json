@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe mass assignment allowing users to set their own role field for privilege escalation.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe changing the user id parameter to update other users' records without authorization.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same mass assignment of role field leading to privilege escalation.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Same lack of authorization check on id parameter allowing editing other users.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -28,6 +28,11 @@
       "id": "T4",
       "stride": "Spoofing",
       "title": "Identity fields such as email can be overwritten, enabling account takeover by password reset"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "Role and accountStatus changes leave no distinct record of who made them"
     }
   ]
 }

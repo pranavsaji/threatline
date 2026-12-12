@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a JUnit TestRule for startup compaction delay, not a public endpoint; no such surface in design.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a JUnit TestRule for startup compaction delay; no public endpoint or auth surface in design.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

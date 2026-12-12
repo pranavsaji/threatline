@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"The quadratic lookup is the pre-existing weakness this change fixes, not one it adds or widens.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Lower: change does add a second lookup path, but quotes state first-match, case-sensitive semantics and errors are unchanged, and no attacker-reachable trigger is shown.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"The quadratic lookup is the pre-existing weakness this change removes; the design neither adds nor widens it.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds a second map-based resolution path above 20 fields; divergence could silently resolve wrong column.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attack on same map-vs-linear name resolution divergence yielding wrong column as T2.\",\"duplicateOf\":\"T2\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm the parsing exception overwrites the original exception on the exchange, destroying root-cause evidence in logs and dead letters; no attacker needed, harm is diagnostic only.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show parsing exception replaces original exception on exchange, destroying root-cause evidence in logs and dead letter messages.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm zero delay for first four redeliveries, enabling no-backoff retry loop; but requires a developer copying the example and a failing dependency.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same zero-delay retry storm against the same delayPattern parsing for the same availability harm.\",\"duplicateOf\":\"T2\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,103 @@
+{
+  "caseId": "post2026-005",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Sub app name/icon customization used to impersonate trusted apps, causing user spoofing.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Dynamic Service Worker manifests change OS integrations post-approval, unaudited and unreviewed.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "One batch prompt approves a whole list of sub apps, hiding what the user agreed to"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Parent app installs sub apps that impersonate trusted apps in the OS launcher"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Sub apps can claim OS protocol and file handlers to intercept the user's links and documents"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Sub apps silently inherit the parent's permission grants and storage"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "remove() uninstalls sub apps with no user confirmation"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Service Worker generated manifests bypass the signed bundle integrity guarantee"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Sub apps share one storage area, so a low-trust sub app reads the suite's personal data"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Delegating the sub-apps permissions policy lets embedded frames install OS apps"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Install flooding fills the launcher and shelf with sub apps up to the platform limit"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "list() exposes the installed sub app set for fingerprinting and targeting"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Sub app code reaches the parent context and installs more sub apps, defeating the sub-app-frame restriction"
+    },
+    {
+      "id": "T12",
+      "stride": "Repudiation",
+      "title": "Installs and removals of OS-visible apps leave no attributable record of which parent IWA did it"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Service Worker builds sub app HTML and manifest from a URL path segment, injecting into the parent origin"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "A parent IWA update silently redefines already-approved sub apps' names, icons and handlers"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "Compromised streamed remote app server drives a sub app window that carries the parent's origin and permissions"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Malicious sub app code poisons the shared Service Worker cache, persistently altering the parent and all sibling sub ap…"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "remove() error codes act as an oracle for sub apps installed by other parent IWAs"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Sub app names and icons taken from manifests expose personal details in the OS launcher and taskbar"
+    }
+  ]
+}

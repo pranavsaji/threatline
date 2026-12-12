@@ -1,0 +1,93 @@
+{
+  "caseId": "post2026-001",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Non-owner/unauthorized labeling of vex-unaffected-feed drives false attestation into feed.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Unauthorized slash command comment triaged and signed as if authorized.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers attacker adding self to .vexflow OWNERS.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers stolen publish job GITHUB_TOKEN enabling direct forgery.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers stolen bridge job GITHUB_TOKEN.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Anyone able to comment a slash command can publish a signed 'not affected' attestation"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Anyone can create issues that drive bridge and publish job work"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "False not_affected statement silently suppresses scanner findings downstream"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "No defined way to revoke or supersede a published not_affected statement"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Applying the vex-unaffected-feed label is enough to drive a false attestation into the feed"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Bridge job copies attacker-controlled issue text into the VEX document fields"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Consumers cannot distinguish the official publish job's attestations from anyone else's"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Master-branch attestations misread as covering released versions"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "Attestations prove the job signed them but not which human authorized the assessment"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "External vexflow tooling executes inside the job holding the Kubernetes VEX signing identity"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Bridge job mirrors CVE analysis metadata into a public repository, exposing in-progress vulnerability reasoning"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Symbol-level govulncheck on PR HEAD runs attacker-supplied build code in the presubmit job"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Anyone can open a triage issue directly in the public kubernetes/.vexflow repository"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Public triage repository lets attackers infer which CVEs Kubernetes considers exploitable"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "Slash-command triage comments can be edited or deleted after the attestation is signed"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Symbol-level govulncheck on every presubmit lets PR volume burn CI capacity"
+    }
+  ]
+}

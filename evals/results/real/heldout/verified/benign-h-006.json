@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm login_hint selects which session becomes latest; but attack needs victim to open link and only switches already-signed-in local sessions, so harm is narrow.\",\"severity\":\"Medium\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms login_hint from deep link selects latest session; crafted link can switch active account. Needs victim to open link; allow-list limits providers, so Medium not High.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same attacker, same login_hint account-switch behaviour and harm as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"About thin test coverage of an existing check; no production change, pure process/hygiene concern.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Testability/refactoring concern about how code is structured and verified, not a concrete attack on the feature.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

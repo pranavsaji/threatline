@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-05",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds an LLM entry point where \"an LLM turns it into SQL that runs directly on the analytics database with the analyst's service credentials.\"\n\nAutomated abuse of a reachable entry point: design has a question entry point but exposure is internal and the cost/exhaustion case is already listed threat 3 — covered.\nPrivileged screens showing other people's content: design only says \"The generated SQL is shown after it runs\"; it does not state that result data is rendered in a privileged UI beyond the asking analyst — not stated, so no supportable threat.\nUnrecorded destructive/approval actions: destructive statements (threat 4) and attribution gaps (threat 6) are both listed — covered.\nCacheable personal/financial documents: design mentions no documents, pages or downloads — not present.\nAttacker text flowing into logs, exports, emails or headers: design mentions no logging, export or email path — not present.\nSingle-reviewer items: all seven restate the listed prompt-injection, shared-credential, destructive-SQL or after-the-fact-display issues — no new attack.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-05\",\n  \"sketch\": {\n    \"components\": [\"Analyst question UI\", \"LLM SQL generator\", \"SQL executor\", \"Result display\"],\n    \"dataStores\": [\"Analytics database\"],\n    \"externalServices\": [\"LLM provider\"],\n    \"trustBoundaries\": [\"Analyst to LLM prompt\", \"Service to analytics database\", \"Service to external LLM provider\"],\n    \"dataClasses\": [\"credentials\", \"pii\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": true\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

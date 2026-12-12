@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic credential-theft threat; change only unhides a link, adds no authentication surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Concerns unchecked test boxes and how the change is made, plus speculative shared CSS rule.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Lower: enumeration behaviour pre-exists on the reset endpoint; change only adds a mobile entry point to it.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Lower: unauthenticated email-sending endpoint pre-exists; change only restores the mobile link, nuisance-level reach.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Rule-based generic auth takeover; change only unhides a link, does not add or alter sign-in mechanics.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About test checkboxes/CSS implementation detail rather than feature behaviour; speculative shared-rule assumption.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design restores reset link on mobile; enumeration via differing reset responses is a concrete exposure of that entry point.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Change re-opens unauthenticated email-sending reset endpoint on mobile; flooding is specific to this named flow.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same flooding attack on same reset endpoint for same harm as T4.\",\"duplicateOf\":\"T4\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

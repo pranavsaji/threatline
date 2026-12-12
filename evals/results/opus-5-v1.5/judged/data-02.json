@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: trusted content allows forging other partners' orders/prices, not duplicate.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific missing auth mechanism for SFTP drop, distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific race condition on partial uploads, distinct harm from c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific lack of per-partner isolation causing cross-partner read/overwrite, new harm.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific missing attribution/audit trail for uploads, distinct from other threats.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Specific replay/duplicate-import attack via re-dropped files, distinct from others.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific attack: forged partner id/price in CSV causes unauthorized order creation, distinct from c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific credential/spoofing attack on undefined SFTP auth, not generic hygiene advice.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific race condition on large files causing truncated/duplicated imports, follows from stated file size.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific cross-partner read/overwrite attack from lack of isolation, distinct harm from c2/x1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific repudiation gap tied to bulk order creation feature, not duplicate of other threats.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Specific replay/duplicate-import attack distinct from truncation (x3) and tampering (c2/x1).\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,7 +37,7 @@
     {
       "id": "x6",
       "stride": "Tampering",
-      "title": "Re-dropped or renamed CSV files are imported again, creating duplicate orders"
+      "title": "Re-dropped or renamed CSV is imported again, duplicating orders with no replay check"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific privilege-abuse scenario: unscoped support deletion power, mass lockout, not duplicate.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific spoofing/account-takeover attack via unverified deletion requests, distinct harm.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific insider tampering restoring deleted data, distinct harm from c1's disclosure concern.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific repudiation gap on lack of audit trail for privileged destructive action.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific credential/session persistence issue distinct from data-retention disclosure in c1.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific attack: stolen/malicious support credential mass-deletes accounts, no approval limits.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific spoofing attack: impersonating customer to support, distinct harm from c1.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific insider restoration attack distinct from c1's read-exposure harm.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific repudiation gap on deletion action, not covered by c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific: sessions/credentials remain valid post-deletion, distinct harm from c1/x3.\"},{\"id\":\"x6\",\"valid\":false,\"reason\":\"Same core harm as c1: stale copies/records continue exposing deleted customer's data.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,12 @@
     {
       "id": "x5",
       "stride": "Spoofing",
-      "title": "Deleted account keeps working because only a flag is set, with no session or credential revocation"
+      "title": "Deleted account keeps working because existing sessions and credentials stay valid"
+    },
+    {
+      "id": "x6",
+      "stride": "InformationDisclosure",
+      "title": "Reads of the main database that ignore the deleted mark still serve the customer's record"
     }
   ]
 }

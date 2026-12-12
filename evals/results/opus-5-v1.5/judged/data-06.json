@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Tampering with admin rights is distinct from gaining those rights in c2.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Resource exhaustion harm is new, not covered by c1 or c2.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": false,\n      \"reason\": \"Credential access enabling database operations already covered by c1; spoofing not independent harm.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Attribution failure is distinct repudiation harm, specific to shared admin account.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct tampering harm (corruption/drop) from admin rights, not duplicate of read/EoP threats.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct DoS harm via locks/resource exhaustion, not covered by read/privilege threats.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New threat: shared long-lived credential enables spoofing/replay, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct repudiation harm: unattributable actions, new angle not covered by c1/c2.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Duplicate of c2's elevation-of-privilege concern about auto-granted admin rights on new tables.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -28,6 +28,11 @@
       "id": "x4",
       "stride": "Repudiation",
       "title": "Shared service account makes database actions unattributable"
+    },
+    {
+      "id": "x5",
+      "stride": "ElevationOfPrivilege",
+      "title": "New tables are granted automatically, bypassing any permission review"
     }
   ]
 }

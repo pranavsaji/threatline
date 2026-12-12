@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only lowers a log level; tables are skipped by pre-existing config behaviour, and no concrete attacker action on the feature is shown.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Change directly alters the only signal that proto audit tables were skipped; but WARN is still logged and harm requires an insider abusing the cluster, so lower severity.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

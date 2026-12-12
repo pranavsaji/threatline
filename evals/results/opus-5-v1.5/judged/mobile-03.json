@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: session inheritance causing wrong authorship/sync identity, not just reading cached data.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct from c2: scope creep across shifts/wards vs device theft, different cause and harm.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific tampering attack on sync trust/validation, new mechanism not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific conflict-resolution data-loss scenario, distinct from authorship and disclosure threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific long-term revocation/wipe gap, distinct from shift-handover session issue in x1.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: session inheritance causing wrong-identity writes/reads, distinct from c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New harm: broad unscoped cache exposure across patients/wards, beyond c2's device-theft scenario.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New attack: tampering via unvalidated sync payloads corrupting server records.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New issue: conflict handling causing silent data loss, distinct from tampering/disclosure threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New issue: offline cache surviving revocation, invisible access, distinct from c2's theft scenario.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,7 @@
     {
       "id": "x5",
       "stride": "ElevationOfPrivilege",
-      "title": "Revoked nurse or retired tablet keeps a working offline copy of medical histories"
+      "title": "Offline cache keeps serving patient records after access is revoked, with no way to withdraw it"
     }
   ]
 }

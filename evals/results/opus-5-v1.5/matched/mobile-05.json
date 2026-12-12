@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"Both describe unauthorized access to driver location and phone via delivery id.\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe spoofed GPS updates accepted without authentication.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same flaw: unauthenticated delivery id exposes driver location and phone.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Same spoofed GPS attack via driver faking location to mislead system.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -28,6 +28,26 @@
       "id": "T4",
       "stride": "InformationDisclosure",
       "title": "No stated end to tracking, so drivers are followed home after the delivery"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Driver phone number returned to customers who only need a map pin"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Driver fakes own GPS to claim arrival or stay in a job zone"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Driver location and phone number responses stored by browsers or shared proxies"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "No record of who looked up a driver's live location"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Same compression-length side channel leaking plaintext via ciphertext size.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Same unauthenticated/tampered etcd bytes driving unbounded decompression bomb.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses APF LIST memory admission undercounting compressed objects.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both describe compress-then-encrypt length side channel leaking plaintext compressibility.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe unauthenticated/tampered etcd bytes triggering unconditional decompression bomb causing DoS.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses APF LIST memory admission under-counting for compressed objects.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,7 +47,32 @@
     {
       "id": "T8",
       "stride": "DenialOfService",
-      "title": "Fixed 64 KiB framing headroom can be too small, making previously accepted writes fail"
+      "title": "Fixed 64 KiB framing headroom ignores actual envelope and key size, so large writes fail"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Operator-writable config file silently changes the at-rest format for Secrets, with no feature gate"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Production objects pulled from RequestResponse audit events into a benchmarking dataset"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Wildcard `*.*` entry silently enrolls new and secret-bearing resources into compression"
+    },
+    {
+      "id": "T12",
+      "stride": "Repudiation",
+      "title": "No record of which apiserver wrote which at-rest format for a given object"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "On unencrypted clusters a planted 0x00 frame in etcd makes a live object permanently unreadable"
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "caseId": "api-06",
+  "stage": "judge",
+  "promptVersion": "judge-v1",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct repudiation harm: inability to attribute/deny abuse, not just impersonation itself.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS angle: rotation causes fleet-wide outage, not covered by c1/c2/c3.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Same shared-secret impersonation/cross-service replay harm as c1; audience framing is duplicate.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Assumes low-entropy secret not stated in design; speculative beyond given design.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "x1",
+      "stride": "Repudiation",
+      "title": "Internal calls cannot be attributed to a specific service, so abuse leaves no usable record"
+    },
+    {
+      "id": "x2",
+      "stride": "DenialOfService",
+      "title": "Changing the shared secret breaks authentication for services still holding the old value"
+    },
+    {
+      "id": "x3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Tokens reusable across services because no audience is bound to them"
+    },
+    {
+      "id": "x4",
+      "stride": "Tampering",
+      "title": "Offline brute force or dictionary attack on the HS256 secret"
+    }
+  ]
+}

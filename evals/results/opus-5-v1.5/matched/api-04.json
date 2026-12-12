@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"Both describe SSRF to internal services and cloud metadata from within VPC\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe resource exhaustion from oversized or slow images\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same SSRF attack reaching internal metadata/services causing information disclosure.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Same resource exhaustion from oversized/slow images causing DoS.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -38,6 +38,26 @@
       "id": "T6",
       "stride": "ElevationOfPrivilege",
       "title": "Service acts as a confused deputy to reach internal endpoints that require no authentication"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Open forward proxy: service fetches arbitrary third-party URLs, burning egress and reputation"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacker-supplied bytes exploit the image decoder, running code next to internal databases"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Non-image responses and error details leak internal content back to the caller"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Fetched internal content cached or served to later callers"
     }
   ]
 }

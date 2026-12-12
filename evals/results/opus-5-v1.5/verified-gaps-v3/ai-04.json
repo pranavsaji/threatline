@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-04",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design gives agent internet-sourced email input plus forward tool; injection exfiltrates inbox data.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Summaries are what sales team reads; crafted email can mislead approvals of sends.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Publicly reachable inbox triggers LLM calls per email; flooding causes cost and triage backlog.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Shared inbox context can bleed other customers' data into replies to outside senders.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names agent sends on behalf of sales team; no attribution of agent vs human sends.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Spoofed sender identity is a distinct attack from injection; design describes no sender verification.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: attacker content relayed outward to third parties under trusted sales identity.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

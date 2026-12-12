@@ -1,0 +1,11 @@
+{
+  "caseId": "data-04",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm unencrypted backups in a bucket shared with reporting team; broad plaintext DB exposure.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names nightly backups in a shared bucket with no retention or immutability; deletion destroys recovery points.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Shared write access to backup objects with no integrity check enables poisoned restore; distinct from deletion.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Specific: design grants second team standing access to full plaintext backups with no object access logging.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

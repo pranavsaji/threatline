@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-03",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states agent ingests issue comments/repo text and runs shell plus pushes with org-wide write token; prompt injection is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Over-broad token scope is named in design; blast radius across all repos is a distinct design concern.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Shell access on host holding org-wide token enables credential and source exfiltration; distinct harm from hijack-and-push.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Agent pushing branches with write-all token reaching shipped code without review is a distinct tampering path.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names agent runs shell/build cycles with no budget; resource exhaustion via baited issues is specific.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Shared token for all agent commits removes attribution of who requested a damaging change; design names the shared token.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

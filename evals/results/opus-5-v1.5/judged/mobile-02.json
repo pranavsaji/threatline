@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: backend trust of client-supplied values, distinct from UI deception in c1.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New attack: missing re-auth/step-up before payment, distinct from phishing/spoofing in c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New DoS harm from repeated link triggering, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New repudiation/logging gap distinct from theft itself in c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New disclosure via URL persistence in history, distinct from prior threats.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct: server-side trust of client-supplied values, not covered by c1's UI trickery.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct: lack of re-auth/step-up enabling local or automated confirmation, not duplicate of c1.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New DoS angle from repeated link triggering, not covered elsewhere.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New repudiation/logging gap distinct from fraud mechanics already counted.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New disclosure vector via URL persistence in history/logs, not covered by c1/c2.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"New overlay/tapjacking attack vector distinct from c1's social-engineering and c2's spoofing.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"New enumeration/info-disclosure threat about payee existence, distinct from others.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,17 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "Payee and amount sit in a URL that persists in browser and device history"
+      "title": "Payee and amount travel as URL parameters that persist in history, referrers and logs"
+    },
+    {
+      "id": "x6",
+      "stride": "Tampering",
+      "title": "Overlay or tapjacking turns the pre-filled confirmation into an unseen tap"
+    },
+    {
+      "id": "x7",
+      "stride": "InformationDisclosure",
+      "title": "Deep link lets an outsider confirm whether a payee exists and learn their name"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: no revocation after leak, separate from enumeration/bucket exposure threats.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific cost/DoS attack via unrestricted anonymous download/upload, not previously counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific stored XSS via uploaded HTML/SVG served from app origin, distinct attack vector.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific repudiation gap: no access logging/attribution for anonymous viewers, distinct harm.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific caching/crawler exposure beyond intended recipient, distinct from enumeration/bucket threats.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: no revocation mechanism for leaked links, not just link guessing.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific resource-exhaustion/cost attack via unrestricted uploads/downloads, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific stored-XSS attack via HTML/SVG upload leading to session theft, new mechanism.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct repudiation/lack-of-audit-trail issue not covered by disclosure threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific crawler/indexing exposure mechanism distinct from enumeration or bucket misconfig.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Specific caching/proxy persistence issue distinct from other disclosure threats.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,12 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "Crawlers, link previews and shared caches store and republish documents behind public links"
+      "title": "Crawlers and link-preview bots index shared documents into public search results"
+    },
+    {
+      "id": "x6",
+      "stride": "InformationDisclosure",
+      "title": "Shared documents stored by shared browsers, proxies and CDNs outlive the intended viewer"
     }
   ]
 }

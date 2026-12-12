@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-025",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design's quoted stateless ETA formula divides by P_done, which is zero on first report; breaks client progress display.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
