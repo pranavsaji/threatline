@@ -1,0 +1,11 @@
+{
+  "caseId": "data-05",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shows support deleting accounts directly in main DB with no scoping or approval; mass deletion abuse is concrete.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote explicitly leaves warehouse, log and backup copies intact after deletion; personal data remains readable.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names customer deletion requests actioned by support with no verification step; attacker can delete victim's account.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Retained full copies plus flag-only deletion allow insider restoration of deleted personal data; distinct from mere retention.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Specific to this manual privileged deletion action; no record of requester, verification or acting agent.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Flag-only deletion with no session or token revocation lets existing credentials keep accessing the account.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

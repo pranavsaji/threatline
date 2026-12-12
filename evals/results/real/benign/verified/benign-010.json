@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Log message wording fix; swapped label values in a warning are hygiene with no attacker action or exposed surface.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is fixing a pre-existing swapped log label; wrong wording in a log message, not an attack on feature behaviour.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

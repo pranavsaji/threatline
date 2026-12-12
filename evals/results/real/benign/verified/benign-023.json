@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a flaky test failure; the ticket is test triage, not a feature change, and any limiter weakness is pre-existing.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only an intermittently failing test; ticket has no design or feature change, so this is test-flakiness, not a feature behaviour threat.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

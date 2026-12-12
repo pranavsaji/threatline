@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a fragment about CLI model/effort flags; no evidence the change adds or alters an agent reading untrusted text.\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is PR-author attestation wording about tool/model used, not a design adding agent tools or privileges.\",\"duplicateOf\":null}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a stray fragment about model/effort labels; no agent reading untrusted text in this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote concerns an authorship/tool-disclosure attestation statement, not agent tool invocation surface.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

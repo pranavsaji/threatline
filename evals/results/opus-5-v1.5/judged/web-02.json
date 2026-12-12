@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific spam/phishing abuse of public link-posting feature, distinct from c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct info-disclosure via attacker image URLs tracking visitors, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"CSRF on post/delete endpoints is distinct attack vector from XSS/authz issues already counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct repudiation issue: no audit trail for deletions, not covered by c2's authz gap.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific spam/phishing abuse of public link posting, distinct from XSS/CSRF threats counted.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific tracking-pixel info disclosure via attacker-controlled image URLs, not duplicate.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"CSRF on post/delete endpoints is distinct attack from c2's missing authz, new vector.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of c1's XSS harm: script runs in moderator browser, takes over moderator actions.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific phishing impersonation via styled links/images distinct from XSS and spam threats.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Specific DoS via oversized/nested comment content degrading rendering, not generic.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,8 +26,18 @@
     },
     {
       "id": "x4",
-      "stride": "Repudiation",
-      "title": "Moderator comment deletions leave no record of who deleted what"
+      "stride": "ElevationOfPrivilege",
+      "title": "Comment script runs inside the moderator admin screen and abuses moderator powers"
+    },
+    {
+      "id": "x5",
+      "stride": "Spoofing",
+      "title": "Links and images in comments let an attacker impersonate the shop to shoppers"
+    },
+    {
+      "id": "x6",
+      "stride": "DenialOfService",
+      "title": "Unbounded comment size and markup depth degrade every product page render"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1/c2 leaked-link exposure of salary/health data already counted.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Same row-level exposure harm as c1; not a distinct attack.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New harm: DoS via repeated queries exhausting warehouse compute, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: repudiation/misattribution in logs, distinct from access-control bypass threats.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New attack vector: caching/back-button exposure to non-link-holders, distinct from link sharing.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1/c2: link-based exposure of salary/health data already counted.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1: row-level salary/health exposure to any link holder already counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New harm: cost/availability impact from unbounded repeated queries, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: log attribution/repudiation issue distinct from access-bypass threats already counted.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New attack: client-side parameter tampering to widen query scope, not covered by c1/c2.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -31,8 +31,8 @@
     },
     {
       "id": "x5",
-      "stride": "InformationDisclosure",
-      "title": "Salary and health-plan dashboard pages left in browser or shared proxy caches"
+      "stride": "Tampering",
+      "title": "Viewers can edit dashboard filters or parameters to query tables the analyst can reach"
     }
   ]
 }

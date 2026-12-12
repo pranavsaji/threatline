@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe tunnel reaching arbitrary/unintended control-plane destinations beyond intended KAS target.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic tunnel reaching arbitrary control-plane destinations beyond KAS, undefined allow-list.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -57,12 +57,12 @@
     {
       "id": "T10",
       "stride": "Spoofing",
-      "title": "Stolen node-provisioned tunnel credential lets an attacker impersonate an agent from outside the cluster"
+      "title": "Agent tunnel credential left on the worker node file-system can be stolen to impersonate an agent"
     },
     {
       "id": "T11",
       "stride": "DenialOfService",
-      "title": "A hostile pod opens unlimited tunnel connections, exhausting the shared Konnectivity Server for other nodes"
+      "title": "Each local TCP connection opens a new server-side connection, letting one node starve the shared Konnectivity Server"
     },
     {
       "id": "T12",
@@ -81,21 +81,11 @@
     },
     {
       "id": "T15",
-      "stride": "Tampering",
-      "title": "Static pod or systemd agent sits outside cluster controls, so a node-image or manifest change goes unnoticed"
-    },
-    {
-      "id": "T16",
-      "stride": "DenialOfService",
-      "title": "Agent bind-address inside private ranges can hijack or blackhole legitimate node traffic"
-    },
-    {
-      "id": "T17",
       "stride": "DenialOfService",
       "title": "Server-side per-connection dialling turns node traffic into connection pressure on the KAS secure-port"
     },
     {
-      "id": "T18",
+      "id": "T16",
       "stride": "Repudiation",
       "title": "Node-side proxy configuration changes leave no cluster-visible record"
     }

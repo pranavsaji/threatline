@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Broadest match: unscoped grant lets any From-namespace object access all referent namespace secrets, weakening isolation.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat discusses general weakening of namespace isolation as a design-level tradeoff/concern.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,46 +41,56 @@
     },
     {
       "id": "T7",
-      "stride": "InformationDisclosure",
-      "title": "Brief grant is enough: deleting it leaves a permanent cross-namespace copy of production data"
+      "stride": "Tampering",
+      "title": "Changed default for `group` means a migrated grant silently matches a different set of objects"
     },
     {
       "id": "T8",
-      "stride": "Repudiation",
-      "title": "No record of which object in the From namespace actually consumed a grant"
+      "stride": "Spoofing",
+      "title": "Kind-to-resource mismatch lets a reference be satisfied by the wrong object type"
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "Grant names a From resource and namespace, not an object, so any object of that kind in that namespace inherits it"
+      "stride": "Repudiation",
+      "title": "No record of which objects actually consumed a grant"
     },
     {
       "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Revoking a grant does not take back data already copied across namespaces"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "A service grant lets another namespace route public traffic to internal-only workloads"
+    },
+    {
+      "id": "T12",
       "stride": "Spoofing",
       "title": "Granted TLS Secret lets a Gateway in another namespace serve a hostname it does not own"
     },
     {
-      "id": "T11",
+      "id": "T13",
       "stride": "Tampering",
       "title": "The shared enforcement library is a single point of trust for every controller's namespace boundary"
     },
     {
-      "id": "T12",
+      "id": "T14",
       "stride": "ElevationOfPrivilege",
       "title": "Kind-to-Resource translation mismatch can match a different resource than the grant intended"
     },
     {
-      "id": "T13",
+      "id": "T15",
       "stride": "Tampering",
       "title": "Changing the default for Group means grants copied from Gateway API silently point at core resources"
     },
     {
-      "id": "T14",
+      "id": "T16",
       "stride": "DenialOfService",
       "title": "Grant churn forces every consuming controller to tear down and rebuild cross-namespace data-plane config"
     },
     {
-      "id": "T15",
+      "id": "T17",
       "stride": "ElevationOfPrivilege",
       "title": "Revocation depends on a live controller, so a stalled controller leaves granted access in force indefinitely"
     }

@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a test-refactor note about combining reset-email steps; no personal data access control surface in this change.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only describes consolidating test spec steps; no customer data access surface added or changed by this change.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About test coverage in the consolidated spec, i.e. how the change is made, not feature behaviour.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Concerns a spec typo and test coverage blind spot; pre-existing and about testing, not feature behaviour.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

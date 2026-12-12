@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": false,\n      \"reason\": \"Design states 'customers download' which implies authentication; contradicts c1's authenticated model\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Specific DoS via scripted PDF generation abuse following from sequential IDs and PDF endpoint\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Specific information disclosure via ID enumeration distinct from c1's content access\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Specific repudiation and detection harms material to sensitive data downloads with predictable IDs\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct: no auth at all vs c1's cross-account access by authenticated user.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New harm: DoS via bulk PDF rendering, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New harm: enumeration reveals business metrics, distinct from data harvest in c1.\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Largely duplicates c1's harvesting scenario; lack-of-logging is generic hygiene add-on.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -27,7 +27,7 @@
     {
       "id": "x4",
       "stride": "Repudiation",
-      "title": "No download audit record, so an invoice data leak cannot be attributed or scoped"
+      "title": "No record of who downloaded which invoice, so scraping cannot be detected or scoped"
     }
   ]
 }

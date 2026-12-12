@@ -1,0 +1,43 @@
+{
+  "caseId": "data-07",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Covers passwords (and T4 covers payment); T2 best matches password/credential disclosure in logs.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Log injection via caller-supplied body content forging/poisoning log records.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "One year of full bodies keeps every customer's personal data exposed long after it is needed for debugging"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Passwords from login requests are written to the central log system in clear text"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Session tokens captured in logged bodies let a log reader act as any user"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Full payment details are copied into logs, putting card data in a system not built for it"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Logging every full body lets a caller drive log storage cost and volume"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Caller-supplied body content forges or poisons log records in the central log system"
+    }
+  ]
+}

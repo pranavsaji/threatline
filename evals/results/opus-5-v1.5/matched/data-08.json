@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"Both describe unrestricted SQL access reading unauthorized production data via the editor\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T3\",\n      \"reason\": \"Both describe resource exhaustion from unbounded heavy queries overloading the replica\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe free SQL editor reading unrestricted production data via unlimited queries.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe unbounded ad-hoc queries overloading/saturating the replica causing DoS.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -15,9 +15,29 @@
       "title": "Free-form SQL lets a business user read every table in the production replica"
     },
     {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Shared database account may allow writes, DDL or access to other databases"
+    },
+    {
       "id": "T3",
       "stride": "DenialOfService",
       "title": "Unbounded ad-hoc queries exhaust the replica and stall replication"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "No record of which person ran which query against production data"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "No stated sign-in or entitlement check on the SQL editor endpoint"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Query results and saved reports can be shared or exported without controls"
     }
   ]
 }

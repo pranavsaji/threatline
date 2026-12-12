@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-011",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design's quoted refresh-at-boundaries control stands in the way, so leak requires an implementation slip; harm limited to stale buffer contents\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

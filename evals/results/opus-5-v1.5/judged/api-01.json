@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1/c2 attack vector: guessing/leaked key grants full access, same harm.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c3/c1 harm: unthrottled bulk data export already implied by DoS/key theft threats.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New angle: lack of attribution/rotation blocks investigation, distinct from access threats.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New attack vector: caching infrastructure exposes data to unauthenticated parties, distinct from log leakage.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Overlaps c3 unthrottled guessing/c2 key compromise; brute force not materially distinct harm.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c3's data-heavy exhaustion and c1/c2's full data read access harm.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New angle: lack of attribution/accountability from shared, non-rotating keys, distinct harm.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New attack vector: shared caching of key-authenticated URLs exposing data without key.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New issue: no scoping/least privilege, distinct from expiry/leak/DoS threats already listed.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -27,7 +27,12 @@
     {
       "id": "x4",
       "stride": "InformationDisclosure",
-      "title": "Order and customer email responses cached by browsers, shared proxies or CDNs"
+      "title": "Order and email responses authenticated by URL key can be stored and re-served by shared caches"
+    },
+    {
+      "id": "x5",
+      "stride": "ElevationOfPrivilege",
+      "title": "One key grants everything the partner has, with no scoping"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "web-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design stores rich-text comments rendered to all visitors; stored XSS concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Link posting on public pages plus manual moderation supports spam/phishing flooding.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Delete action described with no server-side authorization; any user could delete site-wide comments.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attacker-controlled image URLs in rendered comments leak visitor IP/user-agent.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Post and delete endpoints rely on ambient session; CSRF forces victim actions.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Generic flooding of authenticated comment endpoint; overlaps T2's bulk posting abuse.\",\"duplicateOf\":\"T2\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design names moderator deletion with no audit record; specific repudiation of deletions.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-05",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states map endpoint keyed on delivery id returning driver location and phone; no authorization named.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design has client-pushed GPS with no stated binding to driver session; spoofed updates for other drivers.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Ten-second updates per driver plus live polling is named in design; ingest saturation plausible.\",\"severity\":\"Medium\",\"severityReason\":\"Reach limited to tracking availability, not sensitive data or money.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Continuous reporting and current-location endpoint with no stated stop condition; customer tracks driver after delivery.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly returns driver phone number to customers; excessive personal data exposure of workers.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Self-reported GPS is sole position source; driver spoofs location to fake arrival, distinct from T2's cross-driver spoofing.\",\"severity\":\"Medium\",\"severityReason\":\"Harm limited to one delivery's accuracy and disputes, not many users' data.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "api-03",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds a public entry point that mutates payment state: \"Our payment webhook endpoint receives events from the payment provider and marks orders as paid. The endpoint is public and accepts any JSON body with an order id and status.\"\n\nAutomated abuse of anything reachable: present — \"The endpoint is public\" — covered by listed threats 5 (flooding) and 7 (order id enumeration).\nStaff/admin screens showing user-supplied content: not present in the design (no admin or support screen is described).\nPrivileged actions with no record of who did it: present — orders are marked paid with no recorded source — covered by listed threat 6.\nPersonal/financial pages cacheable by browsers, proxies or CDNs: not present; the design describes only an inbound POST webhook, no page or document served to a user.\nAttacker-controlled text reaching logs, CSV/exports, emails, headers or another system: design says only \"accepts any JSON body with an order id and status\" and that it \"marks orders as paid\" — no log, export, email or downstream text sink is stated; would depend on build details, so not reported.\nUnconfirmed single-reviewer threat (order id lets attacker act on other customers' orders): real but it is the same weakness and harm as listed threats 1 and 2 (forged body marks arbitrary orders paid) — not a gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-03\",\n  \"sketch\": {\n    \"components\": [\"public payment webhook endpoint\", \"order store update logic\"],\n    \"dataStores\": [\"orders\"],\n    \"externalServices\": [\"payment provider\"],\n    \"trustBoundaries\": [\"internet -> public webhook endpoint\"],\n    \"dataClasses\": [\"payment\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

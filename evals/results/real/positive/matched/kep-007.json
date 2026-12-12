@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe cached/trusted credentials allowing continued image use after revocation.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification, granting cross-tenant access by default.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe trusted-forever credentials allowing revoked access to persist.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing credential verification for any tenant.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,18 +46,18 @@
     },
     {
       "id": "T8",
-      "stride": "Spoofing",
-      "title": "Kubelet becomes a registry credential-testing oracle for tenants"
+      "stride": "DenialOfService",
+      "title": "Unbounded per-credential pull records let tenants fill the kubelet directory on a node"
     },
     {
       "id": "T9",
-      "stride": "Repudiation",
-      "title": "No event when verification is skipped by policy or allowlist, so cross-tenant image use is untraceable"
+      "stride": "DenialOfService",
+      "title": "Lost or rejected credential records permanently block all Never-policy pods on a node"
     },
     {
       "id": "T10",
-      "stride": "Tampering",
-      "title": "Forced re-pull of IfNotPresent images lets a swapped registry tag replace already-verified content"
+      "stride": "Repudiation",
+      "title": "No record of which credential or exemption authorised an image, so cross-tenant use is untraceable"
     },
     {
       "id": "T11",
@@ -76,21 +76,16 @@
     },
     {
       "id": "T14",
-      "stride": "Tampering",
-      "title": "Disabling the feature gate or setting NeverVerify silently restores the unverified behavior"
-    },
-    {
-      "id": "T15",
       "stride": "DenialOfService",
       "title": "Unbounded growth of the persisted pull-authentication files fills the kubelet directory"
     },
     {
-      "id": "T16",
+      "id": "T15",
       "stride": "Spoofing",
       "title": "A spoofed registry endpoint satisfies the credential re-check for a private image"
     },
     {
-      "id": "T17",
+      "id": "T16",
       "stride": "Repudiation",
       "title": "No record of who changed the verification policy or allowlist on a node"
     }

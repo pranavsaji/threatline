@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-003",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: restore spec only 'equivalent', attacker-controlled container wraps restored memory; distinct from listed UID threat.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Only annotation stated immutable; editing generated claim drops system-owned narrowing constraints before allocation.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states GPU memory staged into host memory; repeated checkpoints exhaust node RAM, evicting co-tenants.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design commits full checkpoint archives to node directory with no quota; tenant fills disk, evicts Pods.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Operational mistake/missing feature from driver upgrade; no attacker.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Requires node/provisioning root, a position already granting control over the GPU stack; also overlaps driver-attribute spoofing.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Missing record of who checkpointed/restored another team's memory; design records requirements but no actor identity.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Status exposes driver stack ID and GPU capacities to any namespace reader, aiding targeting of vulnerable drivers.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

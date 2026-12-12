@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm quadratic selection work on large nested groups in shared scenes; crafted scene hangs victim's editor.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes confirm quadratic selection work on nested groups; crafted shared scene can hang a victim's editor.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Speculative about how the work budget might be implemented; quotes only name a regression test, not truncating behavior.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

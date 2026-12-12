@@ -1,0 +1,11 @@
+{
+  "caseId": "api-05",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states org id comes from request body; cross-tenant PII export is concrete.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names admin-only intent with no role check described; bulk PII to any member.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names the export endpoint; repeated full-directory exports are an expensive specified operation.\",\"severity\":\"Medium\",\"duplicateOf\":null},{\"id\":\"T4\",\"keep\":true,\"reason\":\"CSV export of user-supplied names is in design; formula injection hits admin opening file.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same bulk PII export via admin privilege as T2/T1; no distinct attack or fix.\",\"duplicateOf\":\"T2\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Specific: design names bulk PII export with attacker-controlled org id and no export record.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Caching of the PII CSV the design serves is specific to this document.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

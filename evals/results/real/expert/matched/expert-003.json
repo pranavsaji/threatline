@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers PSK stored insecurely in container env vars as disclosure risk.\"},\n{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both describe shared static key letting any holder spoof/impersonate any client.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers cross-admin unauthorized model modification lacking store scoping.\"},\n{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers unauthenticated playground exposing models.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers Helm chart container privilege escalation.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers mutable-tag third-party image dependency tampering.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"Brute-force on fixed tokens already uniquely matched by T2 to E2; no separate match.\"},\n{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers server fingerprinting via playground/API shape.\"},\n{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat addresses PII stored directly in tuples as disclosure.\"},\n{\"expected\":\"E10\",\"reported\":\"T7\",\"reason\":\"Both describe repudiation from inability to attribute writes/deletes to an actor.\"},\n{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Both describe resource exhaustion/DoS against the shared authorization server.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers tuple ordering/id collision or crypto evaluation guarantees.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers AES-GCM key derivation side-channel vulnerability.\"}\n]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"PSK leaked via env vars/config lets attacker impersonate all clients.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Shared PSK can be obtained/brute-forced to spoof clients; T2 already matched to E1, no other fits.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses admin modifying models they don't own specifically.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers unauthenticated playground exposure.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers Helm chart container privilege level.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers mutable third-party image tag pinning.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Already used; no separate match for fixed token brute force.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers fingerprinting via playground/API shape.\"},{\"expected\":\"E9\",\"reported\":\"T6\",\"reason\":\"Enumeration via queries exposes PII like group membership/user identities.\"},{\"expected\":\"E10\",\"reported\":\"T8\",\"reason\":\"Audit log gaps let operations be denied/unnoticed, matching repudiation via disabled logs.\"},{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Expensive queries causing DoS matches general DDoS concern on authorization server.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat addresses tuple ordering/id collision crypto guarantees.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers AES-GCM key derivation side channels.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -41,48 +41,48 @@
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "Permission grants and deletions cannot be attributed to the client or operator that made them"
+      "stride": "ElevationOfPrivilege",
+      "title": "An authenticated client can write any tuple for any store, granting itself owner on any object"
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Store delete API lets any accepted client destroy the authorization data every application depends on"
+      "stride": "Repudiation",
+      "title": "Store deletion and model creation leave no record of which client or operator did it"
     },
     {
       "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Any accepted caller can delete another team's store and break all its access checks"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Direct datastore and migration access rewrites permissions without any API check"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Model management API lets a client publish a permissive authorization model for the whole store"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Access decisions depend on condition context supplied by the calling client"
+    },
+    {
+      "id": "T13",
       "stride": "ElevationOfPrivilege",
       "title": "Any accepted client can create a permissive authorization model that grants itself access everywhere"
     },
     {
-      "id": "T10",
-      "stride": "Tampering",
-      "title": "Direct MySQL/Postgres access lets an insider rewrite tuples and models, bypassing the server entirely"
-    },
-    {
-      "id": "T11",
+      "id": "T14",
       "stride": "InformationDisclosure",
       "title": "Tuples, tokens and check results travel over plain HTTP/gRPC between applications and the server"
     },
     {
-      "id": "T12",
-      "stride": "DenialOfService",
-      "title": "Unbounded tuple writes let a client fill the shared datastore and stall authorization for all applications"
-    },
-    {
-      "id": "T13",
-      "stride": "Tampering",
-      "title": "Compromised helm chart or server image deploys an OpenFGA with authentication set to none"
-    },
-    {
-      "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Datastore migration by an operator can corrupt or lock the authorization data every application depends on"
-    },
-    {
       "id": "T15",
       "stride": "DenialOfService",
-      "title": "Loss of the IdP JWKS endpoint stops every client from authenticating to the authorization service"
+      "title": "Unbounded tuple writes let a client fill the shared datastore and stall authorization for all applications"
     },
     {
       "id": "T16",
@@ -93,11 +93,6 @@
       "id": "T17",
       "stride": "InformationDisclosure",
       "title": "stores:list exposes every team's stores and models to any accepted client"
-    },
-    {
-      "id": "T18",
-      "stride": "Spoofing",
-      "title": "A compromised OpenFGA SDK in client applications can leak credentials or forge allowed answers"
     }
   ]
 }

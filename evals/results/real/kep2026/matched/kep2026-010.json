@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses malformed manifest causing silent unloaded/unprotected state.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"T4 matches: excluding auth/authz virtual resources removes existing webhook protection on them.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both cover manifest write/edit causing policies to silently fail to load, leaving cluster unprotected.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe webhook exclusion of auth/authz virtual resources removing existing webhook protection on those resources.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,17 +52,17 @@
     {
       "id": "T9",
       "stride": "InformationDisclosure",
-      "title": "Admission review bodies, including Secret contents, are sent out of the cluster to external URL webhooks"
+      "title": "Static webhook credentials on disk cannot be rotated or revoked through the API"
     },
     {
       "id": "T10",
-      "stride": "InformationDisclosure",
-      "title": "Long-lived static webhook credentials sit in files and cannot be rotated or revoked through the API"
+      "stride": "DenialOfService",
+      "title": "Manifest self-protection policy can permanently lock all admission resources with no API remedy"
     },
     {
       "id": "T11",
-      "stride": "DenialOfService",
-      "title": "A manifest self-protection policy can permanently freeze admission resources with no API remedy"
+      "stride": "InformationDisclosure",
+      "title": "Full admission review bodies are sent off-cluster to a URL-only webhook endpoint"
     },
     {
       "id": "T12",

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorized caller connects to signer socket and mints tokens for privileged accounts.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Compromised/unverified signer returns tokens with altered claims/headers, no validation step.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorized local caller connects to signer socket and mints tokens for arbitrary service accounts.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Compromised/buggy signer returns JWT with altered claims or weakened alg, unvalidated by kube-apiserver.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -16,43 +16,43 @@
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Credentials or secrets leaked"
-    },
-    {
-      "id": "T3",
       "stride": "ElevationOfPrivilege",
       "title": "Filesystem socket setup breaks kube-apiserver pod isolation via root init container and shared group"
     },
     {
-      "id": "T4",
+      "id": "T3",
       "stride": "ElevationOfPrivilege",
       "title": "Legacy token support option leaves non-expiring tokens and static signing keys on disk"
     },
     {
-      "id": "T5",
+      "id": "T4",
       "stride": "Spoofing",
       "title": "kube-apiserver does not authenticate the external signer, so an attacker can squat the socket and become the cluster's…"
     },
     {
-      "id": "T6",
+      "id": "T5",
       "stride": "Spoofing",
       "title": "Stale public key cache keeps accepting tokens signed by rotated or revoked keys"
     },
     {
-      "id": "T7",
+      "id": "T6",
       "stride": "Tampering",
       "title": "Tokens returned by the signer are not validated, letting a compromised signer forge arbitrary claims"
     },
     {
-      "id": "T8",
+      "id": "T7",
       "stride": "DenialOfService",
       "title": "Unavailable or slow external signer stops all service account token issuance and authentication cluster-wide"
     },
     {
-      "id": "T9",
+      "id": "T8",
       "stride": "Repudiation",
       "title": "No attribution for signing requests, so forged-token issuance cannot be traced"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Cutover or rollback between file keys and external signer invalidates all live tokens cluster-wide"
     },
     {
       "id": "T10",
@@ -61,26 +61,16 @@
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Compromised signer plugin image or dependency becomes the cluster's token authority and gains host root"
-    },
-    {
-      "id": "T12",
       "stride": "DenialOfService",
       "title": "Token requests amplify into per-request HSM or cloud KMS calls, exhausting quota and running up cost"
     },
     {
-      "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "KMS credentials held by the signer let an attacker mint cluster tokens from outside the cluster"
-    },
-    {
-      "id": "T14",
+      "id": "T12",
       "stride": "InformationDisclosure",
       "title": "Service account claim metadata leaves the cluster to a third-party KMS on every signing request"
     },
     {
-      "id": "T15",
+      "id": "T13",
       "stride": "Repudiation",
       "title": "Retired local keys can stay trusted inside a combining signer with no record in the cluster"
     }

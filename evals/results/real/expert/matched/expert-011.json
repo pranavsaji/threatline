@@ -4,11 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Compromised build/CI pipeline silently replacing code to exfiltrate user input matches.\"},{\"expected\":\"E2\",\"reported\":\"T8\",\"reason\":\"Local access to browser reading unencrypted local storage data at rest.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Person-in-browser reading/modifying stored input via crafted URL/import overwriting workspaces.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Write access to S3 bucket allows modifying code to exfiltrate user input.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying CloudFront origin configuration.\"},{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Look-alike domain/fork tricking users into illegitimate endpoint matches spoofing threat.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat describes DDoS causing unavailability of the tool.\"},{\"expected\":\"E8\",\"reported\":\"T13\",\"reason\":\"Unauthenticated public CloudFront/S3 enabling excessive cost via high-volume requests.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Already matched to E1; no separate npm dependency injection threat remains.\"},{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Malicious JSON import with script tags causing XSS exfiltration of local storage.\"},{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat covers researcher publicly disclosing XSS via UI input.\"},{\"expected\":\"E12\",\"reported\":\"T15\",\"reason\":\"Malicious PR/pipeline merge leading to exfiltration; closest match to repo-based code injection.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat specifically covers vulnerable 3rd party package exploitation.\"},{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No reported threat covers forked deployment without restrictions exposing added data.\"},{\"expected\":\"E15\",\"reported\":\"T14\",\"reason\":\"Unexpected datatype/oversized input via DOM/import causing availability issues, closest match.\"},{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat covers disabling client-side validation regex via DevTools to demonstrate XSS.\"},{\"expected\":\"E17\",\"reported\":\"T14\",\"reason\":\"Already matched; no separate unexpected schema causing DoS until cleared.\"},{\"expected\":\"E18\",\"reported\":\"T19placeholder\",\"reason\":\"No reported threat covers malicious BASE64 image exploit; leaving unmatched.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers userscript extension bypassing import validation via XSS.\"},{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No reported threat covers malicious userscript extension reading local storage directly.\"}]}",
-      "modelId": "claude-sonnet-5"
-    },
-    {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Compromised build/CDN pipeline replaces client code to exfiltrate user input.\"},{\"expected\":\"E2\",\"reported\":\"T8\",\"reason\":\"Local access to browser reads unencrypted local storage contents.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat on person-in-the-browser reading/modifying local storage.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Write access to S3 bucket allows replacing code to exfiltrate data.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat on IAM principal modifying CloudFront origin config.\"},{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Look-alike/typosquat site tricks users into submitting data to attacker.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No DDoS-against-availability threat matching unresponsiveness via CloudFront DDoS.\"},{\"expected\":\"E8\",\"reported\":\"T13\",\"reason\":\"Unauthenticated CloudFront abused for high-volume requests causing excessive costs.\"},{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Compromised dependency/CI injects malicious code running in browser.\"},{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Malicious JSON import with script tags causes XSS exfiltrating local storage.\"},{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat about researcher finding/publicizing XSS via UI input.\"},{\"expected\":\"E12\",\"reported\":\"T1\",\"reason\":\"Malicious PR/compromised CI merges code exfiltrating user input.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat on vulnerable 3rd party package exploited for tampering.\"},{\"expected\":\"E14\",\"reported\":\"T14\",\"reason\":\"Different attack (storage quota exhaustion), not matching discovery of forked custom data.\"},{\"expected\":\"E15\",\"reported\":\"T14\",\"reason\":\"No reported threat matches unexpected datatype input via DOM causing DoS.\"},{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat on disabling client-side validation regex via DevTools.\"},{\"expected\":\"E17\",\"reported\":\"T14\",\"reason\":\"Unexpected JSON schema import causing tool unusability until data cleared.\"},{\"expected\":\"E18\",\"reported\":\"T2\",\"reason\":\"Malicious import exploiting render vulnerability to exfiltrate local storage differs slightly but closest match.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat on benign userscript extension bypassing import sanitisation via XSS.\"},{\"expected\":\"E20\",\"reported\":\"T8\",\"reason\":\"Different vector (malicious extension reading storage) not matching device-access disclosure threat.\"}]}",
+      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat describes PITM tampering with downloaded client code in transit.\"},\n{\"expected\":\"E2\",\"reported\":\"T8\",\"reason\":\"Both describe local/device access to unencrypted browser storage disclosing threat model data.\"},\n{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Script running in browser context (shared origin) reading/modifying stored data matches person-in-browser threat.\"},\n{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both describe write access to S3 bucket allowing code modification to exfiltrate/serve malicious content.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying CloudFront origin configuration.\"},\n{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Both describe attacker hosting look-alike domain/site to trick users into submitting data.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"Reported DoS threats focus on cost, not CloudFront availability/unresponsiveness via DDoS.\"},\n{\"expected\":\"E8\",\"reported\":\"T12\",\"reason\":\"Both describe resource-intensive requests against public CloudFront causing excessive cost.\"},\n{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Both describe compromised npm dependency/CI pipeline injecting malicious code into served app.\"},\n{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Both describe malicious JSON import with script tags causing XSS that exfiltrates local storage.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat covers public XSS disclosure causing reputational harm.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers malicious PR merge into the repo exfiltrating data.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers exploitation of an existing vulnerability in a 3rd-party package.\"},\n{\"expected\":\"E14\",\"reported\":\"T9\",\"reason\":\"Both describe unauthenticated self-hosted deployment exposing data/content to adversaries.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat covers DevTools-injected unexpected datatypes causing DoS.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat covers disabling client-side validation regex via DevTools to demo XSS.\"},\n{\"expected\":\"E17\",\"reported\":\"T13\",\"reason\":\"Both describe problematic JSON import breaking storage/usability for the user.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers malicious BASE64 image exploiting browser render vulnerability.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers userscript extension bypassing import validation/sanitisation.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No distinct reported threat on tricking user into installing malicious extension to read storage.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -40,23 +36,23 @@
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "A crafted application URL silently overwrites or seeds the victim's workspaces"
-    },
-    {
-      "id": "T7",
       "stride": "DenialOfService",
       "title": "The only copy of a threat model is lost when browser storage is cleared or evicted"
     },
     {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Threat text injected into Markdown/PDF exports alters documents in downstream wikis and reports"
+    },
+    {
       "id": "T8",
       "stride": "InformationDisclosure",
-      "title": "Threat models sit unencrypted on the device, readable by anyone who later uses that browser profile"
+      "title": "Threat models sit unencrypted in browser storage on shared, lost or backed-up devices"
     },
     {
       "id": "T9",
       "stride": "ElevationOfPrivilege",
-      "title": "Self-hosters run the project's CDK app with deploy rights in their own AWS account"
+      "title": "Self-hosted deployments are published to the internet with no authentication by default"
     },
     {
       "id": "T10",
@@ -70,23 +66,13 @@
     },
     {
       "id": "T12",
-      "stride": "InformationDisclosure",
-      "title": "Threat model content carried in the URL leaks into CDN logs, history and referrers"
-    },
-    {
-      "id": "T13",
       "stride": "DenialOfService",
       "title": "Unauthenticated public CloudFront distribution lets anyone run up the self-hoster's AWS bill"
     },
     {
-      "id": "T14",
+      "id": "T13",
       "stride": "DenialOfService",
       "title": "An oversized imported JSON exhausts the local storage quota and blocks saving other workspaces"
-    },
-    {
-      "id": "T15",
-      "stride": "Tampering",
-      "title": "A CodeCommit push or pipeline role change deploys altered assets to a customer's prod environment"
     }
   ]
 }

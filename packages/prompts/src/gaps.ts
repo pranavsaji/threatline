@@ -1,10 +1,10 @@
 import { RATING_GUIDE } from './agent.js';
 import { OUTPUT_CONTRACT } from './contract.js';
 
-export const GAP_PROMPT_VERSION = 'gaps-v3';
+export const GAP_PROMPT_VERSION = 'gaps-v4';
 
 /** At most this many threats come back from one gap check; the verifier then decides which become active. */
-export const MAX_GAP_THREATS = 3;
+export const MAX_GAP_THREATS = 5;
 
 export interface GapItem {
   stride: string;
@@ -26,7 +26,7 @@ export function gapPrompt(input: { issueKey: string; context: string; found: rea
   // none sees exactly the prompt the eval measured. Keys only here: the incidents' own text stays fenced in the context.
   const keys = (input.incidents ?? []).filter((k) => /^[A-Z][A-Z0-9_]{0,254}-\d{1,18}$/.test(k)).slice(0, 10);
   const memory = keys.length
-    ? `4. Past incidents. This team already had the incidents in the context whose source type is incident (${keys.join(', ')}). For each, decide whether this design has the same weakness. If it does and no listed threat covers it, report it, quoting the design text that shows the weakness (not the incident). An incident shows the attack is realistic here; it does not show this design has the flaw.\n`
+    ? `5. Past incidents. This team already had the incidents in the context whose source type is incident (${keys.join(', ')}). For each, decide whether this design has the same weakness. If it does and no listed threat covers it, report it, quoting the design text that shows the weakness (not the incident). An incident shows the attack is realistic here; it does not show this design has the flaw.\n`
     : '';
   const list = (xs: readonly GapItem[]) =>
     xs.length === 0 ? '(none)' : xs.map((t, n) => `${n + 1}. [${t.stride}, ${t.severity}] ${t.title}: ${t.scenario.slice(0, 300)}`).join('\n');
@@ -46,11 +46,19 @@ How to look for gaps:
    - deleting, moderating, refunding, approving, changing roles or moving money with no record of who did it, where someone could deny it or abuse would go unseen;
    - personal, financial or account documents and pages that browsers, shared proxies or CDNs could store;
    - attacker-controlled text that ends up in logs, CSV or spreadsheet exports, emails, headers or another system that interprets it;
-3. Also read the threats that only one earlier reviewer raised (listed separately). They were not confirmed; include one only if it is real for this design and not covered by the list.
+3. Then check how the change fails, and report one only when this design has the thing it names:
+   - mixed versions during a rollout or rollback: a component, client or node that does not yet understand a new field, type, flag or format the design adds, and so ignores it and runs without the protection the design relies on;
+   - fail-open: a configuration, policy, list, dependency or check the protection needs is missing, malformed, unreachable or slow, and the protection silently stops applying; or a new dependency whose outage stops something critical;
+   - another path to the same object or action that skips the new check: a different API or field, an object created before the check existed, a cache, a batch or background job;
+   - an observable difference (an error, a timing, whether something succeeds, starts or is cached) that tells someone a private thing exists or what it holds;
+   - a check, hook or controller that depends on the very thing it gates, so one failure deadlocks it or locks everyone out;
+   - a limit, quota or resource count that can be beaten by splitting into many small requests, by compression, or by sizes the count does not see;
+   - an action that leaves no lasting record, or that removes its own trail;
+4. Also read the threats that only one earlier reviewer raised (listed separately). They were not confirmed; include one only if it is real for this design and not covered by the list.
 ${memory}
-What counts as a gap: a different attack, or the same weakness causing a clearly different harm (for example, admin takeover rather than visitor data theft). A rewording, a sub-case on another field, or a consequence of a listed threat is not a gap. The design text must state the action, endpoint, data or exposure the threat attacks, and you must quote it: never report a threat that depends on how the feature might be built (how a value is sent, concurrency, parsers, frameworks) rather than on what the design says. Low-severity threats are welcome when the design makes them real; rate them honestly with the least severe option that is true.
+What counts as a gap: a different attack, or the same weakness causing a clearly different harm (for example, admin takeover rather than visitor data theft). A rewording, a sub-case on another field, or a consequence of a listed threat is not a gap. The design text must state the action, endpoint, data or exposure the threat attacks, and you must quote it: never report a threat that depends on how the feature might be built (how a value is sent, concurrency, parsers, frameworks) rather than on what the design says. Rolling out, rolling back and running mixed versions of the components the design names are part of the design. Low-severity threats are welcome when the design makes them real; rate them honestly with the least severe option that is true.
 
-Most reviews have no more than one or two real gaps, and many have none.
+Most work items have no more than one or two real gaps, and many have none; a long design document can have more.
 
 ${RATING_GUIDE}
 
@@ -58,7 +66,7 @@ Report 0 to ${MAX_GAP_THREATS} threats, most important first. Return an empty "t
 
 ${OUTPUT_CONTRACT}
 
-First write one line exactly in this form: Change impact: none — <one sentence why, quoting the words of the design that say what the change does> (or Change impact: security — <why>). Then a short check in plain text, one line per item in step 2${keys.length ? ' and one per past incident in step 4' : ''}: whether this design has the thing it names (quote the words that show it), and if so which listed threat already covers it, or "not covered". Then output the JSON object, with "issueKey": "${input.issueKey}" and only the new threats in "threats".`;
+First write one line exactly in this form: Change impact: none — <one sentence why, quoting the words of the design that say what the change does> (or Change impact: security — <why>). Then a short check in plain text, one line per item in steps 2 and 3${keys.length ? ' and one per past incident in step 5' : ''}: whether this design has the thing it names (quote the words that show it), and if so which listed threat already covers it, or "not covered". Then output the JSON object, with "issueKey": "${input.issueKey}" and only the new threats in "threats".`;
   const user = `Threats the first review agreed on:\n${list(input.found)}\n\nRaised by only one earlier reviewer (not confirmed):\n${list(input.minority)}\n\nResult of get-review-context:\n${input.context}`;
   return { system, user };
 }

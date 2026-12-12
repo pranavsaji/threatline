@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Reading VAULT_TOKEN requires shell/process access on the host, a position already granting equivalent power; generic stolen-credential boilerplate.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's ambient-token behaviour makes Vault audit attribute secret access to wrong identity, defeating accountability for secret reads.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires write access to CI/build config; essentially a test-guard weakness and misconfiguration, not a concrete attack.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

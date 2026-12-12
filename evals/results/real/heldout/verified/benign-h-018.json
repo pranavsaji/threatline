@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design changes planner to prefer table scan for unbounded scans; resource exhaustion on shared engine is plausible, though reach limited to query submitters.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm zero-cost index scan and size-zero heuristic; pathological plan selection causes timeouts for some users.\",\"severity\":\"Medium\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly changes planner to prefer table scan for unbounded scans; resource exhaustion plausible but needs query access.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm zero-cost IndexScan and zero-table-size heuristic; pathological plan selection is a concrete attack.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same exhaustion-by-expensive-plan attack on planner resource use as T1; sort/spill limits not in design.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Depends on stats-absence steering already inherent; same lever and harm as T2's plan-choice manipulation.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Restates zero-cost IndexScan steering of optimizer already covered.\",\"duplicateOf\":\"T2\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

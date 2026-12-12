@@ -1,0 +1,11 @@
+{
+  "caseId": "data-03",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design states \"Payment events are published to a Kafka topic that every internal service can consume. Events include the card BIN, last four digits, amount and customer id,\" which creates a new internal data flow carrying payment data.\n\n- Automated abuse of a reachable entry point (brute force, mass sign-up, scraping): the only entry point is a broker topic — \"published to a Kafka topic that every internal service can consume\"; flooding is already covered by listed threat 3, and there is no sign-in or public form (deterministic signals: \"auth\":false, \"exposure\":\"internal\").\n- Staff/admin screens showing user-supplied content: not present — the design names no UI or moderation surface, only \"a Kafka topic\".\n- Privileged actions with no record (delete, refund, approve, role change, money movement): no such action is described; the repudiation angle on event origin is already covered by listed threat 5.\n- Personal/financial pages cacheable by browsers, proxies or CDNs: not present — no HTTP response or page is described, only event publishing.\n- Attacker-controlled text reaching logs, CSV, emails, headers or another interpreter: consumer logging of card data is already covered by listed threat 4; no export, email or header path is stated.\n- Unconfirmed reviewer threats: replay/offset-reset of retained history and long retention both depend on Kafka retention behaviour the design never states, and the harm (reading every payment's card BIN, last four, customer id) is the same as listed threats 1 and 4; producer identity/signing items duplicate listed threats 2 and 5.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-03\",\n  \"sketch\": {\n    \"components\": [\"payment service (producer)\", \"Kafka payment topic\", \"internal consumer services\"],\n    \"dataStores\": [\"Kafka topic log\", \"consumer datastores\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"internal network / broker access\"],\n    \"dataClasses\": [\"payment\", \"pii\"],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

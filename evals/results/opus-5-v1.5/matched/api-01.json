@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe API keys leaking through query string URLs into logs and proxies\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe stolen non-expiring keys being reused for permanent unauthorized access\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both describe denial of service attacks enabled by missing rate limits\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe API key leaking via URL/query string into logs/history.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe stolen non-expiring key granting permanent reuse/access.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both describe no rate limiting enabling DoS against API/database capacity.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -32,12 +32,22 @@
     {
       "id": "T5",
       "stride": "InformationDisclosure",
-      "title": "No rate limiting lets one key be used to scrape every customer email address"
+      "title": "Bulk harvesting of customer email addresses through the unthrottled API"
     },
     {
       "id": "T6",
       "stride": "Repudiation",
       "title": "Actions cannot be tied to a person because keys are shared and never rotated"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Order and email responses authenticated by URL key can be stored and re-served by shared caches"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "One key grants everything the partner has, with no scoping"
     }
   ]
 }

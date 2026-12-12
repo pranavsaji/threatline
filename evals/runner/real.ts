@@ -27,9 +27,12 @@ import { currentVersion, staleness, type Stage } from './versions.js';
 /**
  * `kep2026`: KEPs created in 2026, a contamination control for the positive set (designs the model cannot have seen with
  * their answers). `neutral`: long security-neutral 2026 KEPs, a negative control (does it block anything long?).
+ * `post2026`: 17 designs first written 2026-03-04..2026-12-11 (KEPs, IETF drafts, browser explainers, a PEP, Argo CD and
+ * cert-manager proposals), collected blind and committed before any run: the held-out test for recall on designs the
+ * model cannot have seen, never used for tuning (evals/fixtures/real/scripts-heldout2026/METHOD.md).
  */
-export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral'];
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral' | 'post2026';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral', 'post2026'];
 /** Sets whose cases expect nothing: graded on whether the change was blocked. */
 const isBenignSet = (s: RealSet) => s === 'benign' || s === 'neutral' || s.startsWith('heldout');
 

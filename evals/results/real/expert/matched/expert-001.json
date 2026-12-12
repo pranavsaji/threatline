@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers Cloud Admin identity spoofing via stolen/IMDS credentials specifically.\"},{\"expected\":\"E2\",\"reported\":\"T17\",\"reason\":\"Spoofing of AWS endpoint responses matches spoofing cloud provider services causing info disclosure/tampering.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers maintainer account compromise tampering image build pipeline.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat on worker node interfering boot and registering as control plane via bootstrap token.\"},{\"expected\":\"E5\",\"reported\":\"T5\",\"reason\":\"Rogue machine joining as node via reusable join credential matches spoofing worker node.\"},{\"expected\":\"E6\",\"reported\":\"T9\",\"reason\":\"Tampered provider components installed by clusterctl matches tampering of CAPI binaries/config.\"},{\"expected\":\"E7\",\"reported\":\"T12\",\"reason\":\"Changing machine deployment image swaps AMI, matching tampering of machine images.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"No attribution for cloud admin actions matches repudiation of Cloud Admin actions.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No separate reported threat on repudiation specifically of cloud credential misuse distinct from T8.\"},{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat describes snapshotting mgmt cluster disk via colocated workload credentials.\"},{\"expected\":\"E11\",\"reported\":\"T4\",\"reason\":\"Tampering bootstrap script in Secrets Manager implies exposure/misuse of kubeadm token credentials.\"},{\"expected\":\"E12\",\"reported\":\"T3\",\"reason\":\"CA private material readable via instance metadata matches exposure of CA keys/certs.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat on exposure of cloud credentials enabling spoofing/DoS as a distinct item.\"},{\"expected\":\"E14\",\"reported\":\"T13\",\"reason\":\"Reconcile loops exhausting AWS quota relates to misuse of credentials creating resources causing DoS.\"},{\"expected\":\"E15\",\"reported\":\"T7\",\"reason\":\"Declarative destroy/scale creating unlimited clusters/burning capacity matches misuse of admin creds for DoS.\"},{\"expected\":\"E16\",\"reported\":\"T7\",\"reason\":\"T7 already matched to E15; no separate node-specific DoS threat remains.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat on exhausting etcd storage via unlimited CRDs.\"},{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat on deleting ELB instance to sever mgmt/workload connectivity.\"},{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat specifically on exhausting cloud resources via image/ELB churn.\"},{\"expected\":\"E20\",\"reported\":\"T2\",\"reason\":\"Workload kubeconfig secrets in mgmt cluster allow privilege escalation to control other clusters, matching E20's intent loosely.\"},{\"expected\":\"E21\",\"reported\":\"T1\",\"reason\":\"Create pod/CR permission exploited by confused deputy to gain elevated controller privileges matches E21.\"},{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No reported threat on using shared cloud credentials for unrelated resource creation.\"}]}",
+      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers stealing Cloud Admin creds via IMDS/hostmount confused deputy.\"},\n{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers MITM/spoofing of cloud provider services like Secrets Manager/EC2/ELB.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers compromise of image-builder maintainer accounts.\"},\n{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat matches worker boot interference leading to control-plane self-registration.\"},\n{\"expected\":\"E5\",\"reported\":\"T5\",\"reason\":\"Both describe a rogue machine spoofing a worker node via reusable join credential to join the cluster.\"},\n{\"expected\":\"E6\",\"reported\":\"T11\",\"reason\":\"Both describe CAPI controller/component binaries tampered at build/install via clusterctl pipeline.\"},\n{\"expected\":\"E7\",\"reported\":\"T13\",\"reason\":\"Both describe tampering of machine images via edited MachineDeployment image field at install/runtime.\"},\n{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Both describe lack of attributable audit log for privileged admin cluster lifecycle actions.\"},\n{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No separate reported threat on repudiation specifically for leaked/misused cloud credentials.\"},\n{\"expected\":\"E10\",\"reported\":\"T10\",\"reason\":\"Both describe co-located/self-managed workload access escalating to mgmt cluster cloud credentials and data.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat matches disclosure of the kubeadm join token itself enabling re-registration.\"},\n{\"expected\":\"E12\",\"reported\":\"T3\",\"reason\":\"Both describe CA private material exposed via EC2 userdata/IMDS enabling cluster-admin certificate minting.\"},\n{\"expected\":\"E13\",\"reported\":\"T6\",\"reason\":\"Both describe exposure of cloud credentials (bootstrap cluster) enabling privileged takeover of clusters.\"},\n{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No reported threat on direct misuse of cloud credentials (outside CAPI objects) to spawn unlimited resources.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat matches Infra Admin credentials misused to spin up unlimited clusters.\"},\n{\"expected\":\"E16\",\"reported\":\"T7\",\"reason\":\"Both describe replica/MachineDeployment edits causing unlimited EC2 node creation exhausting capacity/budget.\"},\n{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers CRD proliferation exhausting etcd storage.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers deleting the ELB to sever mgmt/workload cluster connectivity.\"},\n{\"expected\":\"E19\",\"reported\":\"T14\",\"reason\":\"Both describe resource churn causing AWS API/resource exhaustion stalling cluster operations.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No reported threat covers using workload cluster credentials to escalate into the management cluster.\"},\n{\"expected\":\"E21\",\"reported\":\"T2\",\"reason\":\"Both describe limited access (secret-read/compromised pod) letting an attacker obtain cluster-admin credentials.\"},\n{\"expected\":\"E22\",\"reported\":\"T1\",\"reason\":\"Both describe shared AWS controller credentials misused via CRs to create resources outside requester's scope.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -42,57 +42,52 @@
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "Declarative destroy and scale let one resource edit delete workload clusters or burn cloud capacity"
+      "title": "Declarative replica and destroy changes let one edit tear down clusters or burn AWS capacity and budget"
     },
     {
       "id": "T8",
       "stride": "Repudiation",
-      "title": "No attribution for who created, scaled or destroyed clusters, and a self-managed cluster can erase its own record"
+      "title": "Cluster create, scale and destroy actions leave no attributable record of who requested them"
     },
     {
       "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Self-managed management cluster gates its own lifecycle, so one bad reconcile locks out all recovery"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Self-managed management cluster lets a workload on it pivot to cloud credentials for every cluster"
+    },
+    {
+      "id": "T11",
       "stride": "Tampering",
       "title": "Tampered Cluster API provider components installed by clusterctl take over every managed cluster"
     },
     {
-      "id": "T10",
+      "id": "T12",
       "stride": "Tampering",
       "title": "Editing the cloud-init secret in kubeadm config injects root commands into new EC2 nodes"
     },
     {
-      "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "etcd on a workload control plane node exposes all of that cluster's secrets"
-    },
-    {
-      "id": "T12",
+      "id": "T13",
       "stride": "Tampering",
       "title": "Changing an existing MachineDeployment's image or version replaces running nodes with attacker-chosen ones"
     },
     {
-      "id": "T13",
+      "id": "T14",
       "stride": "DenialOfService",
       "title": "Reconcile loops against AWS exhaust account API quota and stall all cluster operations"
     },
     {
-      "id": "T14",
+      "id": "T15",
       "stride": "DenialOfService",
       "title": "A malformed cluster resource crash-loops the controllers and freezes lifecycle for every cluster"
     },
     {
-      "id": "T15",
+      "id": "T16",
       "stride": "ElevationOfPrivilege",
       "title": "Shared VPC and network provisioning lets a node in one workload cluster reach another cluster's control plane"
-    },
-    {
-      "id": "T16",
-      "stride": "InformationDisclosure",
-      "title": "Management cluster resources expose every tenant's infrastructure layout to any reader"
-    },
-    {
-      "id": "T17",
-      "stride": "Spoofing",
-      "title": "Spoofed or intercepted AWS endpoint responses mislead the provider controller"
     }
   ]
 }

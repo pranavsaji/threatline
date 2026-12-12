@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show trim runs only at app start above 3000 rows; unbounded in-session growth is a real, if self-inflicted, local issue.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states trim runs at app start past 3000 rows; unbounded in-session growth on own device.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Speculates about other repositories/code paths not in the design; about coding pattern, not this feature's behaviour.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Describes the pre-existing wipe bug that this change fixes; change neither adds nor widens it.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Change deliberately retains 2000-3000 log rows on device, extending exposure of logged content to device access.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Row-count-only retention lets noisy writes evict earlier log entries, losing diagnostic record on that device.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same retention-on-device disclosure as T4.\",\"duplicateOf\":\"T4\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same eviction-of-older-rows-by-noise threat as T5.\",\"duplicateOf\":\"T5\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

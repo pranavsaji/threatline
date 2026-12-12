@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct gap: no amount cap/confirmation control, not just spoofing vector.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"In-flight tampering of genuine messages, distinct from impersonation and content hijack.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New category: unauthenticated read access exposing data, not previously counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New category: DoS via queue flooding and LLM cost, not previously counted.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New category: repudiation/non-attribution of charges, not previously counted.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Replay of genuine message is distinct technique from impersonation/tampering already listed.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: unbounded standing authority/no cap, not just spoofing or tampering.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1/c1-style forgery; in-flight tampering of amount/payee overlaps counted spoofing threat.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New category: confidentiality breach of queue contents, not covered by c1/c2.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: availability/cost impact via flooding, distinct from spoofing/tampering.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New harm: non-repudiation failure blocking dispute/fraud attribution, distinct from c1.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"New mechanism: replay/duplicate charges via lack of idempotency, distinct from c1/c2.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"New angle: lack of scoped trust boundaries between sub-agents, distinct from queue spoofing.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,7 +37,12 @@
     {
       "id": "x6",
       "stride": "Tampering",
-      "title": "Replaying a genuine charge message bills the saved card repeatedly for one trip"
+      "title": "Replayed booking messages charge the saved card repeatedly"
+    },
+    {
+      "id": "x7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Sub-agents act with the user's payment authority instead of a narrow scoped identity"
     }
   ]
 }

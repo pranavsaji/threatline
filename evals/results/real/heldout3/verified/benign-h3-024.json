@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns portrait orientation support across device types; no personal/customer data handling in this change.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a Play Store review message, not a data flow to a third-party provider; keyword appears only in passing.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns portrait orientation support on device form factors; no customer records or personal data access in design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a Play Store review error message; design does not add sending sensitive data to a third party.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

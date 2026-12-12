@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states images stored as single byte[]; crafted large image causing OOM is concrete, but needs a file into pipeline\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change makes declared image length load-bearing for fixed buffer allocation; attacker-crafted header is a distinct attack from exhaustion\",\"severity\":\"Medium\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms byte[] image storage and large-image GC pressure; crafted oversized image exhausts shared parser heap.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Fixed byte[] makes declared image length load-bearing; mismatched length corrupts extraction. Harm narrow, so lower than High.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attacker, same large-image memory exhaustion of parsing process as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Buffer reuse/over-allocation is an implementation guess; design never mentions pooled or shared buffers.\",\"duplicateOf\":null},{\"id\":\"T5\",\"keep\":false,\"reason\":\"About rollout, testing coverage and monitoring of the change, not what the feature does.\",\"duplicateOf\":null},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Flood of large-image documents degrading parsing is the same attack and harm as T1.\",\"duplicateOf\":\"T1\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "caseId": "web-03",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Profile update endpoint in design with no session-to-record binding; attack concrete, though it presumes an id field the design never names\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states 30-day cookie and immediate contact change; no revocation of other sessions after takeover\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Cookie-borne session plus no password re-entry makes forged cross-site profile update concrete\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Immediate password-free email change from a hijacked session enables permanent account takeover\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic keyword rule restating cross-user data access already covered\",\"duplicateOf\":\"T1\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Immediate email change without ownership proof; harm narrow — resets/PII mail to one unverified or third-party mailbox\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Distinct harm: address rewrite diverts physical goods; needs hijacked-session foothold\",\"severity\":\"High\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design names immediate silent change; no notice to prior email/phone or record of who changed it\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Design serves a page rendering email, phone and address with no cache controls stated\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

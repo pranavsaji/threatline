@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-015",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design shares symmetric K0 as both resource-server credential and grant HMAC key; verifier can impersonate client at KATS.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker needs code/config control of the resource server, a position already conferring equivalent power.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design keeps credential on every request exposed to intermediaries/logs, and that key is also the issuance HMAC secret.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Missing record of issuance decision binding assertion to requester; design explicitly logs key not actor and omits inspection.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Plaintext key pushed to resource server over an unspecified channel; eavesdropping harvests many live credentials, distinct from tampering fix.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Opaque value-match storage of short-lived tokens means expiry unenforced, giving indefinite access to captured tokens.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Per-request registration with no stated pruning lets one client exhaust the resource server key store; distinct fix from KATS chokepoint.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design accepts pre-profile keys of unknown provenance as bootstrap; stale copy holders launder old access into rotated credentials.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

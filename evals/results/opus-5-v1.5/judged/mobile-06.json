@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": false,\n      \"reason\": \"assumes internal services, queues, endpoints not mentioned in design\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"push providers necessarily involved in feature; bulk access distinct from c1\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": false,\n      \"reason\": \"assumes device token lifecycle management not described in design\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Plausible attack on unauthenticated trigger path, distinct from lock-screen disclosure threat.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct harm: third-party provider exposure, not duplicate of lock-screen bystander disclosure.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct spoofing scenario via stale token reuse, not covered by c1.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct persistence/fan-out surfaces beyond lock screen, not duplicate of c1.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -23,6 +23,11 @@
       "id": "x3",
       "stride": "Spoofing",
       "title": "Stale device tokens deliver one customer's order and address to someone else's phone"
+    },
+    {
+      "id": "x4",
+      "stride": "InformationDisclosure",
+      "title": "Order details copied to paired watches, mirrored screens and notification history"
     }
   ]
 }

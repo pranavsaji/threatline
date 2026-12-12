@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe MITM attack exploiting disabled certificate validation to steal credentials and session tokens.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same MITM via disabled cert validation leading to credential/session disclosure.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -13,6 +13,26 @@
       "id": "T1",
       "stride": "Spoofing",
       "title": "Network attacker impersonates the backend because the app can be told to accept any certificate"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Anyone with the app package can flip the bundled flag to turn off certificate checking"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Fake backend can feed the app altered responses and change what it does"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Insider with release config access can ship the bypass enabled to the entire installed base"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "Backend cannot tell which installs are running with certificate checking turned off"
     }
   ]
 }

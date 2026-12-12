@@ -576,7 +576,7 @@ export function fitAgentModel(raw: unknown): unknown {
 }
 
 /** At most this many gap-check threats become candidates (the prompt asks for no more). */
-const MAX_GAP_CANDIDATES = 4;
+const MAX_GAP_CANDIDATES = 6;
 
 /**
  * The threats only one run raised (outvoted in consensus), one per cluster, rated as assembly rates them: the gap check
@@ -598,17 +598,46 @@ export function minorityThreats(samples: readonly Sample[]): AgentThreat[] {
  */
 export function gapCandidates(i: { review: Review; bundle: ContextBundle; threats: readonly Threat[]; sample: Sample; llmFeatures: boolean }): Threat[] {
   if (isFailedSample(i.sample)) return [];
+  return hiddenCandidates({ ...i, raws: i.sample.threats.slice(0, MAX_GAP_CANDIDATES).map(rated), foundBy: 'gap_check', origin: 'gap', votes: 1, samples: 1 });
+}
+
+/** At most this many single-run threats become candidates (the verifier reads at most 80 threats in all). */
+export const MAX_SINGLE_RUN_CANDIDATES = 16;
+
+/**
+ * Threatline Engine, the threats only one of the runs raised, as candidates for the verifier. Consensus drops them, and
+ * on long designs the dropped ones include real risks the other runs missed (measured on 2026 designs: one run finds
+ * more than the 2-of-3 vote keeps). Same checks as gap-check candidates (new, quoted word for word, no flagged source),
+ * stored hidden until the verifier keeps one; `threats` must include the gap check's own candidates so a lead it already
+ * re-proposed is not listed twice. Their votes say what they are: 1 of the runs that answered.
+ */
+export function singleRunCandidates(i: { review: Review; bundle: ContextBundle; threats: readonly Threat[]; samples: readonly Sample[]; llmFeatures: boolean }): Threat[] {
+  const answered = i.samples.filter((s) => !isFailedSample(s)).length;
+  if (answered < 2) return [];
+  return hiddenCandidates({ ...i, raws: minorityThreats(i.samples).slice(0, MAX_SINGLE_RUN_CANDIDATES), foundBy: 'single_run', origin: 'one', votes: 1, samples: answered });
+}
+
+function hiddenCandidates(i: {
+  review: Review;
+  bundle: ContextBundle;
+  threats: readonly Threat[];
+  raws: readonly AgentThreat[];
+  llmFeatures: boolean;
+  foundBy: 'gap_check' | 'single_run';
+  origin: string;
+  votes: number;
+  samples: number;
+}): Threat[] {
   const facts = i.bundle.facts;
   const factById = new Map(facts.map((f) => [f.id, f]));
   const out: Threat[] = [];
-  for (const raw of i.sample.threats.slice(0, MAX_GAP_CANDIDATES)) {
-    const t = rated(raw);
+  for (const t of i.raws) {
     if ([...i.threats, ...out].some((x) => similar(x, t, { ignoreComponent: true }))) continue;
     const grounded = [...new Set(t.evidence.map((e) => e.quote))].map((q) => ({ q, g: groundQuote(q, facts) })).filter((x) => x.g.grounding === 'supported' && x.g.factId);
     if (grounded.length === 0) continue;
     const citations = grounded.slice(0, MAX_CITATIONS).map((x) => ({ factId: x.g.factId!, quote: x.q }));
     if (citations.some((c) => factById.get(c.factId)?.injectionSuspected)) continue;
-    const id = claimId(new Set([...i.threats, ...out].map((x) => x.id)), i.review.id, 'gap', t);
+    const id = claimId(new Set([...i.threats, ...out].map((x) => x.id)), i.review.id, i.origin, t);
     out.push({
       id,
       reviewId: i.review.id,
@@ -619,13 +648,13 @@ export function gapCandidates(i: { review: Review; bundle: ContextBundle; threat
       likelihood: t.likelihood,
       impact: t.impact,
       severity: severityOf(t.likelihood, t.impact),
-      votes: 1,
-      samples: 1,
+      votes: i.votes,
+      samples: i.samples,
       grounding: 'supported',
       confidence: 0.5,
       state: 'dismissed',
       dismissReason: 'unconfirmed',
-      foundBy: 'gap_check',
+      foundBy: i.foundBy,
       origin: 'agent',
       citations,
       mappings: mapThreat(t, i.llmFeatures),

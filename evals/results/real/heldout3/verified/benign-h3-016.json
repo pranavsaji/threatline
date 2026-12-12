@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence only says LLM tools assisted implementation; design has no agent reading untrusted input.\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote shows UI label padding of public place info, not personal customer records or access control.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No agent tooling in the feature; quote concerns how the change was built, not behaviour.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Design describes UI label padding; no public or unauthenticated endpoint mentioned.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence only says LLM tools aided implementation; no agent feature in the design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quote is a UI label padding change; no personal data access surface described.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No agent tooling in the feature; quote concerns how the change was made.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Design describes UI text insets, not any internet-facing endpoint.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only a passing mention of Claude/fuzzing in bug discovery; no AI agent reading untrusted text in this design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Evidence is just a shell code fence; design has no agent tools or privileges to misuse.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show todo!() panic on reversing non-numeric Array columns, crashing queries from user-supplied data.\",\"severity\":\"Medium\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design is a Polars reverse-kernel fix; no AI agent surface, quote only mentions Claude in passing.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"No agent tools in design; evidence is an empty shell code fence, keyword appears incidentally.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show todo!() panic on non-numeric Array reverse, crashing queries via user-supplied data.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

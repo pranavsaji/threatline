@@ -1,0 +1,11 @@
+{
+  "caseId": "data-06",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design grants broad database power: \"The ETL pipeline runs with a database service account that has full admin rights on every production database, so new tables work without permission changes.\"\n\nAutomated abuse of a reachable entry point: design describes no sign-in, form, email/SMS or public API — only an internal pipeline (\"exposure\":\"internal\") — nothing to report.\nStaff/admin screens showing user-supplied content: design mentions no screens or content display — not present.\nPrivileged actions with no record of who did it: present — \"a database service account\" shared identity; already covered by listed threat 6 (Repudiation, unattributable database actions).\nPersonal/financial pages cacheable by browsers or CDNs: no pages or documents described — not present.\nAttacker-controlled text reaching logs, CSV/exports, emails or headers: design says nothing about exports, logs or report output — not present.\nUnconfirmed single-reviewer threats: all four (attribution, leaked credential read access, auto-granted new tables, replayable long-lived credential) restate listed threats 1, 4, 5 and 6 on the same single-sentence design — no new gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-06\",\n  \"sketch\": {\n    \"components\": [\"ETL pipeline\", \"database service account\", \"production databases\"],\n    \"dataStores\": [\"production databases\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"ETL pipeline to production databases\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

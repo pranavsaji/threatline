@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote only shows a heading-hierarchy accessibility fix on the Login page; change does not touch authentication logic.\",\"duplicateOf\":null}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is only an accessibility heading-hierarchy fix on the Login page; change does not create or alter authentication.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

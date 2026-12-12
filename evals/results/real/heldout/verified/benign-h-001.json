@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only updates stale documentation URLs; it does not add or alter authentication surface.\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show only doc URL updates; no customer data handling introduced or changed.\",\"duplicateOf\":null}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change only updates stale documentation URLs; no authentication surface added or altered.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Quotes show only doc link updates; no customer data handling or access flow in scope.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

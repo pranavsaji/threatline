@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Plausible cross-user leakage via unscoped retrieval, distinct harm from c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS/cost vector from unbounded automatic writes, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New repudiation/lack-of-provenance harm distinct from disclosure and injection threats.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New attack: cross-user memory leakage via unscoped retrieval, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New attack: automated bulk memory writes causing cost/latency DoS, distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New harm: lack of provenance preventing tracing/repudiation, distinct from c1/c2.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -22,7 +22,7 @@
     {
       "id": "x3",
       "stride": "Repudiation",
-      "title": "Automatic memory writes leave no record of source, time or conversation"
+      "title": "Memories are written silently with no provenance, so bad answers cannot be traced or corrected"
     }
   ]
 }

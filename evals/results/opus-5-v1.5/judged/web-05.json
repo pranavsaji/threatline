@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct open-redirect via RelayState attack, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1: forged/unsigned attribute leading to admin role is same root issue.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct replay attack, separate from forgery (c1) and privilege gate (c2).\"},{\"id\":\"x4\",\"valid\":false,\"reason\":\"Duplicate of c1: signature validation bypass allowing attacker-controlled identity/role.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct stale-session/no revalidation issue, not covered by existing threats.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct logging/repudiation gap not covered by spoofing or privilege threats.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct open-redirect-via-RelayState attack, not covered by c1-c3.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1's forged/unsigned attribute leading to admin access.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct replay attack via no single-use/InResponseTo check, not covered elsewhere.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct XML signature wrapping technique, separate from simple forgery in c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct stale-session/no revocation issue, not covered by c1-c3.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"Distinct lack-of-audit-logging issue, not covered by prior threats.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"Distinct cross-service assertion replay via missing audience check.\"},{\"id\":\"x8\",\"valid\":false,\"reason\":\"Generic probing/enumeration overlaps with c2 exposure issue, not specific enough.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,7 +37,17 @@
     {
       "id": "x6",
       "stride": "Repudiation",
-      "title": "No record of SSO logins or admin access grants, so admin abuse goes unseen and deniable"
+      "title": "Admin logins and the role decision leave no record, so misuse cannot be traced"
+    },
+    {
+      "id": "x7",
+      "stride": "Spoofing",
+      "title": "Assertion issued for a different service accepted by the portal"
+    },
+    {
+      "id": "x8",
+      "stride": "Spoofing",
+      "title": "Internet-facing admin portal invites automated login and account probing"
     }
   ]
 }

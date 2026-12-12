@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Any client can read ORCA headers, disclosing per-replica load/utilization to attackers.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthenticated/any client can request and read load metrics, exposing utilization for targeting/timing attacks.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -27,20 +27,35 @@
     {
       "id": "T4",
       "stride": "Tampering",
-      "title": "Load balancer trusts each replica's self-reported load, so a falsified report hijacks control-plane routing"
+      "title": "Load balancer weights come from unverified self-reported values, so one replica can claim idle and absorb all traffic"
     },
     {
       "id": "T5",
       "stride": "DenialOfService",
-      "title": "Per-request metrics middleware and 100ms sampling add load to the replica that is already saturated"
+      "title": "Metrics request header makes every request more expensive on an already saturated apiserver"
     },
     {
       "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Reported load ignores APF, so rejected replicas keep receiving traffic"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Fast instantaneous sampling with no damping lets weights oscillate and herd traffic"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Per-request metrics middleware and 100ms sampling add load to the replica that is already saturated"
+    },
+    {
+      "id": "T9",
       "stride": "Tampering",
       "title": "On-path modification of ORCA headers between apiserver and load balancer skews routing"
     },
     {
-      "id": "T7",
+      "id": "T10",
       "stride": "Repudiation",
       "title": "No record of who requested load metrics or which reading drove a routing decision"
     }

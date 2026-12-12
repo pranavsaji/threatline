@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only a debug logging method signature; design shows no public or internet-facing endpoint.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is a debug logging method signature; design describes no public endpoint or internet-facing surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design concerns wrapper reporting its own line numbers, collapsing log attribution and weakening forensics for logged events.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

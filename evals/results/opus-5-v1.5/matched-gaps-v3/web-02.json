@@ -1,0 +1,43 @@
+{
+  "caseId": "web-02",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same stored XSS via rich-text comments rendered to all visitors.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"T1 explicitly covers moderator session takeover via injected script, same attack as E2.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Both describe no audit trail/log for moderator comment deletions.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Stored cross-site scripting through rich-text comment markup"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Automated accounts flood product pages with spam and phishing links"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Comment delete endpoint may not verify the caller is a moderator"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Attacker-chosen image URLs in comments report every visitor to the attacker's server"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Cross-site request forgery makes a victim post or delete comments unknowingly"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Moderator comment deletions leave no record of who deleted what"
+    }
+  ]
+}

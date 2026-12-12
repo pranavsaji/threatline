@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-008",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Attack depends on contributor review scrutiny of the change itself, not feature behaviour; design only describes fixing broken links.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Concerns how the change is landed across repos and documentation accuracy, not what the feature does.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

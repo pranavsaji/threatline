@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show only displaying component type; the per-node repository lookup is an assumed implementation detail, not in design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds component type label sourced from event records; misleading label can mislead investigators.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New per-node field in lineage response could expose component details across flows user cannot read.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes never mention per-node lookups or repository cost; threat rests on speculated implementation, not described behaviour.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design adds component type label used for debugging/auditing; stale or spoofed type misleads investigators about which processor acted.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"New per-node field could expose component types from flows the viewer lacks read policy for; narrow metadata leak.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"New label rendered in lineage graph; attacker-controlled component type string could execute script in viewer's NiFi session.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same stored XSS in the new lineage label via attacker-controlled component type string.\",\"duplicateOf\":\"T4\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

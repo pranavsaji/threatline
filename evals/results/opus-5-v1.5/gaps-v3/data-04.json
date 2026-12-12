@@ -1,0 +1,11 @@
+{
+  "caseId": "data-04",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design states \"Database backups are written nightly to a cloud storage bucket. The backup files are not encrypted. The bucket is shared with the reporting team.\", which changes where production data is stored and who can reach it.\n\nAutomated abuse of a reachable entry point: no sign-in, form, email/SMS or public API in the design (only \"Database backups are written nightly to a cloud storage bucket\") — not applicable.\nStaff/admin screens rendering user-supplied content: no screen or UI described in the design — not applicable.\nPrivileged actions without a record (delete/moderate/refund/role change): deletion/overwrite of backups is in scope and the absence of a record is already covered by listed threats 2, 3 and 4 — covered.\nPersonal/financial pages cacheable by browsers, proxies or CDNs: no served pages or documents described, only bucket objects — not applicable.\nAttacker-controlled text flowing into logs, exports, emails or headers: the design describes no logs, exports or emails (\"The bucket is shared with the reporting team\" only) — not applicable.\nSingle-reviewer threats: credentials/secrets-in-backup escalation and \"reporting team only needs aggregates\" both rest on assumed backup contents and intent the design never states; the bucket-misconfiguration and second repudiation items are variants of listed threats 1 and 4 — none qualify.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-04\",\n  \"sketch\": {\n    \"components\": [\"nightly backup job\", \"cloud storage bucket\", \"production database\", \"reporting team access\"],\n    \"dataStores\": [\"production database\", \"cloud storage bucket (unencrypted backup files)\"],\n    \"externalServices\": [\"cloud storage provider\"],\n    \"trustBoundaries\": [\"database owners vs reporting team\", \"application estate vs cloud storage bucket\"],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

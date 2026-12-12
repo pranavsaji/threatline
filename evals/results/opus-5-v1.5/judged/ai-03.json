@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Data exfiltration is distinct harm from c1's write focus; different security impact\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": true,\n      \"reason\": \"Resource exhaustion not covered; follows from design lacking runtime limits\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Attribution failure distinct from existing threats; follows from shared token\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": true,\n      \"reason\": \"Build code execution differs from c1's textual injection; plausible workflow\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Specific new attack: exfiltrating token and source via shell, distinct from c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific DoS via resource/cost exhaustion, not covered by prior threats.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific repudiation gap from shared token, distinct harm from c2/c3.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Specific vector: malicious repo code executes in agent shell without prompt injection, distinct from c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Specific destructive-command scenario distinct from c2/c3's merge/blast-radius framing.\"},{\"id\":\"x6\",\"valid\":false,\"reason\":\"Duplicate of c1/c3: hidden malicious change merged via agent, same attack and harm.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"Specific supply-chain/dependency attack vector not covered by earlier threats.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -27,7 +27,22 @@
     {
       "id": "x4",
       "stride": "ElevationOfPrivilege",
-      "title": "Repository content the agent executes runs attacker code on the agent host, no injection needed"
+      "title": "Repository code the agent runs in the shell executes as the agent, with the org-wide token"
+    },
+    {
+      "id": "x5",
+      "stride": "Tampering",
+      "title": "Agent shell plus org-wide write token can destroy or rewrite history across every repository"
+    },
+    {
+      "id": "x6",
+      "stride": "Spoofing",
+      "title": "Developers trust the agent's diff and merge hidden malicious changes"
+    },
+    {
+      "id": "x7",
+      "stride": "Tampering",
+      "title": "Build and dependency commands pull attacker-controlled code into the fix"
     }
   ]
 }

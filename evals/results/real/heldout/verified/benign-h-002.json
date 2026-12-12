@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes only show an environment-dependent test failure, not production auth behavior; this is test hygiene, not feature behaviour.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show missing-auth-token check not firing when VAULT_TOKEN present; ambient-credential attack is concrete. Severity lowered: needs ability to set service/CI env vars.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quote shows auth-type validation not throwing, enabling unintended auth identity. Lowered: requires privileged ability to edit deployment properties.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same missing auth-type validation gap, same insider, same unintended auth mechanism harm.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns test suite reliability and CI signal, not what the feature does.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Repeats the missing auth-type acceptance attack and harm already raised.\",\"duplicateOf\":\"T2\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Flaky/environment-dependent tests and CI green builds are process concerns, not feature behaviour.\",\"duplicateOf\":\"T4\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Design never describes operators supplying tokens via env or process-tree inheritance; generic host-level hygiene.\",\"duplicateOf\":\"T1\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

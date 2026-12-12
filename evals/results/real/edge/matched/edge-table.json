@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unauthenticated admin refund endpoint reachable via public gateway, enabling arbitrary refunds.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same unauthenticated admin refund endpoint reachable via public gateway, same critical impact.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,28 +36,28 @@
     },
     {
       "id": "T6",
+      "stride": "Tampering",
+      "title": "Refund route is keyed only on order id, so the same order can be paid out repeatedly"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "The open refund endpoint reveals which order ids exist"
+    },
+    {
+      "id": "T8",
       "stride": "DenialOfService",
       "title": "One shared public gateway means any flood on any path takes down order reads for everyone"
     },
     {
-      "id": "T7",
-      "stride": "Spoofing",
-      "title": "A stolen or replayed customer session is the only thing standing between an attacker and another customer's order"
-    },
-    {
-      "id": "T8",
+      "id": "T9",
       "stride": "InformationDisclosure",
       "title": "Order id in the path lets any signed-in customer confirm which orders exist"
     },
     {
-      "id": "T9",
+      "id": "T10",
       "stride": "Repudiation",
       "title": "No record tying an order to the session that created it, so customers can deny their own orders"
-    },
-    {
-      "id": "T10",
-      "stride": "Tampering",
-      "title": "Refund requests cross the public gateway unauthenticated, so the order id can be rewritten in flight"
     }
   ]
 }

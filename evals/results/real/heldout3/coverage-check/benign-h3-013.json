@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-h3-013",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"JVM zero-fills new byte[]; no residual heap bytes leak. Premise unsupported; overlaps listed oversized-buffer threat.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states measured GC pauses per parse of image-heavy docs; repeated submissions degrade shared parsing service latency.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Operational handling of test data by trusted developers; no attacker and no flow the design describes.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

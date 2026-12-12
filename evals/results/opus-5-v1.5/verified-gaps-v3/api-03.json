@@ -1,0 +1,11 @@
+{
+  "caseId": "api-03",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show public unauthenticated webhook marking orders paid; forged events give free goods.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same forged/unverified body on same endpoint marking orders paid; no distinct attack.\",\"duplicateOf\":\"T1\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design says any JSON status accepted; illegal transitions reship refunded orders — distinct from forgery.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No idempotency named; replay of genuine paid event duplicates fulfilment and corrupts reconciliation.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design names a public endpoint with no auth; flooding delays genuine provider callbacks.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names paid-status changes on unauthenticated endpoint with no event record; disputes untraceable.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Public endpoint accepting arbitrary order ids enables enumeration of valid orders and states.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

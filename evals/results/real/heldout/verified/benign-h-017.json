@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show the per-cell cost regression already exists from a prior commit; this change addresses it rather than adding or widening the surface. Normal query load, not an attack.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes show an existing performance regression this change fixes; a normal SQL query by an authorized client is not a concrete attack the feature adds.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

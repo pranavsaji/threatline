@@ -26,6 +26,10 @@ export function parseChangeImpact(text: string): ChangeImpact | null {
 export const RULE_ADVISORY_REASON =
   "Raised only by Threatline's keyword rules: the AI runs that read the design did not raise it, and the verifier did not confirm it.";
 
+/** The note on a kept threat only one run raised (advisory kind `single_run`). */
+export const SINGLE_RUN_ADVISORY_REASON =
+  'Raised by one of the three AI runs and kept by the verifier: listed for information, it does not block Done or merge. A champion can make it blocking.';
+
 /**
  * Deterministic: which threats are listed for information (advisory) instead of gating (docs/REAL_EVAL.md).
  *
@@ -43,6 +47,10 @@ export const RULE_ADVISORY_REASON =
  * source, weak quotes), a rule-based threat the verifier kept, one a champion triaged, and (by "no security impact") a
  * threat at or above the blocking level that every run raised and the verifier kept: one model's first line does not
  * override two independent judgements (on the real-world eval this costs one harmless ticket, by a noise threat).
+ * - One run of three. A threat only one run raised (foundBy `single_run`) that the verifier kept, below Critical, is
+ *   listed for information (kind `single_run`): it raises what the review finds without adding to what gates Done.
+ *   On harmless tickets such threats were the one new kind of outright block (docs/REAL_EVAL.md).
+ *
  * Anything else clears advisory marks an earlier judgement set.
  */
 export function applyChangeImpact(
@@ -77,7 +85,9 @@ export function applyChangeImpact(
     const corroborated =
       t.samples > 0 && t.votes >= t.samples && t.verification?.keep === true && severityRank(t.severity) >= severityRank(opts.blockAtOrAbove ?? 'High');
     const want: Threat['advisory'] =
-      open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
+      open && t.foundBy === 'single_run' && t.origin !== 'baseline'
+        ? { reason: SINGLE_RUN_ADVISORY_REASON, kind: 'single_run' }
+        : open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
         ? { reason: RULE_ADVISORY_REASON, kind: 'rules' }
         : ((open && !corroborated) || doubted) && t.origin !== 'baseline' && relax
           ? { reason: reason.slice(0, 400) }

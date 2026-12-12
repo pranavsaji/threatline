@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-009",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Renewal decision lives entirely in Certificate status; status patch rights let an actor silently freeze renewals until expiry.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker with write access to the tls Secret already controls the served certificate; same power over same thing.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds outbound CA fetches into the per-Certificate status path with no stated timeout; hanging CA stalls all renewals.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Repeats already-listed Retry-After polling flood; same bounding fix closes it.\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"CA-supplied explanationURL/window persisted unbounded in Certificate status, inflating etcd objects and cluster-wide watch traffic.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats already-listed repudiation threat about ARI state having no record outside the Certificate.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Operator misconfiguration of renewal windows with no attacker; operational mistake, not a threat.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

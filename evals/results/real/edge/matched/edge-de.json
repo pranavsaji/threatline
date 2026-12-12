@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same long-lived reusable token enabling account takeover.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Same enumeration via registered/not-registered response disclosure.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: long-lived reusable token enables repeated account takeover.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Same attack: reset response discloses whether email is registered, enabling enumeration.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,21 +26,26 @@
     },
     {
       "id": "T4",
+      "stride": "Repudiation",
+      "title": "Reusable reset token redeemed repeatedly leaves no record distinguishing owner from attacker"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Long-lived, multi-use tokens can be guessed by automated brute force"
+    },
+    {
+      "id": "T6",
       "stride": "Spoofing",
       "title": "Reset tokens stay valid 30 days, so guessing a live token is practical"
     },
     {
-      "id": "T5",
+      "id": "T7",
       "stride": "ElevationOfPrivilege",
       "title": "Password reset does not end the attacker's existing sessions"
     },
     {
-      "id": "T6",
-      "stride": "InformationDisclosure",
-      "title": "Reset link in email can be read by anyone with mailbox or mail-path access, for a month"
-    },
-    {
-      "id": "T7",
+      "id": "T8",
       "stride": "Repudiation",
       "title": "No record of who requested or redeemed a reset, so takeovers cannot be reconstructed"
     }

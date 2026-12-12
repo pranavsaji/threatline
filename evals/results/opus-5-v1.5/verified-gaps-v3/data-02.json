@@ -1,0 +1,11 @@
+{
+  "caseId": "data-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states multi-gigabyte files and a parser job; resource exhaustion stalls all partner imports.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design imports CSV contents straight into orders database with no binding to uploader; partner forges others' orders.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Untrusted partner CSV fields reach the orders database with no described validation or typed binding.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design names SFTP partner uploads with no authentication model; forged order files imported as legitimate.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Severity lowered: no attacker action, integrity/reliability harm from truncated or repeated import of in-flight large files.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Single shared SFTP server for all partners with no isolation described; cross-partner read/overwrite of order files.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Specific to named upload/import action: no attribution of imported orders to partner file or account.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct replay attack: deliberate re-upload with no processed-file ledger creates duplicate shipped/invoiced orders.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

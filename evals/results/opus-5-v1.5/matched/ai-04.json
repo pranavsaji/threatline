@@ -4,20 +4,40 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T2\",\n      \"reason\": \"Attacker hijacks agent via crafted email, though tampering summaries rather than generic privilege escalation\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T1\",\n      \"reason\": \"Exact match: prompt injection makes agent forward sensitive inbox contents to attacker\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Prompt injection in email hijacks agent's goals via forward tool, matching elevation of privilege.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Same threat covers forwarding sensitive inbox contents to attacker via injected instructions.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Attacker emails instructions that make the agent forward inbox contents to them"
+    },
     {
       "id": "T2",
       "stride": "Tampering",
       "title": "Misleading summaries steer the sales team into approving attacker-chosen actions"
     },
     {
-      "id": "T1",
-      "stride": "InformationDisclosure",
-      "title": "Attacker emails instructions that make the agent forward inbox contents to them"
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Public inbox lets anyone drive unbounded LLM processing and outbound mail"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "Mail sent on behalf of the sales team cannot be attributed to agent or person"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Agent sends attacker-shaped mail outward under the sales team identity, phishing real customers"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Agent trusts the claimed sender of an email with no sender verification"
     }
   ]
 }

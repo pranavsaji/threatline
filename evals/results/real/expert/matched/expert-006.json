@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen credential/token spoofs Karmada Admin, gaining control-plane-wide access.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Spoofed member cluster API endpoint intercepts control plane commands/credentials.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components/images during build/install/runtime.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers in-transit tampering of control-to-worker communication.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Lack of per-admin attribution for join/unjoin/propagation actions enables repudiation.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat addresses eavesdropping/snooping on control-to-worker communication.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Flooding requests saturates control plane/scheduler, causing denial of service.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromise via co-located/stored credentials exposes control plane etcd/secrets.\"},{\"expected\":\"E9\",\"reported\":\"T12\",\"reason\":\"Overly privileged agent ServiceAccount/RoleBinding allows escalation to cluster-admin access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen Karmada admin credentials/token grant full control plane access, matching spoofing of admin.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Rogue agent registering as a cluster spoofs Karmada API server identity to gain unauthorized access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components/images during build or runtime matches agent image tampering.\"},{\"expected\":\"E4\",\"reported\":\"T14\",\"reason\":\"Spoofed endpoint/hijacked routing tampers with commands sent to member cluster in transit.\"},{\"expected\":\"E5\",\"reported\":\"T10\",\"reason\":\"Lack of attributable audit trail for admin actions like join/unjoin matches repudiation threat.\"},{\"expected\":\"E6\",\"reported\":\"T13\",\"reason\":\"Sensitive Secrets exposed between control plane and worker cluster matches information disclosure threat.\"},{\"expected\":\"E7\",\"reported\":\"T19\",\"reason\":\"Resource exhaustion of worker cluster/control plane via incessant status writes matches DoS threat.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromised worker cluster credentials used to access/exfiltrate control plane etcd data.\"},{\"expected\":\"E9\",\"reported\":\"T12\",\"reason\":\"Create-cluster/registration permission allows self-granting elevated access, matching privilege escalation threat.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,51 +51,56 @@
     },
     {
       "id": "T9",
-      "stride": "Repudiation",
-      "title": "Cluster join, unjoin and manifest propagation cannot be attributed to a person"
+      "stride": "ElevationOfPrivilege",
+      "title": "Writing work objects straight into karmada-es bypasses scheduler and webhook checks"
     },
     {
       "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Write access to the karmada-es execution namespace propagates workloads bypassing the scheduler and webhook"
+      "stride": "Repudiation",
+      "title": "Join, unjoin and manual Cluster deletion leave no attributable record of who acted"
     },
     {
       "id": "T11",
-      "stride": "Spoofing",
-      "title": "Push-mode controller sends manifests and credentials to a spoofed member kube-apiserver endpoint"
+      "stride": "Tampering",
+      "title": "karmada-webhook unavailable or misconfigured lets unvalidated Karmada objects through"
     },
     {
       "id": "T12",
       "stride": "ElevationOfPrivilege",
-      "title": "ServiceAccount and RoleBinding the agent creates can be reused by any workload in the member cluster"
+      "title": "Pull-mode agent self-provisions its own ServiceAccount and RoleBinding"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Compromised Karmada CLI distribution steals the operator's control plane credential during join"
+      "stride": "InformationDisclosure",
+      "title": "Secrets propagated through the control plane are visible to anyone with Karmada read access"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Deleting Cluster objects or running unregister tears down workloads across clusters"
+      "stride": "Spoofing",
+      "title": "Push-mode controller sends manifests and credentials to a spoofed member kube-apiserver endpoint"
     },
     {
       "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "ServiceAccount and RoleBinding the agent creates can be reused by any workload in the member cluster"
+    },
+    {
+      "id": "T16",
       "stride": "Tampering",
       "title": "karmada-webhook outage lets unvalidated Karmada objects reach the propagation path"
     },
     {
-      "id": "T16",
+      "id": "T17",
       "stride": "InformationDisclosure",
       "title": "Aggregated API server proxies caller requests into member clusters and widens read access"
     },
     {
-      "id": "T17",
+      "id": "T18",
       "stride": "Repudiation",
       "title": "Member cluster operator can drop propagated manifests while reporting healthy status"
     },
     {
-      "id": "T18",
+      "id": "T19",
       "stride": "DenialOfService",
       "title": "A single member cluster can exhaust control plane etcd with status writes"
     }

@@ -1,0 +1,48 @@
+{
+  "caseId": "mobile-08",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe fake/throwaway-email accounts farming referral credit via spoofed signups.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe automated bot sign-ups overwhelming/exhausting system via DoS.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Anyone can farm unlimited $10 credits with throwaway email addresses"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Referral codes can be brute forced or guessed to redeem against strangers' codes"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Referral credit redeemed more than once per new account"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Users can refer themselves because the two sides of the referral are never checked"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Email-only sign-up lets anyone test whether a person already has an account"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "No link between a credited referral and the identity behind it, so fraud cannot be unwound"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "No cap on referrals or total promotion budget lets bots drain spend and flood the account store"
+    }
+  ]
+}

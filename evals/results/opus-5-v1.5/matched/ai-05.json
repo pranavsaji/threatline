@@ -4,20 +4,45 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe destructive SQL (DELETE/UPDATE/DROP) executing without review or authorization controls\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe analysts reading data beyond their granted permissions via shared service credentials\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Unreviewed LLM SQL executes destructive DELETE/DROP statements, matching E1's tampering harm.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Shared service credential lets generated queries read data beyond analyst's authorized scope.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Prompt injection in the question or in returned data hijacks the generated SQL"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Shared service credentials give every question the union of all data access"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "A single question can generate an unbounded query that exhausts the analytics database"
+    },
     {
       "id": "T4",
       "stride": "ElevationOfPrivilege",
       "title": "LLM-written SQL runs with no review, so destructive statements execute"
     },
     {
-      "id": "T2",
-      "stride": "ElevationOfPrivilege",
-      "title": "Shared service credentials give every question the union of all data access"
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Question text and query results are sent to the LLM provider"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Database activity cannot be tied back to the analyst who asked"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Analysts trust displayed SQL and results that the model may have mislabelled"
     }
   ]
 }

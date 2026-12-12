@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: impersonation session inherits higher privileges, distinct from c1's account takeover.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1/c2 harm: full account control/takeover already counted via admin console access.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New specific flaw: unbounded, unrevocable session lifetime not covered by c1-c3.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New attacker type: external account compromise, not covered by insider-focused c1-c3.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: impersonating privileged accounts to escalate beyond support role's own permissions.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c1's full account takeover harm; tampering is part of 'operates as owner'.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New threat: unbounded/unrevocable session persisting after support interaction ends.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New external attacker vector via phishing/no step-up auth, distinct from insider abuse in c1.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -27,7 +27,7 @@
     {
       "id": "x4",
       "stride": "Spoofing",
-      "title": "One compromised support account becomes an unlimited customer-session generator"
+      "title": "One phished support account becomes a generator of customer sessions, no re-authentication"
     }
   ]
 }

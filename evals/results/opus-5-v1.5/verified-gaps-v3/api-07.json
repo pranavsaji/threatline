@@ -1,0 +1,11 @@
+{
+  "caseId": "api-07",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states free-text query concatenated into SQL; concrete injection on products database.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design names the search endpoint taking free-text query; expensive/sleep queries can exhaust database connections.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly names sort column concatenated into statement; identifier injection is a distinct path.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concatenated statement yields driver errors; error-based schema leak is a distinct disclosure harm.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

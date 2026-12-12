@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: unauthorized access to photo URLs by non-participants, not covered by c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific DoS via unbounded uploads/decompression bombs, distinct harm from existing threats.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Specific tampering via unvalidated file types causing XSS/decoder exploit, new attack vector.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Distinct repudiation harm: no server record enables denial of abuse, not covered by c2.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: unauthorized access via guessable image URLs, not covered by c1-c3.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New DoS threat via unbounded uploads/storage exhaustion, not previously counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New tampering threat: malicious file content exploiting rendering/decoder, distinct from prior items.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: no participant check allows reading/injecting into others' chats, distinct from x1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New repudiation threat: lack of durable server record prevents tracing/proving abuse.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,8 +26,13 @@
     },
     {
       "id": "x4",
+      "stride": "ElevationOfPrivilege",
+      "title": "No participant check on conversations, so a user can read or post into other people's chats"
+    },
+    {
+      "id": "x5",
       "stride": "Repudiation",
-      "title": "Chat history kept only on the phone, so abusive senders cannot be traced or held to account"
+      "title": "Chat kept only on the phone, so scam or illegal-image abuse cannot be proven or traced"
     }
   ]
 }

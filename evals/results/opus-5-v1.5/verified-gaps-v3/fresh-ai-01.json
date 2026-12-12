@@ -1,0 +1,11 @@
+{
+  "caseId": "fresh-ai-01",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states agent attaches drive files named in email and invites named people, without employee approval.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Email body drives agent goal without confirmation; attacker steers calendar and file actions. Distinct injection root cause.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Broad standing inbox/calendar/drive access amplifies any hijack; evidence supports agent reading each employee's inbox.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attendee resolution from unverified email names/sender enables spoofed invites pulling outsiders into internal meetings.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Whole-inbox context retrieval lets planted email poison later legitimate requests; distinct persistence attack.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Autonomous invites/attachments under employee identity leave no attribution for data sent externally.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Email trigger reachable by anyone; flood causes calendar spam and uncapped model cost, no limits stated.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Distinct harm: invite confirms valid internal addresses and availability to outsider, no attachment needed.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

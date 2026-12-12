@@ -29,7 +29,7 @@ const FINGERPRINTS: Record<string, Record<string, string>> = {
   agent: { 'v1.4.0': 'ba4e85aa11abca16' },
   extract: { 'extract-v1': '86c6d1ca9f88741b' },
   propose: { 'propose-v1': 'd8405a0d96736496' },
-  gaps: { 'gaps-v3': '02dbdb936807e9d5' },
+  gaps: { 'gaps-v3': '02dbdb936807e9d5', 'gaps-v4': '70f896241344d09d' },
   verify: { 'verify-v2': '1a8773a84437541e' },
   coverage: { 'coverage-v1': 'c241690f935fccac' },
   'coverage-check': { 'coverage-check-v2': '46dc55d84f5cd37d' },

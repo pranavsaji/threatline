@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: lack of minimisation/masking widens blast radius via other access paths.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Specific new threat: standing export credentials enable bypass of nightly window controls.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New threat: unauthenticated writes allow tampering with warehouse data, unaddressed elsewhere.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: indefinite retention defeats production deletion, distinct from access/logging issues.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: nightly full-table read risk of degrading production, not previously covered.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New angle: lack of minimisation/masking widening blast radius, distinct from access-control threat c1.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New attack surface: standing job credentials enabling direct production dump, not covered by c1/c2.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Design doesn't mention write path auth; speculative on unmentioned component.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New harm: indefinite retention past deletion requests, distinct from existing access/logging threats.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Availability attack on production DB not supported by design focus on data copy/access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,7 @@
     {
       "id": "x5",
       "stride": "DenialOfService",
-      "title": "Nightly whole-table read of production customers can degrade the production database"
+      "title": "Nightly full copy of the customers table can slow or stall the production database"
     }
   ]
 }

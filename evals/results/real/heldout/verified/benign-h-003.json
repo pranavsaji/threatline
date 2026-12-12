@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Same leaked Slack webhook secret in docs as T2; keyword-rule restatement.\",\"duplicateOf\":\"T2\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design confirms published doc contains live-shaped webhook secret; replacing text alone leaves it usable.\",\"severity\":\"Low\",\"duplicateOf\":null},{\"id\":\"T3\",\"keep\":false,\"reason\":\"No internet-facing endpoint in design; change only swaps doc placeholders. Keyword appears in passing.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Generic rule-based secret hygiene with no concrete attacker; the specific doc-credential exposures are covered by T2 and T4.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show a live-shaped webhook secret published in docs; anyone can POST and impersonate the app. Design states it is almost certainly dead, so reach is limited.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Design is a documentation placeholder change; no internet-facing endpoint or flooding surface is described.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct asset and harm from T2: published xoxb- token could read workspace data. Quotes describe digit-run shape, suggesting synthetic value, so Critical is too high.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes show credential-like samples readers copy verbatim, sending integrator message content to an endpoint they do not control.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating admins/maintainers to access code/repos/contributions.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Tampering with images via mutable tags during build/pull matches altering components with malware.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Repudiation of admin-triggered actions since kruise-manager/daemon obscure the actual requester.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat discusses vulnerability reports via Gmail/GitHub being exposed before fix.\"},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"Resource exhaustion via CR flooding starving reconcile loop matches controller resource exhaustion.\"},{\"expected\":\"E6\",\"reported\":\"T2\",\"reason\":\"Single compromised controller inheriting cluster-admin permissions matches unauthorized privilege escalation.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating admins/maintainers for data access.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Tampering with images/components via mutable tags at build/pull introducing malware.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Repudiation of admin actions due to lack of traceable audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses vulnerability reports via Gmail/GitHub being exposed.\"},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"Resource exhaustion of controller reconcile loop affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T2\",\"reason\":\"Compromise of a controller escalates to cluster-wide admin privileges.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,18 +46,18 @@
     },
     {
       "id": "T8",
-      "stride": "Spoofing",
-      "title": "Impersonating kruise-webhook lets an attacker forge or skip admission decisions cluster-wide"
+      "stride": "Tampering",
+      "title": "Disabling high-availability protection objects removes guardrails before a disruptive operation"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "High-availability protection objects can be relaxed first, then a disruptive operation runs unchecked"
+      "stride": "Spoofing",
+      "title": "Impersonating kruise-webhook lets an attacker return mutations for any admitted object"
     },
     {
       "id": "T10",
-      "stride": "Spoofing",
-      "title": "Stolen kubeconfig lets anyone issue kubctl-kruise scale or rollout commands as a trusted operator"
+      "stride": "Tampering",
+      "title": "Controller trusts user-supplied CRD targets to restart or reconcile other tenants' pods"
     },
     {
       "id": "T11",
@@ -88,11 +88,6 @@
       "id": "T16",
       "stride": "Repudiation",
       "title": "InPlaceUpdate conditions and pod status can be edited to hide which image is actually running"
-    },
-    {
-      "id": "T17",
-      "stride": "InformationDisclosure",
-      "title": "Admission traffic between kube-apiserver and kruise-webhook can be read in transit"
     }
   ]
 }

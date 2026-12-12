@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-017",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Option travels unauthenticated through relay/snooping nodes; stripping silently removes shaping for all subscribers behind node.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker needs RADIUS attribute-authoring/AAA control, a position that already legitimately sets subscriber rates.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Spec permits repeated/unordered sub-options; divergent first-wins vs last-wins parsing yields inconsistent enforcement across hops.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No stated minimum on 64-bit bps value; tiny rate shapes subscriber line to nothing while link appears up.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Snooping nodes allocate queue/shaper state per snooped DHCP exchange; forged floods exhaust limited hardware resources.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design defines option per family with no reconciliation rule; traffic shifts to the unshaped family to bypass limits.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design explicitly surfaces provisioned rate in LAN-reachable CPE UI, leaking service tier to guests or LAN malware.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Unassigned code placeholders are a spec/deployment gap with no attacker, not a concrete attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Design allows anyone to open fork PRs triggering LLM reviews repeatedly, burning budget.\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": false,\n      \"reason\": \"Design explicitly includes approving; other compromise vectors not in design; c2 covers token privilege.\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Bot reads repository files; poisoned file content compromises all future reviews.\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": false,\n      \"reason\": \"Assumes external LLM not in design; operational data handling, not attack scenario.\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": false,\n      \"reason\": \"Investigation difficulty after attacks, not new attack; assumes token access components.\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"New DoS attack via unbounded fork PR triggers, not covered by c1-c3.\"},{\"id\":\"x2\",\"valid\":false,\"reason\":\"Duplicate of c2's harm; same bot-token-can-merge elevation already counted.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New attack: poisoning repo files to suppress future findings, distinct from c1-c3.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: lack of audit trail for approvals/merges, not covered elsewhere.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New specific failure mode: errors/empty output misread as approval, distinct mechanism.\"},{\"id\":\"x6\",\"valid\":false,\"reason\":\"Duplicate of c1's exfiltration-to-external-party concern; same data harm.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -26,13 +26,18 @@
     },
     {
       "id": "x4",
-      "stride": "InformationDisclosure",
-      "title": "All private repository code is sent to an external LLM provider on every pull request"
+      "stride": "Repudiation",
+      "title": "Approvals and merges by the bot leave no record of what decided them"
     },
     {
       "id": "x5",
-      "stride": "Repudiation",
-      "title": "Bot approvals and merges leave no record of what decided them"
+      "stride": "ElevationOfPrivilege",
+      "title": "LLM failure or empty output reads as \"no issues\" and auto-approves the pull request"
+    },
+    {
+      "id": "x6",
+      "stride": "InformationDisclosure",
+      "title": "Every pull request's code is sent to an external LLM, including private source from forks"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Flooding webhook network traffic causing DoS matches resource exhaustion/flood scenario in T8.\"},{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Complex/pathological payloads causing processing timeouts matches crafted manifest hang/crash.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Misconfiguration bypass of webhook matches weakening webhook configuration to bypass policy.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Deleting/modifying webhook object matches editing/deleting webhook configuration.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers stolen valid client credentials for webhook specifically.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers attacker obtaining cluster-admin credential directly.\"},{\"expected\":\"E7\",\"reported\":\"T1\",\"reason\":\"Sniffing traffic matches data leak via log/network exposure of admission request contents.\"},{\"expected\":\"E8\",\"reported\":\"T11\",\"reason\":\"MITM interception of AdmissionReview exchange matches network interception flipping deny to allow.\"},{\"expected\":\"E9\",\"reported\":\"T2\",\"reason\":\"Spoofing webhook traffic redirection matches impersonation of webhook back to API server.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Mutation rule abused to create privileged container matches attacker-controlled mutation injecting privilege.\"},{\"expected\":\"E11\",\"reported\":null,\"reason\":\"Namespace exemption bypass not substantively covered; T9/T3 cover config weakening not inherent exemption usage.\"},{\"expected\":\"E12\",\"reported\":\"T6\",\"reason\":\"Missing match on API feature (initcontainers) matches equivalent paths slipping past rule set.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"Bad string matching bypass not specifically addressed by any reported threat.\"},{\"expected\":\"E14\",\"reported\":\"T6\",\"reason\":\"New/old API features bypassing rules matches equivalent request path/apiVersion bypass threat.\"},{\"expected\":\"E15\",\"reported\":\"T5\",\"reason\":\"Privileged container on controller's node matches workload compromising controller via co-location/privilege.\"},{\"expected\":\"E16\",\"reported\":\"T5\",\"reason\":\"HostPath mount to tamper controller config matches compromising controller workload to disable policy.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"SSH access to node is a distinct access vector not covered by any reported threat.\"},{\"expected\":\"E18\",\"reported\":\"T1\",\"reason\":\"Policy exfiltrating confidential admission data matches controller leaking/logging sensitive request data.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Flooding webhook with traffic causing DoS matches resource exhaustion/flooding DoS threat.\"},{\"expected\":\"E2\",\"reported\":\"T14\",\"reason\":\"Complex/pathological manifests causing timeouts matches crafted manifest hang/crash threat.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Misconfiguration bypass matches editing webhook config to weaken policy.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Deleting/modifying webhook object matches tampering with webhook configuration.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Valid credential access/spoofing matches impersonation of webhook/API server.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat specifically covers attacker obtaining cluster-admin credentials.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat describes passive traffic sniffing on container network.\"},{\"expected\":\"E8\",\"reported\":\"T13\",\"reason\":\"MITM on webhook traffic matches in-cluster interception flipping deny to allow.\"},{\"expected\":\"E9\",\"reported\":\"T2\",\"reason\":\"Spoofing traffic redirection matches impersonation of webhook back to API server.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Abusing mutation to create privileged container matches attacker-controlled mutation injecting privilege.\"},{\"expected\":\"E11\",\"reported\":\"T11\",\"reason\":\"Namespaces exempt from admission control matches controller's own namespace exemption bypass.\"},{\"expected\":\"E12\",\"reported\":\"T6\",\"reason\":\"Missing match coverage (e.g. initcontainers) matches rule not covering all paths/kinds.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"Bad string matching on blocklist bypass not specifically described in reported threats.\"},{\"expected\":\"E14\",\"reported\":\"T6\",\"reason\":\"New/old API features bypassing rules overlaps with workload path rule doesn't match, but distinct nuance.\"},{\"expected\":\"E15\",\"reported\":\"T11\",\"reason\":\"Privileged container on controller's node overlaps with namespace exemption attack enabling node access.\"},{\"expected\":\"E16\",\"reported\":\"T5\",\"reason\":\"HostPath mount compromising controller config matches workload compromising controller and disabling policy.\"},{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers privileged SSH access to nodes.\"},{\"expected\":\"E18\",\"reported\":\"T1\",\"reason\":\"Exfiltrating confidential data from admission requests matches controller logging/leaking workload secrets.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,47 +37,52 @@
     {
       "id": "T6",
       "stride": "ElevationOfPrivilege",
-      "title": "Equivalent request paths (Deployment, CronJob, update, subresource) slip past the rule set"
+      "title": "Same privileged workload reaches the cluster through a path the rule set does not match"
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "Silent mutations leave no record of what changed a workload, by which rule or version"
+      "stride": "Tampering",
+      "title": "Webhook unavailable or slow means workloads are admitted with no policy applied"
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Taking the in-cluster webhook down stops all admission, blocking or bypassing the cluster"
+      "stride": "Repudiation",
+      "title": "Mutations change workloads with no record of what was changed or by which rule"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Weakening the rule set itself instead of the webhook configuration"
+      "stride": "ElevationOfPrivilege",
+      "title": "Compromised admission controller mutates every workload in the cluster"
     },
     {
       "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Compromised controller image or chart installs a policy engine that is already backdoored"
+      "stride": "DenialOfService",
+      "title": "Knocking the in-cluster webhook offline either stops all deployments or disables all checks"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "In-cluster interception of the AdmissionReview exchange flips deny into allow"
+      "stride": "ElevationOfPrivilege",
+      "title": "Workloads deployed in the controller's own namespace escape the rules"
     },
     {
       "id": "T12",
       "stride": "DenialOfService",
-      "title": "Crafted workload manifest makes rule evaluation hang or crash the controller"
+      "title": "Taking the in-cluster webhook down stops all admission, blocking or bypassing the cluster"
     },
     {
       "id": "T13",
-      "stride": "InformationDisclosure",
-      "title": "Readable rule set tells an attacker exactly which workload shape is admitted"
+      "stride": "Tampering",
+      "title": "In-cluster interception of the AdmissionReview exchange flips deny into allow"
     },
     {
       "id": "T14",
-      "stride": "Repudiation",
-      "title": "No record of who changed the rules or which rule version decided an admission"
+      "stride": "DenialOfService",
+      "title": "Crafted workload manifest makes rule evaluation hang or crash the controller"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Readable rule set tells an attacker exactly which workload shape is admitted"
     }
   ]
 }

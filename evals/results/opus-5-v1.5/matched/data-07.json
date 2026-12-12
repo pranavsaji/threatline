@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Covers passwords (and T4 covers payment); T2 best matches password/credential disclosure in logs.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Log injection via caller-supplied body content forging/poisoning log records.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover passwords/payment data written to logs causing disclosure.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Both describe log injection via caller-controlled body content, tampering with log integrity.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,7 +37,12 @@
     {
       "id": "T6",
       "stride": "Tampering",
-      "title": "Caller-supplied body content forges or poisons log records in the central log system"
+      "title": "Caller-controlled body content is written into logs, allowing forged log records and attacks on the log console"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Log readers gain the same reach as production admins"
     }
   ]
 }

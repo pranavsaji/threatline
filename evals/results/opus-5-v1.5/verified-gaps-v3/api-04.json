@@ -1,0 +1,11 @@
+{
+  "caseId": "api-04",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms URL fetch from inside VPC next to metadata service; classic SSRF to credentials.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Unrestricted URL scheme in fetcher; distinct attack (local file/secret read) from network SSRF.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names no auth on endpoint accepting URL; any internal workload can abuse privileged position.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attacker-controlled upstream payload decoded and resized; resource exhaustion stops service for all.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Redirect/rebinding bypass is a distinct technique against the fetcher's naive validation reaching internal hosts.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attacker using fetcher's in-VPC position to reach internal endpoints as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Open-proxy relay abuse harming third parties and egress reputation is distinct from local resource exhaustion.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

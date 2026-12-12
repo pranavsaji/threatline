@@ -1,0 +1,11 @@
+{
+  "caseId": "api-02",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds a public entry point and exposes personal data: \"The storefront uses a public GraphQL endpoint. Clients can request nested queries of products, reviews and customer profiles.\"\n\n- Automated abuse reachable without an account: present — \"The storefront uses a public GraphQL endpoint\" — covered by listed threats 2 and 3 (scraping, query-cost DoS).\n- Staff/admin screens showing user-supplied content: not present in the design (no admin or moderation surface described) — nothing to report.\n- Delete/moderate/refund/approve/role-change without a record: not present (no mutations or privileged actions described) — nothing to report.\n- Personal or account pages cacheable by browsers, proxies or CDNs: the design states only a \"public GraphQL endpoint\" and does not state any caching, CDN or proxy layer — not supported by the design text, so not reported.\n- Attacker-controlled text reaching logs, exports, emails or headers: not present (no logging, export or email described) — nothing to report.\n- Unconfirmed single-reviewer items: items 1, 3 and 5 restate listed threats 3 and 4; item 2 (resolvers trusting client ids/filters) is the same weakness as listed threat 4 and its injection part depends on how it might be built, not on the design text; item 4 (aliasing/batching enumeration) is a consequence of listed threats 2 and 3. None is a new gap.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-02\",\n  \"sketch\": {\n    \"components\": [\"storefront client\", \"public GraphQL endpoint\", \"product resolvers\", \"review resolvers\", \"customer profile resolvers\", \"GraphQL introspection\"],\n    \"dataStores\": [\"product catalogue\", \"reviews\", \"customer profiles\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"internet to public GraphQL endpoint\"],\n    \"dataClasses\": [\"pii\"],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

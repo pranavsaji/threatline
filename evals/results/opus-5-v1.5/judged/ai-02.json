@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1: same access-control-bypass disclosure threat.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New threat: stale index retains access after revocation, distinct from c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New threat: unbounded querying causing cost/availability DoS, not previously counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: lack of audit trail for disclosures, distinct harm from c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: data leaving company via provider calls, distinct from internal access bypass.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":false,\"reason\":\"Duplicate of c1, same attack and harm.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New: stale index retains access after revocation/deletion, not covered by c1.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"New DoS/cost threat via unbounded querying, not previously counted.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New repudiation gap: no audit trail of disclosures, distinct from c1.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"New threat: data egress to third-party LLM provider, distinct harm from c1.\"},{\"id\":\"x6\",\"valid\":true,\"reason\":\"New: no caller authentication at all, broader than permission-filter gap in c1.\"},{\"id\":\"x7\",\"valid\":true,\"reason\":\"New: no citations causes trust in fabricated/mis-attributed answers.\"},{\"id\":\"x8\",\"valid\":false,\"reason\":\"Duplicate of c2's injection/hijack mechanism and harm.\"},{\"id\":\"x9\",\"valid\":false,\"reason\":\"Duplicate combining c2's injection with c1's unfiltered index disclosure.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,27 @@
     {
       "id": "x5",
       "stride": "InformationDisclosure",
-      "title": "HR and finance page text and employee questions are passed out to the model provider"
+      "title": "HR and finance page text plus employee questions are sent out to the LLM provider"
+    },
+    {
+      "id": "x6",
+      "stride": "Spoofing",
+      "title": "Assistant endpoint identifies no caller, so any internal reachability yields full-wiki answers"
+    },
+    {
+      "id": "x7",
+      "stride": "Spoofing",
+      "title": "Confident wrong answers about HR and finance policy are trusted as authoritative"
+    },
+    {
+      "id": "x8",
+      "stride": "Tampering",
+      "title": "Poisoned wiki content makes the assistant state false policy with apparent authority"
+    },
+    {
+      "id": "x9",
+      "stride": "InformationDisclosure",
+      "title": "Poisoned page uses the answer to exfiltrate restricted content it could not read"
     }
   ]
 }

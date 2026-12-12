@@ -133,3 +133,30 @@ describe('applyChangeImpact: keyword rules alone (kind "rules")', () => {
     expect(later.changed).toHaveLength(2);
   });
 });
+
+describe('applyChangeImpact: one run of three (kind "single_run")', () => {
+  const lone = threat({ id: 'thr_lone', foundBy: 'single_run', votes: 1, samples: 3, verification: { keep: true, reason: 'the design names it' } });
+  const gate = (ts: Threat[]) => gateThreats(ts, { blockAtOrAbove: 'High', now: new Date('2026-12-11T00:00:00Z') }).filter((t) => t.state === 'accepted');
+
+  it('a kept single-run threat below Critical is listed for information and gates nothing, whatever the change impact', () => {
+    for (const impact of [none, { impact: 'security' as const, reason: 'adds an endpoint' }, null]) {
+      const r = applyChangeImpact([lone], impact, { rules: true, injectionSuspected: false });
+      expect(r.threats[0]!.advisory).toEqual({ kind: 'single_run', reason: expect.stringMatching(/does not block Done or merge/) });
+      expect(gate(r.threats)).toEqual([]);
+    }
+  });
+
+  it('a Critical one still gates, and a champion’s triage is never touched', () => {
+    const crit = { ...lone, id: 'thr_lone_crit', severity: 'Critical' as const };
+    const r = applyChangeImpact([crit, lone], null, { rules: true, injectionSuspected: false, triaged: new Set(['thr_lone']) });
+    expect(r.threats.map((t) => t.advisory)).toEqual([undefined, undefined]);
+    expect(gate(r.threats).map((t) => t.id)).toEqual(['thr_lone_crit', 'thr_lone']);
+  });
+
+  it('security: the mark relaxes only a threat that really is single-run', () => {
+    const forged = threat({ id: 'thr_forged', advisory: { kind: 'single_run', reason: 'x' } });
+    expect(gate([forged]).map((t) => t.id)).toEqual(['thr_forged']);
+    const unmarked = { ...lone, advisory: { reason: 'No security impact found in this change.' } };
+    expect(gate([unmarked]).map((t) => t.id)).toEqual(['thr_lone']);
+  });
+});

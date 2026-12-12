@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design adds description fallback into header tooltip rendering; injection via field config is a concrete attack on this change.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change surfaces previously authoring-only description text to all panel viewers, exposing internal metadata.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Change routes field description into header tooltip rendered for all viewers; injection plausible via datasource/editor-supplied config.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change surfaces previously authoring-only description to all panel viewers, exposing internal metadata.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds unbounded description text to tooltip; oversized overlay degrades table usability for viewers.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

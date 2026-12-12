@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe unrestricted access to payment data by all internal consumers with no need-to-know controls.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe unauthenticated internal producers publishing forged or fake payment events to the topic.\"}]}",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same issue: all internal consumers can read sensitive payment fields from shared topic.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Same issue: no producer authentication, any internal service can publish forged payment events.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -15,9 +15,29 @@
       "title": "Every internal service can read card BIN, last four and customer id from the payment topic"
     },
     {
-      "id": "T4",
+      "id": "T2",
       "stride": "Tampering",
       "title": "Unauthenticated producers can publish forged payment events"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "A shared payment topic any service can write to can be flooded, stalling payment processing"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Card data spreads into every consumer's own stores and logs"
+    },
+    {
+      "id": "T5",
+      "stride": "Repudiation",
+      "title": "Payment events carry no verifiable origin, so forged records cannot be told apart"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Retained topic log lets a new or compromised consumer replay the entire payment history"
     }
   ]
 }

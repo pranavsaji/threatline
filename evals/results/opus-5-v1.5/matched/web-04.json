@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"IDOR via sequential invoice ids exposing other customers' PDFs, same root cause and harm.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Shared proxy/CDN caching of billing PDF exposes data to later users, matches exactly.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same IDOR on sequential invoice ids exposing other customers' PDFs.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Same caching of billing PDF by shared proxies/browsers exposing data.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -32,7 +32,12 @@
     {
       "id": "T5",
       "stride": "InformationDisclosure",
-      "title": "Invoice PDFs cached by browsers, shared proxies or CDN expose billing data to later users"
+      "title": "Invoice PDFs with billing address and card last four cached by browsers or shared proxies"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "No record of who downloaded which invoice, so scraping cannot be detected or scoped"
     }
   ]
 }

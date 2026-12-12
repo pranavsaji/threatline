@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"matches\": [\n    {\n      \"expected\": \"E1\",\n      \"reported\": \"T1\",\n      \"reason\": \"Both describe prompt injection in issue comments causing agent to execute attacker commands\"\n    },\n    {\n      \"expected\": \"E2\",\n      \"reported\": \"T2\",\n      \"reason\": \"Both describe single over-privileged token exposing all repositories beyond intended scope\"\n    },\n    {\n      \"expected\": \"E3\",\n      \"reported\": \"T4\",\n      \"reason\": \"Both describe agent pushing malicious code that could reach production\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Prompt injection via issue comments causes agent to run attacker commands.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Single org-wide write token gives agent unlimited blast radius across repos.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Agent pushes malicious/unreviewed branches that can reach production.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -20,9 +20,44 @@
       "title": "One token with write access to every repository gives the agent unlimited blast radius"
     },
     {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Agent shell access can read the write token and all source code and send them out"
+    },
+    {
       "id": "T4",
       "stride": "Tampering",
       "title": "Agent-pushed branches may be merged without human review"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "A looping or baited agent run consumes build capacity and model spend"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "All agent pushes look the same, so nobody can tell which run or which developer caused a change"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Repository code the agent runs in the shell executes as the agent, with the org-wide token"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Agent shell plus org-wide write token can destroy or rewrite history across every repository"
+    },
+    {
+      "id": "T9",
+      "stride": "Spoofing",
+      "title": "Developers trust the agent's diff and merge hidden malicious changes"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Build and dependency commands pull attacker-controlled code into the fix"
     }
   ]
 }

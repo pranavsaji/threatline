@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-008",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Shared PID namespace lets debug container signal/halt production process; distinct from disclosure and drain threats.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Textual glob on image reference enables equivalent-reference bypass of narrow per-image grants.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design adds debug to exec path with no concurrency limit; streaming sessions exhaust Argo CD API server.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Mass attaches trigger kubelet pulls, filling node disk and hitting registry limits; breaks normal deploys.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Stolen session/credential boilerplate; attacker already holds the debugger role's position.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats listed cross-namespace/cluster grant reach threat; otherwise a scoping gap with no distinct attack.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No audit of enabling flag or editing allowlist — missing record of a security decision; distinct from attach logging.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

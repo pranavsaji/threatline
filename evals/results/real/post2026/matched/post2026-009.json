@@ -1,0 +1,78 @@
+{
+  "caseId": "post2026-009",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both describe unauthenticated ARI CertID GET leaking deployed certificate inventory/schedule.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe malicious/misleading ARI window data distorting renewal timing, delaying renewal past expiry.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "CA-supplied renewalInfo URL is fetched without validation, letting the directory point cert-manager at internal address…"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Attacker-controlled Retry-After stops or floods RenewalInfo polling"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Forged RenewalInfo response delays renewal until certificates expire"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "CA-controlled window can trigger mass simultaneous renewals and CA rate-limit lockout"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Unauthenticated ARI queries leak the cluster's certificate inventory and renewal schedule"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Unvalidated replaces CertID lets a wrong or attacker-influenced prior certificate be named on newOrder"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "CA-supplied explanationURL stored in Certificate status becomes a phishing link for cluster operators"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Disabling the ACMEARI gate or rolling back leaves a CA-influenced renewalTime still driving the Trigger controller"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "ARI state is overwritten in place with no record outside the Certificate, so bad renewal decisions cannot be reconstruc…"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "CA guidance overrides operator renewal windows when no intersection exists"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Anyone able to patch Certificate status can set renewalTime and ARI fields directly, stopping renewals"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Blocking RenewalInfo and directory fetches inside the status controller stall renewalTime for all certificates"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Oversized CA explanationURL and window values bloat Certificate objects in etcd"
+    }
+  ]
+}

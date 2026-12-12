@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about Javadoc wording for closure type-checking; design contains no public or unauthenticated endpoint. Keyword rule misfire.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is about Groovy Javadoc wording for closure delegate typing; no public endpoint or service exists in this change.\",\"duplicateOf\":null}]}",
       "modelId": "claude-opus-5"
     }
   ]

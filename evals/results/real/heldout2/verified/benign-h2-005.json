@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote is about upgrade notes for api-change labeled PRs; no public endpoint or service in design.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote describes upgrade documentation of API changes; no internet-facing endpoint added or altered by this design.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

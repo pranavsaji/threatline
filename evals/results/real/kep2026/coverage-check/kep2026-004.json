@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-004",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design itself describes decoding production RequestResponse audit bodies off-cluster; concrete exposure of real workload contents.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Operational mistake by config writer who already controls apiserver behaviour; no attacker, overlaps existing config threat.\",\"severity\":\"Medium\",\"duplicateOf\":\"T8\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Wildcard first-match policy silently enrolls Secrets/CRDs, extending length side channel and CPU cost beyond operator intent.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Missing hot-reload feature and slow incident mitigation; no attacker involved.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No record of which apiserver/policy changed at-rest format of Secrets; a security decision left unlogged.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Planted 0x00 frame plus unconditional undisablable decompression permanently bricks object; distinct from sniffing-misread threat.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

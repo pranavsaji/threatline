@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Harm is narrower than labelled: emptiness evidence plus requirement of pre-2016 legacy rows and an operator-run upgrade; still concrete irreversible loss of access-restriction data.\",\"severity\":\"Medium\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms the changeset drops the table with emptiness only inferred from sample data; legacy rows could be lost. Lower: no attacker, requires operator-run upgrade and legacy install.\",\"severity\":\"Medium\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

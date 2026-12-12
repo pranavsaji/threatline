@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote mentions a downstream agent only in passing about traversal cost; no AI feature reading untrusted text shown in this design.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote mentions a downstream agent only in passing; change caps a queue count and adds no AI/prompt surface.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states queue count capped at '1,000+' in operator console, hiding backlog growth and delaying outage detection.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

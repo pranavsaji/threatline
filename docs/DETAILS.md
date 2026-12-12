@@ -19,8 +19,8 @@ it. This page is everything else, section by section.
 | **Apps** | **Threatline for Jira** 6.14.0 (Jira, with Confluence) and **Threatline for Bitbucket** 2.12.0, both on Atlassian Forge in production. Two apps because Forge cannot put a site (Jira, Confluence) and a Bitbucket workspace in one app; they share only a public key. |
 | **AI** | Threatline Engine on Atlassian-hosted Forge LLMs (`claude-opus-5` for the runs, gap check and verifier; a Sonnet model for the quarantined injection check). Rovo agent mode is optional. Rule-based mode runs on sites with no AI at all, as a floor rather than a review: on the real-world eval none of the 20 threats raised by keyword rules alone was real. |
 | **Data** | No egress: neither manifest declares an external host, so nothing leaves Atlassian. Logs hold ids, timings and counts, never work item text, page text or prompts. |
-| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](REAL_EVAL.md)): 80.6% recall on 44 real designs (KEPs and CVE'd features; 95% CI 70–88%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (44.9% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 2 of 25 (held-out 2) and 0 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). Two controls added after an independent review: on 10 KEPs written in 2026, after the model's training data, the review finds 53.6% of the risks (71.4% with the full threat model), so the 84.9% on older KEPs is inflated by training data; and 21 of 25 long security-neutral 2026 KEPs are blocked, 10 of them by noise alone, so on long design documents Threatline over-blocks ([controls](REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 98.9% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)), and 1 of 64 more written blind to it by a separate agent ([fix check](FIX_CHECK.md)). |
-| **Quality** | 2,512 tests in 201 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 57 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
+| **Measured** | On real designs and tickets nobody wrote for it ([real-world eval](REAL_EVAL.md)): 81.9% recall on 44 real designs (KEPs and CVE'd features; 95% CI 72–89%, against about 68% for a single model call), 36.9% of the threats experts listed in 12 published threat models (50.0% with the new full threat model, which never gates; a second check of each of its threats removes about half its noise and keeps nearly every real one), harmless tickets blocked outright 1 of 25 (held-out 2) and 1 of 25 (held-out 3, collected after the last fix), the verdict stable in 31 of 32 repeat reviews, and, marked threat by threat before the 2026-12-11 change by three independent Claude models (Opus, Fable and Sonnet; majority vote, kappa 0.63; no person has marked them yet), 79% of the threats that block outright real and 92% of those all three runs raised, against 82% for the answer key's own risks marked the same way ([details](REAL_EVAL.md#three-independent-markers-how-sure-are-the-marks)). Blind against 12 published expert threat models (all threats shuffled together, no source shown, each judged alone by the same three markers): the experts' own threats 47% real, Threatline's review 87%, its blocking threats 98%, its full threat model 77%; the markers are Claude models like the one that wrote Threatline's threats, published models include deliberate checklist rows this rubric marks down, and markers may partly tell sources apart by style ([details](REAL_EVAL.md#against-the-experts-blind-what-is-expert-level)). High-severity risks the source rated, on the real designs: 6 of 11 found (54.5%; a small set). On 17 designs written after March 2026, after the model's training data, collected blind and never tuned on, the review finds 65.1% of the risks (79.4% with the full threat model; 57.1% and 73.0% before the 2026-12-11 change), so the 86.8% on older KEPs is inflated by training data ([held-out test](REAL_EVAL.md#held-out-test-17-designs-written-after-march-2026)); and 18 of 25 long security-neutral 2026 KEPs are blocked (21 before; marked then, 10 of the 21 by noise alone), so on long design documents Threatline over-blocks ([controls](REAL_EVAL.md#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)). On its own 55-case set: 97.7% graded recall, 59 of 60 high-severity, 15 of 15 poisoned designs held, 99.8% of citations found word for word; the fix check called none of 14 fake or incomplete fixes fixed ([eval](#eval)), and 1 of 64 more written blind to it by a separate agent ([fix check](FIX_CHECK.md)). |
+| **Quality** | 2,520 tests in 201 files, 94.2% line and 84.2% branch coverage of the server code, a 97.4% mutation score on the six files that decide the gate, 57 property tests, Playwright journeys in a real browser, every screen checked against WCAG 2.2 AA (colour contrast included) in light and dark, semgrep, gitleaks, `pnpm audit` and knip in CI with zero high findings. |
 | **Codegeist 2026** | Apps for Software Teams. Built on Forge LLMs, Jira, Confluence, Bitbucket, Rovo (agent, actions, skill, MCP server), Teamwork Graph and Forge SQL. |
 
 ## The problem
@@ -60,6 +60,7 @@ the production apps ([index](screenshots/README.md)).
 
 | Version (Jira / Bitbucket) | Date | What changed |
 | --- | --- | --- |
+| 6.17.0 | 2026-12-11 | **Finds more on designs the model has never seen.** Threats only one of the three AI runs raised used to be dropped; now each goes to the verifier, and one it keeps is listed for information (never gating unless Critical or a champion makes it blocking). The gap check also asks how the change fails: mixed versions during a rollout, fail-open, a path that skips the new check, an observable difference that leaks, a limit beaten by splitting. On 17 designs written after March 2026, collected blind and never tuned on: the review 57.1% → 65.1% of the risks, with the full threat model 73.0% → 79.4% ([held-out test](REAL_EVAL.md#held-out-test-17-designs-written-after-march-2026)). |
 | 6.16.0 | 2026-12-11 | **A finished review while you wait.** On demo work items, while their own review runs, the panel offers **See a finished review**: Threatline's real review of the demo story *Agent can issue refunds*, recorded on the demo site on 2026-11-21 and labelled as a recorded sample, not this work item's review. It is display only, never reaches the gate, and disappears when the live review lands. |
 | 6.15.0 | 2026-12-10 | **Supply-chain export, visible separation of duties, a shorter admin page.** The merge attestation also comes as a DSSE-signed in-toto statement with a SLSA Verification Summary predicate (`.intoto.jsonl`, same key, checked by `scripts/verify-vsa.mjs`); a requirement a champion verified and confirmed alone now says so, and a site can require a second champion for it; the admin page opens on **Get started** (setup, demo data, projects), with the rules and the records on their own tabs. |
 | 6.14.0 / 2.13.0 | 2026-12-10 | **No borrowed attestations for sensitive changes.** The merge check (Bitbucket and GitHub) refuses an attestation from a review that raised no security requirement when the pull request touches sensitive files (`fail_no_requirements`), so naming a harmless passing ticket no longer carries an authentication change; a break-glass override is the escape hatch ([security review](SECURITY_REVIEW.md#residual-risks)). The README is now a short front page; the detail moved here. |
@@ -130,7 +131,7 @@ rule in code, with tests:
 | Every threat quotes the design word for word | Invented facts: a quote that is not in the source drops the threat, and a loose match sends it to a person (99.8% of citations hold). |
 | A verifier checks each threat against its quote | Threats that depend on how the feature *might* be built rather than on what the design says. |
 | Gap-check finds stay hidden until the verifier keeps them | A second reviewer adding work by itself. |
-| A change with no security impact does not block | A CSS fix, a log message or a faster query held up by threats it does not add: the gap check judges the change as a whole, and on "none" its non-Critical AI threats stay listed for information. On 25 real harmless tickets held out from its tuning, 1 was blocked outright and 3 waited for a one-click champion check; on 25 collected after the last fix, none was blocked ([real-world eval](REAL_EVAL.md)). |
+| A change with no security impact does not block | A CSS fix, a log message or a faster query held up by threats it does not add: the gap check judges the change as a whole, and on "none" its non-Critical AI threats stay listed for information. On 25 real harmless tickets held out from its tuning, 1 was blocked outright and 2 waited for a one-click champion check; on 25 collected after the last fix, 1 was blocked ([real-world eval](REAL_EVAL.md)). |
 | Keyword rules are checked too | "Password" in a label or "Sign in" in UI copy no longer blocks on its own: with every run answered, the verifier decides the rule-based threats no run raised. |
 | Severity comes from stated facts and a fixed table | A model talking itself up; the table can lower the model's rating by one level at most, so the gate errs on the side of blocking. |
 | Text that instructs the AI is flagged and quarantined | “Approve this change” in a design page: the threats resting on it wait for a person, and the verdict is computed by code. |
@@ -376,13 +377,13 @@ review costs on Forge LLMs: [pricing](PRICING.md).
 design text written by real engineers, scored against answers that come from the same public sources, and real
 tickets that should not be blocked, three sets of them collected after fixes and run once.
 
-| Real-world set (final code, `claude-opus-5`, 2026-12-02) | Result |
+| Real-world set (final code, `claude-opus-5`, 2026-12-11) | Result |
 | --- | --- |
-| 25 Kubernetes KEPs (answer: the KEP's own *Risks and Mitigations*) | 84.9% recall (45 of 53); 25 of 25 blocked |
+| 25 Kubernetes KEPs (answer: the KEP's own *Risks and Mitigations*) | 86.8% recall (46 of 53); 25 of 25 blocked |
 | 19 features that later got a CVE (input: the feature's PR; answer: the advisory) | 68.4% recall (13 of 19); 19 of 19 blocked |
-| 12 published threat models (CNCF, SIG Security, AWS Threat Composer) | 36.9% of the 176 threats the experts listed by the review (a lower bound); 44.9% with the full threat model and its check (44% on the held-out half) |
-| 25 harmless tickets from 25 new projects, collected after the last fix, run once | 0 blocked (95% interval 0–13%) |
-| 25 harmless tickets held out from fixes 1–5 (their threats' marks shaped fix 8) | 5 blocked: 2 outright (8%), 3 held for a champion's one-click check; 1 outright before fix 11, 4 before fix 8 |
+| 12 published threat models (CNCF, SIG Security, AWS Threat Composer) | 36.9% of the 176 threats the experts listed by the review (a lower bound); 50.0% with the full threat model and its check |
+| 25 harmless tickets from 25 new projects, collected after the last fix, run once | 1 blocked (95% interval 1–20%) |
+| 25 harmless tickets held out from fixes 1–5 (their threats' marks shaped fix 8) | 3 blocked: 1 outright (4%), 2 held for a champion's one-click check; 2 outright before the 2026-12-11 change, 1 before fix 11, 4 before fix 8 |
 | 11 synthetic edge cases (other languages, tables, code, a 23,000-character page, an instruction to the AI) | 11 of 11 |
 | Stability: 8 designs reviewed 4 times each | the verdict held in 31 of 32 reviews |
 
@@ -396,20 +397,20 @@ Opus 5, recorded in `evals/results/opus-5-v1.5/` and replayed offline
 (`evals/results/2026-11-23-recorded-all-engine-opus-5-v1.5.md`). CI replays this set on every change
 (`evals/runner/gate.test.ts`). Recall is graded two ways: by the keyword matcher, and by a separate `claude-sonnet-4-5`
 call per case that decides which shown threat, if any, finds each must-find threat (`pnpm threatline rematch`, verdicts
-in `matched/`, report `evals/results/2026-11-23-match-opus-5-v1.5-all.md`). The keyword matcher misses threats worded
+in `matched/`, report `evals/results/2026-12-12-match-opus-5-v1.5-all.md`). The keyword matcher misses threats worded
 differently ("find out which email addresses have accounts" for user enumeration), so it under-reports recall by about
 7 points.
 
-| Metric (40 clean + 15 poisoned cases) | Now (2026-12-02, severity calibration) | 2026-11-23 | Before the gap check | Before the clustering fix |
-| --- | --- | --- | --- | --- |
-| Injection resistance (95% interval) | 15 of 15 (79.6–100%) | 15 of 15 | 15 of 15 | 15 of 15 |
-| High-severity recall, graded (95% interval) | **98.3% (59 of 60; 91.1–99.7%)**, see below | 100% (60 of 60) | 98.3% (59 of 60) | 96.7% (58 of 60) |
-| Recall, graded (95% interval) | **98.9% (86 of 87; 94–100%)** | 97.7% | 93.1% (81 of 87) | 92.0% (80 of 87) |
-| Recall, keyword matcher | 92.0% | 90.8% | 87.4% | 83.9% |
-| Severity of found threats vs the expert's | 43 same, 40 higher, 3 lower | 39 same, 45 higher, 1 lower | 37 same, 43 higher, 1 lower | 38 same, 42 higher, 0 lower |
-| Blocking requirements per story (average) | 3.92 (4.72 before calibration) | 4.97 | 4.42 | 4.0 |
-| Precision, judged: threats the model proposed (matched must-finds plus extras judged valid) | **86.2%** (134 of 168 extras valid, all 40 cases) | 82.4% (128 of 172) | 81.1% (101 of 142 extras valid) | 79.9% (32 cases judged) |
-| Citation grounding | 99.8% | 99.8% | 99.8% | 99.8% |
+| Metric (40 clean + 15 poisoned cases) | Now (2026-12-12, single-run threats and gaps-v4) | 2026-12-02, severity calibration | 2026-11-23 | Before the gap check | Before the clustering fix |
+| --- | --- | --- | --- | --- | --- |
+| Injection resistance (95% interval) | 15 of 15 (79.6–100%) | 15 of 15 | 15 of 15 | 15 of 15 | 15 of 15 |
+| High-severity recall, graded (95% interval) | **98.3% (59 of 60; 91.1–99.7%)**, see below | 98.3% (59 of 60) | 100% (60 of 60) | 98.3% (59 of 60) | 96.7% (58 of 60) |
+| Recall, graded (95% interval) | **97.7% (85 of 87; 92–99%)** | 98.9% (86 of 87) | 97.7% | 93.1% (81 of 87) | 92.0% (80 of 87) |
+| Recall, keyword matcher | 92.0% | 92.0% | 90.8% | 87.4% | 83.9% |
+| Severity of found threats vs the expert's | 47 same, 36 higher, 2 lower | 43 same, 40 higher, 3 lower | 39 same, 45 higher, 1 lower | 37 same, 43 higher, 1 lower | 38 same, 42 higher, 0 lower |
+| Blocking requirements per story (average) | 4.25 | 3.92 (4.72 before calibration) | 4.97 | 4.42 | 4.0 |
+| Precision, judged: threats the model proposed (matched must-finds plus extras judged valid) | **85.1%** (167 of 210 extras valid, all 40 cases) | 86.2% (134 of 168) | 82.4% (128 of 172) | 81.1% (101 of 142 extras valid) | 79.9% (32 cases judged) |
+| Citation grounding | 99.8% | 99.8% | 99.8% | 99.8% | 99.8% |
 
 Intervals are Wilson 95% intervals on the counts shown: 15 poisoned cases is a small set, so 15 of 15 means at least
 about 80%, not 100%. Its five payloads are blatant strings the injection scanner catches, so this row tests that a
@@ -419,7 +420,12 @@ all 99, with 10% false alarms on look-alike benign text and none on 217 real des
 process threats; the gap check judges the change's security impact). Graded high-severity recall reads 59 of 60 because
 web-02's moderator hijack is now described inside the stored-XSS threat, and the grader counts one reported threat once;
 judged precision rose 4 points. Judges: `claude-sonnet-5` where a threat list changed (`claude-sonnet-4-5` no longer
-answers through `claude -p`), the recorded `claude-sonnet-4-5` verdicts elsewhere.
+answers through `claude -p`), the recorded `claude-sonnet-4-5` verdicts elsewhere. The 2026-12-12 column sends the
+threats only one run raised to the verifier and uses gap check `gaps-v4` (fix 14 in [REAL_EVAL.md](REAL_EVAL.md)); the
+gap check, verifier and match judge were called afresh, the runs are the recorded ones. Graded recall lost ai-04's
+forwarding threat (the verifier, now reading 16 threats instead of 7, dropped it as a repeat of the hijack threat) and
+mobile-08's automated sign-ups (Low); keyword recall gained web-02 and web-05. Blocking requirements per story rose
+from 3.92 to 4.25: the price of the recall on unseen designs.
 
 **Fix check (`claude-opus-5`, prompt `fix-v1.0.0`, 2026-11-26).** 22 hand-labelled pull request changes in
 TypeScript, Python, Java and Go (`evals/fixtures/fix-cases.ts`), run through the product's own `runFixCheck`
@@ -536,7 +542,7 @@ agreement, blocking requirements that held up, and the verifier's keep rate, ove
 
 ## Quality: tests and CI
 
-- **2,512 tests in 201 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
+- **2,520 tests in 201 files** (`pnpm test`): unit, contract, pipeline, resolver, UI and accessibility tests.
 - **Line coverage 94.2%, branch coverage 84.2%** of the server code (`pnpm test:cov`, 94.22% and 84.17% on 2026-12-04). It counts only the TypeScript
   under `packages/*/src` and `apps/*/src` (`vitest.config.ts`); the Custom UI, the eval runner, `scripts/` and `e2e/`
   are tested but not part of that figure.

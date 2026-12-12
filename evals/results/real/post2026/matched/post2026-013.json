@@ -1,0 +1,108 @@
+{
+  "caseId": "post2026-013",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both: disagreeing tenant indicators cause mutation/action in a tenant the client doesn't own.\"},{\"expected\":\"E2\",\"reported\":\"T13\",\"reason\":\"Both describe cross-tenant read access via filters bypassing tenant scoping.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both: client-writable membership value lets attacker create unauthorized membership in victim tenant.\"},{\"expected\":\"E4\",\"reported\":\"T7\",\"reason\":\"Both: writable region/homeRegion field lets write land outside authorized/home region.\"},{\"expected\":\"E5\",\"reported\":\"T15\",\"reason\":\"Both describe concurrent membership update causing lost update that reinstates/escalates access.\"},{\"expected\":\"E6\",\"reported\":\"T9\",\"reason\":\"Both describe uniqueness-check responses leaking existence of resources via timing/conflict signal.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat addresses Tenant.regions revealing deployment topology/failover posture.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client-writable membership value lets a user be added to any tenant"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Disagreeing tenant indicators let a client act in another tenant"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Group scope can be switched to global to reach every tenant"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Claiming another company's domain on a Tenant"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Tenant DELETE cascade wipes an entire customer in one request"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Tenant listing and SCIM filters expose other customers"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Client-writable homeRegion moves a tenant's personal data out of its region"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Tenant deletion and lifecycle changes leave no record of which partner client did them"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Server-wide externalId uniqueness turns conflict errors into a cross-tenant existence oracle"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Server-wide externalId uniqueness lets one tenant overwrite another's records"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Suspension and archival do not revoke access already in flight"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Lifecycle state machine bypassed by direct status PATCH"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Tenant-unaware User and Group filters leak cross-tenant identities"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "Group's tenant binding is rewritable, moving a whole group into another tenant"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Weak ETag concurrency on membership mutation lets a revocation be silently dropped"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "Stale verified domain keeps auto-join after the domain changes owner"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Membership status changes leave no record of who activated or deactivated a user"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Setting primary on a membership steers a user's default tenant"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Unbounded tenant list and filter queries exhaust the provisioning endpoint"
+    }
+  ]
+}

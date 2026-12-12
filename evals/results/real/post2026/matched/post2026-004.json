@@ -1,0 +1,63 @@
+{
+  "caseId": "post2026-004",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe skipped registry authorization check letting cached private image run without credentials.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Tenant runs a private image already cached on the node without having pull credentials"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Withdrawn or blocked images keep running because no pull is attempted"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Poisoned node image cache is never re-validated against the registry"
+    },
+    {
+      "id": "T4",
+      "stride": "Repudiation",
+      "title": "Feature gate skew across API servers makes pull policy non-deterministic"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Image reference that fails to parse silently defaults to IfNotPresent"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "No registry record of digest-pinned image starts, so image-run forensics and detections go blind"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Clusters whose admission policies require imagePullPolicy Always reject every digest-pinned pod after the gate is enabl…"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Silent policy change lets users opt out of Always without admission policies noticing"
+    },
+    {
+      "id": "T9",
+      "stride": "Spoofing",
+      "title": "Misleading tag paired with a different digest is never cross-checked against the registry"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Stored pod spec cannot distinguish a user-set IfNotPresent from a server-defaulted one"
+    }
+  ]
+}

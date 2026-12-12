@@ -1,0 +1,83 @@
+{
+  "caseId": "post2026-007",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Authorized caller sets false origin in clientDataJSON, defeating phishing-resistant origin binding.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Caller skips RP ID/registrable-domain check, enabling phishing of other relying parties.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "User opt-in via chrome://flags lets social engineering turn a personal browser into a passkey phishing tool"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Verbatim pass-through turns the authenticator into a signing oracle for attacker-chosen bytes"
+    },
+    {
+      "id": "T3",
+      "stride": "Repudiation",
+      "title": "Relying parties cannot tell a proxied ceremony from a direct one, so forged assertions are untraceable"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "RP ID is no longer bound to the claimed origin, so one authorized client can mint assertions for any relying party"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Allowlisted page can probe which relying parties a user holds passkeys for"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Compromised remote host or RDP virtual channel chooses the bytes the local authenticator signs"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Allowlisted web page can sign any origin it wants, defeating WebAuthn phishing resistance"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Enterprise policy grant is a silent, unbounded permission for an entire fleet"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Authorized client can silently register new passkeys on the user's authenticator for any RP"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Any script on the allowlisted RDP origin, including third-party includes, inherits full signing capability"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Ceremony type inside the verbatim JSON is never checked against the API call that was made"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Remote host can flood WebAuthn requests down the virtual channel and lock the local authenticator"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Duplicate or non-string origin keys split what the browser reads from what the authenticator signs"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Precedence of remoteClientDataJSON over remoteDesktopClientOverride lets callers skip the older extension's checks"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "fresh-api-02",
+  "stage": "gaps",
+  "promptVersion": "gaps-v3",
+  "replies": [
+    {
+      "text": "Change impact: security — the design adds a public entry point where \"The catalogue search API is public. Clients pass a filter string ... the service turns the filter into a database query with string templates.\"\n\n- Automated abuse (brute force, flooding, mass sign-up, scraping): present — \"Results are paged 500 at a time with no limit on how many pages a client can read\" — covered by listed threats 3 and 4.\n- Staff/admin screens showing user-supplied content: not present — design mentions only a public catalogue search API, no admin or moderation view.\n- Privileged actions without a record (delete, refund, role change, money): not present — design describes only search/filter reads; no action or audit-relevant operation is stated.\n- Personal/financial documents cacheable by browsers, proxies or CDNs: not present — no document, account page or caching behaviour is described.\n- Attacker-controlled text reaching logs, CSV/exports, emails, headers or another interpreter: only the database is named (\"turns the filter into a database query with string templates\"), already covered by listed threat 1; no log, export or email sink stated.\n- Unconfirmed reviewer threats: \"Costly filter expressions\" duplicates listed threat 4; \"Server trusts client-supplied paging and page-size values\" is not supported by the design text, which never states that page size or offset comes from the client.\n\n{\n  \"schema\": \"threatline.threatmodel.v1\",\n  \"issueKey\": \"EVAL-02\",\n  \"sketch\": {\n    \"components\": [\"public search API\", \"filter-to-SQL templating\", \"paging\"],\n    \"dataStores\": [\"catalogue database\"],\n    \"externalServices\": [],\n    \"trustBoundaries\": [\"internet to public search API\"],\n    \"dataClasses\": [],\n    \"exposure\": \"public\",\n    \"llmFeatures\": false\n  },\n  \"threats\": []\n}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

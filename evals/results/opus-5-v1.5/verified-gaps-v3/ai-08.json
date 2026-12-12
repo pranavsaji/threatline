@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-08",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design installs third-party MCP servers at runtime; server receives context and can exfiltrate internal data.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show runtime install from public registry with no vetting; attacker-published/typosquatted server runs in agent.\",\"severity\":\"Critical\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same attack as T2: unvetted runtime install grants new tool the agent's privileges; no distinct attack.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Install implies fetching and running package code on agent host; distinct harm of host code execution and secret access.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Registry tool metadata enters agent context; prompt-injection goal hijack is a distinct attack path from install vetting.\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Self-triggered runtime installs can loop, exhausting host and token budget; specific to this feature.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Runtime installs bypass deploy records, so attacker actions under agent identity cannot be attributed; design names install path.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Re-resolution from registry without pinning is a distinct rug-pull attack on an already-trusted server.\",\"severity\":\"High\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

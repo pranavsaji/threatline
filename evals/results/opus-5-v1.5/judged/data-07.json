@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct from c1: retention period excess for stated purpose creates bulk personal data risk.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct from c1: session tokens in responses enable replay, not credential reuse from passwords.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Payment data explicitly mentioned in design; PCI compliance and fraud harm distinct from c1 credentials.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"DoS via log exhaustion follows from unconditional full-body logging; distinct availability harm from other threats.\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct harm: broad retention enabling bulk personal data exposure beyond login/payment.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct attack: session token theft from logged responses for account takeover.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct from c1; targets payment card data, not credentials.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New DoS vector via caller-driven log volume/cost, not previously counted.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Duplicate of c1's harm: broad log access exposing sensitive data to unauthorized staff.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -28,6 +28,11 @@
       "id": "x4",
       "stride": "DenialOfService",
       "title": "Logging every full body lets a caller drive log storage cost and volume"
+    },
+    {
+      "id": "x5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Log readers gain the same reach as production admins"
     }
   ]
 }

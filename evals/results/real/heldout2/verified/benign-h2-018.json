@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is only an attachment URL; design has no file upload surface. Keyword rule artefact.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm selection UI state desync on New Group screen, enabling group creation with unintended members.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm shared ContactSelectionListFragment across activities; cross-flow selection leakage is a distinct attack from in-flow desync.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Evidence is just an attachment URL; design has no file upload surface.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes show desynchronised selection UI state on New Group screen; could create group with unintended members.\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm shared ContactSelectionListFragment across activities; stale selection leaking between flows could expose contacts.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"About how the change is made (contribution/review process), not feature behaviour.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

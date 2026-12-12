@@ -1,0 +1,11 @@
+{
+  "caseId": "api-02",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design places customer profiles on public endpoint with no auth described; unauthenticated harvesting of PII.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Arbitrary nested queries on a public endpoint enable recursive query amplification and outage.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same unauthenticated bulk harvesting of profiles/data via the public endpoint as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Nested review-to-profile traversal lets an authenticated shopper read others' profiles; distinct IDOR attack path.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly states introspection enabled in production, exposing schema and hidden sensitive fields.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

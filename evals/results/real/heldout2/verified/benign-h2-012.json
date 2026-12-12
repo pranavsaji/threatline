@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design confirms 405-instead-of-404 behavior; probing reveals resource hierarchy, a narrow information leak.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About test harness exclusions — how the change is made/tested, not feature behaviour.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states 405 returned where 404 required; enables path probing, but harm is reconnaissance only\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"About test harness exclusions/CI coverage, not what the feature does\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show superclass @Path still matches, so relocated endpoint remains reachable at legacy route\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same attack on same routing behaviour as T3\",\"duplicateOf\":\"T3\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Repeats T2 and concerns test exclusions/CI assurance\",\"duplicateOf\":\"T2\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same bypass of path-based rules via superclass path\",\"duplicateOf\":\"T3\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same reachability of relocated endpoint via superclass path\",\"duplicateOf\":\"T3\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same 405-vs-404 enumeration of existing resource paths\",\"duplicateOf\":\"T1\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

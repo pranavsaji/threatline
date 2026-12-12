@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states indicator not displayed although timeouts occur; silent data loss invisible to operators is concrete.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Speculative parser-mismatch about how the fix might be built; quotes only show the duration string format.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states indicator not shown while expiration actually occurs; silent data destruction invisible to operators. Lower: needs flow-edit rights, visibility-only harm.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Change alters how decimal expiration strings are interpreted for display versus engine; divergence can hide real expiry. Lower: requires flow-edit privilege, limited reach.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Same parsing-gap-plus-missing-indicator data loss already covered.\",\"duplicateOf\":\"T2\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same untraceable silent expiration via missing indicator as T1.\",\"duplicateOf\":\"T1\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Change only affects indicator display; backend already accepts such values, so no widened input range or new reach.\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

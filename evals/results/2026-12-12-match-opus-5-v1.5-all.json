@@ -1,0 +1,23 @@
+{
+  "set": "opus-5-v1.5",
+  "subset": "all",
+  "model": "claude-sonnet-5",
+  "version": "match-v1",
+  "date": "2026-12-12",
+  "totals": {
+    "found": 85,
+    "expected": 87,
+    "highFound": 59,
+    "highExpected": 60,
+    "severity": {
+      "higher": 36,
+      "same": 47,
+      "lower": 2
+    }
+  },
+  "keyword": {
+    "found": 80,
+    "expected": 87
+  },
+  "missing": []
+}

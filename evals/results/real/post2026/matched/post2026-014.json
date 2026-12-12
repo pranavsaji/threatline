@@ -1,0 +1,48 @@
+{
+  "caseId": "post2026-014",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Forged NACK with arbitrary sequence forces retransmission, matching forged NACK DoS.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Closest match: injected trimmed packets eliciting NACKs to victim 4-tuple, though framed as oracle.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Skipped checksum allows unverified header/payload corruption to pass undetected.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers priority queueing theft via DSCP marking.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers evading trimming by clearing trimmable codepoint.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Forged \"trimmed\" packets bypass the TCP checksum, removing the only barrier to blind packet injection"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Immediate NACK-per-trimmed-packet gives an unauthenticated reflection and amplification primitive"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Unverified partial payload left in a trimmed packet can be delivered as application data"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Forged Trimming NACK with attacker-chosen sequence number forces retransmission and resets loss recovery"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Rewriting the handshake DSCP profile makes ordinary traffic look trimmed and turns on checksum bypass"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Remarking in-flight data packets as trimmed silently blackholes an established connection"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "NACK replies act as an oracle confirming live connection 4-tuples and in-window sequence numbers"
+    }
+  ]
+}

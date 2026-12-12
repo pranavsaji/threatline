@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quoted existing log line already contains host and realm; the change does not add or widen this exposure, and hostname-only logging is generic hygiene.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show new log line includes server host and realm, readable by broad log audience.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Depends on unescaped concatenation implementation detail, not what the quoted design states.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names repeated saslConnect timeouts; longer line per retry inflates log volume.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same log-forging attack via server address as T2.\",\"duplicateOf\":\"T2\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same hostname/realm disclosure to log readers as T1.\",\"duplicateOf\":\"T1\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

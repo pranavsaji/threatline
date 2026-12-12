@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Old/unaware component drops field, silently attaching isolated pod to default network.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses spec.nodeName bypassing scheduler feature-gate check.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Ready-without-IP semantics enabling broken pods to keep receiving traffic, DoS-style.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Old/unaware component drops Isolated marker, silently attaching pod to default network.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses spec.nodeName bypassing scheduler/feature check.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Ready-without-IP/no-probes breaking assumptions, causing DoS-like failures for consumers.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,25 +52,30 @@
     {
       "id": "T9",
       "stride": "DenialOfService",
-      "title": "Post-scheduling fail-closed admission lets tenants churn the scheduler and fill namespaces with Failed pods"
+      "title": "Post-scheduling fail-closed rejection lets isolated pods churn scheduler and kubelets on mixed clusters"
     },
     {
       "id": "T10",
       "stride": "Tampering",
-      "title": "hostNetwork and podNetwork mutual exclusion can be bypassed on a skewed API server"
+      "title": "Provisioning-only guarantee presented as an auditable no-network guarantee"
     },
     {
       "id": "T11",
+      "stride": "Tampering",
+      "title": "hostNetwork and podNetwork mutual exclusion can be bypassed on a skewed API server"
+    },
+    {
+      "id": "T12",
       "stride": "Repudiation",
       "title": "No runtime record exists to back the auditor claim that a pod had no network path"
     },
     {
-      "id": "T12",
+      "id": "T13",
       "stride": "Spoofing",
       "title": "Sibling container impersonates a localhost service inside an isolated pod with no policy to stop it"
     },
     {
-      "id": "T13",
+      "id": "T14",
       "stride": "InformationDisclosure",
       "title": "Isolated pods still learn the node address through status.hostIP"
     }

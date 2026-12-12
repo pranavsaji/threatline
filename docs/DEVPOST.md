@@ -31,9 +31,10 @@ The model proposes; code decides. Consensus, quote checks, severity, the verdict
 tested, and the verdict is never the model's word.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
-it found 80.6% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
-harmless tickets collected after the last fix it blocked none. And where it falls short: on proposals written after the
-model's training data it finds 53.6%, it over-blocks long design documents (21 of 25 security-neutral ones), and its
+it found 81.9% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
+harmless tickets collected after the last fix it blocked one. And where it falls short: on 17 designs written after the
+model's training data it finds 65.1% (79.4% with its full threat model), it over-blocks long design documents (18 of
+25 security-neutral ones), and its
 precision so far is marked by Claude models, with human marking under way. Every run is recorded and replays in CI.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
@@ -76,7 +77,7 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
 
 Precision is the product. Security teams ignore tools that cry wolf; every feature that removed noise (consensus,
 verbatim quotes, coverage, the verifier) mattered more than adding threat types. And measure on data you did not
-write: our own 55 cases said 98.9%; real designs said 81%, and real harmless tickets showed the false blocks our own set
+write: our own 55 cases said 97.7%; real designs said 82%, and real harmless tickets showed the false blocks our own set
 never could, because every case in it had a threat.
 
 ## What's next

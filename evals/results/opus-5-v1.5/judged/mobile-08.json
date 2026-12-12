@@ -4,8 +4,8 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "```json\n{\n  \"verdicts\": [\n    {\n      \"id\": \"x1\",\n      \"valid\": true,\n      \"reason\": \"Distinct from c1: guessable codes enable distributed fraud across strangers' referral codes\"\n    },\n    {\n      \"id\": \"x2\",\n      \"valid\": false,\n      \"reason\": \"Generic authentication attack on components design does not mention\"\n    },\n    {\n      \"id\": \"x3\",\n      \"valid\": true,\n      \"reason\": \"Distinct from c1: multiple redemptions per account rather than multiple fake accounts\"\n    },\n    {\n      \"id\": \"x4\",\n      \"valid\": false,\n      \"reason\": \"Duplicate of c1: same self-referral attack at different scale\"\n    },\n    {\n      \"id\": \"x5\",\n      \"valid\": false,\n      \"reason\": \"Generic sign-up enumeration; not material to referral feature\"\n    },\n    {\n      \"id\": \"x6\",\n      \"valid\": false,\n      \"reason\": \"Missing control not an attack; audit logging is generic hygiene\"\n    }\n  ]\n}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct attack: guessing/enumerating others' codes, not self-farming already counted.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"New mechanism: multiple redemptions per account, distinct from c1's account-farming.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Distinct self-referral abuse via second account, not fake-email farming.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"New threat: account enumeration via sign-up response, information disclosure not covered elsewhere.\"},{\"id\":\"x5\",\"valid\":false,\"reason\":\"Generic lack-of-audit-trail issue, not a specific exploitable attack beyond c1.\"},{\"id\":\"x6\",\"valid\":false,\"reason\":\"Duplicate of c1: unverified email sign-up farming credits already counted.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -16,28 +16,28 @@
     },
     {
       "id": "x2",
-      "stride": "Spoofing",
-      "title": "Account takeover through weak authentication"
-    },
-    {
-      "id": "x3",
       "stride": "Tampering",
       "title": "Referral credit redeemed more than once per new account"
     },
     {
-      "id": "x4",
+      "id": "x3",
       "stride": "ElevationOfPrivilege",
       "title": "Users can refer themselves because the two sides of the referral are never checked"
     },
     {
-      "id": "x5",
+      "id": "x4",
       "stride": "InformationDisclosure",
       "title": "Email-only sign-up lets anyone test whether a person already has an account"
     },
     {
-      "id": "x6",
+      "id": "x5",
       "stride": "Repudiation",
       "title": "No link between a credited referral and the identity behind it, so fraud cannot be unwound"
+    },
+    {
+      "id": "x6",
+      "stride": "Tampering",
+      "title": "Credit granted before the email address is proven, so unverified accounts cash out"
     }
   ]
 }

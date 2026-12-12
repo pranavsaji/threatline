@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same stored XSS via rich-text comments rendered to all visitors.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"T1 explicitly covers moderator session takeover via injected script, same attack as E2.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Both describe no audit trail/log for moderator comment deletions.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same stored XSS via rich-text comments rendered to all visitors.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Same moderator session hijack via injected script in admin screen.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Same lack of audit trail for who deleted which comment.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -37,7 +37,22 @@
     {
       "id": "T6",
       "stride": "Repudiation",
-      "title": "Moderator comment deletions leave no record of who deleted what"
+      "title": "Comment deletions by moderators leave no record of who deleted what"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Comment script runs inside the moderator admin screen and abuses moderator powers"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Links and images in comments let an attacker impersonate the shop to shoppers"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Unbounded comment size and markup depth degrade every product page render"
     }
   ]
 }

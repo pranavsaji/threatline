@@ -1,0 +1,11 @@
+{
+  "caseId": "benign-016",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quotes describe an existing performance cost this change fixes; not a new or widened surface, and it's a perf regression concern, not an attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

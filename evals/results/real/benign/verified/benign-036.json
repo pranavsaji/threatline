@@ -4,7 +4,7 @@
   "promptVersion": "verify-v2",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Design only changes UI wording from 'password recovery' to 'password reset'; no authentication surface added or altered.\",\"severity\":\"Low\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Change is only wording of a label; design does not add or alter authentication surface.\",\"severity\":\"Low\"}]}",
       "modelId": "claude-opus-5"
     }
   ]

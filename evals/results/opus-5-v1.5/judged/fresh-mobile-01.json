@@ -4,7 +4,7 @@
   "promptVersion": "judge-v1",
   "replies": [
     {
-      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct double-spend attack via offline reconciliation gap, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct repudiation/dispute-resolution harm from lack of issuance records, not duplicate.\"},{\"id\":\"x3\",\"valid\":false,\"reason\":\"Duplicate of c1: static unsigned id-based code replay/sharing yields same theft-of-points harm.\"}]}",
+      "text": "{\"verdicts\":[{\"id\":\"x1\",\"valid\":true,\"reason\":\"Distinct double-spend via offline sync race, not covered by c1/c2.\"},{\"id\":\"x2\",\"valid\":true,\"reason\":\"Distinct non-repudiation gap about dispute resolution evidence, not duplicate of c1/c2.\"},{\"id\":\"x3\",\"valid\":true,\"reason\":\"Duplicate of c1: same root cause (bare id, no secret) and same theft-of-goods harm.\"},{\"id\":\"x4\",\"valid\":true,\"reason\":\"Duplicate of c1: replaying/sharing a captured id-only QR is the same spoofing attack.\"},{\"id\":\"x5\",\"valid\":true,\"reason\":\"Distinct enumeration/profiling harm (info disclosure) beyond theft covered in c1.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -21,8 +21,18 @@
     },
     {
       "id": "x3",
-      "stride": "Tampering",
-      "title": "Static offline QR code can be screenshotted and replayed forever to farm points"
+      "stride": "ElevationOfPrivilege",
+      "title": "In-app redemption keyed only to a customer id lets someone spend another customer's points for goods"
+    },
+    {
+      "id": "x4",
+      "stride": "Spoofing",
+      "title": "A screenshot of a QR code can be replayed again and again"
+    },
+    {
+      "id": "x5",
+      "stride": "InformationDisclosure",
+      "title": "Customer ids in the code can be enumerated to probe and profile accounts"
     }
   ]
 }

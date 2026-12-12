@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe admission policy bypass via the /ephemeralcontainers subresource bypassing pod-create policies.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Matches: admission policy keyed to pod CREATE can be bypassed via the ephemeralcontainers UPDATE subresource.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,23 +46,23 @@
     },
     {
       "id": "T8",
-      "stride": "InformationDisclosure",
-      "title": "Debug container output before attach is written to pod logs, spreading secrets to the log store"
+      "stride": "ElevationOfPrivilege",
+      "title": "Read-only support viewers get code execution in other tenants' pods via the new subresource"
     },
     {
       "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Debug container output before attach is written to pod logs, widening who sees secrets"
+    },
+    {
+      "id": "T10",
       "stride": "ElevationOfPrivilege",
       "title": "Read-only API access becomes code execution inside other tenants' pods"
     },
     {
-      "id": "T10",
+      "id": "T11",
       "stride": "Spoofing",
       "title": "Debug container impersonates the workload to internal services from the pod network namespace"
-    },
-    {
-      "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Runaway debug process cannot be stopped without deleting the production pod"
     },
     {
       "id": "T12",

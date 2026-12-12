@@ -4,8 +4,8 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "```json\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe malicious CSV content causing SQL injection and database corruption\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe huge files exhausting import job memory and resources\"}]}\n```",
-      "modelId": "claude-sonnet-4-5"
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Malformed CSV fields injected into orders DB (SQLi/formula injection) matches corruption/injection threat.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Huge multi-GB files exhausting import job/memory matches DoS on import job.\"}]}",
+      "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
@@ -31,13 +31,23 @@
     },
     {
       "id": "T5",
+      "stride": "Tampering",
+      "title": "Parser picks up a file that is still being uploaded and imports truncated orders"
+    },
+    {
+      "id": "T6",
       "stride": "InformationDisclosure",
       "title": "Partners may read or overwrite each other's order files on the shared SFTP server"
     },
     {
-      "id": "T6",
+      "id": "T7",
       "stride": "Repudiation",
       "title": "No link between an imported order and the partner upload it came from"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Re-dropped or renamed CSV is imported again, duplicating orders with no replay check"
     }
   ]
 }
