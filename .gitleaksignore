@@ -9,3 +9,6 @@ ed7008434d1f1bf1a93badf9b0b3c904b68ed8ab:evals/results/real/heldout/recorded/ben
 # The held-out eval input quotes an IETF draft (draft-ietf-oauth-deferred-token-response-01), whose non-normative example
 # request to server.example.com carries a sample client_notification_token. Public example text, not a credential.
 a8820a0a1a38516b816fdfc27372ee2753b5bdfb:evals/fixtures/real/post2026.json:generic-api-key:340
+# The post2026b builder pins the W3C digital-credential-payment-method explainer at a public git commit SHA; the repo
+# name's "credential" makes the hash look like a key. A commit hash, not a credential.
+7da3c94e8cd9489a9b6d490c7723e5bc9e5af6e7:evals/fixtures/real/scripts-post2026b/post2026b_config.py:generic-api-key:147
