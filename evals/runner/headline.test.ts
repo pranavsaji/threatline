@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { productionReplay, RESULTS } from './gates.js';
-import { ablation, REAL_SETS, runRealEval, summarizeReal, wilson, type RealReport } from './real.js';
+import { ablation, REAL_SETS, runRealEval, summarizeReal, wilson, type RealReport, type RealSet } from './real.js';
 import type { EvalReport } from './run.js';
 import { runEval } from './run.js';
 
@@ -24,6 +24,9 @@ const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
 const DETAILS = readFileSync(join(ROOT, 'docs', 'DETAILS.md'), 'utf8');
 const DOCS = `${README}\n${DETAILS}`;
 const REAL_EVAL = readFileSync(join(ROOT, 'docs', 'REAL_EVAL.md'), 'utf8');
+/** The Devpost text and demo script, and the judge guide: what judges read first, so their figures are checked too. */
+const DEVPOST = readFileSync(join(ROOT, 'docs', 'DEVPOST.md'), 'utf8');
+const JUDGE_GUIDE = readFileSync(join(ROOT, 'docs', 'JUDGE_GUIDE.md'), 'utf8');
 
 const report = (name: string) => JSON.parse(readFileSync(join(RESULTS, `${name}.json`), 'utf8')) as RealReport;
 const final = Object.fromEntries(REAL_SETS.map((s) => [s, report(`${DATE_OF(s)}-real-${s}`)])) as Record<(typeof REAL_SETS)[number], RealReport>;
@@ -137,7 +140,7 @@ describe('the README and docs/DETAILS.md state the figures of the reports', () =
   it('the real-world badge and the summary sentences', () => {
     const recall = pct(pos.foundReview, pos.expected);
     expect(README).toContain(`real--world%20recall%20%28${final.positive.graded}%20real%20designs%29-${recall.replace('%', '%25')}-blue`);
-    const proves = /On \*\*real\*\* designs it did not write: ([\d.]+%) of (\d+) risks [^,]+, every one of the (\d+) blocked; on harmless tickets held out from tuning, (\d+) of (\d+) blocked outright in each of the two newest sets/.exec(README);
+    const proves = /On \*\*real\*\* designs it did not write: ([\d.]+%) of (\d+) risks [^,]+, every one of the (\d+) blocked; on short harmless tickets held out from tuning, (\d+) of (\d+) blocked outright in each of the two newest sets/.exec(README);
     expect(proves?.slice(1)).toEqual([recall, `${pos.expected}`, `${pos.blocked}`, `${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`]);
     // "in each": the two newest harmless sets block the same number outright.
     expect([sum.heldout3.blockedOutright, final.heldout3.graded]).toEqual([sum.heldout2.blockedOutright, final.heldout2.graded]);
@@ -211,6 +214,34 @@ describe('the README and docs/DETAILS.md state the figures of the reports', () =
   });
 });
 
+describe('the Devpost text and demo script state the figures of the reports', () => {
+  const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  /** 85 → "eighty-five", as the narration says it. */
+  const spoken = (n: number) => (n % 10 ? `${tens[Math.floor(n / 10)]}-${words[n % 10]}` : tens[n / 10]!);
+  const review = (s: RealSet) => pct(sum[s].foundReview, sum[s].expected);
+  const fullModel = (s: RealSet) => pct(sum[s].found, sum[s].expected);
+
+  it('the results paragraph, "what we learned" and the closing line of the script', () => {
+    const recall = pct(pos.foundReview, pos.expected);
+    const measured = /On (\d+) real designs \(Kubernetes proposals, and features that later got a CVE\)\s+it found ([\d.]+%) of the (\d+) known risks and blocked all (\d+); one model call alone would have found about (\d+)%/.exec(DEVPOST);
+    expect(measured?.slice(1)).toEqual([`${final.positive.graded}`, recall, `${pos.expected}`, `${pos.blocked}`, `${Math.round((ablation(beforeFullModel.positive).singleRun / pos.expected) * 100)}`]);
+    const held = /it finds ([\d.]+%) and ([\d.]+%) on two blind sets \(([\d.]+%) and ([\d.]+%) with its full threat model\)/.exec(DEVPOST.replace(/\s+/g, ' '));
+    expect(held?.slice(1)).toEqual([review('post2026'), review('post2026b'), fullModel('post2026'), fullModel('post2026b')]);
+    const neutral = /long design documents with no security change \((\d+) of (\d+), and (\d+) of (\d+) on a fresh blind set/.exec(DEVPOST.replace(/\s+/g, ' '));
+    expect(neutral?.slice(1)).toEqual([`${sum.neutral.blocked}`, `${final.neutral.graded}`, `${sum.neutral2.blocked}`, `${final.neutral2.graded}`]);
+    expect(DEVPOST).toContain(`real designs said ${recall}`);
+    expect(DEVPOST).toContain(`On forty-four real designs it never saw, ${spoken(Math.round((pos.foundReview / pos.expected) * 100))} percent of the real risks found`);
+    expect(final.positive.graded).toBe(44);
+  });
+
+  it('the stage ablation, from the 2 December recordings', () => {
+    const a = ablation(beforeFullModel.positive);
+    const whole = (k: number) => `${Math.round((k / a.expected) * 100)}%`;
+    expect(DEVPOST).toContain(`what each Engine stage adds (2 December recordings): one run ${whole(a.singleRun)}, three runs ${whole(a.runs)}, with the gap check ${whole(a.runs + a.gap)}.`);
+  });
+});
+
 describe('the README test count', () => {
   const walk = (d: string): string[] => readdirSync(d).flatMap((e) => (e === 'node_modules' || e === 'dist' ? [] : statSync(join(d, e)).isDirectory() ? walk(join(d, e)) : [join(d, e)]));
   const rel = (f: string) => f.slice(ROOT.length + 1);
@@ -221,8 +252,10 @@ describe('the README test count', () => {
   it('the badge and every sentence give the same number of tests and files, and the files are the ones on disk', () => {
     expect(readFileSync(join(ROOT, 'vitest.config.ts'), 'utf8')).toContain(`include: [${INCLUDE.join(', ')}]`);
     const badge = /badge\/tests-([\d%C]+)%20passing/.exec(README)?.[1]?.replace('%2C', ',');
-    const sentences = [...DOCS.matchAll(/([\d,]+) tests in (\d+) files/g)].map((x) => ({ tests: x[1], files: Number(x[2]) }));
-    expect(sentences.length).toBeGreaterThanOrEqual(2);
+    const sentences = [...`${DOCS}\n${DEVPOST}\n${JUDGE_GUIDE}`.matchAll(/([\d,]+) tests in (\d+) files/g)].map((x) => ({ tests: x[1], files: Number(x[2]) }));
+    expect(sentences.length).toBeGreaterThanOrEqual(4);
+    // No other way of counting the tests ("over 2,400", "1,700+") in what judges read.
+    expect(`${DEVPOST}\n${JUDGE_GUIDE}`).not.toMatch(/(over|more than|about) [\d,]+ tests|[\d,]+\+ tests/);
     expect(new Set(sentences.map((x) => x.tests))).toEqual(new Set([badge]));
     const files = ['packages', 'apps', 'evals'].flatMap((d) => walk(join(ROOT, d))).map(rel).filter(included).length;
     expect(new Set(sentences.map((x) => x.files))).toEqual(new Set([files]));

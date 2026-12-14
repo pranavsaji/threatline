@@ -16,6 +16,8 @@ async function start() {
   let posture: PostureApi;
   let inbox: InboxApi;
   let moduleKey = 'threatline-panel';
+  // The static demo (scripts/build-static-demo.mjs): the sample-data bridge with a banner saying so.
+  let demo = false;
   if (inForge) {
     api = await forgeApi();
     admin = await forgeAdminApi();
@@ -35,6 +37,7 @@ async function start() {
       inbox = inboxApiOver(invoke);
     } else {
       const mock = await import('./mock-bridge.js');
+      demo = params.has('demo');
       api = mock.mockApi();
       admin = mock.mockAdminApi();
       posture = mock.mockPostureApi();
@@ -46,8 +49,10 @@ async function start() {
     if (view === 'gadget') moduleKey = 'threatline-posture-gadget';
     if (view === 'status') moduleKey = 'threatline-status';
   }
+  const Banner = demo ? (await import('./demo-banner.js')).DemoBanner : null;
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
+      {Banner && <Banner search={window.location.search} />}
       <Router moduleKey={moduleKey} api={api} admin={admin} posture={posture} inbox={inbox} />
     </StrictMode>,
   );
