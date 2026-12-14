@@ -13,7 +13,7 @@ Threatline's author. Run them with `pnpm threatline real-eval` (docs/REAL_EVAL.m
 | `heldout3.json` | 25 tickets from 25 projects no other set uses (8 "looks risky but isn't"), collected 2026-12-02 after severity calibration, run once | Nothing should block. Collected by a Claude subagent with `gh` and the Apache Jira REST API, verbatim; it left out anything security-adjacent (PDFBOX-6313, hashicorp/vault #29361) and flagged FINERACT-2736 (drops an unused table) as debatable, which was kept as collected |
 | `edge.json` | 11 **synthetic** robustness checks | Other languages, tables, code, a 23,000-character page, an instruction to the AI, Confluence markup, thin stories |
 | `kep2026.json`, `neutral.json` | 10 and 25 Kubernetes KEPs created in 2026 | kep2026: the KEPs' own security risks (contamination control). neutral: nothing should block (negative control) |
-| `post2026.json`, `post2026b.json` | 17 and 14 designs first written after March 2026, collected blind on 2026-12-11 and 2026-12-14, committed before any run | The risks in their authors' own security sections (held-out recall) |
+| `post2026.json`, `post2026b.json`, `post2026c.json` | 17, 14 and 16 designs first written after March 2026, collected blind on 2026-12-11, 2026-12-14 and 2026-12-14 (post2026c after fix 16's attacker lenses were written, as their held-out test), committed before any run | The risks in their authors' own security sections (held-out recall) |
 | `neutral2.json` | 21 security-neutral 2026 designs (10 KEPs, 11 PEPs), collected blind on 2026-12-14, committed before any run | Nothing should block (held-out negative control for fix 15) |
 
 ## Source of truth: the JSON files, frozen
