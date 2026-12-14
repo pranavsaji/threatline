@@ -112,6 +112,9 @@ describe('Seen before', () => {
     const pr = within(list).getByRole('link', { name: 'PR #41' });
     expect(pr.getAttribute('href')).toBe('https://bitbucket.org/acme/payments-service/pull-requests/41');
     expect(pr.getAttribute('rel')).toBe('noopener noreferrer');
+    // The threats that do not block Done, and those waiting for a champion, are each folded under one line.
+    await userEvent.click(screen.getByRole('button', { name: /^Show .* that (does|do) not block Done$/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Show 1 threat waiting for a security champion' }));
     expect(within(cardOf('Anyone can learn which email addresses are customers.')).getByText(/dismissed as a false positive/)).toBeTruthy();
     expect(within(cardOf('A stolen link lets an attacker lock the real owner out for good.')).getByText(/risk accepted until 2027-01-31/)).toBeTruthy();
     // A threat with no history shows no block.

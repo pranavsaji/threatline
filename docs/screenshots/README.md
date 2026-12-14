@@ -18,6 +18,7 @@ names to re-capture only some, for example `pnpm exec tsx scripts/listing-screen
 10. `jira-10-setup-use-group.png` — the admin setup checklist on a site without the champion group: one click uses a group the admin is already in.
 11. `jira-11-live-status-label.jpg` — live site (threatline-demo, production), not from the script: the Security gate label in the
     right-hand column and the panel's headline on a story that blocks Done.
+12. `jira-12-fix-check.png` — the Requirements tab after a fix check (`?state=fix_check`): one requirement fixed with the quoted line, one only looked fixed, so Done waits.
 
 ## Threatline for Bitbucket
 

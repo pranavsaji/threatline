@@ -60,6 +60,7 @@ const SHOTS = [
   { file: 'jira-7-status-label.png', url: `${CORE}?view=status&state=ready`, theme: 'light', width: 340, steps: [{ eval: "(document.body.style.padding = '16px', true)" }], clip: 'section[aria-label="Threatline gate status"]', pad: 16 },
   { file: 'jira-8-check-attestation.png', url: `${CORE}?state=pass`, theme: 'light', width: 760, steps: checkSteps(`Threatline attestation for PAY-6:\n${sealed}`), clip: `details:has(${CHECK})`, pad: 6 },
   { file: 'jira-9-check-attestation-tampered.png', url: `${CORE}?state=pass`, theme: 'dark', width: 760, steps: checkSteps(sealedTampered), clip: `details:has(${CHECK})`, pad: 6 },
+  { file: 'jira-12-fix-check.png', url: `${CORE}?state=fix_check`, theme: 'light', width: 760, maxHeight: 1300, steps: [{ click: 'Requirements (2)' }] },
   { file: 'jira-10-setup-use-group.png', url: `${CORE}?view=admin&group=missing`, theme: 'light', width: 1100, clip: 'section:has(> ul[aria-label="Setup checklist"])' },
   // Threatline for Bitbucket
   { file: 'bitbucket-1-repo-settings.png', url: BB, theme: 'light', width: 1280, maxHeight: 900 },

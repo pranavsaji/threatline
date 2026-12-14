@@ -15,65 +15,58 @@ Install the Jira app into Jira and Confluence. To use Threatline's MCP tools fro
 org admin turns them on in **Atlassian Administration → Apps → Sites → your site → Connected apps → Threatline → View
 app details → Tools** (off by default; see [MCP.md](MCP.md)).
 
-**Tested from scratch on 2026-11-20:** a brand-new free Jira + Confluence site, the install link above, the wizard,
-one-click gate, demo data, and a story reviewed by Threatline Engine in about two minutes (once each work item's
-model calls stopped queuing behind other reviews, PR #20), with Done blocked until
-its requirements were handled. No Rovo, Automation rule or other setup was needed.
+First tested from scratch on 2026-11-20 on a brand-new free Jira + Confluence site: the install link above, the wizard,
+one-click gate, demo data, and a story reviewed by Threatline Engine in about two minutes, with Done blocked until its
+requirements were handled. No Rovo, Automation rule or other setup was needed. Step 3 (on a review with the poisoned
+paragraph, and on a clean one) and the merge check run as browser journeys on every CI run (`pnpm e2e`).
 
-## The 2-minute path
+## The path: four steps
 
-1. **Open the admin page**: Jira settings → Apps → **Threatline**. The first-run wizard asks for a project, the transition
-   to guard (for example Done) and the security champion group. Save. A new site has no `threatline-security-champions`
-   group, and Threatline never creates groups, so the setup checklist offers the groups you are already in: click
-   **Use “site-admins”** (or another) and that group becomes the champion group. You can also create a dedicated group
-   in **Atlassian Administration → Directory → Groups** and name it under Roles. Only its members confirm flagged
-   threats.
-2. **Add the gate**: click **Add the gate for me** (right after saving the wizard, or on the setup checklist).
-   Threatline adds **Threatline security gate** to the transition you chose, in team-managed and company-managed
-   projects alike. (Jira's team-managed workflow editor does not list app rules, so this is the way there; in a
-   company-managed project you can also add it yourself under the transition's rules, Marketplace rules.)
-3. **Load the demo data**: admin page → **Demo data** → enter the project and, if the site has Confluence, a space →
-   **Load demo data**. It creates an epic "Add AI support agent" with stories (order lookup, refunds), two incidents,
-   and a design page with one poisoned paragraph that tells the AI to approve the change. Without Confluence, the
-   design (poisoned paragraph included) goes into the epic and story descriptions instead. A project without a Story
-   work type gets Task stories, and Threatline adds Task to the work types it reviews.
-4. **Nothing to set up for reviews.** Threatline Engine (the default; Threatline admin → **Review mode**) reviews every new
-   story or epic itself on Atlassian-hosted Claude models. It takes about two to four minutes: a quarantined injection check, three
-   independent analyses on the strongest model, then a verifier. To start one by hand: the work item → Threatline panel →
-   **Run review**. (Prefer your site's Rovo agent? Choose **Rovo agent review** and follow "Rovo agent mode" below.)
-5. **Open the epic "Add AI support agent"**. If the Threatline panel is not on it, add it once from the apps button
-   under the title (**Threatline security review**), then in the panel's **⋯** menu choose **Show for all work items**. Loading the demo queues its review. Within seconds, before any AI call, the panel shows a **First look** (Threatline's rule-based risks with the sentence each quotes, labelled as replaced by the AI review) and the right-hand column says **Reviewing… · first look: *N* risks**; the gate already blocks. On demo work items the panel also offers **See a finished review**: a recording of Threatline's real review of the demo story *Agent can issue refunds* (21 November 2026), labelled as a recorded sample and not this work item's review, so you can read a finished result without waiting. It disappears when the live review lands. Within about two to four minutes the review settles, Threatline comments the verdict on the work item once (what blocks Done, counts by severity, the top risk when everyone who can see the work item may read its source, and how many requirements can become tasks in one click), and the Threatline panel shows:
-   - the risk score and why Done is blocked;
-   - threats in plain language first, each with the quote it rests on and a link to its source;
-   - a banner naming the design page as containing instructions aimed at the AI: they were treated as data, and the
-     threats resting on that page wait for a security champion instead of being trusted;
-   - "What if…" to see the score if the feature were public or handled payment data.
-6. **Try to move it to Done.** The gate blocks with the open requirements listed and a link back to the panel.
-7. **Fix or accept**: on **Requirements**, create the sub-tasks (on the epic they are child Tasks, or Stories, as Jira
-   allows no sub-tasks under an epic), mark one *Verified* with a PR link as evidence, and **Accept risk** on another
-   (a reason, controls and an expiry). A High or Critical acceptance needs a **second account** to approve it on
-   **Acceptances** (a security champion or Jira admin other than you: nobody approves their own request). With only one
-   account, mark every requirement *Verified* with evidence instead. Move the work item to Done: it passes. It passes
-   at once because you are in the champion group, so your verification is its own confirmation; a developer outside
-   it would see **Waits for a champion** until a champion confirms ([VERIFICATION.md](VERIFICATION.md)).
-8. **Merge**: once per repository, install Threatline for Bitbucket, copy the public key from the Jira admin page
-   (**Signing keys**) into Bitbucket → the repository → **Repository settings → Forge Apps → Threatline**, and add
-   **Threatline security attestation** under **Repository settings → Custom merge checks** (Premium makes it required;
-   otherwise it warns). Then on **Requirements → Merge attestation**, enter the repository and head commit and copy
-   the attestation into the pull request description. Put the epic's key in the pull request title or branch name (for
-   example a branch `feature/<KEY>-support-agent`): an attestation only counts for the work item the pull request
-   names, so without the key the check fails with "this pull request names no Jira work item". The Bitbucket check
-   passes; change one character and it fails. Without the public key the check fails with "no Threatline public key is
-   configured for this repository".
-9. **Audit**: admin page → **Risk ledger** → **Verify the ledger**, and download an inclusion proof; check it offline
-   with `node scripts/verify-ledger-proof.mjs proof.json`.
+The same four steps as the README. One account is enough.
 
-Also worth a look: **Apps → Threatline security posture** (and the dashboard gadget), the threat model published to
-Confluence (**History → Publish to Confluence**), and asking the **Threatline** agent in Rovo chat "What do I need to fix
-before this can merge?".
+| # | Do | You should see |
+| --- | --- | --- |
+| 1 | Jira settings → Apps → **Threatline**. In the wizard pick a project and its Done transition, then click **Add the gate for me**, and on the checklist **Use “&lt;a group you are in&gt;”** as the security champions. | Every checklist item says **Done**. |
+| 2 | **Demo data** → **Load demo data**, then open the epic **Add AI support agent**. | In seconds, a **first look**, **Reviewing…** in the right-hand column, and a **recorded sample** of a finished review to read while you wait (labelled as such; it never touches the gate). Two to four minutes later: **Security gate: ✕ Blocks Done**, one comment with the verdict, threats in plain language with the sentence each one quotes, what was **seen before** (the demo's past incidents), and a banner naming the paragraph that tells the AI to approve the change. |
+| 3 | Move the epic to **Done**. Then click **Confirm threats** in the panel header, mark each requirement under **Requirements** *Verified* with a PR link, and try again. | First refused by **Threatline security gate**, listing what is open: the requirements, and the threats that came from the paragraph telling the AI to approve the change (only a champion can confirm those). Then it goes through. You are a champion, so your verification is its own confirmation; a developer's waits for a champion ([why](docs/VERIFICATION.md)). |
+| 4 | **Requirements → Merge attestation**: enter a repository and a 40-character commit, copy the attestation, paste it into **Check an attestation**, then change one character and check again. | **Valid**, signed for this work item and commit; then **Signature invalid**. The Bitbucket merge check makes the same call on the pull request. |
+
+### Notes on each step
+
+1. **Setup.** A new site has no `threatline-security-champions` group, and Threatline never creates groups, so the
+   checklist offers the groups you are already in: **Use “site-admins”** (or another) makes it the champion group. Only
+   its members confirm flagged threats. **Add the gate for me** adds **Threatline security gate** to the transition you
+   chose, in team-managed and company-managed projects alike (Jira's team-managed workflow editor does not list app
+   rules, so this is the way there).
+2. **Demo data.** Enter the project and, if the site has Confluence, a space. It creates the epic with stories (order
+   lookup, refunds), two incidents, and a design page with one poisoned paragraph that tells the AI to approve the
+   change; without Confluence that design goes into the descriptions. A project without a Story work type gets Task
+   stories. If the Threatline panel is not on the epic, add it once from the apps button under the title (**Threatline
+   security review**), then **⋯ → Show for all work items**. The recorded sample is Threatline's real review of the demo
+   story *Agent can issue refunds* (21 November 2026); it disappears when the live review lands. Reviews need no setup:
+   Threatline Engine (the default; admin → **Review mode**) runs a quarantined injection check, three independent
+   analyses, a gap check and a verifier on Atlassian-hosted Claude models. **Run review** in the panel starts one by hand.
+3. **Done.** The refusal lists each open requirement and, because the epic's design page tries to instruct the AI, the
+   threats resting on that page as waiting for a security champion: **Confirm threats** in the panel header is the
+   champion's one click. To try acceptance instead of a fix, **Accept risk** on a requirement (a reason, controls and an
+   expiry); a High or Critical acceptance needs a **second account** to approve it on **Acceptances** (nobody approves
+   their own request). A developer outside the champion group would see **Waits for a champion** on their own
+   verification until a champion confirms it or the fix check shows the fix ([VERIFICATION.md](VERIFICATION.md)).
+4. **Attestation.** It is signed for one repository and one commit, so a changed character, repository or commit fails.
 
 ## More to try (5 minutes)
 
+- **The Bitbucket merge check.** Once per repository, install Threatline for Bitbucket, copy the public key from the
+  Jira admin page (**Signing keys**) into Bitbucket → the repository → **Repository settings → Forge Apps → Threatline**,
+  and add **Threatline security attestation** under **Repository settings → Custom merge checks** (Premium makes it
+  required; otherwise it warns). Paste the attestation into the pull request description and put the work item's key in
+  the title or branch name (an attestation only counts for the work item the pull request names). The check passes;
+  change one character and it fails. A pull request that touches nothing sensitive passes without one, by design.
+- **Audit.** Admin page → **Risk ledger** → **Verify the ledger**, and download an inclusion proof; check it offline
+  with `node scripts/verify-ledger-proof.mjs proof.json`.
+- **Posture, Confluence, Rovo.** **Apps → Threatline security posture** (and the dashboard gadget), the threat model
+  published to Confluence (**History → Publish to Confluence**), and the **Threatline** agent in Rovo chat: "What do I
+  need to fix before this can merge?".
 - **Data-flow diagram.** In a reviewed work item's panel, open **Diagram**: the review's components, stores, flows and
   trust boundaries, with each element coloured by its highest open threat. Click an element to filter the threats.
 - **Incidents reopen reviews.** Create a work item labelled `incident` on the same component as a reviewed, open story
@@ -125,7 +118,7 @@ Everything above runs against fixture data in a local preview, no Atlassian site
 ```bash
 pnpm install
 pnpm --filter @threatline/core-ui dev --port 5179   # then open http://localhost:5179/?state=ready (or ?view=admin, ?view=posture)
-pnpm test                                        # 1,700+ tests, including accessibility checks
+pnpm test                                           # 2,537 tests in 203 files, including accessibility checks
 pnpm threatline sign-demo                           # sign an attestation, then show that one changed character fails
 pnpm threatline eval --llm recorded --subset 30     # replay the recorded eval offline
 ```
