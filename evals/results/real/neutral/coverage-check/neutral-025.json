@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-025",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states kernel pool is unfenced; reservation is accounting-only, so host daemons can still take reserved pages and admitted pods fail.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires compromising cAdvisor/machine-info inside kubelet on the node, a position already equivalent to node root; rest is a bug.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design explicitly leaves Burstable/BestEffort hugetlb unbounded; ordinary tenant pods can drain the kubepods hugepage budget from Guaranteed workloads.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Attacker needs write access to KubeletConfig, the configuration that controls this behaviour; same power already implied.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Administrator misconfiguration with no attacker; also overlaps listed threat of silently ignored reservation.\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Requires root on the node or privileged cgroupfs write, a position already granting control over hugetlb limits.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Capacity minus allocatable gap per page size is readable by any node reader, fingerprinting which nodes run DPDK/OVS daemons.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,95 +4,85 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Malicious LDP corrupting/withholding proofs via unbounded resource-consuming responses causing validation failure.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Both state st/ed query values reveal which certificate/subtree a relying party is verifying.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Malicious/down LDP withholds proofs, causing validation failure, matching DoS via withholding/corrupting data.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"st/ed values reveal which subtree/certificate is being verified, matching info disclosure of verification activity.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Tampering",
-      "title": "Active-landmark list in the response is never cryptographically verified"
+      "stride": "ElevationOfPrivilege",
+      "title": "Active-landmark list is taken from the untrusted LDP response without being authenticated"
     },
     {
       "id": "T2",
       "stride": "Tampering",
-      "title": "Shared caches in front of the LDP can be poisoned to break or redirect proof retrieval"
+      "title": "Attacker-chosen URI in the certificate makes the verifier fetch arbitrary internal endpoints"
     },
     {
       "id": "T3",
       "stride": "DenialOfService",
-      "title": "Unbounded response vectors and proof chains let an LDP exhaust verifier memory and CPU"
+      "title": "Blocking or overloading the LDP stops certificate validation entirely"
     },
     {
       "id": "T4",
-      "stride": "DenialOfService",
-      "title": "Validation hard-fails when the named LDP is unavailable, so an LDP outage blocks all peers"
+      "stride": "Spoofing",
+      "title": "Replayed old checkpoint and stale active-landmark list keeps a withdrawn landmark validating certificates"
     },
     {
       "id": "T5",
-      "stride": "Spoofing",
-      "title": "Old checkpoints can be replayed because freshness is left entirely to local policy"
+      "stride": "DenialOfService",
+      "title": "Unauthenticated proof requests make the LDP generate expensive proofs on demand"
     },
     {
       "id": "T6",
       "stride": "InformationDisclosure",
-      "title": "Proof requests tell the LDP operator which certificates a verifier is checking"
+      "title": "LDP operator learns which certificates each relying party is validating"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "Unbounded LDP retries with no timeout stall certificate validation"
+      "title": "Unbounded proof set and landmark blob exhaust the verifier during validation"
     },
     {
       "id": "T8",
-      "stride": "ElevationOfPrivilege",
-      "title": "Certificate-chosen LDP URI makes the verifier fetch attacker-named internal hosts (SSRF)"
+      "stride": "Tampering",
+      "title": "Poisoned entry in the cached-landmark store is reused for later certificates"
     },
     {
       "id": "T9",
       "stride": "DenialOfService",
-      "title": "Unauthenticated LDP endpoint generates proof sets for any client-supplied range"
+      "title": "Certificate listing many LDP URIs turns every verifier into a reflector against a third-party host"
     },
     {
       "id": "T10",
-      "stride": "Tampering",
-      "title": "Non-critical extension lets a verifier that does not implement LDP skip proof retrieval entirely"
+      "stride": "DenialOfService",
+      "title": "Validating the LDP server's own HTTPS certificate can require another LDP fetch, deadlocking validation"
     },
     {
       "id": "T11",
-      "stride": "Spoofing",
-      "title": "Checkpoint acceptance depends on an undefined cosigner policy, so one cosigner key can forge trust"
+      "stride": "DenialOfService",
+      "title": "Unbounded cosignature vector in LandmarkCheckpoint forces expensive signature verification first"
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "The ldpBaseURIs list can be rewritten because the landmark-relative certificate carries no signature"
+      "stride": "InformationDisclosure",
+      "title": "LDP request URI and destination reveal device validation activity to anyone on the network path"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Accepted landmark subtree is cached in the trusted-subtree store, so one bad acceptance poisons later validations"
+      "stride": "InformationDisclosure",
+      "title": "4xx versus 5xx responses let anyone enumerate which subtrees and landmarks a private PKI has issued"
     },
     {
       "id": "T14",
       "stride": "Repudiation",
-      "title": "In private PKI with no transparency log, issuer plus LDP can serve a self-consistent proof set that no one can later de…"
+      "title": "No record of which checkpoint and landmark list a verifier accepted a certificate on"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "Issuer-chosen LDP URIs turn every relying party into a reflector against a third-party host"
-    },
-    {
-      "id": "T16",
-      "stride": "Tampering",
-      "title": "Issuer-controlled base URI path can smuggle extra request parameters into the LDP request"
-    },
-    {
-      "id": "T17",
-      "stride": "Tampering",
-      "title": "No hash or signature algorithm agility stated for HashValue and Cosignature, allowing weak-algorithm acceptance"
+      "stride": "Repudiation",
+      "title": "Issuer-chosen LDP in a deployment without transparency logs leaves mis-issuance with no independent record"
     }
   ]
 }

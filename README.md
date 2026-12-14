@@ -41,9 +41,10 @@ On **real** designs it did not write: 81.9% of 72 risks from Kubernetes design p
 Where it falls short, measured the same way:
 
 - **Training data helps it.** On 17 designs written after March 2026 (after the model's training data; collected
-  blind, never tuned on) it finds 65.1% of the risks, 79.4% with its full threat model, against 86.8% on older
-  Kubernetes proposals. Before the 2026-12-11 change: 57.1% and 73.0%.
-- **It over-blocks long documents.** 18 of 25 long, security-neutral 2026 design proposals were blocked (21 before
+  blind, never tuned on), read in full as production reads them, it finds 74.6% of the risks, 84.1% with its full
+  threat model, against 86.8% on older Kubernetes proposals. Cut at 12,000 characters and before the 2026-12-11
+  change it found 57.1% and 73.0%.
+- **It over-blocks long documents.** 17 of 25 long, security-neutral 2026 design proposals were blocked (21 before
   the 2026-12-11 change; marked then, 10 of the 21 by noise alone). Short tickets are where it is quiet.
 - **Experts find more.** Against 12 published expert threat models it finds 36.9% of what the experts listed (50.0%
   with its full threat model, which never gates).

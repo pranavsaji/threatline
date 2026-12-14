@@ -1,0 +1,103 @@
+{
+  "caseId": "post2026-011",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Stolen/guessed deferral_code used to collect access token matches.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Polling faster than interval exhausting AS matches DoS via unrestricted polling.\"},{\"expected\":\"E3\",\"reported\":\"T15\",\"reason\":\"Forged callback causing client to skip authoritative polling and miss decision.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Callback URI registration enabling SSRF against internal hosts matches.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers deferral code/token leaking via URL/Referer specifically.\"},{\"expected\":\"E6\",\"reported\":\"T11\",\"reason\":\"Token issued after consent/entitlement changed during deferral window matches.\"},{\"expected\":\"E7\",\"reported\":\"T18\",\"reason\":\"Closest match is deferral code leaking info via logs, though framing differs slightly.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Agent escalates beyond enrolled scope by driving human approval it controls the framing of"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Decisions from external verification and fraud providers are accepted without a defined trust mechanism"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Registered callback URI used to deliver or redirect the final token response"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Stolen or guessed deferral_code lets another party collect the access token"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Copies of identity documents held for hours with no stated protection"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Long-lived deferred state plus client polling exhausts the authorization server"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Out-of-band approver is not required to be authorised for the requested access"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Deferral and profile states reveal that a user is under fraud review or ID verification"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated cancellation by revocation kills other parties' pending requests"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Attacker-influenced completion_mode hint steers the authorization server onto a weaker review path"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Deferral with no maximum lifetime resolves into a token after entitlements have changed"
+    },
+    {
+      "id": "T12",
+      "stride": "Repudiation",
+      "title": "No record of which party completed a deferred authorization decision"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Outage or silence from the external verification provider leaves issuance permanently stuck"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Profile parameter-update mechanism outside the polling grant type widens a deferred request"
+    },
+    {
+      "id": "T15",
+      "stride": "Spoofing",
+      "title": "Client accepts an unauthenticated callback notification as the resolution of a deferral"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "ID documents and fraud signals cross to external providers over an undefined protocol"
+    },
+    {
+      "id": "T17",
+      "stride": "Spoofing",
+      "title": "Out-of-band outreach to the end user is phishable during the deferral window"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Structured deferral_code leaks the policy or identity decision behind a pending request"
+    }
+  ]
+}

@@ -4,100 +4,100 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe leaked bootstrap key K0 being used to mint endless credentials from KATS.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses forking the rotation chain via simultaneous use of K(n).\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat discusses KATS needing to store raw API keys for HMAC verification.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Not matching: T4 is about DoS, not usability window of stolen key; no reported threat matches E4.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat addresses SSRF/DNS/PKI risk from KATS retrieving Client ID Metadata Documents.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Leaked/shared K0 used by any holder to obtain credentials, no attribution.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers concurrent use of K(n) forking the rotation chain.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Covers KATS must store raw keys/verifier, exposing them via database reads.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Stolen key keeps minting credentials even after resource-server revocation, within rotation window.\"},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"CIMD client_id URL fetch enables SSRF to internal networks.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Spoofing",
-      "title": "A leaked API key can mint endless fresh credentials, so rotation never evicts the attacker"
+      "stride": "ElevationOfPrivilege",
+      "title": "A revoked or expired API key still mints brand-new valid credentials"
     },
     {
       "id": "T2",
-      "stride": "Tampering",
-      "title": "Key provisioning channel to the resource server may accept unauthenticated writes"
+      "stride": "Spoofing",
+      "title": "Anyone can self-enrol as a client by hosting their own JWKS at a client identifier URL"
     },
     {
       "id": "T3",
-      "stride": "ElevationOfPrivilege",
-      "title": "No revocation path means a known-leaked credential cannot be cut off"
+      "stride": "Tampering",
+      "title": "Key provisioning channel to the resource server has no stated authentication"
     },
     {
       "id": "T4",
-      "stride": "DenialOfService",
-      "title": "Fresh-key-per-request rotation makes the public KATS and the provisioning handshake a chokepoint"
+      "stride": "Spoofing",
+      "title": "Assertion signature algorithm is not pinned, allowing algorithm confusion"
     },
     {
       "id": "T5",
-      "stride": "Spoofing",
-      "title": "A captured grant assertion can be replayed to obtain a working credential"
+      "stride": "ElevationOfPrivilege",
+      "title": "Client-chosen credential type and scope let a caller downgrade to a long-lived static key"
     },
     {
       "id": "T6",
-      "stride": "ElevationOfPrivilege",
-      "title": "The credential type and lifetime are chosen by a parameter the client sends"
+      "stride": "InformationDisclosure",
+      "title": "Issued API keys are returned and provisioned in the clear with no stated storage protection"
     },
     {
       "id": "T7",
       "stride": "Spoofing",
-      "title": "API key used as an HMAC secret can be brute forced offline from one captured assertion"
+      "title": "No replay protection on the bearer assertion"
     },
     {
       "id": "T8",
-      "stride": "Spoofing",
-      "title": "Client authentication method is not bound per client, so a stronger method can be downgraded to the old API key"
+      "stride": "ElevationOfPrivilege",
+      "title": "Optional resource parameter lets a credential be used against a resource server it was not meant for"
     },
     {
       "id": "T9",
-      "stride": "InformationDisclosure",
-      "title": "Key thumbprint is an unsalted SHA-256 of the key, so holding a thumbprint can recover the key"
+      "stride": "DenialOfService",
+      "title": "Unbounded credential minting and a 401-driven retry loop can exhaust the key store and the resource server"
     },
     {
       "id": "T10",
-      "stride": "Spoofing",
-      "title": "Unauthenticated metadata and discovery lets an attacker point clients at a rogue KATS"
+      "stride": "Repudiation",
+      "title": "Shared bootstrap keys mean issued credentials cannot be attributed to an instance"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Rotation can silently return the same key, giving false assurance"
+      "stride": "DenialOfService",
+      "title": "Credential issuance deadlocks when the resource server ack is slow or unreachable"
     },
     {
       "id": "T12",
-      "stride": "Spoofing",
-      "title": "Public token endpoint lets bots test leaked API keys at scale"
+      "stride": "InformationDisclosure",
+      "title": "Error codes let a client enumerate which resource servers and credential types a KATS serves"
     },
     {
       "id": "T13",
-      "stride": "Spoofing",
-      "title": "Resource server holds the same key that signs the grant, so it can impersonate its own clients at the KATS"
+      "stride": "InformationDisclosure",
+      "title": "KATS fetches a client-supplied client_id URL, giving server-side request forgery into internal networks"
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "Issued credentials keep travelling on every API request, so proxies and logs harvest them"
+      "stride": "Spoofing",
+      "title": "A compromised or over-broad Workload Identity Provider lets any workload mint access tokens via WAG"
     },
     {
       "id": "T15",
-      "stride": "Repudiation",
-      "title": "No issuance or holder record, so after a leak nobody can say which client obtained or used a credential"
+      "stride": "Spoofing",
+      "title": "Offline brute force of the HMAC assertion recovers the API key used as the HMAC secret"
     },
     {
       "id": "T16",
-      "stride": "InformationDisclosure",
-      "title": "Newly issued keys cross the KATS to resource server provisioning path in the clear of any named protection"
+      "stride": "DenialOfService",
+      "title": "Unauthenticated token requests force an outbound metadata fetch per request, amplifying load"
     },
     {
       "id": "T17",
-      "stride": "Tampering",
-      "title": "Credential type identifier is the only difference, so the resource server can validate a short-lived token on the API-k…"
+      "stride": "InformationDisclosure",
+      "title": "Introspection endpoint with no stated caller authentication lets anyone test credential validity"
     },
     {
       "id": "T18",
-      "stride": "DenialOfService",
-      "title": "Per-request rotation lets one client fill the resource server's registered key store"
+      "stride": "InformationDisclosure",
+      "title": "Key thumbprints let a holder confirm guessed API keys offline"
     }
   ]
 }

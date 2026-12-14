@@ -439,3 +439,138 @@ CASES = [
         excluded_risks="",
     ),
 ]
+
+
+# Extra removals for a build longer than the 12,000-character cap the set was collected with (build_post2026.py
+# [cap]). Added 2026-12-13 for the 30,000-character build: each passage is the one in the newly included text that
+# shares a 5-word sequence with an expected risk's quote (the build's leak check), removed by the same rule as above.
+REMOVALS_LONG = {
+    'kep-6274.md': ['- GPU memory and driver state;'],
+    'draft-kushwaha-scim-tenant-resource-00.txt': [
+        "Regardless of any filter, a service provider SHALL scope results to the client's authorized tenant set and SHALL NOT return resources owned by a Tenant for which the client is not authorized (Section 14).",
+    ],
+    'draft-mazilu-tcpm-packet-trimming-01.txt': [
+        'An attacker that can inject DSCP_TRIMMED packets toward a receiver may cause the receiver to emit NACKs to a spoofed source.',
+    ],
+    'draft-kasselman-leak-stop-00.txt': [
+        'invalid_grant: the assertion is invalid, has expired, or was keyed with an API key that the KATS no longer accepts for computing an authorization grant (Section 5.4).',
+        'Figure 1: Obtaining a static API key with the RFC 7523 profile of Section 5, using a secret key JWT keyed with an API key (Section 6.1)',
+    ],
+}
+
+
+# Passages in the newly included text that state an expected risk or its mitigation, found on 2026-12-13 by a
+# separate Claude reviewer that read the added text against the answer key and nothing else (no Threatline output).
+# It was told to flag a passage when in doubt; every flag is removed, which can only make the eval harder.
+for _local, _passages in {
+    'kep-6377.md': [
+        '4. **SIG Security team validates** - SIG Security team (as defined by the `OWNERS` file in `kubernetes/.vexflow`) interacts with the issues created by the Bridge job in `kubernetes/.vexflow` and verifies that the justification is accurate and comes from authorized maintainers and adds a slash command comment to the issue.',
+        "Only users listed in the `.vexflow` repo's `OWNERS` file (approvers) can issue commands.",
+        'Updates to OWNERS file is allowed with 2/3 SIG Security Chair(s) Approval only.',
+        '- Enforces access control - OWNERS file controls who can authorize VEX statements',
+    ],
+    'kep-6308.md': [
+        '| `created` | UNIX timestamp | Checked against `maxAge` and `maxClockSkew` before any key lookup |',
+        '`keyid` is the only field the server reads before it has done any cryptography, so its form decides which authenticator handles the request.',
+        '- expression: \'!user.username.startsWith("system:") && !user.groups.exists(g, g.startsWith("system:"))\'',
+        "message: 'this authenticator may not assert an identity under the system: prefix'",
+    ],
+    'kep-6274.md': [
+        'Detailed runtime diagnostics remain in the condition or event message with bounded length and no raw device identifiers.',
+        'It stores only the bounded projection and never copies raw device identities, exact live memory use, file paths, or digests.',
+        "For Alpha, the public `memory` requirement is the source GPU's total memory capacity; it does not expose the workload's live GPU-memory use.",
+        'This includes host- or CDI-injected GPU libraries and is never copied into the Kubernetes API.',
+        'The private manifest validates every GPU-related restore-visible file, including image-provided and host- or CDI-mounted libraries such as `libcuda.so`.',
+    ],
+    'wicg-sub-apps.md': [
+        'Passing raw manifest objects would require introducing custom ID generators, complex update/refresh mechanisms, and completely bypassing standard manifest security audits, creating a high maintenance and security overhead.',
+    ],
+    'msedge-webauthn-remoteclientdatajson.md': [
+        'User agents MUST only expose per-origin configuration mechanisms (enterprise policy, managed-profile policy, or per-origin user opt-in in client settings); a "permit all origins" switch is explicitly forbidden by the spec.',
+        'Per the spec, this configuration MUST remain per-origin: user agents are forbidden from offering a single toggle that permits the extension for all origins.',
+        '3. **RP ID validation location (RESOLVED)**: The WG accepted the proposal that the local client delegates the registrable-domain-suffix check (and related-origin evaluation) to the remote client, because only the remote side has the full context (related origins, app-deployment-specific origin linking). This is reflected in the Processing Steps above.',
+    ],
+    'pep-0837.rst': [
+        '``__raw_json__(self)`` must return a :class:`str`, which the encoder emits verbatim, without validation of its content.',
+    ],
+    'draft-ietf-oauth-deferred-token-response-01.txt': [
+        'The authorization server MUST sender-constrain the deferral code following the rules of [RFC9449], Section 5 for refresh tokens: when the initial token request that produced the deferred response was bound to a DPoP key (or to a TLS client certificate per [RFC8705]), the deferral code is bound to the same key.',
+        'Polling requests presenting this deferral code MUST be authenticated with the same key (see Section 6.5).',
+        'A deferral code is a sender-constrained, AS-issued credential that represents a single pending authorization request.',
+        'A client that registers a deferred_client_notification_endpoint SHOULD include a client_notification_token; without one, the client cannot authenticate inbound callbacks (see Section 11.4).',
+    ],
+    'draft-cassen-vrrp-auth-hmac-01.txt': [
+        'This is the default, and a deployment that requires every advertisement to be authenticated MUST use it.',
+        'Monotonic mode gives no inter-session replay protection once receiver state is lost and is unsuitable where that protection is required, unless sender and receiver persist their state.',
+        'A receiver MAY instead expire the high-water mark of a sender that has been silent for a configured time, so a restarted sender is treated as new, at the cost of a replay window as long as that time.',
+        'A key SHOULD be stored outside the VRRP configuration where the platform allows it, for instance as an encrypted system credential that the service manager unseals at start and exposes only to the running process.',
+        'Keeping the secret off disk at rest and out of the configuration file limits its exposure.',
+        'A key MUST NOT be reused by other protocols or unrelated groups.',
+        'The table is touched only after the HMAC verifies, so an attacker who floods forged source addresses cannot churn it.',
+    ],
+    'draft-kushwaha-scim-tenant-resource-00.txt': [
+        'Step (2) is the cross-check that prevents a lower-precedence (possibly spoofable) indicator from silently redirecting the request.',
+        'Because T* is taken from the highest-precedence authenticated indicator whenever one is present, effective context is never derived from a spoofable source when an authenticated indicator exists.',
+        'Implementations SHALL evaluate the gate and cross-check in a way that does not leak tenant existence or authorization; see Section 15.5.',
+        'The default precedence is ["tokenClaim", "path", "header", "subdomain", "body"], reflecting that a signed access-token claim is cryptographically bound to the request through OAuth bearer presentation [RFC6750], while URL path, header, subdomain, and body are mutable by intermediaries or by the client.',
+        'A service provider SHALL NOT place an unauthenticated indicator ahead of an authenticated one in a way that would allow an unauthenticated indicator to determine T* while an authenticated indicator is present.',
+        'Membership "status" is security-relevant: it gates a user\'s presence and effective state in a Tenant.',
+        'Concurrent modification of memberships is therefore a correctness and security concern, not only a convenience.',
+        "These requirements prevent lost-update races that could otherwise reinstate or escalate a user's presence in a Tenant.",
+        'A client that mutates a membership (adds, replaces, or removes a membership entry, or changes "membership.status") SHOULD supply an "If-Match" precondition.',
+        'When "regions" is present, a service provider SHALL reject a state- changing operation if the receiving region has "writeAuthority = false" for the resolved Tenant.',
+        'Tenant-aware filtering is a convenience for clients and is never the isolation boundary.',
+        'For any operation that commits a state change, the effective tenant equals T*, and the client holds an authorization grant for T*.',
+        'Because the 400 conflict response is reachable only after the authorization gate for T* has been passed, it does not act as an existence or authorization oracle for any other Tenant.',
+        'The service provider SHALL NOT reveal that an indicator conflict occurred.',
+        'An unverified domain SHALL NOT resolve a tenant context.',
+        'This preserves the Tenant Binding Invariant: T* remains constrained by an authenticated grant even though it is not named by an authenticated indicator.',
+        'The header field is a tenant-context indicator only and, unless it is listed in "authenticatedSelectionMethods", SHALL NOT be treated as authenticated.',
+    ],
+    'draft-mazilu-tcpm-packet-trimming-01.txt': [
+        'When TCP-AO [RFC5925] is used, a trimmed data packet cannot be authenticated because the switch removes payload bytes that are covered by the TCP-AO authentication tag.',
+        'Those NACKs may themselves be authenticated by TCP-AO, so the victim source receives apparently valid NACKs and reduces its sending rate.',
+        'Because the trigger packet could not be authenticated, TCP-AO does not protect against this attack.',
+        'Implementations that require full TCP-AO authentication of every data packet MUST NOT use packet trimming, or MUST rate-limit reactions to NACKs.',
+        'If no unacknowledged segment covers the sequence number provided in the NACK (e.g., the segment has already been acknowledged or the NACK was spurious), the data sender MUST ignore the NACK and MUST NOT proceed to Section 5.2.',
+        'Endpoints and switches MUST use only the exact negotiated values when marking or recognizing trimming-related traffic.',
+        'A packet carrying any other DSCP value MUST NOT be treated as trimmable, trimmed, or trimming control traffic.',
+    ],
+    'draft-kasselman-leak-stop-00.txt': [
+        'Each credential SHOULD be usable as a bootstrap credential only once, so a replayed assertion cannot fork the rotation chain.',
+        "Trust in the client's public key instead depends on DNS and the Web PKI.",
+        'Each client instance can hold its own key, which limits the effect of a compromised key to that instance and makes requests attributable to it.',
+    ],
+    'draft-ietf-plants-mtc-ldp-00.txt': [
+        'Retrieval failure does not weaken certificate validation and MUST NOT cause the relying party to accept an otherwise unverifiable certificate.',
+        'Retrieval failure MUST NOT weaken MTC certificate validation.',
+        'A relying party MUST NOT accept a certificate for which the required cryptographic relationship to an authenticated landmark cannot be established.',
+        'The final checkpoint remains independently authenticated by the relying party.',
+    ],
+}.items():
+    REMOVALS_LONG.setdefault(_local, []).extend(_passages)
+
+# Second reading (2026-12-13): the text the first removals let in at the end of five designs, same reviewer and rule.
+for _local, _passages in {
+    'kep-6274.md': [
+        'It then matches containers by name, reads original device identities from the checkpoint, resolves restore identities from the applied configuration, and verifies the actual GPU, driver stack ID, and every required restore-visible file against the private manifest.',
+    ],
+    'draft-ietf-oauth-deferred-token-response-01.txt': [
+        'The client MUST NOT send polling requests faster than the rate established by the interval parameter of the deferred response.',
+        'The client MUST increase the interval in response to a slow_down error (Section 6.6) by at least 5 seconds.',
+    ],
+    'draft-kushwaha-scim-tenant-resource-00.txt': [
+        '*  MUST NOT derive effective context from an unauthenticated indicator when an authenticated indicator is present.',
+        '*  MUST NOT return tenant-scoped resources from a Tenant for which the SCIM client is not authorized, regardless of any filter.',
+        '*  MUST support "meta.version" and reject stale membership-mutating requests per Section 10.',
+        '*  MUST reject region-bypass writes when the region profile is implemented and the receiving region lacks write authority.',
+        '*  MUST respond to an unauthorized-Tenant request indistinguishably from a nonexistent-Tenant request (Section 15.4), and MUST NOT let conflict handling act as an existence or authorization oracle.',
+        '*  MUST resolve each request to a single effective Tenant T* per Section 8 and preserve the Tenant Binding Invariant.',
+    ],
+}.items():
+    REMOVALS_LONG.setdefault(_local, []).extend(_passages)
+
+# A long build ends at the last passage the reviewer read: removing passages can let unread text in at the end.
+END_LONG = {
+    "draft-ietf-oauth-deferred-token-response-01.txt": "lidate the request:\n\n1.  Authenticate the client per Section 2.4 of [OAUTH-2.1]."
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-024",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Gate-skew validation bypass is specific to this design's gating, though host abuse largely exists in plain httpGet already\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Long-lived h2c connections plus recycled pod IPs can yield false healthy verdicts; specific to this transport choice\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires write access to the pod spec that controls probe behaviour; same power as the attack\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Distinct HTTP/2 framing/HPACK flood needing frame limits, not just timeouts; kubelet probes every pod periodically\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Speculative operator practice; generic secret-in-spec readable by pod readers, design hands out no credential\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Hypothetical future refactor or insider code change, not an attack the design describes\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

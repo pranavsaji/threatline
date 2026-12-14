@@ -1,0 +1,103 @@
+{
+  "caseId": "post2026-008",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T13\",\"reason\":\"Debug container injects unconstrained tooling/capabilities into live pod, escalating privileges.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Mutable allowlisted image tags let a registry-side attacker swap in a compromised image.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Ephemeral containers lack resource limits, can starve workload/node resources, irreversibly.\"},{\"expected\":\"E4\",\"reported\":\"T6\",\"reason\":\"Shared PID namespace exposes target's memory, secrets, and process info via /proc.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Debug container attached to Argo CD's own pods yields cluster-admin credentials"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Image and target container come from the client while the allowlist is only shown in the UI"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Mutable image tags in the allowlist let a registry-side attacker run arbitrary code in production pods"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Bare `debug` action fails open to every allowlisted image"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Healthy 'Sync OK' status hides a workload that is running attacker code"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Shared process namespace exposes the target workload's secrets and memory"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "No record of who attached which debug image to which pod"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Write access to argocd-cm turns the flag and allowlist into a code-execution switch"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Attached debug container is irrevocable, so a revoked user keeps code running inside the workload"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Debug container inherits the pod's network identity and reaches localhost-only and mesh-protected endpoints"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Project-scoped debug grant reaches other teams' pods across namespaces and clusters"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Ephemeral containers cannot be removed, so attaches are irreversible footholds and resource drains"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "No security context constraints on the injected debug container"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Shared PID namespace lets a debugger signal or kill the production workload's process"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "Image-pattern globs are matched on the reference string, so equivalent references widen what a subject may attach"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Unbounded debug attach/stream requests exhaust Argo CD API server connections"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Mass attaches force node image pulls that fill node disk and saturate registry bandwidth"
+    },
+    {
+      "id": "T18",
+      "stride": "Repudiation",
+      "title": "No record of who turned the debug flag on or edited the image allowlist"
+    }
+  ]
+}

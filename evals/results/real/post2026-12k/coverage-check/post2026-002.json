@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: broad issuing CA plus optional validation rules lets any leaf holder authenticate as a mapped identity.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Distinct from generic verification cost: body must be buffered pre-auth, memory exhaustion needs its own size-limit fix.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires write access to control-plane node filesystem, a position already conferring equivalent power; resolver trust already listed.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Operator-chosen CEL prefix plus attacker-influenced URI SAN can mint usernames colliding with system/OIDC identities.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Boilerplate stolen local credential; plain key file on disk is standard kubeconfig practice, quotes add nothing specific.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design itself relays live session tokens to resolver processes that, absent keyIDPrefixes, see every client's token.\",\"severity\":\"High\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Clock drift outage with no attacker; operational fragility, not an attack the design enables.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Evaluation bug on sparse certificates; failure mode, not an attacker gaining anything concrete.\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Missing record of the authentication decision: no key ID or resolver attribution, so compromise cannot be traced.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

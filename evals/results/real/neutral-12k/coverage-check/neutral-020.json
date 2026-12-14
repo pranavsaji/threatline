@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-020",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly hands uncopied shared cached object to write retry path; aliasing mutation corrupts cluster-wide reads.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states every consistent GET determines revision from etcd; cheap request amplifies into etcd RPC plus freshness wait.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design notes watch re-establishment bypasses serialization cache and triggers informer relists; churn exhausts allocation ceiling.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires compromised etcd member or stolen etcd credentials — a position already granting full control of stored state.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design quantifies managedFields/SSA as over half write-path allocations; tenant grows managedFields and spams cheap patches.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same attacker flooding consistent GETs through WaitUntilFreshAndGet for same resource-exhaustion harm as T2.\",\"duplicateOf\":\"T2\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

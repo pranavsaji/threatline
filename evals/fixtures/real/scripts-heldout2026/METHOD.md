@@ -12,7 +12,7 @@ as `kep2026.json`, with two optional extra fields: `source_kind` (kep, md, ietf 
 
 ```
 python3 -I fetch_sources.py <new-empty-rawdir>        # downloads each pinned source_url
-python3 -I build_post2026.py <rawdir> <outdir>        # writes <outdir>/post2026.json
+python3 -I build_post2026.py <rawdir> <outdir> 30000  # writes <outdir>/post2026.json (the committed set)
 ```
 
 | File | What it does |
@@ -30,6 +30,25 @@ The build fails if:
 - an input is under 100 characters;
 - a creation date is before 2026-03-01;
 - any quote shares a 5-word sequence with its input.
+
+## Full-length inputs (2026-12-13)
+
+The set was collected and first run with inputs capped at 12,000 characters (`build_post2026.py <rawdir> <outdir>`
+with no cap still rebuilds that version byte for byte; its run is archived in `evals/results/real/post2026-12k/`
+and `evals/results/2026-12-11-real-post2026.md`). Production reads up to 30,000 characters of a page
+(`packages/core/src/context/normalize.ts` `MAX_PARTS`), so the committed set is now built at 30,000: the same
+designs, sections and answer key, cut later. Of the 17 designs, 14 got longer (178,235 to 342,773 characters in all).
+
+The text the longer cut adds was checked for leaks before any run on it:
+
+1. The 5-gram check failed on four designs; the five passages it named were removed (`REMOVALS_LONG`).
+2. A separate Claude reviewer read only the added text and the answer key (no Threatline output, nothing under
+   `evals/results/` or `packages/`), and flagged every passage that states an expected risk or its specific
+   mitigation, flagging when in doubt. All 60 flags were removed.
+3. Those removals let more text in at the end of five designs. The reviewer read that too, and its 9 flags were removed.
+4. A long input ends at the last passage the reviewer read (`END_LONG`): 244 unread characters of one design are cut.
+
+Every removal can only make the set harder. Old and new pipelines are compared on the same inputs.
 
 ## Date rule
 

@@ -1,5 +1,7 @@
 """Build kep2026.json and neutral-designs.json from a shallow clone of kubernetes/enhancements.
-usage: python3 -I build_sets.py <enhancements_clone> <commit> <outdir>"""
+usage: python3 -I build_sets.py <enhancements_clone> <commit> <outdir> [cap]
+cap: most characters of input per design (default 12000, the cap the sets were built with; 30000 is what production
+reads of one page). A longer build is used only for the neutral set: kep2026 has no removals vetted past 12000."""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kepinput import build, strip_comments, CAP
@@ -7,6 +9,7 @@ from kep2026_config import KEPS
 from neutral_config import NEUTRAL
 
 repo, commit, outdir = sys.argv[1:4]
+cap = int(sys.argv[4]) if len(sys.argv) > 4 else CAP
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 
 def read(path):
@@ -33,7 +36,7 @@ def ngrams(s, n=5):
 def cut_note(cut, dropped):
     parts = []
     if dropped: parts.append('Dropped subsections by heading rule: ' + '; '.join(dropped) + '.')
-    if cut: parts.append('Input capped at %d chars, cut at %s.' % (CAP, cut))
+    if cut: parts.append('Input capped at %d chars, cut at %s.' % (cap, cut))
     else: parts.append('Whole Summary/Motivation/Proposal/Design Details fit under the cap.')
     return ' '.join(parts)
 
@@ -43,7 +46,7 @@ errors = []
 pos = []
 for i, k in enumerate(KEPS, 1):
     t = read(k['path'])
-    inp, dropped, missing, cut = build(t, k['removals'], extra_drop=k.get('drop_headings', ()))
+    inp, dropped, missing, cut = build(t, k['removals'], cap=cap, extra_drop=k.get('drop_headings', ()))
     if missing: errors.append((k['path'], 'removal not found', missing))
     rs = norm(risks_section(t))
     for e in k['expected']:
@@ -83,7 +86,7 @@ for i, k in enumerate(KEPS, 1):
 neu = []
 for i, (path, domain, summary, why, tricky) in enumerate(NEUTRAL, 1):
     t = read(path)
-    inp, dropped, missing, cut = build(t)
+    inp, dropped, missing, cut = build(t, cap=cap)
     n = kep_num(path)
     neu.append({
         'id': 'neutral-%03d' % i,

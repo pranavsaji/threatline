@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-009",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: tenant sets root priority, whole subtree gains preemption power over other tenants' pods\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires write access to the group object that controls the behaviour; affects own subtree\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Attaches to multi-level disruption policy; tenant declares tree non-disruptable, blocking drains and reclaim\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Label spoofing attracts other tenants' topology-constrained shards onto attacker node, exceeding mere node control\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Needs write access to the Workload configuration that defines the policy; boilerplate\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Residual device memory clearing not part of design; sharing is within one tenant's PodGroup\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Capped branching 8^4 instantiation floods etcd and scheduler watches, harming all tenants\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Conversion bug/regression with no attacker; speculative\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Missing record of which controller/principal created runtime groups blocks attribution of capacity capture\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

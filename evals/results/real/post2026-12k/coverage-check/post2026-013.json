@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-013",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"readWrite tenant binding on Group lets client move a group plus its role grants into another tenant\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Relies on client controlling/reusing tenant id, a capability the design never describes; speculative\",\"severity\":\"Low\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Weak ETag validator on readWrite memberships allows lost-update dropping a revocation; concrete to stated concurrency control\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No revalidation of verified domains lets lapsed/new owner identities be attached to the wrong tenant\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Membership activation/deactivation is a security decision with no actor record; distinct from tenant lifecycle logging\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Client-writable primary flag redirects default tenant context for a user's sessions and data\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design-stated list/search plus tenant-aware filtering with no page or rate ceiling; partner can exhaust provisioning for all tenants\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"uniqueness none on required displayName enables look-alike tenant misrouting operator and partner actions\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Capability metadata disclosure is generic fingerprinting with no concrete harm in this design\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

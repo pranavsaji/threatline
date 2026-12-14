@@ -1,0 +1,73 @@
+{
+  "caseId": "post2026-010",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover __raw_json__/RawJSON emitting unvalidated attacker-controlled fragments verbatim, breaking JSON integrity.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any imported library can silently override how every type in the process serializes"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Hooks may return unbounded or recursive iterables, so encoding never terminates"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Raw JSON fragments are emitted verbatim with no validation, allowing JSON injection"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Stdlib containers become silently serializable, leaking internal state that used to raise TypeError"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Upgrade invokes pre-existing third-party __json__ methods with an incompatible signature"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Types gaining __json__ or a registry entry silently bypass the application's sanitizing default="
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Unescaped raw fragments break the escaping guarantees callers rely on when embedding JSON in HTML"
+    },
+    {
+      "id": "T8",
+      "stride": "Repudiation",
+      "title": "Serialization hooks let callers forge fields and duplicate keys in JSON logs"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Raw output can produce documents that are not valid JSON, so producer and consumer disagree"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Exact-type registration is bypassed by passing a subclass instance"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Registered hooks make encoding cost superlinear in attacker-controlled input size"
+    },
+    {
+      "id": "T12",
+      "stride": "Repudiation",
+      "title": "Global registry keeps no record of which code registered a type's representation"
+    }
+  ]
+}

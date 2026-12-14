@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-007",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Registration path lets authorized client enroll persistent attacker-chosen-RP passkey; distinct from listed assertion forgery.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Permission bound only to origin's settings object, so any script in provider page gains signing capability.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design extracts only origin and skips construction; unchecked type field enables cross-ceremony signature misuse.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states RDP channel feeds requests to local authenticator; hostile host can flood into UV lockout.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Parsed-view vs verbatim-signed-bytes split is explicit in design; enables origin display/audit mismatch.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design's stated precedence rule lets legacy-authorized caller reach stronger verbatim path without new authorization.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Removed origin output leaves remote client with no record of what was actually signed.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Unbounded DOMString parsed and hashed on every call by authorized page; stalls WebAuthn path.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

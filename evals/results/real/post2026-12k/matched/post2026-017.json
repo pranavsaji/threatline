@@ -1,0 +1,93 @@
+{
+  "caseId": "post2026-017",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T13\",\"reason\":\"Rogue DHCP server injects low rate value to throttle subscriber, matching DoS description exactly.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "A rate value of 0 silently removes all rate limiting"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "CPE-supplied rate values in DHCP let a subscriber provision themselves a faster service tier"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Snooping of rate options exposes each subscriber's purchased service tier on a shared segment"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Variable-length sub-option parsing is a remote crash and memory-corruption surface in CPE and switches"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Ambiguous or absent Rate Type turns a limit into systematic over- or under-shaping"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Rogue DHCP responses carry rate options with no authentication, mis-shaping whole access segments"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "In-band rate provisioning leaves no authoritative record of what rate was applied or who set it"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Injected rate value is displayed to the subscriber in the CPE user interface"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Lease renewal and reconfiguration give an attacker a repeatable way to flap rate policy"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Inflated downstream rate makes the network oversubscribe a congested access segment"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Relay agent or snooping node in the DHCP path can strip or rewrite the rate option undetected"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Duplicate and out-of-order sub-options let the effective rate differ between BNG, access node and CPE"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "A very small rate value throttles a subscriber's line to near-unusable speeds"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Snooping access nodes exhaust queue and shaper resources on forged DHCP transactions"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Dual-stack DHCPv4-then-DHCPv6 ordering lets one address family stay unshaped"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Rate shown in the CPE user interface exposes the subscriber's purchased tier to any LAN or guest device"
+    }
+  ]
+}

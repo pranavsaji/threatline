@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-005",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Path segment flows unsanitized into generated HTML/manifest served from parent IWA origin; script injection with parent permissions.\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Update lifecycle lets parent redefine approved sub app name/icon/handlers with no fresh prompt; quotes anchor it.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design's streaming portal case: remote server content runs in parent origin with shared storage/permissions.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Shared Service Worker and cache let one sub app persistently tamper with parent and siblings; distinct from manifest-bypass threat.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Registry/launcher desync from crashes and database failures is an operational bug, not an attack.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Distinct error codes let a parent IWA probe ids/scopes to enumerate other parents' sub apps beyond list().\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Manifest-derived names surface per-mailbox/session labels in OS launcher, leaking personal detail outside IWA storage.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

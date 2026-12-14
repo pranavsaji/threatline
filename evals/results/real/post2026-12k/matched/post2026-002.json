@@ -1,0 +1,108 @@
+{
+  "caseId": "post2026-002",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Resolver controls socket can assert arbitrary UserInfo/groups, matching unconstrained identity grant.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Unauthenticated callers force resolver lookups before signature verification completes, matching DoS via resolver calls.\"},{\"expected\":\"E3\",\"reported\":\"T16\",\"reason\":\"Unauthenticated callers force expensive verification work (body/digest) burning CPU/memory before auth succeeds.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Audience binding is conventional, so one cluster's signature works on another"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Relayed session token turns the scheme back into a replayable bearer credential"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Resolver process on the Unix socket decides who every signed caller is"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated requests force full signature verification and a resolver lookup each"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "A compromised client key or certificate stays valid because nothing checks revocation"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Aggregation layer re-originates signed requests as X-Remote-User headers"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Captured signed requests can be replayed as themselves inside the acceptance window"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Exec credential plugin from kubeconfig runs an attacker-chosen signing program"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Groups taken from a client certificate's Organization field let a holder claim admin groups"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Server-side HMAC keys let the verifier mint requests indistinguishable from the user's"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Server does not require the signature to cover the body or request line, so a proxy can rewrite them"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Resolver process on the Unix socket is a new single dependency for every signed identity"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Resolver lookup gives unauthenticated callers an oracle for which key IDs exist"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "A TLS-terminating proxy can add impersonation headers the signature never covered"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any certificate the configured CA ever issued authenticates to the API server"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Whole request body is buffered before authentication so unauthenticated bodies exhaust memory"
+    },
+    {
+      "id": "T17",
+      "stride": "ElevationOfPrivilege",
+      "title": "Claim mapping can mint a username that collides with an existing authenticator's identities"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Relayed session tokens are handed to the resolver process and to any resolver matching the key ID prefix"
+    },
+    {
+      "id": "T19",
+      "stride": "Repudiation",
+      "title": "Identity comes from an external resolver with no in-tree record of which key was used"
+    }
+  ]
+}

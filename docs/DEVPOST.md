@@ -33,7 +33,7 @@ tested, and the verdict is never the model's word.
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
 it found 81.9% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
 harmless tickets collected after the last fix it blocked one. And where it falls short: on 17 designs written after the
-model's training data it finds 65.1% (79.4% with its full threat model), it over-blocks long design documents (18 of
+model's training data it finds 74.6% (84.1% with its full threat model), it over-blocks long design documents (17 of
 25 security-neutral ones), and its
 precision so far is marked by Claude models, with human marking under way. Every run is recorded and replays in CI.
 

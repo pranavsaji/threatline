@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-012",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete validation gap: handwritten validation retargeted while declarative validation only partly migrated, letting users submit previously rejected values.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly lists runtime.Object→RawExtension; opaque bytes bypass checks that read typed embedded objects.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design names annotation round-tripped fields; reworking them can make server-controlled fields client-writable or dropped.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Per-request amplification on a path the design measures (21k allocs/list) via still-served non-preferred versions; apiserver memory exhaustion.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Refactoring/bug risk from removing methods; no attacker, no concrete attack described.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Performance regression by a maintainer with code write access; operational, not an attack.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

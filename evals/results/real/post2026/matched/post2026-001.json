@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Non-owner/unauthorized labeling of vex-unaffected-feed drives false attestation into feed.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Unauthorized slash command comment triaged and signed as if authorized.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers attacker adding self to .vexflow OWNERS.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers stolen publish job GITHUB_TOKEN enabling direct forgery.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers stolen bridge job GITHUB_TOKEN.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both describe low-privilege label on k/k issue being sole authorization gate for triage pipeline.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized/outside user posting slash command on public .vexflow issue, getting signed attestation.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers attacker self-adding to .vexflow OWNERS file.\"},{\"expected\":\"E4\",\"reported\":\"T13\",\"reason\":\"Both describe stolen publish job GITHUB_TOKEN enabling forged issue/attestation creation.\"},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"T13 covers token theft generically but matched to E4; no distinct reported threat remains for bridge token theft specifically.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,82 +12,87 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "Anyone able to comment a slash command can publish a signed 'not affected' attestation"
+      "title": "Anyone can post a slash command on a public triage issue and get a signed not_affected attestation"
     },
     {
       "id": "T2",
-      "stride": "DenialOfService",
-      "title": "Anyone can create issues that drive bridge and publish job work"
+      "stride": "Tampering",
+      "title": "Bridge auto-posts a justification parsed from attacker-writable k/k issue text, with no human confirmation"
     },
     {
       "id": "T3",
       "stride": "Tampering",
-      "title": "False not_affected statement silently suppresses scanner findings downstream"
+      "title": "Documented verification skips claim checking, so a statement can be replayed against other commits and releases"
     },
     {
       "id": "T4",
       "stride": "Tampering",
-      "title": "No defined way to revoke or supersede a published not_affected statement"
+      "title": "No defined way to withdraw a not_affected statement once the determination changes"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Applying the vex-unaffected-feed label is enough to drive a false attestation into the feed"
+      "stride": "Spoofing",
+      "title": "A single label on a k/k issue is the only authorization gate for publishing an attestation"
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "Bridge job copies attacker-controlled issue text into the VEX document fields"
+      "stride": "DenialOfService",
+      "title": "CVE ids injected into comments on a labeled issue spawn arbitrary triage issues"
     },
     {
       "id": "T7",
-      "stride": "Spoofing",
-      "title": "Consumers cannot distinguish the official publish job's attestations from anyone else's"
+      "stride": "Tampering",
+      "title": "Hidden VEXFLOW==DATA block in the issue body can be edited to retarget the attestation"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Master-branch attestations misread as covering released versions"
+      "stride": "ElevationOfPrivilege",
+      "title": "The publish job's keyless identity and write token can mint arbitrary Kubernetes-signed VEX statements"
     },
     {
       "id": "T9",
       "stride": "Repudiation",
-      "title": "Attestations prove the job signed them but not which human authorized the assessment"
+      "title": "A published attestation does not record which human authorized the not_affected determination"
     },
     {
       "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "External vexflow tooling executes inside the job holding the Kubernetes VEX signing identity"
+      "stride": "Tampering",
+      "title": "Free-text impact statement after a slash command is signed and fed into scanner tooling"
     },
     {
       "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "Bridge job mirrors CVE analysis metadata into a public repository, exposing in-progress vulnerability reasoning"
+      "stride": "Tampering",
+      "title": "Switch to symbol-level govulncheck can silently drop real reachable vulnerabilities from presubmit"
     },
     {
       "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Symbol-level govulncheck on PR HEAD runs attacker-supplied build code in the presubmit job"
+      "stride": "Tampering",
+      "title": "Compromised vexflow upstream release runs inside the signing job and can sign anything"
     },
     {
       "id": "T13",
-      "stride": "Spoofing",
-      "title": "Anyone can open a triage issue directly in the public kubernetes/.vexflow repository"
+      "stride": "InformationDisclosure",
+      "title": "Prow job GITHUB_TOKEN with attestation write access can be stolen from the job environment"
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "Public triage repository lets attackers infer which CVEs Kubernetes considers exploitable"
+      "stride": "Tampering",
+      "title": "Component and purl are regex-extracted from attacker-written k/k issue text"
     },
     {
       "id": "T15",
-      "stride": "Repudiation",
-      "title": "Slash-command triage comments can be edited or deleted after the attestation is signed"
+      "stride": "ElevationOfPrivilege",
+      "title": "Anyone who can merge to kubernetes/sig-security changes the code the signing pipeline runs"
     },
     {
       "id": "T16",
-      "stride": "DenialOfService",
-      "title": "Symbol-level govulncheck on every presubmit lets PR volume burn CI capacity"
+      "stride": "InformationDisclosure",
+      "title": "Labelling an embargoed CVE issue auto-publishes it to a public triage repo and attestation store"
+    },
+    {
+      "id": "T17",
+      "stride": "Spoofing",
+      "title": "Signer identity is a shared Cloud Build service account, so other jobs produce indistinguishable attestations"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-021",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Same data already exposed by existing unary List* calls on the same CRI socket; design adds no new reach or exposure.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Removing the size cap turns fast failures into unbounded kubelet buffering; node-wide OOM from tenant-driven container churn.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"nil-return EOF is indistinguishable from completion, so partial lists drive kubelet lifecycle/GC; needs compromised runtime on CRI socket, so Medium.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes show UNIMPLEMENTED is sole fallback trigger; forced downgrade reinstates 16MB failures, but requires control of the CRI endpoint.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design confirms no page size/limit and full-list materialisation per stream; abuse needs CRI socket access, a privileged position, so Medium.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same concurrent unbounded streaming exhaustion of runtime resources as T5.\",\"duplicateOf\":\"T5\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same early-ended/partial stream treated as complete as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Repeats full-list-per-stream runtime resource exhaustion already raised.\",\"duplicateOf\":\"T5\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Repeats repeated-stream full-list build load on runtime.\",\"duplicateOf\":\"T5\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Same forced UNIMPLEMENTED downgrade to failing unary path as T4.\",\"duplicateOf\":\"T4\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

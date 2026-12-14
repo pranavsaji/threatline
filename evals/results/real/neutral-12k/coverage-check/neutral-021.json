@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-021",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Runtime-side per-stream materialisation of full list; concurrent streams exhaust runtime memory, distinct from kubelet buffering\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires compromised runtime, which already fully controls containers on the node; adds no power\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design sets no deadline or item budget; slow/hung runtime stalls kubelet sync loop indefinitely\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Same unscoped CRI-socket enumeration exposure already listed for the new streaming RPCs\",\"duplicateOf\":\"T1\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Long-lived streams share the single CRI connection, starving latency-sensitive lifecycle RPCs on that node\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Generic missing-logging complaint; no security decision recorded here, quotes add nothing specific\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Performance regression with no attacker; an efficiency concern, not an attack\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

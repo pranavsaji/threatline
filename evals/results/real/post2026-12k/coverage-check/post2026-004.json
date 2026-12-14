@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-004",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Same tenant using node-cached private image without pull credentials as already-listed threat 1; same fix.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states tag is informational and skips manifest check, enabling approved-tag/stale-digest deception of reviewers.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker already has apiserver config write access, which confers the same power; overlaps listed threat 8.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No record distinguishing server-defaulted from user-set pull policy, a security decision the design itself makes.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Operator rollback side effect; no attacker, purely operational load change.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
