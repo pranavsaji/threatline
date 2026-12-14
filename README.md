@@ -34,6 +34,28 @@ each one is fixed or knowingly accepted by someone allowed to accept it.
 
 Nothing leaves Atlassian: no external host in either manifest, and logs hold ids, timings and counts only.
 
+## How it compares
+
+What we found on 2026-12-14 in the vendors' own pages and the Marketplace listings (sources below). "None found" means
+we looked and found none, not that none exists.
+
+| | Threatline | AI design-review tools | Threat-model apps on the Jira Marketplace |
+| --- | --- | --- | --- |
+| Reviews the design with AI | Yes | Yes | Yes |
+| Blocks Jira **Done** on the threats it found | Yes | None found; Seezo and Apiiro argue against gating | None described |
+| Merge check bound to the work item's review | Yes, signed for one repository and commit | None found | None found |
+| Checks that the fix landed in code | Yes, quoting the lines | Prime and Apiiro, not tied to a gate | None found |
+| Publishes recall or precision | Yes, on held-out sets ([real-world eval](docs/REAL_EVAL.md)) | None found | None found |
+| Requirement library and compliance breadth | ASVS 5, CWE and OWASP LLM and Agentic mappings | Far larger (ThreatModeler and IriusRisk: 3,500+ requirements) | Varies |
+
+AI design-review tools checked: ThreatModeler with IriusRisk, AWS Security Agent, Seezo, Apiiro, Prime and Clover.
+Marketplace apps checked: Bex AI, ThreatCanvas and Palosade. Sources:
+[Seezo](https://seezo.io/) · [Apiiro](https://www.helpnetsecurity.com/2026/03/23/apiiro-ai-threat-modeling/) ·
+[Prime](https://www.primesec.ai/) ·
+[ThreatModeler Nexus](https://www.helpnetsecurity.com/2026/06/26/threatmodeler-introduces-nexus-to-automate-threat-modeling-with-ai-governance/) ·
+[Bex AI](https://marketplace.atlassian.com/apps/1235656/bex-ai) ·
+[Palosade](https://marketplace.atlassian.com/apps/4012587960/palosade-security-review-in-jira).
+
 ## Does it work?
 
 On **real** designs it did not write: 84.7% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on short harmless tickets held out from tuning, 0 of 25 blocked outright in each of the two newest sets ([real-world eval](docs/REAL_EVAL.md)). Long design documents with no security change are harder (below).
