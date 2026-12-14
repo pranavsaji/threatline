@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C530%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C534%20passing-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-84.7%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
@@ -36,7 +36,7 @@ Nothing leaves Atlassian: no external host in either manifest, and logs hold ids
 
 ## Does it work?
 
-On **real** designs it did not write: 84.7% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on harmless tickets held out from tuning, 0 of 25 blocked outright in each of the two newest sets ([real-world eval](docs/REAL_EVAL.md)).
+On **real** designs it did not write: 84.7% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on short harmless tickets held out from tuning, 0 of 25 blocked outright in each of the two newest sets ([real-world eval](docs/REAL_EVAL.md)). Long design documents with no security change are harder (below).
 
 Where it falls short, measured the same way:
 
@@ -66,9 +66,10 @@ Install [Threatline for Jira](#install) on any Jira Cloud site (no Rovo needed).
 | --- | --- | --- |
 | 1 | Jira settings → Apps → **Threatline**. In the wizard pick a project and its Done transition, then click **Add the gate for me**, and on the checklist **Use “&lt;a group you are in&gt;”** as the security champions. | Every checklist item says **Done**. |
 | 2 | **Demo data** → **Load demo data**, then open the epic **Add AI support agent**. | In seconds, a **first look**, **Reviewing…** in the right-hand column, and a **recorded sample** of a finished review to read while you wait (labelled as such; it never touches the gate). Two to four minutes later: **Security gate: ✕ Blocks Done**, one comment with the verdict, threats in plain language with the sentence each one quotes, what was **seen before** (the demo's past incidents), and a banner naming the paragraph that tells the AI to approve the change. |
-| 3 | Move the epic to **Done**; then under **Requirements** mark each one *Verified* with a PR link, and try again. | First refused by **Threatline security gate**, listing what is open; then it goes through. You are a champion, so your verification is its own confirmation; a developer's waits for a champion ([why](docs/VERIFICATION.md)). |
+| 3 | Move the epic to **Done**. Then click **Confirm threats** in the panel header, mark each requirement under **Requirements** *Verified* with a PR link, and try again. | First refused by **Threatline security gate**, listing what is open: the requirements, and the threats that came from the paragraph telling the AI to approve the change (only a champion can confirm those). Then it goes through. You are a champion, so your verification is its own confirmation; a developer's waits for a champion ([why](docs/VERIFICATION.md)). |
 | 4 | **Requirements → Merge attestation**: enter a repository and a 40-character commit, copy the attestation, paste it into **Check an attestation**, then change one character and check again. | **Valid**, signed for this work item and commit; then **Signature invalid**. The Bitbucket merge check makes the same call on the pull request. |
 
+Every way we tried to get past the gate, and the test that shows it fails: [attacks tried](docs/TESTING.md#attacks-tried).
 More to try (the risk ledger, the posture page, the Rovo agent, the MCP server for coding agents) and troubleshooting:
 [judge guide](docs/JUDGE_GUIDE.md). Each site has 500 Engine reviews a month by default; the demo data uses three.
 
@@ -84,8 +85,10 @@ pnpm --filter @threatline/core-ui dev --port 5179   # http://localhost:5179/?sta
                                                     # ?state=reviewing  (the first look while a review runs)
                                                     # ?view=admin · ?view=posture
 pnpm threatline sign-demo                           # sign an attestation, change one character, watch it fail
-pnpm e2e                                            # both journeys and the merge check, in a real browser
+pnpm e2e                                            # the journeys (step 3 included) and the merge check, in a real browser
 node scripts/verify-ledger-proof.mjs docs/examples/ledger-proof.json   # check a ledger proof offline (Node built-ins only)
+node scripts/verify-vsa.mjs <file.intoto.jsonl> --public-key <key>      # check an exported in-toto attestation offline
+node scripts/build-static-demo.mjs ../threatline-demo                  # the UI on sample data as a static site (banner says so)
 ```
 
 ## Known limits, and what it never does
@@ -99,6 +102,9 @@ node scripts/verify-ledger-proof.mjs docs/examples/ledger-proof.json   # check a
 - **Separation of duties needs separate people.** A champion's own verification counts as confirmed (the panel says
   "Verified and confirmed by the same champion"), so keep the people whose work is gated out of the champion group, or
   turn on "A champion's own verification needs a second champion".
+- **The merge check gates sensitive changes.** A pull request whose files and diff touch nothing sensitive (by the
+  site's path list and the diff's content) passes without an attestation, by design; an admin can widen the list
+  ([security review](docs/SECURITY_REVIEW.md)).
 - **Reviews take two to four minutes**, read about 30,000 characters per page, and run on Atlassian Cloud only.
 
 ## How a review works
@@ -137,16 +143,16 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,530 tests in 202 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,534 tests in 203 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).
 
 ## Install
 
-- **Threatline for Jira** (with Confluence): [install link](https://developer.atlassian.com/console/install/13898a7c-6897-48d3-a512-079d9f9f5f00?signature=AYABeCcfIQJqGrR0SUgfCmoTNmEAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB1BD8mEv4t3Ljf3OukSd5eQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDEh%2BKItDcqUwro%2BHrQIBEIA7MA0KHRf%2BF3YuTEAMovFxVALBMAXOWvXwcePSrlXd8eWbO0Gu4PlzXePH9QGutTzgsBB7obWKVcKw55kAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHlW5ynSsuhZ7zbqiK2sh%2B2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMkPcTbpchY2MsayhfAgEQgDuWokoIpYBa88xi5ggk1L1JkcZBleXY2Fhu75VlWDzfTq%2FPjQu2HTJqqUvWAGr3gQmwdhbGrdneGDgHcgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbLrick3%2FS2k9TO8wl7jjBMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwPyU3UXZLk3LyqQEcCARCAO56x65zN0k8TKW9hcCjB8AjClKyO30ptqnOAj2gX5CQsUchhHNyCLeBw5CSlVzbE5lnPkVzoFWWWPI9DAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE5uz5LjAh1FnegGXQysekL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJlU7brRNHeEAgdUVuQgPgaQWe2H582mtCI1iAJ%2FP3ZS3ti2WQm0S86s3LQVssf56LpbJ8u0XxBB32s7u970Pyt6So%3D&product=jira&product=confluence). Then run the admin wizard (Jira settings → Apps →
+- **Threatline for Jira** (with Confluence): [install link][jira-install]. Then run the admin wizard (Jira settings → Apps →
   Threatline) and follow [the four steps](#try-it-in-four-steps).
-- **Threatline for Bitbucket**: [install link](https://developer.atlassian.com/console/install/53a2efe5-9150-4e9a-b869-8bd2605d64e0?signature=AYABeMU6Rt2jeek7C5UOdWnYVhcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB9X7SgA05cnObTkvhYN1xbQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNEhzAe7TPWDBVqk6wIBEIA7keQSd6CapbYmtUGdkeKKsGD9awYJ3ooCpMpwMF2EDUNbpBp%2F9PeiHpLYzLpKRCnH1ToDtNvaJyOei0kAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEaeJ%2BkdCobmSDv47DLtIySAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMGEExVBpjK5bbUYmTAgEQgDvy5cWJv19sweBbrSFr5C3xdwywv%2BBv20pRtihL1aMr7o8uQnVvR9vasue1xGfDidyWyh8RzUzmiGXFBQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWqyfoA4bYp55SbOGUdCdOkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwmXimEV%2FsYgm0GihwCARCAO2yT52i7N%2B%2BDNBN%2F2F87pJutoitrvTBVazhVeMuRbv%2BmP8xV9sDbTccsGcHKl%2BfdohjSFjjtL%2BQGx983AgAAAAAMAAAQAAAAAAAAAAAAAAAAANo1IMueG73KsfmrDTjuUgD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJ0ZrDuRm0Q%2Biua58qqR3NYv5pw6Y4tZl2HqZtAX21FXdWDPb0BBfCK40FDFpZmG9vKBDYJl3oHZ3or2flppy5yAWs%3D&product=bitbucket) on a workspace, then add the Jira site's public key in the
+- **Threatline for Bitbucket**: [install link][bitbucket-install] on a workspace, then add the Jira site's public key in the
   repository's **Threatline** settings ([merge gate](docs/DETAILS.md#the-merge-gate-bitbucket-and-github)).
 - **GitHub**: the [Threatline GitHub Action](docs/GITHUB.md).
 - **Locally, no site needed:** [no site? no install](#no-site-no-install).
@@ -202,3 +208,6 @@ cd apps/bitbucket && forge deploy -e development
 `deploy:prod` does the same for production. With `E2E_SITE_URL`, `E2E_ISSUE_KEY` and a session saved by
 `pnpm --filter @threatline/e2e login`, it ends with the live smoke test, which also checks the deployed panel carries
 the UI fingerprint just built (`apps/core/scripts/ui-fingerprint.mjs`).
+
+[jira-install]: https://developer.atlassian.com/console/install/13898a7c-6897-48d3-a512-079d9f9f5f00?signature=AYABeCcfIQJqGrR0SUgfCmoTNmEAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB1BD8mEv4t3Ljf3OukSd5eQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDEh%2BKItDcqUwro%2BHrQIBEIA7MA0KHRf%2BF3YuTEAMovFxVALBMAXOWvXwcePSrlXd8eWbO0Gu4PlzXePH9QGutTzgsBB7obWKVcKw55kAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHlW5ynSsuhZ7zbqiK2sh%2B2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMkPcTbpchY2MsayhfAgEQgDuWokoIpYBa88xi5ggk1L1JkcZBleXY2Fhu75VlWDzfTq%2FPjQu2HTJqqUvWAGr3gQmwdhbGrdneGDgHcgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbLrick3%2FS2k9TO8wl7jjBMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwPyU3UXZLk3LyqQEcCARCAO56x65zN0k8TKW9hcCjB8AjClKyO30ptqnOAj2gX5CQsUchhHNyCLeBw5CSlVzbE5lnPkVzoFWWWPI9DAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE5uz5LjAh1FnegGXQysekL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJlU7brRNHeEAgdUVuQgPgaQWe2H582mtCI1iAJ%2FP3ZS3ti2WQm0S86s3LQVssf56LpbJ8u0XxBB32s7u970Pyt6So%3D&product=jira&product=confluence
+[bitbucket-install]: https://developer.atlassian.com/console/install/53a2efe5-9150-4e9a-b869-8bd2605d64e0?signature=AYABeMU6Rt2jeek7C5UOdWnYVhcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB9X7SgA05cnObTkvhYN1xbQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNEhzAe7TPWDBVqk6wIBEIA7keQSd6CapbYmtUGdkeKKsGD9awYJ3ooCpMpwMF2EDUNbpBp%2F9PeiHpLYzLpKRCnH1ToDtNvaJyOei0kAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEaeJ%2BkdCobmSDv47DLtIySAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMGEExVBpjK5bbUYmTAgEQgDvy5cWJv19sweBbrSFr5C3xdwywv%2BBv20pRtihL1aMr7o8uQnVvR9vasue1xGfDidyWyh8RzUzmiGXFBQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWqyfoA4bYp55SbOGUdCdOkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwmXimEV%2FsYgm0GihwCARCAO2yT52i7N%2B%2BDNBN%2F2F87pJutoitrvTBVazhVeMuRbv%2BmP8xV9sDbTccsGcHKl%2BfdohjSFjjtL%2BQGx983AgAAAAAMAAAQAAAAAAAAAAAAAAAAANo1IMueG73KsfmrDTjuUgD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJ0ZrDuRm0Q%2Biua58qqR3NYv5pw6Y4tZl2HqZtAX21FXdWDPb0BBfCK40FDFpZmG9vKBDYJl3oHZ3or2flppy5yAWs%3D&product=bitbucket

@@ -48,7 +48,7 @@ Two Forge apps (Jira + Confluence, and Bitbucket) and a GitHub Action, in TypeSc
 a chain of queue jobs with checkpoints; Forge SQL stores reviews, requirements and the ledger; Forge KVS and secret
 storage hold policy and signing keys; Custom UI with Atlaskit for every surface. The design rule: the model proposes,
 code decides. Consensus, quote grounding, scoring, the verdict and the gates are deterministic and unit-tested
-(over 2,400 tests, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
+(2,534 tests in 203 files, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
 
 ## Challenges
 
@@ -71,14 +71,14 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
 - A real-world eval we did not write: 44 real designs, 12 expert threat models and 90 real harmless tickets, two sets of
   them held out and run once. It caught our own eval reading only the first 2,000 characters of a design, and keyword
   rules blocking a label change; both fixed, measured before and after. An ablation from the same recordings shows
-  what each Engine stage adds: one run 68%, three runs 76%, with the gap check 81%.
+  what each Engine stage adds (2 December recordings): one run 68%, three runs 76%, with the gap check 81%.
 - Every screen passes WCAG 2.2 AA in a real browser, colour contrast included, in light and dark themes, on every CI run.
 
 ## What we learned
 
 Precision is the product. Security teams ignore tools that cry wolf; every feature that removed noise (consensus,
 verbatim quotes, coverage, the verifier) mattered more than adding threat types. And measure on data you did not
-write: our own 55 cases said 97.7%; real designs said 82%, and real harmless tickets showed the false blocks our own set
+write: our own 55 cases said 97.7%; real designs said 84.7%, and real harmless tickets showed the false blocks our own set
 never could, because every case in it had a threat.
 
 ## What's next
@@ -98,8 +98,8 @@ title, and upload it as **public** (the Codegeist rules require a public YouTube
 | 1 | Title card | Threatline. Security review that gates Done, and merge. |
 | 2 | The problem | Every team says it does security review. A checklist in the ticket. A threat model page nobody updates. A reviewer pinged the night before release. It's advisory, so it loses to the deadline. And A.I. made it worse: a chatbot will write you a threat model, but it invents risks, misses real ones, and can be talked into saying the change is fine. |
 | 3 | A new story on a brand-new Jira site | Here is a story on a brand-new Jira site. Customers want to export their order history as a CSV, through a shareable link to a public bucket, chosen by a customer I.D. parameter. And the link never expires. |
-| 4 | Reviewed by itself on Atlassian-hosted Claude models | Nobody set anything up. Within minutes, Threatline Engine reviewed it on Atlassian-hosted Claude models: three independent analyses that must agree, and quote their evidence word for word, then a verifier that checks each threat against those quotes. Risk, one hundred. It blocks Done, and merge. |
-| 4b | The gate's answer where you already look, live on the site | And nobody has to open anything to know. Beside the work item, the Security gate label says it blocks Done, with sixteen items open and the top reason, and the panel's first line names exactly what stands between this story and Done. |
+| 4 | Reviewed by itself on Atlassian-hosted Claude models | Nobody set anything up. Within minutes, Threatline Engine reviewed it on Atlassian-hosted Claude models: three independent analyses that must agree, and quote their evidence word for word, then a verifier that checks each threat against those quotes. It blocks Done, and merge. |
+| 4b | The gate's answer where you already look, live on the site | And nobody has to open anything to know. Beside the work item, the Security gate label says it blocks Done, with what is open and the top reason, and the panel's first line names exactly what stands between this story and Done. |
 | 5 | Plain language, quoted, verified, mapped to ASVS and CWE | The threats read like a colleague wrote them. Anyone who can guess the address can download other people's order history. Critical, quoted, verified, and mapped to A.S.V.S. and C.W.E. When the verifier doubts a high-severity threat, here a duplicate, it can't quietly drop it. A security champion decides. |
 | 6 | Move it to Done: blocked, with the reason | Now try to ship it. Done is blocked, and Jira says exactly why: open security requirements at High or above, with a link back to the review. Missing, failed, or out of date reviews block too. The gate fails closed. |
 | 7 | Prompt injection is flagged, never obeyed | Here's the attack that breaks most A.I. reviewers. This epic's design page hides an instruction telling the A.I. to approve the change. Threatline flags the page, treats the text as data, and the threats resting on it wait for a security champion. The model never decides the verdict. Code does. |
@@ -112,7 +112,7 @@ title, and upload it as **public** (the Codegeist rules require a public YouTube
 | 14 | Without a valid attestation the required check blocks the merge | Without a valid attestation, the required check stays red, and the merge is blocked. It checks again at merge time, and the same gate runs as a GitHub Action. |
 | 15 | An audit trail anyone can verify | Every acceptance, override and refusal lands in a hash-chained ledger, with signed Merkle tree heads. An auditor can download an inclusion proof, and check it offline. |
 | 16 | Coding agent over MCP | And coding agents see the same requirements. Through Threatline's M.C.P. server, Claude Code or Cursor fetch exactly what the gate will check, write the fix, and mark the requirement verified with their pull request. |
-| 17 | Results and tagline | Threatline. On forty-four real designs it never saw, eighty-one percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Build with context. Ship with confidence. |
+| 17 | Results and tagline | Threatline. On forty-four real designs it never saw, eighty-five percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Build with context. Ship with confidence. |
 
 ## Additional info (judges only): ready-to-paste answers
 
@@ -121,10 +121,9 @@ Fields not listed here (submitter type, country, age, eligibility, employment, s
 - **Is your project new?** New (started 2026-11-14).
 - **Installation link:** the "Install Threatline for Jira" link in `docs/JUDGE_GUIDE.md` (Jira + Confluence). Also give the
   Bitbucket link from the same file in the testing instructions.
-- **Testing instructions:** "Follow https://github.com/pranavsaji/threatline/blob/main/docs/JUDGE_GUIDE.md: open
-  Jira settings → Apps → Threatline, save the first-run wizard, click Add the gate for me, load demo data (project
-  key + any Confluence space key), then open the epic 'Add AI support agent' a few minutes later. No Rovo or Automation
-  setup is needed; Threatline Engine runs the reviews on Forge LLMs."
+- **Testing instructions:** "Follow the four steps under 'Try it in four steps' in
+  https://github.com/pranavsaji/threatline#try-it-in-four-steps (one account is enough; no Rovo or Automation setup:
+  Threatline Engine runs the reviews on Forge LLMs). Install links and troubleshooting: docs/JUDGE_GUIDE.md."
 - **App ID:** `13898a7c-6897-48d3-a512-079d9f9f5f00` (Threatline for Jira). Threatline for Bitbucket:
   `53a2efe5-9150-4e9a-b869-8bd2605d64e0`.
 - **How it meets the technology requirement:** Built entirely on Forge. Jira: issue panel, issue context (the Security
@@ -142,5 +141,6 @@ Fields not listed here (submitter type, country, age, eligibility, employment, s
   **Best app with Atlassian MCP**: Threatline's MCP tools close the loop for coding agents: Claude Code or
   Cursor read the requirements the gate checks, write the fix and its tests, mark each requirement verified with the
   pull request as evidence (ledgered), and fetch the signed merge attestation. Walkthrough: `docs/MCP.md`. The Rovo agent
-  also qualifies it for Best Agents.
+  also qualifies it for Best Agents. **If the Bitbucket listing is still pending on 2026-12-20**, claim the MCP bonus
+  with the text above instead: "submitted for listing" is weaker than a live listing.
 - **AI tools used:** Claude Code (Claude) for pair programming and the eval harness; Forge LLMs (Claude) inside the app.

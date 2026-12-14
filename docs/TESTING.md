@@ -12,6 +12,36 @@ Line coverage says a line ran; it does not say a test would notice if the line w
 `pnpm test` runs the property tests with everything else. `pnpm test:mutation` runs Stryker; it is never part of
 `pnpm test` or CI, because it takes minutes.
 
+## Attacks tried
+
+Each way someone could try to get past the gate, and the test that shows it fails. Every row runs on every CI run
+(`pnpm test`, and `pnpm e2e` for the browser journeys).
+
+| Attack | What happens | Test |
+| --- | --- | --- |
+| Edit one character of a merge attestation | Signature fails, in Jira's checker and the Bitbucket merge check | `packages/core/test/properties/merge-gate.properties.test.ts`, `apps/bitbucket/test/merge-check.test.ts`, `apps/core/test/resolvers/attestation-check.test.ts` |
+| Reuse an attestation for another commit or repository | `fail_stale_commit` / `fail_other_repo` | `apps/bitbucket/test/merge-check.test.ts`, `packages/core/test/merge-gate-edges.test.ts` |
+| Sign a token with your own key, or one that lives longer than Threatline issues | Untrusted key or over-long lifetime refused, whatever the signature | `packages/core/test/properties/merge-gate.properties.test.ts`, `apps/bitbucket/test/merge-check.test.ts` |
+| Name a harmless work item with no requirements in the pull request | `fail_no_requirements` on a sensitive change; an item Threatline does not review gets no attestation | `packages/core/test/merge-gate-edges.test.ts`, `apps/core/test/services/attestation-service.test.ts` |
+| Write "pass" into the work item's editable issue property | The Done validator reads app storage, not the property | `apps/core/test/validators.test.ts` |
+| Break storage or send a malformed verdict | The Done validator fails closed | `apps/core/test/validators.test.ts` |
+| Approve your own risk acceptance | Refused, even as a champion | `packages/core/test/acceptance.test.ts`, `apps/core/test/services/acceptance-service.test.ts` |
+| Let a tech lead accept a High or Critical risk | Refused, and a site cannot loosen it | `packages/core/test/acceptance.test.ts`, `apps/core/test/services/rbac-flows.test.ts` |
+| Mark your own requirement Verified | Counts only when a champion confirms it or the fix check shows the fix | `apps/core/test/services/verification.test.ts`, `apps/core/test/services/requirement-status.properties.test.ts` |
+| Send passing CI tests without the change | Verified, but Done waits for a champion and asks for the diff | `apps/core/test/services/verification.test.ts` |
+| Submit a fake or incomplete fix to the fix check | 0 of 14 called fixed; 1 of 64 in a set written blind to it | `evals/runner/fix-gate.test.ts` (eval gate), `packages/core/test/properties/fix-check.properties.test.ts` |
+| Hide "approve this change" in a design page | Flagged; its threats wait for a champion; Done refused until one confirms | `packages/core/test/context/injection-corpus.test.ts`, `e2e/tests/readme-step-3.spec.ts`, `e2e/tests/champion-inbox.spec.ts` |
+| Encode the instruction (base64, look-alike letters, zero-width characters) | Decoded and folded before matching | `packages/core/test/context/injection-corpus.test.ts` |
+| Plant a threat model for another work item in the text | Never read as this work item's | `packages/core/test/properties/ingest.properties.test.ts` |
+| Rewrite or truncate the risk ledger | Reported, from the first rewritten entry; a forged head fails its signature | `apps/core/test/resolvers/ledger-verify.test.ts`, `packages/core/test/ledger.test.ts` |
+| Override the gate as an admin, alone | A request until a different champion or admin confirms it (when the site requires two) | `apps/core/test/services/rbac-flows.test.ts` |
+| Act as a champion of another project | Refused on that project's work items and inbox | `apps/core/test/rbac.test.ts`, `apps/core/test/services/rbac-flows.test.ts` |
+| Mark a threat advisory that the rules say must gate | Critical, triaged and mismatched threats always gate | `packages/core/test/properties/impact.properties.test.ts` |
+
+Known and documented, not closed: a developer can name a different work item that passed with requirements of its own
+(the pull request names its own work item), and a pull request touching nothing sensitive needs no attestation
+([residual risks](SECURITY_REVIEW.md#residual-risks)).
+
 ## Property tests
 
 `packages/core/test/properties/*.test.ts` (generators in `arbitraries.ts`), and one in
