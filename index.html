@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threatline demo</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #172b4d; --muted: #44546f; --line: #dcdfe4; --link: #0c66e4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1d2125; --fg: #dee4ea; --muted: #9fadbc; --line: #38414a; --link: #579dff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  p { color: var(--muted); }
+  ul { list-style: none; padding: 0; }
+  li { border-top: 1px solid var(--line); padding: 12px 0; }
+  a { color: var(--link); font-weight: 600; text-underline-offset: 2px; }
+  .note { border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Threatline</h1>
+<p>Security review that gates Done and merge. This is its real interface on fixed sample data, running in your browser:
+no Jira site, no AI call, and nothing here gates anything.</p>
+<ul>
+<li><a href="app/index.html?demo&amp;state=ready">Issue panel: a finished review</a><br>The verdict, the threats in plain language with the sentence each quotes, requirements and the merge attestation.</li>
+<li><a href="app/index.html?demo&amp;state=reviewing">First look, while a review runs</a><br>Rule-based risks in seconds, before any AI call; the gate already blocks.</li>
+<li><a href="app/index.html?demo&amp;state=injection">A design that tells the AI what to do</a><br>The paragraph is flagged, and the threats resting on it wait for a security champion.</li>
+<li><a href="app/index.html?demo&amp;view=status&state=ready">Security gate label</a><br>What Jira shows beside every work item.</li>
+<li><a href="app/index.html?demo&amp;view=admin">Admin</a><br>Setup checklist, review mode, roles, policy, the risk ledger.</li>
+<li><a href="app/index.html?demo&amp;view=posture">Posture and champion inbox</a><br>Open risk across projects, accuracy here, and the threats waiting for a person.</li>
+</ul>
+<p class="note">To see a live review, install it on any Jira Cloud site and follow the
+<a href="https://github.com/pranavsaji/threatline#try-it-in-four-steps">four steps</a>.</p>
+</main>
+</body>
+</html>

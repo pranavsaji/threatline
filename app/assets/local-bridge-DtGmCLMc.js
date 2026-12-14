@@ -1,0 +1,1 @@
+function i(n,t,o){return async(a,e)=>await(await fetch(`${n}/invoke`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:a,payload:e??{},accountId:t,issueId:o})})).json()}export{i as localInvoke};
