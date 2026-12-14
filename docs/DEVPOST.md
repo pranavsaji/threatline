@@ -31,11 +31,12 @@ The model proposes; code decides. Consensus, quote checks, severity, the verdict
 tested, and the verdict is never the model's word.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
-it found 84.7% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
+it found 88.9% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
 harmless tickets collected after calibration it blocked none. And where it falls short: on designs written after the
-model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6% with its full threat model), it
-still blocks some long design documents with no security change (8 of 25, and 2 of 21 on a fresh blind set, since a
-check for whether the change touches a security surface at all; 17 and 11 before it), and its
+model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6% with its full threat model), and
+65.6% (74.2%) on a harder third set collected after its attacker-lens reads were written (58.1% and 66.7% without
+them); it still blocks some long design documents with no security change (6 of 25, and 2 of 21 on a fresh blind set,
+since a check for whether the change touches a security surface at all; 17 and 11 before it), and its
 precision so far is marked by Claude models, with human marking under way. Every run is recorded and replays in CI.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
@@ -48,7 +49,7 @@ Two Forge apps (Jira + Confluence, and Bitbucket) and a GitHub Action, in TypeSc
 a chain of queue jobs with checkpoints; Forge SQL stores reviews, requirements and the ledger; Forge KVS and secret
 storage hold policy and signing keys; Custom UI with Atlaskit for every surface. The design rule: the model proposes,
 code decides. Consensus, quote grounding, scoring, the verdict and the gates are deterministic and unit-tested
-(2,537 tests in 203 files, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
+(2,546 tests in 204 files, browser journeys, a 55-case eval set with poisoned twins, and a real-world eval of 44 real designs, 12 expert threat models and 90 real harmless tickets).
 
 ## Challenges
 
@@ -78,7 +79,7 @@ code decides. Consensus, quote grounding, scoring, the verdict and the gates are
 
 Precision is the product. Security teams ignore tools that cry wolf; every feature that removed noise (consensus,
 verbatim quotes, coverage, the verifier) mattered more than adding threat types. And measure on data you did not
-write: our own 55 cases said 97.7%; real designs said 84.7%, and real harmless tickets showed the false blocks our own set
+write: our own 55 cases said 97.7%; real designs said 88.9%, and real harmless tickets showed the false blocks our own set
 never could, because every case in it had a threat.
 
 ## What's next
@@ -112,7 +113,7 @@ The order follows what judges asked for: the gap in the first 20 seconds, the in
 | 12 | Live in Bitbucket: the required merge check passes | Paste it into the pull request, and the required Bitbucket merge check verifies it and passes. |
 | 13 | Change one character: the signature fails | Change one character, and it no longer verifies. Without a valid attestation, the merge is blocked. The same gate runs as a GitHub Action. |
 | 14 | Audit trail and coding agents | Every acceptance, override and refusal lands in a hash-chained ledger an auditor can check offline. And through Threatline's M.C.P. server, coding agents see exactly what the gate will check. |
-| 15 | Results and tagline | On forty-four real designs it never saw, eighty-five percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Threatline. Build with context. Ship with confidence. |
+| 15 | Results and tagline | On forty-four real designs it never saw, eighty-nine percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Threatline. Build with context. Ship with confidence. |
 
 ## Additional info (judges only): ready-to-paste answers
 
