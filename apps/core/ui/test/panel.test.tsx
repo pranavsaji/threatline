@@ -91,6 +91,9 @@ describe('feature: Threatline Engine reviews', () => {
     await userEvent.click(screen.getByRole('button', { name: 'How this review works' }));
     expect(screen.getByText(/claude-sonnet-5, claude-opus-5/)).toBeTruthy();
     expect(screen.getAllByText('Evidence verified').length).toBe(1);
+    // The doubted threat waits for a champion; for a developer that list is folded under one line.
+    await userEvent.click(screen.getByRole('button', { name: 'Show 2 threats waiting for a security champion' }));
+    expect(screen.getByText(/Done waits for these too, until a security champion confirms or dismisses each one/)).toBeTruthy();
     expect(screen.getByText(/The verifier doubted this: the quote does not mention an admin console/)).toBeTruthy();
   });
 });

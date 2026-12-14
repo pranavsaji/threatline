@@ -21,7 +21,7 @@ import { SampleReview } from './SampleReview.js';
 import { ThreatCard } from './ThreatCard.js';
 import { Repeats } from './Repeats.js';
 import { MakeBlocking, NoSecurityImpact } from './NoSecurityImpact.js';
-import { foldRepeats, splitMinor } from './fold-repeats.js';
+import { blockingThreatIds, foldRepeats, splitMinor } from './fold-repeats.js';
 import { pollMs, RERUN_WAIT_MS, rerunLanded, rerunWaitOf, viewOf, type RerunWait } from './states.js';
 import { useInFlight } from '../components/in-flight.js';
 import { RequirementsTab } from './RequirementsTab.js';
@@ -63,6 +63,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [showDiscarded, setShowDiscarded] = useState(false);
   const [showMinor, setShowMinor] = useState(false);
+  const [showWaiting, setShowWaiting] = useState<boolean | null>(null);
   const [showFullModel, setShowFullModel] = useState(false);
   const [more, setMore] = useState<{ threats: Threat[]; cursor: number | null } | null>(null);
   const [moreError, setMoreError] = useState<string | null>(null);
@@ -197,7 +198,9 @@ export function IssuePanel({ api }: { api: PanelApi }) {
   const facts = new Map(dto.facts.map((f) => [f.id, f]));
   const threats = [...dto.threats, ...(more?.threats ?? [])];
   const folded = foldRepeats(threats);
-  const listed = splitMinor(folded.top);
+  const listed = splitMinor(folded.top, dto.verdict?.state === 'block' ? blockingThreatIds(dto.verdict.reasons, dto.requirements) : null);
+  // Threats waiting for a champion: open for a champion (they decide them) or when nothing else is listed.
+  const waitingOpen = showWaiting ?? (champion || listed.main.length === 0);
   const renderThreat = (t: Threat, repeats: readonly Threat[] = []): JSX.Element => (
     <ThreatCard
       key={t.id}
@@ -415,11 +418,30 @@ export function IssuePanel({ api }: { api: PanelApi }) {
                 {dto.history.length >= 2 && <ThreatDiff api={api} revisions={dto.history.map((h) => h.revision)} />}
                 {threats.length === 0 && <p style={{ color: token('color.text.subtle') }}>No threats yet.</p>}
                 {listed.main.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
+                {listed.waiting.length > 0 && (
+                  <div style={{ display: 'grid', gap: 8 }}>
+                    <div>
+                      <Button appearance="subtle" onClick={() => setShowWaiting(!waitingOpen)} aria-expanded={waitingOpen}>
+                        {waitingOpen ? 'Hide' : 'Show'} {count(listed.waiting.length, 'threat')} waiting for a security champion
+                      </Button>
+                    </div>
+                    {waitingOpen && (
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        <p style={{ margin: 0, color: token('color.text.subtle'), font: token('font.body.small') }}>
+                          {champion
+                            ? 'Done waits for these too. Confirm each one that is real, or Confirm threats in the header to confirm them all; dismiss the rest with a reason.'
+                            : 'Done waits for these too, until a security champion confirms or dismisses each one.'}
+                        </p>
+                        {listed.waiting.map((t) => renderThreat(t, folded.repeatsOf.get(t.id) ?? []))}
+                      </div>
+                    )}
+                  </div>
+                )}
                 {listed.minor.length > 0 && (
                   <div style={{ display: 'grid', gap: 8 }}>
                     <div>
                       <Button appearance="subtle" onClick={() => setShowMinor(!showMinor)} aria-expanded={showMinor}>
-                        {showMinor ? 'Hide' : 'Show'} {count(listed.minor.length, 'minor threat')} (Low, or listed for information)
+                        {showMinor ? 'Hide' : 'Show'} {count(listed.minor.length, 'more threat')} that {listed.minor.length === 1 ? 'does' : 'do'} not block Done
                       </Button>
                     </div>
                     {showMinor && (

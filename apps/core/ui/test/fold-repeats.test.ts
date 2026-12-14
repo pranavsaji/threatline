@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { foldRepeats, splitMinor } from '../src/panel/fold-repeats.js';
+import { blockingThreatIds, foldRepeats, splitMinor } from '../src/panel/fold-repeats.js';
 import type { Threat } from '../src/types.js';
 
 const t = (id: string, over: Partial<Threat> = {}): Threat => ({ id, state: 'accepted', title: id, severity: 'High', ...over }) as Threat;
@@ -36,13 +36,35 @@ describe('splitMinor', () => {
     expect(r.main.map((x) => x.id)).toEqual(['a', 'b']);
     expect(r.minor.map((x) => x.id)).toEqual(['low', 'info', 'rule']);
   });
-  it('never folds a threat waiting for a champion, and folds nothing when no threat needs attention', () => {
-    expect(splitMinor([t('a'), t('w', { severity: 'Low', state: 'needs_human' })]).minor).toEqual([]);
+  it('lists threats waiting for a champion on their own, never as minor, and folds nothing when no threat needs attention', () => {
+    const r = splitMinor([t('a'), t('w', { severity: 'Low', state: 'needs_human' })]);
+    expect(r.minor).toEqual([]);
+    expect(r.waiting.map((x) => x.id)).toEqual(['w']);
     const only = [t('low', { severity: 'Low' }), t('info', { advisory: { reason: 'r' } })];
-    expect(splitMinor(only)).toEqual({ main: only, minor: [], fullModel: [] });
+    expect(splitMinor(only)).toEqual({ main: only, waiting: [], minor: [], fullModel: [] });
+  });
+  it('with only threats waiting for a champion, lists them as waiting and leaves the rest folded', () => {
+    const r = splitMinor([t('w', { state: 'needs_human' }), t('low', { severity: 'Low' })]);
+    expect(r).toEqual({ main: [], waiting: [t('w', { state: 'needs_human' })], minor: [t('low', { severity: 'Low' })], fullModel: [] });
+  });
+  it('when the verdict names what blocks, leads with those threats and folds the accepted ones that do not block', () => {
+    const r = splitMinor([t('a'), t('m', { severity: 'Medium' }), t('b'), t('d', { state: 'dismissed' })], new Set(['a', 'b']));
+    expect(r.main.map((x) => x.id)).toEqual(['a', 'b', 'd']);
+    expect(r.minor.map((x) => x.id)).toEqual(['m']);
+    // An empty set (nothing named) changes nothing.
+    expect(splitMinor([t('a'), t('m', { severity: 'Medium' })], new Set()).main.map((x) => x.id)).toEqual(['a', 'm']);
   });
   it('puts the full threat model in its own list, whatever its severity', () => {
     const full = t('full', { severity: 'Critical', foundBy: 'coverage', advisory: { reason: 'r', kind: 'coverage' } });
-    expect(splitMinor([t('a'), full])).toEqual({ main: [t('a')], minor: [], fullModel: [full] });
+    expect(splitMinor([t('a'), full])).toEqual({ main: [t('a')], waiting: [], minor: [], fullModel: [full] });
+  });
+});
+
+describe('blockingThreatIds', () => {
+  it('maps the requirements the verdict names to their threats, and is null when it names none', () => {
+    const reqs = [{ id: 'r1', threatId: 'a' }, { id: 'r2', threatId: 'b' }, { id: 'r3', threatId: 'c' }];
+    expect(blockingThreatIds([{ requirementIds: ['r1'] }, { requirementIds: ['r3'] }, {}], reqs)).toEqual(new Set(['a', 'c']));
+    expect(blockingThreatIds([{}], reqs)).toBeNull();
+    expect(blockingThreatIds(undefined, reqs)).toBeNull();
   });
 });
