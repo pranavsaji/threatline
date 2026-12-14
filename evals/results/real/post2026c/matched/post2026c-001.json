@@ -1,0 +1,158 @@
+{
+  "caseId": "post2026c-001",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses replay of a signed denial-of-existence response.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers replaying a parent zone's no-DS proof.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers replaying a withdrawn-key TLSA RRset to spoof the server.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers PKIX substitution enabled by a replayed denial within a window.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat discusses long-lived sessions surviving TLSA withdrawal.\"},{\"expected\":\"E6\",\"reported\":\"T5\",\"reason\":\"Both describe DNS disruption/ERROR fail-closed behavior blocking associations fleet-wide.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Both describe untrusted/rpcbind-learned port causing loss of pinned floor and cleartext fallback.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat discusses unprotected pNFS data-server connections via address literals.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Trusting a remote resolver's AD bit lets an on-path attacker forge the DNSSEC outcome"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Reference names that fail the input contract silently lose DANE protection"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "STRIPTLS downgrade still succeeds whenever no security floor was pinned"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "A key rollover in the wrong order takes the whole service down by design"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Any DNS disruption becomes ERROR and fails every association fleet-wide"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Port of untrusted provenance withholds the pinned floor, so an attacker-chosen port avoids downgrade protection"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "A stolen server key keeps working because DANE-EE forbids expiry and chain checks"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Usability filtering downgrades DANE authentication to weaker PKIX checks"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "Downgrade decisions cannot be reconstructed from an audit log assembled from correlatable events"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "CNAME canonical zone is preferred as TLSA base domain, letting the alias target impersonate the server"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "A single trusted remote resolver can dictate every outcome class"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Whoever can write the client's DNSSEC trust anchors chooses what validates as SECURE_USABLE"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Any local process that can answer as the same-host resolver inherits full DNSSEC authority"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Per-association Disabled mode lets a config author silently switch off all DANE protection for one server"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "A floor pinned by an earlier attempt outlives the record that justified it and blocks the legitimate service"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "TLSA query stream publishes the client's server and port inventory before any connection"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Cleartext SNI carries the expanded canonical name, leaking internal naming"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "The SNI value chosen acts as an oracle for the client's DNS outcome class"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Success, failure and cleartext behaviour fingerprint the client's per-association policy and crypto support"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Shared resolver cache timing reveals that a client contacted a particular private server"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "Pinned security floor is lost on client restart or a second client instance, re-enabling downgrade"
+    },
+    {
+      "id": "T22",
+      "stride": "Tampering",
+      "title": "Name variants (trailing dot, alias vs canonical) create a second association that escapes the pinned floor"
+    },
+    {
+      "id": "T23",
+      "stride": "Spoofing",
+      "title": "Gap between the DNS outcome decision and the handshake lets a stale or wrong-target outcome be used"
+    },
+    {
+      "id": "T24",
+      "stride": "DenialOfService",
+      "title": "Attacker-published CNAME chains plus ERROR retries multiply DNS work per association attempt"
+    },
+    {
+      "id": "T25",
+      "stride": "Tampering",
+      "title": "Divergent per-address-family CNAME answers collapse the candidate list and hide the published TLSA RRset"
+    },
+    {
+      "id": "T26",
+      "stride": "Tampering",
+      "title": "An insecure CNAME at the TLSA owner name turns a signed service into INSECURE with no floor"
+    },
+    {
+      "id": "T27",
+      "stride": "DenialOfService",
+      "title": "Suppressing automatic trust anchor updates stales the anchors and turns every association into ERROR"
+    },
+    {
+      "id": "T28",
+      "stride": "Spoofing",
+      "title": "A DANE-TA(2) record naming a widely trusted CA lets any certificate from that CA impersonate the server"
+    },
+    {
+      "id": "T29",
+      "stride": "Repudiation",
+      "title": "Nothing in the audit record proves what the operator published, so a publisher can deny the commitment to TLS"
+    }
+  ]
+}

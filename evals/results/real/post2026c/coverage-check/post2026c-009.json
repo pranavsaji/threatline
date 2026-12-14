@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-009",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design places group key and all wrapped file keys on every member server; weakest-domain compromise exposes all files.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design anchors KeyPackage validation on unpinned jwksUri from discovery; hijack yields attacker leaf as any user.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quoted per-server credential update flow enables divergent credential views and targeted steering; concrete to this design.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Availability failure from offline admins; no attacker, and overlaps existing membership-change DoS threat.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Ratchet tree gives every member server the full cross-domain roster and join/leave timeline.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Auto-committed Updates with no admin review let a stolen leaf key be rotated to attacker key persistently.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No record of FK mode choice; a security decision (re-key vs reuse) left unattributable after removal.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Missing protocol-wide lifetime limit is a spec gap/misconfiguration, not a concrete attack.\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Replay nonce cache grows per request; allow-listed peer exhausts storage, degrading KeyPackage service.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

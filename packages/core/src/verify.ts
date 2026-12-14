@@ -1,5 +1,5 @@
 import { severityRank, type Result, type Severity, type Threat } from '@threatline/shared';
-import { FittedVerifySchema, verifyPrompt } from '@threatline/prompts';
+import { FittedVerifySchema, MAX_LENS_SHOWN, verifyPrompt } from '@threatline/prompts';
 import { appError, err, ok } from '@threatline/shared';
 import { callStage, type PipelineDeps, type Usage } from './pipeline.js';
 import { severityOf } from './threats/severity.js';
@@ -48,10 +48,10 @@ export function calibrate(t: Threat, proposed: Severity | undefined, opts: { rul
 }
 
 /**
- * A candidate still waiting for the verifier: a gap-check threat or a threat only one run raised, hidden (dismissed,
+ * A candidate still waiting for the verifier: a gap-check threat, a threat only one run raised or an attacker-lens read's, hidden (dismissed,
  * `unconfirmed`) and never verified.
  */
-export const isGapCandidate = (t: Threat): boolean => (t.foundBy === 'gap_check' || t.foundBy === 'single_run') && t.state === 'dismissed' && t.dismissReason === 'unconfirmed' && !t.verification;
+export const isGapCandidate = (t: Threat): boolean => (t.foundBy === 'gap_check' || t.foundBy === 'single_run' || t.foundBy === 'lens') && t.state === 'dismissed' && t.dismissReason === 'unconfirmed' && !t.verification;
 
 /**
  * A rule-based threat no AI threat covers, checked only when the AI runs were complete and clean (`rules`): every
@@ -109,6 +109,22 @@ export async function engineVerify(deps: Pick<PipelineDeps, 'llm' | 'policy'>, t
   );
 }
 
+/** Why a kept attacker-lens threat is not listed. */
+export const LENS_CAP_NOTE = `Kept, but only the ${MAX_LENS_SHOWN} most severe attacker-lens threats are listed.`;
+
+/**
+ * The attacker-lens candidates this verification may list: those kept on clean sources, at most MAX_LENS_SHOWN of
+ * them, most severe first, in list order among equals; lens threats already listed by an earlier verification count.
+ */
+function lensWithinCap(threats: readonly Threat[], byId: ReadonlyMap<string, Verdict4>, tainted?: ReadonlySet<string>): Set<string> {
+  const listed = threats.filter((t) => t.foundBy === 'lens' && (t.state === 'accepted' || t.state === 'needs_human')).length;
+  const kept = threats
+    .map((t, n) => ({ t, n }))
+    .filter(({ t }) => isGapCandidate(t) && t.foundBy === 'lens' && byId.get(t.id)?.keep === true && !t.citations.some((c) => tainted?.has(c.factId)))
+    .sort((a, b) => severityRank(b.t.severity) - severityRank(a.t.severity) || a.n - b.n);
+  return new Set(kept.slice(0, Math.max(0, MAX_LENS_SHOWN - listed)).map(({ t }) => t.id));
+}
+
 /**
  * Deterministic: what the verifier's verdicts do. Kept threats are marked verified. A rejected AI threat below the site's
  * blocking threshold is dismissed (reason recorded); one at or above it goes to a security champion instead, so the
@@ -128,6 +144,7 @@ export function applyVerification(
   const rules = opts.rules === true;
   const byId = new Map(verdicts.map((v) => [v.threatId, v]));
   const changed = new Map<string, Threat>();
+  const lensKept = lensWithinCap(threats, byId, opts.taintedFacts);
   const next = threats.map((t) => {
     const v = byId.get(t.id);
     if (!v || !verifiable(t, rules)) return t;
@@ -138,7 +155,11 @@ export function applyVerification(
     // with the verifier's reason. Activating one only ever adds to what gates Done.
     if (isGapCandidate(t)) {
       const { dismissReason: _r, ...rest } = t;
-      u = v.keep && !t.citations.some((c) => opts.taintedFacts?.has(c.factId)) ? { ...rest, state: 'accepted', verification } : { ...t, verification };
+      const active = v.keep && !t.citations.some((c) => opts.taintedFacts?.has(c.factId));
+      // Attacker-lens threats past the cap stay hidden, with the verifier's reason and why they are not listed.
+      if (active && t.foundBy === 'lens' && !lensKept.has(t.id))
+        u = { ...t, verification: { keep: true, reason: `${LENS_CAP_NOTE} ${verification.reason}`.slice(0, 300) } };
+      else u = active ? { ...rest, state: 'accepted', verification } : { ...t, verification };
     } else if (v.keep) u = { ...t, verification };
     else if (t.citations.some((c) => opts.taintedFacts?.has(c.factId))) u = { ...t, verification };
     // A rule-based threat no clean, complete set of runs raised, and the verifier says the design does not create: it

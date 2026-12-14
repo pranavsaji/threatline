@@ -1,0 +1,108 @@
+{
+  "caseId": "post2026c-004",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Client-supplied prefix trusted into redirects/links causing hijacking.\"},{\"expected\":\"E2\",\"reported\":\"T17\",\"reason\":\"Single-solidus prefix concatenation creates protocol-relative open redirect.\"},{\"expected\":\"E3\",\"reported\":\"T9\",\"reason\":\"Shared cache poisoning via prefix not in cache key/Vary.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers SSR/internal requests following spoofed prefix to internal/metadata endpoints.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Dot segments/encoded slashes in prefix defeat path-based authorization via traversal.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Client-supplied X-Forwarded-Prefix is trusted and turned into redirect and link targets"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Any workload on the internal network can impersonate a trusted proxy"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Prefix reflected into base href and asset links lets an attacker load scripts from a chosen origin"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Comma-separated prefix lists and header folding create parser disagreement between proxies and origin"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Forged prefix rewrites OIDC issuer, discovery and redirect URIs, enabling token theft"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Unbounded prefix growth across proxy hops"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Dot segments and encoded slashes in the prefix defeat path-based authorisation on the origin"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Forwarded: prefix= parameter bypasses sanitizers that only strip X-Forwarded-* headers"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Shared cache poisoning: the prefix changes response bodies but is never required in the cache key or Vary"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "A lower-tier internal ingress appends a prefix segment claiming another team's mount point"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Mandatory consolidation into one prefix string erases which hop contributed which segment"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Default-on emission leaks internal gateway mount topology to upstreams that never needed it"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Strict single-prefix rejection messages disclose each upstream's forwarded-header policy"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Legacy debugging mode emits the whole proxy chain's mount points to clients"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Atomic trust rule means trusting the prefix also trusts X-Forwarded-Host, poisoning reconstructed URIs"
+    },
+    {
+      "id": "T16",
+      "stride": "ElevationOfPrivilege",
+      "title": "Shared-secret trusted-proxy tokens unlock prefix forgery for anyone who reads proxy config"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Single-solidus prefix concatenation yields // and turns Location headers into protocol-relative redirects"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Forged prefix breaks issuer and redirect-URI validation, locking every user out of login"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Forged prefix in OpenAPI servers[].url sends Swagger 'Try it out' credentials to an attacker-chosen path"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-005",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Unsigned OC messages give no attribution; concrete repudiation tied to zero-length signature design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Capability source resolution via AS can bind wrong LeafNode, enabling peer substitution; concrete to design.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Inherited cipher suite with no per-OC floor lets weak source group downgrade all derived channels.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unresolvable resumption PSK wedges channel with no recovery path; distinct from ReInit bricking.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Specification ambiguity / implementation divergence, not an attacker-driven threat; open question is a missing feature.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Peer pins ancient epoch forcing unbounded retention of GroupContext/LeafNode across all OCs; resource exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Only opportunistic_channel extension protected; commit rewriting required_wire_formats disables signature checks or stalls channel.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Deniable bootstrap attribution overlaps T1's unsigned-authentication repudiation; same missing-signature fix.\",\"duplicateOf\":\"T1\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

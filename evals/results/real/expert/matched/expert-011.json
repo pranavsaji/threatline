@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat describes PITM tampering with downloaded client code in transit.\"},\n{\"expected\":\"E2\",\"reported\":\"T8\",\"reason\":\"Both describe local/device access to unencrypted browser storage disclosing threat model data.\"},\n{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Script running in browser context (shared origin) reading/modifying stored data matches person-in-browser threat.\"},\n{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both describe write access to S3 bucket allowing code modification to exfiltrate/serve malicious content.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal modifying CloudFront origin configuration.\"},\n{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Both describe attacker hosting look-alike domain/site to trick users into submitting data.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"Reported DoS threats focus on cost, not CloudFront availability/unresponsiveness via DDoS.\"},\n{\"expected\":\"E8\",\"reported\":\"T12\",\"reason\":\"Both describe resource-intensive requests against public CloudFront causing excessive cost.\"},\n{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Both describe compromised npm dependency/CI pipeline injecting malicious code into served app.\"},\n{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Both describe malicious JSON import with script tags causing XSS that exfiltrates local storage.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat covers public XSS disclosure causing reputational harm.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers malicious PR merge into the repo exfiltrating data.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers exploitation of an existing vulnerability in a 3rd-party package.\"},\n{\"expected\":\"E14\",\"reported\":\"T9\",\"reason\":\"Both describe unauthenticated self-hosted deployment exposing data/content to adversaries.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat covers DevTools-injected unexpected datatypes causing DoS.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat covers disabling client-side validation regex via DevTools to demo XSS.\"},\n{\"expected\":\"E17\",\"reported\":\"T13\",\"reason\":\"Both describe problematic JSON import breaking storage/usability for the user.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers malicious BASE64 image exploiting browser render vulnerability.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers userscript extension bypassing import validation/sanitisation.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No distinct reported threat on tricking user into installing malicious extension to read storage.\"}\n]}",
+      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers network MITM tampering with served client code in transit.\"},\n{\"expected\":\"E2\",\"reported\":\"T13\",\"reason\":\"Both describe local/physical access to browser reading saved local storage data.\"},\n{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Script running in browser context (same-origin) reading/modifying stored data matches person-in-browser threat.\"},\n{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Write access to S3 bucket lets attacker replace bundle/code for all users, same weakness and asset.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers IAM principal altering CloudFront distribution config/origin.\"},\n{\"expected\":\"E6\",\"reported\":\"T14\",\"reason\":\"Lookalike domain tricking users into illegitimate endpoint matches directly.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers DDoS against CloudFront causing unresponsiveness.\"},\n{\"expected\":\"E8\",\"reported\":\"T12\",\"reason\":\"Unauthenticated access driving excessive CloudFront/S3 cost matches resource-exhaustion economic DoS.\"},\n{\"expected\":\"E9\",\"reported\":\"T1\",\"reason\":\"Compromised npm dependency/CI pipeline injecting malicious code matches supply-chain tampering.\"},\n{\"expected\":\"E10\",\"reported\":\"T2\",\"reason\":\"Malicious JSON import with script tags causing XSS exfiltration of local storage matches exactly.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No reported threat covers a researcher publicly demonstrating XSS for reputational harm.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers malicious PR merged into GitHub repo exfiltrating data.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers exploitation of a vulnerable 3rd-party package specifically.\"},\n{\"expected\":\"E14\",\"reported\":\"T9\",\"reason\":\"Self-hosted deployment lacking default authentication exposed publicly matches discovery-by-adversary scenario.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat covers unexpected datatype input via DevTools causing crash/DoS.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat covers disabling client-side validation regex via DevTools to demonstrate XSS.\"},\n{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers malformed JSON schema import breaking the tool until data cleared.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers malicious BASE64 image exploiting browser render vulnerability.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers a userscript extension bypassing import validation causing XSS exfiltration.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No reported threat covers a malicious browser extension directly reading local storage.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -36,18 +36,18 @@
     },
     {
       "id": "T6",
+      "stride": "Tampering",
+      "title": "A crafted application URL silently overwrites or seeds the victim's workspaces"
+    },
+    {
+      "id": "T7",
       "stride": "DenialOfService",
       "title": "The only copy of a threat model is lost when browser storage is cleared or evicted"
     },
     {
-      "id": "T7",
+      "id": "T8",
       "stride": "Tampering",
       "title": "Threat text injected into Markdown/PDF exports alters documents in downstream wikis and reports"
-    },
-    {
-      "id": "T8",
-      "stride": "InformationDisclosure",
-      "title": "Threat models sit unencrypted in browser storage on shared, lost or backed-up devices"
     },
     {
       "id": "T9",
@@ -56,23 +56,33 @@
     },
     {
       "id": "T10",
-      "stride": "Spoofing",
-      "title": "Anyone can fork and host a look-alike Threat Composer on their own github.io page"
+      "stride": "Repudiation",
+      "title": "No authorship or history on a threat model, so anyone can silently downgrade threats"
     },
     {
       "id": "T11",
-      "stride": "Repudiation",
-      "title": "No author or change history for threat model decisions, so an insider can alter and deny it"
+      "stride": "Tampering",
+      "title": "A contributor poisons the bundled example threat statements seen by every user"
     },
     {
       "id": "T12",
       "stride": "DenialOfService",
-      "title": "Unauthenticated public CloudFront distribution lets anyone run up the self-hoster's AWS bill"
+      "title": "Unauthenticated self-hosted deployment is used by strangers and runs up the owner's CloudFront bill"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "An oversized imported JSON exhausts the local storage quota and blocks saving other workspaces"
+      "stride": "InformationDisclosure",
+      "title": "Unauthenticated app leaves full threat models readable to the next person on a shared or seized device"
+    },
+    {
+      "id": "T14",
+      "stride": "Spoofing",
+      "title": "Lookalike clone of the hosted app collects threat models typed into it"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Fake threat-to-mitigation mappings make the insights dashboard report full coverage"
     }
   ]
 }

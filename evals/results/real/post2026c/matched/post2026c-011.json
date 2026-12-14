@@ -1,0 +1,118 @@
+{
+  "caseId": "post2026c-011",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Covers listing arbitrary/third-party matrix_id or email with no ownership proof, same impersonation harm.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Matches harvesting of email addresses from world-readable federated room state.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Matches attacker-controlled support_page used for phishing via fake link.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Any member able to send state can publish a fake room contact that clients treat as canonical"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Attacker-controlled support_page URL rendered as the room's official support link"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Bots reflect traffic at any address an attacker lists as the room contact"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Contact email addresses published in world-readable federated room state are harvested"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unbounded contacts array and field sizes break clients and consumers"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Role fallback chain routes appeal and abuse reports to an attacker-added contact"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Unstable and stable event types coexist with no precedence rule during rollout"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Contacts can claim identities on unrelated domains with no proof of ownership"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Overwriting the single contact event erases the real appeal path"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Stale contact entry keeps a departed, deactivated or re-registered identifier authoritative"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Shared bot account publishes contacts with no attributable human author"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Rendering the support_page link lets the room owner track which members viewed the room"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Withdrawn contact emails stay readable forever in room state history"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Contact event correlates moderation bot accounts with the real people behind them across rooms"
+    },
+    {
+      "id": "T15",
+      "stride": "Spoofing",
+      "title": "Crafted matrix_id (lookalike server or non-user string) rendered as the canonical contact"
+    },
+    {
+      "id": "T16",
+      "stride": "ElevationOfPrivilege",
+      "title": "support_page has no scheme restriction, so a hostile URI runs inside the client"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Tooling reused from the homeserver support document treats room-set contacts as server-verified"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Bots that resolve the support_page fallback can be pointed at internal addresses"
+    },
+    {
+      "id": "T19",
+      "stride": "Spoofing",
+      "title": "Subscribing room's own contact is mistaken for the publishing policy list's appeal contact"
+    },
+    {
+      "id": "T20",
+      "stride": "Tampering",
+      "title": "Open-ended extension fields are accepted into consumers with no schema validation"
+    },
+    {
+      "id": "T21",
+      "stride": "Repudiation",
+      "title": "No record of which contact revision a bot acted on when it routed a report"
+    }
+  ]
+}

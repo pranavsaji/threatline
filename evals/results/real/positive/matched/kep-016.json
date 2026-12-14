@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Upgraded WebSocket connection redirected/passed-through to attacker-influenced Kubelet endpoint via spoofed declaredFeatures.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Node-controlled declaredFeatures redirects upgraded connection proxying to attacker-influenced endpoint handling.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -52,37 +52,57 @@
     {
       "id": "T9",
       "stride": "Repudiation",
-      "title": "Port-forward subrequests after the upgrade are never authorized or recorded again"
+      "title": "Port-forward subrequests leave no per-session record, especially in Kubelet pass-through mode"
     },
     {
       "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Long-lived streaming connection keeps working after permissions are revoked"
+      "stride": "Tampering",
+      "title": "Unvalidated stream identifier bytes let a client write into streams it should not"
     },
     {
       "id": "T11",
       "stride": "ElevationOfPrivilege",
-      "title": "Disabling the AuthorizePodWebsocketUpgradeCreatePermission gate re-opens exec for read-only roles"
+      "title": "Long-lived streaming connection keeps working after permissions are revoked"
     },
     {
       "id": "T12",
-      "stride": "DenialOfService",
-      "title": "Malformed stream identifier bytes in v5 frames crash or wedge the API Server StreamTranslatorProxy"
+      "stride": "InformationDisclosure",
+      "title": "Pass-through proxy mode may hand the client's credentials straight to a node operator"
     },
     {
       "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Kubelet keeps accepting legacy SPDY streams, bypassing the new websocket-only authorization path"
+      "stride": "DenialOfService",
+      "title": "Nodes that withhold declaredFeatures push all translation and tunnelling cost onto the API Server"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "A node that withholds declaredFeatures forces all translation work back onto the API Server"
+      "stride": "InformationDisclosure",
+      "title": "exec command and arguments move into the URL query string, so they land in proxy and audit logs"
     },
     {
       "id": "T15",
-      "stride": "Repudiation",
-      "title": "Interactive keystrokes in translated exec/attach sessions leave no record of what was run"
+      "stride": "InformationDisclosure",
+      "title": "Node.Status declaredFeatures publishes per-node streaming capability and version topology"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "A compromised L7 gateway can inject keystrokes into an exec session, not just read it"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Pass-through mode leaves the client stream to be modified on the control-plane-to-node hop"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Idle port-forward connections persist until manually signalled and accumulate on the API Server"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "FallbackExecutor doubles handshake cost, letting clients amplify upgrade load on the API Server"
     }
   ]
 }

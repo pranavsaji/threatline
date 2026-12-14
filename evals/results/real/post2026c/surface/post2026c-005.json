@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-005",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"They use the same framing as their signed MLS counterparts, except\\nthat the signature is not transmitted and is not verified.\",\"change\":\"Removes per-sender signature authentication from MLS message wire formats, so any holder of epoch secrets (either group member) can frame messages indistinguishably as the other.\"},{\"kind\":\"secrets\",\"quote\":\"joiner_secret MUST be a fresh random byte string of length KDF.Nh for\\nthe OC cipher suite.\",\"change\":\"Defines new key material generation and transport of a joiner_secret inside a targeted message, establishing a channel's epoch secrets from a single party's randomness.\"},{\"kind\":\"protective_check\",\"quote\":\"An OC Commit MUST NOT contain an UpdatePath. As specified for\\nCommits without a path in [RFC9420], the commit_secret input to\\nthe key schedule is therefore the all-zero vector\",\"change\":\"Removes ratchet-tree/update-path based key freshness and the associated validation, changing what post-compromise protection a party gets against its peer.\"},{\"kind\":\"permission\",\"quote\":\"each OC member has a capability source. A capability\\nsource identifies a source group, a source group epoch, the\\nGroupContext for that source group epoch, and the LeafNode that\\nrepresents the OC member\",\"change\":\"Authentication and capability decisions for a channel are inherited from another group's state, letting state from a source group govern trust in a different group.\"},{\"kind\":\"protective_check\",\"quote\":\"A receiver MUST reject an OC GroupContext whose tree_hash is\\nnot the zero-length octet string.\",\"change\":\"Replaces RFC 9420 ratchet-tree and GroupInfo signature validation with new acceptance rules a receiver applies to attacker-supplied bootstrap messages.\"},{\"kind\":\"untrusted_input\",\"quote\":\"The recipient MUST complete targeted message validation according to\\n[I-D.ietf-mls-targeted-messages] before processing the embedded\\nOCBootstrap value.\",\"change\":\"A peer can make a recipient parse and instantiate new group cryptographic state from a bootstrap payload it fully controls.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

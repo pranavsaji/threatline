@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"PSK leaked via env vars/config lets attacker impersonate all clients.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Shared PSK can be obtained/brute-forced to spoof clients; T2 already matched to E1, no other fits.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses admin modifying models they don't own specifically.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers unauthenticated playground exposure.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers Helm chart container privilege level.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers mutable third-party image tag pinning.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Already used; no separate match for fixed token brute force.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers fingerprinting via playground/API shape.\"},{\"expected\":\"E9\",\"reported\":\"T6\",\"reason\":\"Enumeration via queries exposes PII like group membership/user identities.\"},{\"expected\":\"E10\",\"reported\":\"T8\",\"reason\":\"Audit log gaps let operations be denied/unnoticed, matching repudiation via disabled logs.\"},{\"expected\":\"E11\",\"reported\":\"T5\",\"reason\":\"Expensive queries causing DoS matches general DDoS concern on authorization server.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat addresses tuple ordering/id collision crypto guarantees.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers AES-GCM key derivation side channels.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"PSK leak via env/config shared by all clients matches PSK exposure concern.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers adding/brute-forcing keys to a key list.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Authenticated client/admin can write/modify models or tuples beyond their ownership scope.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat mentions playground reachability without auth.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers Helm chart container privilege escalation.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers mutable tag on third-party image dependency.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Already matched to E1; no separate match for fixed token brute force available.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers fingerprinting via playground/API shape.\"},{\"expected\":\"E9\",\"reported\":\"T16\",\"reason\":\"PII/real identifiers exposed, closest match though via assertions not raw tuples.\"},{\"expected\":\"E10\",\"reported\":\"T8\",\"reason\":\"Audit log absence allowing repudiation of store/model changes matches disabled audit concern.\"},{\"expected\":\"E11\",\"reported\":\"T19\",\"reason\":\"DDoS/saturation of the authorization server affecting all apps matches DoS on server.\"},{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat addresses tuple ordering/id collision/crypto evaluation guarantees.\"},{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat addresses AES-GCM key derivation side channels.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -71,28 +71,53 @@
     },
     {
       "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Any accepted client can create a permissive authorization model that grants itself access everywhere"
+      "stride": "Spoofing",
+      "title": "Tuples outlive the subject: a reused or reassigned identifier keeps the old grants"
     },
     {
       "id": "T14",
       "stride": "InformationDisclosure",
-      "title": "Tuples, tokens and check results travel over plain HTTP/gRPC between applications and the server"
+      "title": "stores.list exposes every tenant store to any authenticated client"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "Unbounded tuple writes let a client fill the shared datastore and stall authorization for all applications"
+      "stride": "InformationDisclosure",
+      "title": "authz-models read API discloses the whole authorization policy"
     },
     {
       "id": "T16",
-      "stride": "Tampering",
-      "title": "Clients can upsert model assertions, hiding that an authorization model no longer behaves as intended"
+      "stride": "InformationDisclosure",
+      "title": "Stored assertions expose real subject and object identifiers plus expected decisions"
     },
     {
       "id": "T17",
+      "stride": "Tampering",
+      "title": "assertions.upsert lets a client rewrite the tests that are supposed to catch a permissive model"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Loss of the IdP jwks_uri stops token validation and every access check that depends on it"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Shared MySQL/Postgres datastore saturation halts authorization for all applications"
+    },
+    {
+      "id": "T20",
       "stride": "InformationDisclosure",
-      "title": "stores:list exposes every team's stores and models to any accepted client"
+      "title": "Pre-shared key and relationship data travel over plain HTTP/gRPC between app and server"
+    },
+    {
+      "id": "T21",
+      "stride": "DenialOfService",
+      "title": "Unlimited store and model creation fills the datastore and the store list"
+    },
+    {
+      "id": "T22",
+      "stride": "DenialOfService",
+      "title": "Long-lived streamed-list-objects connections exhaust server capacity"
     }
   ]
 }

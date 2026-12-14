@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Both address information disclosure of allocated/changed block metadata via the networked API itself.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded access to metadata service causing DoS via resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe caller gaining access to metadata of VolumeSnapshots it shouldn't have authority over.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T11\",\"reason\":\"Both cover disclosure of allocated/changed block metadata itself over the networked API.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded concurrent access overloading the metadata service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe a principal using the service to read metadata of snapshots it shouldn't access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -56,38 +56,63 @@
     },
     {
       "id": "T10",
+      "stride": "Tampering",
+      "title": "Driver-chosen extent vs block metadata format can be misread, producing silently incomplete backups"
+    },
+    {
+      "id": "T11",
       "stride": "InformationDisclosure",
       "title": "Allocated and changed block maps leak the shape and activity of tenant volumes"
     },
     {
-      "id": "T11",
-      "stride": "Tampering",
-      "title": "Compromised community sidecar image gains provisioner secrets and all snapshot metadata"
-    },
-    {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "Malicious or buggy CSI driver returns false changed-block lists, producing silently incomplete backups"
+      "stride": "ElevationOfPrivilege",
+      "title": "CSI driver chooses the audience string, so tokens minted for it are valid against other services"
     },
     {
       "id": "T13",
       "stride": "ElevationOfPrivilege",
-      "title": "Backup application's snapshot-to-PVC flow reads other tenants' raw volume data, not just metadata"
+      "title": "Audience-scoped token keeps streaming metadata after the backup app's access is revoked"
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "Token in the security_token request field leaks into sidecar and driver logs and traces"
+      "stride": "Spoofing",
+      "title": "Driver-supplied CA certificate becomes a trust anchor the backup application keeps trusting"
     },
     {
       "id": "T15",
       "stride": "InformationDisclosure",
-      "title": "Backup clients are only advised to pin the CR's CA, so the metadata stream can be intercepted"
+      "title": "Publicly readable SnapshotMetadataService CRs expose driver topology, endpoints and audience strings"
     },
     {
       "id": "T16",
+      "stride": "Tampering",
+      "title": "Compromised CSI driver or storage provider returns falsified changed-block lists, producing unrestorable backups"
+    },
+    {
+      "id": "T17",
+      "stride": "ElevationOfPrivilege",
+      "title": "Sidecar is a cluster-reachable gRPC endpoint holding secret-read rights; its compromise exposes all provisioner secrets"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Per-request token validation turns metadata streams into API server load the design claims to avoid"
+    },
+    {
+      "id": "T19",
       "stride": "InformationDisclosure",
-      "title": "Readable SnapshotMetadataService CRs let any cluster workload enumerate endpoints and audience strings"
+      "title": "Audience-scoped token in a projected volume is readable by every container and anyone who can exec into the backup pod"
+    },
+    {
+      "id": "T20",
+      "stride": "Tampering",
+      "title": "Snapshot name reuse during a long stream makes metadata describe a different snapshot than the volume being read"
+    },
+    {
+      "id": "T21",
+      "stride": "InformationDisclosure",
+      "title": "Error responses from name translation let a client enumerate which snapshots exist across namespaces"
     }
   ]
 }

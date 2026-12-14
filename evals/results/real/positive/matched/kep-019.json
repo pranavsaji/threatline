@@ -4,11 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Credentials leaking via storage/logs/cache matches credential disclosure concern.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Untrusted/replaced plugin binary running with controller identity matches plugin poisoning.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":null},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Lack of scoping/RBAC clarity across clusters matches unclear AuthZ/identity risk.\"}]}\n\nWait, duplicate use of T5 not allowed.\n\n{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Credential leakage via storage, logs, cache matches disclosure of sensitive info in configs.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Replaced/untrusted plugin binary running with controller identity matches plugin poisoning threat.\"},{\"expected\":\"E3\",\"reported\":\"T9\",\"reason\":null},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Lack of scoping/RBAC clarity across clusters matches unclear AuthZ and identity concern.\"}]}",
-      "modelId": "claude-sonnet-5"
-    },
-    {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Covers credential leakage via caching, logs, env vars, matching secrecy of stored credentials.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both cover untrusted/replaced plugin binary executing with controller's identity.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Covers plugin path hijack allowing attacker code execution by controller.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both address lack of scoping/RBAC clarity letting one controller hold excessive cluster privileges.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Covers credentials leaking via logs, cache, env vars, process listings.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Untrusted/replaced plugin binary runs with controller's identity and access.\"},{\"expected\":\"E3\",\"reported\":\"T9\",\"reason\":\"Plugin path/delivery lacks integrity checks, attacker code executes in lieu of real plugin.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"No scoping of controller identity/RBAC across clusters, grants excess privilege.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -50,28 +46,58 @@
     },
     {
       "id": "T8",
-      "stride": "ElevationOfPrivilege",
-      "title": "Exec'd plugin inherits the controller's own environment and hub cluster identity"
+      "stride": "DenialOfService",
+      "title": "Hanging or repeatedly exec'ed credential plugin stalls reconciliation for the whole cluster inventory"
     },
     {
       "id": "T9",
       "stride": "Tampering",
-      "title": "Anyone able to create a ClusterProfile can make controllers mint credentials for clusters they chose"
+      "title": "No integrity or provenance checks for plugins, since plugin delivery is out of scope"
     },
     {
       "id": "T10",
-      "stride": "DenialOfService",
-      "title": "A slow or hanging credential plugin stalls the controller for the whole fleet"
+      "stride": "ElevationOfPrivilege",
+      "title": "Whoever writes ClusterProfile properties chooses which local executable the controller runs"
     },
     {
       "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Uncached credential requests flood the issuer and lock controllers out of all member clusters"
+      "stride": "ElevationOfPrivilege",
+      "title": "Removed or reassigned ClusterProfile leaves the controller still holding working member-cluster access"
     },
     {
       "id": "T12",
       "stride": "InformationDisclosure",
-      "title": "ClusterProfile inventory exposes a full fleet map of member cluster endpoints"
+      "title": "ClusterProfile standardized endpoint properties publish the whole cluster inventory to any reader"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Credential cache shared between ClusterProfiles hands one cluster's token to a reconcile for another"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Exec'd plugin inherits the controller's own environment, config files and KSA token"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Plugin output is not bound to the requested ClusterProfile, so a wrong-cluster credential is accepted"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "No requirement to authenticate the credential issuer the plugin talks to"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Member cluster audit logs cannot attribute actions to the controller that caused them"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Per-ClusterProfile credential fetches flood the shared issuer and lock out all controllers"
     }
   ]
 }

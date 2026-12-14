@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting the named pipe getting unauthenticated full privileged host access via csi-proxy.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting the csi-proxy pipe gaining unauthenticated privileged host access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -66,28 +66,48 @@
     },
     {
       "id": "T12",
-      "stride": "InformationDisclosure",
-      "title": "Plugin container mounts the whole kubelet directory and can read every pod's secrets on the node"
+      "stride": "Spoofing",
+      "title": "A plugin can register under another driver's name and hijack its volume operations"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Writable registration directory lets one plugin re-point kubelet at another driver's socket"
+      "stride": "InformationDisclosure",
+      "title": "Plugin container mounting the whole kubelet directory can read every pod's secrets on the node"
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "SMB global mapping is node-wide, so any container can use a share another plugin authenticated to"
+      "stride": "ElevationOfPrivilege",
+      "title": "Whoever edits the csi-proxy service command line can redirect its trusted pod path"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "One csi-proxy instance per node is a single point of failure any plugin can exhaust"
+      "stride": "InformationDisclosure",
+      "title": "Host-wide SMB global mapping exposes a credentialed remote share to every other container on the node"
     },
     {
       "id": "T16",
+      "stride": "Spoofing",
+      "title": "Container that creates the csi-proxy pipe name first impersonates the proxy and harvests SMB credentials"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "One plugin container can flood the single csi-proxy instance and stall storage for every plugin on the node"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Plugin container with the whole kubelet directory mounted can modify other pods' mounted volume data"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Writable plugins_registry mount lets one plugin delete another driver's registration socket"
+    },
+    {
+      "id": "T20",
       "stride": "InformationDisclosure",
-      "title": "Disk enumeration RPCs leak the node's full storage topology to any plugin"
+      "title": "Workload password carried as a plain pod environment variable in the documented deployment pattern"
     }
   ]
 }

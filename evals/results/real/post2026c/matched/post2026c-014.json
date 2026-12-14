@@ -1,0 +1,143 @@
+{
+  "caseId": "post2026c-014",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T11\",\"reason\":\"Fail-open to plaintext signed token when encryption disabled/fails, matches silent fallback.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Treating decryption as authentication without validating inner JWS matches.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses blind trust of alg/enc header values specifically.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat discusses Keycloak storing resource server private keys.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Shared CEK lets any recipient read full plaintext intended for others.\"},{\"expected\":\"E6\",\"reported\":\"T23\",\"reason\":\"Unauthenticated large/nested JWE payloads exhaust resources before validation.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers tokens appearing in logs due to new representation.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Forged access tokens accepted because decryption is mistaken for authentication"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Server-side request forgery through Resource Server key discovery"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "One shared content encryption key lets any recipient in the chain read every claim"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Client-supplied resource or client preference picks the encryption recipient and can turn encryption off"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated bearer endpoints forced into repeated asymmetric decryption"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Per-recipient headers and the Base64URL transport wrapper are not integrity protected"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Re-encoded token representation breaks DPoP and mTLS binding checks"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Revocation, introspection and UserInfo become blind when Keycloak is not a recipient"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "RSA-OAEP decryption oracle at token-consuming endpoints"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "No record of administrators turning off encryption or repointing the recipient key source"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Encryption fails open to a plaintext signed token"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Downstream APIs trust gateway-asserted identity on an unauthenticated internal path"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "A JWE recipient strips the envelope and replays the inner signed JWT as a plain Bearer token"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Resource identifier squatting: registering a resource with attacker-controlled keys to receive other users' tokens"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Resource Server policy overrides realm policy, letting a recipient dictate weaker crypto"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Introspection and UserInfo hand the hidden claims back to the client encryption was meant to hide them from"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Plaintext recipient headers in the JWE JSON expose internal service topology to every token holder"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Resource registry and per-resource encryption policy enumerable through the resource parameter"
+    },
+    {
+      "id": "T19",
+      "stride": "ElevationOfPrivilege",
+      "title": "Encryption layer stripped: inner signed JWT replayed as a plain Bearer token"
+    },
+    {
+      "id": "T20",
+      "stride": "Spoofing",
+      "title": "Multi-audience token replayed to a second resource server the gateway never validated for"
+    },
+    {
+      "id": "T21",
+      "stride": "Spoofing",
+      "title": "Retired or leaked recipient key still decrypts tokens during the overlap window"
+    },
+    {
+      "id": "T22",
+      "stride": "InformationDisclosure",
+      "title": "Substituted key at the Resource Server JWKS URI makes Keycloak encrypt tokens to an attacker"
+    },
+    {
+      "id": "T23",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated Bearer transport decode exhausts memory before any authentication"
+    },
+    {
+      "id": "T24",
+      "stride": "DenialOfService",
+      "title": "Multi-recipient issuance amplifies one token request into many RSA encryptions and key fetches"
+    },
+    {
+      "id": "T25",
+      "stride": "DenialOfService",
+      "title": "Unavailable Resource Server key source blocks token issuance for that resource"
+    },
+    {
+      "id": "T26",
+      "stride": "Spoofing",
+      "title": "Opaque encrypted token stolen from the browser still works as a bearer credential"
+    }
+  ]
+}

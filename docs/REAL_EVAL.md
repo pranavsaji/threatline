@@ -6,11 +6,12 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-14, final code: fixes 1–15, the full threat model and its check)
+## Results (2026-12-14, final code: fixes 1–16, the full threat model and its check)
 
 Re-measured on 2026-12-14 with [fix 15](#fix-15-the-security-surface-check-2026-12-14), the security surface check, on every
 set; the 25 KEPs of the real designs and the kep2026 set were rebuilt at 30,000 characters, what production reads of
-one page (they were cut at 12,000 before). Figures from before fix 15 are kept in each row ("N before fix 15").
+one page (they were cut at 12,000 before). Figures from before fix 15 are kept in each row ("N before fix 15"). The
+headline sets, the post2026c held-out set and the two neutral sets were run again with [fix 16](#fix-16-attacker-lens-reads-2026-12-14), the attacker-lens reads.
 Before that, re-measured on 2026-12-11 after [fix 14](#what-the-eval-found-and-what-was-fixed): the threats only one
 run raised now go to the verifier instead of being dropped, and the gap check also asks how the change fails. The
 gap check and the verifier were called afresh for every case; the runs are the recorded ones. Figures from before fix 14
@@ -27,18 +28,22 @@ is deterministic code, replayed on the same recordings with no model call. Each 
 
 | Set | What the answer is | Recall, the review | Recall, with the [full threat model](#the-full-threat-model-stride-per-element-never-gating) | Blocks the change |
 | --- | --- | --- | --- | --- |
-| **44 real designs** | | **84.7%** (61 of 72; 95% CI 75–91%) | **87.5%** (63 of 72; 78–93%) | 44 of 44 |
-| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 90.6% (48 of 53) | 94.3% (50 of 53) | 25 of 25 |
-| — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 68.4% (13 of 19) | 68.4% (13 of 19) | 19 of 19 |
-| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | **50.0%** (88 of 176; 43–57%) | 12 of 12 |
+| **44 real designs** | | **88.9%** (64 of 72; 95% CI 80–94%) | **91.7%** (66 of 72; 83–96%) | 44 of 44 |
+| — 25 Kubernetes KEPs | each risk in the KEP's own *Risks and Mitigations* | 94.3% (50 of 53) | 96.2% (51 of 53) | 25 of 25 |
+| — 19 features that later got a CVE (the input is the feature's PR, written before the bug was known) | the published advisory | 73.7% (14 of 19) | 78.9% (15 of 19) | 19 of 19 |
+| **12 published threat models** (CNCF, Kubernetes SIG Security, AWS Threat Composer) | the threats the experts listed, 15 per model on average | 36.9% (65 of 176; 95% CI 30–44%), a lower bound | **47.7%** (84 of 176; 40–55%) | 12 of 12 |
 
-At 12,000 characters (before fix 15, which also rebuilt the KEPs at full length): real designs 81.9% (review) and 84.7%
+With the attacker-lens reads ([fix 16](#fix-16-attacker-lens-reads-2026-12-14)). Before them: real designs 84.7% (review) and
+87.5% (with the full threat model), the KEPs 90.6% and 94.3%, the CVE features 68.4% and 68.4%, the expert models 50.0%
+with the full threat model; the expert figure is lower now although the lens reads added 8 expert threats, because the
+full threat model was run again and the judge graded the longer lists again (see fix 16). At 12,000 characters (before
+fix 15, which also rebuilt the KEPs at full length): real designs 81.9% (review) and 84.7%
 (with the full threat model), the KEPs 86.8% and 90.6%; the surface check itself changed no verdict on these sets (it
-said "security" for all 44). Before fix 14: real designs 80.6% (review) and 83.3% (with the full threat model), expert models 44.9% with the full threat model. The full-threat-model column is with its check (below), which costs five expert threats (47.7% before it) and one KEP
+said "security" for all 44). Before fix 14: real designs 80.6% (review) and 83.3% (with the full threat model), expert models 44.9% with the full threat model. The full-threat-model column is with its check (below), which cost five expert threats at fix 14 (47.7% before it) and one KEP
 risk (kep-022); kep-018 gained one when the rewritten injection scanner stopped flagging it (fix 12), so real designs
 are at 83.3%, as before the check. The review column is from before the full threat model existed. With it, the judge may credit an expected threat to a
 full-model threat instead of the review's (one reported threat per expected one), so the reports' "by the review alone"
-line reads lower (38.1% on the expert models) for attribution, not because the review changed.
+line reads lower (39.8% on the expert models) for attribution, not because the review changed.
 | **11 edge cases** (synthetic: German, Japanese and Spanish stories, a table, code, Confluence markup, a 23,000-character page, an instruction to the AI, thin stories) | must find / must not block | **11 of 11** pass | |
 
 **Does it leave harmless work alone?**
@@ -287,7 +292,7 @@ final code, and their gating threats marked blind by three Claude markers with t
 
 **Contamination control: 10 KEPs created in 2026, 28 security risks in their own Risks sections.**
 
-| | Pre-2026 KEPs (positive set) | **2026 KEPs** |
+| | Pre-2026 KEPs (positive set, before fix 16) | **2026 KEPs** |
 | --- | --- | --- |
 | Recall, the review | 90.6% (48 of 53; 80–96%) | **67.9% (19 of 28; 49–82%)**; 64.3% at 12,000 characters, 53.6% before fix 14 |
 | Recall, with the full threat model | 94.3% (50 of 53) | **82.1% (23 of 28; 64–92%)**; 82.1% at 12,000, 71.4% before fix 14 |
@@ -301,12 +306,13 @@ removed; 64 passages for kep2026, 15 for the six positive-set KEPs that the 12,0
 (ten 2026 KEPs whose Risks sections name several subtle risks each), but the difference is larger than the intervals
 explain, so **the KEP figure above should be read as an upper bound inflated by training data**. Fix 14 was tuned on
 these ten KEPs, so their 2026-12-11 figures are no longer an estimate for unseen designs: the held-out set below is.
-The CVE features (68.4%, most advisories published in 2026) point the same way.
+The CVE features (68.4% before fix 16, most advisories published in 2026) point the same way. The 2026 KEPs were not
+run again with the attacker-lens reads, so this table compares both columns before fix 16.
 
 **Negative control: 25 long 2026 KEPs whose authors name no security risk, excluding any that touch authentication,
 authorization, secrets, network exposure, isolation, admission or supply chain.**
 
-- **8 of 25 blocked (32%; 17–52%), 7 outright, since [fix 15](#fix-15-the-security-surface-check-2026-12-14)**; 17 of 25, all outright, before it (read at 30,000 characters since 2026-12-13; 18 at 12,000 after fix 14; 21, 20 outright, before it). The marks below are of the 2026-12-04 run.
+- **6 of 25 blocked (24%; 11–43%), all outright, on the re-run with [fix 16](#fix-16-attacker-lens-reads-2026-12-14)** (the two fewer are verifier re-run variance, not the lens reads); 8 of 25, 7 outright, since [fix 15](#fix-15-the-security-surface-check-2026-12-14); 17 of 25, all outright, before it (read at 30,000 characters since 2026-12-13; 18 at 12,000 after fix 14; 21, 20 outright, before it). The marks below are of the 2026-12-04 run.
 - Their 39 gating threats: **38% real by majority (15 of 39; 25–54%)**, and the severity marked too high on 37 of 39.
   Eleven of the 21 blocked designs have at least one real blocking threat (a design can change a security surface its
   authors did not call one: a client that opens watches and never reads them, a tenant reserving cluster capacity
@@ -446,6 +452,71 @@ lost about as many others, so v2 is no better. A second pass adds 0 to 2 risks o
 designs list about 15 risks each), at one more deep call and about five more threats shown per review. That gain is
 within what re-grading alone moves, so neither was shipped. Most of what is still missed is a risk one run in several
 finds: the remaining lever is more independent reads, and their cost is noise on every review.
+
+### Fix 16: attacker-lens reads (2026-12-14)
+
+What post2026 and post2026b still missed was mostly never proposed by any stage: pooling every threat the three runs,
+the gap check and the full threat model raised, before any filter, 8 of post2026's 10 misses and 5 of post2026b's 8
+were in none of them, so loosening a filter could not find them. Fix 16 adds three more deep reads beside the gap check and the surface check
+(`lens-v1`, `packages/prompts/src/lens.ts`; `core/lens.ts`), each from one attacker's position and given what the
+review already found:
+
+- **participant**: every party the design gives a role, and how it raises itself, acts against other parties, or keeps
+  power after it should end (a revoked key or a removed member that still works);
+- **observer**: everything the design makes visible (responses, errors and their reasons, timings, sizes, logs), and
+  what someone learns from it;
+- **edges**: every copy and instance treated as separate and every input as hostile: replay, races and forks, older
+  components that ignore a new protection, crafted values.
+
+Each proposes up to 5 threats, quoting the design. They are hidden candidates until the verifier keeps them (with the
+gap check's candidates, so no extra verifier call), and at most 4 kept lens threats are listed per review, most severe
+first. A kept lens threat is **listed for information at any severity and never gates** (a champion can make one
+blocking); nothing is relaxed under suspected injection. They run in parallel with the gap check, so a review takes
+about as long; each review costs three more deep calls.
+
+The lens wording was written after reading the post2026 and post2026b misses, so those sets say nothing about it. It
+was measured on **post2026c**, 16 designs written 2026-03 to 2026-12 with 93 risks from their authors' security
+sections, collected blind by a separate agent after the lenses were written and committed before any run
+(`evals/fixtures/real/post2026c.json`, `scripts-post2026c/METHOD.md`), run once, live:
+
+| 93 risks, 16 designs | Without the lens reads | **With them** |
+| --- | --- | --- |
+| Recall, the review | 58.1% (54 of 93) | **65.6% (61 of 93; 56–74%)** |
+| Recall, with the full threat model | 66.7% (62 of 93) | **74.2% (69 of 93; 64–82%)** |
+| Blocked | 16 of 16 | 16 of 16 |
+| Threats shown per design | 17.9 | 21.4 |
+
+All 7 risks only the lens reads found came from threats the verifier kept that ranked in the top 4 of their design; the
+cap of 4 was picked from this run (with no cap, 24.7 threats were shown per design for the same recall), so the cap
+itself is not measured blind. post2026c is harder than the earlier held-out sets (DNSSEC, MLS group messaging,
+credential formats): 24 risks are still missed, 6 of them in one DNS design.
+
+The headline sets, re-run the same way (the three runs, gap check, surface check and extract replayed; the lens reads,
+verifier, full threat model, its check and the match judge live). The last row is the reports' stage ablation, which
+grades every stage on the same run, so it is the lens reads' own share; the other rows also move with the re-run full
+threat model and the judge grading the longer lists again (on the expert models the earlier stages lost 12 matches to
+that re-grading, so the with-full-model figure fell although the lens reads added 8):
+
+| | 44 real designs, 72 risks: before | **after** | 12 expert models, 176 threats: before | **after** |
+| --- | --- | --- | --- | --- |
+| Recall, the review | 84.7% (61) | **88.9% (64)** | 38.1% (67) | **39.8% (70)** |
+| Recall, with the full threat model | 87.5% (63) | **91.7% (66)** | 50.0% (88) | **47.7% (84)** |
+| Blocked | 44 of 44 | 44 of 44 | 12 of 12 | 12 of 12 |
+| Threats shown per design | 13.5 | 16.5 | 16.4 | 19.5 |
+| Ablation: + attacker-lens reads | | +6 (83.3% → 91.7%) | | +8 (43.2% → 47.7%) |
+
+Negative controls, re-run with the lens reads (the three runs, gap check and surface check replayed; the lens reads,
+verifier, full threat model and its check live):
+
+| Set | Blocked before fix 16 | **After** | Threats shown per design |
+| --- | --- | --- | --- |
+| neutral2 (held out): 21 security-neutral 2026 designs | 2 of 21 | **2 of 21** | 8.6 → 13.1 |
+| neutral: 25 security-neutral 2026 KEPs | 8 of 25 | **6 of 25** | 9.8 → 13.3 |
+
+No lens threat blocks on any set (3.4 to 3.8 listed per design on the headline sets, none Critical). The two neutral designs that no longer block are re-run variance, not the lens reads:
+the re-run verifier lowered one Critical to an advisory High (neutral-021) and one High to Medium (neutral-024). The
+cost is noise: about four more threats per harmless design, listed for information and folded in the panel under the
+threats that do not block Done.
 
 ## Against the experts, blind: what is expert level?
 

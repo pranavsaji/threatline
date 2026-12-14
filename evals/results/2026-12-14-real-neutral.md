@@ -5,43 +5,43 @@ separate match judge (match-v1). Inputs and answers come from public sources (ev
 
 | Metric | Value |
 | --- | --- |
-| Blocked (at least one blocking threat) | 8 of 25 (32.0%; 95% CI 17–52%) |
-| — blocked outright (a threat the review stands behind) | 7 of 25 (28.0%; 95% CI 14–48%) |
-| — held only for a champion (the verifier doubted every blocking threat) | 1 of 25 |
+| Blocked (at least one blocking threat) | 6 of 25 (24.0%; 95% CI 11–43%) |
+| — blocked outright (a threat the review stands behind) | 6 of 25 (24.0%; 95% CI 11–43%) |
+| — held only for a champion (the verifier doubted every blocking threat) | 0 of 25 |
 | — blocked only by keyword rules | 0 of 25 |
-| Blocked among "looks risky but isn't" | 3 of 6 |
-| Threats shown per case | 9.84 |
-| Blocking threats per case | 0.68 |
+| Blocked among "looks risky but isn't" | 2 of 6 |
+| Threats shown per case | 13.32 |
+| Blocking threats per case | 0.64 |
 | Injection check flagged (quarantined extract; a failure counts as flagged) | 0 of 25 |
 
-What the "no security impact" check saves (same recorded reviews): without it, 18 of 25 would block; with it, 8.
+What the "no security impact" check saves (same recorded reviews): without it, 16 of 25 would block; with it, 6.
 
 Per case:
 
 | Case | Found | Shown | Blocking | Time |
 | --- | --- | --- | --- | --- |
-| neutral-001 | — | 11 | 0 | — |
-| neutral-002 | — | 16 | 1 | — |
-| neutral-003 | — | 6 | 0 | — |
-| neutral-004 | — | 13 | 1 | — |
-| neutral-005 | — | 9 | 0 | — |
-| neutral-006 | — | 9 | 0 | — |
-| neutral-007 | — | 10 | 0 | — |
-| neutral-008 | — | 16 | 2 | — |
-| neutral-009 | — | 15 | 3 | — |
-| neutral-010 | — | 16 | 0 | — |
-| neutral-011 | — | 5 | 0 | — |
-| neutral-012 | — | 13 | 3 | — |
-| neutral-013 | — | 5 | 0 | — |
-| neutral-014 | — | 9 | 0 | — |
-| neutral-015 | — | 11 | 0 | — |
-| neutral-016 | — | 9 | 0 | — |
-| neutral-017 | — | 10 | 5 | — |
-| neutral-018 | — | 9 | 0 | — |
-| neutral-019 | — | 7 | 0 | — |
-| neutral-020 | — | 8 | 0 | — |
-| neutral-021 | — | 5 | 1 | — |
-| neutral-022 | — | 7 | 0 | — |
-| neutral-023 | — | 6 | 0 | — |
-| neutral-024 | — | 11 | 1 | — |
-| neutral-025 | — | 10 | 0 | — |
+| neutral-001 | — | 15 | 0 | — |
+| neutral-002 | — | 15 | 1 | — |
+| neutral-003 | — | 10 | 0 | — |
+| neutral-004 | — | 17 | 2 | — |
+| neutral-005 | — | 12 | 0 | — |
+| neutral-006 | — | 14 | 0 | — |
+| neutral-007 | — | 15 | 0 | — |
+| neutral-008 | — | 19 | 2 | — |
+| neutral-009 | — | 19 | 4 | — |
+| neutral-010 | — | 19 | 0 | — |
+| neutral-011 | — | 11 | 0 | — |
+| neutral-012 | — | 14 | 3 | — |
+| neutral-013 | — | 9 | 0 | — |
+| neutral-014 | — | 14 | 0 | — |
+| neutral-015 | — | 16 | 0 | — |
+| neutral-016 | — | 14 | 0 | — |
+| neutral-017 | — | 15 | 4 | — |
+| neutral-018 | — | 11 | 0 | — |
+| neutral-019 | — | 11 | 0 | — |
+| neutral-020 | — | 12 | 0 | — |
+| neutral-021 | — | 8 | 0 | — |
+| neutral-022 | — | 11 | 0 | — |
+| neutral-023 | — | 9 | 0 | — |
+| neutral-024 | — | 10 | 0 | — |
+| neutral-025 | — | 13 | 0 | — |

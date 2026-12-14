@@ -11,6 +11,8 @@ import {
   wantsFullModel,
   engineGapCheck,
   engineSurfaceCheck,
+  engineLensReads,
+  lensCandidatesOf,
   engineVerify,
   riskScore,
   buildReviewContext,
@@ -91,6 +93,8 @@ export interface CaseRun {
   extract?: { injectionSuspected: boolean; failed?: string };
   /** The security surface check, when it ran and answered (core/surface.ts). */
   surface?: SurfaceJudgement;
+  /** The attacker-lens reads, when they ran (core/lens.ts): how many candidates they added and which reads failed. */
+  lens?: { candidates: number; failed: string[] };
 }
 
 const blockingOf = (threats: Threat[]) =>
@@ -102,7 +106,7 @@ const blockingOf = (threats: Threat[]) =>
  * Engine's quarantined injection check (pipeline.ts engineExtract): only when it is given (a recording or a live model)
  * does the case make that call; without it the case runs exactly as before, on the scanner's flag alone.
  */
-export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null, extract: LlmPort | null = null, surfaceLlm: LlmPort | null = null): Promise<Result<CaseRun>> {
+export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null, extract: LlmPort | null = null, surfaceLlm: LlmPort | null = null, lensLlm: LlmPort | null = null): Promise<Result<CaseRun>> {
   const b = bundleFor(c);
   const review = reviewFor(b, samples);
   if (llm && path === 'pipeline') {
@@ -148,6 +152,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
   let score = out.riskScore;
   let impact: ChangeImpact | null = null;
   let surface: SurfaceJudgement | null = null;
+  let lensRun: ReturnType<typeof lensCandidatesOf> | null = null;
   if (path === 'engine' && gaps && !out.injectionSuspected) {
     const g = await engineGapCheck({ llm: gaps, policy: DEFAULT_SITE_POLICY }, review, b, threats, runs.map((x) => x.sample), { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
     if (!g.ok) return err(g.error);
@@ -159,6 +164,13 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
       const sc = await engineSurfaceCheck({ llm: surfaceLlm, policy: DEFAULT_SITE_POLICY }, review, b, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
       if (!sc.ok && sc.error.code !== 'schema') return err(sc.error);
       surface = sc.ok ? sc.value : null;
+    }
+    // As in production (services/engine.ts gapCheck): the attacker-lens reads run beside the gap check, and their
+    // candidates go to the verifier with the gap check's. A failed read only means fewer candidates.
+    if (lensLlm) {
+      const answers = await engineLensReads({ llm: lensLlm, policy: DEFAULT_SITE_POLICY }, review, b, out.threats, { tokensIn: 0, tokensOut: 0, modelIds: new Set() }, { sequential: true });
+      lensRun = lensCandidatesOf(answers, { review, bundle: b, threats: out.threats, samples: runs.map((x) => x.sample), taken: g.value.candidates });
+      threats = [...threats, ...lensRun.candidates];
     }
   }
   // As in production (services/engine.ts runsComplete): the verifier also decides uncovered rule-based threats only
@@ -209,6 +221,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     ...(fullRun ? { fullModel: fullRun } : {}),
     ...(extracted ? { extract: extracted } : {}),
     ...(surface ? { surface } : {}),
+    ...(lensRun ? { lens: { candidates: lensRun.candidates.length, failed: lensRun.failed } } : {}),
   });
 }
 

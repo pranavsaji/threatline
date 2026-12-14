@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Lack of per-message key derivation enables retroactive decryption of captured traffic; distinct from rotation/revocation threat.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design hands unauthenticated key configuration to application at subscription time; attacker substitutes own PSK and reads notifications.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Relies on an out-of-band update mechanism the design explicitly does not describe.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Generic insider-with-database/backup-access reading stored key; adds nothing beyond listed PSK-in-subscription threat.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design-described intermediary push service can suppress notifications undetectably; no sequence or freshness signal in push_message.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Size-limit incompatibility is an operational/interop failure with no attacker.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Receiver discards messages with no record, leaving probing, replay and flooding of the subscription uninvestigable.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

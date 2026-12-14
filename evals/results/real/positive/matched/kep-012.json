@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe editing/adding matchCondition to weaken or disable webhook enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe bypassing policy by shaping object/labels so matchCondition evaluates false.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe editing/adding matchCondition to weaken admission policy enforcement without detection.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Both describe bypass via setting user-controlled identity/label-like attribute to exempt from policy.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,22 +47,57 @@
     {
       "id": "T8",
       "stride": "ElevationOfPrivilege",
-      "title": "Strategic merge on condition name lets a later writer override a provider's exclusion"
+      "title": "Negated exclusion expressions let a crafted request fall outside the wildcard rule"
     },
     {
       "id": "T9",
-      "stride": "DenialOfService",
-      "title": "Attacker shapes objects so match conditions pass, flooding the webhook and the third-party access system"
+      "stride": "ElevationOfPrivilege",
+      "title": "Strategic merge on condition name lets a later writer override a provider's exclusion"
     },
     {
       "id": "T10",
-      "stride": "ElevationOfPrivilege",
-      "title": "Conditions written against 'object' skip the webhook for DELETE requests where object is null"
+      "stride": "Spoofing",
+      "title": "Identity-based match conditions let anyone holding the named service account skip the webhook"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Different matchConditions on the mutating and validating webhooks let a mutation persist unvalidated"
+      "stride": "ElevationOfPrivilege",
+      "title": "A CRD author can register a group/resource name that lands inside a wildcard exclusion"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Readable webhook configs publish the exact filter expressions that bypass enforcement"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Request latency reveals whether a webhook was skipped, giving a probe oracle for match conditions"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Expressions over object or oldObject are null on DELETE or CREATE, skipping the webhook for those verbs"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Flooding the narrowly scoped webhook still stops cluster writes when the backend is overloaded"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "In-scope requests amplify into calls to the third-party access management system"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Merge-by-name edits to matchConditions leave no attribution of who changed an expression"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Full AdmissionRequest contents still traverse the network to the webhook for every matched request"
     }
   ]
 }

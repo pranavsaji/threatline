@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant failing to prevent unauthorized access to shared snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant revocation not undoing/stopping access to already-provisioned volumes.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both address improper/missing ReferenceGrant enforcement letting unauthorized namespaces read snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant deleted mid-process not revoking already-provisioned access, succeeding despite revocation.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -61,33 +61,43 @@
     },
     {
       "id": "T11",
-      "stride": "Spoofing",
-      "title": "ReferenceGrant targets a snapshot by name, so a recreated snapshot of the same name inherits the grant"
+      "stride": "InformationDisclosure",
+      "title": "Snapshot existence and names in other namespaces can be probed through claim status"
     },
     {
       "id": "T12",
       "stride": "Spoofing",
-      "title": "Grant 'from' clause trusts a namespace name, so a recreated namespace inherits cross-namespace access"
+      "title": "Grant names a snapshot, so whoever recreates that name inherits the grant"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "API version skew can drop the namespace from DataSourceRef2 and bind the wrong snapshot"
+      "stride": "ElevationOfPrivilege",
+      "title": "A grant that omits the snapshot name exposes every snapshot in the owner's namespace"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Tenant can flood its namespace with ReferenceGrants that the provisioner scans on every loop"
+      "stride": "InformationDisclosure",
+      "title": "Consuming PVC permanently records the producer namespace and snapshot name to the consuming tenant"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "Golden-image snapshot shared to many namespaces lets consumers exhaust shared backend capacity"
+      "stride": "InformationDisclosure",
+      "title": "Provisioning latency and resulting PV capacity leak the size and content profile of a foreign snapshot"
     },
     {
       "id": "T16",
-      "stride": "InformationDisclosure",
-      "title": "Snapshot metadata leaks to the consuming namespace alongside the data"
+      "stride": "Tampering",
+      "title": "Three overlapping data-source fields let different controllers act on different sources"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Consumer volumes pin the producer's snapshot, blocking deletion and reclaim in prod"
+    },
+    {
+      "id": "T18",
+      "stride": "Repudiation",
+      "title": "No record of which grant authorized a provisioning, and the check is implementation-defined"
     }
   ]
 }

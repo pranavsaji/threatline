@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/unrate-limited load degrading kubelet node-wide.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized local callers bypassing socket file-permission authorization.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec exposing sensitive data like secret references to node workloads.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe request flood/load exhausting kubelet, degrading node performance.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized local callers bypassing socket file-permission authorization.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec exposing sensitive secret/config references to node workloads.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -26,33 +26,58 @@
     },
     {
       "id": "T4",
+      "stride": "Spoofing",
+      "title": "Node-local agents cannot verify they are talking to Kubelet, so a fake socket can impersonate the API"
+    },
+    {
+      "id": "T5",
       "stride": "Tampering",
       "title": "Kubelet-local pod state the control plane never accepted drives CNI networking rules"
     },
     {
-      "id": "T5",
+      "id": "T6",
       "stride": "InformationDisclosure",
       "title": "Control plane static pod specs, available nowhere else, are served over the node socket"
     },
     {
-      "id": "T6",
+      "id": "T7",
       "stride": "Repudiation",
       "title": "Bulk harvesting of full pod specs over the socket leaves no record of who read what"
     },
     {
-      "id": "T7",
-      "stride": "Repudiation",
-      "title": "No client identity on the socket means pod-spec reads cannot be attributed to any caller"
-    },
-    {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "All-or-nothing FAILED_PRECONDITION responses block CNI network programming during cache gaps"
+      "stride": "InformationDisclosure",
+      "title": "API is enabled without a documented default-off switch, widening every node's local attack surface"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Hostile or malformed protobuf fieldmasks drive untested filtering paths inside Kubelet"
+      "stride": "Spoofing",
+      "title": "Tenant-set labels and annotations let a pod impersonate a system workload to node agents"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Pod IPs, labels and annotations of co-located workloads enable node-wide reconnaissance"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "FAILED_PRECONDITION versus normal responses is an oracle for kubelet cache and pod lifecycle state"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Authorized agent re-exports socket data to the network, carrying its trust to other parties"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Fieldmask expansion lets one client make each request expensive, which a request-count rate limit does not bound"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Decisions made from Kubelet-only state leave no control-plane record to reconstruct them"
     }
   ]
 }

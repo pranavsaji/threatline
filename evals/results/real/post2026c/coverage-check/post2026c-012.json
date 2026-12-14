@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-012",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Unspecified placeholder bytecode is a missing-spec/supply-chain concern; attacker needs control of code that defines behaviour.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design mandates block invalidation on predeploy call failure every block; a revert condition halts the chain.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design recommends secondary index diverging from spec linear scan; crafted replace/remove sequence causes consensus split.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concrete attack on the design's own EIP-4788 proof flow: stale root proves a binding already removed, deposit lands unprotected.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Specific ordering in design: same-payload deposit applied first triggers pending-validator rejection, blocking the binding.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Topic-less LOG0 of raw bytes is forgeable by any contract, misleading indexers into showing nonexistent bindings.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Cap counts only active records while list retains expired ones; attacker inflates state size and scan cost.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design states record and log omit msg.sender, so flooding/front-running cannot be attributed; missing record of accepted submissions.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

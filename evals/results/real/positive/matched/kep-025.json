@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses kernel userns escape vulnerability itself; T1/T3 assume container breakout as given.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers kernel userns-escape vulnerability granting host root directly.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -66,48 +66,58 @@
     },
     {
       "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Admission webhook that strips sysctls silently removes workloads' hardening settings"
-    },
-    {
-      "id": "T13",
       "stride": "InformationDisclosure",
       "title": "Object storage credentials become a node-wide secret because block and NFS volumes do not work"
     },
     {
-      "id": "T14",
+      "id": "T13",
       "stride": "DenialOfService",
       "title": "Missing device and hugetlb cgroup controllers remove per-pod resource enforcement"
     },
     {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Overlapping or recycled /etc/subuid ranges let one rootless node operator read and write another's container files"
+    },
+    {
       "id": "T15",
       "stride": "Spoofing",
-      "title": "Privileged-port capability on rootlesskit lets any shared-host user bind 80/443/53 and impersonate services"
+      "title": "CAP_NET_BIND_SERVICE on the rootlesskit binary lets any host user bind privileged ports and impersonate services"
     },
     {
       "id": "T16",
       "stride": "InformationDisclosure",
-      "title": "subuid-limited UID mapping collapses distinct runAsUser values onto shared host UIDs"
+      "title": "Node labels and node selectors advertise which nodes still run as host root"
     },
     {
       "id": "T17",
       "stride": "DenialOfService",
-      "title": "Userspace slirp4netns network path makes a public NodePort Service cheap to saturate"
+      "title": "Workloads carrying AppArmor profiles cannot start on rootless nodes"
     },
     {
       "id": "T18",
-      "stride": "ElevationOfPrivilege",
-      "title": "Bootstrap rootless cluster holds Cluster API credentials for the real cluster and its cloud account"
+      "stride": "DenialOfService",
+      "title": "All node traffic funnels through the userspace slirp4netns path, so an internet client can starve the node's networking"
     },
     {
       "id": "T19",
-      "stride": "InformationDisclosure",
-      "title": "Flannel VXLAN pod traffic on a shared HPC network can be read and injected by co-located users"
+      "stride": "Repudiation",
+      "title": "Node component logs and state are owned by the same unprivileged host user the components run as, so they can be forged…"
     },
     {
       "id": "T20",
       "stride": "Tampering",
-      "title": "AppArmor and new SELinux profiles are unavailable, removing the MAC layer workloads were relying on"
+      "title": "A compromised FUSE CSI daemon runs as the node host user and can rewrite data served to every pod that mounts it"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "The faked procfs shim makes pods and security tooling read fabricated kernel state"
+    },
+    {
+      "id": "T22",
+      "stride": "Tampering",
+      "title": "SELinux profiles cannot be created on rootless nodes, so workloads fall back to whatever host profile already exists"
     }
   ]
 }

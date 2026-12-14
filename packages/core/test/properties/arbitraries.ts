@@ -70,11 +70,11 @@ export const threatArb = (id: string): fc.Arbitrary<Threat> =>
         fc
           .record({
             reason: fc.constant('advisory'),
-            kind: opt(fc.constantFrom<'rules' | 'coverage'>('rules', 'coverage')),
+            kind: opt(fc.constantFrom<'rules' | 'coverage' | 'single_run' | 'lens'>('rules', 'coverage', 'single_run', 'lens')),
           })
           .map(clean),
       ),
-      foundBy: opt(fc.constantFrom<'gap_check' | 'coverage'>('gap_check', 'coverage')),
+      foundBy: opt(fc.constantFrom<'gap_check' | 'coverage' | 'single_run' | 'lens'>('gap_check', 'coverage', 'single_run', 'lens')),
       dismissReason: opt(
         fc.constantFrom<NonNullable<Threat['dismissReason']>>('false_positive', 'unconfirmed', 'duplicate'),
       ),

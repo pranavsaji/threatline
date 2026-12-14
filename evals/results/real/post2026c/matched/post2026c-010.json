@@ -1,0 +1,128 @@
+{
+  "caseId": "post2026c-010",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Stale 7-day cached binding keeps resolving to old room after alias repointed.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Replayed signed blob steers users into attacker-controlled room via poisoned alias answer.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Alias owner/proxy injects false servers list into signed response, lying about mapping.\"},{\"expected\":\"E4\",\"reported\":\"T8\",\"reason\":\"No hop limit or loop detection enables recursive proxy-to-proxy lookups for amplification.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated-by-design proxy flow with no rate limit lets one server amplify traffic at a victim"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Proxy cache can be filled with long-lived attacker-authored entries"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "A signed 404 forces every downstream server to stop resolving the alias"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Fallback to the unsigned v1 endpoint removes the signature protection"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Proxying exposes which aliases a server's users resolve and leaks private room server lists"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Seven-day cached bindings keep resolving to a room the alias no longer points at"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Signed response omits the alias, so a valid signature can be replayed as the answer for a different alias"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "No hop limit or loop detection lets proxy chains fan out or cycle between servers"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "Unsigned 502 lets a trusted proxy or notary silently censor specific aliases and look like an outage"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "A compromised origin signing key forges alias answers network-wide with no way to recall them"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Signing keys for an unreachable origin must come from third parties, enabling forged responses"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Alias owner injects attacker servers into the signed `servers` list used for joins"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Signed 404 vs unsigned 502 is an oracle for whether a private alias exists"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Human-readable `err` field leaks internal detail to arbitrary federating servers"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Observing a server's outbound proxy queries maps its private trusted-notary configuration"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Proxy cache acts as a probe oracle for what a server's own users looked up"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Signed responses become redistributable proof of a private room's ID and server list"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Signed 404 carries no expiry or alias, so it can be replayed forever and against every alias of that server"
+    },
+    {
+      "id": "T19",
+      "stride": "Tampering",
+      "title": "Attacker-chosen alias authority makes proxies issue federation requests to arbitrary hosts"
+    },
+    {
+      "id": "T20",
+      "stride": "Tampering",
+      "title": "expires_ts is origin-chosen and only checked for being in the past, so a response can be cached forever"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "Indefinite support for the unstable prefix keeps a second, weaker resolution path alive"
+    },
+    {
+      "id": "T22",
+      "stride": "Repudiation",
+      "title": "Client-facing resolution records no provenance, so a bad binding cannot be attributed to the proxy that supplied it"
+    },
+    {
+      "id": "T23",
+      "stride": "DenialOfService",
+      "title": "No size bound on the servers array or err string in a signed response"
+    }
+  ]
+}

@@ -601,6 +601,19 @@ export function gapCandidates(i: { review: Review; bundle: ContextBundle; threat
   return hiddenCandidates({ ...i, raws: i.sample.threats.slice(0, MAX_GAP_CANDIDATES).map(rated), foundBy: 'gap_check', origin: 'gap', votes: 1, samples: 1 });
 }
 
+/** At most this many threats from one lens read become candidates (the prompt asks for no more). */
+const MAX_LENS_CANDIDATES = 6;
+
+/**
+ * Threatline Engine, one attacker-lens read's answer as candidate threats (core/lens.ts): the same checks as the gap
+ * check's (new, quoted word for word, no flagged source), stored hidden until the verifier keeps one. `threats` must
+ * include every candidate already made (gap check, single runs, earlier lenses), so a lead is never listed twice.
+ */
+export function lensCandidates(i: { review: Review; bundle: ContextBundle; threats: readonly Threat[]; sample: Sample; llmFeatures: boolean; lens: string }): Threat[] {
+  if (isFailedSample(i.sample)) return [];
+  return hiddenCandidates({ ...i, raws: i.sample.threats.slice(0, MAX_LENS_CANDIDATES).map(rated), foundBy: 'lens', origin: `lens-${i.lens}`, votes: 1, samples: 1 });
+}
+
 /** At most this many single-run threats become candidates (the verifier reads at most 80 threats in all). */
 export const MAX_SINGLE_RUN_CANDIDATES = 16;
 
@@ -623,7 +636,7 @@ function hiddenCandidates(i: {
   threats: readonly Threat[];
   raws: readonly AgentThreat[];
   llmFeatures: boolean;
-  foundBy: 'gap_check' | 'single_run';
+  foundBy: 'gap_check' | 'single_run' | 'lens';
   origin: string;
   votes: number;
   samples: number;

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: privileged user sets policy to None/removes backend to hide malicious actions from audit trail.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Both: policy/config used via multiple configurations to flood/DoS the audit endpoint.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Both: webhook/service config redirected to attacker endpoint to hide actions from real sink.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Both: ability to create audit config grants read access to entire cluster data via webhook.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Both: unauthenticated webhook sink allows forging/injecting fabricated audit events.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker with write access sets policy to None to hide malicious actions from audit.\"},{\"expected\":\"E2\",\"reported\":\"T16\",\"reason\":\"Policy/webhook config used to flood victim endpoint with audit traffic as DoS.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Webhook Service reference redirected by attacker to hide/capture audit events.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"User who can create AuditConfiguration gets full cluster data including secrets via webhook.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"No client authentication lets forged/injected audit events via unauthenticated webhook.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -66,33 +66,43 @@
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "Hijacking the Service or Endpoints named in an AuditConfiguration redirects the audit stream"
+      "stride": "Spoofing",
+      "title": "Namespace tenant who owns the referenced Service captures the whole cluster audit stream"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "Full-event copy per backend lets many AuditConfigurations exhaust apiserver memory and CPU"
+      "stride": "Tampering",
+      "title": "Config name squatting pre-empts an auditing addon's cluster-scoped object"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Per-request policy evaluation in every backend makes a complex Policy a control-plane slowdown"
+      "stride": "InformationDisclosure",
+      "title": "Readable AuditConfiguration exposes the audit policy, giving attackers a map of logging blind spots"
     },
     {
       "id": "T15",
       "stride": "InformationDisclosure",
-      "title": "Aggregated and extension apiservers can read the cluster audit policy and sink configuration"
+      "title": "Audit event for AuditConfiguration writes replays webhook auth parameters to every other audit sink"
     },
     {
       "id": "T16",
-      "stride": "Tampering",
-      "title": "A compromised aggregated apiserver can inject or distort audit records in the shared sink"
+      "stride": "DenialOfService",
+      "title": "Audit webhook config turns the apiserver into a flood source against a third-party address"
     },
     {
       "id": "T17",
-      "stride": "Tampering",
-      "title": "Editing caBundle on an existing AuditConfiguration moves webhook trust to an attacker's CA"
+      "stride": "Repudiation",
+      "title": "Requests to aggregated APIs are only metadata-audited at the front proxy, leaving a request-body blind spot"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Full event is built for every request before any policy decision, adding cost even to excluded requests"
+    },
+    {
+      "id": "T19",
+      "stride": "Repudiation",
+      "title": "Extreme backoff and throttle values quietly starve audit delivery without failing the object"
     }
   ]
 }

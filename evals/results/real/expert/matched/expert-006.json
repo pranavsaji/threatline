@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen Karmada admin credentials/token grant full control plane access, matching spoofing of admin.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Rogue agent registering as a cluster spoofs Karmada API server identity to gain unauthorized access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components/images during build or runtime matches agent image tampering.\"},{\"expected\":\"E4\",\"reported\":\"T14\",\"reason\":\"Spoofed endpoint/hijacked routing tampers with commands sent to member cluster in transit.\"},{\"expected\":\"E5\",\"reported\":\"T10\",\"reason\":\"Lack of attributable audit trail for admin actions like join/unjoin matches repudiation threat.\"},{\"expected\":\"E6\",\"reported\":\"T13\",\"reason\":\"Sensitive Secrets exposed between control plane and worker cluster matches information disclosure threat.\"},{\"expected\":\"E7\",\"reported\":\"T19\",\"reason\":\"Resource exhaustion of worker cluster/control plane via incessant status writes matches DoS threat.\"},{\"expected\":\"E8\",\"reported\":\"T3\",\"reason\":\"Compromised worker cluster credentials used to access/exfiltrate control plane etcd data.\"},{\"expected\":\"E9\",\"reported\":\"T12\",\"reason\":\"Create-cluster/registration permission allows self-granting elevated access, matching privilege escalation threat.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen credential/token spoofs admin, gains control plane access, matches lack-of-auth spoofing of admin.\"},{\"expected\":\"E2\",\"reported\":\"T18\",\"reason\":\"Attacker impersonates Karmada API server to agent/kube-apiserver, gaining unauthorized access.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Tampering of Karmada components/images during build/install matches tampering of Karmada binaries.\"},{\"expected\":\"E4\",\"reported\":\"T17\",\"reason\":\"Tampering communication in transit to worker cluster via attacker-controlled endpoint intercepting/altering commands.\"},{\"expected\":\"E5\",\"reported\":\"T11\",\"reason\":\"Repudiation of admin actions due to shared identities, unattributable fleet-wide changes.\"},{\"expected\":\"E6\",\"reported\":\"T19\",\"reason\":\"Snooping push-mode communication between control plane and member cluster exposing secrets.\"},{\"expected\":\"E7\",\"reported\":\"T20\",\"reason\":\"Flooding control plane/worker cluster with requests causing unavailability, matches DoS via resource exhaustion.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers co-located disk snapshot exfiltration of etcd from worker cluster.\"},{\"expected\":\"E9\",\"reported\":\"T10\",\"reason\":\"Create-cluster/registration permission lets agent self-grant elevated RBAC credentials.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,23 +51,23 @@
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "Writing work objects straight into karmada-es bypasses scheduler and webhook checks"
-    },
-    {
-      "id": "T10",
-      "stride": "Repudiation",
-      "title": "Join, unjoin and manual Cluster deletion leave no attributable record of who acted"
-    },
-    {
-      "id": "T11",
       "stride": "Tampering",
       "title": "karmada-webhook unavailable or misconfigured lets unvalidated Karmada objects through"
     },
     {
-      "id": "T12",
+      "id": "T10",
       "stride": "ElevationOfPrivilege",
       "title": "Pull-mode agent self-provisions its own ServiceAccount and RoleBinding"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Fleet-wide join, unjoin and propagation changes cannot be attributed to a person"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Write access to the execution namespace propagates arbitrary manifests to clusters"
     },
     {
       "id": "T13",
@@ -76,33 +76,43 @@
     },
     {
       "id": "T14",
-      "stride": "Spoofing",
-      "title": "Push-mode controller sends manifests and credentials to a spoofed member kube-apiserver endpoint"
+      "stride": "ElevationOfPrivilege",
+      "title": "Aggregated API server used as a confused deputy to reach member cluster APIs"
     },
     {
       "id": "T15",
-      "stride": "ElevationOfPrivilege",
-      "title": "ServiceAccount and RoleBinding the agent creates can be reused by any workload in the member cluster"
+      "stride": "Spoofing",
+      "title": "Cluster name squatting or re-registration hijacks another cluster's manifests"
     },
     {
       "id": "T16",
-      "stride": "Tampering",
-      "title": "karmada-webhook outage lets unvalidated Karmada objects reach the propagation path"
+      "stride": "InformationDisclosure",
+      "title": "Propagated Secrets become readable to anyone with namespace read in each member cluster"
     },
     {
       "id": "T17",
       "stride": "InformationDisclosure",
-      "title": "Aggregated API server proxies caller requests into member clusters and widens read access"
+      "title": "Attacker-chosen cluster API endpoint on join makes the control plane send its credentials to a fake cluster"
     },
     {
       "id": "T18",
-      "stride": "Repudiation",
-      "title": "Member cluster operator can drop propagated manifests while reporting healthy status"
+      "stride": "Spoofing",
+      "title": "Fake Karmada control plane endpoint feeds malicious manifests to a pull-mode agent"
     },
     {
       "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Push-mode control plane credentials and manifests cross cloud networks to member kube-apiservers"
+    },
+    {
+      "id": "T20",
       "stride": "DenialOfService",
-      "title": "A single member cluster can exhaust control plane etcd with status writes"
+      "title": "Member cluster agents flood the control plane with status and manifest sync traffic"
+    },
+    {
+      "id": "T21",
+      "stride": "Repudiation",
+      "title": "Scheduling and placement decisions leave no record of why a workload landed on a cluster"
     }
   ]
 }

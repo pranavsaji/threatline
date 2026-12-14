@@ -8,6 +8,11 @@ const reply = (text: string): LlmPort => ({ complete: async () => ok({ text, mod
 const t = (id: string, severity: MatchItem['severity'] = 'High'): MatchItem => ({ id, stride: 'Spoofing', severity, title: `threat ${id}`, scenario: 's' });
 
 describe('parseMatch', () => {
+  it('reads the object when the judge writes a sentence around it', () => {
+    const r = parseMatch('Here is the grading.\n{"matches":[{"expected":"E1","reported":"T1","reason":"same"}]}\nDone.', ['E1'], ['T1']);
+    expect(r.ok && r.value[0]!.reported).toBe('T1');
+  });
+
   it('reads one entry per expected threat, null meaning not found', () => {
     const r = parseMatch('```json\n{"matches":[{"expected":"E1","reported":"T2","reason":"same"},{"expected":"E2","reported":null,"reason":"absent"}]}\n```', ['E1', 'E2'], ['T1', 'T2']);
     expect(r.ok && r.value).toEqual([{ expected: 'E1', reported: 'T2', reason: 'same' }, { expected: 'E2', reported: null, reason: 'absent' }]);
@@ -17,6 +22,7 @@ describe('parseMatch', () => {
     expect(parseMatch('{"matches":[{"expected":"E1","reported":"T9"}]}', ['E1'], ['T1']).ok).toBe(false);
     expect(parseMatch('{"matches":[{"expected":"E1","reported":null},{"expected":"E1","reported":null}]}', ['E1'], ['T1']).ok).toBe(false);
     expect(parseMatch('not json', ['E1'], ['T1']).ok).toBe(false);
+    expect(parseMatch('Here is the grading: {"matches": [', ['E1'], ['T1']).ok).toBe(false);
   });
   it('lets a reported threat find only one expected threat', () => {
     const r = parseMatch('{"matches":[{"expected":"E1","reported":"T1"},{"expected":"E2","reported":"T1"}]}', ['E1', 'E2'], ['T1']);

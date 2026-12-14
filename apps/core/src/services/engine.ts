@@ -1,4 +1,4 @@
-import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineSurfaceCheck, engineVerify, requirementsFor, type ChangeImpact, type SurfaceJudgement, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
+import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineLensReads, engineSurfaceCheck, engineVerify, lensCandidatesOf, requirementsFor, type ChangeImpact, type SurfaceJudgement, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
 import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type SitePolicy, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -472,19 +472,29 @@ async function gapCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
   if (!threats.ok) return threats;
   if (!samples.ok) return samples;
   if (!bundle.ok) return bundle;
-  // The security surface check reads only the design, so it runs beside the gap check in the same job (no extra wait).
-  const [g, sc] = await Promise.all([engineGapCheck(stageDeps, review, bundle.value, threats.value, samples.value, usage), engineSurfaceCheck(stageDeps, review, bundle.value, usage)]);
+  // The security surface check reads only the design, and the attacker-lens reads only the design and the threats the
+  // runs agreed on, so both run beside the gap check in the same job (no extra wait).
+  const [g, sc, lensAnswers] = await Promise.all([
+    engineGapCheck(stageDeps, review, bundle.value, threats.value, samples.value, usage),
+    engineSurfaceCheck(stageDeps, review, bundle.value, usage),
+    engineLensReads(stageDeps, review, bundle.value, threats.value, usage),
+  ]);
   await record(deps, review, before, usage);
+  // The lens reads' leads are candidates like the gap check's (hidden until the verifier keeps one), minus any the gap
+  // check or a single run already proposed. A failed read only means fewer candidates.
+  const lens = lensCandidatesOf(lensAnswers, { review, bundle: bundle.value, threats: threats.value, samples: samples.value, taken: g.ok ? g.value.candidates : [] });
+  log('engine.lens', { reviewId: review.id, candidates: lens.candidates.length, failed: lens.failed.join(',') });
+  const candidates = [...(g.ok ? g.value.candidates : []), ...lens.candidates];
   if (!sc.ok) log('engine.surface_failed', { reviewId: review.id, code: sc.error.code });
   else log('engine.surface', { reviewId: review.id, surface: sc.value.surface, calls: sc.value.calls });
   const surface = sc.ok ? sc.value : null;
-  if (g.ok && g.value.candidates.length > 0) {
+  if (candidates.length > 0) {
     // Read again after the model call: a champion may have triaged meanwhile. Only new ids are added.
     const [current, discarded] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.discarded(review.id)]);
     if (!current.ok) return current;
     if (!discarded.ok) return discarded;
     const ids = new Set(current.value.map((t) => t.id));
-    const s = await deps.reviews.saveThreats(review.id, [...current.value, ...g.value.candidates.filter((t) => !ids.has(t.id))], discarded.value);
+    const s = await deps.reviews.saveThreats(review.id, [...current.value, ...candidates.filter((t) => !ids.has(t.id))], discarded.value);
     if (!s.ok) return s;
   }
   if (!g.ok) {
@@ -492,7 +502,7 @@ async function gapCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
     if (g.error.code === 'budget') await tokenBudgetReached(deps, review, 'gap check', cap);
   } else log('engine.gaps', { reviewId: review.id, candidates: g.value.candidates.length, impact: g.value.impact?.impact ?? 'unknown' });
   // A failed gap check stores no judgement at all, so the surface check alone never relaxes a review whose gap check failed.
-  await deps.reviews.saveStage(review.id, 'gaps', g.ok ? 'done' : 'failed', g.ok ? { candidates: g.value.candidates.map((t) => t.id), impact: g.value.impact, surface } : undefined, g.ok ? undefined : g.error.code);
-  await trace(deps, review.id, 'gap_check', g.ok ? 'done' : 'failed', g.ok ? `${g.value.candidates.length} candidate(s)${g.value.impact?.impact === 'none' ? ', no security impact' : ''}${surface?.surface === 'none' ? ', no security surface' : ''}` : g.error.code);
+  await deps.reviews.saveStage(review.id, 'gaps', g.ok ? 'done' : 'failed', g.ok ? { candidates: candidates.map((t) => t.id), impact: g.value.impact, surface } : undefined, g.ok ? undefined : g.error.code);
+  await trace(deps, review.id, 'gap_check', g.ok ? 'done' : 'failed', g.ok ? `${g.value.candidates.length} candidate(s)${lens.candidates.length ? `, ${lens.candidates.length} from the attacker-lens reads` : ''}${g.value.impact?.impact === 'none' ? ', no security impact' : ''}${surface?.surface === 'none' ? ', no security surface' : ''}` : g.error.code);
   return deps.queue.push([{ kind: 'engine', reviewId: review.id, stage: 'verify' }]);
 }

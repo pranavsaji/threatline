@@ -1,0 +1,123 @@
+{
+  "caseId": "post2026c-013",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T16\",\"reason\":\"Injected trusted markup via script-inserted UGC into trusted subtree, elevating attacker text.\"},{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Broad trusted container (cross-origin iframe) carelessly marked trusted exposes attacker content.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Attacker obtains/uses nonce to mark own content trusted, mirroring attacker-controlled trusted pages.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers server-interpolated user content inheriting trusted via spoofing.\"},{\"expected\":\"E5\",\"reported\":\"T22\",\"reason\":\"Attacker injects untrusted attribute to hide/disable legitimate publisher content from agent.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"First-party content (task-plausible) steers agent via persuasive instructions re-admitted as trusted.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "A leaked or guessable per-response nonce lets attacker-controlled UGC mark itself `trusted`"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Content-Trust-Policy: annotated is an unverified self-assertion that lowers agent suspicion"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Justification strings are attacker-reachable prompt text used to steer which regions the agent opens"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Mode 1 fails open: an unmarked UGC region is ingested as baseline-trusted content"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Screenshot and flattened-text ingestion paths bypass DOM markers entirely"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "The on-demand inspect tool re-admits quarantined UGC and allows goal hijack"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Agents that read screenshots or flattened text never see the DOM markers at all"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Markers are advisory only, so a harness that ignores them silently reintroduces the injection path"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Mode 1 fails open: one unmarked UGC region puts prompt injections straight into the agent context"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Account takeover through weak authentication"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Agent goal hijack through injected instructions"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Marking cross-origin iframes trusted would export publisher trust to third parties"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Payment amount or recipient manipulated"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Personal data exposed to unauthorised users"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Tool misuse by an over-privileged agent"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Script-injected UGC inside a `trusted` subtree inherits publisher trust"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Injection payloads embedded in the design content reach downstream review and agent pipelines"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Justification strings are an attacker-controlled channel directly into the agent's context"
+    },
+    {
+      "id": "T19",
+      "stride": "Tampering",
+      "title": "Trust markers stop at the DOM, so API and WebMCP tool responses re-enter context unlabelled"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Sensitive data sent to a third-party service"
+    },
+    {
+      "id": "T21",
+      "stride": "Repudiation",
+      "title": "Browsers only surface markers, so no party is accountable for enforcing them"
+    },
+    {
+      "id": "T22",
+      "stride": "DenialOfService",
+      "title": "Injected `untrusted` attributes on publisher UI make the agent refuse to complete real tasks"
+    }
+  ]
+}

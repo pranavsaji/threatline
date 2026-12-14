@@ -22,6 +22,7 @@
  *     --extract also runs the quarantined injection check (the Engine's first call, core/pipeline.ts engineExtract)
  *     where none is recorded (evals/results/real/<set>/extract/); without it, and without a recording, it is not run.
  *     --surface also runs the security surface check (core/surface.ts) where none is recorded (<set>/surface/).
+ *     --lens also runs the attacker-lens reads (core/lens.ts) where none are recorded (<set>/lens/).
  *     the real-world eval (docs/REAL_EVAL.md, evals/fixtures/real/): public design text with public answers. resume
  *     replays what is recorded and calls the model only for the rest; --repeat n re-runs live into a separate folder
  *     (stability). Writes evals/results/<date>-real-<set>[-repeat-n].md and .json.
@@ -357,7 +358,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
   }
   if (cmd === 'real-eval') {
     const which = flag('set', 'all')!;
-    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign, edge, heldout, heldout2, heldout3, kep2026, neutral, post2026 or all, not "${which.slice(0, 20)}"`);
+    if (which !== 'all' && !REAL_SETS.includes(which as RealSet)) throw new Error(`--set takes positive, expert, benign, edge, heldout, heldout2, heldout3, kep2026, neutral, post2026, neutral2, post2026b, post2026c or all, not "${which.slice(0, 20)}"`);
     const sets: RealSet[] = which === 'all' ? [...REAL_SETS] : [which as RealSet];
     const mode = flag('llm', 'recorded')!;
     if (mode !== 'recorded' && mode !== 'resume' && mode !== 'claude-code') throw new Error('--llm takes recorded, resume or claude-code');
@@ -383,6 +384,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
         ...(has('coverage') ? { coverage: true } : {}),
         ...(has('coverage-check') ? { coverageCheck: true } : {}),
         ...(has('surface') ? { surface: true } : {}),
+        ...(has('lens') ? { lens: true } : {}),
         ...(has('extract') ? { extract: true } : {}),
         onProgress: (d, t) => process.stderr.write(`${set} ${d}/${t}\r`),
       });

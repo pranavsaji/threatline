@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe SecretProviderClass path mapping enabling writes outside intended mount via traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods using SecretProviderClass to fetch external secrets beyond their entitlement/scope.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe path traversal in SecretProviderClass causing driver to write files outside mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods/users obtaining secrets beyond their entitlement via SecretProviderClass scoping gap.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -61,28 +61,48 @@
     },
     {
       "id": "T11",
-      "stride": "Spoofing",
-      "title": "Rogue process on the node impersonates a provider on the Unix Domain Socket"
+      "stride": "ElevationOfPrivilege",
+      "title": "Mounted secret keeps working after rotation, revocation or SecretProviderClass deletion"
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "Compromised out-of-tree provider plugin runs with driver privileges on every node"
+      "stride": "InformationDisclosure",
+      "title": "Secret bytes written to tmpfs can reach disk via node swap, core dumps or node snapshots"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Another container or node-root process overwrites the tmpfs secret files the app reads at startup"
+      "stride": "InformationDisclosure",
+      "title": "Optional sync-to-Kubernetes-Secret widens the audience from one pod to every namespace Secret reader"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Provider or driver unavailability blocks pod startup across every node"
+      "stride": "ElevationOfPrivilege",
+      "title": "Provider name in SecretProviderClass selects an unintended plugin socket on the node"
     },
     {
       "id": "T15",
+      "stride": "Tampering",
+      "title": "Compromised out-of-tree provider or driver artifact ships to every node as a trusted plugin"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Fake provider socket feeds forged secret content into pods"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Malformed SecretProviderClass stalls or crashes the node driver, blocking unrelated pod starts"
+    },
+    {
+      "id": "T18",
       "stride": "InformationDisclosure",
-      "title": "Synced Kubernetes Secret widens who can read external-store secrets"
+      "title": "Secret values leak into driver logs and pod events on mount failure"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Flooding the provider Unix socket blocks secret fetches for all pods on the node"
     }
   ]
 }

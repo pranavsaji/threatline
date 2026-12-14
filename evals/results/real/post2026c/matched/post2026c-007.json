@@ -1,0 +1,138 @@
+{
+  "caseId": "post2026c-007",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T17\",\"reason\":\"Eavesdropping exposes DID and signature/credentials due to no mandated transport confidentiality.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Server not tracking/retiring nonces allows replay of DID responses.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"MITM relays challenge to obtain client's signature for impersonation.\"},{\"expected\":\"E4\",\"reported\":\"T11\",\"reason\":\"Malicious/compromised registry or resolver substitutes fraudulent key material.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat specifically addresses DNS hijacking of did:web.\"},{\"expected\":\"E6\",\"reported\":\"T9\",\"reason\":\"Stolen key keeps authenticating until revocation/rotation is checked.\"},{\"expected\":\"E7\",\"reported\":\"T24\",\"reason\":\"Unbounded nonce state growth from flooding exhausts server memory.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Flooding with random DIDs forces many outbound resolution requests.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Server resolves attacker-supplied DIDs, turning authentication into server-side request forgery"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "No channel or server binding lets an attacker relay a challenge and impersonate the client"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated endpoint abused for resource exhaustion"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Verifiable Presentations are only checked for grammar, so anyone can forge credentials"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Captured DID Response can be replayed: no requirement to retire a used challenge"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Presentation is not bound to the VC/VP challenge nonce or the authenticated DID"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "No algorithm or key-type allowlist: the client's own DID Document selects the signature algorithm"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Every unauthenticated connection triggers an expensive external DID resolution"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Revoked or rotated keys keep working because only DID deactivation is checked"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Raw private key material is handed to the SASL client through a callback"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "No requirement to establish trust in the Verifiable Data Registry serving the DID Document"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Signature does not cover the asserted DID or authorization identity"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Authenticated session can be hijacked because the mechanism protects only the handshake"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Revoked or expired credential keeps granting attribute-based access"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Distinct failure reasons let anyone enumerate which DIDs exist, are deactivated or are provisioned"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Timing of ordered verification steps acts as an oracle even when error text is generic"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Verifiable Presentation carries personal attributes with no mandated confidentiality or log handling"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "VC/VP challenge discloses the server's attribute access policy to any caller"
+    },
+    {
+      "id": "T19",
+      "stride": "ElevationOfPrivilege",
+      "title": "Un-canonicalised percent-encoded DID lets one key map to several authorization identity strings"
+    },
+    {
+      "id": "T20",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any self-minted did:key authenticates, so SASL success implies an account exists"
+    },
+    {
+      "id": "T21",
+      "stride": "DenialOfService",
+      "title": "DID Document with many authentication verification methods forces thousands of signature checks"
+    },
+    {
+      "id": "T22",
+      "stride": "DenialOfService",
+      "title": "Verifiable Presentation JSON-LD @context is dereferenced, giving remote fetch and parser blow-up"
+    },
+    {
+      "id": "T23",
+      "stride": "Repudiation",
+      "title": "No required record of which DID authenticated, so actions cannot be attributed"
+    },
+    {
+      "id": "T24",
+      "stride": "DenialOfService",
+      "title": "Global nonce uniqueness forces unbounded challenge state an attacker can grow"
+    },
+    {
+      "id": "T25",
+      "stride": "Tampering",
+      "title": "Client verification tells implementers to check a challenge signature the challenge grammar does not contain"
+    }
+  ]
+}

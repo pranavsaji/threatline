@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-010",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"### New server-server endpoint\\n\\nIn order to facilitate a reasonably different response body to the existing, the version of the\\nendpoint is bumped, although its shape remains familiar:\\n`GET /_matrix/federation/v2/query/directory`\",\"change\":\"Adds a new authenticated federation endpoint that any remote homeserver can call, including for aliases the receiving server does not own.\"},{\"kind\":\"permission\",\"quote\":\"Currently, if a homeserver receives a request for an alias which does not belong to it, the request\\nis refused, returning an error code. If this proposal is implemented, the behaviour of queries is\\ninstead changed\",\"change\":\"Remote servers can now make a server answer directory queries for aliases owned by third parties, acting as a proxy on their behalf.\"},{\"kind\":\"secrets\",\"quote\":\"The server MUST then [sign the response][signing], before returning it.\",\"change\":\"Extends use of the server's ed25519 signing keys to a new class of signed directory responses and error responses, including key-expiry handling.\"},{\"kind\":\"protective_check\",\"quote\":\"If the sending server receives a signed response, it MUST [verify the signature][sig-verify] of the\\nauthoritative server (signatures from other servers are ignored).\",\"change\":\"Introduces signature and expiry validation as the sole protection against untrusted proxies forging alias-to-room-ID mappings.\"},{\"kind\":\"untrusted_input\",\"quote\":\"If the sending server is unable to reach the room alias server, it MAY attempt to contact other\\nservers it trusts (for example, configured notary servers).\",\"change\":\"A homeserver now fetches and caches alias resolution data (room IDs and server lists used for joining) from third-party servers that are not authoritative.\"},{\"kind\":\"isolation\",\"quote\":\"this means a second degree server is allowed to serve the response a first-degree\\nproxy server gave it, provided it is still fresh.\",\"change\":\"Cached, transitively relayed responses from other servers become data this server serves to its own clients and other federated servers.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

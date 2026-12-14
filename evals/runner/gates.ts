@@ -57,6 +57,7 @@ export function gatedDirs(): GatedDir[] {
         ['coverage-check', 'coverage-check'],
         ['extract', 'extract'],
         ['surface', 'surface'],
+        ['lens', 'lens'],
         ['matched', 'match'],
       ] as const
     ).map(([leaf, stage]) => ({ dir: join(RESULTS, 'real', set, leaf), stage })),

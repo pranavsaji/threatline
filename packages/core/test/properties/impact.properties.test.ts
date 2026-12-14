@@ -60,7 +60,22 @@ describe('applyChangeImpact properties (docs/REAL_EVAL.md, advisory threats)', (
             return;
           }
           if (!u.advisory) return;
+          // An attacker-lens threat the verifier kept is listed for information at any severity, like the full model.
+          if (u.advisory.kind === 'lens') {
+            expect(t.foundBy).toBe('lens');
+            expect(t.state).toBe('accepted');
+            expect(t.origin).not.toBe('baseline');
+            expect(o.injectionSuspected).toBe(false);
+            return;
+          }
           expect(u.severity).not.toBe('Critical');
+          if (u.advisory.kind === 'single_run') {
+            expect(t.foundBy).toBe('single_run');
+            expect(t.state).toBe('accepted');
+            expect(t.origin).not.toBe('baseline');
+            expect(o.injectionSuspected).toBe(false);
+            return;
+          }
           const doubted =
             t.state === 'needs_human' &&
             t.verification?.keep === false &&
@@ -108,6 +123,7 @@ describe('applyChangeImpact properties (docs/REAL_EVAL.md, advisory threats)', (
           const relaxed = g.state === 'covered' && marked[n]!.state !== 'covered';
           if (!relaxed) return;
           if (t.foundBy === 'coverage') return; // listed for completeness, never gating, at any severity
+          if (t.foundBy === 'lens' && marked[n]!.advisory?.kind === 'lens') return; // likewise, kept attacker-lens reads
           expect(t.severity).not.toBe('Critical');
           // A triaged threat keeps only a mark it already had; it never gains one here.
           if (o.triaged?.has(t.id)) expect(marked[n]).toBe(t);
@@ -162,8 +178,16 @@ describe('gateThreats properties (suppressions and advisory marks at the gate)',
             expect(t.state).toBe('accepted');
             return;
           }
+          if (a!.kind === 'lens' && t.severity === 'Critical') {
+            expect(t.foundBy).toBe('lens');
+            expect(t.origin).not.toBe('baseline');
+            expect(t.state).toBe('accepted');
+            return;
+          }
           expect(t.severity).not.toBe('Critical');
           expect(t.origin === 'baseline').toBe(a!.kind === 'rules');
+          // A one-run or attacker-lens mark relaxes only a threat that stage raised (a forged mark relaxes nothing).
+          if (a!.kind === 'single_run' || a!.kind === 'lens') expect(t.foundBy).toBe(a!.kind);
           if (t.state === 'needs_human') {
             expect(a!.kind).toBeUndefined();
             expect(t.verification?.keep).toBe(false);

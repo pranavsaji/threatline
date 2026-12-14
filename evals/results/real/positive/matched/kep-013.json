@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Best match: cross-namespace grant weakens isolation via overbroad wildcard namespace access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Weak/inconsistent per-controller enforcement of cross-namespace grants erodes namespace isolation boundaries.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -66,33 +66,48 @@
     },
     {
       "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Read access is only checked when the grant is written, so grants outlive the author's permission"
+      "stride": "Spoofing",
+      "title": "Deleted and recreated namespace inherits grants aimed at a previous tenant"
     },
     {
       "id": "T13",
-      "stride": "InformationDisclosure",
-      "title": "Cross-namespace data source lets a dev namespace take a permanent copy of production data"
+      "stride": "ElevationOfPrivilege",
+      "title": "Author's read access is checked only at create/update, so grants outlive the author's permission"
     },
     {
       "id": "T14",
       "stride": "ElevationOfPrivilege",
-      "title": "Group default flips from the Gateway group to core when old grants are carried over"
+      "title": "Old Gateway API ReferenceGrant group still grants the same access without the new checks"
     },
     {
       "id": "T15",
-      "stride": "Repudiation",
-      "title": "Usage records in an unwatched ReferenceGrantUse resource can be forged or suppressed"
+      "stride": "ElevationOfPrivilege",
+      "title": "Empty Group defaults differently in old and new versions, silently widening a grant to core resources"
     },
     {
       "id": "T16",
-      "stride": "DenialOfService",
-      "title": "Concurrent status writes by many controllers hammer the API server for a hot grant"
+      "stride": "Spoofing",
+      "title": "Granted TLS Secret lets the From tenant serve traffic under the certificate's identity"
     },
     {
       "id": "T17",
+      "stride": "Tampering",
+      "title": "To.Name binds by name only, so deleting and recreating the referent swaps what consumers get"
+    },
+    {
+      "id": "T18",
+      "stride": "ElevationOfPrivilege",
+      "title": "A grant cannot be scoped to one controller, so every controller that implements ReferenceGrant honours it"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Status usage counters on a widely watched resource cause write storms on the API server"
+    },
+    {
+      "id": "T20",
       "stride": "InformationDisclosure",
-      "title": "Grant warnings let a low-privileged user enumerate which APIs the cluster serves"
+      "title": "ReferenceGrant objects expose a cluster-wide map of which namespaces hold sensitive resources"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-004",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Atomic-trust clause forces honouring X-Forwarded-Host; concrete URI/authority poisoning distinct from prefix-only threats\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design itself names shared secret as trusted-proxy verification; extracted token grants full intermediary authority across services\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Bare '/' prefix concatenation producing '//' is a specific spec artifact enabling protocol-relative redirect\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states issuer/base-path mismatch breaks token and redirect validation; concrete auth disruption, reach limited\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design mandates prefix in servers[].url; forged prefix steers Swagger console credentials to attacker base\",\"severity\":\"High\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Same forged-prefix reflection into generated links as already-listed base href/asset link tampering; same fix\",\"duplicateOf\":\"T5\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Attacker only causes rejection of own requests; no mechanism given to deny other users\",\"duplicateOf\":\"T4\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "caseId": "post2026c-005",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both: forged messages impersonating another member via unsigned wire formats, no signature check.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers KCI where compromised Alice state forges message claiming Bob's index.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses ratchet desynchronization via forged sender leaf index messages.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both describe lack of post-compromise security due to no update path in OC commits.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Any group member can forge messages and commits as another member because signatures are not sent or checked"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Commit sender picks which old source-group epoch supplies its capabilities and signature key"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "All OC key material is chosen unilaterally by the creator with no contribution from the recipient"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Opportunistic Channels never heal after compromise because commits carry no update path"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unbounded OC creation from bootstrap messages exhausts a recipient's state"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "A ReInit commit permanently bricks an Opportunistic Channel"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Source-group committer can require unsigned WireFormats, disabling signature checks for members who never supported them"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Replayed OCBootstrap resurrects a deleted channel with keys the attacker or creator already holds"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "An OC cannot be closed to a peer removed or revoked in the source group"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Unsigned bootstrap payload can be confused with other targeted message payloads"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "OC state is not cryptographically bound to the source group and epoch that authenticated it"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Member self-declares supported_wire_formats to force unsigned application messages on its peers"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "group_id squatting pre-empts a peer's ability to bootstrap an OC"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Cleartext group_id and epoch on OC messages expose that a private 1:1 channel exists"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Resumption PSK proposals in unsigned public commits reveal which other groups the pair shares"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Bootstrap rejection on group_id collision acts as an oracle for the recipient's group ids"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Receipt traffic on an OC leaks read and delivery behaviour by timing and volume"
+    },
+    {
+      "id": "T18",
+      "stride": "Spoofing",
+      "title": "Capability source may name a group the peer cannot inspect, so claimed LeafNodes are unverifiable"
+    },
+    {
+      "id": "T19",
+      "stride": "Repudiation",
+      "title": "No signature on OC messages leaves no evidence of who sent what"
+    },
+    {
+      "id": "T20",
+      "stride": "Spoofing",
+      "title": "Authentication Service decides which LeafNode is the peer, so a bad mapping silently substitutes the peer"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "OC cipher suite is inherited from the source group, so a weak source group weakens every derived channel"
+    },
+    {
+      "id": "T22",
+      "stride": "DenialOfService",
+      "title": "Commit naming a resumption PSK the peer cannot resolve permanently stalls the channel"
+    },
+    {
+      "id": "T23",
+      "stride": "DenialOfService",
+      "title": "Capability sources pin arbitrary old source-group epochs, forcing unbounded retention"
+    },
+    {
+      "id": "T24",
+      "stride": "Tampering",
+      "title": "Nothing stops an OC commit from rewriting required_wire_formats"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic/arbitrary tunnel to undefined control-plane destinations beyond KAS.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic tunnel reaching arbitrary control-plane destinations beyond intended KAS target.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -67,27 +67,42 @@
     {
       "id": "T12",
       "stride": "Tampering",
-      "title": "Rewriting the kubernetes default service endpoints redirects every pod's API traffic"
+      "title": "Repointing the Kubernetes default service endpoints at the agent allows interception of all in-cluster API traffic"
     },
     {
       "id": "T13",
-      "stride": "Spoofing",
-      "title": "Agent does not verify the Konnectivity Server, so a rogue server can terminate node-to-KAS tunnels"
+      "stride": "Tampering",
+      "title": "Operator-chosen bind-address can shadow an existing in-node service or pod IP"
     },
     {
       "id": "T14",
-      "stride": "ElevationOfPrivilege",
-      "title": "No revocation path for node-provisioned tunnel credentials leaves decommissioned nodes with master-network access"
+      "stride": "InformationDisclosure",
+      "title": "kubernetes default service Endpoints publishes the agent's internal proxy address to every pod"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "Server-side per-connection dialling turns node traffic into connection pressure on the KAS secure-port"
+      "stride": "Tampering",
+      "title": "Shared private IP is routable in the node network, so a node without the dummy interface is hijacked"
     },
     {
       "id": "T16",
-      "stride": "Repudiation",
-      "title": "Node-side proxy configuration changes leave no cluster-visible record"
+      "stride": "ElevationOfPrivilege",
+      "title": "Feature gate exists only on the agent, so a server with the feature off still honours agent-initiated DIAL_REQ"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "DNS name in --target is resolved at dial time, so poisoning redirects all node-to-KAS traffic"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "KAS sees all node traffic from the Konnectivity Server, defeating per-client throttling and source restrictions"
+    },
+    {
+      "id": "T19",
+      "stride": "Spoofing",
+      "title": "No rotation or revocation path for the agent tunnel credential, so a stolen one works forever"
     }
   ]
 }

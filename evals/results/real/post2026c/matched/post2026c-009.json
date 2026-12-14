@@ -1,0 +1,158 @@
+{
+  "caseId": "post2026c-009",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers a member forging a valid payload under a known FK.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat discusses single-device compromise defeating Virtual Client multi-device model.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both describe key-reuse mode leaving removed members/servers able to decrypt via retained FK.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat matches removed server retaining valid transport credential pending revocation.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat addresses retained previous Group Key weakening forward secrecy specifically.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat matches removal latency being bounded by admin availability specifically.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "A newly added member immediately receives keys to every file ever shared with the group"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "A user's home server holds their signing keys and can act as that user, including as an admin"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "One compromised admin can appoint more admins and make the takeover permanent"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Removed members keep the file key in key-reuse mode and can still decrypt the resource"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "The single Group Owner Server can block all membership changes, including removing a compromised member"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Any member server can overwrite the stored wrapped file key for a resource it does not own"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Encryption is optional and can be silently omitted from a federation share"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Rejoin pairs let any member replace another user's leaf without admin approval"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Cipher suite chosen from member-supplied KeyPackage capabilities, with no minimum strength floor"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Server-signed membership grants and revocations cannot be attributed to the human admin who approved them"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Any federated server can enumerate which accounts exist via the KeyPackage endpoint"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Any federated server can flood admin proposal queues with distinct signed proposals"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "MLS basic credentials have no verifiable binding, so a member server can mint a leaf for any address in its domain"
+    },
+    {
+      "id": "T14",
+      "stride": "Spoofing",
+      "title": "Reused last-resort KeyPackages let a stolen init key open Welcome messages for many groups"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "KeyPackage exhaustion blocks group additions and forces last-resort key reuse"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "A recycled OCM Address inherits group membership, keys and admin rights of the previous holder"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "A single member server floods every other member server with share notifications and FK messages"
+    },
+    {
+      "id": "T18",
+      "stride": "ElevationOfPrivilege",
+      "title": "An admin facing removal front-runs the epoch by committing its own Commit first"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Epoch change forces every sending server to publish a full inventory of its shares to all member servers"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Rejection reasons on the KeyPackage endpoint map a server's federation allow-list and block-list"
+    },
+    {
+      "id": "T21",
+      "stride": "InformationDisclosure",
+      "title": "Last-resort KeyPackage fallback leaks a user's group-joining activity"
+    },
+    {
+      "id": "T22",
+      "stride": "Tampering",
+      "title": "Failover produces two Group Owner Servers and a forked epoch with two group keys"
+    },
+    {
+      "id": "T23",
+      "stride": "DenialOfService",
+      "title": "Attacker-chosen senderDomain drives unauthenticated discovery fetches to arbitrary hosts"
+    },
+    {
+      "id": "T24",
+      "stride": "InformationDisclosure",
+      "title": "Any single member server holds the group key and every wrapped file key, so its compromise exposes all group files"
+    },
+    {
+      "id": "T25",
+      "stride": "Spoofing",
+      "title": "Hijacking a server's discovery document or jwksUri lets an attacker mint validated KeyPackages for its users"
+    },
+    {
+      "id": "T26",
+      "stride": "Tampering",
+      "title": "Per-server credential updates go to one Member Server only, letting a sender give different servers different transport…"
+    },
+    {
+      "id": "T27",
+      "stride": "InformationDisclosure",
+      "title": "Every member server learns the full cross-domain membership roster from the ratchet tree"
+    },
+    {
+      "id": "T28",
+      "stride": "ElevationOfPrivilege",
+      "title": "Auto-committed Update proposals let a stolen leaf key be rotated to an attacker key with no admin review"
+    },
+    {
+      "id": "T29",
+      "stride": "Repudiation",
+      "title": "No record of whether a sending server used re-encryption or key-reuse, so admins cannot prove a removal took effect"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe unparsable selectors causing authorizer fallback to unscoped allow while request still runs.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Both describe clients sending selectors on verbs that don't honor them, trusted by apiserver, enabling broader access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both cover unparsable selectors causing authorizer fallback to unscoped allow, elevating privilege.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Both cover selectors sent on verbs that don't honor them being silently dropped/misused.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,43 +51,63 @@
     },
     {
       "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Node authorizer tightening denies list/watch to node clients that do not send the nodeName selector during rollout"
+    },
+    {
+      "id": "T10",
       "stride": "Tampering",
       "title": "Labels change between the label-selector authorization decision and the list or deleteCollection it scopes"
     },
     {
-      "id": "T10",
-      "stride": "Spoofing",
-      "title": "SAR clients are told the apiserver trusts whatever verb/selector combination they send"
-    },
-    {
       "id": "T11",
-      "stride": "ElevationOfPrivilege",
-      "title": "v1beta1 SAR translation can drop selectors, so a v1beta1 webhook sees an unscoped request"
+      "stride": "Tampering",
+      "title": "Selectors are silently dropped for verbs that do not honour them, so SAR clients check the wrong request"
     },
     {
       "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Crafted selector makes webhook matchConditions not match, skipping the authorizer entirely"
+      "stride": "Tampering",
+      "title": "Ignoring unknown selector operators assumes selectors can only narrow access, which selector-scoped grants break"
     },
     {
       "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Node authorizer is only tightened for list and watch, leaving deletecollection pod requests unscoped"
+      "stride": "Spoofing",
+      "title": "Node credential keeps selector-scoped pod access after the node name is reassigned"
     },
     {
       "id": "T14",
-      "stride": "ElevationOfPrivilege",
-      "title": "CEL policies check verb/selector pairs the apiserver will never honour, granting more than intended"
+      "stride": "InformationDisclosure",
+      "title": "Query selectors are disclosed to every configured authorization webhook"
     },
     {
       "id": "T15",
       "stride": "ElevationOfPrivilege",
-      "title": "Verb list for selectors can grow, so existing webhooks silently mis-authorize new selector-bearing verbs"
+      "title": "v1beta1 SubjectAccessReview path drops the new selector fields, so the same check returns a wider allow"
     },
     {
       "id": "T16",
+      "stride": "Spoofing",
+      "title": "Proxy client checks a narrow selector then forwards a different, broader query"
+    },
+    {
+      "id": "T17",
+      "stride": "ElevationOfPrivilege",
+      "title": "Selector format differs per API version, so a selector-scoped grant means something else on another version"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Selector string built by concatenation in CEL authorizer lets attacker-controlled values widen the check"
+    },
+    {
+      "id": "T19",
       "stride": "InformationDisclosure",
-      "title": "Selectors sent to external authorization webhooks leak node names and label values"
+      "title": "Authorization webhook reachable by other clients becomes a permission oracle including selector policy"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "SelfSubjectAccessReview with selectors lets any user enumerate selector-scoped policy and node names"
     }
   ]
 }

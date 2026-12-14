@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"User-controlled persona/system prompt override forces unintended LLM behavior, bypassing controls.\"},\n{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Injected instructions persist via replayed chat history, manipulating LLM into harmful behavior across turns.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat involves compromised LLM plugins/agents enabling unauthorized access.\"},\n{\"expected\":\"E4\",\"reported\":\"T7\",\"reason\":\"Unsanitized model output rendered in app enables injected active content/exfiltration, matching XSS/code injection.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers malicious LLM output triggering downstream command injection.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat describes LLM output payloads causing remote code execution in downstream functions.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No training/fine-tuning pipeline or insider data-poisoning threat reported; architecture has no training step.\"},\n{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat on tampering with training pipelines; none exist in this RAG architecture.\"},\n{\"expected\":\"E9\",\"reported\":\"T4\",\"reason\":\"Scripted/bot requests overwhelm Bedrock inference, reducing availability for legitimate users.\"},\n{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat describes abuse of a request-batching/queuing system specifically.\"},\n{\"expected\":\"E11\",\"reported\":\"T18\",\"reason\":\"Unbounded embedding triggers from uploads drive Bedrock cost and resource exhaustion, a denial-of-wallet pattern.\"},\n{\"expected\":\"E12\",\"reported\":\"T15\",\"reason\":\"Code execution via dependency flaw in ECS/Lambda leads to unauthorized access to systems/data.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No training-data-supplier threat; architecture has no model training/fine-tuning stage.\"},\n{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No reported threat about deprecated third-party inference API vulnerabilities.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat on training-data memorization/model inversion; no fine-tuning on confidential data described.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat about insufficient anonymization of training/fine-tuning datasets.\"},\n{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat about overfitting/memorization exposing training data via membership inference.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat about third-party plugin vulnerabilities causing RCE.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat about insecure plugin coding practices bypassing security controls.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No reported threat about overprivileged plugins/tools being abused for privilege escalation.\"},\n{\"expected\":\"E21\",\"reported\":null,\"reason\":\"No reported threat involves LLM agents with external-system permissions in multi-agent context.\"},\n{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No reported threat about automated systems acting on unconstrained LLM outputs causing error/bias propagation.\"},\n{\"expected\":\"E23\",\"reported\":null,\"reason\":\"No reported threat about excessive LLM functional capabilities causing unauthorized operations under ambiguous instructions.\"},\n{\"expected\":\"E24\",\"reported\":null,\"reason\":\"No reported threat addresses user over-reliance on biased/incorrect LLM recommendations.\"},\n{\"expected\":\"E25\",\"reported\":null,\"reason\":\"No reported threat addresses propagation of erroneous info from user over-dependence on outputs.\"},\n{\"expected\":\"E26\",\"reported\":null,\"reason\":\"No reported threat covers exfiltration of proprietary model artifacts from insecure environments.\"},\n{\"expected\":\"E27\",\"reported\":null,\"reason\":\"No reported threat covers insider exfiltration of model artifacts for shadow-model training.\"},\n{\"expected\":\"E28\",\"reported\":null,\"reason\":\"No reported threat describes crafted-query extraction of proprietary knowledge via inference API.\"},\n{\"expected\":\"E29\",\"reported\":\"T8\",\"reason\":\"Poisoned knowledge base documents cause the assistant to give incorrect/malicious information, matching corrupted RAG source.\"},\n{\"expected\":\"E30\",\"reported\":\"T13\",\"reason\":\"Unredacted PII persisted in chat history accessible to staff/support matches internal exposure of customer details.\"},\n{\"expected\":\"E31\",\"reported\":null,\"reason\":\"No reported threat covers multimodal (image/audio) hidden instructions bypassing text-based controls.\"},\n{\"expected\":\"E32\",\"reported\":null,\"reason\":\"No reported threat covers embedding inversion attacks extracting source info from vector space.\"},\n{\"expected\":\"E33\",\"reported\":null,\"reason\":\"No reported threat addresses multi-tenant vector DB isolation failure causing cross-tenant leakage.\"},\n{\"expected\":\"E34\",\"reported\":null,\"reason\":\"No reported threat covers extraction of system prompt/internal details via crafted queries.\"},\n{\"expected\":\"E35\",\"reported\":null,\"reason\":\"No reported threat covers compromised LoRA adapters introducing backdoors.\"},\n{\"expected\":\"E36\",\"reported\":null,\"reason\":\"No reported threat covers malicious code injection during model merging/conversion.\"},\n{\"expected\":\"E37\",\"reported\":null,\"reason\":\"No reported threat covers model distillation via strategic querying of the API.\"}\n]}",
+      "text": "{\"matches\":[\n{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Client controls system prompt/persona, overriding configured behavioral controls via crafted input.\"},\n{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Injected instructions embedded in content (replayed history) manipulate LLM into harmful persistent behavior.\"},\n{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers compromised LLM plugins/agents enabling unauthorized access.\"},\n{\"expected\":\"E4\",\"reported\":\"T7\",\"reason\":\"Unsanitized model output rendered in NextJS app enables XSS/code execution in browser.\"},\n{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat covers malicious LLM output triggering command injection in downstream functions.\"},\n{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers LLM-crafted payloads causing remote code execution downstream.\"},\n{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat covers internal actor poisoning training/fine-tuning data.\"},\n{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat covers tampering with training pipelines by internal actor.\"},\n{\"expected\":\"E9\",\"reported\":\"T4\",\"reason\":\"Scripted/bot requests overwhelm Bedrock inference capacity, denying service to legitimate users.\"},\n{\"expected\":\"E10\",\"reported\":null,\"reason\":\"No reported threat covers abuse of request batching/queued job systems.\"},\n{\"expected\":\"E11\",\"reported\":null,\"reason\":\"No distinct reported threat on denial-of-wallet cost attack separate from T4's availability focus.\"},\n{\"expected\":\"E12\",\"reported\":null,\"reason\":\"No reported threat covers compromised upstream open-source dependencies.\"},\n{\"expected\":\"E13\",\"reported\":null,\"reason\":\"No reported threat covers untrusted data supplier degrading model via training data.\"},\n{\"expected\":\"E14\",\"reported\":null,\"reason\":\"No reported threat covers deprecated third-party LLM inference API vulnerabilities.\"},\n{\"expected\":\"E15\",\"reported\":null,\"reason\":\"No reported threat covers training on confidential data causing model inversion exposure.\"},\n{\"expected\":\"E16\",\"reported\":null,\"reason\":\"No reported threat covers insufficient anonymization of training/fine-tuning datasets.\"},\n{\"expected\":\"E17\",\"reported\":null,\"reason\":\"No reported threat covers overfitting/memorization causing membership inference attacks.\"},\n{\"expected\":\"E18\",\"reported\":null,\"reason\":\"No reported threat covers third-party LLM plugin vulnerabilities causing RCE.\"},\n{\"expected\":\"E19\",\"reported\":null,\"reason\":\"No reported threat covers insecure plugin coding practices bypassing security controls.\"},\n{\"expected\":\"E20\",\"reported\":null,\"reason\":\"No reported threat covers overprivileged LLM plugins/tools causing privilege escalation.\"},\n{\"expected\":\"E21\",\"reported\":null,\"reason\":\"No reported threat covers LLM agents with external system permissions causing damage.\"},\n{\"expected\":\"E22\",\"reported\":null,\"reason\":\"No reported threat covers automated systems acting on unconstrained LLM outputs propagating bias.\"},\n{\"expected\":\"E23\",\"reported\":null,\"reason\":\"No reported threat covers excessive LLM functional capabilities causing unauthorized operations.\"},\n{\"expected\":\"E24\",\"reported\":null,\"reason\":\"No reported threat covers user overreliance on biased LLM recommendations causing harm.\"},\n{\"expected\":\"E25\",\"reported\":null,\"reason\":\"No reported threat covers overdependence on LLM outputs propagating erroneous info.\"},\n{\"expected\":\"E26\",\"reported\":null,\"reason\":\"No reported threat covers exfiltration of proprietary model artifacts from insecure environments.\"},\n{\"expected\":\"E27\",\"reported\":null,\"reason\":\"No reported threat covers internal actor exfiltrating model artifacts for shadow model training.\"},\n{\"expected\":\"E28\",\"reported\":\"T13\",\"reason\":\"Crafted prompt extracts retrieved proprietary documents/content the user shouldn't access.\"},\n{\"expected\":\"E29\",\"reported\":\"T8\",\"reason\":\"Poisoned RAG knowledge base documents cause chatbot to give incorrect/malicious answers.\"},\n{\"expected\":\"E30\",\"reported\":\"T14\",\"reason\":\"Internal access to stored chat history/logs exposes unredacted personal customer data.\"},\n{\"expected\":\"E31\",\"reported\":null,\"reason\":\"No reported threat covers multimodal hidden instructions bypassing text-based controls.\"},\n{\"expected\":\"E32\",\"reported\":null,\"reason\":\"No reported threat covers embedding inversion attacks extracting source info from vector space.\"},\n{\"expected\":\"E33\",\"reported\":null,\"reason\":\"No reported threat covers cross-tenant leakage in multi-tenant vector database.\"},\n{\"expected\":\"E34\",\"reported\":null,\"reason\":\"System prompt extraction covered by T13 but already matched to E28; no distinct match remains.\"},\n{\"expected\":\"E35\",\"reported\":null,\"reason\":\"No reported threat covers compromised LoRA adapter introducing backdoors.\"},\n{\"expected\":\"E36\",\"reported\":null,\"reason\":\"No reported threat covers malicious code injection during model merging/conversion.\"},\n{\"expected\":\"E37\",\"reported\":null,\"reason\":\"No reported threat covers model distillation via strategic API queries.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -72,37 +72,62 @@
     {
       "id": "T13",
       "stride": "InformationDisclosure",
-      "title": "Unredacted prompts and PII-bearing answers are persisted in chat history"
+      "title": "Prompt injection in the user's question exfiltrates retrieved internal content and the system prompt"
     },
     {
       "id": "T14",
-      "stride": "Spoofing",
-      "title": "Anyone self-registering in the Cognito user pool becomes an internal-knowledge user"
+      "stride": "InformationDisclosure",
+      "title": "Unredacted prompts and PII-bearing answers are persisted in chat history"
     },
     {
       "id": "T15",
-      "stride": "ElevationOfPrivilege",
-      "title": "Compromised ECS/Lambda role reads every tenant's chat history and the whole vector store"
+      "stride": "Spoofing",
+      "title": "Cognito tokens keep working after an account is disabled, deleted or its password is reset"
     },
     {
       "id": "T16",
-      "stride": "InformationDisclosure",
-      "title": "Knowledge base S3 bucket read directly, bypassing the assistant entirely"
+      "stride": "Tampering",
+      "title": "A knowledge-base contributor can overwrite or delete other teams' S3 documents and silently remove answers"
     },
     {
       "id": "T17",
       "stride": "InformationDisclosure",
-      "title": "Guardrail failure or throttling makes the pipeline fall through unredacted"
+      "title": "Deleted or updated source documents live on as stale copies in the vector index"
     },
     {
       "id": "T18",
-      "stride": "DenialOfService",
-      "title": "S3 uploads drive unbounded embedding cost in the data preparation pipeline"
+      "stride": "Spoofing",
+      "title": "Social media and messaging channels reach the same backend without Cognito identity"
     },
     {
       "id": "T19",
+      "stride": "Spoofing",
+      "title": "Credential stuffing against the public Cognito login takes over accounts on the internal assistant"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Internal knowledge base in S3 can be read directly, bypassing the assistant entirely"
+    },
+    {
+      "id": "T21",
+      "stride": "InformationDisclosure",
+      "title": "Unredacted internal content and prompts leave the account to the Bedrock model endpoint"
+    },
+    {
+      "id": "T22",
+      "stride": "DenialOfService",
+      "title": "S3 upload storm drives the embedding Lambda and Titan calls until ingestion and chat both stall"
+    },
+    {
+      "id": "T23",
       "stride": "Repudiation",
-      "title": "No record of who added or changed a knowledge base document"
+      "title": "No record ties an indexed document chunk back to who uploaded it"
+    },
+    {
+      "id": "T24",
+      "stride": "DenialOfService",
+      "title": "Layer 7 flood through the public load balancer exhausts the Fargate chat tier"
     }
   ]
 }

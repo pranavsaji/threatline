@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-012",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"2. Add preregistration request - for any other caller, requires a `176` byte input, the validator's public key concatenated with withdrawal credentials and a BLS signature.\",\"change\":\"Any party can now call a new permissionless system predeploy to enqueue preregistration requests that enter consensus state.\"},{\"kind\":\"secrets\",\"quote\":\"if not bls.Verify(pubkey, signing_root, signature):\\n        return\",\"change\":\"Adds a new BLS signature verification with a dedicated signing domain as the sole authorization for binding a pubkey to withdrawal credentials.\"},{\"kind\":\"permission\",\"quote\":\"Submission is permissionless, and the BLS signature is the sole authorization mechanism.\",\"change\":\"The validator key holder gains the ability to pre-bind withdrawal credentials, changing who controls which credentials a deposit for that pubkey may use.\"},{\"kind\":\"protective_check\",\"quote\":\"if deposit_request.withdrawal_credentials != pre_reg.withdrawal_credentials:\\n            return # Withdrawal credentials mismatch: reject\",\"change\":\"Alters deposit admission so that funders' deposits with non-matching credentials are permanently rejected, protecting funders from front-running key holders.\"},{\"kind\":\"untrusted_input\",\"quote\":\"domain = compute_domain(\\n        DOMAIN_PREREGISTRATION,\\n        genesis_validators_root=state.genesis_validators_root,\\n    )\",\"change\":\"The consensus layer parses and cryptographically interprets attacker-supplied 176-byte request records dequeued from the EL queue.\"},{\"kind\":\"isolation\",\"quote\":\"A system call with non-empty calldata dequeues requests as usual but then stores `EXCESS_INHIBITOR` into the excess slot, disabling the queue: subsequent preregistration requests revert\",\"change\":\"Adds a privileged SYSTEM_ADDRESS-only control path that can disable or re-enable the request queue for all users.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

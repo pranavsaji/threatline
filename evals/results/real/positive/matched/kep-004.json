@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Authorized log-reader abuses opt-in field to direct apiserver to attacker-controlled node/log endpoint.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Attacker-controlled Node object address redirects apiserver's log fetch to chosen endpoint, matching E1's exfiltration attack.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -48,6 +48,41 @@
       "id": "T8",
       "stride": "InformationDisclosure",
       "title": "Secrets inside pod logs are streamed to an unauthenticated endpoint"
+    },
+    {
+      "id": "T9",
+      "stride": "Spoofing",
+      "title": "Node that controls its own Node object address redirects the log fetch, and TLS skip removes the last check"
+    },
+    {
+      "id": "T10",
+      "stride": "ElevationOfPrivilege",
+      "title": "Revoked or expired kubelet serving certificate keeps working, so a cut-off node is still trusted"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Attacker breaks certificate renewal to force responders onto the insecure path"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Apiserver hands its client certificate and CA chain to an unverified endpoint"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Insecure transport produced per request may be cached and reused for verified log fetches"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Impostor backend learns the exact pod, namespace and container being investigated"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "Opt-in risk acceptance has no recorded owner or justification"
     }
   ]
 }
