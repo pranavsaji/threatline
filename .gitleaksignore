@@ -6,3 +6,6 @@ ed7008434d1f1bf1a93badf9b0b3c904b68ed8ab:evals/results/real/heldout/recorded/ben
 907c3159d0203b41704171bd32ceed4ee48bfadb:apps/core/ui/test/ci-verification.test.tsx:generic-api-key:20
 907c3159d0203b41704171bd32ceed4ee48bfadb:apps/github-action/test/ci-bundle.test.ts:generic-api-key:14
 907c3159d0203b41704171bd32ceed4ee48bfadb:apps/github-action/test/ci-report.test.ts:generic-api-key:9
+# The held-out eval input quotes an IETF draft (draft-ietf-oauth-deferred-token-response-01), whose non-normative example
+# request to server.example.com carries a sample client_notification_token. Public example text, not a credential.
+a8820a0a1a38516b816fdfc27372ee2753b5bdfb:evals/fixtures/real/post2026.json:generic-api-key:340
