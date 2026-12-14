@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-022",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote concerns kernel memory reservation; no personal data or customer records in this design.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Quotes confirm explicit quantity accepted on any platform with no ceiling, disabling machine-state validation; needs node-config privilege.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm re-baseline overwrites the only persisted baseline, destroying evidence of prior machine state; harm is forensic.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm zeroed/absent iomem entries keep exact comparison, so expected drift protection silently absent and nodes crash-loop NotReady.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Quotes confirm per-node Reserved deliberately uncompared, allowing mismatched NUMA split to pass and be re-baselined.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Bound derived from procfs span; a privileged workload shimming /proc could inflate tolerance; needs privileged node position.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Quotes confirm ~119 MiB regular-memory loss tolerated and re-baselined, breaking pinned-memory guarantees silently.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Same re-baseline ratcheting across reboots already covered by T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Quotes confirm unknown/rejected options abort kubelet start; fleet rollout on ungated nodes causes mass NotReady; needs admin action.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

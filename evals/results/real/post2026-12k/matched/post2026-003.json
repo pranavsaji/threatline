@@ -1,0 +1,108 @@
+{
+  "caseId": "post2026-003",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T19\",\"reason\":\"PodCheckpoint.status exposes GPU driver/model inventory to readers.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Checkpoint archive captures full GPU memory and driver state, sensitive workload data.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers checkpoint/image selecting an arbitrary host helper or plugin path.\"},{\"expected\":\"E4\",\"reported\":\"T16\",\"reason\":\"GPU memory staging into host memory exhausts node RAM, denial-of-service to co-tenants.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Checkpoint archive holds complete GPU and process memory, including secrets and model weights"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Restoring someone else's checkpoint hands over the full contents of their GPU and process memory"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Mutable DeviceClass resolved at restore time lets the restore land under changed device selection"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "A checkpoint whose CPU and GPU artifacts are inconsistent could be restored as if complete"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Checkpointing keeps the source GPU while restore demands another, so a tenant can drain node GPUs"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Forged template-provenance annotation redirects which ResourceClaimTemplate is copied at restore"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Placement requirements are taken from the container runtime and trusted by kubelet and the controller"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Restored Pod runs with a new UID but the source workload's live credentials in memory"
+    },
+    {
+      "id": "T9",
+      "stride": "Spoofing",
+      "title": "A rogue or misconfigured DRA driver advertises the stack attribute on shared or partitioned devices"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Rollout skew: controller or apiserver without the new gate drops the placement constraints entirely"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Checkpoint archive on the node is replayed into the GPU driver without authenticity checks"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Discarded or stale GPU memory dumps stay readable on the node"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "GPU device memory and host staging buffers may not be scrubbed before reuse by another tenant"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Restore Pod spec is only 'equivalent', so an attacker-chosen spec wraps the restored process"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Generated restore ResourceClaim can be edited to drop the system-owned constraints before allocation"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Staging full GPU memory into host memory exhausts node RAM and evicts co-tenants"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Checkpoint archives of full GPU state fill the node's checkpoint directory"
+    },
+    {
+      "id": "T18",
+      "stride": "Repudiation",
+      "title": "No attribution linking who checkpointed a Pod to who later restored it"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "PodCheckpoint.status exposes node GPU inventory and driver stack details to any reader"
+    }
+  ]
+}

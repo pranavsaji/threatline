@@ -4,80 +4,100 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Same symmetric group-key impersonation threat, any member can forge as another.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Same compromised/exposed single node leaking shared group key for whole group.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Same migration-mode acceptance of unsigned/trailer-less advertisements enabling spoofing.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Same off-segment flood forcing HMAC computation per packet, CPU exhaustion.\"},{\"expected\":\"E5\",\"reported\":\"T10\",\"reason\":\"Same clock manipulation/skew causing valid advertisements rejected, availability impact.\"},{\"expected\":\"E6\",\"reported\":\"T4\",\"reason\":\"Same bounded replay window/state loss allowing captured advertisement replay.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: single shared group key lets any key holder impersonate any other router.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both: one compromised/leaked node exposes the shared key for whole group.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both: receive-only/permissive modes accept unsigned advertisements, enabling spoofing.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both: flood of packets passing cheap checks forces HMAC computation per packet, DoS.\"},{\"expected\":\"E5\",\"reported\":\"T6\",\"reason\":\"Both: clock skew/manipulation causes time-mode rejection of valid advertisements, availability impact.\"},{\"expected\":\"E6\",\"reported\":\"T8\",\"reason\":\"Both: replay state loss after restart lets captured advertisement replay (monotonic/time mode).\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Spoofing",
-      "title": "Migration mode lets an attacker strip the trailer and forge an unauthenticated advertisement"
+      "stride": "Tampering",
+      "title": "Flooding spoofed source addresses evicts replay state so captured advertisements replay"
     },
     {
       "id": "T2",
-      "stride": "ElevationOfPrivilege",
-      "title": "One symmetric group key lets any member impersonate any other node in the group"
+      "stride": "Spoofing",
+      "title": "Forged advertisement with no trailer is accepted in receive-only and permissive modes"
     },
     {
       "id": "T3",
-      "stride": "DenialOfService",
-      "title": "Off-segment flood of bogus trailers makes every router spend CPU on HMAC-SHA256 verification"
+      "stride": "ElevationOfPrivilege",
+      "title": "One shared group key means any key holder can impersonate any other router"
     },
     {
       "id": "T4",
-      "stride": "Tampering",
-      "title": "Replay of a captured priority 0 advertisement inside the sequence number window forces a failover"
+      "stride": "DenialOfService",
+      "title": "Unauthenticated packets force an HMAC-SHA256 computation per packet"
     },
     {
       "id": "T5",
       "stride": "DenialOfService",
-      "title": "Trailer presence inferred from attacker-controlled length fields can desynchronise parsing"
+      "title": "Length-based trailer detection lets an unprepared node drop the whole group's advertisements"
     },
     {
       "id": "T6",
-      "stride": "Repudiation",
-      "title": "A forced failover cannot be attributed to a specific router because all nodes sign with the same key"
+      "stride": "DenialOfService",
+      "title": "Clock skew in time mode makes the whole group reject every advertisement"
     },
     {
       "id": "T7",
-      "stride": "DenialOfService",
-      "title": "Mixed-version rollout: upgraded senders' trailers are rejected by not-yet-upgraded nodes, splitting the group"
+      "stride": "Spoofing",
+      "title": "Published 32-octet test-vector key with no key storage or distribution rules"
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Any source NAT or re-addressing on the routed path makes every advertisement fail verification"
+      "stride": "Tampering",
+      "title": "Receiver restart loses the replay high-water mark, so a captured priority-0 advertisement replays in monotonic mode"
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "No retirement rule for Key IDs, so a leaked old group key keeps authenticating advertisements after rotation"
+      "stride": "Spoofing",
+      "title": "Source NAT between peers forces operators to turn the extension off"
     },
     {
       "id": "T10",
-      "stride": "DenialOfService",
-      "title": "Clock skew or a manipulated time source makes receivers reject every genuine advertisement"
+      "stride": "Spoofing",
+      "title": "Sequence reuse after a restart with a backward clock reopens the replay window"
     },
     {
       "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "Group key stored on every node: one node or config backup exposes the whole group"
+      "stride": "Repudiation",
+      "title": "Shared key makes a forced failover unattributable to any particular node"
     },
     {
       "id": "T12",
-      "stride": "DenialOfService",
-      "title": "Spoofed source addresses inflate per-sender anti-replay state on the receiver"
+      "stride": "Tampering",
+      "title": "Freshness window of up to 300 seconds leaves a long replay window"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Destination is not bound, so a captured advertisement can be redirected to any other key holder"
+      "stride": "DenialOfService",
+      "title": "Monotonic mode never expires the high-water mark, so one maximal sequence locks a sender out for good"
     },
     {
       "id": "T14",
+      "stride": "DenialOfService",
+      "title": "On-path suppression of advertisements forces failover that the HMAC cannot detect"
+    },
+    {
+      "id": "T15",
+      "stride": "Spoofing",
+      "title": "No revocation path: a leaked key keeps forging advertisements until it is manually deleted on every node"
+    },
+    {
+      "id": "T16",
+      "stride": "Repudiation",
+      "title": "Verification failures are dropped silently, so an injection or replay campaign leaves no record"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "IP header is outside the HMAC, so a valid advertisement can be redirected to a node it was never addressed to"
+    },
+    {
+      "id": "T18",
       "stride": "InformationDisclosure",
-      "title": "Unencrypted trailer and advertisement reveal VRID, priorities, Key ID and sender clock to a passive observer"
+      "title": "Unencrypted advertisements expose VRID, priority, virtual addresses and the sender's clock for attack timing"
     }
   ]
 }

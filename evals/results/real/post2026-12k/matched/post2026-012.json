@@ -1,0 +1,83 @@
+{
+  "caseId": "post2026-012",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Same symmetric group-key impersonation threat, any member can forge as another.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Same compromised/exposed single node leaking shared group key for whole group.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Same migration-mode acceptance of unsigned/trailer-less advertisements enabling spoofing.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Same off-segment flood forcing HMAC computation per packet, CPU exhaustion.\"},{\"expected\":\"E5\",\"reported\":\"T10\",\"reason\":\"Same clock manipulation/skew causing valid advertisements rejected, availability impact.\"},{\"expected\":\"E6\",\"reported\":\"T4\",\"reason\":\"Same bounded replay window/state loss allowing captured advertisement replay.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Migration mode lets an attacker strip the trailer and forge an unauthenticated advertisement"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "One symmetric group key lets any member impersonate any other node in the group"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Off-segment flood of bogus trailers makes every router spend CPU on HMAC-SHA256 verification"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Replay of a captured priority 0 advertisement inside the sequence number window forces a failover"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Trailer presence inferred from attacker-controlled length fields can desynchronise parsing"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "A forced failover cannot be attributed to a specific router because all nodes sign with the same key"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Mixed-version rollout: upgraded senders' trailers are rejected by not-yet-upgraded nodes, splitting the group"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Any source NAT or re-addressing on the routed path makes every advertisement fail verification"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "No retirement rule for Key IDs, so a leaked old group key keeps authenticating advertisements after rotation"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Clock skew or a manipulated time source makes receivers reject every genuine advertisement"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Group key stored on every node: one node or config backup exposes the whole group"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Spoofed source addresses inflate per-sender anti-replay state on the receiver"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Destination is not bound, so a captured advertisement can be redirected to any other key holder"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Unencrypted trailer and advertisement reveal VRID, priorities, Key ID and sender clock to a passive observer"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T13\",\"reason\":\"Rogue DHCP server injects low rate value to throttle subscriber, matching DoS description exactly.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Rogue/forged DHCP server injects rate values to throttle/degrade victim's client shaping, same DoS attack.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,82 +12,92 @@
     {
       "id": "T1",
       "stride": "Tampering",
-      "title": "A rate value of 0 silently removes all rate limiting"
+      "title": "Zero rate value is a remote switch that removes all shaping"
     },
     {
       "id": "T2",
-      "stride": "ElevationOfPrivilege",
-      "title": "CPE-supplied rate values in DHCP let a subscriber provision themselves a faster service tier"
+      "stride": "Tampering",
+      "title": "Any node in the path may rewrite the rate option with no integrity or provenance check"
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Snooping of rate options exposes each subscriber's purchased service tier on a shared segment"
+      "stride": "Tampering",
+      "title": "Client-supplied rate hints can be honoured and raise the subscriber above the paid tier"
     },
     {
       "id": "T4",
-      "stride": "DenialOfService",
-      "title": "Variable-length sub-option parsing is a remote crash and memory-corruption surface in CPE and switches"
+      "stride": "ElevationOfPrivilege",
+      "title": "Unauthenticated DHCP rate overrides the rate agreed during PPP authentication"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Ambiguous or absent Rate Type turns a limit into systematic over- or under-shaping"
+      "stride": "DenialOfService",
+      "title": "Malformed sub-option lengths can crash or corrupt memory in CPE and switch parsers"
     },
     {
       "id": "T6",
-      "stride": "Spoofing",
-      "title": "Rogue DHCP responses carry rate options with no authentication, mis-shaping whole access segments"
+      "stride": "DenialOfService",
+      "title": "Forged DHCPv6 RECONFIGURE messages flap subscriber rate limits mid-lease"
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "In-band rate provisioning leaves no authoritative record of what rate was applied or who set it"
+      "stride": "InformationDisclosure",
+      "title": "Per-subscriber service tier exposed to anyone on the shared access segment"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Injected rate value is displayed to the subscriber in the CPE user interface"
+      "stride": "Spoofing",
+      "title": "Rogue DHCP server or forged DHCPACK reprograms shapers on CPE, relays and switches"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Lease renewal and reconfiguration give an attacker a repeatable way to flap rate policy"
+      "stride": "DenialOfService",
+      "title": "Spoofed rate options for many fabricated clients exhaust snooping switch queue and shaper tables"
     },
     {
       "id": "T10",
-      "stride": "DenialOfService",
-      "title": "Inflated downstream rate makes the network oversubscribe a congested access segment"
+      "stride": "Tampering",
+      "title": "Receivers that do not parse the Rate Type sub-option enforce informational-only rates as hard limits"
     },
     {
       "id": "T11",
       "stride": "Tampering",
-      "title": "Relay agent or snooping node in the DHCP path can strip or rewrite the rate option undetected"
+      "title": "Snooping path bypasses the DHCPv6 rule that relays must only use their own Relay-Reply channel"
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "Duplicate and out-of-order sub-options let the effective rate differ between BNG, access node and CPE"
+      "stride": "Repudiation",
+      "title": "No record of which rate source was applied when DHCP overrides PPP and relay values"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "A very small rate value throttles a subscriber's line to near-unusable speeds"
+      "stride": "Spoofing",
+      "title": "Rogue server wins client server-selection by advertising inflated rates in DHCPOFFER/ADVERTISE"
     },
     {
       "id": "T14",
       "stride": "DenialOfService",
-      "title": "Snooping access nodes exhaust queue and shaper resources on forged DHCP transactions"
+      "title": "One byte set to a reserved Rate Type makes every receiver discard the rate option and fall back to defaults"
     },
     {
       "id": "T15",
-      "stride": "Tampering",
-      "title": "Dual-stack DHCPv4-then-DHCPv6 ordering lets one address family stay unshaped"
+      "stride": "DenialOfService",
+      "title": "Forcing PPPoE session teardown implicitly revokes all applied rate limits on the CPE"
     },
     {
       "id": "T16",
-      "stride": "InformationDisclosure",
-      "title": "Rate shown in the CPE user interface exposes the subscriber's purchased tier to any LAN or guest device"
+      "stride": "DenialOfService",
+      "title": "Requesting the rate option in PRL/ORO forces a per-request AAA or policy-server lookup"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Extreme 64-bit rate values overflow shaper and hardware queue configuration"
+    },
+    {
+      "id": "T18",
+      "stride": "ElevationOfPrivilege",
+      "title": "Unmanaged or custom-firmware CPE ignores the signalled upstream rate and oversubscribes the access segment"
     }
   ]
 }

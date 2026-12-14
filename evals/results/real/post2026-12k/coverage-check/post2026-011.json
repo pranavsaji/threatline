@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-011",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete privilege expansion: profile update path bypasses originating-request immutability, widening scope/audience on pending deferral.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Forged unauthenticated callback lets attacker dictate deferral outcome to client; distinct from redirect-URI threat.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"ID documents and fraud attributes traverse an explicitly undefined provider hop with no stated transport or retention protection.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Unbound out-of-band user outreach is phishable; attacker-collected consent resolves deferral into a token.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"deferral_code may still embed review path or subject, leaking review status to proxies and log readers.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats listed completion_mode hint manipulation threat; same binding fix.\",\"duplicateOf\":\"T6\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Profile-authoring laxity, no attacker; harm duplicates listed stolen deferral_code threat.\",\"duplicateOf\":\"T7\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Repeats listed missing-record-of-deferred-decision threat; same logging/attestation fix.\",\"duplicateOf\":\"T8\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Operational channel failure and spec gap with no attacker; an outage, not a threat.\",\"duplicateOf\":\"T9\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

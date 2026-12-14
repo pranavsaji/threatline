@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Attacker needs merge/write access to the job definition, a position already conferring that power; boilerplate privileged-insider case.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Symbol-level build of PR HEAD executes attacker-supplied code inside presubmit job; concrete to this design.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Forged triage issue in public repo mimics bridge metadata, yielding signed attestation no k/k maintainer assessed; distinct mechanism.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Timing/binding correctness flaw with no attacker; overlaps listed subject-scope misreading threat.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Inverted feed: public open-triage list signals CVEs Kubernetes could not rule out; distinct from mirrored content.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Authorization record for a signed suppression is mutable/deletable, destroying attribution for the security decision.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Third-party outage/rate limit with no attacker; operational availability issue.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Any contributor can force repeated double symbol-level analysis on every presubmit, exhausting shared CI capacity.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "caseId": "post2026-015",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe leaked bootstrap key K0 being used to mint endless credentials from KATS.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses forking the rotation chain via simultaneous use of K(n).\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat discusses KATS needing to store raw API keys for HMAC verification.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Not matching: T4 is about DoS, not usability window of stolen key; no reported threat matches E4.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat addresses SSRF/DNS/PKI risk from KATS retrieving Client ID Metadata Documents.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "A leaked API key can mint endless fresh credentials, so rotation never evicts the attacker"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Key provisioning channel to the resource server may accept unauthenticated writes"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "No revocation path means a known-leaked credential cannot be cut off"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Fresh-key-per-request rotation makes the public KATS and the provisioning handshake a chokepoint"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "A captured grant assertion can be replayed to obtain a working credential"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "The credential type and lifetime are chosen by a parameter the client sends"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "API key used as an HMAC secret can be brute forced offline from one captured assertion"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Client authentication method is not bound per client, so a stronger method can be downgraded to the old API key"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Key thumbprint is an unsalted SHA-256 of the key, so holding a thumbprint can recover the key"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Unauthenticated metadata and discovery lets an attacker point clients at a rogue KATS"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Rotation can silently return the same key, giving false assurance"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Public token endpoint lets bots test leaked API keys at scale"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Resource server holds the same key that signs the grant, so it can impersonate its own clients at the KATS"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Issued credentials keep travelling on every API request, so proxies and logs harvest them"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "No issuance or holder record, so after a leak nobody can say which client obtained or used a credential"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Newly issued keys cross the KATS to resource server provisioning path in the clear of any named protection"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Credential type identifier is the only difference, so the resource server can validate a short-lived token on the API-k…"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Per-request rotation lets one client fill the resource server's registered key store"
+    }
+  ]
+}

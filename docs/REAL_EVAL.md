@@ -178,7 +178,8 @@ moderator hijack is now described inside the stored-XSS threat, and the grader c
      erases its own trail. Each is reported only when the design has the thing it names; at most five threats (was three).
 
    Measured on a held-out set collected blind and committed before any run ([below](#held-out-test-17-designs-written-after-march-2026)):
-   the review alone 57.1% → 65.1% of the risks, with the full threat model 73.0% → 79.4%. On every other set: real
+   the review alone 57.1% → 65.1% of the risks, with the full threat model 73.0% → 79.4%; with the designs read at the
+   30,000 characters production reads, 69.8% → 74.6% and 81.0% → 84.1%. On every other set: real
    designs 80.6% → 81.9% (review), expert models 44.9% → 50.0% (with the full threat model), long security-neutral
    designs blocked 21 → 18 of 25, harmless tickets blocked outright 3 → 5 of 115 (the two extra are majority threats
    the re-run verifier now keeps, not single-run ones; the intervals overlap almost entirely).
@@ -297,7 +298,7 @@ The CVE features (68.4%, most advisories published in 2026) point the same way.
 **Negative control: 25 long 2026 KEPs whose authors name no security risk, excluding any that touch authentication,
 authorization, secrets, network exposure, isolation, admission or supply chain.**
 
-- **18 of 25 blocked (72%; 52–86%), all outright** since fix 14 (21, 20 outright, before). The gap check judged every one to have security impact. The marks below are of the 2026-12-04 run.
+- **17 of 25 blocked (68%; 48–83%), all outright**, read at 30,000 characters since 2026-12-13 (18 at 12,000 after fix 14; 21, 20 outright, before it). The marks below are of the 2026-12-04 run.
 - Their 39 gating threats: **38% real by majority (15 of 39; 25–54%)**, and the severity marked too high on 37 of 39.
   Eleven of the 21 blocked designs have at least one real blocking threat (a design can change a security surface its
   authors did not call one: a client that opens watches and never reads them, a tenant reserving cluster capacity
@@ -332,24 +333,35 @@ Collected on 2026-12-11 by a separate Claude agent that never saw Threatline's o
 (`evals/fixtures/real/post2026.json`, method and builder in `evals/fixtures/real/scripts-heldout2026/METHOD.md`): 17
 designs first written between 2026-03-04 and 2026-12-11 (4 Kubernetes KEPs, 7 IETF drafts, 3 browser explainers, a
 Python PEP, an Argo CD and a cert-manager proposal), 63 risks quoted from the authors' own security sections, which are
-removed from the input with any sentence that states a risk or its mitigation. Nothing was tuned on it. Both columns
-use the same three recorded runs per design; the gap check, the verifier, the full threat model and the match judge
-were called live for each.
+removed from the input with any sentence that states a risk or its mitigation. Nothing was tuned on it.
 
-| 63 risks, 17 designs | Before fix 14 | **After fix 14** |
-| --- | --- | --- |
-| Recall, the review | 57.1% (36 of 63; 45–69%) | **65.1% (41 of 63; 53–76%)** |
-| Recall, with the full threat model | 73.0% (46 of 63; 61–82%) | **79.4% (50 of 63; 68–88%)** |
-| Blocked | 16 of 17 | 16 of 17 |
-| Blocking threats, all designs | 67 | 75 |
+It was first run with each design cut at 12,000 characters, as every KEP set here was built. Production reads 30,000
+characters of a page, so on 2026-12-13 the set was rebuilt at 30,000: the same designs and answer key, cut later (14 of
+17 designs got longer; 178,235 to 342,773 characters). Before any run on it, a separate Claude reviewer read only the
+added text against the answer key and flagged every passage that states a risk or its mitigation; all 69 flags were
+removed ([METHOD.md](../evals/fixtures/real/scripts-heldout2026/METHOD.md)). Within each length, both pipelines use
+the same three recorded runs per design; the gap check, the verifier, the full threat model and the match judge were
+called live for each.
 
-From the same recordings, one run on its own finds 60.8% of these risks and the 2-of-3 vote keeps 50.8%; every
-threat the three runs raised, before the verifier, covers 73.0%. Caveats: the four KEPs are open pull requests (no
-2026 KEP merged since March names a security risk), three designs have one risk each, and the 12,000-character cap
-often ends the input before the detailed protocol sections. The 13 risks it still misses are spread over 8 designs:
-three in one KEP's CI tokens and owner file (supply chain the design only implies), two in packet marking that steals
-or evades priority, and single ones such as SSRF through fetched client metadata, a forked key-rotation chain, data
-moving between an agent's tabs, and probing error messages to learn a blocklist.
+| 63 risks, 17 designs | Before fix 14, 12,000 characters | After fix 14, 12,000 | Before fix 14, **30,000** | **After fix 14, 30,000** |
+| --- | --- | --- | --- | --- |
+| Recall, the review | 57.1% (36 of 63; 45–69%) | 65.1% (41 of 63; 53–76%) | 69.8% (44 of 63; 58–80%) | **74.6% (47 of 63; 63–84%)** |
+| Recall, with the full threat model | 73.0% (46 of 63; 61–82%) | 79.4% (50 of 63; 68–88%) | 81.0% (51 of 63; 70–89%) | **84.1% (53 of 63; 73–91%)** |
+| Blocked | 16 of 17 | 16 of 17 | 17 of 17 | 16 of 17 |
+| Blocking threats, all designs | 67 | 75 | 84 | 86 |
+
+Reading the whole design did more than fix 14: at 30,000 characters the old pipeline already finds 69.8% (review) and
+81.0% (with the full threat model); fix 14 adds 4.8 and 3.1 points on top. Long security-neutral designs read at 30,000
+characters are not blocked more often (17 of 25, against 18 at 12,000; [controls](#two-controls-designs-the-model-cannot-have-seen-and-designs-with-nothing-to-find)).
+
+From the 30,000-character recordings, one run on its own finds 62.7% of these risks and the 2-of-3 vote keeps 52.4%;
+every threat the three runs raised, before the verifier, covers 74.6%. Caveats: the four KEPs are open pull requests
+(no 2026 KEP merged since March names a security risk), three designs have one risk each, and the intervals overlap:
+with 63 risks, the difference between the last two columns is within noise, the one between the first and last is not.
+The 10 risks it still misses: two in one KEP's owner file and CI token (supply chain the design only implies), three in
+an agent's tab isolation (data between tabs, denial reasons, probing a blocklist), two in packet marking that steals or
+evades priority, and single ones: a host helper chosen by a checkpoint, tokens leaking through URLs, a forked
+key-rotation chain.
 
 ## Against the experts, blind: what is expert level?
 

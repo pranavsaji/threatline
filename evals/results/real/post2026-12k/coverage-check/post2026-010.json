@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Attacker needs control of encoder code/instance; same override-serialization harm already listed as library overriding policy\",\"duplicateOf\":null},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Exact-type lookup is design-specific; subclass instance bypasses registered redaction/format policy, needs own fix\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Interoperability/precision bug with no attacker; producer-consumer divergence already listed\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Hook cost paid per object on hottest encode path; attacker-sized collections exhaust CPU, distinct from non-termination\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Import-order ambiguity is a design gap/operational mistake, no attacker\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No provenance for process-wide serialization policy registrations; registrant can deny changing redaction or format\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

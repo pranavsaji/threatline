@@ -15,7 +15,8 @@ import { runEval } from './run.js';
 const ROOT = join(import.meta.dirname, '..', '..');
 /** Every set re-measured after single-run threats reached the verifier and the gap check learned failure modes. */
 const FINAL = '2026-12-11';
-const DATE_OF = (_s: string) => FINAL;
+/** Rebuilt at 30,000 characters, what production reads of one page (evals/fixtures/real/scripts-heldout2026/METHOD.md). */
+const DATE_OF = (s: string) => (s === 'neutral' ? '2026-12-13' : s === 'post2026' ? '2026-12-14' : FINAL);
 const README = readFileSync(join(ROOT, 'README.md'), 'utf8');
 /** The README is a short front page; the tables and the long figures it used to carry live in docs/DETAILS.md. */
 const DETAILS = readFileSync(join(ROOT, 'docs', 'DETAILS.md'), 'utf8');

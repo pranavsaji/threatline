@@ -4,70 +4,90 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover __raw_json__/RawJSON emitting unvalidated attacker-controlled fragments verbatim, breaking JSON integrity.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both describe __raw_json__/RawJSON emitting unvalidated attacker-controlled fragments, forging/breaking JSON.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "ElevationOfPrivilege",
-      "title": "Any imported library can silently override how every type in the process serializes"
+      "stride": "InformationDisclosure",
+      "title": "Objects that used to fail serialization now dump their contents into output"
     },
     {
       "id": "T2",
-      "stride": "DenialOfService",
-      "title": "Hooks may return unbounded or recursive iterables, so encoding never terminates"
+      "stride": "Tampering",
+      "title": "Raw JSON fragments are emitted without validation, letting attacker text break or forge the document"
     },
     {
       "id": "T3",
       "stride": "Tampering",
-      "title": "Raw JSON fragments are emitted verbatim with no validation, allowing JSON injection"
+      "title": "A per-encoder dispatch_table silently discards application-wide serialization policy"
     },
     {
       "id": "T4",
-      "stride": "InformationDisclosure",
-      "title": "Stdlib containers become silently serializable, leaking internal state that used to raise TypeError"
+      "stride": "ElevationOfPrivilege",
+      "title": "Any code in the process can overwrite how a type serializes through the global registry"
     },
     {
       "id": "T5",
       "stride": "DenialOfService",
-      "title": "Upgrade invokes pre-existing third-party __json__ methods with an incompatible signature"
+      "title": "A hook result that is an unbounded iterable or a fresh cycle exhausts memory or the stack"
     },
     {
       "id": "T6",
-      "stride": "InformationDisclosure",
-      "title": "Types gaining __json__ or a registry entry silently bypass the application's sanitizing default="
+      "stride": "Tampering",
+      "title": "Verbatim fragments bypass JSON escaping, enabling script injection in browsers consuming the output"
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Unescaped raw fragments break the escaping guarantees callers rely on when embedding JSON in HTML"
+      "stride": "InformationDisclosure",
+      "title": "A redacting hook on a basic-type subclass is skipped when the object is used as a dict key"
     },
     {
       "id": "T8",
-      "stride": "Repudiation",
-      "title": "Serialization hooks let callers forge fields and duplicate keys in JSON logs"
+      "stride": "Tampering",
+      "title": "json.dumps now executes type-supplied code on every object it encounters"
     },
     {
       "id": "T9",
       "stride": "Tampering",
-      "title": "Raw output can produce documents that are not valid JSON, so producer and consumer disagree"
+      "title": "Raw output lets non-standard JSON reach consumers and be parsed differently"
     },
     {
       "id": "T10",
       "stride": "Tampering",
-      "title": "Exact-type registration is bypassed by passing a subclass instance"
+      "title": "Dict keys follow different rules from values, so the same data serializes inconsistently"
     },
     {
       "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Registered hooks make encoding cost superlinear in attacker-controlled input size"
+      "stride": "InformationDisclosure",
+      "title": "Redacting registration is bypassed by subclassing, since the registry matches exact type only"
     },
     {
       "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "A nested type's own __json__ is skipped because hook results are not re-submitted to the protocol"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Duck typing prefers __float__, silently rounding exact monetary values in payment documents"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "Registry shared with third-party encoders spreads one library's policy to documents it never knew about"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Stdlib __json__ returning self exposes live containers to mutation mid-encode"
+    },
+    {
+      "id": "T16",
       "stride": "Repudiation",
-      "title": "Global registry keeps no record of which code registered a type's representation"
+      "title": "The registry offers no unregistration or provenance, so a changed serialization policy cannot be traced"
     }
   ]
 }

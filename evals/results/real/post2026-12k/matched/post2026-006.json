@@ -1,0 +1,108 @@
+{
+  "caseId": "post2026-006",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both concern unrestricted/default access despite requesting restricted session type without user decision.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses cross-tab data mixing in shared agent context window.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"No reported threat covers destructive click actions on allowed origins specifically as described.\"},{\"expected\":\"E4\",\"reported\":\"T5\",\"reason\":\"Both describe agent-supplied reason text misleading the user into granting access.\"},{\"expected\":\"E5\",\"reported\":\"T19\",\"reason\":\"Both describe denial/session.changed reasons leaking user or policy information.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat describes probing requestAccess errors to enumerate blocklist.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Form-submit confirmation is enforced only in the agent's own UI"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Undefined user-agent-default grants give a brand new session access with no user decision"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Any local process using the extension transport can open a restricted session on the user's browser"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Web page text hijacks the agent's goal and the agent uses its real grants to act"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Agent-supplied grant reason misleads the user into granting access"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Tab overview and session.changed reveal tabs and origins the agent was never granted"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Agent actions are indistinguishable from the user's own, so neither side can prove who acted"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Repeated access prompts wear the user down into approving broad actuation"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Resuming suspended grants with the same ids re-authorises the agent on a page that changed underneath it"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Stop and revoke leave in-flight actuation commands running"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Extension APIs give the agent a second path to tabs that the restricted-session ACL does not gate"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Screenshots and tree reads of a logged-in tab send personal and payment data to the AI system"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "A grant on a navigable keeps working as the page moves to sensitive pages on the same origin"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Silent grants when prompts and actuation UI are optional or policy-driven"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "Grants with no navigable target give browser-wide access outside any per-tab scope"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Grants keyed by navigable id can follow a reused id to a tab the user never granted"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "No durable record of grant decisions, so neither user nor agent can prove what was authorised"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Unbounded grant requests inflate the ACL so the user cannot find what to revoke"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Denial reasons returned to the agent leak the user's choices and local policy to the AI system"
+    }
+  ]
+}

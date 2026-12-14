@@ -60,7 +60,7 @@ Code decides what a verifier verdict does:
   listed **for information** (advisory kind `single_run`): "Raised by one of the three AI runs and kept by the
   verifier: listed for information, it does not block Done or merge. A champion can make it blocking." It gates
   nothing and opens no requirement; a Critical one gates like any threat. Why: these threats raise recall on designs
-  the model has not seen (held-out 2026 designs: 57.1% → 65.1% for the review), and gating them was the one new kind of
+  the model has not seen (held-out 2026 designs: 57.1% → 65.1% for the review at 12,000 characters, 69.8% → 74.6% at 30,000), and gating them was the one new kind of
   outright block on harmless tickets ([REAL_EVAL.md](REAL_EVAL.md), fix 14). The mark is checked against the threat's
   `foundBy`, so a forged mark relaxes nothing.
 - **Keyword rules alone.** When a majority of the expected runs answered (two of three) and nothing suspected

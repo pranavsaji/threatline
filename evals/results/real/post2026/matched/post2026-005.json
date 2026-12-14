@@ -4,100 +4,95 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Sub app name/icon customization used to impersonate trusted apps, causing user spoofing.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Dynamic Service Worker manifests change OS integrations post-approval, unaudited and unreviewed.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both describe sub apps spoofing trusted apps via custom name/icon to deceive users.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Both cover dynamic SW-generated manifests extending unaudited OS integrations/content beyond parent manifest.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Spoofing",
-      "title": "One batch prompt approves a whole list of sub apps, hiding what the user agreed to"
+      "stride": "ElevationOfPrivilege",
+      "title": "Sub apps silently inherit the parent IWA's permissions and storage"
     },
     {
       "id": "T2",
-      "stride": "Spoofing",
-      "title": "Parent app installs sub apps that impersonate trusted apps in the OS launcher"
+      "stride": "Tampering",
+      "title": "Dynamic provisioning builds HTML and manifests from an unescaped URL path segment"
     },
     {
       "id": "T3",
       "stride": "Tampering",
-      "title": "Sub apps can claim OS protocol and file handlers to intercept the user's links and documents"
+      "title": "Dynamically provisioned sub apps can be swapped after the user approved them"
     },
     {
       "id": "T4",
-      "stride": "ElevationOfPrivilege",
-      "title": "Sub apps silently inherit the parent's permission grants and storage"
+      "stride": "Spoofing",
+      "title": "Sub apps can hijack protocol handlers, file types and https links belonging to other apps"
     },
     {
       "id": "T5",
+      "stride": "Spoofing",
+      "title": "Sub apps can impersonate unrelated applications in the OS launcher and taskbar"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Batch install prompt of up to 20 apps defeats meaningful user review"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Repeated prompts let an app flood the launcher up to the 50 sub app ceiling"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Sub-app install registers OS protocol, file and link handlers with no separate consent"
+    },
+    {
+      "id": "T9",
       "stride": "Tampering",
       "title": "remove() uninstalls sub apps with no user confirmation"
     },
     {
-      "id": "T6",
-      "stride": "Tampering",
-      "title": "Service Worker generated manifests bypass the signed bundle integrity guarantee"
-    },
-    {
-      "id": "T7",
-      "stride": "InformationDisclosure",
-      "title": "Sub apps share one storage area, so a low-trust sub app reads the suite's personal data"
-    },
-    {
-      "id": "T8",
-      "stride": "ElevationOfPrivilege",
-      "title": "Delegating the sub-apps permissions policy lets embedded frames install OS apps"
-    },
-    {
-      "id": "T9",
-      "stride": "DenialOfService",
-      "title": "Install flooding fills the launcher and shelf with sub apps up to the platform limit"
-    },
-    {
       "id": "T10",
-      "stride": "InformationDisclosure",
-      "title": "list() exposes the installed sub app set for fingerprinting and targeting"
+      "stride": "Repudiation",
+      "title": "Install and removal of OS-integrated sub apps leave no lasting record"
     },
     {
       "id": "T11",
-      "stride": "ElevationOfPrivilege",
-      "title": "Sub app code reaches the parent context and installs more sub apps, defeating the sub-app-frame restriction"
+      "stride": "InformationDisclosure",
+      "title": "Install errors reveal which other apps the user already has installed"
     },
     {
       "id": "T12",
-      "stride": "Repudiation",
-      "title": "Installs and removals of OS-visible apps leave no attributable record of which parent IWA did it"
+      "stride": "ElevationOfPrivilege",
+      "title": "Sub-app frame restriction is bypassed by calling the API from a same-origin parent-scope window"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Service Worker builds sub app HTML and manifest from a URL path segment, injecting into the parent origin"
+      "stride": "ElevationOfPrivilege",
+      "title": "The sub-apps permissions policy can be delegated to embedded third-party content"
     },
     {
       "id": "T14",
-      "stride": "Tampering",
-      "title": "A parent IWA update silently redefines already-approved sub apps' names, icons and handlers"
+      "stride": "InformationDisclosure",
+      "title": "File handlers funnel the user's local documents into the parent's shared storage"
     },
     {
       "id": "T15",
-      "stride": "ElevationOfPrivilege",
-      "title": "Compromised streamed remote app server drives a sub app window that carries the parent's origin and permissions"
+      "stride": "Tampering",
+      "title": "Scope overlap is only checked at install, so a dynamically regenerated manifest can swallow a sibling sub app's scope"
     },
     {
       "id": "T16",
       "stride": "Tampering",
-      "title": "Malicious sub app code poisons the shared Service Worker cache, persistently altering the parent and all sibling sub ap…"
+      "title": "ManifestId chosen by the app collides with the AppId of a real application the user already has"
     },
     {
       "id": "T17",
       "stride": "InformationDisclosure",
-      "title": "remove() error codes act as an oracle for sub apps installed by other parent IWAs"
-    },
-    {
-      "id": "T18",
-      "stride": "InformationDisclosure",
-      "title": "Sub app names and icons taken from manifests expose personal details in the OS launcher and taskbar"
+      "title": "Removing a sub app leaves its data behind in the parent's shared storage"
     }
   ]
 }

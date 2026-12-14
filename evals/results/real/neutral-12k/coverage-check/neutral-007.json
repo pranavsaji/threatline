@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-007",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Compromised controller image/service account; attacker already holds trusted platform component write rights over same objects.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Boilerplate vendored-dependency drift; also needs write access to code controlling behaviour.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design states scheduler simply reads these objects with no authorship proof; tenant forges PodGroup gang/disruption policy.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Single accepted composite workload amplifies into many scheduling objects, loading API server, etcd, scheduler for all tenants.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Mostly upgrade-behaviour/default-choice concern by controller authors; no concrete attacker beyond existing policy-tampering threats.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Tenant edits parallelism to resize running gang reservation via omitted MinCount derivation; concrete to this design.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design routes tenant intent through controller service accounts, leaving no record of who requested capacity reservations.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Tenant-supplied topology keys plus validation/unschedulable feedback enumerate cluster topology; plausible from described primitives.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

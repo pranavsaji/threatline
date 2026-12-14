@@ -1,5 +1,8 @@
 """Build post2026.json from the raw sources downloaded by fetch_sources.py.
-usage: python3 -I build_post2026.py <rawdir> <outdir>
+usage: python3 -I build_post2026.py <rawdir> <outdir> [cap]
+
+cap: most characters of input per design (default 12000, the cap the set was collected with; 30000 is what
+production reads of one page, packages/core/src/context/normalize.ts MAX_PARTS).
 
 Checks (the build fails on any of them):
 - every configured removal is found in the kept text;
@@ -15,10 +18,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kepinput import build as kep_build, CAP
 from docinput import build_doc, section_text
-from post2026_config import CASES
+from post2026_config import CASES, REMOVALS_LONG, END_LONG
 
 STRIDE = {"Spoofing", "Tampering", "Repudiation", "InformationDisclosure", "DenialOfService", "ElevationOfPrivilege"}
 raw, outdir = sys.argv[1:3]
+cap = int(sys.argv[3]) if len(sys.argv) > 3 else CAP
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 
 
@@ -32,7 +36,7 @@ def cut_note(cut, dropped, kind):
     if dropped:
         parts.append('Dropped sections by heading rule: ' + '; '.join(dropped) + '.')
     if cut:
-        parts.append('Input capped at %d chars, cut at %s.' % (CAP, cut))
+        parts.append('Input capped at %d chars, cut at %s.' % (cap, cut))
     elif kind == 'kep':
         parts.append('Whole Summary/Motivation/Proposal/Design Details fit under the cap.')
     else:
@@ -46,15 +50,22 @@ leak_report = []
 for i, c in enumerate(CASES, 1):
     cid = 'post2026-%03d' % i
     t = open(os.path.join(raw, c['local']), encoding='utf-8', errors='replace').read()
+    c = {**c, 'removals': list(c['removals']) + (REMOVALS_LONG.get(c['local'], []) if cap > CAP else [])}
     if c['kind'] == 'kep':
-        inp, dropped, missing, cut = kep_build(t, c['removals'], extra_drop=c.get('drop_headings', ()))
+        inp, dropped, missing, cut = kep_build(t, c['removals'], cap=cap, extra_drop=c.get('drop_headings', ()))
         sec = section_text(t, 'md', c['quote_from'])
     else:
         inp, dropped, missing, cut = build_doc(t, c['kind'], c['removals'], extra_drop=c.get('drop_headings', ()),
-                                               start_at=c.get('start_at'))
+                                               start_at=c.get('start_at'), cap=cap)
         sec = section_text(t, c['kind'], c['quote_from'])
     if missing:
         errors.append((cid, 'removal not found', [m[:80] for m in missing]))
+    if cap > CAP and c['local'] in END_LONG:
+        k = inp.rfind(END_LONG[c['local']])
+        if k < 0:
+            errors.append((cid, 'reviewed end not found', END_LONG[c['local']][:60]))
+        else:
+            inp, cut = inp[:k + len(END_LONG[c['local']])], 'the last passage the leak reviewer read'
     if not sec.strip():
         errors.append((cid, 'quote section not found', c['quote_from']))
     ns = norm(sec)

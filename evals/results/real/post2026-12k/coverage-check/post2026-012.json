@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-012",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design itself places one shared symmetric key on every node with no at-rest protection; extraction from backup/image is distinct from insider misuse.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Per-sender replay state is created on every received advertisement; spoofed sources exhaust receiver tables, degrading VRRP.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Pseudo-header omits destination, so a captured advertisement can be redirected to another key holder and accepted as genuine.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"On-path attacker who can flip checksum bits can already drop the advertisements outright; same power over same thing.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design explicitly offers no confidentiality; passive observer learns VRID, priorities, Key ID and sender clock for targeting.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
