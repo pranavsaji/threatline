@@ -24,6 +24,7 @@ export * from './merge-gate.js';
 export * from './verify.js';
 export * from './gaps.js';
 export * from './impact.js';
+export * from './surface.js';
 export * from './coverage.js';
 export * from './rbac.js';
 export * from './compliance.js';

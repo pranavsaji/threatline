@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod/container mounting the csi-proxy pipe to perform privileged host storage operations without auth.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod mounting the named pipe getting unauthenticated full privileged host access via csi-proxy.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,72 +12,82 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "Any container that mounts the csi-proxy named pipe gets privileged host storage operations"
+      "title": "Any container with the named pipe mounted gets full privileged host storage control"
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "hostPath mount of the whole kubelet directory exposes every pod's secrets on the node"
+      "stride": "Tampering",
+      "title": "Caller-supplied target_path lets a plugin mount a volume anywhere on the host filesystem"
     },
     {
       "id": "T3",
-      "stride": "Tampering",
-      "title": "Host paths supplied by the plugin container are trusted by the proxy, allowing writes outside the kubelet directory"
+      "stride": "ElevationOfPrivilege",
+      "title": "Long-lived beta API pipes keep weaker versions reachable forever"
     },
     {
       "id": "T4",
-      "stride": "ElevationOfPrivilege",
-      "title": "Multiple beta API versions exposed at once let a caller pick the weakest pipe"
+      "stride": "InformationDisclosure",
+      "title": "SMB share username and password sent in clear text through the proxy API"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "No ownership check means one plugin can format or unmount another workload's volume"
+      "stride": "InformationDisclosure",
+      "title": "Enumeration and path lookup RPCs expose other pods' volumes for mounting"
     },
     {
       "id": "T6",
-      "stride": "Spoofing",
-      "title": "Named pipe squatting lets a local process impersonate csi-proxy"
+      "stride": "DenialOfService",
+      "title": "SetDiskState can take node disks offline and stop every workload on the host"
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Vendor-built plugin images are granted host privilege with no provenance check"
+      "stride": "Repudiation",
+      "title": "Privileged host operations cannot be attributed to the plugin that requested them"
     },
     {
       "id": "T8",
       "stride": "Spoofing",
-      "title": "Container-writable kubelet plugin registry lets a pod impersonate a CSI driver to kubelet"
+      "title": "Relaxing the socket-file check lets any file in the registration directory register as a plugin"
     },
     {
       "id": "T9",
-      "stride": "DenialOfService",
-      "title": "Unlimited privileged disk/filesystem calls from one container can stall the Windows node"
+      "stride": "Tampering",
+      "title": "Bare disk_number / volume_id lets a plugin partition, format or resize any disk on the node"
     },
     {
       "id": "T10",
-      "stride": "Repudiation",
-      "title": "Destructive host storage operations leave no record of which container requested them"
+      "stride": "Spoofing",
+      "title": "Attacker-chosen SMB remote_path makes the Windows node authenticate to a hostile server"
     },
     {
       "id": "T11",
       "stride": "DenialOfService",
-      "title": "Malformed Windows registration paths can stall the kubelet plugin watcher for all plugins on the node"
+      "title": "Any caller can remove another driver's SMB mapping or unmount its volume"
     },
     {
       "id": "T12",
       "stride": "InformationDisclosure",
-      "title": "Volume and disk introspection calls through the proxy expose other workloads' storage layout"
+      "title": "Plugin container mounts the whole kubelet directory and can read every pod's secrets on the node"
     },
     {
       "id": "T13",
       "stride": "Tampering",
-      "title": "DirectoryOrCreate hostPath lets a DaemonSet author have kubelet create host directories at a chosen path"
+      "title": "Writable registration directory lets one plugin re-point kubelet at another driver's socket"
     },
     {
       "id": "T14",
-      "stride": "Repudiation",
-      "title": "Privileged proxy use is not attributable to an administrator's DaemonSet deployment decision"
+      "stride": "InformationDisclosure",
+      "title": "SMB global mapping is node-wide, so any container can use a share another plugin authenticated to"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "One csi-proxy instance per node is a single point of failure any plugin can exhaust"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Disk enumeration RPCs leak the node's full storage topology to any plugin"
     }
   ]
 }

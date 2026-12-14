@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-005",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design states no attestation of credential manager; malicious manager receives origin/total and phishes unlock — concrete spoofing attack.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Encrypted-to-merchant response means browser cannot bind presentation to selected instrument; distinct from instrumentHandle swap.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Stated validation checks omit verifier/origin match, enabling reuse of another verifier's signed request.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Merchant prices on unverified wallet-asserted attributes; attacker claims bank type for discount then presents card.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No record of the authorization decision retained outside merchant; dispute repudiation is concrete for this flow.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Fine-grained query ids returned on paymentmethodchange defeat stated anti-enumeration goal pre-payment.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design shows plain fetch to signing endpoint called per checkout; flooding exhausts signing capacity and stalls checkouts.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Browser matches merchant-supplied DCQL entries against records on every show(); oversized query freezes sheet.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T14\",\"reason\":\"Token for one webhook replayed to sibling/overlapping webhook sharing same configuration audience.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Token scoped to one APIGroup presented/accepted for a different API group via self-asserted body.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Compromised service account token creation permission used to impersonate API server to webhooks.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers TokenRequest-intercepting webhook causing admission deadlock.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Token for one webhook accepted by another because audience derivation allows attacker-controlled binding/overlap.\"},{\"expected\":\"E2\",\"reported\":\"T15\",\"reason\":\"Token scoped to one APIGroup (empty-string edge case) accepted for different group's resources.\"},{\"expected\":\"E3\",\"reported\":\"T17\",\"reason\":\"Compromised/any principal holding SA token acquisition rights impersonates aggregated API server, indistinguishable subject.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers webhook intercepting TokenRequest causing deadlock.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,82 +12,87 @@
     {
       "id": "T1",
       "stride": "Spoofing",
-      "title": "Phase 1 webhooks silently ignore the token, so impersonating kube-apiserver still works"
+      "title": "Anything on the service network can still impersonate kube-apiserver to webhooks that ignore tokens"
     },
     {
       "id": "T2",
-      "stride": "ElevationOfPrivilege",
-      "title": "Nothing stops an aggregated API server from getting a wildcard-APIGroup token that bypasses scope checks"
+      "stride": "InformationDisclosure",
+      "title": "kube-apiserver mails a bearer token to any endpoint named in a webhook configuration"
     },
     {
       "id": "T3",
-      "stride": "Spoofing",
-      "title": "Tokens cannot be revoked because webhooks verify offline and never call TokenReview"
+      "stride": "ElevationOfPrivilege",
+      "title": "Aggregated API server can obtain a wildcard '*' APIGroup token"
     },
     {
       "id": "T4",
-      "stride": "Spoofing",
-      "title": "Forged tokens accepted if the OIDC discovery endpoint or its keys can be influenced"
+      "stride": "DenialOfService",
+      "title": "AdmissionReview traffic amplifies into a TokenRequest flood on kube-apiserver"
     },
     {
       "id": "T5",
-      "stride": "DenialOfService",
-      "title": "Per-webhook, per-APIGroup token minting can overload the control plane"
+      "stride": "ElevationOfPrivilege",
+      "title": "APIGroup claim check does not tie the APIService to the requesting server"
     },
     {
       "id": "T6",
-      "stride": "InformationDisclosure",
-      "title": "Registering a webhook configuration makes API servers hand valid tokens to an attacker-chosen endpoint"
+      "stride": "Tampering",
+      "title": "Issued tokens outlive the webhook configuration and service account they are bound to"
     },
     {
       "id": "T7",
-      "stride": "ElevationOfPrivilege",
-      "title": "APIGroup scoping is enforced against the caller's own AdmissionReview body, so a scoped caller can ask about anything"
+      "stride": "Spoofing",
+      "title": "Webhook trust rests entirely on an OIDC discovery endpoint with no pinning or algorithm constraints"
     },
     {
       "id": "T8",
       "stride": "Spoofing",
-      "title": "Deterministically derived audience can be collided by a tenant-created webhook configuration"
+      "title": "Attacker-registered webhook configuration mints a token accepted by someone else's webhook"
     },
     {
       "id": "T9",
-      "stride": "ElevationOfPrivilege",
-      "title": "Silent fallback to legacy kubeconfig authentication downgrades the new protection"
+      "stride": "DenialOfService",
+      "title": "Deleting the well-known kube-system:webhook-auth service account stalls all authenticated admission calls"
     },
     {
       "id": "T10",
-      "stride": "Spoofing",
-      "title": "Bearer tokens sent to third-party webhooks can be captured and replayed"
+      "stride": "InformationDisclosure",
+      "title": "TokenRequest success or failure reveals which APIServices and webhook configurations exist"
     },
     {
       "id": "T11",
-      "stride": "ElevationOfPrivilege",
-      "title": "APIGroup scope check trusts the caller's own AdmissionReview body, so the scope is self-asserted"
+      "stride": "Tampering",
+      "title": "Bound webhook configuration is identified by name with an empty uid, so a recreated config inherits trust"
     },
     {
       "id": "T12",
       "stride": "Spoofing",
-      "title": "Anyone able to create tokens for a service account can mint webhook credentials and impersonate the API server"
+      "title": "Captured token replayed to a second webhook that does not check audience"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "Webhooks cannot verify tokens if the OIDC discovery endpoint is unreachable, stalling admission"
+      "stride": "ElevationOfPrivilege",
+      "title": "Webhook verification never checks the token subject, so any issued token acts as kube-apiserver"
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "A token is accepted by every webhook sharing the same bound configuration object and audience"
+      "stride": "DenialOfService",
+      "title": "Webhook token verification depends on the OIDC discovery endpoint, so blocking it fails admission cluster-wide"
     },
     {
       "id": "T15",
-      "stride": "Repudiation",
-      "title": "Offline verification leaves no control-plane record of which principal called a webhook"
+      "stride": "ElevationOfPrivilege",
+      "title": "Empty-string allowedAPIGroup is accepted and may be read as the core API group"
     },
     {
       "id": "T16",
       "stride": "InformationDisclosure",
-      "title": "Shared audit webhook credentials must be handed to every aggregated API server"
+      "title": "Any aggregated API server can list every webhook configuration in the cluster"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Token carries only the shared service account subject, so webhooks cannot attribute a call to the calling principal"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-016",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"`csi_global_volumes.go`: the CSI implementation. It walks its own plugin\\ndirectory, loads each `vol_data.json`, and builds a spec with\\n`constructPVSourceSpec`.\",\"change\":\"Kubelet (privileged) now walks the plugin directory and parses on-disk `vol_data.json` files, trusting their `volumeHandle`/`driverName`/`specVolID` content to build volume specs and decide which device to unstage, so anyone able to write those node files can steer kubelet's unstage target.\"},{\"kind\":\"untrusted_input\",\"quote\":\"new helper `findGlobalMountDataFromPodMount(host, mountPath)`\\nthat asks the mount table which global mount the pod-local mount belongs to.\",\"change\":\"Kubelet follows bind-mount references from the mount table to locate and load a different directory's volume data, letting on-node mount state influence which volume a privileged component acts on.\"},{\"kind\":\"isolation\",\"quote\":\"Registering the mount before\\ntouching it is what allows it to be reported in `node.status.volumesInUse`\\nwhile the cleanup runs, so no competing attach starts in the middle.\",\"change\":\"Alters the cross-node multi-attach boundary: which volumes a node reports as in use, and therefore whether the attach/detach controller may attach a still-mounted device to another node, now depends on the new reconstruction path.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-009",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"RenewalInfo endpoint is **unauthenticated GET**:\\n- `GET {renewalInfo}/{base64url(AKI)}.{base64url(serial)}`\",\"change\":\"cert-manager now makes new outbound requests to a CA-controlled endpoint, disclosing the issued leaf's AKI and serial to that external party.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Fetching RenewalInfo (when due).\\n- When determining the next RenewalInfo fetch, if the CA returns a `Retry-After` header, use it\",\"change\":\"A privileged in-cluster controller now parses and acts on CA-supplied data (suggestedWindow, Retry-After, explanationURL), letting an external/spoofed CA influence renewal scheduling.\"},{\"kind\":\"secrets\",\"quote\":\"cert-manager selects a renewal instant inside ARI’s `suggestedWindow` (uniform random).\",\"change\":\"An external CA can now influence when TLS certificate key material is renewed or replaced, including potentially delaying renewal until expiry.\"},{\"kind\":\"exposure\",\"quote\":\"status.acme.ari.explanationURL — optional CA explanation link\",\"change\":\"A CA-controlled URL is now stored and surfaced in Certificate status to anyone who can read the resource.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "web-02",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"Logged-in customers can post comments with rich text (bold, links, images) on public product pages.\",\"change\":\"Logged-in customers supply rich text/HTML with links and images that the application parses and renders, letting a less trusted party control markup the server stores and serves.\"},{\"kind\":\"exposure\",\"quote\":\"Comments are stored in the comments database and rendered for every visitor.\",\"change\":\"Content authored by any logged-in customer becomes visible to all public visitors, a readership it did not reach before.\"},{\"kind\":\"permission\",\"quote\":\"Moderators can delete comments from an admin screen.\",\"change\":\"Adds a moderator-only authorization decision and admin screen allowing deletion of other users' content.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

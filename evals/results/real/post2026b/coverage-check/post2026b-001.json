@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Signatures outside hash lets path server strip co-signature undetectably, muting victim; quoted design supports it.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Repeats listed threat 6 (stolen Member Key, no revocation); also generic database/backup theft.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Data loss/operational failure with no attacker; recovery gap, not an attack.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Auth rule change lets unverified/ACL-denied member key mint restricted-room joins, bypassing gating.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Inherent server-owned-key tradeoff; attacker is the operator who already controls its users' events.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Abusive user weaponises mandatory erasure redaction to erase moderation evidence; design notes no super redaction.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Null user_id leaves only display name; remote server impersonates trusted member in state/member list.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Non-redactable domain field defeats per-room unlinkability, re-identifying single-user-homeserver members across rooms, survives erasure.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Depends on future quantum capability not part of described system; acknowledged crypto-agility gap, not concrete attack.\",\"severity\":\"Low\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Client incompatibility/breaking change; no attacker, a migration limitation.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

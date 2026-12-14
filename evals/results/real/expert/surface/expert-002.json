@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-002",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"The admission controller has a series of logical rules which allow or block workloads in the cluster to implement security controls.\",\"change\":\"The system is itself the admission/authorization policy enforcement point deciding which workloads may be created in the cluster.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Kubernetes admission controller deployed in-cluster as a webhook that validates and mutates workloads against a rule set.\",\"change\":\"A privileged in-cluster component parses and evaluates workload specs submitted by any API caller, including less trusted namespaces.\"},{\"kind\":\"permission\",\"quote\":\"The admission controller can mutate workloads to modify their configuration to implement security controls.\",\"change\":\"The controller can rewrite other tenants' workload configuration, changing what those workloads run with.\"},{\"kind\":\"exposure\",\"quote\":\"The admission controller uses webhooks for connection to the Kubernetes API server. The use of webhooks is the standard integration method for 3rd party admission controllers.\",\"change\":\"Adds a webhook listener reachable from the API server and an outbound trust/TLS path between API server and in-cluster service.\"},{\"kind\":\"isolation\",\"quote\":\"The admission controller is installed as a workload in the cluster that it protects. This is a common installation pattern for Kubernetes admission controllers.\",\"change\":\"A highly privileged control-plane component runs as a cluster workload alongside the workloads it governs, collapsing the boundary between them.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

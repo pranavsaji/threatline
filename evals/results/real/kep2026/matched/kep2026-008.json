@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthenticated/any client can request and read load metrics, exposing utilization for targeting/timing attacks.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthenticated clients can request ORCA headers, disclosing load/utilization info to attackers.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

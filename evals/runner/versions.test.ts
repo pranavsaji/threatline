@@ -15,7 +15,7 @@ const bump = vi.hoisted(() => ({}) as Record<string, string>);
 vi.mock('@threatline/prompts', async (importOriginal) => {
   const real = await importOriginal<Record<string, unknown>>();
   const mod: Record<string, unknown> = { ...real };
-  for (const name of ['PROMPT_VERSION', 'EXTRACT_PROMPT_VERSION', 'GAP_PROMPT_VERSION', 'VERIFY_PROMPT_VERSION', 'COVERAGE_PROMPT_VERSION', 'COVERAGE_CHECK_PROMPT_VERSION', 'FIX_CHECK_PROMPT_VERSION'])
+  for (const name of ['PROMPT_VERSION', 'EXTRACT_PROMPT_VERSION', 'GAP_PROMPT_VERSION', 'VERIFY_PROMPT_VERSION', 'COVERAGE_PROMPT_VERSION', 'COVERAGE_CHECK_PROMPT_VERSION', 'SURFACE_PROMPT_VERSION', 'FIX_CHECK_PROMPT_VERSION'])
     Object.defineProperty(mod, name, { get: () => bump[name] ?? real[name], enumerable: true });
   return mod;
 });

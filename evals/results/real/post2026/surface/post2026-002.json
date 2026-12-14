@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-002",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"This KEP adds a new authentication format to the Kubernetes API: an [RFC 9421][rfc9421] HTTP message\\nsignature, carried in the `Signature-Input` and `Signature` fields\",\"change\":\"Adds a whole new authenticator to kube-apiserver that maps request signatures to UserInfo identities.\"},{\"kind\":\"secrets\",\"quote\":\"For requests signed with an X509 certificate, operators can configure the API server's\\nauthentication configuration file with an X509 certificate authority.\",\"change\":\"Introduces new trust anchors, signing keys and HMAC key derivation whose configuration determines which keys authenticate as which users.\"},{\"kind\":\"untrusted_input\",\"quote\":\"A signature is verified against the bytes of the request as received, before anything has been\\ndecoded, defaulted, or serialized.\",\"change\":\"The API server parses and cryptographically verifies attacker-controllable signature fields, headers and certificates presented on every request.\"},{\"kind\":\"protective_check\",\"quote\":\"Reject any signed request carrying a security-relevant header the signature does not cover, so an\\nintermediary cannot add impersonation to a signed request.\",\"change\":\"Adds coverage/required-header/clock-skew checks that decide whether impersonation headers and requests from intermediaries are accepted.\"},{\"kind\":\"exposure\",\"quote\":\"the server asks a resolver process over a Unix socket which key verifies a given key ID and whose\\nidentity it is.\",\"change\":\"kube-apiserver makes outbound calls to an external resolver process that can assert any user identity for a key ID.\"},{\"kind\":\"code\",\"quote\":\"Support signing requests with a signing key supplied by an exec credential plugin, so a rotating\\ncredential is not stored in kubeconfig.\",\"change\":\"client-go executes an operator-specified credential program to obtain signing keys.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

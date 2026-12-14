@@ -1,0 +1,11 @@
+{
+  "caseId": "api-08",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"PATCH /users/{id} accepts a JSON body and copies every field onto the user record, including fields like role and accountStatus. Users call it to update their display name.\",\"change\":\"Any user calling the display-name update endpoint can set privileged fields such as role and accountStatus, altering who may do what.\"},{\"kind\":\"untrusted_input\",\"quote\":\"accepts a JSON body and copies every field onto the user record\",\"change\":\"A less trusted caller's arbitrary JSON keys are applied wholesale by a privileged API to the stored user record without field-level filtering.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

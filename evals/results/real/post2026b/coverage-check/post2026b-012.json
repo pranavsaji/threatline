@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-012",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design itself hands out registration_access_token enabling post-approval metadata rewrite, bypassing the approval checkpoint.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Discovery metadata tampering redirects registration to rogue endpoint; concrete to the described discovery flow.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Approver judges client only by attacker-supplied metadata text shown on approval page; distinct from social-engineering listed threats.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Boilerplate insider/backup read of datastore holding codes; attacker position already grants equivalent power.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Short transcribable code with no stated uniqueness/binding lets flooding cause approval of wrong pending registration.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design mandates clients honor any Retry-After permanently; injected 429 stalls polling until code expires.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Design's example registers plain-HTTP loopback redirect; local process can capture authorization codes.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

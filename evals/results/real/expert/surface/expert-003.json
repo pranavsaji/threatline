@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-003",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Evaluate access control decisions [openfga.relationships.queries]\",\"change\":\"The service itself makes and stores authorization decisions for applications, so who may read or act on which resources is determined here.\"},{\"kind\":\"identity\",\"quote\":\"Authenticate trusted [openfga.clients] with 3 options [none|psk|oidc]\",\"change\":\"Clients prove identity to the server via pre-shared key or OIDC tokens, and a 'none' mode allows unauthenticated callers.\"},{\"kind\":\"secrets\",\"quote\":\"- Authenticate against [openfga.server] with [openfga.psk] secret or through [external.idp]\",\"change\":\"Pre-shared key secrets and IdP-signed RS256 tokens/JWKS material are handled and validated by the server.\"},{\"kind\":\"exposure\",\"quote\":\"Provide [grpc|http] messaging protocol\",\"change\":\"HTTP and gRPC listeners expose store, model, tuple-write and query endpoints to any caller that can reach the service.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Provide a domain specific language to describe authorization policies\",\"change\":\"The server parses and evaluates a client-supplied modelling language and request payloads in a privileged policy-decision component.\"},{\"kind\":\"protective_check\",\"quote\":\"- Validate and verify [payload]\",\"change\":\"Server-side validation of externally supplied authorization models and tuple payloads protects decision integrity between tenants/applications.\"},{\"kind\":\"isolation\",\"quote\":\"stores:\\n- list\\n- create\\n- get\\n- delete\",\"change\":\"Store-level APIs separate different applications' authorization data, so store access controls the boundary between tenants of the service.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

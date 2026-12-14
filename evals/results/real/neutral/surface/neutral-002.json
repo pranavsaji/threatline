@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-002",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"A pass applies the same namespace, name, and trigger index\",\"change\":\"A new delivery path (sync passes over watch-cache history) must re-implement the per-watcher namespace/name/trigger scope filtering, so a watcher could be offered events outside the scope its request authorized if the copied scope or the pass-side selection diverges from the live path.\"},{\"kind\":\"isolation\",\"quote\":\"The first cohort member that selects the event makes the one shallow copy and caching object wrapper, exactly as the live path does; later members reuse the pointer.\",\"change\":\"Event objects and their cached serializations are now shared across multiple distinct watchers (potentially different clients/tenants) in a cohort, so one client's stream buffers hold objects wrapped on behalf of another.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

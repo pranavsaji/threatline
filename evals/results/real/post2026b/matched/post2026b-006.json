@@ -1,0 +1,93 @@
+{
+  "caseId": "post2026b-006",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Compromised/impersonating webhook publishes attacker-chosen DNS records as desired state.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Empty endpoint list treated as valid 200 response deletes all owned records.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"No scoping/allowlist lets webhook publish records for any name, including DNS-01 TXT takeover.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Any process sharing the loopback address can impersonate the webhook source and publish DNS records"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "One slow or unhealthy webhook halts DNS sync for every other source"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "32 MiB response bodies, repeatable webhooks and a cap that can be disabled allow memory exhaustion"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "A 200 response with an empty array causes ExternalDNS to delete every record the webhook previously owned"
+    },
+    {
+      "id": "T5",
+      "stride": "InformationDisclosure",
+      "title": "Webhook ports expose internal registry hostnames with no authentication"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Webhook-published records cannot be traced back to who published them"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "No per-webhook name allowlist: a low-trust webhook can publish or hijack any DNS name in managed zones"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Stale records persist indefinitely while a killed or stuck webhook returns 503"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Hard start-up negotiation makes ExternalDNS unable to start while any webhook sidecar is down"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "providerSpecific options from the webhook reach the DNS provider with no stated validation"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Compromised source webhook sidecar can call the provider webhook on 8888 and write DNS directly"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Probe port on all interfaces lets any cluster peer flood the webhook and stall DNS sync for all sources"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "A webhook returning a huge valid endpoint list exhausts the DNS provider's API quota and blocks all record changes"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "Webhook-supplied recordTTL is unvalidated, so a webhook can force near-zero TTLs on managed records"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Plaintext loopback contract traffic is readable by any other container in the pod"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "Loopback host check at start-up can be bypassed if the URL hostname resolves elsewhere at request time"
+    }
+  ]
+}

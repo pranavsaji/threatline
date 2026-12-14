@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-009",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"If either of these conditions hold, the connection MUST use TLS 1.3\\n[RFC9846] or later, and MUST meet the checks in Section 5.2.\",\"change\":\"Adds a new user-agent enforcement check that aborts TLS handshakes whose certification path is not quantum-resistant, changing which connections a client will accept.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Require-PQ-Auth is an HTTP Structured Header field [RFC9651]. Its\\nvalue MUST be a Dictionary. Unknown members MUST be ignored.\",\"change\":\"A privileged client component parses and acts on a header supplied by remote origins, letting a less trusted server set persistent client-side policy state.\"},{\"kind\":\"identity\",\"quote\":\"1. The trust anchor that caused acceptance is quantum-resistant.\\n2. Every signature and public key on the accepted certification path\\nis quantum-resistant.\",\"change\":\"Alters how certificate chains and trust anchors prove server identity, restricting accepted TLS authentication credentials.\"},{\"kind\":\"permission\",\"quote\":\"include-subdomains: Boolean (optional). ... If set, the PQ Policy applies to the host and\\nto hosts whose domain names are subdomains of that host's domain\\nname\",\"change\":\"Lets one host set enforcement policy binding all of its subdomains, extending a party's control across host boundaries it did not previously control.\"},{\"kind\":\"protective_check\",\"quote\":\"The UA MAY skip enforcement according to local policy. ... if\\nthe validated certificate chain terminates at a user-defined trust\\nanchor\",\"change\":\"Defines a bypass of the new enforcement for locally installed trust anchors, allowing TLS-terminating middleboxes to intercept connections despite the policy.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

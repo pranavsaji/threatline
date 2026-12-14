@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-009",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"the `Priority` and the `PriorityClassName` fields are resolved in the exact same\\nway as they already are for Pods and `PodGroups` - specifically, the `Priority`\\nadmission controller gets extended\",\"change\":\"The Priority admission controller is extended to a new resource kind so that it, rather than the submitting user, resolves and sets the privileged Priority value on CompositePodGroup objects.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

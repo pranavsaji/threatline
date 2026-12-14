@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-013",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Wildcard Identity broadens user's-addresses conditions in shared account; concrete privilege widening from quoted spec.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Outside sender uses alternate IDN label form to evade blocked-sender list; concrete filter bypass.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Regeneration failure or race is an implementation bug with no attacker driving it.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Missing record of delivery-time discard/redirect decisions blocks reconstructing exfiltration; distinct from rule-edit logging.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Delegate or second client silently reorders rules past protective ones; ifInState only advisory.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Non-atomic propagation window is a design limitation/race, not a practical attack on this system.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Operator upgrade or comparator change; configuration/operational drift with no attacker.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Missed script update at DST transition is an implementation bug, no one attacking.\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Requires write access to the stored Sieve script, a position already covered by existing script-tampering threats.\",\"duplicateOf\":\"T3\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-006",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"a `webhook` source: a client, built into ExternalDNS, that fetches `[]*endpoint.Endpoint` from a separate process over HTTP/JSON\",\"change\":\"A separate out-of-process webhook can now feed arbitrary DNS endpoint records to ExternalDNS, which has provider credentials and will create/own those DNS records.\"},{\"kind\":\"exposure\",\"quote\":\"| `--webhook-source-url` | `http://localhost:8889` | Source webhook base URL, repeatable; loopback host required |\",\"change\":\"ExternalDNS makes new outbound HTTP requests to operator-configured addresses, adding a new network dependency and data flow.\"},{\"kind\":\"exposure\",\"quote\":\"| Open Metrics | GET | /metrics | Optional |\\nThe recommended port is `8081`, bound to all interfaces.\",\"change\":\"New listeners (contract port 8889, probe/metrics port 8081 bound to all interfaces) are reachable by callers in the pod network namespace and beyond.\"},{\"kind\":\"protective_check\",\"quote\":\"validate the URL (scheme `http://`, loopback host) and construct the client, then negotiate with retry and backoff by calling `GET /` ... requiring a matching `Content-Type`\",\"change\":\"New parsing/validation of externally supplied responses (media-type negotiation, no-redirect policy, body size cap, CheckEndpoint on every record) protects the controller from a malicious or confused webhook.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

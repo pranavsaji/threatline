@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-006",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Shared netns plus unauthenticated provider contract port lets a compromised source sidecar write DNS directly, bypassing ExternalDNS validation.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Probe port bound to all interfaces is cluster-reachable; flooding it exceeds the 15s timeout and skips reconciliation for all sources.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"No endpoint-count cap lets a webhook exhaust provider API quota, blocking other sources; distinct fix from body-size cap.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"CheckEndpoint explicitly validates no TTL bound, so a webhook can force near-zero or excessive TTLs on managed records.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Plaintext HTTP over shared pod network namespace exposes internal hostnames and ACME TXT values to any co-located container.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Missing caching feature plus operator interval choice; no concrete attacker position in the design.\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Contributor with spec/code write access already controls contract; a lint gap is a process/bug issue, not an attack.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Start-up-only loopback check is a concrete TOCTOU: re-resolution lets an off-host server dictate all managed DNS records.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

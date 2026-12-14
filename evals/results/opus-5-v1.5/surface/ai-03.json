@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-03",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"The agent reads the repository and issue comments, and can run shell commands and push branches\",\"change\":\"Less trusted parties who can write issue comments or repository content can influence commands a privileged agent executes.\"},{\"kind\":\"code\",\"quote\":\"can run shell commands and push branches\",\"change\":\"The agent executes arbitrary shell code and pushes branches, i.e. gets code running in repositories.\"},{\"kind\":\"secrets\",\"quote\":\"using a token with write access to all repositories\",\"change\":\"A broad write-scoped credential is held and used by the agent process, expanding where secret material lives.\"},{\"kind\":\"permission\",\"quote\":\"a token with write access to all repositories\",\"change\":\"The agent gains write authority over every repository, including ones the requesting developer may not be allowed to change.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

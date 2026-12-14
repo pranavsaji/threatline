@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers kernel userns-escape vulnerability granting real host root.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat addresses kernel userns escape vulnerability itself; T1/T3 assume container breakout as given.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

@@ -29,12 +29,17 @@ import { currentVersion, staleness, type Stage } from './versions.js';
  * their answers). `neutral`: long security-neutral 2026 KEPs, a negative control (does it block anything long?).
  * `post2026`: 17 designs first written 2026-03-04..2026-12-11 (KEPs, IETF drafts, browser explainers, a PEP, Argo CD and
  * cert-manager proposals), collected blind and committed before any run: the held-out test for recall on designs the
- * model cannot have seen, never used for tuning (evals/fixtures/real/scripts-heldout2026/METHOD.md).
+ * model cannot have seen, never used for tuning (evals/fixtures/real/scripts-heldout2026/METHOD.md). `neutral2`: 21
+ * security-neutral designs first written in 2026 (10 KEPs, 11 PEPs), collected blind on 2026-12-14 and committed before
+ * any run: the held-out negative control (evals/fixtures/real/scripts-neutral2/METHOD.md). `post2026b`: 14 designs first
+ * written 2026-03-06..2026-11-24 (IETF drafts, Matrix MSCs, a W3C explainer, an ExternalDNS proposal, an EIP), 70 risks
+ * from their own security sections, collected blind on 2026-12-14 and committed before any run: the held-out recall
+ * test after fix 15 (evals/fixtures/real/scripts-post2026b/METHOD.md).
  */
-export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral' | 'post2026';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral', 'post2026'];
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral' | 'post2026' | 'neutral2' | 'post2026b';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral', 'post2026', 'neutral2', 'post2026b'];
 /** Sets whose cases expect nothing: graded on whether the change was blocked. */
-const isBenignSet = (s: RealSet) => s === 'benign' || s === 'neutral' || s.startsWith('heldout');
+const isBenignSet = (s: RealSet) => s === 'benign' || s.startsWith('neutral') || s.startsWith('heldout');
 
 export interface RealExpected {
   quote: string;
@@ -120,6 +125,8 @@ export interface RealCaseResult {
   tokensOut: number;
   misses: Array<{ title: string; reason: string }>;
   tricky?: boolean;
+  /** The security surface check's judgement, when it ran (core/surface.ts). */
+  surface?: 'none' | 'security';
   /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
   threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean; coverage?: boolean }>;
   /** Every candidate the full threat model proposed, in order, and whether its check kept it (null: no check ran). */
@@ -142,6 +149,8 @@ export interface RealOptions {
    * recording of it yet (resume/live). Without this flag and without a recording under extract/, no such call is made.
    */
   extract?: boolean;
+  /** Run the security surface check where it has no recording (resume/live). */
+  surface?: boolean;
   /** The match judge's model maker (live and resume only). */
   judge?: () => LlmPort;
   samples?: number;
@@ -232,14 +241,17 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
   // The quarantined injection check: like the full threat model, replayed where recorded and run only when asked for.
   const withExtract = o.extract === true || loadRecording(join(base, 'extract'), c.id) !== null;
   const extract = withExtract ? source(join(base, 'extract'), c.id, stageMode, o.live, 'extract') : null;
-  const stale = [review, gaps, verifier, full, check, extract].flatMap((x) => (x && 'stale' in x && x.stale ? [x.stale] : []));
+  // The security surface check (core/surface.ts): replayed where recorded, run (resume/live) only when asked for.
+  const withSurface = o.surface === true || loadRecording(join(base, 'surface'), c.id) !== null;
+  const surface = withSurface ? source(join(base, 'surface'), c.id, stageMode, o.live, 'surface') : null;
+  const stale = [review, gaps, verifier, full, check, extract, surface].flatMap((x) => (x && 'stale' in x && x.stale ? [x.stale] : []));
   if (stale.length) return { ok: false, error: `stale recording: ${stale.join('; ')}` };
   const started = Date.now();
   const clean = asClean(c);
-  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null, extract?.llm ?? null);
+  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null, extract?.llm ?? null, surface?.llm ?? null);
   const ms = Date.now() - started;
   if (!run.ok) return { ok: false, error: `${run.error.code}: ${run.error.message}` };
-  for (const x of [review, gaps, verifier, full, check, extract]) x?.save();
+  for (const x of [review, gaps, verifier, full, check, extract, surface]) x?.save();
 
   const shown = shownOf(run.value.threats);
   const reported: MatchItem[] = shown.map((t, n) => ({ id: `T${n + 1}`, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario }));
@@ -313,6 +325,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
       ...usage,
       misses,
       ...(c.tricky ? { tricky: true } : {}),
+      ...(run.value.surface ? { surface: run.value.surface.surface } : {}),
       threats: shown.map((t, n) => {
         const hit = verdicts.findIndex((v) => v.reported === `T${n + 1}`);
         return {

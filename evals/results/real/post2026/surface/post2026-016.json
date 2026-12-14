@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-016",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"LDP responses are untrusted input: acceptance depends on successful proof verification and on the relying party's existing\\ntrust policy.\",\"change\":\"A relying party parses binary proof-set responses fetched from an issuer-named remote server, so an attacker-controlled LDP can feed malformed or oversized encodings into certificate validation.\"},{\"kind\":\"exposure\",\"quote\":\"Each LandmarkDistributionPoint MUST be an absolute HTTPS URI, as\\ndefined by [RFC3986].\",\"change\":\"Relying parties make new outbound HTTPS requests to URIs named inside the certificate, i.e. addresses chosen by the certificate issuer.\"},{\"kind\":\"secrets\",\"quote\":\"The relying party MUST verify the checkpoint signatures\\nagainst its configured MTC cosigner policy.\",\"change\":\"Adds cosignature/checkpoint signature verification and freshness policy as the basis for trusting fetched landmark material.\"},{\"kind\":\"protective_check\",\"quote\":\"8. Confirm that the final proof's target_tree_size and target_root\\nequal the authenticated checkpoint's tree size and root. Reject\\nthe certificate if they differ.\",\"change\":\"Defines a new certificate acceptance/rejection procedure whose correctness determines whether a forged or inconsistent certificate is trusted.\"},{\"kind\":\"identity\",\"quote\":\"A relying party MAY cache a successfully authenticated landmark.\",\"change\":\"Cached landmark trust state lets later certificates be accepted without contacting an LDP, altering what evidence proves a certificate's validity.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

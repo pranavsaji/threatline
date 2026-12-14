@@ -1,0 +1,11 @@
+{
+  "caseId": "web-04",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Customers download invoices as PDFs from /invoices/{invoiceId}/download.\",\"change\":\"Adds a new customer-reachable endpoint that serves documents containing PII and payment data.\"},{\"kind\":\"permission\",\"quote\":\"Invoice ids are sequential numbers. The PDF contains the customer name, billing address and the last four digits of the card.\",\"change\":\"Requires a per-invoice ownership check, since guessable sequential ids could let one customer fetch another customer's invoice.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

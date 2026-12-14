@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-002",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"the `Pod.Spec.Volumes[].EmptyDir.SizeLimit` field is made **mutable** when modified via the `/resize` subresource for existing Pods (when `medium` is `Memory`).\",\"change\":\"Anyone holding the pods/resize subresource permission can now mutate a running pod's memory-backed volume size, a field that was previously immutable after creation and required pod recreation (a different permission) to change.\"},{\"kind\":\"untrusted_input\",\"quote\":\"The Volume Manager executes the remount: `mount -o remount,size= -t tmpfs tmpfs `. Once this actuation completes, the `KuberuntimeManager` checkpoints this sizeLimit in its own **Actuated State**.\",\"change\":\"A user-supplied spec value now flows at runtime into a privileged kubelet mount/remount operation on the node, a code path previously driven only at pod creation.\"},{\"kind\":\"isolation\",\"quote\":\"the eviction manager skips size limit eviction when `InPlacePodVerticalScalingMemoryBackedVolumes` is enabled\",\"change\":\"Kubelet's node-level protective enforcement of emptyDir size limits is disabled for memory-backed volumes, leaving a pod's claim on shared node RAM governed only by kernel/cgroup enforcement.\"},{\"kind\":\"exposure\",\"quote\":\"Any `/bin/mount` remount failure is returned directly by `ResizeEphemeralVolume` to `KuberuntimeManager`, which exposes it to the user:\",\"change\":\"Raw host mount/kernel error text from the node is now surfaced in pod conditions and events to any caller who can read the pod's status.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

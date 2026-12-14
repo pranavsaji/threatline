@@ -86,7 +86,7 @@ export function forgeLlm(models: Readonly<Record<ModelTier, readonly string[]>> 
               { role: 'user', content: req.user },
             ],
             max_completion_tokens: req.maxOutputTokens,
-            ...(withTemperature ? { temperature: req.purpose === 'propose' ? 0.7 : 0 } : {}),
+            ...(withTemperature ? { temperature: req.purpose === 'propose' || req.purpose === 'surface' ? 0.7 : 0 } : {}),
           });
           try {
             let r: ChatResponse;

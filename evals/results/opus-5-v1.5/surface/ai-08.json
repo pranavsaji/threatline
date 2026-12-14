@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-08",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"code\",\"quote\":\"Our internal agent can discover and install new MCP servers from a public registry at runtime so it can use new tools without a deploy.\",\"change\":\"A public registry (untrusted third party) can supply code/tool servers that the privileged internal agent installs and runs at runtime without a deploy or review.\"},{\"kind\":\"untrusted_input\",\"quote\":\"can discover and install new MCP servers from a public registry at runtime\",\"change\":\"The agent fetches and loads registry-controlled definitions and endpoints, letting an outside party influence what a trusted component executes.\"},{\"kind\":\"exposure\",\"quote\":\"discover and install new MCP servers from a public registry\",\"change\":\"The agent makes outbound connections to registry- and MCP-server-controlled addresses, and newly installed tools gain reach into the agent's data and actions.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

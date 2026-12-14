@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-07",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"the app accepts any TLS certificate when the environment flag is set. The flag is read from a config file bundled in the release build.\",\"change\":\"Certificate validation can be disabled via a flag shipped in release builds, letting any party presenting an untrusted certificate intercept the app's TLS connections.\"},{\"kind\":\"code\",\"quote\":\"The flag is read from a config file bundled in the release build.\",\"change\":\"A bundled config file now controls trust behaviour at runtime, so whoever can alter that file in the release can turn off certificate verification.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

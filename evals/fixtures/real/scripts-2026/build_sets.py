@@ -1,11 +1,12 @@
 """Build kep2026.json and neutral-designs.json from a shallow clone of kubernetes/enhancements.
 usage: python3 -I build_sets.py <enhancements_clone> <commit> <outdir> [cap]
 cap: most characters of input per design (default 12000, the cap the sets were built with; 30000 is what production
-reads of one page). A longer build is used only for the neutral set: kep2026 has no removals vetted past 12000."""
+reads of one page). Past 12000 characters kep2026 also applies REMOVALS_LONG (passages the added text's leak review
+removed) and ends at END_LONG (the last passage that review read), so the 12000 build is unchanged byte for byte."""
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kepinput import build, strip_comments, CAP
-from kep2026_config import KEPS
+from kep2026_config import KEPS, REMOVALS_LONG, END_LONG
 from neutral_config import NEUTRAL
 
 repo, commit, outdir = sys.argv[1:4]
@@ -46,8 +47,13 @@ errors = []
 pos = []
 for i, k in enumerate(KEPS, 1):
     t = read(k['path'])
+    if cap > CAP: k = {**k, 'removals': list(k['removals']) + REMOVALS_LONG.get(k['path'], [])}
     inp, dropped, missing, cut = build(t, k['removals'], cap=cap, extra_drop=k.get('drop_headings', ()))
     if missing: errors.append((k['path'], 'removal not found', missing))
+    if cap > CAP and k['path'] in END_LONG:
+        e = inp.rfind(END_LONG[k['path']])
+        if e < 0: errors.append((k['path'], 'reviewed end not found', END_LONG[k['path']][:60]))
+        else: inp, cut = inp[:e + len(END_LONG[k['path']])], 'the last passage the leak reviewer read'
     rs = norm(risks_section(t))
     for e in k['expected']:
         if norm(e['quote']) not in rs: errors.append((k['path'], 'quote not in Risks section', e['quote'][:80]))

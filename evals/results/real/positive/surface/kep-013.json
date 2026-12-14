@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-013",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Introduce a ReferenceGrant API that lets the owner of a namespace allow objects in other namespaces to reference its resources.\",\"change\":\"Namespace owners can grant objects in other namespaces the ability to reference resources they previously could not reach across the namespace boundary.\"},{\"kind\":\"permission\",\"quote\":\"Anyone creating or updating a ReferenceGrant MUST have read access to the resources\\nthey are providing access to. If that authorization check fails, the update or\\ncreate action will also fail.\",\"change\":\"Adds an authorization check on ReferenceGrant create/update, gating who may extend the cross-namespace handshake.\"},{\"kind\":\"secrets\",\"quote\":\"to:\\n- group: \\\"\\\"\\nresource: secrets\",\"change\":\"A Gateway in another namespace can read Secrets (TLS certs) in the granting namespace, so secret material crosses a namespace boundary.\"},{\"kind\":\"isolation\",\"quote\":\"It allows the PersistentVolumeClaim in the `dev` namespace to use a volume\\nsnapshot from the `prod` namespace as its data source.\",\"change\":\"Workloads in one namespace can attach to storage/data of another namespace, altering tenant isolation.\"},{\"kind\":\"permission\",\"quote\":\"Deletion of a ReferenceGrant means the granted access is revoked.\",\"change\":\"Defines revocation semantics that all controllers must enforce, altering how granted cross-namespace access is withdrawn.\"},{\"kind\":\"permission\",\"quote\":\"Decide whether to formally add `*` as a special value for Namespace, to mean\\n\\\"all namespaces\\\".\",\"change\":\"Potential wildcard would let objects in every namespace reference the granting namespace's resources.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

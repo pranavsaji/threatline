@@ -1,0 +1,11 @@
+{
+  "caseId": "data-07",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"the API gateway logs full request and response bodies, including login requests and payment details, to the central log system for 1 year\",\"change\":\"Credentials in login request bodies are now written to and retained in the central log store for a year.\"},{\"kind\":\"exposure\",\"quote\":\"logs full request and response bodies, including login requests and payment details, to the central log system for 1 year\",\"change\":\"Anyone with central log access can now see payment data and request/response contents they previously could not.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

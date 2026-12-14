@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe pod creators mounting arbitrary/privileged drivers inline, bypassing PVC-based admin authorization controls.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod creator mounting arbitrary/privileged CSI drivers bypassing PVC-based admin authorization controls.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

@@ -1,0 +1,93 @@
+{
+  "caseId": "post2026b-005",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T13\",\"reason\":\"Validation doesn't bind verifier/origin, allowing cross-merchant request reuse/spoofing.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Addresses replay of signed amount-bound request; both concern reuse of captured presentation/request.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Credential substitution between selection and presentation returned, same attack and component.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Browser does not check the signed amount against the total shown in the payment sheet"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Merchant-controlled decline text is rendered inside the trusted payment sheet"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "instrumentHandle travels outside the signature and can be swapped"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Merchant can harvest identity claims under cover of a payment sheet"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Signing endpoint trusts client-supplied orderId and total"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Wallet-supplied name and thumbnail impersonate a trusted instrument in the payment sheet"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Instrument metadata is leaked before the user authorizes anything"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Unbounded timeout, decline and retry loop keeps the payment sheet open"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Signed presentation request has no stated freshness binding, so it can be replayed for a second authorization"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Pre-synchronized instrument records expose wallet contents outside the credential manager"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "A malicious app registered as a credential manager receives the signed request, origin and total"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Browser cannot check the returned presentation came from the instrument the user selected"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "Signed request validation does not require the verifier in the request to match the merchant origin"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "Merchant prices on wallet-asserted payment attributes that nothing verifies"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "No browser-side record of what the user authorized; only the merchant holds the evidence"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Fine-grained query ids let a merchant learn exactly which credential the user holds"
+    }
+  ]
+}

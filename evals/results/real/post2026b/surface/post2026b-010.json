@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-010",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"a relying party must\\nsecurely obtain the cryptographic trust anchors associated with the\\ncredential's trust domain\",\"change\":\"Relying parties can now establish trust in workload identity credentials from previously unknown trust domains, altering who can be authenticated.\"},{\"kind\":\"secrets\",\"quote\":\"keys: REQUIRED. A JWK Set keys array as defined in Section 5.1 of\\n[RFC7517].\",\"change\":\"Defines a new published bundle of public signing keys and CA certificates that become trust anchors for verifying credentials.\"},{\"kind\":\"exposure\",\"quote\":\"https://prod.example.com/.well-known/wimse-trust-domain\",\"change\":\"Adds a new unauthenticated public HTTPS endpoint serving trust domain metadata to any caller.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Retrieve the trust bundle from the trust_bundle_endpoint URL with\\nan HTTP GET request over TLS.\",\"change\":\"A relying party fetches and loads key material from a URL supplied by a remote, less trusted metadata document, including following redirect chains.\"},{\"kind\":\"protective_check\",\"quote\":\"The relying party MUST verify that the\\ntrust_domain member is byte-wise identical to the trust domain\\nname for which discovery was initiated.\",\"change\":\"Adds TLS validation, trust-domain matching and precedence checks whose purpose is to prevent mix-up and anchor substitution attacks.\"},{\"kind\":\"permission\",\"quote\":\"If a relying party has trust anchors for a trust domain\\nprovisioned through a local mechanism, it MUST use those anchors\\nand MUST NOT perform discovery for that trust domain.\",\"change\":\"Defines precedence rules governing which trust anchors govern cross-trust-domain validation, letting workloads from other domains be accepted across a boundary they previously could not cross.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

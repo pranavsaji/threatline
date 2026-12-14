@@ -1,0 +1,103 @@
+{
+  "caseId": "post2026b-014",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T9\",\"reason\":\"Policy pre-authorizes identifiers without confirming Subscriber control, matching 'token proves no control' threat.\"},{\"expected\":\"E2\",\"reported\":\"T5\",\"reason\":\"Both describe racing/stealing static-audience token before legitimate workload to win first-use.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both cover policy matching on attacker-controllable claims, including issuer-only/mutable-claim overreach.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"T4 already matched to E3; no separate reported threat covers name reassignment specifically.\",\"matched_once\":true},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"Both describe attacker obtaining/minting workload token via compromising the workload's own control plane/issuer.\"},{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Both describe SSRF via CA fetching issuer/jwks metadata from Subscriber-controlled URL.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Both describe DoS from cheap unauthenticated newOrder requests costing expensive token verification.\"},{\"expected\":\"E8\",\"reported\":\"T1\",\"reason\":\"Both describe missing algorithm allowlist letting token header/alg choose verification method (alg confusion).\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "No algorithm allowlist when verifying the WIF token signature"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Anyone can flood newOrder with tokens because accounts need no binding and are disposable"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Issuer keys are trusted from discovery metadata with no pinning or fetch constraints"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Policy Entries matched on claims the attacker controls or on name patterns grant certificates for names they should not…"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Stolen static-audience token lets anyone get a certificate for the permitted names"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Maximum token lifetime is optional, so long-lived tokens grant long pre-authorizations"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "Ephemeral unbound accounts make mis-issuance hard to attribute to a workload"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Policy denial errors and directory metadata let outsiders map a Subscriber's platforms and policy shape"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Policy Entry pre-authorizes identifiers with no requirement that the Subscriber controls those names"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "CA fetches Subscriber-specified issuer metadata and jwks_uri, reaching internal addresses"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Reuse of the Subscriber's earlier domain validations bypasses the one-order, token-lifetime binding"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Issuance stops when the IdP's discovery or JWKS endpoint is unreachable"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Subscriber-operated issuers (per-cluster Kubernetes, self-hosted GitLab) can mint any claim set"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "WIF tokens travel in the newOrder body and land in CA request logs"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Cached JWKS keeps accepting an IdP key after the IdP has rotated or revoked it"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Attacker burns a static-audience token first, so replay detection locks out the real workload"
+    },
+    {
+      "id": "T17",
+      "stride": "ElevationOfPrivilege",
+      "title": "Certificate validity is not bounded by the token, so a momentary policy match yields a long-lived certificate"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Unknown-kid tokens drive repeated JWKS fetches and get the CA rate-limited by the IdP"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "api-02",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"The storefront uses a public GraphQL endpoint. Clients can request nested queries of products, reviews and customer profiles. Introspection is enabled in production.\",\"change\":\"A new public endpoint lets anonymous internet callers query customer profile data and enumerate the schema via introspection.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Clients can request nested queries of products, reviews and customer profiles.\",\"change\":\"Untrusted clients supply arbitrary nested query expressions that the server parses and resolves across linked data.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -9,3 +9,4 @@ export * from './verify.js';
 export * from './gaps.js';
 export * from './fix-check.js';
 export * from './coverage.js';
+export * from './surface.js';

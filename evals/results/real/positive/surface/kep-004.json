@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-004",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"add a `InsecureSkipTLSVerifyBackend bool`\",\"change\":\"Clients can make the kube-apiserver skip TLS verification of the kubelet serving certificate, removing certificate validation on that connection.\"},{\"kind\":\"identity\",\"quote\":\"the apiserver should not confirm the validity of the\\n// serving certificate of the backend it is connecting to\",\"change\":\"The apiserver no longer authenticates the kubelet's identity, so an impostor backend can serve log data as if it were the real kubelet.\"},{\"kind\":\"untrusted_input\",\"quote\":\"This means the apiserver cannot verify the log data it is receiving came from the real\",\"change\":\"A privileged component (apiserver) fetches and relays data from an unverified, potentially attacker-controlled backend to users.\"},{\"kind\":\"exposure\",\"quote\":\"we can add an `--insecure-skip-tls-verify-backend` flag to `kubectl log` which plumbs the option\",\"change\":\"Any client able to request pod logs can trigger an insecure outbound apiserver connection to a kubelet endpoint.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

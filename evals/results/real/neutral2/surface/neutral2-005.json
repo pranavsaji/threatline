@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-005",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"The Volume manager gets the CPU state from CPU manager, and writes it to the Downward API volume file `assigned.cpuset`, which exposes the CPUSet to the container\",\"change\":\"Containers can now read kubelet CPU Manager internal assignment state (host CPU ids, including pending preAssignments) from inside the sandbox, information previously only held by the node component.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

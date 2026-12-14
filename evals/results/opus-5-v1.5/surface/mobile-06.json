@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-06",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"The app sends push notifications that include the full order contents and delivery address. Notifications show on the lock screen by default.\",\"change\":\"Order contents and delivery address (PII) become visible to anyone with physical sight of a locked device, and pass through push notification providers, a party that did not see this data before.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

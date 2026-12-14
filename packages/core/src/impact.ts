@@ -22,6 +22,10 @@ export function parseChangeImpact(text: string): ChangeImpact | null {
   return { impact: m[1]!.toLowerCase() === 'none' ? 'none' : 'security', reason };
 }
 
+/** The note on a threat of a change that touches no security surface (`applyChangeImpact`, surface check). */
+export const NO_SURFACE_REASON =
+  'This change touches no security surface (two independent checks of the whole design found none): listed for information, it does not block Done or merge. A champion can make it blocking.';
+
 /** The note on a keyword-rule threat no answering AI run raised (`applyChangeImpact`, kind `rules`). */
 export const RULE_ADVISORY_REASON =
   "Raised only by Threatline's keyword rules: the AI runs that read the design did not raise it, and the verifier did not confirm it.";
@@ -42,6 +46,13 @@ export const SINGLE_RUN_ADVISORY_REASON =
  *   rule-based threat below Critical that no AI threat covers and the verifier did not keep is advisory (kind `rules`).
  *   The rule-based floor exists for a failed or poisoned review; independent runs that read the design and did not
  *   raise it are a review that worked. On the real-world eval no such threat was marked real (0 of 20).
+ *
+ * - No security surface. When the security surface check (core/surface.ts: two independent calls that never see the
+ *   threats) found that the change adds or alters no security surface, every run answered and nothing suspected
+ *   injection, an AI threat below Critical that the review stands behind, or that waits for a champion only because the
+ *   verifier doubted it, is advisory, corroborated or not: the runs are asked to find threats in any design, the surface
+ *   check only whether this one is a security change, and on long security-neutral designs the corroborated threats
+ *   were mostly the noise (docs/REAL_EVAL.md, fix 15).
  *
  * Never relaxed: a Critical threat, one waiting for a champion for any reason but the verifier's doubt (a flagged
  * source, weak quotes), a rule-based threat the verifier kept, one a champion triaged, and (by "no security impact") a
@@ -65,9 +76,12 @@ export function applyChangeImpact(
     taintedFacts?: ReadonlySet<string>;
     /** The site's blocking level (default High): a corroborated threat at or above it is never relaxed. */
     blockAtOrAbove?: Severity;
+    /** The security surface check's judgement (core/surface.ts); null or missing never relaxes anything. */
+    surface?: { surface: 'none' | 'security' } | null;
   },
 ): { threats: Threat[]; changed: Threat[] } {
   const relax = impact?.impact === 'none' && opts.rules && !opts.injectionSuspected;
+  const noSurface = opts.surface?.surface === 'none' && opts.rules && !opts.injectionSuspected;
   const quorum = (opts.quorum ?? opts.rules) && !opts.injectionSuspected;
   const reason = impact?.reason ? `No security impact found in this change: ${impact.reason}` : 'No security impact found in this change.';
   const changed: Threat[] = [];
@@ -89,9 +103,11 @@ export function applyChangeImpact(
         ? { reason: SINGLE_RUN_ADVISORY_REASON, kind: 'single_run' }
         : open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
         ? { reason: RULE_ADVISORY_REASON, kind: 'rules' }
-        : ((open && !corroborated) || doubted) && t.origin !== 'baseline' && relax
-          ? { reason: reason.slice(0, 400) }
-          : undefined;
+        : (open || doubted) && t.origin !== 'baseline' && noSurface
+          ? { reason: NO_SURFACE_REASON }
+          : ((open && !corroborated) || doubted) && t.origin !== 'baseline' && relax
+            ? { reason: reason.slice(0, 400) }
+            : undefined;
     if (want && (t.advisory?.kind !== want.kind || !t.advisory)) {
       const u = { ...t, advisory: want };
       changed.push(u);

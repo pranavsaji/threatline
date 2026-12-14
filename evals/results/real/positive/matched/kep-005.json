@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic tunnel reaching arbitrary control-plane destinations beyond KAS, undefined allow-list.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both describe generic/arbitrary tunnel to undefined control-plane destinations beyond KAS.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

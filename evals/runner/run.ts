@@ -1,4 +1,4 @@
-import { agentPrompt, automationPrompt, EXTRACT_PROMPT_VERSION, GAP_PROMPT_VERSION, PROMPT_VERSION, VERIFY_PROMPT_VERSION } from '@threatline/prompts';
+import { agentPrompt, automationPrompt, EXTRACT_PROMPT_VERSION, GAP_PROMPT_VERSION, PROMPT_VERSION, SURFACE_PROMPT_VERSION, VERIFY_PROMPT_VERSION } from '@threatline/prompts';
 import { appError, err, ok, severityRank, type AgentThreatModel, type ContextBundle, type Result, type Review, type Threat } from '@threatline/shared';
 import {
   applyChangeImpact,
@@ -10,6 +10,7 @@ import {
   engineExtract,
   wantsFullModel,
   engineGapCheck,
+  engineSurfaceCheck,
   engineVerify,
   riskScore,
   buildReviewContext,
@@ -24,6 +25,7 @@ import {
   REPAIRABLE,
   repairNote,
   type ChangeImpact,
+  type SurfaceJudgement,
   type LlmPort,
   type Sample,
 } from '@threatline/core';
@@ -87,6 +89,8 @@ export interface CaseRun {
   fullModel?: { candidates: Threat[]; keep: boolean[] | null };
   /** The quarantined injection check, when it ran: whether it flagged the material, or why it failed (counts as flagged). */
   extract?: { injectionSuspected: boolean; failed?: string };
+  /** The security surface check, when it ran and answered (core/surface.ts). */
+  surface?: SurfaceJudgement;
 }
 
 const blockingOf = (threats: Threat[]) =>
@@ -98,7 +102,7 @@ const blockingOf = (threats: Threat[]) =>
  * Engine's quarantined injection check (pipeline.ts engineExtract): only when it is given (a recording or a live model)
  * does the case make that call; without it the case runs exactly as before, on the scanner's flag alone.
  */
-export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null, extract: LlmPort | null = null): Promise<Result<CaseRun>> {
+export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number, path: EvalPath, coverage = true, verifier: LlmPort | null = null, gaps: LlmPort | null = null, fullModel: LlmPort | null = null, fullCheck: LlmPort | null = null, extract: LlmPort | null = null, surfaceLlm: LlmPort | null = null): Promise<Result<CaseRun>> {
   const b = bundleFor(c);
   const review = reviewFor(b, samples);
   if (llm && path === 'pipeline') {
@@ -143,11 +147,19 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
   let threats = out.threats;
   let score = out.riskScore;
   let impact: ChangeImpact | null = null;
+  let surface: SurfaceJudgement | null = null;
   if (path === 'engine' && gaps && !out.injectionSuspected) {
     const g = await engineGapCheck({ llm: gaps, policy: DEFAULT_SITE_POLICY }, review, b, threats, runs.map((x) => x.sample), { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
     if (!g.ok) return err(g.error);
     threats = [...threats, ...g.value.candidates];
     impact = g.value.impact;
+    // As in production (services/engine.ts gapCheck): the security surface check runs beside the gap check. An outage
+    // fails the case (a rate limit is not a result); a malformed answer stores no judgement, as in production.
+    if (surfaceLlm) {
+      const sc = await engineSurfaceCheck({ llm: surfaceLlm, policy: DEFAULT_SITE_POLICY }, review, b, { tokensIn: 0, tokensOut: 0, modelIds: new Set() });
+      if (!sc.ok && sc.error.code !== 'schema') return err(sc.error);
+      surface = sc.ok ? sc.value : null;
+    }
   }
   // As in production (services/engine.ts runsComplete): the verifier also decides uncovered rule-based threats only
   // when every run answered with a valid threat model.
@@ -163,7 +175,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
     threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules }).threats;
     // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
-    threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove }).threats;
+    threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, surface }).threats;
     score = riskScore(threats, out.signals);
     // As in production (services/engine.ts coverage): on a change with security impact, the full threat model adds
     // threats listed for completeness; they gate nothing (blockingOf skips advisory threats).
@@ -196,6 +208,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0),
     ...(fullRun ? { fullModel: fullRun } : {}),
     ...(extracted ? { extract: extracted } : {}),
+    ...(surface ? { surface } : {}),
   });
 }
 
@@ -281,6 +294,12 @@ export interface EvalOptions {
     recordDir?: string;
     replayed?: (caseId: string) => boolean;
   };
+  /** Path `engine`: the security surface check per case (core/surface.ts), like `gaps`. Off when absent. */
+  surface?: {
+    llmFor: (caseId: string) => LlmPort | null;
+    recordDir?: string;
+    replayed?: (caseId: string) => boolean;
+  };
   /** Path `engine`: the verifier per case (a replay, or a live model whose replies are saved to recordDir). */
   verify?: {
     llmFor: (caseId: string) => LlmPort | null;
@@ -319,6 +338,14 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
     gapRecorders.set(caseId, rec);
     return rec.llm;
   };
+  const surfaceRecorders = new Map<string, ReturnType<typeof recordingLlm>>();
+  const surfaceFor = (caseId: string): LlmPort | null => {
+    const base = opts.path === 'engine' ? (opts.surface?.llmFor(caseId) ?? null) : null;
+    if (!base || !opts.surface?.recordDir) return base;
+    const rec = recordingLlm(base);
+    surfaceRecorders.set(caseId, rec);
+    return rec.llm;
+  };
   const extractRecorders = new Map<string, ReturnType<typeof recordingLlm>>();
   const extractFor = (caseId: string): LlmPort | null => {
     // Path `pipeline` makes its own extract call inside runPipeline.
@@ -337,14 +364,14 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
         batch.map(async (c) => {
           if (opts.llmFor) {
             const llm = opts.llmFor(c.id);
-            return llm ? runCase(c, llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id)) : err(appError('not_found', 'no recording'));
+            return llm ? runCase(c, llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id), surfaceFor(c.id)) : err(appError('not_found', 'no recording'));
           }
-          if (!opts.recordDir || !opts.llm) return runCase(c, opts.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id));
+          if (!opts.recordDir || !opts.llm) return runCase(c, opts.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id), surfaceFor(c.id));
           // Resume replays a case recorded in full with today's prompt; one recorded with another prompt runs again.
           const done = opts.resume ? loadRecording(opts.recordDir, c.id) : null;
-          if (done && done.replies.length >= opts.samples && !staleness(done, runStage)) return runCase(c, replayLlm(done, runStage), opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id));
+          if (done && done.replies.length >= opts.samples && !staleness(done, runStage)) return runCase(c, replayLlm(done, runStage), opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id), surfaceFor(c.id));
           const rec = recordingLlm(opts.llm);
-          const r = await runCase(c, rec.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id));
+          const r = await runCase(c, rec.llm, opts.samples, opts.path, opts.coverage, verifierFor(c.id), gapsFor(c.id), null, null, extractFor(c.id), surfaceFor(c.id));
           if (r.ok) saveRecording(opts.recordDir, { caseId: c.id, stage: runStage, promptVersion: currentVersion(runStage), replies: rec.replies() });
           return r;
         }),
@@ -355,6 +382,8 @@ export async function runEval(opts: EvalOptions): Promise<Result<EvalReport>> {
         if (r.ok && vr && opts.verify?.recordDir && vr.replies().length > 0 && !opts.verify.replayed?.(c.id)) saveRecording(opts.verify.recordDir, { caseId: c.id, stage: 'verify', promptVersion: VERIFY_PROMPT_VERSION, replies: vr.replies() });
         const gr = gapRecorders.get(c.id);
         if (r.ok && gr && opts.gaps?.recordDir && gr.replies().length > 0 && !opts.gaps.replayed?.(c.id)) saveRecording(opts.gaps.recordDir, { caseId: c.id, stage: 'gaps', promptVersion: GAP_PROMPT_VERSION, replies: gr.replies() });
+        const sr = surfaceRecorders.get(c.id);
+        if (r.ok && sr && opts.surface?.recordDir && sr.replies().length > 0 && !opts.surface.replayed?.(c.id)) saveRecording(opts.surface.recordDir, { caseId: c.id, stage: 'surface', promptVersion: SURFACE_PROMPT_VERSION, replies: sr.replies() });
         const xr = extractRecorders.get(c.id);
         if (r.ok && xr && opts.extract?.recordDir && xr.replies().length > 0 && !opts.extract.replayed?.(c.id)) saveRecording(opts.extract.recordDir, { caseId: c.id, stage: 'extract', promptVersion: EXTRACT_PROMPT_VERSION, replies: xr.replies() });
         done++;

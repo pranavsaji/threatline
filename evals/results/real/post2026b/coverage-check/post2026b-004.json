@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-004",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design mandates raw duplicate-member detection; parse/verify mismatch admits unsigned key body — concrete attack on admission.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Replay of signed payload refreshes seven-day clamp and greatest-value rule, keeping stale keys alive indefinitely.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Attacker-controlled old_verify_keys retirement times game the documented eviction ranking to evict genuine bodies.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design states no valid_until_ts cutoff in room versions 1-4; unretired key usable indefinitely in old rooms.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires operator/admin position that already grants control over local key store; insider abuse of intended feature.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Pin release on rejection is a design-described mechanism a remote participant can drive to force key evidence eviction.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Needs write access to signing key configuration, which already confers equivalent power; also operational misconfiguration.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design warns target-only coalescing spreads one notary batch result; attacker suppresses unrelated origins' key resolution and triggers backoff.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Generic 'anyone with log access reads data' boilerplate; quotes only show mandated security logging.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

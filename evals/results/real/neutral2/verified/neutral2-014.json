@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-014",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Keyword rule; 'customer name' appears only in a docstring example, design adds no personal-data handling.\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Spec documents a[b?.c]=2 yielding {None: 2}; collision of records in keyed dicts; needs specific code pattern, so Medium.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes show whole tail including calls is skipped; protective calls like cancel/revoke silently no-op when base is None.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quoted guard-clause rewrites show None comparison never raising, letting absent objects pass validation checks.\",\"severity\":\"High\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Tooling/rollout and code-review process concern, not what the feature does to users.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm TypeError/AttributeError at short-circuit boundaries; attacker-supplied None crashes handlers.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Same guard-clause bypass via ?. as T4.\",\"duplicateOf\":\"T4\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes acknowledge falsy filtering lost in rewrite; empty/zero values pass checks that previously failed.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Same static-analysis blind spot from new AST nodes as T5.\",\"duplicateOf\":\"T5\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Concerns code review and diff tooling process rather than feature behaviour.\"},{\"id\":\"T11\",\"keep\":false,\"reason\":\"Same await-of-None TypeError crash as T6.\",\"duplicateOf\":\"T6\"},{\"id\":\"T12\",\"keep\":false,\"reason\":\"Same silent guard-clause pass with None as T4.\",\"duplicateOf\":\"T4\"},{\"id\":\"T13\",\"keep\":false,\"reason\":\"Same missed '?' in review as T10, also a review-process concern.\",\"duplicateOf\":\"T10\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

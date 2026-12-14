@@ -4,90 +4,85 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Client-controlled header reroutes upgraded connection to new proxy bypassing exec controls, matching redirect-to-other-endpoints concern.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Upgraded WebSocket connection redirected/passed-through to attacker-influenced Kubelet endpoint via spoofed declaredFeatures.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Spoofing",
-      "title": "Cross-site WebSocket hijacking of exec through a browser"
+      "stride": "ElevationOfPrivilege",
+      "title": "Read-only roles with only the get verb can open exec, attach and port-forward sessions"
     },
     {
       "id": "T2",
       "stride": "InformationDisclosure",
-      "title": "Terminal sessions and forwarded traffic are exposed to intermediate WebSocket gateways"
+      "title": "Interactive session content now flows through third-party L7 gateways"
     },
     {
       "id": "T3",
-      "stride": "DenialOfService",
-      "title": "Unbounded port-forward subrequests exhaust API Server goroutines and memory"
+      "stride": "Spoofing",
+      "title": "Automatic SPDY fallback lets an on-path proxy silently downgrade the streaming protocol"
     },
     {
       "id": "T4",
-      "stride": "ElevationOfPrivilege",
-      "title": "Exec session keeps running after the user's permissions are revoked"
+      "stride": "Spoofing",
+      "title": "Cross-site WebSocket hijacking against the new API Server and Kubelet upgrade endpoints"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Stream-identifier byte from the client is trusted when demultiplexing into the upstream SPDY connection"
+      "stride": "ElevationOfPrivilege",
+      "title": "New Kubelet WebSocket upgrade handler may accept streams without full API Server-level authorization"
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "Fallback retry can execute the same command twice"
+      "stride": "DenialOfService",
+      "title": "Unbounded port-forward subrequests exhaust API Server and Kubelet goroutines"
     },
     {
       "id": "T7",
       "stride": "Tampering",
-      "title": "Forced protocol downgrade back to deprecated SPDY via the FallbackExecutor"
+      "title": "API Server trusts the node's self-reported declaredFeatures to decide how to proxy streams"
     },
     {
       "id": "T8",
-      "stride": "ElevationOfPrivilege",
-      "title": "Client-chosen v5 WebSocket branch reaches a new proxy that need not carry the old path's exec controls"
+      "stride": "Tampering",
+      "title": "SPDY frames smuggled inside WebSocket payloads reach the runtime unvalidated"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Subprotocol version negotiation can be downgraded to a version without the CLOSE or error stream"
+      "stride": "Repudiation",
+      "title": "Port-forward subrequests after the upgrade are never authorized or recorded again"
     },
     {
       "id": "T10",
-      "stride": "Repudiation",
-      "title": "Translating proxy breaks attribution of the upstream exec session"
+      "stride": "ElevationOfPrivilege",
+      "title": "Long-lived streaming connection keeps working after permissions are revoked"
     },
     {
       "id": "T11",
-      "stride": "Repudiation",
-      "title": "Port-forward subrequests inside an established connection leave no per-action record"
+      "stride": "ElevationOfPrivilege",
+      "title": "Disabling the AuthorizePodWebsocketUpgradeCreatePermission gate re-opens exec for read-only roles"
     },
     {
       "id": "T12",
-      "stride": "Spoofing",
-      "title": "Redirected kubeconfig sends terminal streams through an attacker-controlled gateway"
+      "stride": "DenialOfService",
+      "title": "Malformed stream identifier bytes in v5 frames crash or wedge the API Server StreamTranslatorProxy"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Intermediary rewrites the structured error stream so a failed exec looks successful"
+      "stride": "ElevationOfPrivilege",
+      "title": "Kubelet keeps accepting legacy SPDY streams, bypassing the new websocket-only authorization path"
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "Unchanged SPDY leg on the node exposes exec and port-forward payloads to node-level attackers"
+      "stride": "DenialOfService",
+      "title": "A node that withholds declaredFeatures forces all translation work back onto the API Server"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "Streams and goroutines leak when a client never sends the new CLOSE signal"
-    },
-    {
-      "id": "T16",
-      "stride": "ElevationOfPrivilege",
-      "title": "Port-forward data stream reaches container ports that no service exposes"
+      "stride": "Repudiation",
+      "title": "Interactive keystrokes in translated exec/attach sessions leave no record of what was run"
     }
   ]
 }

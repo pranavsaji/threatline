@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-012",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"The vehicle registration feature will support the following APIs configured in Amazon API Gateway and serviced from Lambda functions:\",\"change\":\"Authenticated web callers gain four new internet-reachable API Gateway endpoints that read and mutate vehicle records and documents that were not reachable before.\"},{\"kind\":\"untrusted_input\",\"quote\":\"PDF version of the vehicle registration document (Bytes) are taken as inputs.\",\"change\":\"A less trusted client can upload arbitrary file bytes that a privileged Lambda accepts and writes into an S3 prefix.\"},{\"kind\":\"secrets\",\"quote\":\"the Lambda function code will generate a pre-signed URL for vehicle registration document Amazon S3 object\",\"change\":\"Callers of DescribeVehicle receive signed, time-bound credentials granting direct S3 access to a registration document.\"},{\"kind\":\"permission\",\"quote\":\"**ListVehicles**\\n- Returns information for all available IoT connected vehicles.\\n- No parameters are taken as inputs.\",\"change\":\"Any authenticated user can enumerate all vehicles and, via vehicle_id, act on records with no stated ownership or tenancy authorization check.\"},{\"kind\":\"exposure\",\"quote\":\"`vehicle_registration_number` (STRING), `vehicle_registration_expiry_date` (STRING) and `vehicle_registration_document_url` (STRING)\",\"change\":\"PII-bearing registration details and document links are returned in API responses to callers who previously could not see them.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

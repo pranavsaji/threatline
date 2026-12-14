@@ -10,6 +10,7 @@ import {
   gapPrompt,
   proposePrompt,
   PROPOSE_PROMPT_VERSION,
+  surfacePrompt,
   verifyPrompt,
 } from '@threatline/prompts';
 import type { ContextFact } from '@threatline/shared';
@@ -33,6 +34,7 @@ const FINGERPRINTS: Record<string, Record<string, string>> = {
   verify: { 'verify-v2': '1a8773a84437541e' },
   coverage: { 'coverage-v1': 'c241690f935fccac' },
   'coverage-check': { 'coverage-check-v2': '46dc55d84f5cd37d' },
+  surface: { 'surface-v1': 'bf1ee19a6f938244' },
   'fix-check': { 'fix-v1.0.0': 'aeba2064333c7e85' },
   match: { 'match-v1': '1d611ab03525b395' },
   judge: { 'judge-v1': '30c4550b5a8401cb' },
@@ -55,6 +57,7 @@ const TEXT: Record<keyof typeof FINGERPRINTS, () => string> = {
   verify: () => both(verifyPrompt([item], 'fpnonce')),
   coverage: () => both(coveragePrompt({ issueKey: 'FP-1', context: 'CONTEXT', found: [item] })),
   'coverage-check': () => both(coverageCheckPrompt({ listed: [item], items: [item], nonce: 'fpnonce' })),
+  surface: () => both(surfacePrompt({ context: 'CONTEXT' })),
   'fix-check': () => both(fixCheckPrompt([{ id: 'R1', severity: 'High', title: 'Check invoice owner', criteria: [{ given: 'a user', when: 'they upload', then: 'only their invoice changes' }] }], [{ path: 'a.ts', lines: ['+1 check(owner)'] }], 'fpnonce')),
   match: () => `${matchSystemPrompt()}\n---\n${matchUserPrompt(design, [{ ...judged, id: 'E1' }], [{ ...judged, id: 'T1' }])}`,
   judge: () => `${judgeSystemPrompt()}\n---\n${judgeUserPrompt(design, [], [judged])}`,

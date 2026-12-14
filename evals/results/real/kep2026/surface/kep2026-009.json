@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-009",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Existing `update` or `patch` permission on Pods is sufficient.\",\"change\":\"Anyone already holding Pod update/patch rights gains the new ability to alter or remove liveness/readiness/startup probes on running containers, including disabling health enforcement, without needing any additional permission.\"},{\"kind\":\"protective_check\",\"quote\":\"The feature does not add API fields. It changes update validation for the following existing fields:\",\"change\":\"The API server's PodSpec immutability enforcement is relaxed so probe fields that were previously rejected on update are now accepted on live Pods.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Handler or `timeoutSeconds` | Reset | Preserved | The old attempt is invalidated and the new configuration is used immediately\",\"change\":\"A caller with Pod patch rights can make the kubelet execute a new probe handler (exec command, HTTP/TCP target) inside an already-running container it previously could not change.\"},{\"kind\":\"permission\",\"quote\":\"The same fields may be changed on init containers whose `restartPolicy` is `Always`.\",\"change\":\"Pod editors can now reconfigure probes on restartable init containers (sidecars) of running Pods, affecting readiness/liveness of workloads they could previously only replace.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

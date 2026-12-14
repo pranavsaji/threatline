@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-008",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"This document specifies client authentication for HTTP tunnel\\nestablishment using HTTP Message Signatures.\",\"change\":\"Adds a new client authentication mechanism for proxy tunnel establishment, defining how clients prove identity to a proxy.\"},{\"kind\":\"secrets\",\"quote\":\"The signature MUST include the following parameters defined in\\nSection 2.3 of [HTTP-SIG]:\",\"change\":\"Introduces signing keys, signature generation and verification (Ed25519, WIT-bound keys) as the basis of trust for tunnel access.\"},{\"kind\":\"protective_check\",\"quote\":\"Before accepting a signed request, the server MUST:\\n1. Select the signature under the applicable profile or policy.\",\"change\":\"Defines server-side verification, nonce single-use and replay protection checks that gate whether an untrusted client's request is accepted.\"},{\"kind\":\"untrusted_input\",\"quote\":\"The value MUST be normalized as follows:\\n* Hostnames are lowercase ASCII, with internationalized labels\\nrepresented as A-labels [IDNA]\",\"change\":\"The proxy parses and normalizes client-supplied authority/nonce/signature fields from untrusted requests before trusting them.\"},{\"kind\":\"permission\",\"quote\":\"It MUST NOT open the requested upstream connection, forward tunnel\\ntraffic, or send a successful establishment response before\\nauthentication and authorization succeed.\",\"change\":\"Gates which clients can reach upstream network resources through the proxy, controlling cross-boundary network access.\"},{\"kind\":\"exposure\",\"quote\":\"the server MUST return 403 (Forbidden) with an\\nAccept-Signature field. The field MUST contain one dictionary member\",\"change\":\"Adds a server challenge response that reveals nonce and required coverage metadata to any unauthenticated caller.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

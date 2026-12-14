@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-01",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"The mobile banking app lets customers log in with Face ID. After the first password login, the app stores the refresh token in plain app storage and uses biometrics only to unlock the screen.\",\"change\":\"Adds a biometric sign-in path and session/refresh-token handling that determines who can authenticate into customer banking accounts.\"},{\"kind\":\"secrets\",\"quote\":\"the app stores the refresh token in plain app storage\",\"change\":\"Introduces storage of long-lived credential material on the device, changing where secret material lives.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

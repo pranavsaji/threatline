@@ -1,0 +1,11 @@
+{
+  "caseId": "api-07",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"The search endpoint takes a free-text query and a sort column from the request and builds a SQL statement with string concatenation against the products database.\",\"change\":\"Callers of the search endpoint control text that a privileged component interprets as SQL against the products database.\"},{\"kind\":\"exposure\",\"quote\":\"Title: EVAL-07 Search API backed by SQL\",\"change\":\"A new search endpoint is reachable by API callers, returning product database data.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

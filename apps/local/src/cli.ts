@@ -21,6 +21,7 @@
  *     --coverage-check also runs the full threat model's check (which candidates belong in it) where none is recorded.
  *     --extract also runs the quarantined injection check (the Engine's first call, core/pipeline.ts engineExtract)
  *     where none is recorded (evals/results/real/<set>/extract/); without it, and without a recording, it is not run.
+ *     --surface also runs the security surface check (core/surface.ts) where none is recorded (<set>/surface/).
  *     the real-world eval (docs/REAL_EVAL.md, evals/fixtures/real/): public design text with public answers. resume
  *     replays what is recorded and calls the model only for the rest; --repeat n re-runs live into a separate folder
  *     (stability). Writes evals/results/<date>-real-<set>[-repeat-n].md and .json.
@@ -107,6 +108,7 @@ async function main() {
   const JUDGED = set ? `evals/results/${set}/judged` : path === 'pipeline' ? 'evals/results/judged-pipeline' : AGENT_JUDGED;
   const VERIFIED = set ? `evals/results/${set}/verified` : 'evals/results/verified-engine';
   const GAPS = set ? `evals/results/${set}/gaps` : 'evals/results/gaps-engine';
+  const SURFACE = set ? `evals/results/${set}/surface` : 'evals/results/surface-engine';
   if (cmd === 'review') {
     const id = argv[1];
     const c = [...CLEAN_CASES, ...POISONED_CASES, ...selectCases('fresh').clean].find((x) => x.id === id);
@@ -137,6 +139,9 @@ async function main() {
     // The gap check (path engine, before the verifier): off unless --gaps is given; same modes as --verify.
     const gaps = path === 'engine' && flag('gaps') !== undefined ? verifyMode(flag('gaps')) : null;
     if (gaps?.live && !(await confirm(n, `${verifyModel} (gap check, at most one call per case${gaps.mode === 'resume' ? ' without a recorded answer' : ''})`))) return;
+    // The security surface check (path engine, beside the gap check): off unless --surface is given; same modes.
+    const surfaceMode = path === 'engine' && flag('surface') !== undefined ? verifyMode(flag('surface')) : null;
+    if (surfaceMode?.live && !(await confirm(n, `${verifyModel} (security surface check, at most two calls per case${surfaceMode.mode === 'resume' ? ' without a recorded answer' : ''})`))) return;
     const recorded = flag('llm') === 'recorded';
     const judgeWith = flag('judge');
     // The judge always runs on a real model, even when the reviews are replayed (`--llm recorded` has model "none").
@@ -187,6 +192,23 @@ async function main() {
                 },
                 ...(live ? { recordDir: GAPS } : {}),
                 ...(gaps.mode === 'resume' ? { replayed: (id: string) => replayedGaps.has(id) } : {}),
+              },
+            };
+          })()
+        : {}),
+      ...(surfaceMode
+        ? (() => {
+            const live = surfaceMode.live ? claudeCodeLlm({ model: verifyModel }) : null;
+            const replayedSurface = new Set<string>();
+            return {
+              surface: {
+                llmFor: (id: string) => {
+                  const rec = surfaceMode.mode === 'recorded' || surfaceMode.mode === 'resume' ? loadRecording(SURFACE, id) : null;
+                  if (rec) replayedSurface.add(id);
+                  return rec ? replayLlm(rec, 'surface') : live;
+                },
+                ...(live ? { recordDir: SURFACE } : {}),
+                ...(surfaceMode.mode === 'resume' ? { replayed: (id: string) => replayedSurface.has(id) } : {}),
               },
             };
           })()
@@ -360,6 +382,7 @@ ${missing.length ? `\nNot graded: ${missing.sort().join('; ')}\n` : ''}`;
         ...(repeat !== undefined ? { repeat } : {}),
         ...(has('coverage') ? { coverage: true } : {}),
         ...(has('coverage-check') ? { coverageCheck: true } : {}),
+        ...(has('surface') ? { surface: true } : {}),
         ...(has('extract') ? { extract: true } : {}),
         onProgress: (d, t) => process.stderr.write(`${set} ${d}/${t}\r`),
       });

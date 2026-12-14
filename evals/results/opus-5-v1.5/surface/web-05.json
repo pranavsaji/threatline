@@ -1,0 +1,11 @@
+{
+  "caseId": "web-05",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Employees sign in to the internal admin portal through SAML single sign-on with the corporate identity provider.\",\"change\":\"Adds a new sign-in path where an external identity provider's SAML assertions establish who the user is for the admin portal.\"},{\"kind\":\"permission\",\"quote\":\"After login, the portal reads the role attribute from the assertion to decide admin access.\",\"change\":\"Admin authorization is now decided by a role attribute carried in the assertion, so whoever controls that attribute controls admin rights.\"},{\"kind\":\"untrusted_input\",\"quote\":\"the portal reads the role attribute from the assertion\",\"change\":\"The portal parses and trusts externally supplied SAML assertion content to make a privileged decision.\"},{\"kind\":\"exposure\",\"quote\":\"The portal is reachable from the internet.\",\"change\":\"The admin portal and its new login endpoint are reachable by any internet caller.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

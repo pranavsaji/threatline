@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-018",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show annotate functions need only return AnnotationAST-like dicts; a dependency can supply look-alike types.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Recursive eval_type_AST with no depth limit shown; needs attacker-supplied annotation source, so reach limited.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Serialized AST constants are new, but anyone able to write .pyc can already execute arbitrary code.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes state 10x evaluation cost; CPU exhaustion on annotation-resolving paths is plausible but limited disruption.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Deprecated get_type_hints with different semantics may under-resolve new forms, weakening validators.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Namespace with module globals and enclosing scopes handed to every annotation consumer; needs a consumer crossing trust boundary.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Format 5 above the NotImplementedError guard can yield empty/degraded annotations for forward-ref validation.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"getattr during AST evaluation runs code in host; requires attacker-authored module that already executes on import.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Same namespace-globals disclosure to annotation consumers.\",\"duplicateOf\":\"T6\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Faithful unparsing of annotation source into STRING output can surface literals in logs/schemas.\",\"severity\":\"Low\"},{\"id\":\"T11\",\"keep\":false,\"reason\":\"Same getattr-triggered code execution during annotation AST evaluation.\",\"duplicateOf\":\"T8\"},{\"id\":\"T12\",\"keep\":false,\"reason\":\"Same enclosing-scope namespace exposure to annotation consumers.\",\"duplicateOf\":\"T6\"},{\"id\":\"T13\",\"keep\":false,\"reason\":\"Same exposure of real module namespaces to annotation inspectors.\",\"duplicateOf\":\"T6\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

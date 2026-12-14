@@ -24,10 +24,12 @@ export const FROZEN = {
 } as const satisfies Record<string, GatedDir>;
 
 /** What the production gates replay (gate.test.ts): every stage checked against today's prompt version. */
-export function productionReplay(root = PRODUCTION_SET): Pick<EvalOptions, 'llmFor' | 'gaps' | 'verify' | 'judge'> {
+export function productionReplay(root = PRODUCTION_SET): Pick<EvalOptions, 'llmFor' | 'gaps' | 'surface' | 'verify' | 'judge'> {
   return {
     llmFor: replayFrom(join(root, 'recorded'), 'agent'),
     gaps: { llmFor: replayFrom(join(root, 'gaps'), 'gaps') },
+    // The security surface check (core/surface.ts), where recorded: a case with no recording runs without it.
+    surface: { llmFor: replayFrom(join(root, 'surface'), 'surface') },
     verify: { llmFor: replayFrom(join(root, 'verified'), 'verify') },
     judge: { llmFor: replayFrom(join(root, 'judged'), 'judge'), recordingFor: (id) => loadRecording(join(root, 'judged'), id) },
   };
@@ -54,6 +56,7 @@ export function gatedDirs(): GatedDir[] {
         ['coverage', 'coverage'],
         ['coverage-check', 'coverage-check'],
         ['extract', 'extract'],
+        ['surface', 'surface'],
         ['matched', 'match'],
       ] as const
     ).map(([leaf, stage]) => ({ dir: join(RESULTS, 'real', set, leaf), stage })),
@@ -62,6 +65,7 @@ export function gatedDirs(): GatedDir[] {
     [
       ['recorded', 'agent'],
       ['gaps', 'gaps'],
+      ['surface', 'surface'],
       ['verified', 'verify'],
       ['judged', 'judge'],
     ] as const

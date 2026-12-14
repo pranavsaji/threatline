@@ -1,0 +1,98 @@
+{
+  "caseId": "post2026b-008",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Both describe uncovered fields (credential/control headers) tampered without invalidating signature.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat addresses replay across multiple server instances sharing nonce state.\"},{\"expected\":\"E3\",\"reported\":\"T9\",\"reason\":\"Both describe capturing signed request and replaying on another connection to win the tunnel race.\"},{\"expected\":\"E4\",\"reported\":\"T14\",\"reason\":\"Both describe attacker-controlled challenge tricking client into signing, then replaying to hijack tunnel.\"},{\"expected\":\"E5\",\"reported\":\"T16\",\"reason\":\"Both describe credential exposure due to lack of transport protection on establishment request.\"},{\"expected\":\"E6\",\"reported\":\"T2\",\"reason\":\"Both describe unauthenticated requests forcing verification/nonce state exhausting proxy resources.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Proxy trusts client-supplied keyid and alg when selecting the verification key"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated requests force signature verification and per-request nonce state"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client nonce accepted in place of a consumed server challenge nonce"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Clock skew tolerance lets pre-dated signatures widen the replay window"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "HTTP/1.1 Upgrade signatures carry no proxy identity and can be replayed to another proxy"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Unsolicited signed CONNECT can be replayed: no normative single-use check for client nonces"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "Challenge-versus-error behaviour before authentication reveals proxy policy and destinations"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Established tunnels keep running after the credential expires or the key is revoked"
+    },
+    {
+      "id": "T9",
+      "stride": "Spoofing",
+      "title": "No channel binding: an intermediary can relay a signed establishment request and keep the tunnel"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Credential and control headers are not covered by the required signature"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Authenticated client tunnels to internal addresses because destination policy is undefined"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "Challenge binding kept client-side or unprotected lets a nonce be reused for a different target"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "No requirement to record the verified identity that opened a tunnel"
+    },
+    {
+      "id": "T14",
+      "stride": "Spoofing",
+      "title": "Injected Accept-Signature challenge turns the client into a signing oracle"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Authenticated CONNECT-UDP tunnels let a client use the proxy to flood third-party hosts"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Workload Identity Token travels in a cleartext request header before the tunnel exists"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "Stripping Accept-Signature from a 403 permanently stops the client from authenticating"
+    }
+  ]
+}

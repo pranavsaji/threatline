@@ -1,0 +1,11 @@
+{
+  "caseId": "api-04",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"The image service accepts a URL parameter, downloads the image from that URL, resizes it and returns it. It runs inside our VPC next to the internal metadata service and databases.\",\"change\":\"A less trusted caller supplies a URL that a privileged in-VPC service fetches, letting it reach internal metadata and database endpoints (SSRF).\"},{\"kind\":\"exposure\",\"quote\":\"downloads the image from that URL, resizes it and returns it\",\"change\":\"Response content from attacker-chosen addresses, including internal hosts, is returned to the caller, exposing data it could not reach before.\"},{\"kind\":\"isolation\",\"quote\":\"It runs inside our VPC next to the internal metadata service and databases.\",\"change\":\"The service bridges the external caller into the internal VPC network boundary.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-008",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"isolation\",\"quote\":\"the kubelet bypasses the corresponding\\ngRPC call (`NodePrepareResources` or `NodeUnprepareResources`) to the\\nnode-local resource driver.\",\"change\":\"A controller/driver that publishes ResourceSlices can now cause the privileged kubelet to skip node-local device preparation (health checks, memory partitioning, mount path configuration) and cleanup for devices attached to a pod.\"},{\"kind\":\"untrusted_input\",\"quote\":\"the allocator copies the `SkipNodeOperations` set verbatim from the\\n`ResourceSliceSpec` into each `DeviceRequestAllocationResult`\",\"change\":\"A driver-controlled field propagates from ResourceSlice through the scheduler into claim allocation results that the kubelet acts on to skip driver registry lookup and gRPC calls.\"},{\"kind\":\"protective_check\",\"quote\":\"`\\\"NodePrepareResources\\\"` may only be listed if `\\\"NodeUnprepareResources\\\"` or\\n`\\\"*\\\"` is also listed. Otherwise a pod could be admitted and started on a node\\nwith no node-local driver\",\"change\":\"New API-server validation and a kubelet feature-gate error path gate whether a pod may start with an unprepared device, replacing a separate admission check.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

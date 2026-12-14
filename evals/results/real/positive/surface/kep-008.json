@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-008",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"Allow Kubernetes nodes to run with swap enabled and let some workloads use swap memory.\",\"change\":\"Process memory of Burstable workloads (which may hold secrets, keys and PII) can now be written out to on-disk swap space where it was previously kept only in RAM.\"},{\"kind\":\"isolation\",\"quote\":\"If swap is on a partition or the root filesystem, workloads can interfere with system processes needing to write to disk.\",\"change\":\"Workloads gain the ability to consume shared swap space and swap I/O, letting one workload degrade or exhaust resources of other workloads and of node-critical daemons like kubelet.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

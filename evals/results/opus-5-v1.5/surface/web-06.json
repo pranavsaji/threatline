@@ -1,0 +1,11 @@
+{
+  "caseId": "web-06",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Users upload documents and share them through a public link. Anyone with the link can view the file without logging in. Links never expire.\",\"change\":\"Anonymous internet users gain read access to user-uploaded documents via unauthenticated, non-expiring public links.\"},{\"kind\":\"permission\",\"quote\":\"share them through a public link. Anyone with the link can view the file without logging in\",\"change\":\"Access control for private uploaded files shifts from logged-in ownership to possession of a link, letting unauthenticated parties reach another user's objects.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Users upload documents\",\"change\":\"Less trusted users can make the service store and serve arbitrary uploaded file content.\"},{\"kind\":\"secrets\",\"quote\":\"Files are stored in an S3 bucket.\",\"change\":\"File content and the credentials/signing used to reach the third-party S3 bucket become part of the system's secret-handling surface.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "caseId": "post2026b-011",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Attacker-controlled audience leads to attacker-controlled metadata naming attacker's client.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Audience-anchored exchange without may_act lets resource exchange tokens for other resources.\"},{\"expected\":\"E3\",\"reported\":\"T13\",\"reason\":\"Substituted/hijacked resource metadata gives attacker-controlled jwks_uri or resource_clients.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Any key in resource's JWK Set authenticates as that resource's client.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Metadata fetch from audience-derived URL enables SSRF.\"},{\"expected\":\"E6\",\"reported\":\"T4\",\"reason\":\"Multi-audience token lets client satisfy relationship for wrong audience, exchange under different context.\"},{\"expected\":\"E7\",\"reported\":null,\"reason\":\"No reported threat substantively covers resource_clients disclosing internal topology/registrations.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Any key in a resource's JWK Set can authenticate as any client representing that resource"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Audience-anchored token exchange without may_act lets a resource impersonate every user who ever called it"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Authorization server fetches URLs derived from the token audience, giving an attacker server-side request forgery"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any audience value in a multi-audience token can authorize exchange of that token"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacker-hosted resource metadata names the attacker's client, authorizing exchange of someone else's token"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Each token operation triggers an outbound fetch to an attacker-named host"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Undefined binding for globally scoped client identifiers allows client impersonation"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Cached metadata keeps a revoked or poisoned client authorized"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Introspection reveals whether a token exists through side effects rather than the response body"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Exchanged tokens carry no record of which resource client performed the exchange"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Path-based resource identifiers put another tenant's resource_clients under a shared legitimate host"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Token exchange error codes reveal whether a subject token is valid and exchangeable"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Authorization is read from unauthenticated metadata hosted on the resource's own domain"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "may_act precedence can be read as bypassing the audience-client check"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "Precedence escape hatch lets one mechanism override a contradicting allowlist"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Non-HTTPS audience values matched by string against local policy"
+    },
+    {
+      "id": "T17",
+      "stride": "Spoofing",
+      "title": "\"Or otherwise identify\" the requesting client permits weak client authentication on the exchange path"
+    },
+    {
+      "id": "T18",
+      "stride": "ElevationOfPrivilege",
+      "title": "jwks_uri in resource metadata may point to a host other than the resource, delegating authentication off-domain"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Knocking out the resource's metadata endpoint stops all exchange and introspection for that resource"
+    },
+    {
+      "id": "T20",
+      "stride": "ElevationOfPrivilege",
+      "title": "Audience for opaque tokens is whatever the authorization server 'otherwise knows', letting the caller steer the resourc…"
+    },
+    {
+      "id": "T21",
+      "stride": "Repudiation",
+      "title": "Failed introspection authorization is indistinguishable from an inactive token, hiding token probing"
+    },
+    {
+      "id": "T22",
+      "stride": "DenialOfService",
+      "title": "Oversized or slow JWK Set and metadata responses tie up authorization server request handling"
+    }
+  ]
+}

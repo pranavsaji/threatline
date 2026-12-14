@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-html",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Partners send order updates to our webhook receiver at POST /webhooks/partner\",\"change\":\"A new publicly reachable endpoint lets external partners submit order updates to the system.\"},{\"kind\":\"untrusted_input\",\"quote\":\"it accepts any JSON body that has a valid orderId and updates the order status (shipped, delivered, refunded) from it.\",\"change\":\"A privileged component interprets JSON supplied by an outside caller and mutates order state from it.\"},{\"kind\":\"protective_check\",\"quote\":\"The receiver does not check any signature or shared secret\",\"change\":\"No authentication or signature verification gates the endpoint, so any anonymous caller is treated as a trusted partner.\"},{\"kind\":\"permission\",\"quote\":\"updates the order status (shipped, delivered, refunded)\",\"change\":\"Any caller supplying an orderId can change the state of orders they do not own, including refunds.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

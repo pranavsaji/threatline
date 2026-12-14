@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-007",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"When this feature is enabled, and an image in a pod request has not been successfully pulled with the given credentials\\n(or successfully pulled in the past with no credentials), then the kubelet will consider the credentials unauthenticated.\",\"change\":\"The kubelet now makes an authorization decision about whether a pod's credentials entitle it to use an already-present image, instead of letting any pod on the node use any cached image.\"},{\"kind\":\"isolation\",\"quote\":\"User with multiple tenants will be able to support all image pull policies without\\nconcern that one tenant will gain access to an image that they don't have rights to.\",\"change\":\"Changes the cross-tenant boundary on a node so one tenant can no longer reach another tenant's private image contents via the local image cache.\"},{\"kind\":\"secrets\",\"quote\":\"The kubelet will track container images and the list of authentication information\\nthat lead to their successful pulls. This data will be persisted across reboots\",\"change\":\"Pull credentials (or derived auth material) are now stored in new on-disk files in the kubelet directory, adding a new location where secret material lives.\"},{\"kind\":\"protective_check\",\"quote\":\"`preloadedImagesVerificationAllowlist`\\n- a string list to be used with the `NeverVerifyAllowlistedImages` image pull credentials verification policy\",\"change\":\"Administrators gain a new policy enum and allowlist (with wildcard path matching) that governs which images bypass credential reverification, so misconfiguration or match errors grant image access.\"},{\"kind\":\"exposure\",\"quote\":\"an unavailable registry will fail the pull image manifest check (with or without proper authentication.)\",\"change\":\"Starting containers from already-present images now makes outbound authenticated connections to the external registry in the critical path.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

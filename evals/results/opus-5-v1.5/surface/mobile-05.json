@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-05",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"The map endpoint takes a delivery id and returns the driver location and phone number.\",\"change\":\"Customers can reach a new endpoint that discloses a driver's live GPS location and phone number, keyed only by delivery id.\"},{\"kind\":\"permission\",\"quote\":\"Delivery drivers’ phones send GPS location every 10 seconds. Customers see the driver on a live map.\",\"change\":\"Customers gain read access to driver PII/location that they could not see before, with no stated ownership check tying the requester to the delivery.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

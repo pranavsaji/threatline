@@ -1,0 +1,11 @@
+{
+  "caseId": "web-08",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"The feature issues a customer session to the admin.\",\"change\":\"Support admins can obtain a session that authenticates as an arbitrary customer, acting with that customer's identity.\"},{\"kind\":\"permission\",\"quote\":\"It is available to every employee with the support role.\",\"change\":\"Every employee holding the support role gains access to customer accounts and data they could not previously read or act on.\"},{\"kind\":\"exposure\",\"quote\":\"Support admins can click \\\"log in as customer\\\" to see exactly what a customer sees.\",\"change\":\"Customer-private data becomes visible to support staff through a new impersonation entry point.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

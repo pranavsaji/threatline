@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-021",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"isolation\",\"quote\":\"We propose adding a `Ulimits` list to the `SecurityContext`. The Kubelet will validate these requests and pass them to the runtime via the CRI `LinuxContainerSecurityContext`.\",\"change\":\"A pod author can now set per-container POSIX rlimits (nofile, nproc, memlock) that the kubelet propagates to the runtime, letting one workload raise its own consumption of shared node-level kernel resources beyond the runtime/host defaults that previously bounded all tenants equally.\"},{\"kind\":\"permission\",\"quote\":\"Introduce a new ulimits field in `Container.SecurityContext` for specifying per-container ulimits.\",\"change\":\"Adds a new privileged-adjacent knob inside SecurityContext, the field set governed by pod security admission, so whoever may create pods can now influence container process limits (including memlock, which pins memory) that were previously only settable by node/runtime administrators.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Add corresponding fields in the CRI API to propagate ulimits to container runtimes.\\nThe runtime is responsible for applying these limits to the container process.\",\"change\":\"Values supplied by a less trusted pod author are passed across the kubelet→CRI boundary and applied by the privileged container runtime to the container process.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

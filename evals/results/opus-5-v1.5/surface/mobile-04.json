@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-04",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"The server trusts the client flag \\\"purchased\\\": true and unlocks premium for the account.\",\"change\":\"A client can make the server grant itself premium entitlement for an account based on a client-supplied flag.\"},{\"kind\":\"exposure\",\"quote\":\"the app calls POST /premium/unlock with the receipt\",\"change\":\"Adds a new client-reachable endpoint that changes account entitlement state.\"},{\"kind\":\"untrusted_input\",\"quote\":\"When a purchase succeeds the app calls POST /premium/unlock with the receipt.\",\"change\":\"The server parses and acts on a purchase receipt supplied by the untrusted client.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

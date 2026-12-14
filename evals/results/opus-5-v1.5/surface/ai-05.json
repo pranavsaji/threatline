@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-05",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"Analysts type a question in plain English; an LLM turns it into SQL that runs directly on the analytics database with the analyst’s service credentials.\",\"change\":\"Analyst-supplied natural language is turned into SQL that a privileged component executes directly against the analytics database, letting user-controlled input drive queries.\"},{\"kind\":\"identity\",\"quote\":\"runs directly on the analytics database with the analyst’s service credentials\",\"change\":\"Queries execute under service credentials, so what the generated SQL can read or change is bounded by that service identity rather than the analyst's own rights.\"},{\"kind\":\"exposure\",\"quote\":\"The generated SQL is shown after it runs.\",\"change\":\"Analysts can see data returned by LLM-composed queries, potentially covering database content they did not previously reach.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

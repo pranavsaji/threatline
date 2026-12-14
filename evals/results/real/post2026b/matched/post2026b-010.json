@@ -1,0 +1,98 @@
+{
+  "caseId": "post2026b-010",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Both: mere DNS discoverability wrongly treated as authorization to trust/accept the domain's credentials.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both: DNS/Web PKI takeover lets attacker publish anchors and impersonate all workloads in domain.\"},{\"expected\":\"E3\",\"reported\":\"T10\",\"reason\":\"Both: compromised key removal only takes effect on refresh, staying trusted until then.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both: unvalidated/untrusted trust domain name from credential drives outbound discovery fetches.\"},{\"expected\":\"E5\",\"reported\":\"T14\",\"reason\":\"Both: attacker-chosen trust domain names in credentials trigger flood of discovery requests.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "An old trust bundle can be replayed to reinstate a retired or compromised key"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Bundle endpoint on a different origin lets CDN or hosting operators inject their own trust anchors"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Whoever controls the DNS name and a TLS certificate becomes the trust domain's root of trust"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Credentials make the relying party fetch any URL an attacker names"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Publisher-controlled refresh_hint and unbounded bundle size exhaust relying parties"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Discovered CA anchor is not constrained to the trust domain that published it"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Discovered anchors can override locally provisioned trust when precedence fails"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Any registered DNS name becomes a trusted trust domain, letting an attacker mint its own workload credentials"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Attacker-chosen URLs and redirect chains let the discovery client be aimed at internal services"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "A long refresh hint keeps a revoked key trusted with no revocation channel"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Blocking discovery forces an indistinguishable fallback to local policy"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Bundle keys carry no algorithm constraint, enabling algorithm confusion on WIT verification"
+    },
+    {
+      "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Whoever serves the bundle can empty it and instantly invalidate every workload of a trust domain"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated well-known endpoint can be flooded to stop all federation with that trust domain"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "Bundles and metadata are unsigned, so a publisher can deny which anchors it published"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "Byte-wise trust_domain check versus case-insensitive TLS matching creates name-mapping mismatches"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "On-demand discovery reveals to publishers, CDNs and observers which relying parties validate which trust domains"
+    }
+  ]
+}

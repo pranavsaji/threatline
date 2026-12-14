@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-007",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Snapshot keyed by counterSet name plus decoupled accounting makes orphaned charges a concrete over-allocation path; distinct fix from forged snapshot.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly allows mixed static/valueFrom on one counter set; static path escapes requestPolicy bounds on shared parent budget.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Missing reclaim/expiry feature with no real attack; same shared-counter exhaustion already listed as claim-based DoS.\",\"duplicateOf\":\"T4\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Per-candidate mapping/validValues resolution runs every scheduling cycle; claim spam amplifies scheduler CPU, distinct fix from claim gathering.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Snapshot records amount but not policy/slice generation, so the allocation decision cannot be reconstructed or attributed.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Parent-scoped shared budget with per-request rejection gives tenants an oracle on co-tenant usage of the physical function.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Large republished sharedCounters/validValues inflate etcd and watch traffic for all DRA consumers; control-plane amplification.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

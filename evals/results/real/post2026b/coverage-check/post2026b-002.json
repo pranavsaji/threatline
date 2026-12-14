@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Bridge decrypts all bridged calendars; design names it as AS republishing contents, defeating E2EE claim.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Override as separate event with same uid lets non-organiser move/cancel occurrences; distinct mechanism from listed RSVP/invite injection.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Sequence is attacker-chosen with no monotonicity rule; replay resurrects cancelled or reverts rescheduled meetings.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Grant policy state event readable by all room members and federating servers, leaking trust/business relationship graph.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Unbounded client-side RSVP aggregation per uid lets a room member flood and break attendee lists.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No record of availability tier decisions; victim cannot detect or prove schedule harvesting.\",\"severity\":\"Low\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Unrestricted m.calendar.info state event lets any member change fallback timezone, misrendering times for all members.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

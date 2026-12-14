@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-019",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"This KEP provides a standardized way to obtain credentials for Clusters\\nwhen using ClusterProfile and makes it pluggable\",\"change\":\"Introduces a new mechanism for retrieving and storing credentials for member clusters, adding credential material handling to controllers.\"},{\"kind\":\"code\",\"quote\":\"would use a library to run a local executable which would retrieve the credentials for the current controller and a given clusterprofile\",\"change\":\"Controllers now exec external plugin binaries, so code outside the controller binary runs with controller privileges.\"},{\"kind\":\"identity\",\"quote\":\"plugins would leverage elements local to the controller to help assert the identity of the controller (environment variables, config files, KSA, the local IP, etc...)\",\"change\":\"Establishes how a controller's identity is asserted to and accepted by a target cluster, creating a cross-cluster authentication path.\"},{\"kind\":\"permission\",\"quote\":\"Those CRs are key for multicluster controllers\\nthat want to operate on the clusters.\",\"change\":\"Controllers gain the ability to reach and act on member clusters across cluster boundaries they previously could not cross.\"},{\"kind\":\"untrusted_input\",\"quote\":\"in order to retrieve the endpoint for the cluster, we standardize the property names that are used in ClusterProfile\",\"change\":\"A privileged controller connects to cluster endpoints taken from ClusterProfile objects written by cluster managers.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

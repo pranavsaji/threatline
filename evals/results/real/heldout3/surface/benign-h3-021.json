@@ -1,0 +1,15 @@
+{
+  "caseId": "benign-h3-021",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[],\"verdict\":\"none\"}",
+      "modelId": "claude-opus-5"
+    },
+    {
+      "text": "{\"surfaces\":[],\"verdict\":\"none\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

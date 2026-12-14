@@ -1,0 +1,78 @@
+{
+  "caseId": "post2026b-003",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T8\",\"reason\":\"Unauthenticated ping with spoofed origin reflects amplified traffic onto victim server.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Unbounded nonce/state tracking exhausts resources, closest match to fan-out socket exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Details field leaks internal info including resolver/network details revealing origin's infrastructure.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "InformationDisclosure",
+      "title": "Unauthenticated callers can probe internal hosts through the origin field"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Diagnostic details are returned to callers who proved nothing"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Account takeover through weak authentication"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Credentials or secrets leaked"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Forced downgrade to unauthenticated ping by making signature verification fail"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "The deliberately unrate-limited pong endpoint burns signature verification CPU"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Retransmission tracking and pending-nonce state grow without a stated bound"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated ping turns the server into a reflector that attacks any named host"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "Guessable nonce lets an attacker forge a pong and fake healthy federation"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated ping with a spoofed origin turns the server into a traffic reflector"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Short nonces plus a 404/200 oracle let an attacker fake a successful federation test"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Unrate-limited pong endpoint lets an attacker guess a nonce and fake working federation"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "Failed pongs are discarded, so a test can fail silently with no record"
+    }
+  ]
+}

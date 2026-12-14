@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-002",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Stolen service-account token boilerplate; design does not hand out or place the credential.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly makes remount synchronous in the sync loop, bypassing async reconciler; blocking mount stalls node lifecycle work.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires node filesystem/root position and repeats listed checkpoint-tampering threat with same fix.\",\"duplicateOf\":\"T1\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No rate limit on sizeLimit changes; repeated inline remounts churn node mount/cgroup work affecting co-tenants.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Tenant-controlled sizeLimit interpolated into root mount option string with no stated sanitisation.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Unsupported-feature/operational limitation on cgroup v1, no attacker gaining anything.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed threat of event/status payloads leaking details to namespace readers; same fix.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

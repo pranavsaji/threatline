@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-008",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Quotes show 3s floor with no per-namespace minimum; tenant with HPA write access saturates shared controller/metrics, harming all tenants.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design states more samples can change selected recommendation; tenant biases scaling/cost without touching reviewed behavior fields.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Preserve-on-disabled-gate behavior quoted; stored aggressive values activate unreviewed on re-enable, but needs operator gate flip.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Quotes confirm per-HPA pending state cleared only by its own last pass; create/delete churn grows controller memory and metric cardinality.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Field range 3-3600 and no reconciliation deadline guarantee; a 3600 value silently disables timely scaling for that workload.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design names the delay-ratio histogram and excludes event-driven reconciliations; admins lack attribution, so abuse of the new field is untraceable.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Field served on both versions with direct conversion; v1 writes evade v2-matched admission policies admins rely on for the minimum.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Quotes show spec changes queue.Add immediately and shorter periods pull waiting items earlier, so the 3s floor does not bound actual reconcile rate.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Same tenant setting 3s saturating shared metrics adapters/backends, already covered.\",\"duplicateOf\":\"T1\"},{\"id\":\"T10\",\"keep\":false,\"reason\":\"Same autoscaling/v1 write bypassing v2-matched admission policy.\",\"duplicateOf\":\"T7\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

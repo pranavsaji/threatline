@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-012",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"A `matchCondition` is a\\n[CEL](https://github.com/google/cel-spec) expression that must evaluate to true for the admission\\nrequest to be sent to the webhook. If a `matchCondition` evaluates to false, the webhook is skipped\",\"change\":\"Changes when admission webhooks (protective policy enforcement) run, letting configured conditions cause requests to bypass a validating or mutating webhook and be implicitly allowed.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Expression represents the expression which will be evaluated by CEL.\",\"change\":\"The apiserver now compiles and evaluates CEL expressions supplied in webhook configurations against request objects, making it interpret caller-supplied expression code in the admission path.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

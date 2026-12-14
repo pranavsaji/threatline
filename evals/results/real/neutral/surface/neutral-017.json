@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-017",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"The content type negotiation layer recognizes the `drop` parameter in the `Accept` header, and the API server strips `metadata.managedFields` from the Go object before encoding.\",\"change\":\"Any API client, including unauthenticated or low-privilege callers that can reach the apiserver, can now make the privileged content-negotiation layer parse a new attacker-controlled `Accept` header parameter (with extensible `+`-separated drop targets) and alter response encoding paths accordingly.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

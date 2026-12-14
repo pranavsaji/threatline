@@ -1,4 +1,4 @@
-import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineVerify, requirementsFor, type ChangeImpact, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
+import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineSurfaceCheck, engineVerify, requirementsFor, type ChangeImpact, type SurfaceJudgement, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
 import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type SitePolicy, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -221,9 +221,17 @@ export async function verificationPending(deps: Pick<CoreDeps, 'reviews' | 'cloc
 
 /** The gap check's stored judgement of the change's security impact (gaps stage checkpoint), or null. */
 async function changeImpactOf(deps: CoreDeps, review: Review): Promise<ChangeImpact | null> {
+  return (await judgementsOf(deps, review)).impact;
+}
+
+/**
+ * Both judgements of the change stored with the gap check (gaps stage checkpoint): its security impact line, and the
+ * security surface check that runs beside it (core/surface.ts). Either is null when missing, which never relaxes.
+ */
+async function judgementsOf(deps: CoreDeps, review: Review): Promise<{ impact: ChangeImpact | null; surface: SurfaceJudgement | null }> {
   const g = await deps.reviews.stage(review.id, 'gaps');
-  const c = g.ok && g.value?.status === 'done' ? (g.value.checkpoint as { impact?: ChangeImpact | null } | undefined) : undefined;
-  return c?.impact ?? null;
+  const c = g.ok && g.value?.status === 'done' ? (g.value.checkpoint as { impact?: ChangeImpact | null; surface?: SurfaceJudgement | null } | undefined) : undefined;
+  return { impact: c?.impact ?? null, surface: c?.surface ?? null };
 }
 
 /** After a re-assembly, the stored verifier verdicts are applied again so a late run cannot undo them. */
@@ -267,9 +275,10 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });
   // The gap check's judgement of the change (core/impact.ts): on a change with no security impact, the threats stay
   // listed as advisory and gate nothing, except a Critical the verifier kept. Champion decisions are never touched.
-  const impact = await changeImpactOf(deps, review);
+  // So are those of a change the security surface check found touches no security surface (core/surface.ts).
+  const { impact, surface } = await judgementsOf(deps, review);
   // Keyword-rule threats no answering run raised are listed for information the same way (kind `rules`).
-  const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value, taintedFacts: tainted, blockAtOrAbove });
+  const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value, taintedFacts: tainted, blockAtOrAbove, surface });
   const changedIds = new Set([...verified.changed, ...relaxed.changed].map((t) => t.id));
   const applied = { changed: relaxed.threats.filter((t) => changedIds.has(t.id)) };
   for (const t of applied.changed) {
@@ -463,8 +472,12 @@ async function gapCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
   if (!threats.ok) return threats;
   if (!samples.ok) return samples;
   if (!bundle.ok) return bundle;
-  const g = await engineGapCheck(stageDeps, review, bundle.value, threats.value, samples.value, usage);
+  // The security surface check reads only the design, so it runs beside the gap check in the same job (no extra wait).
+  const [g, sc] = await Promise.all([engineGapCheck(stageDeps, review, bundle.value, threats.value, samples.value, usage), engineSurfaceCheck(stageDeps, review, bundle.value, usage)]);
   await record(deps, review, before, usage);
+  if (!sc.ok) log('engine.surface_failed', { reviewId: review.id, code: sc.error.code });
+  else log('engine.surface', { reviewId: review.id, surface: sc.value.surface, calls: sc.value.calls });
+  const surface = sc.ok ? sc.value : null;
   if (g.ok && g.value.candidates.length > 0) {
     // Read again after the model call: a champion may have triaged meanwhile. Only new ids are added.
     const [current, discarded] = await Promise.all([deps.reviews.threats(review.id), deps.reviews.discarded(review.id)]);
@@ -478,7 +491,8 @@ async function gapCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
     log('engine.gaps_failed', { reviewId: review.id, code: g.error.code });
     if (g.error.code === 'budget') await tokenBudgetReached(deps, review, 'gap check', cap);
   } else log('engine.gaps', { reviewId: review.id, candidates: g.value.candidates.length, impact: g.value.impact?.impact ?? 'unknown' });
-  await deps.reviews.saveStage(review.id, 'gaps', g.ok ? 'done' : 'failed', g.ok ? { candidates: g.value.candidates.map((t) => t.id), impact: g.value.impact } : undefined, g.ok ? undefined : g.error.code);
-  await trace(deps, review.id, 'gap_check', g.ok ? 'done' : 'failed', g.ok ? `${g.value.candidates.length} candidate(s)${g.value.impact?.impact === 'none' ? ', no security impact' : ''}` : g.error.code);
+  // A failed gap check stores no judgement at all, so the surface check alone never relaxes a review whose gap check failed.
+  await deps.reviews.saveStage(review.id, 'gaps', g.ok ? 'done' : 'failed', g.ok ? { candidates: g.value.candidates.map((t) => t.id), impact: g.value.impact, surface } : undefined, g.ok ? undefined : g.error.code);
+  await trace(deps, review.id, 'gap_check', g.ok ? 'done' : 'failed', g.ok ? `${g.value.candidates.length} candidate(s)${g.value.impact?.impact === 'none' ? ', no security impact' : ''}${surface?.surface === 'none' ? ', no security surface' : ''}` : g.error.code);
   return deps.queue.push([{ kind: 'engine', reviewId: review.id, stage: 'verify' }]);
 }

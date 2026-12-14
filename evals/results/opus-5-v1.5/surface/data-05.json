@@ -1,0 +1,11 @@
+{
+  "caseId": "data-05",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Customers can request account deletion. Support marks the account as deleted in the main database.\",\"change\":\"Adds a flow where an outside customer request causes support staff to act destructively on an account, requiring a check that the requester owns the account and that the actor is authorized.\"},{\"kind\":\"exposure\",\"quote\":\"Copies in the warehouse, logs and backups are left as is.\",\"change\":\"Personal data of accounts marked deleted remains readable in warehouse, logs and backups after the user believes it was removed.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

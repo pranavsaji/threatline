@@ -1,0 +1,118 @@
+{
+  "caseId": "post2026b-002",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Both concern availability endpoint leaking info via distinct responses/timing enumeration of accounts.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"UID collision overriding victim's event via bridged invite reusing uid matches E2's spoof/override scenario.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses plaintext m.text fallback leaking titles in E2EE rooms.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers crafted timezone strings crashing parsers.\"},{\"expected\":\"E5\",\"reported\":\"T7\",\"reason\":\"Both describe attacker-controlled conference room/URL luring users via unbound join target.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Members of a shared calendar room can rewrite the availability grant policy"
+    },
+    {
+      "id": "T2",
+      "stride": "InformationDisclosure",
+      "title": "Relationship metadata outside the ciphertext leaks the RSVP graph to the homeserver"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Remote homeserver can claim any caller identity to unlock a higher availability tier"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Anyone in a shared room can send an invite that claims another user is the organiser"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Anyone in the room can inject RSVPs for a uid they were never invited to"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Email-sourced invites inherit a victim's uid and can cancel or move real meetings"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "One-tap join buttons follow attacker-supplied conference URLs, rooms and via servers"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Wide availability ranges over unbounded recurrence rules let one request burn server CPU"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Attendee lists and RSVP comments are readable by every member of the shared room"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Whole-domain availability grants let any account on that domain harvest schedules in bulk"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Working hours published as a public profile field are scrapable by anyone"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Availability endpoint's distinct 403 response is an oracle for account existence and grant status"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Free-text event fields are re-emitted as iCalendar by the bridge and can forge calendar properties"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Redaction of invites and RSVPs destroys the only record of who agreed to what"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Server-mediated availability only works if the calendar is left unencrypted"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "CalDAV/SMTP bridge holds plaintext of every calendar room it exposes"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Non-organiser can send an override event that moves or cancels one occurrence"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Invite sequence number is attacker-chosen, so stale or cancelled invites can be replayed"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Availability grant list in room state exposes who a user trusts"
+    },
+    {
+      "id": "T20",
+      "stride": "DenialOfService",
+      "title": "RSVP flooding breaks the organiser's attendee-list aggregation"
+    },
+    {
+      "id": "T21",
+      "stride": "Repudiation",
+      "title": "No record of who queried a user's availability"
+    }
+  ]
+}

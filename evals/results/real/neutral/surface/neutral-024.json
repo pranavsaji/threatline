@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-024",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"tr := &http.Transport{}\\ntr.Protocols = new(http.Protocols)\\ntr.Protocols.SetUnencryptedHTTP2(true)\\nclient := &http.Client{Transport: tr}\",\"change\":\"The privileged kubelet now parses HTTP/2 cleartext frames and HPACK-compressed headers returned by a container-controlled probe port, a new interpretation surface for workload-controlled input that previously only spoke HTTP/1.1.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

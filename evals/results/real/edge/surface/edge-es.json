@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-es",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"la clave secreta de la API de pagos está incluida directamente en el código de la aplicación para Android e iOS\",\"change\":\"The payments API secret key is shipped inside the Android/iOS app binary, so anyone with the app can extract credential material.\"},{\"kind\":\"permission\",\"quote\":\"de modo que la app puede emitir reembolsos a los clientes sin pasar por nuestro servidor\",\"change\":\"The mobile client can issue refunds directly against the payments API, bypassing server-side authorization checks.\"},{\"kind\":\"exposure\",\"quote\":\"Para llamar a la API del proveedor de mapas y a nuestra API de pagos\",\"change\":\"The app makes outbound calls to a third-party maps provider and directly to the payments API from an untrusted client.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

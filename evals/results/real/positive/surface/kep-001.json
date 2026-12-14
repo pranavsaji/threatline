@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-001",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"Make kube-apiserver audit policy and audit webhook backends configurable at runtime through new API objects instead of static files.\",\"change\":\"Cluster users with write access to the new audit API objects can change audit policy (who/what gets recorded) at runtime, instead of it being fixed by node-level static files.\"},{\"kind\":\"exposure\",\"quote\":\"// WebhookClientConfig contains the information to make a TLS\\n// connection with the webhook\",\"change\":\"An in-cluster object can direct the apiserver to send full audit events (including request data about all users) to an arbitrary URL or service endpoint the object's author controls.\"},{\"kind\":\"permission\",\"quote\":\"A cluster scoped configuration object will be provided that applies to all events in the cluster.\",\"change\":\"Anyone able to create this cluster-scoped object affects auditing for every tenant/namespace in the cluster, crossing the per-namespace boundary.\"},{\"kind\":\"secrets\",\"quote\":\"// `caBundle` is a PEM encoded CA bundle which will be used to validate\\n// the webhook's server certificate.\\nCABundle []byte\",\"change\":\"Trust anchors for the audit webhook TLS connection become runtime-configurable data supplied through the API, altering which server certificates the apiserver accepts.\"},{\"kind\":\"protective_check\",\"quote\":\"This addition will move policy enforcement from the main handler to the backends. ... Each backend will copy the event and then be required to drop any pieces that do not conform to its policy.\",\"change\":\"Redaction/level enforcement that limits what audit data each sink sees moves into per-backend code via a new EnforcedSink interface, changing where filtering of sensitive event fields happens.\"},{\"kind\":\"exposure\",\"quote\":\"Metadata level\\nlogging will happen by default at the main api server as it proxies the traffic. The aggregated server will then watch the same\\nconfiguration objects\",\"change\":\"Aggregated apiservers consume the same dynamic configuration and emit duplicated audit events, exposing events to additional receiving servers.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

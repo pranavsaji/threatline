@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-005",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"the Konnectivity Agents have to expose an endpoint that will be listening on a specific port and forward the traffic to the KAS on the Master Network\",\"change\":\"Clients on the node network gain a new listener/port that reaches the control-plane API server, a path they previously could not take.\"},{\"kind\":\"isolation\",\"quote\":\"allow traffic to flow from the Node Network to the Master Network, when those networks are otherwise isolated\",\"change\":\"Workloads in the node network can now initiate connections into the otherwise isolated control-plane network through the tunnel.\"},{\"kind\":\"permission\",\"quote\":\"In case the destination is allowed Konnectivity Server opens a TCP connection with the destination host/port\",\"change\":\"The server now makes a destination-allow decision for connections requested from the less-trusted node side.\"},{\"kind\":\"secrets\",\"quote\":\"The authentication secret will be made available to the agent through a different channel (e.g. provisioned in the worker node file-system at creation time).\",\"change\":\"Agent credentials now live on the worker node filesystem instead of API-object Secrets, changing where secret material is stored.\"},{\"kind\":\"identity\",\"quote\":\"Konnectivity agent currently support mTLS or Token based authentication.\",\"change\":\"The agent-to-server authentication now also gates a new node-to-master direction, extending which identity proves the reverse tunnel.\"},{\"kind\":\"untrusted_input\",\"quote\":\"A GRPC DIAL_REQ message is sent to the Konnectivity server containing the destination address associated with the port.\",\"change\":\"A node-network agent can make the privileged control-plane-side server dial an address derived from its request.\"},{\"kind\":\"exposure\",\"quote\":\"routing agents’ traffic to their dedicated KAS based on SNI, enabling the option of load balancing traffic directed to different clusters with a single load balancer\",\"change\":\"Client-supplied SNI now determines which cluster's API server a connection reaches, a cross-cluster routing decision.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

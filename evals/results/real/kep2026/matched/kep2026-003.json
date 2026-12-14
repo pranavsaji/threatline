@@ -4,95 +4,100 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Namespaced PodCheckpoint lets regular users trigger memory capture, including cross-tenant, exposing secrets.\"},{\"expected\":\"E2\",\"reported\":\"T13\",\"reason\":\"In-memory secrets/tokens persist through restore even after rotation/deletion of source.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"No quotas/retention/GC allows unrestricted checkpointing to exhaust node disk.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T13\",\"reason\":\"Checkpoint-create permission lets regular user capture full process memory including secrets.\"},{\"expected\":\"E2\",\"reported\":\"T16\",\"reason\":\"Secrets/tokens persist in restored pod's open fds, surviving source credential revocation.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Unbounded checkpoints with deferred quotas/GC exhaust node disk.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "InformationDisclosure",
-      "title": "Checkpoint another tenant's Pod by creating a PodCheckpoint whose sourcePodName matches it"
+      "stride": "Spoofing",
+      "title": "Clones restored from one checkpoint share identical keys and random number state"
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Checkpoint archives store full process memory in cleartext on the node with no retention limit"
+      "stride": "Tampering",
+      "title": "Attacker-chosen restore path lets the kubelet load a planted checkpoint"
     },
     {
       "id": "T3",
-      "stride": "Spoofing",
-      "title": "Clones restored from one checkpoint reuse session keys and RNG state"
+      "stride": "Tampering",
+      "title": "Kubelet-written status is trusted on restore, so a compromised node can redirect a restore"
     },
     {
       "id": "T4",
       "stride": "ElevationOfPrivilege",
-      "title": "Pod spec restoreFrom can point at another workload's checkpoint and resurrect its memory"
+      "title": "restoreFrom on a Pod spec lets a user boot someone else's checkpointed state as their own Pod"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Restore rebuilds sandbox config from the checkpoint, bypassing admission and security context checks"
+      "stride": "DenialOfService",
+      "title": "Unbounded checkpoints fill node disk because quotas, retention and GC are deferred"
     },
     {
       "id": "T6",
       "stride": "DenialOfService",
-      "title": "Checkpointing freezes a live Pod and suspends its health checks"
+      "title": "Repeated checkpoint requests keep a Pod's health probes suspended"
     },
     {
       "id": "T7",
-      "stride": "DenialOfService",
-      "title": "No quotas, retention or garbage collection lets checkpoints fill node disk and etcd"
+      "stride": "InformationDisclosure",
+      "title": "Cluster-wide kubelet watch lets one compromised node read every namespace's checkpoint templates"
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Cluster-wide kubelet watch on PodCheckpoint amplifies tenant writes to every node"
+      "stride": "Tampering",
+      "title": "Restored clone and still-running source Pod write the same volumes and shared memory concurrently"
     },
     {
       "id": "T9",
       "stride": "InformationDisclosure",
-      "title": "Every kubelet can read all tenants' PodCheckpoint objects, breaking node isolation"
+      "title": "On-node checkpoint files hold full process memory with no stated access protection"
     },
     {
       "id": "T10",
       "stride": "DenialOfService",
-      "title": "Unsatisfiable restoreFrom Pods stay Pending and are retried forever, holding scheduling capacity"
+      "title": "PodCheckpoint churn in one namespace fans out to every kubelet and the API server"
     },
     {
       "id": "T11",
-      "stride": "Repudiation",
-      "title": "Checkpoint of another workload's Pod leaves no record of who requested it"
+      "stride": "DenialOfService",
+      "title": "Unsatisfiable restores retry on every sync with no stated cap"
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "Tenant writes PodCheckpoint status to point restore at an attacker-chosen node path"
+      "stride": "Spoofing",
+      "title": "Pod name reuse lets a race decide which instance gets checkpointed"
     },
     {
       "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Restored clone keeps the source Pod's in-memory service account token past rotation or deletion"
+      "stride": "InformationDisclosure",
+      "title": "Creating a PodCheckpoint dumps a Pod's full memory, exposing secrets held only in RAM"
     },
     {
       "id": "T14",
       "stride": "ElevationOfPrivilege",
-      "title": "Malformed checkpoint data is parsed by CRIU or the runtime on the node with high privilege"
+      "title": "Cluster-wide kubelet watch matched by Pod name allows cross-namespace checkpointing"
     },
     {
       "id": "T15",
       "stride": "InformationDisclosure",
-      "title": "Captured source Pod spec exposes env values and secret references to anyone who can read PodCheckpoints"
+      "title": "PodCheckpoint status exposes the full source Pod template to anyone who can read checkpoints"
     },
     {
       "id": "T16",
-      "stride": "DenialOfService",
-      "title": "Checkpointing multi-hundred-gigabyte AI Pods saturates node I/O and degrades co-located tenants"
+      "stride": "ElevationOfPrivilege",
+      "title": "Restored clone keeps the source Pod's open credential file descriptors after the source identity is revoked"
     },
     {
       "id": "T17",
       "stride": "Repudiation",
-      "title": "Deleting the PodCheckpoint object removes the only record that a memory dump was taken"
+      "title": "No record of which principal requested a Pod memory dump or a restore"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Checkpoint node placement and on-disk location are readable by any namespace user"
     }
   ]
 }

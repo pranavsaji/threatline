@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Separately granted modes (scope+target-action) combine, allowing broad impersonation of privileged service accounts.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources collide with/grant new impersonate-on verbs.\"},{\"expected\":\"E3\",\"reported\":\"T14\",\"reason\":\"High-volume impersonated requests add extra authorization checks, overloading authorizer chain.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Shows separate grants combining (serviceaccount mode) to give broader union of access than intended.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources silently grant new impersonate-on verbs.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"High-volume associated-node impersonation adds extra authorization checks, overloading authorizer.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

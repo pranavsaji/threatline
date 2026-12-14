@@ -1,0 +1,11 @@
+{
+  "caseId": "data-02",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Partners upload CSV files of orders to our SFTP server.\",\"change\":\"External partners gain write access to an SFTP listener that feeds internal systems.\"},{\"kind\":\"untrusted_input\",\"quote\":\"A parser job imports each file into the orders database. Files can be up to several gigabytes.\",\"change\":\"A privileged parser job reads and interprets multi-gigabyte files whose contents partners fully control, writing results into the orders database.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

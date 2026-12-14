@@ -4,70 +4,65 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"In-session code overwrites/clears audit ID, defeating attribution; matches repudiation via overwrite.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Env values leak via kubelet URL query param into logs, matching information disclosure concern.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Caller-injected PATH/LD_PRELOAD via PodExecOptions.Env causes elevation of privilege, same attack.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T7\",\"reason\":\"Both cover in-container overwrite of audit ID causing misattribution to another user.\"},{\"expected\":\"E2\",\"reported\":\"T8\",\"reason\":\"Both cover env values leaking into request URLs/logs, including query param exposure.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both cover callers injecting dangerous keys like PATH/LD_PRELOAD via PodExecOptions.Env.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "ElevationOfPrivilege",
-      "title": "Caller-supplied env vars are injected unfiltered and override the container's own environment"
+      "stride": "Tampering",
+      "title": "Exec callers can override any container environment variable, including loader and endpoint variables"
     },
     {
       "id": "T2",
-      "stride": "InformationDisclosure",
-      "title": "Values passed as exec env vars leak to every process in the container and to node logs"
+      "stride": "DenialOfService",
+      "title": "No size or count limit on injected env entries lets a caller exhaust node and runtime resources"
     },
     {
       "id": "T3",
       "stride": "Spoofing",
-      "title": "Caller-supplied --env can set KUBERNETES_EXEC_AUDIT_ID when only ExecEnvVar is enabled"
+      "title": "A client that reaches the kubelet directly can set KUBERNETES_EXEC_AUDIT_ID to any value"
     },
     {
       "id": "T4",
       "stride": "Tampering",
-      "title": "Env names and values placed in the kubelet URL allow query parameter smuggling"
+      "title": "Env values are not constrained, so a value can inject extra env pairs into the kubelet request URL"
     },
     {
       "id": "T5",
-      "stride": "DenialOfService",
-      "title": "Unbounded env list from the caller exhausts kubelet and runtime limits"
+      "stride": "Repudiation",
+      "title": "Fixed 'unknown' placeholder makes every unattributable session look identical"
     },
     {
       "id": "T6",
       "stride": "Repudiation",
-      "title": "In-session processes can rewrite or clear KUBERNETES_EXEC_AUDIT_ID, forging or erasing attribution of descendants"
+      "title": "Runtimes that ignore ExecRequest.envs silently drop attribution while operators believe it works"
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Kubelet trusts the env query parameter from any caller that can reach its exec endpoint, bypassing the API server"
+      "stride": "Repudiation",
+      "title": "Container-side rewrite of the audit ID misattributes commands to another user"
     },
     {
       "id": "T8",
-      "stride": "Repudiation",
-      "title": "Independently landable gates and older runtimes silently drop the audit ID while audit log and dashboards look healthy"
+      "stride": "InformationDisclosure",
+      "title": "Secrets placed in exec env vars leak into request URLs, audit logs and agent event records"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "A compromised node or runtime can silently override the audit ID it is supposed to report"
+      "stride": "Repudiation",
+      "title": "Attach and ExecSync paths carry no audit ID, giving an attacker an unattributed in-container path"
     },
     {
       "id": "T10",
-      "stride": "Spoofing",
-      "title": "Audit ID captured from another user's exec session and re-exported to misattribute commands"
+      "stride": "Repudiation",
+      "title": "Kubelets with ExecEnvVar disabled drop the audit ID, letting an insider pick an unattributed node"
     },
     {
       "id": "T11",
-      "stride": "Repudiation",
-      "title": "Backgrounded process inherits a legitimate session's audit ID and launders later activity"
-    },
-    {
-      "id": "T12",
       "stride": "InformationDisclosure",
-      "title": "Caller env values from PodExecOptions.Env are persisted in API server audit records"
+      "title": "Any process in the container can read the audit ID and learn an operator session is live"
     }
   ]
 }

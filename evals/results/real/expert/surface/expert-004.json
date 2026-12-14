@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-004",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Cloud Custodian requires a cloud provider IAM policy to access the resources\\n(via API) that it needs to check. In remediation cases, it will need write\\naccess.\",\"change\":\"The engine holds cloud IAM credentials with read and, for remediation, write access to an organization's cloud resources, so policy authors can change resource configuration across accounts.\"},{\"kind\":\"untrusted_input\",\"quote\":\"It allows users to define custom YAML policies as\\ncode.\",\"change\":\"A privileged engine parses and interprets user-supplied YAML DSL policies (filters and actions) and executes the actions they encode against cloud APIs.\"},{\"kind\":\"code\",\"quote\":\"Automatically provisions serverless functions and event sources (AWS\",\"change\":\"The tool deploys and runs code as serverless functions bound to cloud event streams in the user's accounts.\"},{\"kind\":\"isolation\",\"quote\":\"Supports multi-account/subscription/project usage.\",\"change\":\"A single engine instance reaches across multiple cloud accounts/subscriptions/projects, crossing tenancy boundaries.\"},{\"kind\":\"exposure\",\"quote\":\"The sensitivity of the\\nresultant output (including logging to stdout) depends on the use case and may\\nneed to be appropriately restricted.\",\"change\":\"Resource inventory, logs, metrics and object-storage outputs expose potentially sensitive configuration data to whoever can read those destinations.\"},{\"kind\":\"permission\",\"quote\":\"Cloud Custodian’s YAML configuration\\n  file enables resource tagging based on filters, and depending on the policy,\\n  these tags can be configured to trigger specific actions.\",\"change\":\"Third-party security products can trigger remediation actions via tags, letting an external system drive privileged resource changes.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

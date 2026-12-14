@@ -1,0 +1,118 @@
+{
+  "caseId": "post2026b-004",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Forged/stolen key body admitted and retained without expiry, accepted as authentic indefinitely.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Retired key holder backdates origin_server_ts before expired_ts to keep signing forever.\"},{\"expected\":\"E3\",\"reported\":\"T10\",\"reason\":\"Origin publishes self-serving expired_ts earlier than actual use to invalidate/disown prior events.\"},{\"expected\":\"E4\",\"reported\":\"T18\",\"reason\":\"Flooding old_verify_keys/retired bodies to push legitimate key past retention cap and evict it.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "A stolen signing key keeps working forever if the origin never publishes an expiry for it"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Notary historical queries let anyone amplify traffic and storage reads against third parties"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Operator event allowlist admits events whose signer was never proven"
+    },
+    {
+      "id": "T4",
+      "stride": "ElevationOfPrivilege",
+      "title": "A notary can pick which key authenticates federation requests when no direct fetch exists"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unknown key IDs force outbound key fetches that can be aimed at third parties"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Event-backed key bodies are exempt from storage caps, so a remote server can fill the key store"
+    },
+    {
+      "id": "T7",
+      "stride": "Spoofing",
+      "title": "Backdated origin_server_ts lets a retired or compromised key sign events forever"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Mixed-version notaries silently drop historical queries, so receivers verify without the new evidence"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Trying every retained body multiplies ed25519 verifications per junk event"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "An origin can publish a self-serving expired_ts to disown events it already signed"
+    },
+    {
+      "id": "T11",
+      "stride": "Repudiation",
+      "title": "Reused key IDs make it impossible to attribute an event to one key holder"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Anyone can poison the key negative cache and backoff for a target server"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "A blocked or evicted key body can be re-admitted because blocking is optional"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Withheld or evicted key evidence makes past events unverifiable and deniable"
+    },
+    {
+      "id": "T15",
+      "stride": "Spoofing",
+      "title": "Predictable key ID generation lets a reset deployment reuse an ID with a different key"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Duplicate JSON members let a payload parse differently than it was signed"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Replaying one old signed payload keeps resetting the seven-day clamp, so keys never age out"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Origin can flood old_verify_keys with recent retirement times to evict genuine retained bodies"
+    },
+    {
+      "id": "T19",
+      "stride": "ElevationOfPrivilege",
+      "title": "Legacy room versions accept an unretired key with no lifetime cutoff at all"
+    },
+    {
+      "id": "T20",
+      "stride": "DenialOfService",
+      "title": "Forcing events out of validated history releases pins so needed key bodies are evicted"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "Coalescing keyed only by target server spreads one notary batch result to unrelated servers"
+    }
+  ]
+}

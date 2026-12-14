@@ -1,0 +1,93 @@
+{
+  "caseId": "post2026b-012",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both cover unauthenticated flooding of pending-registration state exhausting storage/codes.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe attacker initiating registration and phishing victim into approving it.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both describe brute-forcing verification codes to hijack others' pending registrations.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Both describe stolen/obtained registration_code letting attacker poll and get credentials.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Attacker starts a registration and tricks a user into approving it, then collects the client credentials"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Any authenticated account may be able to approve a client registration"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Server trusts client-supplied registration metadata such as redirect_uris and grant_types"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "The registration code alone returns the client secret, so anyone who obtains it steals the credentials"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated callers can flood the server with pending registrations"
+    },
+    {
+      "id": "T6",
+      "stride": "Repudiation",
+      "title": "Nothing is required to be recorded about who approved a client, or how they revoke it"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Verification code entry at the approval page has no attempt limit, so pending registrations of others can be approved o…"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "Registration code also authorizes destructive cancellation, with no record of who cancelled"
+    },
+    {
+      "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Agentic clients can complete the approval step with no human in the loop"
+    },
+    {
+      "id": "T10",
+      "stride": "InformationDisclosure",
+      "title": "Verification code leaks through the complete verification URL"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Approved metadata can be rewritten afterwards with the registration access token, voiding the review"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Forged authorization server metadata points the client at a rogue registration endpoint"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Attacker-chosen client_name shown on the approval page deceives the approving party"
+    },
+    {
+      "id": "T14",
+      "stride": "Tampering",
+      "title": "Short transcribable verification codes can collide or be confused across concurrent pending registrations"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "On-path or hostile Retry-After stalls the client's polling indefinitely"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "Plain-HTTP loopback redirect URI lets another local process collect authorization codes"
+    }
+  ]
+}

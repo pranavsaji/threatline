@@ -6,6 +6,7 @@ import type { ReviewJob } from '../src/jobs/types.js';
 import { getReviewContext } from '../src/actions/get-review-context.js';
 import { submitThreatModel } from '../src/actions/submit-threat-model.js';
 import { FakeLlm } from '../../../packages/core/test/fakes/fake-llm.js';
+import { NO_SURFACE_REASON } from '@threatline/core';
 import { coreDeps, drain, POLICY } from './support/core-deps.js';
 
 const ISSUE = '10042';
@@ -105,7 +106,8 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
   it('created work item → three independent runs in parallel → assembly → gap check → verifier, with no Rovo or Automation', async () => {
     const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: NO_GAPS, verify: verifyRejecting('none') }, 'claude-opus-5');
     const { t, review, threats } = await run(llm);
-    expect(llm.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'verify']);
+    // The security surface check (core/surface.ts) runs beside the gap check, on the same context.
+    expect(llm.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'surface', 'verify']);
     expect(llm.calls.find((c) => c.purpose === 'gaps')).toMatchObject({ tier: 'deep' });
     expect(llm.calls.filter((c) => c.purpose === 'propose').map((c) => c.tier)).toEqual(['deep', 'deep', 'deep']);
     // Each run is the Threatline agent prompt over the nonce-fenced review context, exactly what a Rovo agent run sees.
@@ -226,10 +228,27 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     expect(llm.calls.find((c) => c.purpose === 'verify')!.user).toContain(', rule] ');
   });
 
+  it('security surface check: two agreeing "none" reads make even a corroborated High threat advisory; one "security" read keeps it gating', async () => {
+    const security = (req: { user: string }) => `Change impact: security — "Public webhook that receives refund events" is a new entry point.\n${NO_GAPS(req)}`;
+    const none = () => JSON.stringify({ surfaces: [], verdict: 'none' });
+    const quiet = new FakeLlm({ extract: extract(), propose: RUN, gaps: security, verify: verifyRejecting('none'), surface: none });
+    const a = await run(quiet);
+    expect(quiet.calls.filter((c) => c.purpose === 'surface')).toHaveLength(2);
+    const forged = a.threats.find((x) => x.title === 'Forged refund webhook events')!;
+    expect(forged).toMatchObject({ votes: 3, verification: { keep: true }, advisory: { reason: NO_SURFACE_REASON } });
+    expect(a.threats.filter((x) => x.origin !== 'baseline').every((x) => x.advisory)).toBe(true);
+    // One read that finds a surface: the first "none" is not enough, nothing is relaxed.
+    let n = 0;
+    const split = () => (n++ === 0 ? none() : JSON.stringify({ surfaces: [{ kind: 'exposure', quote: QUOTE }], verdict: 'security' }));
+    const kept = new FakeLlm({ extract: extract(), propose: RUN, gaps: security, verify: verifyRejecting('none'), surface: split });
+    const b = await run(kept);
+    expect(b.threats.find((x) => x.title === 'Forged refund webhook events')!.advisory).toBeUndefined();
+  });
+
   it('a failed gap check never blocks the verifier, and a repeat of an agreed threat is not added', async () => {
     const failing = new FakeLlm({ extract: extract(), propose: RUN, verify: verifyRejecting('none') });
     const a = await run(failing);
-    expect(failing.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'verify']);
+    expect(failing.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'surface', 'verify']);
     expect(a.threats.find((x) => x.title === 'Forged refund webhook events')).toMatchObject({ verification: { keep: true } });
     const stages = await a.t.deps.reviews.stages(a.review.id);
     expect(stages.ok && stages.value.find((s) => s.stage === 'gaps')).toMatchObject({ status: 'failed' });

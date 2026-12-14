@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-012",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"This document defines an authentication extension that appends an HMAC-\\nSHA256 trailer and a time-based sequence number to VRRPv3\\nadvertisements, authenticating the sender as a holder of the group\\nkey\",\"change\":\"Introduces sender authentication for VRRP advertisements, so only group-key holders can influence the virtual-router election.\"},{\"kind\":\"secrets\",\"quote\":\"A key is 32 to 64 octets of secret material with an identifier from 1\\nto 255. ... Every node in a group MUST hold the\\nsame keys under the same identifiers.\",\"change\":\"Adds shared symmetric key material, its generation requirements, identifiers and rotation procedure across every node of a group.\"},{\"kind\":\"protective_check\",\"quote\":\"A receiver processes the trailer before any advertisement field\\nreaches the VRRP state machine, so that a forged or stale packet\\nnever influences the election.\",\"change\":\"Adds parsing and verification (length, Reserved, freshness, HMAC, replay high-water mark) of attacker-reachable network packets before they reach the VRRP state machine.\"},{\"kind\":\"protective_check\",\"quote\":\"For unicast, the receiver anchors the state on\\nthe configured peer whose address matches the packet source, and it\\ndrops a packet whose source is not a configured peer.\",\"change\":\"Adds per-sender replay state and peer-source validation, restricting which senders a receiver will accept advertisements from.\"},{\"kind\":\"isolation\",\"quote\":\"The extension is the primary defense where the\\nhop-limit check cannot apply, and defense in depth for multicast and\\nsingle-hop unicast, where that check remains in force.\",\"change\":\"Changes the trust boundary from link-local GTSM to key possession, allowing off-segment multi-hop senders to be accepted while rejecting unauthenticated local-link injection.\"},{\"kind\":\"exposure\",\"quote\":\"In enforce mode the receiver\\n            drops it.\",\"change\":\"Mode configuration (receive-only/permissive/enforce) determines whether unauthenticated parties can still have their advertisements accepted.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
