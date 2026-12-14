@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-011",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Spec text permits bare client_id identification; anyone learning the mapped client_id exchanges tokens for that resource.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"jwks_uri host unconstrained; off-domain key set lets attacker authenticate as the resource client. Distinct from JWK-set-wide trust.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design fetches resource metadata per request and fails closed; flooding that endpoint denies all exchange/introspection for the audience.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Misconfiguration or attacker already holding write access to the metadata document; no distinct attack.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Requires write access to authorization server configuration, which already grants the same power.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unspecified audience source for opaque tokens could let caller steer audience to one it can satisfy.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Missing distinguishable record of introspection authorization denials hides systematic token probing.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Inline metadata/JWK fetch with no size or timeout limit lets attacker-named host exhaust AS workers.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Repeats listed threat 9: metadata fetch side channel revealing token activity to the audience host.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

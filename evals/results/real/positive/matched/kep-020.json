@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: missing nsdelegate enforcement lets container write host/system cgroups, bypassing isolation.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both: container rewrites its own cpu.max/memory.max to exceed allocated resource limits.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both: no RBAC/PSS gate lets any pod creator opt into writable cgroups, bypassing pod security restrictions.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat specifically addresses cpuset.cpus manipulation to steal CPU Manager-assigned cores.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both: unbounded sub-cgroup creation exhausts node kernel/memory resources uncounted against container limit.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Same weakness: missing nsdelegate/per-pod cgroup enforcement lets container reach/write system cgroups.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Container rewrites its own cpu.max/memory.max exceeding allocation, causing resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Feature opt-in with no RBAC/Pod Security Standard gate bypasses restricted-environment pod security policies.\"},{\"expected\":\"E4\",\"reported\":\"T10\",\"reason\":\"Lack of --cgroups-per-qos enforcement lets container write above pod cgroup, taking CPUs allocated to others.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Unbounded sub-cgroup creation exhausts node kernel/memory resources, matching descendant exhaustion threat.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

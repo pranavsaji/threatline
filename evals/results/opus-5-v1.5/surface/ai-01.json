@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-01",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"Customers chat with an AI support agent in the public mobile app. The agent uses an LLM with tool calling to look up order history\",\"change\":\"Untrusted public customers supply chat text that a privileged LLM agent interprets and turns into tool calls against order and payment systems.\"},{\"kind\":\"permission\",\"quote\":\"The agent can issue refunds up to $200 through the Stripe payment API.\",\"change\":\"The AI agent, driven by customer input, gains authority to move money (refunds up to $200), with the $200 cap as the authorization boundary.\"},{\"kind\":\"exposure\",\"quote\":\"look up order history, which contains email addresses and shipping address\",\"change\":\"PII (emails, shipping addresses) becomes reachable through a public chat surface and into LLM context.\"},{\"kind\":\"code\",\"quote\":\"\\\"llmFeatures\\\":true,\\\"agentTools\\\":true\",\"change\":\"Introduces an LLM agent executing tool calls, i.e. model-chosen actions run by a privileged component.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "caseId": "post2026b-009",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T11\",\"reason\":\"Non-PQ-capable/legacy UA path lets attacker with classical trust anchor authenticate instead of PQ chain.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe attacker stripping/suppressing header on first response so UA never notes policy.\"},{\"expected\":\"E3\",\"reported\":\"T3\",\"reason\":\"Both describe attacker-caused unreachable origin locked out until max-age expires.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "First visit is unprotected: an attacker with a classical trust anchor impersonates the origin and suppresses the header"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "Enforcement may be skipped for locally installed trust anchors, with no signal to origin or user"
+    },
+    {
+      "id": "T3",
+      "stride": "DenialOfService",
+      "title": "Site locks itself out for up to max-age with no way to clear the policy"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Known PQ Host state is a second supercookie usable for cross-site tracking"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "\"Quantum-resistant\" is undefined, so a weak or mis-scoped local policy silently satisfies the pin"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "Any single host in a domain tree can pin sibling names it does not own via include-subdomains"
+    },
+    {
+      "id": "T7",
+      "stride": "Repudiation",
+      "title": "No reporting channel: operators cannot see or prove that clients are being locked out"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Anything that can write UA local policy can pin or unpin arbitrary hosts"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Unbounded Known PQ Host entries can be written by any site"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Pinned origin can still be reached over plain HTTP, bypassing PQ enforcement entirely"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Clients claiming to be legacy UAs keep receiving classical chains, undoing the origin's commitment"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "A CDN or any authoritative server can unpin the origin by sending max-age=0"
+    },
+    {
+      "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "handshake_failure reveals to a network observer that the user has previously visited the pinned host"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-006",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Karmada has two Cluster Registration Mode such as Push and Pull, karmada-agent shall be deployed on each Pull mode member cluster. It can register a specific cluster to the Karmada control plane\",\"change\":\"Member clusters gain an identity registered with the control plane, and the control plane holds credentials to each member cluster's kube-apiserver.\"},{\"kind\":\"permission\",\"quote\":\"Agent creates ServiceAccount and RoleBinding for API access.\",\"change\":\"The agent provisions its own authorization grants, determining what it may read and write in the Karmada control plane.\"},{\"kind\":\"isolation\",\"quote\":\"In Push mode, the Karmada control plane directly accesses the kube-apiserver of each member cluster to get status and deploy manifests.\",\"change\":\"The control plane crosses the cluster boundary to create resources in many separate member clusters, so one compromised control plane reaches all tenants' clusters.\"},{\"kind\":\"exposure\",\"quote\":\"The API server is a component of the Karmada control plane that exposes the Karmada API in addition to the Kubernetes API. The API server is the front end of the Karmada control plane.\",\"change\":\"A publicly reachable aggregated API endpoint lets external callers submit requests to the multi-cluster control plane.\"},{\"kind\":\"secrets\",\"quote\":\"Authenticating and authorizating access to karmada control plane components.\",\"change\":\"The system stores and uses access tokens/credentials proving identity to control plane and member cluster API servers.\"},{\"kind\":\"protective_check\",\"quote\":\"* karmada-webhook\",\"change\":\"An admission webhook validates/mutates incoming resource submissions to the control plane from less trusted callers.\"},{\"kind\":\"untrusted_input\",\"quote\":\"sync manifests from the Karmada control plane to the member cluster\",\"change\":\"User-supplied Kubernetes manifests are interpreted and applied by a privileged agent inside each member cluster.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe trusted-forever credentials allowing revoked access to persist.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing credential verification for any tenant.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe stale/revoked credentials still treated as valid, permanently granting image access.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification by default, allowing unauthorized cross-tenant access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

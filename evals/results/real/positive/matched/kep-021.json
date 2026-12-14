@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"High nofile exhausting kernel FD table matches T3's nofile/node exhaustion attack.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Per-UID nproc shared across containers starving others matches exactly.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Unbounded memlock exhausting node memory matches T4's memlock pinning attack.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"High nofile values exhausting node-wide FD table matches T3's resource exhaustion attack.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"T2 directly addresses per-UID nproc pool shared across containers causing starvation.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"T4 covers high memlock values exhausting node memory outside cgroup accounting.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

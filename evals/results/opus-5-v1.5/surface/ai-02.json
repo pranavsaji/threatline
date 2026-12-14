@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-02",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"It retrieves relevant Confluence pages with embeddings (RAG) and answers with an LLM. All pages are indexed, including HR and finance spaces.\",\"change\":\"Any employee querying the assistant can obtain content from restricted HR and finance spaces, since retrieval indexes all pages without per-user access checks.\"},{\"kind\":\"exposure\",\"quote\":\"Employees ask an internal assistant questions.\",\"change\":\"A new assistant endpoint surfaces wiki content, including sensitive HR/finance material, to readers who did not previously see it.\"},{\"kind\":\"untrusted_input\",\"quote\":\"retrieves relevant Confluence pages with embeddings (RAG) and answers with an LLM\",\"change\":\"Employee-typed questions and employee-authored wiki page contents are fed into an LLM that generates answers, letting less trusted text steer a privileged component.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-002",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"Allow kube-apiserver to delegate service account token signing and key retrieval to an external signer over a gRPC API.\",\"change\":\"Signing key material and JWT signing move out of kube-apiserver's in-process files to an external signer process reached over gRPC, changing where secret material lives and who performs signing.\"},{\"kind\":\"identity\",\"quote\":\"This static implementation can be replaced by a Dynamic one which integrates with ExternalJWTSigner if external signing is enabled.\",\"change\":\"The authority that mints service account tokens (cluster identities) becomes an external component, so token issuance depends on an out-of-process signer.\"},{\"kind\":\"exposure\",\"quote\":\"Thus, the OIDC endpoint will automatically serve external keys if the kube-apiserver is configured to use `ExternalPublicKeysGetter`.\",\"change\":\"Public verification keys served to all OIDC discovery consumers now come from an external source via a cache, altering what verifiers trust.\"},{\"kind\":\"isolation\",\"quote\":\"using a filesystem based socket will weaken the pod isolation between kube-apiserver and external signer\",\"change\":\"A new unix/abstract socket listener shares a trust boundary: root init container and supplemental group, or abstract sockets reachable by any unix user on the host.\"},{\"kind\":\"protective_check\",\"quote\":\"the plugin must get the UID and GID of the calling user and enforce its own access control based on that\",\"change\":\"Authorization of who may request token signing is newly delegated to the plugin's own UID/GID check over the abstract socket.\"},{\"kind\":\"untrusted_input\",\"quote\":\"A new flag `--service-account-signing-endpoint` will be added to kube-apiserver specifying a unix socket where the key service will be accessible.\",\"change\":\"kube-apiserver now consumes signatures and public keys returned by an out-of-process peer and uses them for authentication decisions.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

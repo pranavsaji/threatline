@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Bundle keys lack alg pinning; public bundle enables HMAC/algorithm confusion forging of WITs for any workload\",\"severity\":\"Critical\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly allows CDN serving and defines removal as revocation; empty bundle takes domain offline\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Unauthenticated well-known endpoint fetched on demand per credential; flooding blocks all federation\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Repeats listed threat 3 (DNS/TLS cert controls root of trust); extra-root variant needs trust-store write or CA compromise\",\"duplicateOf\":null},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No signed, attributable record of published anchor set; design makes sequence_number optional, so publication decisions unprovable\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Byte-wise comparison versus case-insensitive TLS/DNS matching is a concrete name-confusion attack on this discovery step\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"On-demand per-credential fetches plus shared CDN expose relying-party relationships to publisher, CDN and observers\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"No record of which anchor set validated a credential; design only SHOULD-surfaces conflict, so precedence bypass unattributable\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

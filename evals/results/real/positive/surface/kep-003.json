@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-003",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Currently, volumes that are backed by CSI drivers can only be used with the `PersistentVolume` and `PersistentVolumeClaim` objects. This proposal is to implement support for the ability to nest CSI volume declarations within pod specs\",\"change\":\"Anyone who can create a pod can now attach a CSI driver volume directly, without going through the PV/PVC objects that previously gated which storage a workload could bind to.\"},{\"kind\":\"secrets\",\"quote\":\"Secrets references can be fully realized during mount/Setup phase and sent to driver.\",\"change\":\"Kubelet now resolves secret references from a pod spec and hands the secret material to a third-party CSI driver process.\"},{\"kind\":\"isolation\",\"quote\":\"They can be used to inject arbitrary states, such as configuration, secrets, identity, variables or similar information, directly inside pods using a mounted volume.\",\"change\":\"A driver outside the pod can inject arbitrary content, including identity and secret material, into a pod's filesystem.\"},{\"kind\":\"untrusted_input\",\"quote\":\"volumeAttributes:\\nfoo: bar\",\"change\":\"Pod authors supply free-form volumeAttributes that are passed through as NodePublishVolumeRequest.volume_context and interpreted by the privileged node driver.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

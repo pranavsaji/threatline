@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-024",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"This must be updated using the `/ephemeralcontainers` subresource,\\nsimilarly to updating `Pod.Status` via `/status`.\",\"change\":\"A new subresource creates a separate authorization target, letting holders of that permission inject containers into running pods without node admin access.\"},{\"kind\":\"isolation\",\"quote\":\"allow access to namespaces and the file systems of individual containers\",\"change\":\"A user-initiated container can enter an existing pod's namespaces and read the files and processes of other containers in that pod.\"},{\"kind\":\"code\",\"quote\":\"fetch container images at run time rather than at the time of pod or image\\ncreation\",\"change\":\"A caller can make the kubelet pull and run an arbitrary image of their choosing inside an already-running pod.\"},{\"kind\":\"protective_check\",\"quote\":\"Pod validation fails if container spec contains fields disallowed for\\nEphemeral Containers or the same name as a container in the spec\",\"change\":\"New validation and admission path governs what callers may inject into a running pod, including admission controllers receiving the whole Pod.\"},{\"kind\":\"isolation\",\"quote\":\"nsenter -t 13 -m -u -p -n -r /busybox sh\",\"change\":\"Debuggers with CAP_SYS_ADMIN/CAP_SYS_PTRACE in the ephemeral container can enter and modify the target container's filesystem and processes.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

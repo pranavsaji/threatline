@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-021",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_7936c32458855ca6\",\n      \"quote\": \"Allow dot-prefixed names as value patterns in match statements so local and global constants can be matched without a guard.\",\n      \"about\": \"Work item is a Python language syntax change, not a system design\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_c269242dbcbf888e\",\n      \"quote\": \"This PEP enables the use of non-attribute names as **value patterns** in match statements.\",\n      \"about\": \"Design material is a PEP; no components or services described\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_05f7315bbf3db3d8\",\n      \"quote\": \"The value pattern will be extended to support simple names if they are prefixed by a leading dot. The lookup is performed following the standard Python name resolution rules.\",\n      \"about\": \"Specification is grammar/name-resolution only; no data flows\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_427efe84d6b65056\",\n      \"quote\": \"The proposal does not add a keyword or operator, and it does not change the meaning of any existing pattern.\",\n      \"about\": \"No behavioral/security surface change asserted\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

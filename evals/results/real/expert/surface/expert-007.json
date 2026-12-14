@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-007",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Security Checks: Authenticate and authorise Kubernetes volume requests through the Kubernetes RBAC system before provisioning.\",\"change\":\"The system makes authorization decisions over who may provision, attach, snapshot or restore volumes, gating access to other workloads' persistent data.\"},{\"kind\":\"isolation\",\"quote\":\"`Replicas`: The data for each volume is replicated across multiple replicas spread over different nodes\",\"change\":\"Per-volume engines and cross-node replicas define what one workload/node can see or touch of another's block data on shared disks.\"},{\"kind\":\"exposure\",\"quote\":\"backups are securely transmitted to and from integrated external backup services like NFS or AWS S3, with encryption where applicable\",\"change\":\"Volume data (including PII) leaves the cluster to externally controlled backup endpoints, exposing it to parties who hold the backup target.\"},{\"kind\":\"secrets\",\"quote\":\"This includes securing data at rest (via encryption if configured) and in transit across the network.\",\"change\":\"The system owns encryption of volume data at rest and in transit, including key/credential handling for backup targets.\"},{\"kind\":\"protective_check\",\"quote\":\"Security Checks: Validate the authenticity and integrity of backup data before initiating a volume restoration.\",\"change\":\"A privileged controller reads and restores externally stored backup/snapshot data, relying on integrity validation of input it does not control.\"},{\"kind\":\"exposure\",\"quote\":\"`Users/Administrators`: Interact with Longhorn through Kubernetes or the Longhorn UI.\",\"change\":\"A management API and UI are reachable by users/administrators, exposing volume control operations and storage state.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

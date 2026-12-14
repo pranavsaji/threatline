@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-04",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"An agent reads the shared sales inbox, summarises each email and can forward emails and draft replies on behalf of the sales team. Incoming emails come from anyone on the internet.\",\"change\":\"Anyone on the internet can send email content that a privileged LLM agent interprets, letting untrusted input steer agent tool use (prompt injection).\"},{\"kind\":\"exposure\",\"quote\":\"can forward emails and draft replies on behalf of the sales team\",\"change\":\"The agent can send internal inbox content (including PII) outward to recipients chosen at forward time, exposing data to parties that did not see it before.\"},{\"kind\":\"identity\",\"quote\":\"draft replies on behalf of the sales team\",\"change\":\"The agent acts under sales team identity, effectively impersonating users when sending or drafting mail.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

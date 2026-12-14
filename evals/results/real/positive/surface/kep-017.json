@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-017",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"The authorization attributes will be extended to include field selectors and label selectors from\\nList, Watch, and DeleteCollection.\\nThis will allow authorizers to use these selectors when making an authorization decision.\",\"change\":\"Authorizers can now grant or deny based on selector scope, changing who may list/watch/deletecollection which objects.\"},{\"kind\":\"permission\",\"quote\":\"The node authorizer will be modified to only authorize node clients to `list` and `watch` pods with fieldSelectors\\ncontaining `spec.nodeName=$nodeName`.\",\"change\":\"Node clients lose the ability to list/watch all pods and are restricted to their own node's pods.\"},{\"kind\":\"protective_check\",\"quote\":\"* If rawSelector is present and requirements are empty, the rawSelector will be parsed and limited if the parsing succeeds.\\n* If rawSelector is present and requirements are present, the request is invalid.\",\"change\":\"kube-apiserver now parses client-supplied raw selector strings inside SubjectAccessReview as part of an authorization decision, a parsing-agreement surface (CVE-2022-2880 class).\"},{\"kind\":\"exposure\",\"quote\":\"Add field and label selectors to webhook authorization types.\",\"change\":\"Authorization webhooks now receive selector content from user requests that they did not previously see.\"},{\"kind\":\"untrusted_input\",\"quote\":\"This will allow usage like `authorizer.group('').resource('pods').fieldSelector('spec.nodeName=foo').check('list').allowed()`.\\nThe parsing will happen during the call to `allowed`\",\"change\":\"The CEL authorizer evaluates and parses selector expressions supplied in policy/secondary authorization checks, with unparseable selectors silently ignored (wider access).\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-07",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"Users can tell it anything; it writes memories automatically and uses them in later answers.\",\"change\":\"Text supplied by users is persisted and later fed back into the LLM's context, letting a less trusted party influence what the model does in future conversations.\"},{\"kind\":\"isolation\",\"quote\":\"The customer chatbot remembers facts about each user across conversations in a memory store.\",\"change\":\"A new per-user memory store creates a boundary whose scoping determines whether one user's remembered facts can surface in another user's conversation.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

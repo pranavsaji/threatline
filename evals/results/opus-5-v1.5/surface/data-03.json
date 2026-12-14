@@ -1,0 +1,11 @@
+{
+  "caseId": "data-03",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Payment events are published to a Kafka topic that every internal service can consume. Events include the card BIN, last four digits, amount and customer id.\",\"change\":\"Every internal service, including ones that previously had no access to payment data, can now consume card BIN, last four digits, amount and customer id from the new Kafka topic.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

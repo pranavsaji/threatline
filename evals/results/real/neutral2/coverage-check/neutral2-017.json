@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-017",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Specific annotationlib two-pass gap quoted; metadata silently dropped so auth/validation constraints stop applying at runtime.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Requires running code in-process to patch typing internals; overlaps listed custom-metaclass __matmul__ threat.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Shorthand repr inlines Field/Column config into tracebacks and schemas, leaking internal storage layout; minor but design-specific.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Hypothetical defect in new C implementation plus hostile dependency; a bug/supply-chain boilerplate, no concrete attacker path.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Lost test coverage from a mis-binding bug; no attacker, and overlaps listed precedence/constraint-attachment threat.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

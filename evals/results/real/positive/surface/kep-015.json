@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-015",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"This KEP proposes a new Kubelet gRPC API with an endpoint that returns local Pod information,\\nincluding the full PodSpec and status.\",\"change\":\"Node-local workloads gain a new gRPC endpoint that serves full PodSpec and status directly from kubelet, data previously only reachable through the authorized kube-API path.\"},{\"kind\":\"permission\",\"quote\":\"Kubelet does not support RBAC authorization for gRPC. (mitigation: This API is designed to be accessible only to local admin users. The unix socket will be secured with file permissions\",\"change\":\"Authorization moves from kube-API RBAC to unix socket file permissions, so file-permission holders on the node decide who may read pod data.\"},{\"kind\":\"isolation\",\"quote\":\"The API will be read-only and accessible for on-node workloads via a\\nunix socket, with access restricted to local admin users\",\"change\":\"A new on-node socket lets a process on the node read information about all pods on that node, crossing the per-workload boundary.\"},{\"kind\":\"untrusted_input\",\"quote\":\"The API will support protobuf fieldmasks to allow clients to request only the fields they need from the pod information,\",\"change\":\"Kubelet now parses and evaluates client-supplied fieldmasks to select which pod fields to return.\"},{\"kind\":\"exposure\",\"quote\":\"consumers may need more than just readiness, such as phase, IPs,\\nresource usage, or labels/annotations, or the full pod spec\",\"change\":\"Pod spec contents (including labels/annotations and env references) become visible to node-local clients that previously needed cluster credentials.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -31,10 +31,11 @@ The model proposes; code decides. Consensus, quote checks, severity, the verdict
 tested, and the verdict is never the model's word.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
-it found 81.9% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
-harmless tickets collected after the last fix it blocked one. And where it falls short: on 17 designs written after the
-model's training data it finds 74.6% (84.1% with its full threat model), it over-blocks long design documents (17 of
-25 security-neutral ones), and its
+it found 84.7% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
+harmless tickets collected after calibration it blocked none. And where it falls short: on designs written after the
+model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6% with its full threat model), it
+still blocks some long design documents with no security change (8 of 25, and 2 of 21 on a fresh blind set, since a
+check for whether the change touches a security surface at all; 17 and 11 before it), and its
 precision so far is marked by Claude models, with human marking under way. Every run is recorded and replays in CI.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one

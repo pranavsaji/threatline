@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-008",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Install a HTTP middleware that will attach standard ORCA headers (`endpoint-load-metrics: TEXT cpu_utilization=0.3, mem_utilization=0.8, rps_fractional=10.0`) to responses to requests that carry the `endpoint-load-metrics-request` header.\",\"change\":\"Any client that can reach kube-apiserver and set the request header now receives real-time control-plane CPU, memory and in-flight load data that was previously only in internal metrics.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

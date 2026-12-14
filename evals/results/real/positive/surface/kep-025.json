@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-025",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"isolation\",\"quote\":\"This KEP allows running the entire Kubernetes components (`kubelet`, CRI, OCI, CNI, and all `kube-*`) as a non-root user on the host,\\nby running them in a user namespace.\",\"change\":\"Node components and pods run inside a user namespace as a non-root host user, changing what a container breakout can touch on the host.\"},{\"kind\":\"permission\",\"quote\":\"- `runAsUser`: supported, but the number of the UID is limited by `/etc/subuid`.\",\"change\":\"Pod SecurityContext semantics change: privileged containers no longer gain real root and UID ranges are constrained by subuid mapping.\"},{\"kind\":\"protective_check\",\"quote\":\"AppArmor: unsupported. Creating a Pod with an AppArmor profile would fail.\",\"change\":\"Existing protective mechanisms (AppArmor, SELinux profile creation, device cgroup controller, some sysctls) behave differently or are disabled on rootless nodes.\"},{\"kind\":\"exposure\",\"quote\":\"NodePort less than 1024 cannot be exposed. ... **Mitigation:** set `CAP_NET_BIND_SERVICE` file capability on `rootlesskit` binary.\",\"change\":\"Network exposure path changes: low ports become unbindable unless a file capability is granted to the rootlesskit binary, and slirp4netns/lxc-user-nic SETUID binaries enter the node network path.\"},{\"kind\":\"secrets\",\"quote\":\"CVE-2017-1002102](https://nvd.nist.gov/vuln/detail/CVE-2017-1002102): kubelet could delete files on the host during syncing secret/configMap/downwardAPI volumes\",\"change\":\"Handling of secret/configMap volume mounts moves into a user-namespaced kubelet with remapped UIDs, altering who can read mounted secret material on the node.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

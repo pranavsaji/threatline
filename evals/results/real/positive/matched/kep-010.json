@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Path traversal/symlink in file path mapping causes driver to write outside intended mount.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Namespace user crafts SecretProviderClass to fetch secrets beyond their scope using driver's privileged identity.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe SecretProviderClass path mapping enabling writes outside intended mount via traversal.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe pods using SecretProviderClass to fetch external secrets beyond their entitlement/scope.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

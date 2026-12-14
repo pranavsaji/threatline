@@ -1,0 +1,11 @@
+{
+  "caseId": "data-06",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"The ETL pipeline runs with a database service account that has full admin rights on every production database, so new tables work without permission changes.\",\"change\":\"The ETL pipeline gains a highly privileged service identity with admin rights across all production databases.\"},{\"kind\":\"permission\",\"quote\":\"full admin rights on every production database, so new tables work without permission changes\",\"change\":\"The ETL component can read and modify data in every production database, crossing boundaries between datasets it previously had no grant for.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

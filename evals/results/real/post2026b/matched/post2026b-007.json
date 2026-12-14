@@ -1,0 +1,58 @@
+{
+  "caseId": "post2026b-007",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both: compromised/misused key sends irreversible opt-out, permanently disabling delegation features.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers preempting/invalidating opt-out before inclusion via earlier authorization.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Both describe chain_id 0/chain-agnostic authorization still delegating on other chains lacking opt-out.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Contracts cannot distinguish an opted-out account from an ordinary EOA"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Skipped authorizations let an opted-out account drain a sponsor's gas repeatedly for free"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Unallocated 0xef0200 marker can cause clients to disagree and split the chain"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Opt-out can silently fail while the receipt and nonce suggest it succeeded"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Opt-out is irreversible, so one signature permanently removes an account's delegation capability"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Stored codeHash disagrees with EXTCODEHASH, breaking proof-based account checks"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Widened EIP-3607 origination exception can let contract-coded accounts send transactions"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Opt-out is per chain, so chain-agnostic authorizations still delegate the same address elsewhere"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Cheap, permanently unprunable marker lets an attacker inflate the account trie across many addresses"
+    }
+  ]
+}

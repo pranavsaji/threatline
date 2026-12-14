@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-008",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete signing-oracle attack via unauthenticated 403 challenge the client MUST answer; distinct from listed threats.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Boilerplate stolen signing/trust-anchor key; holder is an insider at issuer, no design-specific exposure.\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Attacker needs write access to proxy configuration, which already confers the same power.\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Credentialed client uses proxy as UDP amplifier to arbitrary destinations; no rate or destination limits described.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"WIT with identity and bound key sent in cleartext header before tunnel; logs/LB leak workload inventory.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Repeats listed threat on proxy identity binding/relay of signed establishment requests.\",\"duplicateOf\":\"T6\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed threat 7 on pre-authentication challenge disclosing proxy policy.\",\"duplicateOf\":\"T7\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"On-path stripping of Accept-Signature exploits MUST NOT retry rule, blocking workload connectivity invisibly.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

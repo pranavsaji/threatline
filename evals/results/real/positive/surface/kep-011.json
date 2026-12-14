@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-011",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Extend `PersistentVolumeClaim` API to handle a cross-namespace `VolumeSnapshot` as a data source\",\"change\":\"A PVC owner in one namespace can now reference and provision data from a VolumeSnapshot owned by another namespace, crossing a boundary that previously could not be crossed.\"},{\"kind\":\"protective_check\",\"quote\":\"To restrict only allowed `VolumeSnapshot` to be consumed from other namespaces, [`ReferenceGrant` CRD (formerly `ReferencePolicy`)](https://gateway-api.sigs.k8s.io/v1alpha2/references/spec/#gateway.networking.k8s.io%2fv1alpha2.ReferenceGrant) is used.\",\"change\":\"A new authorization check (ReferenceGrant lookup by the csi-provisioner) becomes the sole gate protecting a namespace owner's snapshots from consumers in other namespaces.\"},{\"kind\":\"isolation\",\"quote\":\"controllers that are trying to use the `VolumeSnapshot` in another namespace must check `ReferenceGrant` if the access is allowed before it actually starts exposing the data and metadata from the `VolumeSnapshot`\",\"change\":\"Data and metadata of one namespace's snapshot can be exposed into another namespace, weakening namespace isolation unless the grant check holds.\"},{\"kind\":\"protective_check\",\"quote\":\"4. If DataSourceRef is set AND DataSourceRef2 is set differently; reject\",\"change\":\"API server admission/validation logic governing which cross-namespace data source fields are accepted is added, determining when cross-namespace references are permitted.\"},{\"kind\":\"permission\",\"quote\":\"- If CrossNamespaceSourceProvisioning feature gate isn't enabled: Do the existing provisioner behavior.\",\"change\":\"Enabling the feature gate grants the privileged provisioner the ability to read snapshots outside the requesting PVC's namespace.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-022",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"kubelet will instantiate the env vars in the\\ncontainer from the specified file in the emptyDir volume but it will not mount\\nthe file\",\"change\":\"kubelet, a privileged node component, now reads and parses a file whose contents are fully controlled by a workload's init container and injects the result into another container's environment.\"},{\"kind\":\"secrets\",\"quote\":\"requires configurating\\nenvironment variables (for eg, license key, one-time secret tokens). They can\\nuse an `initContainer` to fetch this info into a file and the main container\\ncan consume.\",\"change\":\"Secret material now flows through an emptyDir file on the node and into container environment variables, a new storage and transit path for credentials outside Secret objects.\"},{\"kind\":\"isolation\",\"quote\":\"the volume will only be mounted to the environment\\nvariable producer container (initContainer), while the regular container\\nthat consumes the environment variable will not have the volume mounted\",\"change\":\"Data crosses from one container's mounted volume into a second container that never mounts that volume, a new cross-container data path mediated by kubelet.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

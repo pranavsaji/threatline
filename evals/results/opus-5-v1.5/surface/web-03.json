@@ -1,0 +1,11 @@
+{
+  "caseId": "web-03",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"The account settings page lets a logged-in user change their email address, phone number and shipping address. The change takes effect immediately without re-entering the password.\",\"change\":\"A logged-in (possibly session-hijacked) user can change the account's email identifier without re-proving identity, altering the account recovery identity.\"},{\"kind\":\"identity\",\"quote\":\"Sessions are kept in a cookie for 30 days.\",\"change\":\"Introduces long-lived session cookies, extending how long a stolen session proves identity.\"},{\"kind\":\"permission\",\"quote\":\"EVAL-03 Account settings page with email change\",\"change\":\"Adds a new authenticated page where users act on their own account profile data, requiring ownership checks on who may edit whose settings.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

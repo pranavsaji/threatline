@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-016",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"RBAC policies that only grant the get verb, such as a typical read-only \\\"viewer\\\" role, now unexpectedly allow users to run kubectl exec, attach, and port-forward.\",\"change\":\"Switching the upgrade request from POST to GET changes which RBAC verb governs exec/attach/port-forward, so read-only users could gain shell access unless the new check holds.\"},{\"kind\":\"protective_check\",\"quote\":\"this proposal introduces a secondary, synthetic authorization check performed within the\\nAPI Server. When a WebSocket upgrade request is received for the pods/exec, pods/attach,\\nor pods/portforward subresources\",\"change\":\"Adds a new authorization check (gated by `AuthorizePodWebsocketUpgradeCreatePermission`, disableable by operators) that decides who may open exec/attach/port-forward streams.\"},{\"kind\":\"exposure\",\"quote\":\"the HTTP server is updated to handle incoming WebSocket upgrade\\nrequests.\",\"change\":\"Kubelet accepts a new class of client-initiated WebSocket upgrade connections, and the apiserver becomes a pass-through proxy for them.\"},{\"kind\":\"untrusted_input\",\"quote\":\"PortForward tunneling transparently encodes and\\ndecodes SPDY framed messages into (and out of) the payload of a WebSocket message.\",\"change\":\"The apiserver and kubelet now parse and decode client-controlled SPDY frames embedded in WebSocket payloads and de-multiplex new v5 subprotocol streams.\"},{\"kind\":\"isolation\",\"quote\":\"the API server acts as a simple pass-through proxy,\\nforwarding the client WebSocket connection directly to the Kubelet without any protocol\\ntranslation or tunneling.\",\"change\":\"Removes apiserver protocol termination between client and kubelet, changing the trust boundary for connections reaching node agents.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-de",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Nutzer, die ihr Passwort vergessen haben, fordern über ihre E-Mail-Adresse einen Link zum Zurücksetzen an.\",\"change\":\"Adds a password-reset flow letting anyone with an email address initiate credential change for that account.\"},{\"kind\":\"secrets\",\"quote\":\"Der Link enthält ein Token, das 30 Tage gültig ist und mehrfach verwendet werden kann.\",\"change\":\"Introduces a long-lived, reusable reset token that grants account takeover to whoever holds the link.\"},{\"kind\":\"identity\",\"quote\":\"Nach dem Klick setzt der Nutzer ein neues Passwort und ist sofort angemeldet.\",\"change\":\"Token possession alone creates an authenticated session without further proof of identity.\"},{\"kind\":\"exposure\",\"quote\":\"Die Seite meldet 'Diese E-Mail-Adresse ist nicht registriert', wenn es kein Konto gibt.\",\"change\":\"Unauthenticated callers learn whether a given email has an account (account enumeration).\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

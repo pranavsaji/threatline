@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-014",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Subscriber-run issuers (per-cluster K8s, self-hosted GitLab) can mint arbitrary claims; design trusts issuer keys directly; distinct from pinning threat\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Token in newOrder body lands in logs/proxies; static-audience tokens unbound, replayable from another account\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Cached JWKS with no lifetime or revalidation lets retired/compromised key keep issuing; distinct fix from pinning\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Attacker burns the single cached static-audience token, locking genuine workload out via wifTokenReplayed\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Only authorization is bounded by token exp; certificate lifetime unbounded, turning transient identity into durable credential\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unknown-kid flood amplifies into outbound JWKS fetches until IdP throttles CA, halting issuance for all subscribers on that issuer\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"No change record for Policy Entries, the design's core authorization decision; mis-issuance untraceable to who widened policy\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

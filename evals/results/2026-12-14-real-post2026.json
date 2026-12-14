@@ -32,6 +32,7 @@
           "reason": "T13 covers token theft generically but matched to E4; no distinct reported threat remains for bridge token theft specifically."
         }
       ],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -368,6 +369,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -679,6 +681,7 @@
           "reason": "No reported threat addresses image/checkpoint selecting an arbitrary host helper or plugin path."
         }
       ],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -969,6 +972,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -1173,6 +1177,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -1513,6 +1518,7 @@
           "reason": "No reported threat covers probing requestAccess errors to infer blocklist."
         }
       ],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -1841,6 +1847,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -2101,6 +2108,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -2437,6 +2445,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -2700,6 +2709,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -3013,6 +3023,7 @@
           "reason": "No reported threat covers leakage via URL placement (query/Referer) specifically."
         }
       ],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -3375,6 +3386,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -3715,6 +3727,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -4120,6 +4133,7 @@
           "reason": "No reported threat covers attacker clearing trimmable codepoint to evade trimming/congestion response."
         }
       ],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -4274,6 +4288,7 @@
           "reason": "No reported threat covers concurrent use of K(n) forking the rotation chain."
         }
       ],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -4616,6 +4631,7 @@
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,
@@ -4904,10 +4920,10 @@
       },
       "shown": 18,
       "blocking": 3,
-      "ms": 418427,
-      "tokensIn": 152193,
-      "tokensOut": 43884,
+      "tokensIn": 0,
+      "tokensOut": 0,
       "misses": [],
+      "surface": "security",
       "threats": [
         {
           "n": 1,

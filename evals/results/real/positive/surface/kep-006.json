@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-006",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Adding NamespaceSelector to `PodAffinityTerm` so that users\\ncan specify the set of namespace using a label selector.\",\"change\":\"A pod author can now make the scheduler evaluate affinity/anti-affinity against pods in a dynamically selected set of other namespaces, reaching across a namespace boundary without naming them.\"},{\"kind\":\"isolation\",\"quote\":\"An empty selector ({}) means all namespaces.\",\"change\":\"A workload in one tenant namespace can have its placement constrained by, and implicitly observe the existence of, pods in all other tenants' namespaces.\"},{\"kind\":\"exposure\",\"quote\":\"A snapshot of the labels of the namespace of the incoming pod. This will be used when\\nto match against the anti-affinity constraints of existing pods.\",\"change\":\"Namespace labels of one tenant's namespace are read and matched by the scheduler on behalf of constraints written by pods in other namespaces.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorized local caller connects to signer socket and mints tokens for arbitrary service accounts.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Compromised/buggy signer returns JWT with altered claims or weakened alg, unvalidated by kube-apiserver.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorized local caller connects to signer socket and mints tokens, matching spoofing/SSRF-style unauthorized minting.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Compromised/buggy signer returns JWT with altered claims/headers, matching tampering with token content.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-004",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"The write gate is a transport wrapper that the controller manager applies to\\nthe clients its controllers use. While the gate is closed, only safe HTTP\\nmethods (GET, HEAD, OPTIONS, TRACE) pass.\",\"change\":\"Introduces a new transport-layer enforcement point that decides whether a controller-manager's credentialed clients may perform mutating API calls, replacing process exit as the mechanism that keeps a non-leader from writing.\"},{\"kind\":\"permission\",\"quote\":\"The controller manager closes the write gate at the point where it exits\\ntoday, when it stops leading. Losing the lease no longer forces the process to\\nexit.\",\"change\":\"A replica that has lost its lease now stays alive with live credentials and warm caches instead of terminating, so continued write exclusion depends entirely on the new gate rather than process death.\"},{\"kind\":\"secrets\",\"quote\":\"`ControllerClientBuilder`, which today also hands out raw `rest.Config` values\\nvia `Config` and `ConfigOrDie`. A config obtained that way can be used to build\\nan ungated client\",\"change\":\"Changes how controller credentials/client configs are distributed (removing raw config handouts that bypass the gate, with ripple effects on the root CA publisher and tokens controller).\"},{\"kind\":\"exposure\",\"quote\":\"The election client uses an ungated configuration, so it can renew while the\\ngate is closed.\",\"change\":\"Defines an explicit bypass path whose clients remain able to write to the Lease API while all other controller writes are blocked.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

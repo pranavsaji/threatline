@@ -1,0 +1,118 @@
+{
+  "caseId": "post2026b-013",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both describe unescaped rule values injecting Sieve tests/actions into generated script.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe stolen/temporary access used to plant silent redirect rule siphoning mail.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Both describe reply/reject backscatter to forged envelope senders.\"},{\"expected\":\"E4\",\"reported\":\"T11\",\"reason\":\"Both describe auto-reply confirming address validity and leaking absence info.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Both describe forged From bypassing spam filtering via safe-list without authentication.\"},{\"expected\":\"E6\",\"reported\":\"T10\",\"reason\":\"Both describe forged Authentication-Results/spam headers fooling rule conditions.\"},{\"expected\":\"E7\",\"reported\":\"T17\",\"reason\":\"Both describe condition-less or broad rule with discard/redirect causing loss/disclosure of mail.\"},{\"expected\":\"E8\",\"reported\":\"T5\",\"reason\":\"Both describe unlimited rules/conditions/values making evaluation expensive, exhausting resources.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "A delegate on a shared account can set a redirect rule and siphon the owner's mail"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Existing forward or auto-reply rules keep working after local policy forbids them"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Rule text is pasted into a generated Sieve script, so crafted values can inject Sieve code"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Sender lists and sender conditions trust forgeable From and envelope addresses"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unlimited rules, conditions and values make delivery-time evaluation expensive"
+    },
+    {
+      "id": "T6",
+      "stride": "DenialOfService",
+      "title": "reply and reject generate backscatter to forged senders"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Evaluation errors fail open to the inbox, bypassing blocked senders and discard rules"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "An older client replacing a condition list drops conditions it does not recognise, broadening a rule"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No record of who created, changed or deleted a rule in a shared account"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Rules trust header fields that the sender can forge, including spam verdict headers"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Automatic replies confirm the account exists and leak absence details to any sender"
+    },
+    {
+      "id": "T12",
+      "stride": "Tampering",
+      "title": "A client or user-managed Sieve script can silently wipe protective rules"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "A user-managed Sieve script combined with the generated script escapes rule restrictions"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Policy and capability limits enforced only as advertisement, not on write"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "moveTo and copyTo keep writing into mailboxes the user has lost access to"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "redirect with no address cap turns the mailbox into a mail amplifier"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "A discard or stopProcessing rule hides security and account-recovery mail"
+    },
+    {
+      "id": "T18",
+      "stride": "ElevationOfPrivilege",
+      "title": "Wildcard Identity address widens SentToMe and safe-list matching to a whole domain"
+    },
+    {
+      "id": "T19",
+      "stride": "Tampering",
+      "title": "Blocked sender bypass when a domain is written in the other IDN form"
+    },
+    {
+      "id": "T20",
+      "stride": "Repudiation",
+      "title": "No record of which rule discarded, rejected or redirected a delivered message"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "Concurrent MailRule/set reordering without ifInState silently changes rule precedence"
+    }
+  ]
+}

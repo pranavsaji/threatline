@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-008",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"this proposal uses on the existing `exec` resource by adding a new action `debug`. The feature is gated behind a `exec.debug.enabled` flag in the `argocd-cm` ConfigMap (disabled by default)\",\"change\":\"Adds a new RBAC action and authorization decision that grants UI users the ability to attach debug containers to pods in projects they have the action on.\"},{\"kind\":\"protective_check\",\"quote\":\"The action can be extended with an image pattern to further narrow which images a specific subject is allowed to attach (you cannot add images not present in exec.debug.images). Glob matching is applied\",\"change\":\"Introduces glob-pattern matching and allowlist intersection as the protective check deciding which images a subject may attach.\"},{\"kind\":\"code\",\"quote\":\"A `exec.debug.images` field is also exposed in `argocd-cm` as the cluster-wide default allowlist of images that may be used.\",\"change\":\"Lets authorized UI users cause arbitrary allowlisted container images to be pulled and run inside existing production pods.\"},{\"kind\":\"isolation\",\"quote\":\"optionally sharing the target container's process namespace\",\"change\":\"A debug container can enter the target workload's PID namespace, letting its user inspect and interact with another workload's processes and memory.\"},{\"kind\":\"exposure\",\"quote\":\"lets users attach Kubernetes ephemeral containers to existing pods directly from the UI\",\"change\":\"Adds a new Argo CD UI/API surface that reaches into live Kubernetes pods, previously only reachable via direct kubectl access.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat discusses general weakening of namespace isolation as a design-level tradeoff/concern.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Best match: cross-namespace grant weakens isolation via overbroad wildcard namespace access.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,87 +12,87 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "A grant with no name matches every Secret in the namespace, so anyone in the From namespace can read them all"
+      "title": "A `*` namespace value would turn one grant into cluster-wide access to the namespace's resources"
     },
     {
       "id": "T2",
       "stride": "ElevationOfPrivilege",
-      "title": "Read-only access is enough to grant another namespace use of a Secret"
+      "title": "Each controller enforces the grant itself, so one weak controller bypasses the whole model"
     },
     {
       "id": "T3",
-      "stride": "Tampering",
-      "title": "Every controller enforces the grant itself, so one controller that skips the check breaks the namespace boundary"
+      "stride": "InformationDisclosure",
+      "title": "Grant with no `name` silently covers every current and future object of that resource type"
     },
     {
       "id": "T4",
       "stride": "ElevationOfPrivilege",
-      "title": "Two coexisting ReferenceGrant APIs mean revoking one does not revoke access"
+      "title": "Read-only user in a namespace can hand out that namespace's Secrets to another tenant"
     },
     {
       "id": "T5",
-      "stride": "DenialOfService",
-      "title": "Deleting one grant tears down listeners and route config across namespaces"
+      "stride": "Tampering",
+      "title": "Revoking a grant does not reliably cut off access that was already set up"
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "A grant for an API not yet installed is only warned about and activates later"
+      "stride": "ElevationOfPrivilege",
+      "title": "Kind-to-resource translation mismatch can authorise a different object set than intended"
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Changed default for `group` means a migrated grant silently matches a different set of objects"
+      "stride": "Repudiation",
+      "title": "No status means nobody can tell which grants are live or who used them"
     },
     {
       "id": "T8",
-      "stride": "Spoofing",
-      "title": "Kind-to-resource mismatch lets a reference be satisfied by the wrong object type"
+      "stride": "ElevationOfPrivilege",
+      "title": "Two coexisting ReferenceGrant API groups let revocation in one be ignored by controllers reading the other"
     },
     {
       "id": "T9",
-      "stride": "Repudiation",
-      "title": "No record of which objects actually consumed a grant"
+      "stride": "ElevationOfPrivilege",
+      "title": "Grant covers every object of the From resource type, so any tenant who can create a Gateway in that namespace inherits…"
     },
     {
       "id": "T10",
-      "stride": "InformationDisclosure",
-      "title": "Revoking a grant does not take back data already copied across namespaces"
+      "stride": "ElevationOfPrivilege",
+      "title": "Grants for APIs the cluster does not serve are only warned about and silently activate later"
     },
     {
       "id": "T11",
-      "stride": "ElevationOfPrivilege",
-      "title": "A service grant lets another namespace route public traffic to internal-only workloads"
+      "stride": "DenialOfService",
+      "title": "Unbounded additional ReferenceGrants are watched by every reference-consuming controller"
     },
     {
       "id": "T12",
-      "stride": "Spoofing",
-      "title": "Granted TLS Secret lets a Gateway in another namespace serve a hostname it does not own"
+      "stride": "ElevationOfPrivilege",
+      "title": "Read access is only checked when the grant is written, so grants outlive the author's permission"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "The shared enforcement library is a single point of trust for every controller's namespace boundary"
+      "stride": "InformationDisclosure",
+      "title": "Cross-namespace data source lets a dev namespace take a permanent copy of production data"
     },
     {
       "id": "T14",
       "stride": "ElevationOfPrivilege",
-      "title": "Kind-to-Resource translation mismatch can match a different resource than the grant intended"
+      "title": "Group default flips from the Gateway group to core when old grants are carried over"
     },
     {
       "id": "T15",
-      "stride": "Tampering",
-      "title": "Changing the default for Group means grants copied from Gateway API silently point at core resources"
+      "stride": "Repudiation",
+      "title": "Usage records in an unwatched ReferenceGrantUse resource can be forged or suppressed"
     },
     {
       "id": "T16",
       "stride": "DenialOfService",
-      "title": "Grant churn forces every consuming controller to tear down and rebuild cross-namespace data-plane config"
+      "title": "Concurrent status writes by many controllers hammer the API server for a hot grant"
     },
     {
       "id": "T17",
-      "stride": "ElevationOfPrivilege",
-      "title": "Revocation depends on a live controller, so a stalled controller leaves granted access in force indefinitely"
+      "stride": "InformationDisclosure",
+      "title": "Grant warnings let a low-privileged user enumerate which APIs the cluster serves"
     }
   ]
 }

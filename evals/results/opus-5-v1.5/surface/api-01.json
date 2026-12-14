@@ -1,0 +1,11 @@
+{
+  "caseId": "api-01",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Partners call our public REST API with an API key in the query string. Keys never expire\",\"change\":\"Partners authenticate to the system with long-lived API keys carried in URLs, a new credential-based identity mechanism.\"},{\"kind\":\"exposure\",\"quote\":\"EVAL-01 Public REST API with API keys\",\"change\":\"A new publicly reachable REST endpoint is exposed to external partners who previously had no such access.\"},{\"kind\":\"permission\",\"quote\":\"grant access to all of the partner’s orders and customer email addresses\",\"change\":\"API key holders gain read authorization over partner order data and customer PII, so key scope decides who may read what.\"},{\"kind\":\"secrets\",\"quote\":\"with an API key in the query string\",\"change\":\"Secret key material is transmitted in URLs, altering where credentials are sent and stored (logs, referrers).\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

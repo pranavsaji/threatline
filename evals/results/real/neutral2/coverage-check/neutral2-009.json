@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-009",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Server-side adaptive limit can override client-supplied limit bound; concrete to this design's quoted limit handling.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Concurrent long-lived streams plus per-chunk bbolt txn churn starves other KV traffic; distinct mechanism from listed DoS threats.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Inline synthetic created events cannot be withdrawn on early stream end; watchers act on partial key set.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Header only in final chunk means mid-stream data consumed without cluster/member/revision identity verification.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Fallback pagination recomputing total count per page is O(total_keys) amplification across apiservers; design-specific.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Single oversized value makes chunk undeliverable at one-key floor, permanently blocking streaming for that range.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Count correctness overlaps listed truncation/cursor threats; no real security decision record missing.\",\"duplicateOf\":\"T1\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

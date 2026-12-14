@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-009",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design explicitly decouples pin from HSTS; plain-HTTP downgrade bypasses enforcement entirely — concrete spoofing attack.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design permits classical paths for 'legacy' UAs with out-of-scope criteria; attacker spoofs legacy to obtain classical chain.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design's max-age=0 clearing path lets any authoritative server/CDN silently unpin origin; distinct from listed local-policy tampering.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Operational lapse/outage from provider lacking PQ chain; no attacker acting through the design.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Operational rollback failure/parser behavior; largely an outage variant of already-listed lockout threat.\",\"severity\":\"Low\",\"duplicateOf\":\"T3\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Cleartext handshake_failure only occurs for previously-visited pinned hosts, leaking browsing history to on-path observer.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

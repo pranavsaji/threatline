@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: NamespaceSelector matching all namespaces blocks other tenants' pods via anti-affinity.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: cluster-wide anti-affinity via NamespaceSelector blocking other tenants' pod scheduling.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

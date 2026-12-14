@@ -4,75 +4,95 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Expensive CEL rules evaluated on every write exhaust apiserver CPU/memory, no cost limits.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Crafted expression breaks sandbox to execute code/exfiltrate data inside apiserver process.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe expensive CEL expressions with no cost/time budget exhausting apiserver CPU/memory.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe expressions executing unsandboxed inside the privileged apiserver process risking compromise.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "ElevationOfPrivilege",
-      "title": "CRD authors gain expression execution inside the kube-apiserver process"
+      "stride": "DenialOfService",
+      "title": "Expensive CEL rules run inside the apiserver with no stated cost or time budget"
     },
     {
       "id": "T2",
-      "stride": "DenialOfService",
-      "title": "Expensive CEL rules run inside the apiserver on every write and can stall the control plane"
+      "stride": "Tampering",
+      "title": "Property-name escaping mismatches make rules evaluate the wrong field and pass everything"
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Rule failure messages echo object contents, leaking personal data to the caller"
+      "stride": "ElevationOfPrivilege",
+      "title": "CRD authors get an expression language executing inside the control plane process"
     },
     {
       "id": "T4",
       "stride": "Tampering",
-      "title": "Third-party expression library becomes part of the apiserver trust base"
+      "title": "cel-go becomes an unsandboxed third-party dependency in the control plane's write path"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Validation silently lost when webhook checks are replaced by CEL rules CEL cannot express"
+      "stride": "DenialOfService",
+      "title": "New regex find/findAll functions allow catastrophic backtracking in validation rules"
     },
     {
       "id": "T6",
       "stride": "Tampering",
-      "title": "Apiserver that does not understand x-kubernetes-validations admits objects with no validation"
+      "title": "Rollback or older servers silently drop CEL validation rules"
     },
     {
       "id": "T7",
       "stride": "DenialOfService",
-      "title": "One bad inline rule blocks every write to a resource kind, including controller status updates"
+      "title": "Rules can permanently wedge existing objects when evaluation errors or the server is rolled back"
     },
     {
       "id": "T8",
-      "stride": "Repudiation",
-      "title": "Weakening or removing an inline rule leaves no distinguishable record of who disabled the control"
+      "stride": "Tampering",
+      "title": "URL and image parsing in rules can disagree with the consumer that later uses the value"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Validation can be bypassed through write paths the CEL rules do not cover"
+      "stride": "InformationDisclosure",
+      "title": "Accept/reject of a custom resource update becomes a read oracle for status, metadata and oldSelf"
     },
     {
       "id": "T10",
-      "stride": "DenialOfService",
-      "title": "Ordinary user inflates a custom resource so a cheap rule becomes an expensive one"
+      "stride": "ElevationOfPrivilege",
+      "title": "Status-only writers can flip spec validation outcomes because rules span spec and status"
     },
     {
       "id": "T11",
       "stride": "Tampering",
-      "title": "Failure or timeout of rule evaluation may admit the object (fail-open)"
+      "title": "Future-compatibility library is active at evaluation but not at compile time, so gating can be bypassed"
     },
     {
       "id": "T12",
-      "stride": "Repudiation",
-      "title": "Validation moves inside the apiserver with no webhook-style monitoring, so rule changes and denials lose their trail"
+      "stride": "DenialOfService",
+      "title": "Transition rules can permanently wedge existing custom resources"
     },
     {
       "id": "T13",
+      "stride": "InformationDisclosure",
+      "title": "Validation failure messages can echo custom resource contents back to the caller and into audit logs"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Weakened or removed validation rules leave no record of what validated an admitted object"
+    },
+    {
+      "id": "T15",
       "stride": "DenialOfService",
-      "title": "Crafted custom resource field value triggers a cel-go evaluation failure inside the apiserver"
+      "title": "CRD write path compiles every rule, twice in the skew window, with no stated expression or count limit"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "URL and image reference parsers run on attacker-controlled strings inside the apiserver request path"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Validation rules readable by all CRD readers expose internal policy such as allowed hosts and name patterns"
     }
   ]
 }

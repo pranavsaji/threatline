@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover secrets in emptyDir env files lacking Secret-object protections, leading to disclosure.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover secrets in emptyDir env files lacking Secret-object-level protection, leading to disclosure.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

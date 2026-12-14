@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-011",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"By default all listed options **do not** include authentication to protect the static assets/\",\"change\":\"Anyone on the internet can reach the hosted application assets, as no authentication guards the CloudFront/GitHub Pages endpoints by default.\",\"kind_note\":null},{\"kind\":\"protective_check\",\"quote\":\"By default the self-hosted options **do** have a restricted WebACL associated with the CloudFront distribution.\",\"change\":\"An AWS WAF WebACL is the policy layer filtering untrusted public web requests to the distribution.\"},{\"kind\":\"untrusted_input\",\"quote\":\"JSON import/export capabilities to enable persistent storage, sharing, and version control outside of the web browser (e.g. by using git).\",\"change\":\"The app parses and renders JSON threat-model files supplied by other people, letting externally authored content be interpreted by the client application.\"},{\"kind\":\"code\",\"quote\":\"The source is hosted within the GitHub repo, and uses GitHub Actions for CI/CD to GitHub Pages.\",\"change\":\"A CI/CD pipeline (GitHub Actions, or CodeCommit+CodePipeline for self-hosted) builds and deploys the code and artifacts served to all users.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Markdown and PDF static downloads of the threat model document.\",\"change\":\"User-supplied text is rendered into Markdown/PDF documents and structured threat statements shown back in the browser.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

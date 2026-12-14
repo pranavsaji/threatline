@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-ja",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"アップロードされたファイルは拡張子やファイル形式を確認せずに、そのままのファイル名で公開ウェブサーバーの /uploads/ ディレクトリに保存されます。\",\"change\":\"Any user can make the web server store a file of arbitrary type under a user-controlled filename and path on the public server.\"},{\"kind\":\"exposure\",\"quote\":\"保存されたファイルは同じドメインから誰でも閲覧できます。\",\"change\":\"Uploaded user content becomes readable by anyone from the same domain, a party that could not reach those files before.\"},{\"kind\":\"protective_check\",\"quote\":\"ユーザーはプロフィール画像をアップロードできます。アップロードされたファイルは拡張子やファイル形式を確認せずに\",\"change\":\"Adds an upload intake path with no validation of externally supplied file type or name.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

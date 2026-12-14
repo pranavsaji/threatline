@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-010",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"provides a portable method for applications to consume secrets from external secret APIs through the filesystem\",\"change\":\"Pods gain a new path by which external secret material is fetched and written into pod filesystems, altering where secrets are stored and sent.\"},{\"kind\":\"code\",\"quote\":\"currently there are providers for Azure, AWS, GCP, and HashiCorp Vault. All the providers for the driver are out-of-tree.\",\"change\":\"The privileged node-level driver loads and talks to out-of-tree provider plugins, running third-party code paths on behalf of the cluster.\"},{\"kind\":\"permission\",\"quote\":\"A new Custom Resource Definition (CRD) called a `SecretProviderClass` is introduced that informs the driver of which external secret storage API to contact and how to map the secrets from those APIs to file paths.\",\"change\":\"Whoever can create a SecretProviderClass/pod can direct a privileged DaemonSet to fetch specified external secrets and map them to chosen file paths in their pod.\"},{\"kind\":\"isolation\",\"quote\":\"The driver communicates with the external secret provider processes through a gRPC interface over a Unix Domain Socket.\",\"change\":\"A new node-local socket/RPC surface exists between the privileged driver and provider processes that handles secret material.\"},{\"kind\":\"exposure\",\"quote\":\"The driver includes a method to sync the mounted content as Kubernetes secret.\",\"change\":\"External secret contents can be written into Kubernetes Secret objects, exposing them to any principal with read access to Secrets in that namespace.\"},{\"kind\":\"isolation\",\"quote\":\"introduces a new Container Storage Interface (CSI) driver for fetching secrets and writing to a `tmpfs` mount in the Pod filesystem. The driver is deployed as a `DaemonSet`.\",\"change\":\"A privileged per-node DaemonSet mounts into every workload's filesystem, creating a cross-workload boundary component.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

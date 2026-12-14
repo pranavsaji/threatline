@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Device plugin is a distinct trust boundary feeding scores; misreported counts steer all placement on node.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Tenant pods force O(N^K) permutation work per admission on reachable kubelet path; concrete amplification.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quantization truncation is design-stated; tenant splits containers to defeat spreading policy.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Requires write access to node configuration/feature gates, the same position that controls the behaviour.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design adds a config-dependent placement decision with no logging, event or metric recording it.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Operational misconfiguration following guidance; no attacker, just an admission regression.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Node-wide packing deliberately maximises cross-tenant co-residency, enabling side channels without attacker influence.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Needs write access to node configuration, which already controls placement behaviour entirely.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

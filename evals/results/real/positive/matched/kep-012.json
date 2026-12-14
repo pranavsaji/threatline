@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Attacker edits webhook config to add/change matchCondition weakening policy enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"User crafts request object shape so matchCondition is false, bypassing security webhook check.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe editing/adding matchCondition to weaken or disable webhook enforcement.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe bypassing policy by shaping object/labels so matchCondition evaluates false.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

@@ -1,0 +1,11 @@
+{
+  "caseId": "kep2026-004",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"This KEP adds an opt-in compression stage that runs before the encryption chain on write and after it\\non read, implemented as a single `value.Transformer` decorator.\",\"change\":\"Alters the encryption-at-rest transformer chain so plaintext is compressed before encryption, changing the at-rest format and the ciphertext's relationship to plaintext content.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Decompression is unconditional and driven by the format alone. The read side is installed whatever the\\nconfiguration says\",\"change\":\"kube-apiserver now unconditionally parses frame headers, verifies checksums and inflates DEFLATE streams from stored bytes on every read, even with the feature off.\"},{\"kind\":\"untrusted_input\",\"quote\":\"a 9-byte fixed header (a 4-byte magic, one algorithm byte and a 4-byte checksum)\\nfollowed by a body whose shape depends on the algorithm\",\"change\":\"Anyone able to influence or corrupt stored etcd values can drive a new header-parsing and declared-length/decompression path inside the privileged apiserver.\"},{\"kind\":\"secrets\",\"quote\":\"the frame is the plaintext that the encryption transformer consumes, so it is\\ninvisible at rest, wrapped inside a provider prefix and ciphertext\",\"change\":\"Stored ciphertext length now varies with plaintext compressibility, altering what an observer of encrypted storage can infer about secret contents.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

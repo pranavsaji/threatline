@@ -4,95 +4,85 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both cover manifest write/edit causing policies to silently fail to load, leaving cluster unprotected.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe webhook exclusion of auth/authz virtual resources removing existing webhook protection on those resources.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T11\",\"reason\":\"Malformed/duplicate manifest causes startup failure, leaving policies unloaded/cluster unprotected.\"},{\"expected\":\"E2\",\"reported\":\"T2\",\"reason\":\"Exclusion gate default-on silently stops webhooks from seeing auth/authz virtual resources.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "ElevationOfPrivilege",
-      "title": "Anyone who can write the manifest files silently rewrites cluster-wide admission policy"
+      "stride": "Tampering",
+      "title": "Anyone who can write the manifest directory silently rewrites cluster-wide admission policy"
     },
     {
       "id": "T2",
-      "stride": "Spoofing",
-      "title": "URL-only webhooks over external DNS can be impersonated to approve or mutate any object"
+      "stride": "ElevationOfPrivilege",
+      "title": "Default-on webhook exclusion silently stops existing webhooks from seeing auth and authz requests"
     },
     {
       "id": "T3",
-      "stride": "Tampering",
-      "title": "Eventually consistent reload leaves an unknown window with reduced or partial enforcement"
+      "stride": "DenialOfService",
+      "title": "failurePolicy Fail on an unreachable startup webhook wedges the API server with no API remediation"
     },
     {
       "id": "T4",
-      "stride": "ElevationOfPrivilege",
-      "title": "Excluding auth/authz virtual resources silently removes existing webhook protection on those resources"
+      "stride": "InformationDisclosure",
+      "title": "Long-lived webhook credentials sit in static files with no rotation path"
     },
     {
       "id": "T5",
-      "stride": "Tampering",
-      "title": "Inconsistent manifests across HA API servers let an attacker pick the replica without the policy"
+      "stride": "Spoofing",
+      "title": "Static webhook with an empty caBundle lets an on-path attacker impersonate the admission webhook"
     },
     {
       "id": "T6",
-      "stride": "Repudiation",
-      "title": "Invisible admission objects leave no API-side record of who changed enforcement"
+      "stride": "Spoofing",
+      "title": "REST objects named *.static.k8s.io can masquerade as file-backed policies when the gate is off"
     },
     {
       "id": "T7",
       "stride": "ElevationOfPrivilege",
-      "title": "Reserved .static.k8s.io name suffix could be claimed through the API to shadow a static policy"
+      "title": "StaticLast and ByName let REST-based mutating webhooks run before the platform's own guardrails"
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Unreachable external webhook with failurePolicy Fail blocks the cluster at startup"
+      "stride": "Tampering",
+      "title": "HA policy drift: retry a denied request until it lands on an API server without the manifest policy"
     },
     {
       "id": "T9",
       "stride": "InformationDisclosure",
-      "title": "Static webhook credentials on disk cannot be rotated or revoked through the API"
+      "title": "Manifest webhook pointed at an attacker URL exfiltrates every intercepted object with no API-visible trace"
     },
     {
       "id": "T10",
-      "stride": "DenialOfService",
-      "title": "Manifest self-protection policy can permanently lock all admission resources with no API remedy"
+      "stride": "Repudiation",
+      "title": "Runtime policy replacement leaves no record of who changed cluster-wide admission policy"
     },
     {
       "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "Full admission review bodies are sent off-cluster to a URL-only webhook endpoint"
+      "stride": "DenialOfService",
+      "title": "A single bad or duplicated manifest file stops the API server from starting"
     },
     {
       "id": "T12",
       "stride": "ElevationOfPrivilege",
-      "title": "ConfigMap-sourced manifests put the 'unmodifiable' policy back under API control"
+      "title": "ConfigMap-mounted manifests put unbypassable policy back under API control"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Invisible manifest mutating webhooks can rewrite every tenant object with no discoverable record"
+      "stride": "DenialOfService",
+      "title": "Anyone on the internet can flood the externally reachable webhook URL and freeze matched writes"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Costly manifest CEL expressions are evaluated on every matched request and can be amplified by callers"
+      "stride": "Spoofing",
+      "title": "Nothing authenticates the API server to the manifest webhook when kubeConfigFile is blank"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "External OAuth endpoint for webhook credentials becomes an admission-time dependency outside the cluster"
-    },
-    {
-      "id": "T16",
-      "stride": "Repudiation",
-      "title": "External webhook operator can approve or deny admission with no attributable record of its decision"
-    },
-    {
-      "id": "T17",
       "stride": "InformationDisclosure",
-      "title": "Policy manifests on the control-plane node reveal the exact enforcement gaps to read-only access"
+      "title": "Config-hash metric lets a metrics reader fingerprint policy state and spot unprotected API servers"
     }
   ]
 }

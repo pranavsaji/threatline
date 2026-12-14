@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-020",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"isolation\",\"quote\":\"When `mountMode` is set to `ReadWrite` on cgroup v2 systems, it instructs the container runtime to mount the cgroup filesystem with write permissions for the container's own cgroup subtree.\",\"change\":\"An unprivileged container gains write access to the kernel cgroup interface it previously only read, letting it create and modify sub-cgroups and resource limits within its allocation.\"},{\"kind\":\"permission\",\"quote\":\"adding a `CgroupOptions` struct field to the container SecurityContext in Kubernetes to allow unprivileged containers to have writable access to cgroup interfaces on cgroup v2 systems\",\"change\":\"Workload authors who can set SecurityContext can now grant themselves a capability that previously required a privileged container, altering what pod-level admission/security policy must govern.\"},{\"kind\":\"exposure\",\"quote\":\"By exposing the `CgroupOptions` field through the Kubernetes API and CRI interface, container runtimes can be updated to honor the setting via CRI\",\"change\":\"The kubelet/CRI path carries a new setting that changes how a trusted runtime mounts host kernel filesystems into a less trusted container.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

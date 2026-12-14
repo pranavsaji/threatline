@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026b-011",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"Before performing an operation to which this specification is\\napplied, the authorization server MUST establish a relationship\\nbetween the selected protected resource identifier and the requesting\\nclient.\",\"change\":\"Adds a new authorization decision governing which clients may introspect or exchange a given token, anchored in the token audience.\"},{\"kind\":\"identity\",\"quote\":\"the authorization server MUST verify that the\\nprivate_key_jwt client assertion presented by the requesting client\\nvalidates with a key obtained from the protected resource's JWK Set\\ndocument\",\"change\":\"Client authentication keys may now come from an externally published JWK Set, changing how a requesting client's identity is proven.\"},{\"kind\":\"untrusted_input\",\"quote\":\"the authorization server MAY obtain protected-resource metadata for that\\nidentifier using OAuth 2.0 Protected Resource Metadata [RFC9728].\",\"change\":\"The authorization server now fetches and parses metadata from a URL derived from a token-supplied audience value, letting a less trusted party steer outbound fetches and policy input.\"},{\"kind\":\"secrets\",\"quote\":\"\\\"jwks_uri\\\": \\\"https://api.example.com/jwks.json\\\",\",\"change\":\"Introduces reliance on remotely hosted key material for validating signatures used in client authentication.\"},{\"kind\":\"exposure\",\"quote\":\"the authorization server MUST NOT return\\ninformation about the token other than an indication that it is not\\nactive.\",\"change\":\"Determines which clients can see token contents via introspection responses and constrains disclosure when the relationship fails.\"},{\"kind\":\"protective_check\",\"quote\":\"If multiple applicable entries are found and the authorization server\\ncannot select a single entry unambiguously, the authorization server\\nMUST reject the request.\",\"change\":\"Adds matching/selection and rejection rules over externally published resource_clients entries that gate access to token operations.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

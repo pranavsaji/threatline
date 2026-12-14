@@ -1,0 +1,11 @@
+{
+  "caseId": "data-08",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"Business users get a reporting dashboard with a free SQL editor connected to the production replica so they can build their own reports.\",\"change\":\"Business users can submit arbitrary SQL that a privileged backend executes against the production replica.\"},{\"kind\":\"exposure\",\"quote\":\"a free SQL editor connected to the production replica so they can build their own reports\",\"change\":\"Business users gain read access to production replica data they could not previously query directly, with no row/table scoping described.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

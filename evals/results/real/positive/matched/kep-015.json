@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/overload degrading Kubelet performance and probes.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe bypassing socket file-permission authorization to reach API without authority.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec exposing sensitive data like secret refs/env vars to node workloads.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover request flood/unrate-limited load degrading kubelet node-wide.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe unauthorized local callers bypassing socket file-permission authorization.\"},{\"expected\":\"E3\",\"reported\":\"T2\",\"reason\":\"Both describe full PodSpec exposing sensitive data like secret references to node workloads.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

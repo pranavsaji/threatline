@@ -1,0 +1,11 @@
+{
+  "caseId": "data-01",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"A nightly job copies the customers table, including email addresses, phone numbers and purchase history, into the analytics warehouse. All analysts have read access to the warehouse.\",\"change\":\"All warehouse analysts can now read customer PII (emails, phone numbers, purchase history) that previously lived only in the customers table.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

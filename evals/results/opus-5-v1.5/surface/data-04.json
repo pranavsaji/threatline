@@ -1,0 +1,11 @@
+{
+  "caseId": "data-04",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"Database backups are written nightly to a cloud storage bucket. The backup files are not encrypted.\",\"change\":\"Full database contents are written at rest without encryption to external cloud storage, so anyone with bucket access reads raw data.\"},{\"kind\":\"exposure\",\"quote\":\"The bucket is shared with the reporting team.\",\"change\":\"The reporting team gains read access to complete database backups, data they did not previously see.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

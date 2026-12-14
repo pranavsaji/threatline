@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-004",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"code\",\"quote\":\"When a digest is present, default `ImagePullPolicy` to\\n`IfNotPresent`, regardless of the tag value.\",\"change\":\"Changes how container images (code artifacts) are loaded onto nodes: digest-pinned images with a `latest` tag are now served from the node's local cache instead of being re-pulled, so the per-pod registry manifest fetch (which also re-verifies the requester's pull credentials for that image) no longer happens, letting a workload run a cached image it could not previously have pulled itself.\"},{\"kind\":\"isolation\",\"quote\":\"The `Always` pull policy with a digest still results in a registry manifest\\nfetch (to verify the digest), even though the actual image layers are not\\nre-downloaded if already present.\",\"change\":\"Removes the per-start registry manifest check for digest-pinned images, so a pod can consume an image already cached on a shared node by another tenant's workload without contacting the registry.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

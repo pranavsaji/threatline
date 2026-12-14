@@ -1,7 +1,7 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C520%20passing-brightgreen)
-![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-81.9%25-blue)
+![tests](https://img.shields.io/badge/tests-2%2C530%20passing-brightgreen)
+![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-84.7%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
 **Security review that gates Done and merge.**
@@ -36,16 +36,19 @@ Nothing leaves Atlassian: no external host in either manifest, and logs hold ids
 
 ## Does it work?
 
-On **real** designs it did not write: 81.9% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on harmless tickets held out from tuning, 1 of 25 blocked outright in each of the two newest sets ([real-world eval](docs/REAL_EVAL.md)).
+On **real** designs it did not write: 84.7% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on harmless tickets held out from tuning, 0 of 25 blocked outright in each of the two newest sets ([real-world eval](docs/REAL_EVAL.md)).
 
 Where it falls short, measured the same way:
 
 - **Training data helps it.** On 17 designs written after March 2026 (after the model's training data; collected
   blind, never tuned on), read in full as production reads them, it finds 74.6% of the risks, 84.1% with its full
-  threat model, against 86.8% on older Kubernetes proposals. Cut at 12,000 characters and before the 2026-12-11
-  change it found 57.1% and 73.0%.
-- **It over-blocks long documents.** 17 of 25 long, security-neutral 2026 design proposals were blocked (21 before
-  the 2026-12-11 change; marked then, 10 of the 21 by noise alone). Short tickets are where it is quiet.
+  threat model, against 90.6% on older Kubernetes proposals. A second blind set of 14 such designs, collected on
+  2026-12-14 and committed before any run, gives 77.1% and 88.6% (62 of 70; 8 missed).
+- **It still blocks some long documents with no security change.** A security surface check (2026-12-14) now lets a
+  change that two independent reads find no security surface in pass without blocking: 8 of 25 long,
+  security-neutral 2026 design proposals are blocked (17 before it), and 2 of 21 in a fresh blind set collected for
+  the test (11 before). The cost: 4 of the 9 designs it freed had a threat that markers called real on 2026-12-04;
+  those threats are still shown, as advisory. Short tickets are where it is quiet.
 - **Experts find more.** Against 12 published expert threat models it finds 36.9% of what the experts listed (50.0%
   with its full threat model, which never gates).
 - **No person has marked its threats yet.** Its precision so far comes from three independent Claude models
@@ -134,7 +137,7 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,520 tests in 201 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,530 tests in 202 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).

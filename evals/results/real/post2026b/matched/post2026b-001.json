@@ -1,0 +1,98 @@
+{
+  "caseId": "post2026b-001",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Remote server/compromised key path binds pre-emptive invite/promotion to attacker-controlled Member Key, enabling unauthorised room entry.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers a compromised moderator mass-kicking/banning all room members.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Both describe stolen/compromised Member Key allowing attacker to spoof messages with no revocation window.\"},{\"expected\":\"E4\",\"reported\":\"T3\",\"reason\":\"Both describe attacker taking over a domain to vouch for/spoof a look-alike or reused domain's identities.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both describe server signing-key rotation/churn causing flood of federation requests/CSAPI traffic.\"},{\"expected\":\"E6\",\"reported\":\"T4\",\"reason\":\"Both involve a server falsely claiming/altering domain or content to hijack trust in busy rooms.\"},{\"expected\":\"E7\",\"reported\":\"T10\",\"reason\":\"Both describe server lying/withholding key info to selectively keep stale trust, exploiting key-check behavior.\"},{\"expected\":\"E8\",\"reported\":\"T10\",\"reason\":\"Directly matches: unreachable key endpoint keeps compromised/dead server key valid indefinitely.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Banned or ACL-denied servers keep influencing room state by presenting unverified links"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Key rotation triggers one direct federation query per member event"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Whoever buys the domain next can vouch for other people's localparts"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Re-signing fetch lets the claimed domain swap the contents of an existing member event"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Unbounded member key creation on demand from unauthenticated room/user lookups"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "A stolen Member Key cannot be revoked"
+    },
+    {
+      "id": "T7",
+      "stride": "InformationDisclosure",
+      "title": "GDPR erasure leaves localparts in the DAG of rooms the server has left"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "Member key endpoint confirms whether any given user ID exists on a server"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Withholding the Member Key to user ID mapping silences members and breaks their encryption"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Stolen server signing key stays trusted forever if the key endpoint never answers"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Dropping the m.federate auth rule lets foreign events persist in non-federating rooms"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Remote server picks the Member Key a pre-emptive ban or promotion lands on"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Relaying server strips the server co-signature; event ID stays the same so the edit is invisible"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Restricted-room join authorisation now rests on a Member Key that may be unverified"
+    },
+    {
+      "id": "T15",
+      "stride": "Repudiation",
+      "title": "Erasure-driven redaction of historical member events destroys moderation and ban evidence"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "Members with a null user_id can impersonate real people by display name in clients"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Unredactable domain field still correlates users across rooms, especially on small homeservers"
+    }
+  ]
+}

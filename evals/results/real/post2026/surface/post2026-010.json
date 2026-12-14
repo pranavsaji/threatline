@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-010",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"``copyreg.RawJSON(encoded_json)``\\n    A wrapper whose instances are serialized by emitting\\n    ``encoded_json`` verbatim.\",\"change\":\"The encoder gains a path that emits caller-supplied strings into JSON output without the escaping/validation it normally applies, so attacker-influenced fragments can inject arbitrary structure into documents consumed downstream.\"},{\"kind\":\"untrusted_input\",\"quote\":\"an object with ``__index__`` is serialized as a JSON number via\",\"change\":\"json.dumps now invokes type-supplied hook methods and registry functions during serialization, so a trusted serializing component executes code and duck-typed lookups determined by whoever defined or registered the type being serialized.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

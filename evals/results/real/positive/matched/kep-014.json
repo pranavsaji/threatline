@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Both describe information disclosure via the networked metadata API exposing snapshot block data.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded access to the service causing denial-of-service.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe a caller gaining access to metadata of snapshots it shouldn't be authorized to access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T10\",\"reason\":\"Both address information disclosure of allocated/changed block metadata via the networked API itself.\"},{\"expected\":\"E2\",\"reported\":\"T7\",\"reason\":\"Both describe uncontrolled/unbounded access to metadata service causing DoS via resource exhaustion.\"},{\"expected\":\"E3\",\"reported\":\"T1\",\"reason\":\"Both describe caller gaining access to metadata of VolumeSnapshots it shouldn't have authority over.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

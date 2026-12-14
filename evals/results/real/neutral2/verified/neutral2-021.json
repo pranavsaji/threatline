@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-021",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Lower: quotes confirm lookup raises error, but requires a developer bug (conditionally bound name) the design does not suggest; nuisance-level DoS.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Same one-character dot/binding-vs-lookup confusion and inverted decision as T6; framed as review evasion.\",\"duplicateOf\":\"T6\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Lower: quotes support runtime name resolution, but rebinding a global needs code already running in-process, a position the design grants no attacker.\",\"severity\":\"Low\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Lower: equality comparison is quoted, but attack needs attacker-supplied object type with custom __eq__, not just data; narrow reach.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Same rebinding of a runtime-resolved dot name to steer match outcome as T3.\",\"duplicateOf\":\"T3\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Quotes confirm dot distinguishes lookup from always-binding capture and PEP concedes visibility concern; omission yields authorization bypass.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

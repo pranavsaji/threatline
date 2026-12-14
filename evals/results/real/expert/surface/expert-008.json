@@ -1,0 +1,11 @@
+{
+  "caseId": "expert-008",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"`kruise-webhook` - Used for admission control. It intercepts，validates and\\npotentially mutates requests coming from the user.\",\"change\":\"The suite adds an admission webhook in the kube-apiserver request path that validates and mutates user-submitted objects, so its verdicts and mutations govern what users may create cluster-wide.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Responsible for checking the that the configuration is\\nin the desiredstate based on the user-configuration. It checks the resources\\nacross all of the nodes and ensures they are up-to-date.\",\"change\":\"A highly privileged control-plane controller interprets user-supplied CR configuration and acts on resources across all nodes.\"},{\"kind\":\"code\",\"quote\":\"This runs on every node and manages things like image pre-download and\\ncontainer restarting.\",\"change\":\"A node daemon fetches and pre-downloads container images and restarts containers, letting user-specified image references cause code to be pulled and run on every node.\"},{\"kind\":\"code\",\"quote\":\"Provide reliable In-Place update for updating existing Pod images\",\"change\":\"In-place update lets a user change the image of a running Pod, so new code runs in an existing Pod without recreating it through normal admission paths.\"},{\"kind\":\"isolation\",\"quote\":\"OpenKruise simplifies sidecar injection and enables sidecar In-Place update.\",\"change\":\"Sidecar injection inserts additional containers into other users' workload Pods, placing new code inside the Pod's shared namespaces.\"},{\"kind\":\"identity\",\"quote\":\"Authenticating and authorizing access OpenKruise to control plane components\",\"change\":\"The suite's components hold and use cluster-wide identities/credentials to call the kube-apiserver on behalf of users.\"},{\"kind\":\"permission\",\"quote\":\"**Decoupled Application Management** to manage apps without modifying Workloads\",\"change\":\"Bypass/decoupled management lets Kruise resources act on Pods they do not own, crossing the ownership boundary of existing workloads.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

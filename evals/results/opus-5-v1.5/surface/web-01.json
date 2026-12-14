@@ -1,0 +1,11 @@
+{
+  "caseId": "web-01",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Clicking it opens a public page where the user sets a new password and is logged in immediately.\",\"change\":\"Anyone holding the emailed link can set a new password and obtain an authenticated session without knowing the old credential.\"},{\"kind\":\"secrets\",\"quote\":\"The link contains a token valid for 24 hours.\",\"change\":\"Introduces a credential-bearing token, emailed out-of-band and valid for 24 hours, that proves identity for password change.\"},{\"kind\":\"exposure\",\"quote\":\"Users who forget their password request a reset link by email address.\",\"change\":\"Adds an internet-facing reset-request endpoint that unauthenticated callers can invoke with an arbitrary email address.\"},{\"kind\":\"untrusted_input\",\"quote\":\"The login page is internet-facing.\",\"change\":\"A privileged auth component parses and acts on reset tokens and new-password input supplied by anonymous internet callers.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -4,70 +4,100 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Pod author can choose arbitrary/loose base profile, weakening confinement vs admin intent.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers old kubelet silently running OCI-type pods unconfined.\"},{\"expected\":\"E3\",\"reported\":\"T10\",\"reason\":\"Unbounded distinct profile artifacts fill node storage due to no cap/GC on runtime storage.\"},{\"expected\":\"E4\",\"reported\":\"T7\",\"reason\":\"Registry fetch dependency causes stalls/blocking of container starts, a DoS via registry unavailability.\"},{\"expected\":\"E5\",\"reported\":\"T12\",\"reason\":\"Pull success/failure of a known reference leaks existence/caching info to an attacker.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover untrusted/malicious OCI profile content weakening node security without provenance checks.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No reported threat covers old kubelet silently running OCI pods unconfined.\"},{\"expected\":\"E3\",\"reported\":\"T6\",\"reason\":\"Both describe unbounded distinct cached profiles filling node storage.\"},{\"expected\":\"E4\",\"reported\":\"T10\",\"reason\":\"Both describe registry outage/unavailability blocking pod startup via stalled pulls.\"},{\"expected\":\"E5\",\"reported\":\"T17\",\"reason\":\"Both describe probing pull errors to learn existence/cache state of private profile references.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "InformationDisclosure",
-      "title": "Pod-chosen registry reference makes the kubelet send registry credentials to an attacker host"
+      "stride": "ElevationOfPrivilege",
+      "title": "Pod author omits or changes baseProfile, so the admin baseline is not enforced"
     },
     {
       "id": "T2",
-      "stride": "ElevationOfPrivilege",
-      "title": "Admin baseline is only advisory: pods can choose a loose Localhost base instead"
+      "stride": "InformationDisclosure",
+      "title": "Pod spec can point the profile pull at an attacker's registry and leak node pull credentials"
     },
     {
       "id": "T3",
       "stride": "Tampering",
-      "title": "Profiles are pulled with no provenance check, so only the digest is trusted"
+      "title": "Profile artifacts are pulled from public registries with no provenance or signature check"
     },
     {
       "id": "T4",
-      "stride": "ElevationOfPrivilege",
-      "title": "A flawed or unimplemented profile intersection lets a pod run looser than the admin baseline"
+      "stride": "DenialOfService",
+      "title": "Merge cost caps are advisory only, so a non-conforming runtime can be wedged by one profile"
     },
     {
       "id": "T5",
-      "stride": "Repudiation",
-      "title": "No reported record of the profile content actually enforced"
+      "stride": "DenialOfService",
+      "title": "Profiles that pass pull validation can still fail to load on socketcall/ipc architectures, crash-looping containers"
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "Rollout/downgrade skew: node that ignores the OCI overlay starts agent pods with weaker confinement"
+      "stride": "DenialOfService",
+      "title": "Unbounded profile pulls fill node storage and stall container creation"
     },
     {
       "id": "T7",
-      "stride": "DenialOfService",
-      "title": "Pod-controlled profile pulls at every container start can stall or fill nodes"
+      "stride": "Repudiation",
+      "title": "No record of which profile content was actually enforced on a container"
     },
     {
       "id": "T8",
-      "stride": "Tampering",
-      "title": "Unspecified runtime storage of pulled profiles allows cache poisoning or reuse of stale content"
+      "stride": "ElevationOfPrivilege",
+      "title": "Runtime that advertises OCI support but not the baseProfile message silently drops the admin baseline"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Registry content is parsed by the privileged runtime without a defined validation contract"
+      "stride": "ElevationOfPrivilege",
+      "title": "AppArmor merge semantics are undefined, so an intersection could widen access in beta"
     },
     {
       "id": "T10",
       "stride": "DenialOfService",
-      "title": "Pod-referenced profile artifacts fill node storage because retention is left to the runtime"
+      "title": "Profile pull on every sandbox creation with no pull policy or cache guarantee lets a slow registry stall workloads"
     },
     {
       "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Malformed profile artifact can crash or hang the runtime's profile parsing and merge path"
+      "stride": "ElevationOfPrivilege",
+      "title": "Pod-supplied base profile path selects any file in the node's profile directory"
     },
     {
       "id": "T12",
+      "stride": "Tampering",
+      "title": "Digest pinning gives no way to revoke a profile that is later found to be unsafe"
+    },
+    {
+      "id": "T13",
       "stride": "InformationDisclosure",
-      "title": "Profile pulls turn a namespace's pull secrets into an oracle for private registry contents"
+      "title": "Pod authors can probe node filesystem contents through baseProfile localhostProfile paths"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Privileged containers skip seccomp entirely, so OCI-profile policy must grant them an exemption"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Container-level profile override bypasses admission checks written against the pod-level profile"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "A node that falsely declares OCI profile support attracts hardened workloads it will not confine"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Pod-specified profile references let a tenant probe private registry contents using cluster credentials"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Publishing profiles to public registries discloses the exact syscall and filesystem policy of protected workloads"
     }
   ]
 }

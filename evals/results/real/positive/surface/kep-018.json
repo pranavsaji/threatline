@@ -1,0 +1,11 @@
+{
+  "caseId": "kep-018",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Add a constrained impersonation mode where an impersonator is authorized separately for whom it may impersonate and which actions it may perform while impersonating.\",\"change\":\"Changes how impersonation (acting as another user, service account or node) is authorized, altering which identities an impersonator can assume.\"},{\"kind\":\"permission\",\"quote\":\"Introduce a set of verbs with prefix of `impersonate-on: :`, e.g. `impersonate-on:user-info:create` and\\n`impersonate-on:arbitrary-node:get`. The impersonator needs to have these verbs with certain resources to\\nimpersonate.\",\"change\":\"Adds new RBAC verbs and a second authorization decision scoping which resources/verbs an impersonator may act on, changing who may do what.\"},{\"kind\":\"protective_check\",\"quote\":\"- If the above check fails, verifies if the impersonator has the legacy `impersonate` permission,\\nallow the impersonation if the condition met.\",\"change\":\"Alters the apiserver's authorization check flow for impersonation requests, including fallback to legacy unrestricted impersonation.\"},{\"kind\":\"isolation\",\"quote\":\"`impersonate:associated-node` that limits the impersonator to impersonate the node the\\nimpersonator is running on.\",\"change\":\"Lets a controller assume a node identity scoped to its own node, changing what a workload can see of other nodes' objects.\"},{\"kind\":\"exposure\",\"quote\":\"* Adding impersonator's info to user.Info, so authorization webhooks can know both info\\nof impersonated user and the requester.\",\"change\":\"Requester identity is newly exposed to external authorization webhooks alongside the impersonated user.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "api-03",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Our payment webhook endpoint receives events from the payment provider and marks orders as paid. The endpoint is public and accepts any JSON body with an order id and status.\",\"change\":\"A public, unauthenticated endpoint is reachable by any internet caller and lets it change order payment state.\"},{\"kind\":\"untrusted_input\",\"quote\":\"accepts any JSON body with an order id and status\",\"change\":\"Arbitrary externally supplied JSON is parsed and acted on by a privileged payment component without validation or sender verification.\"},{\"kind\":\"identity\",\"quote\":\"Inbound webhook from payment provider\",\"change\":\"The system must establish that a caller is the payment provider (signature/token verification), a new authentication surface.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

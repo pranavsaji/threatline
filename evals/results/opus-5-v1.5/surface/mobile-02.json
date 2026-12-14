@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-02",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"The app registers a deep link myapp://pay?to= &amount= that opens the payment confirmation screen pre-filled. Any website can trigger the link.\",\"change\":\"Any website can supply recipient and amount parameters that the app interprets to pre-fill a payment confirmation screen.\"},{\"kind\":\"exposure\",\"quote\":\"The app registers a deep link myapp://pay?to= &amount= that opens the payment confirmation screen\",\"change\":\"A new externally reachable entry point lets untrusted third-party sites navigate the app directly into its payment flow.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

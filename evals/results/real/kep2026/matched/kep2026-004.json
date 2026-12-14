@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both describe compress-then-encrypt length side channel leaking plaintext compressibility.\"},{\"expected\":\"E2\",\"reported\":\"T4\",\"reason\":\"Both describe unauthenticated/tampered etcd bytes triggering unconditional decompression bomb causing DoS.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses APF LIST memory admission under-counting for compressed objects.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T5\",\"reason\":\"Both cover compression-length side channel leaking plaintext via encrypted value size.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Both describe tampered/unauthenticated etcd bytes driving decompression bomb DoS.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses APF LIST memory admission under-counting for compressed objects.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,67 +12,67 @@
     {
       "id": "T1",
       "stride": "DenialOfService",
-      "title": "Compression and decompression CPU cost is driven by any authenticated writer"
+      "title": "A compile-time ceiling above etcd's real limit creates objects that can be read but never rewritten"
     },
     {
       "id": "T2",
-      "stride": "DenialOfService",
-      "title": "Eager stale-rewrite plus per-write compression lets large-object writers burn control-plane CPU"
+      "stride": "Tampering",
+      "title": "CRC32C in the frame is not integrity protection for unencrypted clusters"
     },
     {
       "id": "T3",
-      "stride": "DenialOfService",
-      "title": "Rollback to an apiserver that cannot read frames makes live data unreadable"
+      "stride": "Tampering",
+      "title": "Non-canonical frames let extra bytes ride undetected inside stored objects"
     },
     {
       "id": "T4",
       "stride": "DenialOfService",
-      "title": "Unbounded unconditional decompression allows a decompression bomb to exhaust apiserver memory"
+      "title": "Rolling back to an apiserver older than 1.38 makes framed objects permanently unreadable"
     },
     {
       "id": "T5",
       "stride": "InformationDisclosure",
-      "title": "Compressing before encrypting leaks plaintext through ciphertext length (CRIME-style oracle)"
+      "title": "Compressing before encrypting leaks Secret contents through stored size (CRIME-style)"
     },
     {
       "id": "T6",
-      "stride": "Tampering",
-      "title": "One-byte format sniffing can misread a non-compressed value as a frame"
+      "stride": "DenialOfService",
+      "title": "Unconditional decompression accepts a crafted frame that inflates far beyond its declared length"
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "Self-describing format records nothing about which apiserver or policy compressed a value"
+      "stride": "DenialOfService",
+      "title": "Any user with list permission forces per-object inflation on every LIST served from etcd"
     },
     {
       "id": "T8",
       "stride": "DenialOfService",
-      "title": "Fixed 64 KiB framing headroom ignores actual envelope and key size, so large writes fail"
+      "title": "Forged algorithm id behind a valid CRC makes a chosen stored object permanently unreadable"
     },
     {
       "id": "T9",
-      "stride": "Tampering",
-      "title": "Operator-writable config file silently changes the at-rest format for Secrets, with no feature gate"
+      "stride": "DenialOfService",
+      "title": "Staleness-driven rewrite burst can overwhelm etcd when policy changes"
     },
     {
       "id": "T10",
       "stride": "InformationDisclosure",
-      "title": "Production objects pulled from RequestResponse audit events into a benchmarking dataset"
+      "title": "Compression ratio of a stored value reveals what kind of data it holds to anyone holding etcd bytes"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Wildcard `*.*` entry silently enrolls new and secret-bearing resources into compression"
+      "stride": "DenialOfService",
+      "title": "Write-path DEFLATE cost on large incompressible objects burns apiserver CPU for no saving"
     },
     {
       "id": "T12",
-      "stride": "Repudiation",
-      "title": "No record of which apiserver wrote which at-rest format for a given object"
+      "stride": "ElevationOfPrivilege",
+      "title": "A leading 0x00 value is framed regardless of policy, bypassing an explicit algorithm None exclusion"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "On unencrypted clusters a planted 0x00 frame in etcd makes a live object permanently unreadable"
+      "stride": "Repudiation",
+      "title": "Frames carry no writer identity or version, so a bad stored value cannot be attributed"
     }
   ]
 }

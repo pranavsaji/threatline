@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-007",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"allowing an authorized remote desktop web client to provide the *complete* `clientDataJSON` string, which the browser passes through verbatim without modification\",\"change\":\"An authorized web origin can dictate the exact signed authentication ceremony data (origin, challenge, type) that the authenticator signs, affecting phishing-resistant WebAuthn identity proofs.\"},{\"kind\":\"permission\",\"quote\":\"**Permission check**: If the current permission state for `\\\"publickey-credentials-remote-client-data-json\\\"` and the current settings object is not `\\\"granted\\\"`, throw `NotAllowedError`.\",\"change\":\"Introduces a new per-origin authorization decision (enterprise policy, browser flag, Permissions Policy) that gates which origins may impersonate remote origins in WebAuthn ceremonies.\"},{\"kind\":\"protective_check\",\"quote\":\"**Skip the registrable-domain-suffix check**: The browser does **not** verify that `rpId` is a registrable domain suffix of `remoteOrigin`. RP ID validation is delegated to the remote client\",\"change\":\"Removes the browser's origin/RP-ID binding check, delegating a protective anti-phishing check to the calling client.\"},{\"kind\":\"untrusted_input\",\"quote\":\"**Parse the JSON**: Parse the provided `remoteClientDataJSON` string as a JSON value (using the Infra \\\"parse a JSON string to an Infra value\\\" algorithm)\",\"change\":\"The browser (privileged component) parses and forwards caller-supplied JSON into the authenticator signing path, with its hash computed over the verbatim untrusted string.\"},{\"kind\":\"permission\",\"quote\":\"Navigate to `chrome://flags#webauthn-remote-client-data-json`.\\n2. Enter the authorized origin(s)\",\"change\":\"Users on unmanaged devices can self-grant a powerful credential-override capability to arbitrary origins via a browser flag allowlist.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

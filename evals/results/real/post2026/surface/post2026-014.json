@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-014",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"it MUST skip the standard TCP checksum verification for that\\npacket, because trimming removes payload bytes that were covered by\\nthe original checksum.\",\"change\":\"Anyone able to set the negotiated DSCP value on a packet in path can make the receiver bypass TCP checksum validation, removing an integrity check on inbound data.\"},{\"kind\":\"untrusted_input\",\"quote\":\"An endpoint MUST recognize only the exact DSCP values negotiated in\\nthe Trimming Permitted option.\",\"change\":\"Endpoint behavior now branches on an IP header field that any on-path network element or spoofing sender controls, letting untrusted input select a privileged processing path.\"},{\"kind\":\"untrusted_input\",\"quote\":\"the data sender should extract the sequence number from the NACK option payload and\\nlocate the corresponding unacknowledged data segment in its\\nretransmission queue\",\"change\":\"A party that can inject a NACK option makes the sender look up and retransmit segments and reduce its congestion window based on attacker-supplied sequence numbers.\"},{\"kind\":\"protective_check\",\"quote\":\"A receiver MUST ignore a TCP Trimming option whose length is not 6 or\\n7. A receiver MUST ignore a Length=7 option on a non-SYN packet and\\nMUST ignore a Length=6 option on a SYN packet.\",\"change\":\"New parsing and validation of an option arriving from the network, which gates whether trimming state and NACK handling are entered.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

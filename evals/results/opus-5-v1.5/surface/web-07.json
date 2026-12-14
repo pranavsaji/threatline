@@ -1,0 +1,11 @@
+{
+  "caseId": "web-07",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"The browser computes the discounted total and sends the final price with the order to the server, which charges that amount through Stripe.\",\"change\":\"A client (less trusted) supplies the final charge amount that the server acts on when charging via Stripe, so untrusted input drives a privileged payment operation.\"},{\"kind\":\"permission\",\"quote\":\"At checkout customers enter a discount code.\",\"change\":\"Customers gain the ability to alter the price they are charged via a code-redemption decision made outside the server's control.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

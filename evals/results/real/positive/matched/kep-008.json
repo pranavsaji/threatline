@@ -4,55 +4,75 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Overcommitted swap with no swap-aware eviction causes unaccounted noisy-neighbour starvation.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Secrets in memory paged to unencrypted swap disk, recoverable by disk access.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs-backed memory volumes being paged to disk.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Overcommitted swap based on memory requests enables noisy-neighbour disk thrashing/starvation.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Secrets written to unencrypted swap disk, accessible via disk/backup access.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs-backed Secret volumes being paged to disk.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
   "items": [
     {
       "id": "T1",
-      "stride": "Tampering",
-      "title": "A pod's own memory request is trusted to size its share of node swap, with no per-pod cap"
+      "stride": "InformationDisclosure",
+      "title": "Secrets and personal data in pod memory are written to an unencrypted swap disk"
     },
     {
       "id": "T2",
-      "stride": "Tampering",
-      "title": "No scheduling control means sensitive or latency-critical pods land on swap-enabled nodes unknowingly"
+      "stride": "InformationDisclosure",
+      "title": "Sensitive Burstable workloads are swapped to disk with no way for their owner to opt out"
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Secrets and personal data in container memory are written to an unencrypted swap area on disk"
+      "stride": "Tampering",
+      "title": "Swap usage metrics report impossible values, corrupting autoscaling and alerting decisions"
     },
     {
       "id": "T4",
       "stride": "DenialOfService",
-      "title": "Kubelet itself is allowed to swap by default, degrading node control"
+      "title": "Workload swap pressure starves kubelet and other system critical daemons, taking the node offline"
     },
     {
       "id": "T5",
       "stride": "DenialOfService",
-      "title": "A workload can thrash the swap disk and starve kubelet and the container runtime on the node"
+      "title": "Eviction manager is unaware of swap, so node pressure is detected too late"
     },
     {
       "id": "T6",
       "stride": "DenialOfService",
-      "title": "Swap is overcommitted with no swap-aware eviction, so one pod can thrash the whole node"
+      "title": "Pod author inflates memory requests to claim most of the node's swap and thrash the disk"
     },
     {
       "id": "T7",
-      "stride": "Repudiation",
-      "title": "Swap use is not accounted per pod, so swap abuse cannot be attributed"
+      "stride": "InformationDisclosure",
+      "title": "Per-container swap stats across namespaces are exposed through the node proxy and metrics endpoints"
     },
     {
       "id": "T8",
       "stride": "DenialOfService",
-      "title": "Swapping workloads starve kubelet and runtime of disk I/O; io.latency protection is only a recommendation"
+      "title": "Swap enabled on control plane nodes makes critical services page out and stall the cluster"
     },
     {
       "id": "T9",
+      "stride": "ElevationOfPrivilege",
+      "title": "Swap enabled on a cgroupv1 node gives every pod unlimited swap because memory.swap.max cannot be set"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Misconfigured system reserve makes the swap limit formula produce a nonsensical memory.swap.max"
+    },
+    {
+      "id": "T11",
       "stride": "InformationDisclosure",
-      "title": "Nothing prevents swap being enabled on control plane nodes, paging etcd/apiserver secrets to disk"
+      "title": "Pages left on the shared swap partition are readable by the next workload or anyone who takes the disk"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "False memory-swap node labels mislead operators about which nodes page to disk"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "Swap usage is a live gauge only, so no record shows which workload caused a node's swap thrash"
     }
   ]
 }

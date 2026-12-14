@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-long",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"a debug endpoint GET /debug/env returns every environment variable of the process, including the database password and the payment provider API key. It is served on the same public load balancer\",\"change\":\"Any anonymous internet caller can reach a new public endpoint that returns all process environment variables.\",\"kind_note\":null},{\"kind\":\"secrets\",\"quote\":\"returns every environment variable of the process, including the database password and the payment provider API key\",\"change\":\"Database password and payment provider API key are exposed to unauthenticated external parties.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

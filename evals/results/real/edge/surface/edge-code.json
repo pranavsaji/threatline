@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-code",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"sql = \\\"SELECT id, email, phone FROM customers WHERE name LIKE '%\\\" + name + \\\"%'\\\"\\nreturn db.execute(sql)\",\"change\":\"A support-console user's free-text search box value is concatenated into a SQL statement the database executes, letting a less trusted party make the privileged query layer interpret its input.\"},{\"kind\":\"exposure\",\"quote\":\"Results are shown in a table with the customer's email and phone number.\",\"change\":\"Support staff gain a new search view exposing customer PII (email and phone) for customers they query by name.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

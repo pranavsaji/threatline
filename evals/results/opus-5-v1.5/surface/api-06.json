@@ -1,0 +1,11 @@
+{
+  "caseId": "api-06",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Microservices authenticate each other with JWTs signed using a shared HS256 secret\",\"change\":\"Services gain a new inter-service authentication identity mechanism, so any holder of a valid JWT can act as a trusted service.\"},{\"kind\":\"secrets\",\"quote\":\"shared HS256 secret that is stored in each service’s environment variables\",\"change\":\"A shared signing key is introduced and stored in every service's environment, so each service can mint tokens for any other.\"},{\"kind\":\"identity\",\"quote\":\"Tokens are valid for 7 days.\",\"change\":\"Token lifetime sets how long a credential stays valid and revocation-resistant for callers presenting it.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

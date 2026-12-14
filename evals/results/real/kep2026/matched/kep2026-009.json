@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Pod patch rewriting exec probe handler lets attacker run arbitrary commands inside running container.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe updating exec probe handler to run attacker-chosen command inside running container.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -12,87 +12,87 @@
     {
       "id": "T1",
       "stride": "ElevationOfPrivilege",
-      "title": "Pod patch permission becomes command execution inside a running container via probe handler change"
+      "title": "Pod patch permission becomes command execution inside a running container via exec probe handler"
     },
     {
       "id": "T2",
-      "stride": "Tampering",
-      "title": "Removing readiness or startup probe forces an unhealthy pod to receive production traffic"
+      "stride": "InformationDisclosure",
+      "title": "Probe handlers retargeted to internal addresses let the kubelet scan the node network"
     },
     {
       "id": "T3",
-      "stride": "InformationDisclosure",
-      "title": "Probe handler on a running pod used to make kubelet-originated requests to internal endpoints"
+      "stride": "Tampering",
+      "title": "Removing a readiness probe immediately marks an unhealthy container Ready and sends it traffic"
     },
     {
       "id": "T4",
       "stride": "DenialOfService",
-      "title": "A pending container allocation pins a broken probe and prolongs an outage"
+      "title": "Aggressive probe periods and timeouts applied in place exhaust node resources"
     },
     {
       "id": "T5",
-      "stride": "Repudiation",
-      "title": "No durable record of who changed or removed a probe on a running container"
+      "stride": "DenialOfService",
+      "title": "Repeated probe patches reset crash loop backoff and enable a restart storm"
     },
     {
       "id": "T6",
       "stride": "DenialOfService",
-      "title": "Repeated probe edits reset crash loop backoff and let a container be restart-looped at will"
+      "title": "A broken probe cannot be corrected while the same container has a pending allocation"
     },
     {
       "id": "T7",
-      "stride": "Tampering",
-      "title": "Old kubelet or disabled dependent gate silently ignores an accepted probe change, so operators trust protection that is…"
+      "stride": "Repudiation",
+      "title": "Probe changes leave only a best-effort event, so weakening health checks is hard to detect or attribute"
     },
     {
       "id": "T8",
       "stride": "Tampering",
-      "title": "Failing startup probe planted on an already-started container takes effect only at the next restart"
+      "title": "Removing a startup probe irreversibly marks the container Started; restoring the probe cannot undo it"
     },
     {
       "id": "T9",
-      "stride": "DenialOfService",
-      "title": "Adding or tightening a liveness probe kills a healthy stateful container and its in-memory state"
+      "stride": "Tampering",
+      "title": "Disabling liveness on a compromised container keeps a malicious process alive indefinitely"
     },
     {
       "id": "T10",
       "stride": "Tampering",
-      "title": "Probe changes on a live Pod silently diverge from the owning workload template"
+      "title": "Per-Pod probe changes silently diverge from the controller template"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Silently disabling liveness probes removes self-healing for a workload"
+      "stride": "DenialOfService",
+      "title": "Service taken out of rotation by patching readiness probes on running Pods"
     },
     {
       "id": "T12",
-      "stride": "InformationDisclosure",
-      "title": "Probe handler on a running container used to exfiltrate health data out of the cluster"
+      "stride": "Tampering",
+      "title": "Self-healing disabled by removing or neutering liveness probes on running containers"
     },
     {
       "id": "T13",
       "stride": "Tampering",
-      "title": "Lowering terminationGracePeriodSeconds on a liveness probe causes ungraceful kill of a stateful container"
+      "title": "Probe terminationGracePeriodSeconds raised so a liveness kill never actually ends the container"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Aggressive probe periods and handlers across many Pods exhaust node and kubelet resources"
+      "stride": "Tampering",
+      "title": "Repeated handler or threshold patches reset the failure count so a failing liveness probe never reaches its threshold"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "Repeated probe add and remove cycles accumulate retained disabled worker state in the kubelet"
+      "stride": "ElevationOfPrivilege",
+      "title": "Removing a sidecar's startup probe releases later containers before the sidecar enforces its controls"
     },
     {
       "id": "T16",
-      "stride": "Tampering",
-      "title": "Mirror Pod probe patches are not stated as rejected, letting live probes diverge from the static Pod source manifest"
+      "stride": "DenialOfService",
+      "title": "Add/remove probe cycling grows retained disabled workers in kubelet memory for the Pod's lifetime"
     },
     {
       "id": "T17",
-      "stride": "ElevationOfPrivilege",
-      "title": "Pod-level probe changes evade template-based review because they are never propagated back to the controller"
+      "stride": "DenialOfService",
+      "title": "Invalidated exec probe attempts keep running on the node after the probe is removed"
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-009",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Add a server-streaming `RangeStream` RPC to the etcd KV service that accepts the existing `RangeRequest` and returns a stream of `RangeStreamResponse` messages.\",\"change\":\"Any client that can reach the etcd gRPC KV service gains a new server-streaming endpoint for reading key ranges that did not exist before.\"},{\"kind\":\"permission\",\"quote\":\"**EtcdServer** (`server/etcdserver/v3_server.go`): `RangeStream` — same auth\\nand linearizability path as unary Range.\",\"change\":\"Key-range read authorization is now enforced in a second, newly written code path, so who may read which keys depends on this new implementation matching the unary Range checks.\"},{\"kind\":\"protective_check\",\"quote\":\"`kvServer.RangeStream` —\\nvalidates the request and delegates to `EtcdServer.RangeStream`\",\"change\":\"New server-side validation of externally supplied RangeRequest fields (limit, revision bounds, sort order) governs a privileged storage read path, including rejecting unsupported options with Unimplemented.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

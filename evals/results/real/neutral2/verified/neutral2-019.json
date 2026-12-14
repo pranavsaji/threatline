@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-019",
+  "stage": "verify",
+  "promptVersion": "verify-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Quote fragment shows no personal-data handling; design is a language operator proposal, no customer records.\",\"severity\":\"Low\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design's own example (user ??= create_default_user) shows absent principal silently becoming default, a fail-open authorization path.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Quotes confirm RHS skipped when target non-None; distinct from T2 — validation on RHS bypassed via any non-None value.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Concerns scanner/CI tooling keeping up with the change, not the feature's own behaviour.\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Precedence quotes support misgrouped or/??/conditional expressions causing wrong access or limit decisions for falsy values.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

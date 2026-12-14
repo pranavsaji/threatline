@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral-012",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"protective_check\",\"quote\":\"**Admission:** Admission controllers are written against internal types.\",\"change\":\"Changes the type that admission controllers and handwritten validation (including for RBAC Role/RoleBinding objects) evaluate against, altering how those protective checks see incoming API objects.\"},{\"kind\":\"isolation\",\"quote\":\"`UnsafeConvertToVersion`: Already shares data, the existing expectation is that owner of the converted object is the new owner, so this is low risk.\\n- Unsafe convert in the PATCH handler.\",\"change\":\"Removes per-conversion deep copies so request objects share memory between apiserver layers (patch handler, encode, watch), changing what one request's data can touch of another's.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

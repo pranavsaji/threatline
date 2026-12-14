@@ -1,0 +1,11 @@
+{
+  "caseId": "api-05",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"Account admins call POST /exports to export all users in their organisation as CSV, including names, email addresses and phone numbers.\",\"change\":\"A new endpoint lets account admins retrieve bulk PII (names, emails, phone numbers) that was not previously exposed in one export.\"},{\"kind\":\"permission\",\"quote\":\"The organisation id comes from the request body.\",\"change\":\"The caller supplies the tenant scope for the export, so an admin could reach another organisation's user records unless an ownership check is enforced.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

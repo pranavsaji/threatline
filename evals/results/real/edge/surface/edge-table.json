@@ -1,0 +1,11 @@
+{
+  "caseId": "edge-table",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"| GET | /v3/orders/{id} | Customer app | Customer session, order must belong to the caller |\",\"change\":\"Defines session-based sign-in and per-caller ownership checks for order reads.\"},{\"kind\":\"permission\",\"quote\":\"| POST | /v3/admin/orders/{id}/refund | Support console | None: the console is internal, so the endpoint trusts every request |\",\"change\":\"Any caller reaching the gateway can trigger refunds on any order with no authorization decision.\"},{\"kind\":\"exposure\",\"quote\":\"All endpoints are served by the same public API gateway.\",\"change\":\"Admin refund and health endpoints become reachable by public internet callers.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

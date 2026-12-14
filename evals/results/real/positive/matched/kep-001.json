@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Attacker with write access sets policy to None to hide malicious actions, blinding audit trail.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Multiple configurations used to flood/DoS the audit webhook endpoint via fan-out.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Webhook/Service redirected via hijack to hide actions from real sink.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"User with AuditConfiguration write gets full cluster data stream including secrets.\"},{\"expected\":\"E5\",\"reason\":\"No webhook authentication allows forged/injected audit events.\",\"reported\":\"T4\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both: privileged user sets policy to None/removes backend to hide malicious actions from audit trail.\"},{\"expected\":\"E2\",\"reported\":\"T10\",\"reason\":\"Both: policy/config used via multiple configurations to flood/DoS the audit endpoint.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"Both: webhook/service config redirected to attacker endpoint to hide actions from real sink.\"},{\"expected\":\"E4\",\"reported\":\"T1\",\"reason\":\"Both: ability to create audit config grants read access to entire cluster data via webhook.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Both: unauthenticated webhook sink allows forging/injecting fabricated audit events.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

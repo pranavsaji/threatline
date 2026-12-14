@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant failing to prevent unauthorized access to shared snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant deletion mid/after process not revoking already-provisioned access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Both address ReferenceGrant failing to prevent unauthorized access to shared snapshot data.\"},{\"expected\":\"E2\",\"reported\":\"T9\",\"reason\":\"Both describe grant revocation not undoing/stopping access to already-provisioned volumes.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],

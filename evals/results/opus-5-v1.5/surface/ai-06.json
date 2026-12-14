@@ -1,0 +1,11 @@
+{
+  "caseId": "ai-06",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"Agents pass messages through a shared queue without authentication.\",\"change\":\"Any party able to write to the shared queue can issue messages that the planner, flights or payments agent treats as trusted inter-agent instructions.\"},{\"kind\":\"permission\",\"quote\":\"The payments agent can charge the user’s saved card.\",\"change\":\"An agent, acting on delegated messages rather than a verified user authorization, gains the ability to charge a user's stored payment instrument.\"},{\"kind\":\"untrusted_input\",\"quote\":\"A planner agent delegates to a flights agent and a payments agent.\",\"change\":\"A privileged payments component interprets and acts on messages from upstream agents whose content derives from less trusted booking input.\"},{\"kind\":\"isolation\",\"quote\":\"Multi-agent travel booking\",\"change\":\"Multiple agents with differing privilege (planning vs payment execution) share one message channel, removing the boundary between them.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

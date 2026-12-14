@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-03",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"isolation\",\"quote\":\"Nurses use a tablet app that caches patient notes and medical history offline in a local SQLite database so they can work without signal. Devices are shared between shifts.\",\"change\":\"Patient health records are persisted on shared devices, so a nurse on a later shift can reach cached data belonging to another user's session.\"},{\"kind\":\"exposure\",\"quote\":\"caches patient notes and medical history offline in a local SQLite database\",\"change\":\"Health data moves from server-side storage to an on-device store, making it readable by anyone with physical or filesystem access to the tablet.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

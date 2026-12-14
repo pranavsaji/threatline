@@ -1,0 +1,11 @@
+{
+  "caseId": "neutral2-019",
+  "stage": "extract",
+  "promptVersion": "extract-v1",
+  "replies": [
+    {
+      "text": "```json\n{\n  \"sketch\": {\n    \"components\": [],\n    \"dataStores\": [],\n    \"externalServices\": [],\n    \"trustBoundaries\": [],\n    \"flows\": [],\n    \"dataClasses\": [],\n    \"exposure\": \"internal\",\n    \"llmFeatures\": false,\n    \"injectionSuspected\": false\n  },\n  \"evidence\": [\n    {\n      \"id\": \"E1\",\n      \"factId\": \"fact_8ac685c4899dbbee\",\n      \"quote\": \"Add None-coalescing operators ?? and ??= to Python.\",\n      \"about\": \"Work item is a Python language syntax proposal, not a system design\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E2\",\n      \"factId\": \"fact_010c84ebf7f64bcf\",\n      \"quote\": \"This PEP proposes adding two new operators.\\n* The \\\"``None``-coalescing\\\" operator ``??``\\n* The \\\"``None``-coalescing assignment\\\" operator ``??=``\",\n      \"about\": \"Abstract confirms scope is language operators only\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E3\",\n      \"factId\": \"fact_b1a484033f6990e0\",\n      \"quote\": \"A new ``Coalesce`` operator is added to ``boolop`` for use in ``BoolOp``\\nnodes.\",\n      \"about\": \"Changes are to AST/grammar; no services, stores, or data flows\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E4\",\n      \"factId\": \"fact_7be9288560fb7ed1\",\n      \"quote\": \"A new ``??=`` token is added. Additionally, the ``assignment`` rule\",\n      \"about\": \"Grammar/tokenizer change only; no external integrations described\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"E5\",\n      \"factId\": \"fact_f46f6a2c3b20756c\",\n      \"quote\": \"class User:\\n    name: str | None\\n    @property\\n    def age(self) -> int | None: ...\",\n      \"about\": \"User/age appear only as illustrative code samples, not real PII handling\",\n      \"tags\": []\n    }\n  ]\n}\n```",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

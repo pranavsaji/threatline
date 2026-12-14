@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026-006",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"permission\",\"quote\":\"A restricted session is a WebDriver BiDi session in which the user agent allows only the operations that the user or the user agent granted.\",\"change\":\"Introduces a new authorization model where AI agent clients get per-navigable grants, defining who may read or actuate which tabs.\"},{\"kind\":\"identity\",\"quote\":\"A client includes `sessionType: \\\"restricted\\\"` in the capabilities of `session.new` to start a restricted session. The result confirms the session type.\",\"change\":\"Adds a new, less-trusted session/client type with its own privilege level distinct from ordinary WebDriver sessions.\"},{\"kind\":\"isolation\",\"quote\":\"the user agent checks its origin rules on navigation, prompts if needed, and reports denials via command errors or `session.changed` with a `reason`\",\"change\":\"User-agent-enforced per-origin rules become the boundary controlling which origins an agent can observe or actuate within a user's browser.\"},{\"kind\":\"protective_check\",\"quote\":\"the user agent suspends the grants for the tab and sends `session.changed` with the updated `grants` and a `reason`\",\"change\":\"Adds revocation, pause/suspend and stop enforcement whose purpose is to protect the user from the agent.\"},{\"kind\":\"exposure\",\"quote\":\"Separate grants allow observation commands for the read-only tab and actuation commands for the target tab\",\"change\":\"An external AI agent client can read page content and screenshots of a user's authenticated tabs it previously could not reach.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Each user agent selects how to make the decision. For example, it can use a user prompt, an enterprise policy, or its own analysis of the `reason` (if provided).\",\"change\":\"The browser interprets agent-supplied `reason` text when making an access-control decision.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

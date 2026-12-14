@@ -1,0 +1,11 @@
+{
+  "caseId": "mobile-08",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"When a new account signs up with the code, both accounts receive $10 credit. Sign-up only needs an email address.\",\"change\":\"Adds an account sign-up path tied to referral identity where an email-only (unverified) identity grants credit to an existing account, letting anyone create accounts that act on another user's balance.\"},{\"kind\":\"protective_check\",\"quote\":\"Each user gets a referral code. When a new account signs up with the code, both accounts receive $10 credit.\",\"change\":\"Introduces redemption of an externally supplied referral code that a trusted component must validate (ownership, one-time use, self-referral) before granting value.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
