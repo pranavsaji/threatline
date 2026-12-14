@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe any pod creator mounting arbitrary/privileged CSI drivers bypassing PVC-based admin authorization controls.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same threat: any pod creator can name/mount arbitrary CSI driver, bypassing PVC-based admin authorization.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -61,28 +61,43 @@
     },
     {
       "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "Driver parameters placed in volumeAttributes are readable by anyone who can read the pod spec"
+      "stride": "Spoofing",
+      "title": "Driver name in pod spec is a free-text identifier that can be re-registered by a later driver"
     },
     {
       "id": "T12",
-      "stride": "DenialOfService",
-      "title": "A slow or hanging NodePublishVolume from a pod-chosen driver stalls the kubelet volume manager for all pods on the node"
+      "stride": "InformationDisclosure",
+      "title": "Secret-like volumeAttributes sit in the pod spec, readable by anyone who can read pods"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Inline mount/unmount sent to a driver written only for PV/PVC can tear down or corrupt persistent data"
+      "stride": "InformationDisclosure",
+      "title": "Resolved secret values reach driver and kubelet logs via volume_context"
     },
     {
       "id": "T14",
-      "stride": "Spoofing",
-      "title": "A rogue node plugin registering the same driver name intercepts inline mounts and the secrets sent with them"
+      "stride": "InformationDisclosure",
+      "title": "Stale cached volumeHandle reused for a recreated pod hands it the previous pod's data"
     },
     {
       "id": "T15",
       "stride": "ElevationOfPrivilege",
-      "title": "Mount options are driver-chosen for inline volumes, so injected content can be mounted executable or setuid"
+      "title": "Unmodified PV/PVC drivers receive inline mount calls they were never adapted to distinguish"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Slow or hanging inline mount calls stall the kubelet volume manager for unrelated pods on the node"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Injected secret material left on the node filesystem when teardown never completes"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "No mount-option control means injected identity and config are mounted writable to the container"
     }
   ]
 }

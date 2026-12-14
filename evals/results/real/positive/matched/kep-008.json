@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Overcommitted swap based on memory requests enables noisy-neighbour disk thrashing/starvation.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Secrets written to unencrypted swap disk, accessible via disk/backup access.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs-backed Secret volumes being paged to disk.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Unaccounted swap request-based allocation lets tenants claim disk I/O, starving noisy neighbours.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe secrets/sensitive data written to unencrypted swap disk, readable by disk access.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses tmpfs/memory-backed volumes being paged to disk despite guarantees.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,33 +46,38 @@
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Swap enabled on control plane nodes makes critical services page out and stall the cluster"
+      "stride": "InformationDisclosure",
+      "title": "Swap stats are optional and omitted, so mixed-version monitoring sees swapping nodes as healthy"
     },
     {
       "id": "T9",
       "stride": "ElevationOfPrivilege",
-      "title": "Swap enabled on a cgroupv1 node gives every pod unlimited swap because memory.swap.max cannot be set"
+      "title": "Pod author self-selects Guaranteed QoS to opt out of swap and keep all pages in RAM"
     },
     {
       "id": "T10",
       "stride": "Tampering",
-      "title": "Misconfigured system reserve makes the swap limit formula produce a nonsensical memory.swap.max"
+      "title": "Forged or stale swap node labels mislead users about which nodes swap"
     },
     {
       "id": "T11",
-      "stride": "InformationDisclosure",
-      "title": "Pages left on the shared swap partition are readable by the next workload or anyone who takes the disk"
+      "stride": "ElevationOfPrivilege",
+      "title": "Node config author shrinks system reserve and hands all swap to workloads"
     },
     {
       "id": "T12",
-      "stride": "Spoofing",
-      "title": "False memory-swap node labels mislead operators about which nodes page to disk"
+      "stride": "InformationDisclosure",
+      "title": "Shared swap disk I/O latency acts as a cross-pod side channel"
     },
     {
       "id": "T13",
+      "stride": "DenialOfService",
+      "title": "Overcommitted swap lets co-tenant Burstable pods exhaust the device and trigger OOM kills of innocent pods"
+    },
+    {
+      "id": "T14",
       "stride": "Repudiation",
-      "title": "Swap usage is a live gauge only, so no record shows which workload caused a node's swap thrash"
+      "title": "Automatic, implicit swap limits are never recorded, so swap-caused incidents cannot be attributed"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Shows separate grants combining (serviceaccount mode) to give broader union of access than intended.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources silently grant new impersonate-on verbs.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"High-volume associated-node impersonation adds extra authorization checks, overloading authorizer.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Union of separately granted permissions (group/extra) combining to broader access, e.g. privileged groups.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Pre-existing wildcard verb rules on resources collide with new impersonate-on verbs, granting impersonation.\"},{\"expected\":\"E3\",\"reported\":\"T12\",\"reason\":\"High-volume impersonated requests multiply authorization checks, overloading authorization chain.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -71,33 +71,48 @@
     },
     {
       "id": "T13",
-      "stride": "ElevationOfPrivilege",
-      "title": "Deputy's impersonate:user-info grant has no resourceNames, so it may impersonate every user"
+      "stride": "Spoofing",
+      "title": "Impersonated user extras can forge the impersonator-info the webhooks rely on"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Each impersonated request triggers up to three SubjectAccessReviews, amplifying load on the authorizer"
+      "stride": "ElevationOfPrivilege",
+      "title": "Impersonation power bound to the shared default service account is inherited by any pod"
     },
     {
       "id": "T15",
       "stride": "ElevationOfPrivilege",
-      "title": "Namespace admin can self-grant the impersonate-on half of the pair inside their namespace"
+      "title": "Namespace admin can self-grant the impersonate-on half and widen a controller's reach"
     },
     {
       "id": "T16",
-      "stride": "Spoofing",
-      "title": "Impersonating a uid separately from the username can mismatch identity used by authorizers and audit"
+      "stride": "InformationDisclosure",
+      "title": "SelfSubjectAccessReview probing enumerates the impersonation allow-list and user names"
     },
     {
       "id": "T17",
-      "stride": "InformationDisclosure",
-      "title": "Requester identity is sent to external authorization webhooks that previously only saw the impersonated user"
+      "stride": "ElevationOfPrivilege",
+      "title": "Target-action review omits the subresource, so a grant on a parent resource covers its subresources"
     },
     {
       "id": "T18",
-      "stride": "Repudiation",
-      "title": "No way to tell whether a request was allowed by the constrained path or the legacy fallback"
+      "stride": "InformationDisclosure",
+      "title": "Node agent impersonating its own node inherits the node's read access to pod secrets"
+    },
+    {
+      "id": "T19",
+      "stride": "ElevationOfPrivilege",
+      "title": "Mixed-version apiserver replicas let a caller pick the replica where the constrained mode is off"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Impersonator identity is handed to every external authorization webhook"
+    },
+    {
+      "id": "T21",
+      "stride": "Spoofing",
+      "title": "Impersonating a uid lets an impersonator inherit bindings attached to a recreated subject"
     }
   ]
 }

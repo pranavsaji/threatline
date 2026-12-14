@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Same attack: cluster-wide anti-affinity via NamespaceSelector blocking other tenants' pod scheduling.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe NamespaceSelector matching all namespaces enabling anti-affinity to block other tenants' pod scheduling cluster-wide.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -47,37 +47,37 @@
     {
       "id": "T8",
       "stride": "Tampering",
-      "title": "Snapshotted namespace labels keep honouring a revoked label for the whole scheduling cycle"
+      "title": "Label snapshot means a revoked namespace label is still honoured for the whole scheduling cycle"
     },
     {
       "id": "T9",
-      "stride": "Spoofing",
-      "title": "Tenant labels its own namespace to impersonate a peer group and gain co-location with a target workload"
+      "stride": "Repudiation",
+      "title": "No record of the namespace set a term actually covered, so cross-tenant impact cannot be attributed"
     },
     {
       "id": "T10",
-      "stride": "Tampering",
-      "title": "Isolation lapses silently after scheduling when namespace labels change, because only running pods are never re-evaluat…"
+      "stride": "InformationDisclosure",
+      "title": "Persisted NamespaceSelector in pod specs discloses the operator's tenant labelling scheme"
     },
     {
       "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Namespace owner opts their namespace into a victim's anti-affinity scope to block the victim's pods from nodes"
+      "stride": "ElevationOfPrivilege",
+      "title": "A second scheduler reaches the same pods without the new namespace logic"
     },
     {
       "id": "T12",
-      "stride": "Tampering",
-      "title": "nil versus empty selector ambiguity turns a serialization default into cluster-wide scope"
+      "stride": "DenialOfService",
+      "title": "Tenant opts its own namespace into a victim's anti-affinity scope and floods pods to block the victim"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "Scheduler must track every namespace and its labels, so namespace churn degrades scheduling for the whole cluster"
+      "stride": "ElevationOfPrivilege",
+      "title": "Attacker labels a namespace to be captured by a victim's affinity term and attracts victim pods onto its nodes"
     },
     {
       "id": "T14",
-      "stride": "Repudiation",
-      "title": "Resolved namespace set exists only in memory, so a placement decision cannot be reconstructed afterwards"
+      "stride": "Tampering",
+      "title": "Empty selector {} means all namespaces, one character away from nil meaning this namespace"
     }
   ]
 }

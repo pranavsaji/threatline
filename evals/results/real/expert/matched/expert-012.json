@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers domain spoofing/endpoint interception via lookalike domain.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No threat addresses direct/out-of-band access to DynamoDB tables themselves.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Both cover exposure of registration document data via S3 transit/URL leading to disclosure.\"},{\"expected\":\"E4\",\"reported\":\"T9\",\"reason\":\"Both cover lack of accountability/repudiation for registration/deregistration actions.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Both cover unauthorized reading of other users' data via missing authorization checks.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data captured in Lambda logs.\"},{\"expected\":\"E7\",\"reported\":\"T1\",\"reason\":\"Both cover unauthorized deletion of DynamoDB data causing reduced availability.\"},{\"expected\":\"E8\",\"reported\":\"T10\",\"reason\":\"Both cover deletion/overwrite of S3 registration documents due to lack of scoping.\"},{\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Both cover manipulated parameters causing actions on another user's resources.\"},{\"expected\":\"E10\",\"reported\":\"T11\",\"reason\":\"Both cover authorization/authn logic flaws enabling unauthorized actions.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers domain spoofing/phishing interception of API endpoint.\"},{\"expected\":\"E2\",\"reported\":\"T15\",\"reason\":\"Direct unauthorized access to data store bypassing API, disclosing sensitive registration data.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No threat addresses MITM tampering of data in transit to S3.\"},{\"expected\":\"E4\",\"reported\":\"T9\",\"reason\":\"Lack of logging of actor/action enables repudiation of registration/deregistration causing billing disputes.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Authenticated user reading another fleet's data they aren't authorized to access.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses sensitive data exposure via Lambda logs.\"},{\"expected\":\"E7\",\"reported\":\"T14\",\"reason\":\"Overly broad IAM role with delete rights over DynamoDB enabling data deletion by compromised principal.\"},{\"expected\":\"E8\",\"reported\":\"T14\",\"reason\":\"Same overly broad IAM role also covers S3 delete capability causing availability loss.\"},{\"expected\":\"E9\",\"reported\":\"T5\",\"reason\":\"Manipulated API parameters (vehicle_id) cause actions on another user's resources.\"},{\"expected\":\"E10\",\"reported\":\"T12\",\"reason\":\"Missing authorization/authorizer lets actor perform actions they shouldn't be authorized to do.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -57,17 +57,32 @@
     {
       "id": "T10",
       "stride": "Tampering",
-      "title": "Single flat S3 key for all registration documents lets one fleet overwrite or read another's PDF"
+      "title": "Expired registration keeps a vehicle in service because expiry is never set or checked"
     },
     {
       "id": "T11",
-      "stride": "Spoofing",
-      "title": "No authorizer stated between API Gateway and the Cognito user pool"
+      "stride": "InformationDisclosure",
+      "title": "Pre-signed URL discloses bucket name and object key layout, mapping internal storage topology"
     },
     {
       "id": "T12",
+      "stride": "Spoofing",
+      "title": "No authorizer stated on the API Gateway methods, so the four APIs may accept unauthenticated calls"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "S3 object key template contains no vehicle identifier, so registration documents overwrite each other"
+    },
+    {
+      "id": "T14",
       "stride": "ElevationOfPrivilege",
-      "title": "Lambda execution roles unscoped across the whole table and bucket"
+      "title": "Lambda execution role spans the whole DynamoDB table and document prefix, including delete rights"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Registration document bucket access is undefined outside the pre-signed URL path"
     }
   ]
 }

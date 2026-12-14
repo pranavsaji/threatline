@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Unauthorized local caller connects to signer socket and mints tokens, matching spoofing/SSRF-style unauthorized minting.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Compromised/buggy signer returns JWT with altered claims/headers, matching tampering with token content.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T4\",\"reason\":\"Covers unauthorized/spoofed signer causing token minting for any service account via unauthenticated gRPC API.\"},{\"expected\":\"E2\",\"reported\":\"T6\",\"reason\":\"Covers signer returning JWTs with altered claims/headers not validated by kube-apiserver.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,28 +51,38 @@
     },
     {
       "id": "T9",
+      "stride": "Tampering",
+      "title": "Rogue public key injected into cluster JWKS is trusted by every external relying party"
+    },
+    {
+      "id": "T10",
       "stride": "DenialOfService",
       "title": "Cutover or rollback between file keys and external signer invalidates all live tokens cluster-wide"
     },
     {
-      "id": "T10",
-      "stride": "Tampering",
-      "title": "Signer can inject its own public keys into the public OIDC JWKS, forging identity to external verifiers"
-    },
-    {
       "id": "T11",
-      "stride": "DenialOfService",
-      "title": "Token requests amplify into per-request HSM or cloud KMS calls, exhausting quota and running up cost"
+      "stride": "ElevationOfPrivilege",
+      "title": "Migration signer that merges local and remote keys keeps retired on-disk signing keys valid indefinitely"
     },
     {
       "id": "T12",
       "stride": "InformationDisclosure",
-      "title": "Service account claim metadata leaves the cluster to a third-party KMS on every signing request"
+      "title": "Socket squatter passively harvests token claims, exposing namespace, pod and service account topology"
     },
     {
       "id": "T13",
-      "stride": "Repudiation",
-      "title": "Retired local keys can stay trusted inside a combining signer with no record in the cluster"
+      "stride": "Spoofing",
+      "title": "Mixed apiserver configs in an HA cluster split trust: some instances reject or over-accept tokens"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Tokens replayed to a second cluster that shares the same external signer and JWKS"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated OIDC discovery requests amplify into gRPC key lookups against the external signer"
     }
   ]
 }

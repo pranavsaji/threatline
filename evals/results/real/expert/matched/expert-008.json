@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating admins/maintainers for data access.\"},{\"expected\":\"E2\",\"reported\":\"T11\",\"reason\":\"Tampering with images/components via mutable tags at build/pull introducing malware.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Repudiation of admin actions due to lack of traceable audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses vulnerability reports via Gmail/GitHub being exposed.\"},{\"expected\":\"E5\",\"reported\":\"T13\",\"reason\":\"Resource exhaustion of controller reconcile loop affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T2\",\"reason\":\"Compromise of a controller escalates to cluster-wide admin privileges.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers impersonating admin to access repos/code/contributions.\"},{\"expected\":\"E2\",\"reported\":null,\"reason\":\"No threat covers tampering with components during build/install via supply-chain/malware download.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Both cover admins/users denying actions like config/scaling changes with no audit trail.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses vulnerability reports leaking via Gmail/GitHub.\"},{\"expected\":\"E5\",\"reported\":\"T3\",\"reason\":\"Both cover controllers/daemons consuming excess resources affecting cluster availability.\"},{\"expected\":\"E6\",\"reported\":\"T9\",\"reason\":\"Both cover compromised/permissioned Kruise component escalating to modify Kubernetes resources broadly.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -51,43 +51,58 @@
     },
     {
       "id": "T9",
-      "stride": "Spoofing",
-      "title": "Impersonating kruise-webhook lets an attacker return mutations for any admitted object"
+      "stride": "ElevationOfPrivilege",
+      "title": "Any tenant able to create Kruise custom resources can act on other namespaces"
     },
     {
       "id": "T10",
-      "stride": "Tampering",
-      "title": "Controller trusts user-supplied CRD targets to restart or reconcile other tenants' pods"
+      "stride": "Spoofing",
+      "title": "Unauthenticated or unverified admission channel lets an attacker forge mutations"
     },
     {
       "id": "T11",
-      "stride": "Tampering",
-      "title": "Mutable image tags let a registry-side attacker place malicious images on every node via pre-download"
+      "stride": "InformationDisclosure",
+      "title": "Registry pull credentials are spread to every node by the daemon"
     },
     {
       "id": "T12",
-      "stride": "InformationDisclosure",
-      "title": "kruise-webhook sees every intercepted pod spec, including environment secrets and personal data"
+      "stride": "DenialOfService",
+      "title": "Tenant declares availability protection that freezes other teams' updates, evictions and node drains"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "A tenant flooding custom resources starves the shared reconcile loop so other teams' rollouts stall"
+      "stride": "Spoofing",
+      "title": "kruise-daemon on one node can act as and for other nodes through the API server"
     },
     {
       "id": "T14",
-      "stride": "Spoofing",
-      "title": "Credentials taken from a compromised node let an attacker act as kruise-daemon against the API server"
+      "stride": "ElevationOfPrivilege",
+      "title": "Objects or namespaces excluded from webhook scope skip Kruise validation entirely"
     },
     {
       "id": "T15",
-      "stride": "DenialOfService",
-      "title": "In-place update stops the old container before the new image is confirmed, leaving pods down"
+      "stride": "InformationDisclosure",
+      "title": "Pre-downloaded private images are readable by any pod scheduled on the node"
     },
     {
       "id": "T16",
+      "stride": "Tampering",
+      "title": "Forged InPlaceUpdate conditions and pod status make a failed rollout look successful"
+    },
+    {
+      "id": "T17",
+      "stride": "DenialOfService",
+      "title": "A kruise-daemon on every node floods the API server and degrades the whole control plane"
+    },
+    {
+      "id": "T18",
+      "stride": "ElevationOfPrivilege",
+      "title": "Multi-domain workload placement lets a tenant land pods on another team's dedicated node pool"
+    },
+    {
+      "id": "T19",
       "stride": "Repudiation",
-      "title": "InPlaceUpdate conditions and pod status can be edited to hide which image is actually running"
+      "title": "Container restarts performed on a node cannot be tied to the request that caused them"
     }
   ]
 }

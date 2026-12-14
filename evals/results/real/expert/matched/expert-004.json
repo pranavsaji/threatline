@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Disabling event-based checks (concurrency/function/rule) stops detection silently.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Redirecting log/output to attacker-readable storage leaks compliance findings.\"},{\"expected\":\"E3\",\"reported\":\"T11\",\"reason\":\"Creating Lambda functions grants attacker arbitrary code execution as persistent backdoor.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers updating existing function code to reuse IAM role bypassing PassRole.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Compromised privileged write role used to alter network/security configs across accounts.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat matches assuming Custodian roles specifically to obtain KMS keys.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Broad/conflicting policies causing mass termination of instances is same DoS mechanism.\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"TOCTOU race on resource state matches stale cache causing wrong remediation decisions.\"},{\"expected\":\"E9\",\"reported\":null,\"reason\":\"No reported threat addresses malicious upstream code/dependency/policy release via small community.\"},{\"expected\":\"E10\",\"reported\":\"T4\",\"reason\":\"Already matched to E5; closest remaining match is broad privileges enabling lateral movement, but reused.\"},{\"expected\":\"E11\",\"reported\":\"T12\",\"reason\":\"Already matched to E1; disabling detection to hide other attacks overlaps but reused.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers disabling via Lambda concurrency=0.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe policy output logs/storage redirected/exposed revealing sensitive findings.\"},{\"expected\":\"E3\",\"reported\":\"T4\",\"reason\":\"Both cover attacker creating/invoking Lambda with broad write IAM for EoP.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"T3/T4 unused; T4's compromised runtime role EoP matches bypassing PassRole via code update.\"},{\"expected\":\"E5\",\"reported\":null,\"reason\":\"No reported threat matches PassRole misuse to open NACLs/SGs on PCI apps.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers assuming Custodian roles to obtain KMS keys.\"},{\"expected\":\"E7\",\"reported\":\"T2\",\"reason\":\"Both describe conflicting/broad policies causing mass destructive action (DoS) on instances.\"},{\"expected\":\"E8\",\"reported\":\"T6\",\"reason\":\"Both describe stale state (cache/TOCTOU) causing wrong remediation decisions.\"},{\"expected\":\"E9\",\"reported\":\"T9\",\"reason\":\"No close match; T9 is about invocation cost, not malicious upstream code/dependency.\"},{\"expected\":\"E10\",\"reported\":\"T10\",\"reason\":\"No match; T10 is about silent false assurance, not lateral movement.\"},{\"expected\":\"E11\",\"reported\":\"T2\",\"reason\":\"Already used; no remaining match for disabling detection to evade attacks.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -62,32 +62,42 @@
     {
       "id": "T11",
       "stride": "ElevationOfPrivilege",
-      "title": "Auto-provisioned serverless functions and event sources become a persistent cloud backdoor"
+      "title": "Orphaned auto-provisioned functions and event sources keep remediating after the policy is withdrawn"
     },
     {
       "id": "T12",
-      "stride": "DenialOfService",
-      "title": "Deleting the provisioned function or event rule silently stops detection"
+      "stride": "ElevationOfPrivilege",
+      "title": "Editing the multi-account target list to drop your own account or add a foreign one"
     },
     {
       "id": "T13",
-      "stride": "Tampering",
-      "title": "Falsified object-storage policy outputs make a non-compliant estate look clean"
+      "stride": "InformationDisclosure",
+      "title": "Resource tags publish compliance-failure status to every reader of the resource"
     },
     {
       "id": "T14",
-      "stride": "Repudiation",
-      "title": "Operators can erase the metrics and logs that evidence a policy match"
+      "stride": "InformationDisclosure",
+      "title": "Provider-native metrics names and dimensions leak policy contents and violation counts"
     },
     {
       "id": "T15",
-      "stride": "InformationDisclosure",
-      "title": "Readable policy YAML reveals exactly which misconfigurations go unchecked"
+      "stride": "Tampering",
+      "title": "Account owner edits the deployed Config rule function so its own resources always report compliant"
     },
     {
       "id": "T16",
-      "stride": "InformationDisclosure",
-      "title": "Local API cache exposes a full inventory snapshot to anyone on the runtime host"
+      "stride": "Tampering",
+      "title": "Policy behaves differently at execution than in the reviewed dry run"
+    },
+    {
+      "id": "T17",
+      "stride": "Repudiation",
+      "title": "Deleting the structured outputs in object storage erases the record of what a policy matched and did"
+    },
+    {
+      "id": "T18",
+      "stride": "Spoofing",
+      "title": "Forged quota notifications sent to the Quota Operator drive wrong resource decisions"
     }
   ]
 }

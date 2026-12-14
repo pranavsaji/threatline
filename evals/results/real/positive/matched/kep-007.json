@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe stale/revoked credentials still treated as valid, permanently granting image access.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe preloaded images bypassing verification by default, allowing unauthorized cross-tenant access.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe trusted-forever credentials allowing revoked access to persist indefinitely.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Both describe default policy letting preloaded images bypass credential verification entirely.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -46,48 +46,63 @@
     },
     {
       "id": "T8",
-      "stride": "DenialOfService",
-      "title": "Unbounded per-credential pull records let tenants fill the kubelet directory on a node"
+      "stride": "ElevationOfPrivilege",
+      "title": "Nodes with the gate off or an unreadable record version silently fall back to no verification"
     },
     {
       "id": "T9",
       "stride": "DenialOfService",
-      "title": "Lost or rejected credential records permanently block all Never-policy pods on a node"
+      "title": "Unbounded per-credential pull records let tenants fill the kubelet directory on a node"
     },
     {
       "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Lost or rejected credential records permanently block all Never-policy pods on a node"
+    },
+    {
+      "id": "T11",
       "stride": "Repudiation",
       "title": "No record of which credential or exemption authorised an image, so cross-tenant use is untraceable"
     },
     {
-      "id": "T11",
-      "stride": "ElevationOfPrivilege",
-      "title": "Allowlist cannot name a tag, so allowlisting one image exempts every future tag of it"
-    },
-    {
       "id": "T12",
-      "stride": "ElevationOfPrivilege",
-      "title": "Per-node verification policy lets a tenant schedule onto the most permissive node"
+      "stride": "Spoofing",
+      "title": "Locally loaded image named to match an allowlist entry skips all verification"
     },
     {
       "id": "T13",
-      "stride": "DenialOfService",
-      "title": "One tenant's authenticated pull makes other tenants' Never-policy pods fail permanently"
+      "stride": "InformationDisclosure",
+      "title": "Tenant probes with Never-policy pods to learn which private images and credentials other tenants use"
     },
     {
       "id": "T14",
-      "stride": "DenialOfService",
-      "title": "Unbounded growth of the persisted pull-authentication files fills the kubelet directory"
+      "stride": "InformationDisclosure",
+      "title": "Container start latency reveals that another tenant already pulled the image with the same credentials"
     },
     {
       "id": "T15",
-      "stride": "Spoofing",
-      "title": "A spoofed registry endpoint satisfies the credential re-check for a private image"
+      "stride": "ElevationOfPrivilege",
+      "title": "Nodes with the feature gate off or an older kubelet ignore the verification policy entirely"
     },
     {
       "id": "T16",
-      "stride": "Repudiation",
-      "title": "No record of who changed the verification policy or allowlist on a node"
+      "stride": "Tampering",
+      "title": "Re-authentication only checks the registry manifest, so tampered local layers still run"
+    },
+    {
+      "id": "T17",
+      "stride": "Spoofing",
+      "title": "A spoofed registry or mirror can authorize any credentials for a private image"
+    },
+    {
+      "id": "T18",
+      "stride": "DenialOfService",
+      "title": "Tenant-supplied pull secrets drive repeated registry auth attempts that throttle or lock the shared account"
+    },
+    {
+      "id": "T19",
+      "stride": "ElevationOfPrivilege",
+      "title": "Allowlist entries cannot name a tag, so every tag of a listed image skips verification"
     }
   ]
 }

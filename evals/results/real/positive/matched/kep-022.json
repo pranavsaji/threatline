@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T3\",\"reason\":\"Both cover secrets in emptyDir env files lacking Secret-object-level protection, leading to disclosure.\"}]}",
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T12\",\"reason\":\"Both describe secrets in env file stored unprotected on node's emptyDir disk, unlike Secret objects.\"}]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -56,13 +56,28 @@
     },
     {
       "id": "T10",
-      "stride": "Repudiation",
-      "title": "No record of what env values kubelet actually injected into a container"
+      "stride": "InformationDisclosure",
+      "title": "Secrets loaded via fileKeyRef get printed into container logs"
     },
     {
       "id": "T11",
-      "stride": "Spoofing",
-      "title": "Init container fetching vendor secrets accepts spoofed upstream content as env values"
+      "stride": "InformationDisclosure",
+      "title": "kubelet parse and key-lookup errors leak env file contents and key names to pod readers"
+    },
+    {
+      "id": "T12",
+      "stride": "InformationDisclosure",
+      "title": "Secrets sit in cleartext on the node filesystem because the carrier is an emptyDir"
+    },
+    {
+      "id": "T13",
+      "stride": "ElevationOfPrivilege",
+      "title": "fileKeyRef volumeName pointed at a volume that is not an emptyDir makes kubelet read other sources"
+    },
+    {
+      "id": "T14",
+      "stride": "ElevationOfPrivilege",
+      "title": "Newlines or duplicate keys in the env file smuggle variables the pod spec never declared"
     }
   ]
 }

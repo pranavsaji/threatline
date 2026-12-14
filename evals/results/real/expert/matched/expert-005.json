@@ -4,7 +4,7 @@
   "promptVersion": "match-v1",
   "replies": [
     {
-      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Compromise/impersonation of operator identity leading to unauthorized access to external secrets.\"},{\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Fake/spoofed provider endpoint deceiving ESO, matching spoofing of external secret store.\"},{\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat covers source/build/dependency/deployment supply chain attacks on ESO.\"},{\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat addresses tampering with ESO's own configuration files.\"},{\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Lack of attribution for who modified/caused secret actions, enabling repudiation.\"},{\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat discusses disputes over synchronization timing.\"},{\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Already matched to E1; no distinct reported threat for cluster takeover via SA token separate from T6.\"},{\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Webhook unavailability/DoS allowing bypass or stalling, matches webhook DoS threat.\"},{\"expected\":\"E9\",\"reported\":\"T15\",\"reason\":\"MITM on webhook/provider endpoint leading to manipulated/injected data matches.\"},{\"expected\":\"E10\",\"reported\":\"T8\",\"reason\":\"Already matched to E8; exploiting webhook vulnerability for elevated access overlaps but reused.\"},{\"expected\":\"E11\",\"reported\":\"T11\",\"reason\":\"Overly broad RBAC/namespace sharing allowing privilege escalation to read credentials.\"}]}",
+      "text": "{\"matches\":[\n  {\"expected\":\"E1\",\"reported\":null,\"reason\":\"No reported threat covers attacker impersonating ESO itself to external secret systems.\"},\n  {\"expected\":\"E2\",\"reported\":\"T12\",\"reason\":\"Both describe attacker standing up fake secret manager, capturing creds and returning forged secrets.\"},\n  {\"expected\":\"E3\",\"reported\":null,\"reason\":\"No reported threat addresses supply chain/source/build/dependency compromise of ESO.\"},\n  {\"expected\":\"E4\",\"reported\":null,\"reason\":\"No reported threat covers tampering with ESO's own configuration files.\"},\n  {\"expected\":\"E5\",\"reported\":\"T9\",\"reason\":\"Both describe lack of attribution, letting a user modify/exfiltrate secrets without accountability.\"},\n  {\"expected\":\"E6\",\"reported\":null,\"reason\":\"No reported threat covers disputes over synchronization timing.\"},\n  {\"expected\":\"E7\",\"reported\":\"T6\",\"reason\":\"Both describe stealing operator's service account/credentials to read all cluster secrets, enabling takeover.\"},\n  {\"expected\":\"E8\",\"reported\":\"T8\",\"reason\":\"Both describe webhook unavailability/overload causing ESO resource validation/modification failures.\"},\n  {\"expected\":\"E9\",\"reported\":\"T18\",\"reason\":\"Both describe hijacking/impersonating the conversion webhook to inject malicious resources.\"},\n  {\"expected\":\"E10\",\"reported\":\"T1\",\"reason\":\"Both describe exploiting an insecure design/config (confused deputy) to gain unauthorized access/control.\"},\n  {\"expected\":\"E11\",\"reported\":\"T2\",\"reason\":\"Both describe overly permissive RBAC (create rights) letting users escalate to broad cloud privileges.\"}\n]}",
       "modelId": "claude-sonnet-5"
     }
   ],
@@ -76,28 +76,43 @@
     },
     {
       "id": "T14",
-      "stride": "InformationDisclosure",
-      "title": "PushSecret exfiltrates cluster Secrets to a remote destination the tenant chooses"
+      "stride": "ElevationOfPrivilege",
+      "title": "Orphan deletion policy leaves live credentials at the provider after the tenant resource is gone"
     },
     {
       "id": "T15",
-      "stride": "Tampering",
-      "title": "Spoofed or intercepted provider endpoint feeds attacker-chosen values into Kubernetes Secrets"
+      "stride": "InformationDisclosure",
+      "title": "ExternalSecret/PushSecret status and events leak provider paths and error text to users who cannot read the Secret"
     },
     {
       "id": "T16",
-      "stride": "DenialOfService",
-      "title": "Synced Secrets flood etcd and the API server, degrading the whole cluster"
+      "stride": "InformationDisclosure",
+      "title": "Fetched secret values and provider responses end up in operator logs read by anyone with log access"
     },
     {
       "id": "T17",
-      "stride": "InformationDisclosure",
-      "title": "Secret values leak through transformation errors in operator logs, events and resource status"
+      "stride": "ElevationOfPrivilege",
+      "title": "One low-trust cluster pushes into the shared store and the value propagates to every other cluster"
     },
     {
       "id": "T18",
+      "stride": "Spoofing",
+      "title": "Stolen webhook TLS key lets an attacker impersonate the ESO admission webhook"
+    },
+    {
+      "id": "T19",
       "stride": "Tampering",
-      "title": "Forced generator regeneration rotates live credentials out from under dependent workloads"
+      "title": "A bad value written at the provider is auto-propagated into every synced cluster Secret"
+    },
+    {
+      "id": "T20",
+      "stride": "DenialOfService",
+      "title": "Malformed provider data wedges the shared Core Controller and stalls all tenants' secrets"
+    },
+    {
+      "id": "T21",
+      "stride": "DenialOfService",
+      "title": "Large synced secret payloads fill etcd and degrade the whole cluster"
     }
   ]
 }

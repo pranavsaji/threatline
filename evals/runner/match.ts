@@ -61,7 +61,15 @@ export function parseMatch(text: string, expectedIds: string[], reportedIds: str
   try {
     raw = JSON.parse(body);
   } catch {
-    return err(appError('schema', 'match reply is not JSON'));
+    // A judge that writes a sentence around the object still gave one: read from the first { to the last }.
+    const from = body.indexOf('{');
+    const to = body.lastIndexOf('}');
+    try {
+      if (from < 0 || to <= from) throw new Error('no object');
+      raw = JSON.parse(body.slice(from, to + 1));
+    } catch {
+      return err(appError('schema', 'match reply is not JSON'));
+    }
   }
   const list = (raw as { matches?: unknown }).matches;
   if (!Array.isArray(list)) return err(appError('schema', 'match reply has no matches array'));
