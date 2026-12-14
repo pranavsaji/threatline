@@ -1,0 +1,153 @@
+{
+  "caseId": "post2026c-006",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Stolen PBAC/client state derives all remaining tokens, no revocation before expiry.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Deterministic PBAT per tag replayed/double-spent, no cross-node binding.\"},{\"expected\":\"E3\",\"reported\":\"T18\",\"reason\":\"Client steers ciphersuite/policy selection to weaker suite, substitution not prevented.\"},{\"expected\":\"E4\",\"reported\":\"T2\",\"reason\":\"No revocation list or introspection to stop a credential before expiry.\"},{\"expected\":\"E5\",\"reported\":\"T6\",\"reason\":\"AS hides subliminal bit distinguishing clients via private metadata.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Private verification mode gives every resource server the issuer's signing key"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "A stolen PBAC cannot be revoked before expires_at"
+    },
+    {
+      "id": "T3",
+      "stride": "Spoofing",
+      "title": "Derived tokens are deterministic, so a captured PBAT can be replayed with no way to tell clients apart"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Long-lived issuer keys with no revocation path for offline public verification"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Prompt injection makes an authorized agent spend its token budget on the attacker's goal"
+    },
+    {
+      "id": "T6",
+      "stride": "InformationDisclosure",
+      "title": "Private metadata bit splits users into observable groups"
+    },
+    {
+      "id": "T7",
+      "stride": "Tampering",
+      "title": "Multi-RS audience lets one PBAC spend maximum_uses once per resource server"
+    },
+    {
+      "id": "T8",
+      "stride": "DenialOfService",
+      "title": "maximum_uses up to 4,294,967,295 is client-chosen and forces unbounded RS replay state"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Legacy clients and gateways ignore token_type PBAT and send the unfinalized credential to resource servers"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Designed unlinkability leaves no way to attribute or contain abuse of a credential"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Resource server accepting client-asserted evaluation context such as location"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "One resource server in the audience list can relay a token to the others"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Issuer key must stay valid for the whole policy lifetime with no rotation or distribution integrity"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Unique per-client policy identifiers destroy the promised unlinkability"
+    },
+    {
+      "id": "T15",
+      "stride": "DenialOfService",
+      "title": "Unauthenticated pairing-based validation lets anyone burn resource server CPU"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "The client builds the policy and public-metadata bytes the credential is bound to"
+    },
+    {
+      "id": "T17",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client opts out of the private metadata bit because the AS may not add it"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Client steers ciphersuite selection to the weakest suite both sides support"
+    },
+    {
+      "id": "T19",
+      "stride": "Repudiation",
+      "title": "Issuer silently marks a client's credential so verifiers degrade it, with no evidence the client can show"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Policy presented to every RS discloses the client's other authorized resource servers"
+    },
+    {
+      "id": "T21",
+      "stride": "InformationDisclosure",
+      "title": "Replay rejection acts as an oracle revealing which counters the agent already used"
+    },
+    {
+      "id": "T22",
+      "stride": "InformationDisclosure",
+      "title": "Refresh-token issuance lets the AS correlate epochs and deanonymise agent activity"
+    },
+    {
+      "id": "T23",
+      "stride": "InformationDisclosure",
+      "title": "Distinct ciphersuite error and key listing let anyone fingerprint AS configuration, including private-mode deployments"
+    },
+    {
+      "id": "T24",
+      "stride": "Spoofing",
+      "title": "Audience and location strings compared with no normalization allow audience confusion"
+    },
+    {
+      "id": "T25",
+      "stride": "InformationDisclosure",
+      "title": "Deterministic per-tag token lets two resource servers link the same agent's requests"
+    },
+    {
+      "id": "T26",
+      "stride": "Tampering",
+      "title": "authorization_details_hash is shown empty in the normative policy example and may never be checked"
+    },
+    {
+      "id": "T27",
+      "stride": "DenialOfService",
+      "title": "Issuance at the token endpoint forces costly ciphersuite work per authorized request"
+    },
+    {
+      "id": "T28",
+      "stride": "DenialOfService",
+      "title": "Unavailable pbat_keys_uri blocks all new authorizations"
+    }
+  ]
+}

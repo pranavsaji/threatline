@@ -1,0 +1,158 @@
+{
+  "caseId": "post2026c-003",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T6\",\"reason\":\"Compromised instance issuer mints valid assertions, authenticating as client/instance.\"},{\"expected\":\"E2\",\"reported\":\"T3\",\"reason\":\"Attacker tampers client metadata to add own trusted instance issuer, no AS-side check.\"},{\"expected\":\"E3\",\"reported\":\"T7\",\"reason\":\"Revoked/withdrawn issuer trust still accepted until cache/store refresh latency.\"},{\"expected\":\"E4\",\"reported\":\"T15\",\"reason\":\"Refresh_token grant keeps stale instance identity alive after original instance/assertion gone.\"},{\"expected\":\"E5\",\"reported\":\"T26\",\"reason\":\"No single-use rule lets reusable cnf-bound assertion mint many tokens, widening compromise impact.\"},{\"expected\":\"E6\",\"reported\":\"T6\",\"reason\":\"Covers instance-issuer compromise authenticating as the client itself via token_endpoint_auth_method.\"},{\"expected\":\"E7\",\"reported\":\"T7\",\"reason\":\"No distinct tenant-sharing threat reported; T7 covers issuer compromise persistence, not multi-tenant spread.\"},{\"expected\":\"E8\",\"reported\":null,\"reason\":\"No reported threat addresses adversary forcing delegation-vs-self-acting mode switch to escalate privilege.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "Any workload in a delegated trust domain can authenticate as the whole OAuth client"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "AS dereferences client-supplied HTTPS URLs for metadata and keys"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client can name any instance issuer it controls, and the AS trusts it without operator review"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Raw JWT-SVIDs accepted without re-minting can be replayed from another audience"
+    },
+    {
+      "id": "T5",
+      "stride": "Spoofing",
+      "title": "Cross-organization federation lets a foreign issuer attest instances of your client"
+    },
+    {
+      "id": "T6",
+      "stride": "ElevationOfPrivilege",
+      "title": "Instance assertion alone can authenticate the client, so one compromised issuer owns the client"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Revoked instance issuers stay trusted until the metadata cache expires"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Nested sub-agent actor chains can extend delegation without attenuation"
+    },
+    {
+      "id": "T9",
+      "stride": "InformationDisclosure",
+      "title": "Publicly resolvable client metadata exposes internal workload topology"
+    },
+    {
+      "id": "T10",
+      "stride": "Tampering",
+      "title": "Algorithm allow-list is optional, so descriptors without it place no alg constraint on instance assertions"
+    },
+    {
+      "id": "T11",
+      "stride": "Spoofing",
+      "title": "Instance assertions on the refresh_token grant let a different instance rebind another instance's refresh token"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Self-acting instance identity occupies the access token sub, where resource servers expect a human subject"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Coarse AS support flag lets clients assume sender-constraint and refresh behaviour they never receive"
+    },
+    {
+      "id": "T14",
+      "stride": "Repudiation",
+      "title": "Unbounded nested sub-agent actor chains hide who really acted"
+    },
+    {
+      "id": "T15",
+      "stride": "ElevationOfPrivilege",
+      "title": "Refresh tokens let a retired instance keep acting after its assertion and attestation are gone"
+    },
+    {
+      "id": "T16",
+      "stride": "Spoofing",
+      "title": "Re-minting adapter can assert any peer instance's subject within the bounded subtree"
+    },
+    {
+      "id": "T17",
+      "stride": "Spoofing",
+      "title": "Reassigned SPIFFE ID gives a new workload a retired instance's identity and authorization"
+    },
+    {
+      "id": "T18",
+      "stride": "Repudiation",
+      "title": "Client can rewrite its own instance_issuers to repudiate instance actions"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Rejection reasons at the token endpoint reveal a client's instance allow-list"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Instance identity in act.sub / sub exposes internal workload and sub-agent topology to every resource server"
+    },
+    {
+      "id": "T21",
+      "stride": "InformationDisclosure",
+      "title": "CIMD cache hit/miss timing reveals which clients and organizations are registered at the AS"
+    },
+    {
+      "id": "T22",
+      "stride": "ElevationOfPrivilege",
+      "title": "Crafted SPIFFE ID path segments escape the spiffe_id wildcard subtree bound"
+    },
+    {
+      "id": "T23",
+      "stride": "ElevationOfPrivilege",
+      "title": "Unknown or future subject_syntax value makes the AS ignore trust_domain, widening the delegation"
+    },
+    {
+      "id": "T24",
+      "stride": "Spoofing",
+      "title": "Default subject_syntax \"uri\" lets a trusted issuer assert any subject, including a user's"
+    },
+    {
+      "id": "T25",
+      "stride": "DenialOfService",
+      "title": "Client-supplied metadata and key URLs let an attacker exhaust the AS's fetch capacity"
+    },
+    {
+      "id": "T26",
+      "stride": "Spoofing",
+      "title": "No single-use rule for an instance assertion, so a captured one can be presented again"
+    },
+    {
+      "id": "T27",
+      "stride": "DenialOfService",
+      "title": "Whoever controls the CIMD host can empty instance_issuers and lock out all instances"
+    },
+    {
+      "id": "T28",
+      "stride": "Repudiation",
+      "title": "Instance issuer can deny having minted an assertion; no issuer-side record is required"
+    },
+    {
+      "id": "T29",
+      "stride": "DenialOfService",
+      "title": "Nested sub-agent actor chains inflate access tokens and AS/RS parsing cost"
+    }
+  ]
+}

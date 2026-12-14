@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-010",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"No upper bound enforced on origin-chosen expires_ts; signed binding cached indefinitely network-wide — distinct from 7-day staleness threat\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Availability limitation of key refresh; no real attacker, origin operator already controls its own keys\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Requires write access to the server's own database — position already grants the same power\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design keeps unstable endpoint alive indefinitely; attacker-chosen weaker route, though weaker hardening is assumed\",\"severity\":\"Low\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"No record of which proxy supplied a binding, so a laundered hostile answer cannot be attributed\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Unbounded servers/err fields in signed response inflate every downstream cache and client via list\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed unrate-limited proxy amplification at origin; recovery thundering herd is an outage, same fix\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

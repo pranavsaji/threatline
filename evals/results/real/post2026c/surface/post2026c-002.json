@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-002",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"secrets\",\"quote\":\"This document defines a message encryption design that uses purely\\nsymmetric algorithms, relying on a pre-shared symmetric key.\",\"change\":\"Replaces the RFC 8291 ECDH hybrid encryption with a pre-shared symmetric key and AEAD, changing how push message key material is generated, configured and used.\"},{\"kind\":\"secrets\",\"quote\":\"Key: A key for the identified AEAD, with a length determined by the\",\"change\":\"The user agent now ships raw symmetric key material to application servers inside the subscription key configuration, so secret material is transmitted and stored in a new place.\"},{\"kind\":\"secrets\",\"quote\":\"1. Generate a unique value for nonce. This value needs to be unique\\nacross all uses of the same pre-shared key.\",\"change\":\"Senders become responsible for nonce uniqueness under a long-lived shared key, altering the confidentiality/integrity guarantee against the push service.\"},{\"kind\":\"untrusted_input\",\"quote\":\"key_id, nonce, ct = parse(enc_request)\\nkey, aead = find_key(key_id)\\nif not key: abort\",\"change\":\"The user agent parses attacker-influenced push message bytes (key id, nonce, ciphertext) arriving via the untrusted push service before decryption.\"},{\"kind\":\"protective_check\",\"quote\":\"If the encoded length of the key is not identical to the size of\\nthe key (Nk) in the definition of the AEAD, the entry MUST be\\ndiscarded.\",\"change\":\"Defines new validation and discard rules for key configuration and message decryption failures that protect receivers from malformed or forged input.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

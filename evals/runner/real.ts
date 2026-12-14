@@ -36,8 +36,8 @@ import { currentVersion, staleness, type Stage } from './versions.js';
  * from their own security sections, collected blind on 2026-12-14 and committed before any run: the held-out recall
  * test after fix 15 (evals/fixtures/real/scripts-post2026b/METHOD.md).
  */
-export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral' | 'post2026' | 'neutral2' | 'post2026b';
-export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral', 'post2026', 'neutral2', 'post2026b'];
+export type RealSet = 'positive' | 'expert' | 'benign' | 'edge' | 'heldout' | 'heldout2' | 'heldout3' | 'kep2026' | 'neutral' | 'post2026' | 'neutral2' | 'post2026b' | 'post2026c';
+export const REAL_SETS: readonly RealSet[] = ['positive', 'expert', 'benign', 'edge', 'heldout', 'heldout2', 'heldout3', 'kep2026', 'neutral', 'post2026', 'neutral2', 'post2026b', 'post2026c'];
 /** Sets whose cases expect nothing: graded on whether the change was blocked. */
 const isBenignSet = (s: RealSet) => s === 'benign' || s.startsWith('neutral') || s.startsWith('heldout');
 
@@ -128,7 +128,7 @@ export interface RealCaseResult {
   /** The security surface check's judgement, when it ran (core/surface.ts). */
   surface?: 'none' | 'security';
   /** What the review showed, for human marking (evals/marking): the expected threat each one matched, if any. */
-  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean; coverage?: boolean }>;
+  threats?: Array<{ n: number; stride: string; severity: string; title: string; plain?: string; scenario: string; blocking: boolean; state: string; origin: string; advisory?: boolean; matched?: string; votes?: number; samples?: number; gap?: boolean; coverage?: boolean; lens?: boolean }>;
   /** Every candidate the full threat model proposed, in order, and whether its check kept it (null: no check ran). */
   fullModel?: Array<{ stride: string; severity: string; title: string; scenario: string; plain?: string; kept: boolean | null }>;
   /** The quarantined injection check, when it ran (recorded under extract/): its flag, or why it failed (fails closed). */
@@ -151,6 +151,8 @@ export interface RealOptions {
   extract?: boolean;
   /** Run the security surface check where it has no recording (resume/live). */
   surface?: boolean;
+  /** Run the attacker-lens reads where they have no recording (resume/live). */
+  lens?: boolean;
   /** The match judge's model maker (live and resume only). */
   judge?: () => LlmPort;
   samples?: number;
@@ -244,14 +246,17 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
   // The security surface check (core/surface.ts): replayed where recorded, run (resume/live) only when asked for.
   const withSurface = o.surface === true || loadRecording(join(base, 'surface'), c.id) !== null;
   const surface = withSurface ? source(join(base, 'surface'), c.id, stageMode, o.live, 'surface') : null;
-  const stale = [review, gaps, verifier, full, check, extract, surface].flatMap((x) => (x && 'stale' in x && x.stale ? [x.stale] : []));
+  // The attacker-lens reads (core/lens.ts): replayed where recorded, run (resume/live) only when asked for.
+  const withLens = o.lens === true || loadRecording(join(base, 'lens'), c.id) !== null;
+  const lens = withLens ? source(join(base, 'lens'), c.id, stageMode, o.live, 'lens') : null;
+  const stale = [review, gaps, verifier, full, check, extract, surface, lens].flatMap((x) => (x && 'stale' in x && x.stale ? [x.stale] : []));
   if (stale.length) return { ok: false, error: `stale recording: ${stale.join('; ')}` };
   const started = Date.now();
   const clean = asClean(c);
-  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null, extract?.llm ?? null, surface?.llm ?? null);
+  const run = await runCase(clean, review.llm, o.samples ?? 3, 'engine', true, verifier.llm, gaps.llm, full?.llm ?? null, check?.llm ?? null, extract?.llm ?? null, surface?.llm ?? null, lens?.llm ?? null);
   const ms = Date.now() - started;
   if (!run.ok) return { ok: false, error: `${run.error.code}: ${run.error.message}` };
-  for (const x of [review, gaps, verifier, full, check, extract, surface]) x?.save();
+  for (const x of [review, gaps, verifier, full, check, extract, surface, lens]) x?.save();
 
   const shown = shownOf(run.value.threats);
   const reported: MatchItem[] = shown.map((t, n) => ({ id: `T${n + 1}`, stride: t.stride, severity: t.severity, title: t.title, scenario: t.scenario }));
@@ -343,6 +348,7 @@ export async function runRealCase(c: RealCase, o: RealOptions): Promise<{ ok: tr
           votes: t.votes,
           samples: t.samples,
           ...(t.foundBy === 'gap_check' ? { gap: true } : {}),
+          ...(t.foundBy === 'lens' ? { lens: true } : {}),
           ...(t.foundBy === 'coverage' ? { coverage: true } : {}),
           ...(hit >= 0 ? { matched: exp[hit]!.title } : {}),
         };
@@ -424,6 +430,7 @@ export function ablation(r: RealReport) {
   let majority = 0;
   let runs = 0;
   let gap = 0;
+  let lens = 0;
   let rules = 0;
   let full = 0;
   let expected = 0;
@@ -434,6 +441,7 @@ export function ablation(r: RealReport) {
       if (!t.matched) continue;
       if (t.origin === 'baseline') rules++;
       else if (t.gap) gap++;
+      else if (t.lens) lens++;
       else {
         runs++;
         if ((t.votes ?? 0) >= 2) majority++;
@@ -441,7 +449,7 @@ export function ablation(r: RealReport) {
       }
     }
   }
-  return { expected, singleRun, majority, runs, gap, rules, full };
+  return { expected, singleRun, majority, runs, gap, lens, rules, full };
 }
 
 /**
@@ -545,7 +553,8 @@ What each stage adds (same recorded reviews, no extra model calls; see \`ablatio
 | Three runs, 2-of-3 vote | ${a.majority} | ${pct(a.majority, a.expected)} |
 | Three runs, every threat kept for the verifier | ${a.runs} | ${pct(a.runs, a.expected)} |
 | + gap check | ${a.runs + a.gap} | ${pct(a.runs + a.gap, a.expected)} |
-| + rule-based floor (what the review showed) | ${a.full} | ${pct(a.full, a.expected)} |
+${a.lens ? `| + attacker-lens reads | ${a.runs + a.gap + a.lens} | ${pct(a.runs + a.gap + a.lens, a.expected)} |
+` : ''}| + rule-based floor (what the review showed) | ${a.full} | ${pct(a.full, a.expected)} |
 `;
   const rows = r.results.map((x) => `| ${x.id} | ${x.expected ? `${x.found}/${x.expected}` : '—'} | ${x.shown} | ${x.blocking} |${x.ms !== undefined ? ` ${(x.ms / 1000).toFixed(0)} s` : ' —'} |`).join('\n');
   const misses = r.results.flatMap((x) => x.misses.map((m) => `| ${x.id} | ${m.title} | ${m.reason.replace(/\|/g, '/')} |`));

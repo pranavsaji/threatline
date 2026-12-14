@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-006",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Deterministic per-tag token across multiple audience RSes enables cross-domain correlation; distinct from replay and policy-disclosure threats already listed.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Concrete tampering: RS not recomputing authorization_details digest lets client present altered approved actions; separate fix from policy-bytes threat.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":false,\"reason\":\"Boilerplate credential theft requiring read access to the agent host's memory/disk, a position already conferring the same power.\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Operational cache flush/failover or attacker already holding access to RS replay store; no distinct attack.\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Depends on clock misconfiguration or skew tolerance the design does not suggest; missing-feature framing, no concrete attacker path.\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Issuance runs pairing-based signing per token request with no issuance budget; a grant holder can exhaust AS CPU.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Speculative registry-governance compromise; no concrete actor or flow in this design, overlaps ciphersuite downgrade threat.\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Design fetches pbat_keys_uri before every Request with no fallback; flooding it halts all new authorizations.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Repeats listed threat 10: unlinkability leaving no attribution evidence for credential abuse, same fix.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

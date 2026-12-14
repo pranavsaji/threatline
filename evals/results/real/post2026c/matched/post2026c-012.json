@@ -1,0 +1,133 @@
+{
+  "caseId": "post2026c-012",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Both describe replay of signed preregistration from public log to re-lock after expiry.\"},{\"expected\":\"E2\",\"reported\":\"T13\",\"reason\":\"Both describe attacker depositing before preregistration processed, winning first-deposit-wins race.\"},{\"expected\":\"E3\",\"reported\":\"T5\",\"reason\":\"Both describe invalid-signature deposit with matching credentials removing the stored preregistration.\"},{\"expected\":\"E4\",\"reported\":\"T2\",\"reason\":\"Both describe cheap minimum-fee preregistration spam growing active entries toward the limit.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Tampering",
+      "title": "Preregistration signatures are replayable forever and can be re-submitted by anyone from the public log"
+    },
+    {
+      "id": "T2",
+      "stride": "DenialOfService",
+      "title": "Cheap bulk preregistrations exhaust the 524,288 active-record limit"
+    },
+    {
+      "id": "T3",
+      "stride": "Tampering",
+      "title": "Malicious key holder preregisters its own withdrawal credentials and permanently strands the funder's ETH"
+    },
+    {
+      "id": "T4",
+      "stride": "DenialOfService",
+      "title": "Spec-literal linear scan over up to 524,288 preregistrations slows block processing"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "A deposit with a deliberately invalid signature deletes the active preregistration binding"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Strict expiry boundary leaves a deposit submitted near expiry unprotected"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Unreachable inhibitor path can permanently disable the queue if any client makes a system call with calldata"
+    },
+    {
+      "id": "T8",
+      "stride": "ElevationOfPrivilege",
+      "title": "Builder deposit path has no preregistration check, bypassing the binding entirely"
+    },
+    {
+      "id": "T9",
+      "stride": "DenialOfService",
+      "title": "Preregistration admission does one BLS verification per matching pending deposit"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Silent rejection of a funded deposit leaves no on-chain record of what destroyed it"
+    },
+    {
+      "id": "T11",
+      "stride": "InformationDisclosure",
+      "title": "Public log links validator keys to withdrawal credentials before any deposit exists"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Unbounded submission queue against a four-per-block drain delays honest registrations"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Deposit front-run while the preregistration waits in the 4-per-block queue defeats the whole protection"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "Key holder cannot correct or revoke its own active binding for ~36 days"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Fee getter and excess slot act as a public onboarding-demand oracle"
+    },
+    {
+      "id": "T16",
+      "stride": "Tampering",
+      "title": "Mempool observer copies a pending 176-byte record and submits it first, shortening the victim's protection window"
+    },
+    {
+      "id": "T17",
+      "stride": "Tampering",
+      "title": "Preregistration signatures replay onto any chain sharing the genesis validators root"
+    },
+    {
+      "id": "T18",
+      "stride": "Tampering",
+      "title": "Reorg drops the preregistration block while the deposit survives"
+    },
+    {
+      "id": "T19",
+      "stride": "DenialOfService",
+      "title": "Block-invalidation rules turn any predeploy failure into a chain-wide halt"
+    },
+    {
+      "id": "T20",
+      "stride": "Tampering",
+      "title": "Optional secondary pubkey index can diverge from the spec's linear scan and split consensus"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "EIP-4788-based protection proof reads a one-block-stale binding, so a funder deposits believing it is protected"
+    },
+    {
+      "id": "T22",
+      "stride": "Tampering",
+      "title": "Deposit requests are applied before preregistrations in the same payload, letting a co-located deposit block the binding"
+    },
+    {
+      "id": "T23",
+      "stride": "Spoofing",
+      "title": "Anonymous LOG0 request log can be imitated by any contract, misleading off-chain preregistration monitors"
+    },
+    {
+      "id": "T24",
+      "stride": "DenialOfService",
+      "title": "Beacon-state preregistration list is unbounded between sweeps because only active records are capped"
+    }
+  ]
+}

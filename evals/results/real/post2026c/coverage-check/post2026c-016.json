@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-016",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Out-of-band key distribution with no defined trust path; added key forges grants for any workload\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Grant deliberately omits resource binding, so one grant covers all resources at an audience\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design concentrates many workloads' grants and tokens in one node-proxy broker\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No server authentication on local endpoint; squatter can serve attacker-controlled grants\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Stolen client credential boilerplate; same broker-minting-for-any-workload issue already listed\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Single metadata host is the only verification path; flooding it halts all grant verification\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Repeats listed threat that workload-supplied values reach grant claims; same validation fix\",\"duplicateOf\":\"T2\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Shared SPIFFE ID in sub with no instance identifier prevents attributing abuse to a replica\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Reflection on the local endpoint lets any process map grant-issuing hosts; minor recon leak\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

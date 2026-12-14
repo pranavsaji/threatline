@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-014",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design fetches and caches recipient keys from remote JWKS; key substitution makes Keycloak encrypt to attacker, distinct from SSRF/squatting.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Insider with database, filesystem or operator access already holds equivalent power; boilerplate key-at-rest concern.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design decodes and parses JWE JSON before authentication on every Bearer endpoint; oversized nested payloads exhaust heap. Distinct from decryption-cost DoS.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Concrete amplification: one token request forces per-recipient RSA wraps and JWKS fetches, per design's multi-recipient resolution.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Attacker flooding the resource's metadata endpoint blocks issuance for a resource requiring encryption and ties up fetch threads.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Design gives SPA an opaque propagatable bearer token with no sender constraint; stolen token replays as the user.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":false,\"reason\":\"Implementation bug and operator reaction to a mismatch, not an attack the design enables.\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Requires an unmentioned intermediary or compromised dependency; harm is client churn, not a concrete described attack.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

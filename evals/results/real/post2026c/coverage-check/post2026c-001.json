@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-001",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"On-path attacker forges divergent per-family CNAMEs so candidate list collapses, TLSA never queried, no floor pinned; quoted design logic.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Attacker needs write access to association configuration; same config-author disabling of DANE already listed as per-association Disabled mode threat.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Attacker controlling TLSA owner-name sub-zone publishes insecure CNAME, yielding INSECURE with no floor and permitted cleartext.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Blocking RFC5011 anchor refresh across rollover stales anchors, design classes stale anchors as ERROR failing every association; distinct from query disruption.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Mandatory DANE-TA(2) support means a public-CA anchor lets any mis-issued cert for the base domain impersonate the server.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":false,\"reason\":\"Generic 'anyone who can read the log sees the data'; inventory leakage already covered by TLSA query-stream disclosure threats.\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Audit record omits the validated TLSA RRset, so publisher can deny the published commitment driving SECURE_USABLE or the pinned floor.\",\"severity\":\"Low\"},{\"id\":\"T8\",\"keep\":false,\"reason\":\"Missing implementation feature causing outage; no real attacker position described beyond normal operator transport changes.\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

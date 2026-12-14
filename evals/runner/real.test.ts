@@ -190,12 +190,13 @@ describe('confidence intervals and the stage ablation', () => {
   it('credits each matched threat to the stage that produced it', () => {
     const r: RealReport = {
       set: 'positive', date: 'd', cases: 1, graded: 1, failures: [],
-      results: [result('kep-1', 5, [t({ matched: 'a', votes: 3 }), t({ matched: 'b', votes: 1 }), t({ matched: 'c', gap: true, votes: 0 }), t({ matched: 'd', origin: 'baseline', votes: 0 }), t({ votes: 2 })])],
+      results: [result('kep-1', 6, [t({ matched: 'a', votes: 3 }), t({ matched: 'b', votes: 1 }), t({ matched: 'c', gap: true, votes: 0 }), t({ matched: 'e', lens: true, votes: 0 }), t({ matched: 'd', origin: 'baseline', votes: 0 }), t({ votes: 2 })])],
     };
-    expect(ablation(r)).toEqual({ expected: 5, singleRun: 1 + 1 / 3, majority: 1, runs: 2, gap: 1, rules: 1, full: 4 });
+    expect(ablation(r)).toEqual({ expected: 6, singleRun: 1 + 1 / 3, majority: 1, runs: 2, gap: 1, lens: 1, rules: 1, full: 5 });
     const md = realReportMarkdown(r, 'm');
-    expect(md).toContain('| One run on its own (expected) | 1.3 | 26.7% |');
-    expect(md).toContain('| + gap check | 3 | 60.0% |');
+    expect(md).toContain('| One run on its own (expected) | 1.3 | 22.2% |');
+    expect(md).toContain('| + gap check | 3 | 50.0% |');
+    expect(md).toContain('| + attacker-lens reads | 4 | 66.7% |');
     expect(md).toContain('95% CI');
   });
 

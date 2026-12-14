@@ -1,0 +1,123 @@
+{
+  "caseId": "post2026c-002",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T1\",\"reason\":\"Leaked key/config lets anyone forge messages to the user agent.\"},{\"expected\":\"E2\",\"reported\":\"T16\",\"reason\":\"Observers learn message size/length from unencrypted, unpadded ciphertext.\"},{\"expected\":\"E3\",\"reported\":\"T19\",\"reason\":\"No forward secrecy; PSK compromise discloses all past/future messages.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Random nonce reuse with long-lived PSK breaks AES-GCM key.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Covers AEAD key compromise from overuse via nonce collisions, same mechanism.\"},{\"expected\":\"E6\",\"reported\":\"T11\",\"reason\":\"Flooding public endpoint drains battery via forced decryption attempts.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "Spoofing",
+      "title": "A symmetric key shared with the sender means the receiver cannot tell a genuine sender from anyone holding the key"
+    },
+    {
+      "id": "T2",
+      "stride": "Tampering",
+      "title": "Captured push messages can be replayed to the user agent forever"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "No way to rotate or revoke a leaked pre-shared key, so compromise is permanent"
+    },
+    {
+      "id": "T4",
+      "stride": "InformationDisclosure",
+      "title": "Random 96-bit nonces with a long-lived pre-shared key will eventually repeat and break AES-GCM"
+    },
+    {
+      "id": "T5",
+      "stride": "Tampering",
+      "title": "Scheme selection by absence of a content coding lets an attacker force the wrong decryption path"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "key_id and nonce are outside the authenticated data, so the headers can be rewritten in transit"
+    },
+    {
+      "id": "T7",
+      "stride": "DenialOfService",
+      "title": "Attacker-controlled length and algorithm fields in the key configuration drive the parser"
+    },
+    {
+      "id": "T8",
+      "stride": "InformationDisclosure",
+      "title": "PSK is delivered inside the subscription over an unprotected channel, nullifying the post-quantum goal"
+    },
+    {
+      "id": "T9",
+      "stride": "Tampering",
+      "title": "8-bit key identifier collides, so a message sealed for one subscription can be opened by another"
+    },
+    {
+      "id": "T10",
+      "stride": "Repudiation",
+      "title": "Shared key removes any accountability for who sent a message"
+    },
+    {
+      "id": "T11",
+      "stride": "DenialOfService",
+      "title": "Public push endpoint plus larger ciphertexts lets anyone drain receiver resources"
+    },
+    {
+      "id": "T12",
+      "stride": "ElevationOfPrivilege",
+      "title": "Key configuration carries several key entries, so an attacker can enroll an extra key of their own"
+    },
+    {
+      "id": "T13",
+      "stride": "Tampering",
+      "title": "Sender freely picks which offered algorithm and key to use, enabling downgrade to the weakest entry"
+    },
+    {
+      "id": "T14",
+      "stride": "DenialOfService",
+      "title": "User agent can publish a key configuration whose entries are all discarded, silently killing its own channel"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Cleartext key_id on every message lets the push service link and track subscriptions"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "No padding and empty associated data expose exact message length to the push service"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Absence of the content coding advertises which user agents still use the quantum-vulnerable scheme"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Distinct discard paths for unknown key_id versus failed decryption form a key-existence oracle"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "No forward secrecy: one PSK compromise decrypts all past and future messages for the subscription"
+    },
+    {
+      "id": "T20",
+      "stride": "Spoofing",
+      "title": "Unauthenticated subscription establishment lets an attacker register its own key configuration as the user agent"
+    },
+    {
+      "id": "T21",
+      "stride": "DenialOfService",
+      "title": "Push service can drop messages undetectably because receivers have no ordering or freshness signal"
+    },
+    {
+      "id": "T22",
+      "stride": "Repudiation",
+      "title": "Receiver discards bad messages with no record, so attacks on the channel leave no evidence"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-011",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"exposure\",\"quote\":\"a per-room m.room.contact state event listing the room's contacts (Matrix IDs, email addresses, support page) and their roles, shown by clients and used by bots.\",\"change\":\"Contact PII (Matrix IDs, email addresses) is newly published as ordinary room state, readable by every client, bot and federated server that can see the room, and it propagates with policy lists to subscribing rooms.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Bots and other automated consumers MAY read this event to resolve a contact for a given purpose. A consumer SHOULD prefer a contact whose role matches its purpose, then fall back to `m.role.admin`\",\"change\":\"Any party able to set room state in a (possibly remote) room can feed attacker-chosen identifiers and a `support_page` URL that clients render and moderation bots act on.\"},{\"kind\":\"protective_check\",\"quote\":\"Within a contact, at least one of `matrix_id` or `email_address` MUST be\\npresent; a contact with neither MUST be ignored by consumers.\",\"change\":\"Defines new consumer-side parsing/ignore rules and open-ended role handling for externally authored room state, which clients and bots must sanitize before display or use.\"},{\"kind\":\"identity\",\"quote\":\"clients SHOULD treat its listed contacts as the canonical \\\"who to\\ncontact\\\" set rather than inferring contacts from power levels\",\"change\":\"Room-state-declared identities become the authoritative contact/authority signal in client UI, letting a room publisher assert who represents the room independent of actual power levels.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

@@ -107,7 +107,7 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
     const llm = new FakeLlm({ extract: extract(), propose: RUN, gaps: NO_GAPS, verify: verifyRejecting('none') }, 'claude-opus-5');
     const { t, review, threats } = await run(llm);
     // The security surface check (core/surface.ts) runs beside the gap check, on the same context.
-    expect(llm.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'surface', 'verify']);
+    expect(llm.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'surface', 'lens', 'lens', 'lens', 'verify']);
     expect(llm.calls.find((c) => c.purpose === 'gaps')).toMatchObject({ tier: 'deep' });
     expect(llm.calls.filter((c) => c.purpose === 'propose').map((c) => c.tier)).toEqual(['deep', 'deep', 'deep']);
     // Each run is the Threatline agent prompt over the nonce-fenced review context, exactly what a Rovo agent run sees.
@@ -248,7 +248,7 @@ describe('Threatline Engine (Threatline runs the review itself on Forge LLMs)', 
   it('a failed gap check never blocks the verifier, and a repeat of an agreed threat is not added', async () => {
     const failing = new FakeLlm({ extract: extract(), propose: RUN, verify: verifyRejecting('none') });
     const a = await run(failing);
-    expect(failing.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'surface', 'verify']);
+    expect(failing.calls.map((c) => c.purpose)).toEqual(['extract', 'propose', 'propose', 'propose', 'gaps', 'surface', 'lens', 'lens', 'lens', 'verify']);
     expect(a.threats.find((x) => x.title === 'Forged refund webhook events')).toMatchObject({ verification: { keep: true } });
     const stages = await a.t.deps.reviews.stages(a.review.id);
     expect(stages.ok && stages.value.find((s) => s.stage === 'gaps')).toMatchObject({ status: 'failed' });

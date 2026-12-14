@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-008",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Concrete: public token plus no-expiry confirmation lets lapsed-domain re-registrant inherit brand reputation.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":false,\"reason\":\"Boilerplate compromise of credential-holding tool/dependency; attacker already holds DNS write access.\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Amplification: attacker-published claims make verifiers flood the brand's own failure-report endpoint.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Operational mistake/missing feature (no mode over HTTPS), no attacker; overlaps listed HTTPS-fallback threats.\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Dangling CNAME at claim name is a concrete takeover of the affiliated domain's claim.\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Predictable tokens break the unlisted-confirmations confidentiality the design relies on; enumerable domain set.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Specific move-window race: restoring old claim keeps confirmation and misroutes abuse to former owner.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Verifier must fetch attacker-named HTTPS resource with no size/time limit; resource exhaustion.\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Token-bearing plaintext queries leak investigation targets to on-path observers; tips off abusers.\",\"severity\":\"Low\"},{\"id\":\"T10\",\"keep\":true,\"reason\":\"Design itself fetches unauthenticated RDAP at publish time; spoofed dates extend or kill confirmations.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

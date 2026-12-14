@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-003",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":false,\"reason\":\"Attacker needs write access to the AS registration store, a position that already controls this behaviour.\",\"severity\":\"Medium\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Default 'uri' syntax places no constraint on sub, letting a trusted issuer assert a human identifier; distinct from unknown-value gap.\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has AS dereference client-controlled URLs on demand; slow/huge responses exhaust fetch workers and stall issuance.\",\"severity\":\"High\"},{\"id\":\"T4\",\"keep\":false,\"reason\":\"Outage of a third party's endpoint with no attacker; availability dependency, not an attack.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":false,\"reason\":\"Generic credential-in-logs boilerplate; design never describes proxy/debug logging of token requests.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No single-use/replay cache for instance assertions; captured assertion mints further tokens and false attribution. Distinct mechanism.\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Emptying instance_issuers in the fetched CIMD locks out all instances; availability harm needing its own fix.\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"No required issuer-side record of attestations the design relies on; investigation of instance actions stalls.\",\"severity\":\"Low\"},{\"id\":\"T9\",\"keep\":true,\"reason\":\"Unbounded nested actor chains inflate tokens and AS/RS parsing cost; separate availability fix from attenuation threats.\",\"severity\":\"Medium\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

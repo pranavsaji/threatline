@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-007",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"This specification defines \\\"DID-CHALLENGE\\\", a SASL mechanism that\\nallows a client to authenticate using a DID.\",\"change\":\"Adds a whole new authentication mechanism by which clients prove identity to SASL-enabled servers using a DID-bound key.\"},{\"kind\":\"secrets\",\"quote\":\"the client signing that\\nchallenge with its DID's private key, and the server verifying the\\nsignature against the public key material retrieved from the client's\\nDID Document\",\"change\":\"Introduces client-held private key material, challenge signing, and server-side signature verification as the basis of authentication.\"},{\"kind\":\"protective_check\",\"quote\":\"Upon receiving the DID Response, the server MUST perform the\\nverification steps listed below, in the order given. If any step\\nfails, the server MUST immediately treat the exchange as an\\nauthentication failure\",\"change\":\"Defines the parsing, nonce/timestamp window and signature verification checks that decide whether an unauthenticated caller is admitted.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Resolve DID\",\"change\":\"The server resolves a client-supplied DID against an external Verifiable Data Registry, making a privileged component fetch and parse a document an untrusted client designates.\"},{\"kind\":\"permission\",\"quote\":\"This enables the server to make fine-grained, attribute-based access-\\ncontrol decisions beyond simple identity verification.\",\"change\":\"Adds attribute-based authorization driven by client-presented Verifiable Presentations issued by third-party issuers.\"},{\"kind\":\"untrusted_input\",\"quote\":\"Parse the VC-VP Response. Verify that the VC-VP Response conforms\\nto the grammar defined in Section 5.3.\",\"change\":\"The server parses and validates client-supplied Verifiable Presentation envelopes before granting attribute-based access.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

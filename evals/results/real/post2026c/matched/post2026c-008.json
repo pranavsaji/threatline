@@ -1,0 +1,148 @@
+{
+  "caseId": "post2026c-008",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T22\",\"reason\":\"New registrant republishes old claim/token and inherits stale confirmation, same attack.\"},{\"expected\":\"E2\",\"reported\":\"T14\",\"reason\":\"Attacker ages/takes over confirming domain, publishes marker, confirms arbitrary domains.\"},{\"expected\":\"E3\",\"reported\":\"T10\",\"reason\":\"Forged/poisoned DNS answers produce confirmed result with no cryptographic validation.\"},{\"expected\":\"E4\",\"reported\":\"T4\",\"reason\":\"Caching/TTL means deleted confirmation keeps verifying, i.e. replay of removed confirmation.\"},{\"expected\":\"E5\",\"reported\":\"T2\",\"reason\":\"Shared/compromised web origin lets anyone mint HTTPS confirmations without zone control.\"},{\"expected\":\"E6\",\"reported\":\"T13\",\"reason\":\"Confirming domain redirects abuse reports to attacker-controlled contact, deflecting takedowns.\"},{\"expected\":\"E7\",\"reported\":\"T24\",\"reason\":\"Dangling CNAME at claim name lets attacker control/rewrite victim's claim.\"},{\"expected\":\"E8\",\"reported\":\"T23\",\"reason\":\"Mass bogus claims flood confirming domain's servers/queries via verification.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "Subtree confirmations let a hosting customer inherit the brand's reputation"
+    },
+    {
+      "id": "T2",
+      "stride": "ElevationOfPrivilege",
+      "title": "Mandatory HTTPS fallback lets anyone controlling the web origin mint confirmations"
+    },
+    {
+      "id": "T3",
+      "stride": "InformationDisclosure",
+      "title": "Public claims and token-bearing queries expose an organisation's hidden domains"
+    },
+    {
+      "id": "T4",
+      "stride": "Tampering",
+      "title": "Revoked affiliations keep working because results are cached and expiry is optional"
+    },
+    {
+      "id": "T5",
+      "stride": "DenialOfService",
+      "title": "Attacker-chosen confirming domain turns verifiers into traffic reflectors"
+    },
+    {
+      "id": "T6",
+      "stride": "Spoofing",
+      "title": "Automated and agent relying parties over-read a confirmation as an endorsement"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Delegated or CNAMEd confirmation names let an outsider publish confirmations for the brand"
+    },
+    {
+      "id": "T8",
+      "stride": "Tampering",
+      "title": "Older verifiers ignore new restricting tags, so later-added protections silently do not apply"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "A confirming operator can vouch for a domain and erase the only evidence it ever did"
+    },
+    {
+      "id": "T10",
+      "stride": "Spoofing",
+      "title": "Forged or poisoned DNS answers produce a \"confirmed\" result with no cryptographic check"
+    },
+    {
+      "id": "T11",
+      "stride": "Tampering",
+      "title": "Chained affiliations are read as a group-wide endorsement the confirmation never made"
+    },
+    {
+      "id": "T12",
+      "stride": "DenialOfService",
+      "title": "Removing or spoofing one marker disables every affiliation of an organisation"
+    },
+    {
+      "id": "T13",
+      "stride": "Repudiation",
+      "title": "Abuse contact redirection lets a bad confirming operator absorb and bury reports"
+    },
+    {
+      "id": "T14",
+      "stride": "Spoofing",
+      "title": "Reputation laundering through a confirming domain the attacker owns or compromises"
+    },
+    {
+      "id": "T15",
+      "stride": "Tampering",
+      "title": "Subdomain holder overrides or strips a parent's subtree confirmation with its own claim"
+    },
+    {
+      "id": "T16",
+      "stride": "DenialOfService",
+      "title": "Abuse contact URI can point at an unrelated third party"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "DNSSEC NSEC walking of the _affiliation zone lists every affiliated domain"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Mandatory HTTPS fallback turns verification into a tracking beacon for any domain owner"
+    },
+    {
+      "id": "T19",
+      "stride": "InformationDisclosure",
+      "title": "Failure reports tell the named domain which verifiers are looking at whom and when"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Published marker reveals that an organisation's confirmations are not to be acted on"
+    },
+    {
+      "id": "T21",
+      "stride": "InformationDisclosure",
+      "title": "Relationship and move sequences disclose corporate structure and pending acquisitions"
+    },
+    {
+      "id": "T22",
+      "stride": "Spoofing",
+      "title": "New registrant of a lapsed affiliated domain republishes the old claim and inherits the confirmation"
+    },
+    {
+      "id": "T23",
+      "stride": "DenialOfService",
+      "title": "Mass bogus claims turn verifiers into a failure-report flood against the confirming domain"
+    },
+    {
+      "id": "T24",
+      "stride": "Tampering",
+      "title": "Dangling CNAME at the claim name lets an outsider rewrite the affiliated domain's claim"
+    },
+    {
+      "id": "T25",
+      "stride": "InformationDisclosure",
+      "title": "Weak or predictable token generation lets an attacker enumerate a brand's confirmations"
+    },
+    {
+      "id": "T26",
+      "stride": "Tampering",
+      "title": "Affiliated domain reverts its claim during a move and stays confirmed by the former owner"
+    },
+    {
+      "id": "T27",
+      "stride": "DenialOfService",
+      "title": "Slow or oversized HTTPS confirmation responses exhaust the verifier"
+    }
+  ]
+}

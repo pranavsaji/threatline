@@ -7,7 +7,7 @@ import { MATCH_VERSION } from './match.js';
  * prompt that produced it, so editing a prompt (and bumping its version) fails every gate that replays that stage
  * until it is re-recorded.
  */
-export const STAGES = ['agent', 'extract', 'gaps', 'verify', 'coverage', 'coverage-check', 'surface', 'fix-check', 'match', 'judge', 'pipeline'] as const;
+export const STAGES = ['agent', 'extract', 'gaps', 'verify', 'coverage', 'coverage-check', 'surface', 'lens', 'fix-check', 'match', 'judge', 'pipeline'] as const;
 export type Stage = (typeof STAGES)[number];
 
 /** A recording whose prompt version history cannot tell (scripts/label-recordings.mjs); it never replays as current. */
@@ -30,6 +30,8 @@ export function currentVersion(stage: Stage): string {
       return prompts.COVERAGE_CHECK_PROMPT_VERSION;
     case 'surface':
       return prompts.SURFACE_PROMPT_VERSION;
+    case 'lens':
+      return prompts.LENS_PROMPT_VERSION;
     case 'fix-check':
       return prompts.FIX_CHECK_PROMPT_VERSION;
     case 'match':

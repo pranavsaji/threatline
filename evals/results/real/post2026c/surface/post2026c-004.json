@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-004",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"untrusted_input\",\"quote\":\"The ingress intermediary MUST perform one of the following actions:\\n* Strip and discard any client-supplied X-Forwarded-Prefix header\\n  fields before applying routing rules.\",\"change\":\"A client-controlled header is consumed by privileged proxies and origin servers to build paths, so untrusted input reaches URI construction unless sanitized at the perimeter.\"},{\"kind\":\"protective_check\",\"quote\":\"Intermediaries and applications MUST NOT selectively accept or\\ntrust X-Forwarded-Prefix without verifying the entire forwarded\\nheader set under the same trusted proxy policy.\",\"change\":\"Defines the atomic trust-boundary and sanitization policy governing which forwarded headers an origin server may believe from which peers.\"},{\"kind\":\"identity\",\"quote\":\"Conformant IAM systems MUST support X-Forwarded-Prefix to\\n  configure the public base path dynamically.\",\"change\":\"Authorization servers derive issuer URLs, discovery documents and callback/redirect URIs from this forwarded value, affecting token validation and redirect verification.\"},{\"kind\":\"exposure\",\"quote\":\"When returning HTTP redirect status codes (301, 302, 303, 307, or\\n308), the server MUST prepend the prefix to path-absolute references\\nin the Location header field:\",\"change\":\"A party supplying the prefix can influence the Location/redirect targets and generated links returned to clients.\"},{\"kind\":\"isolation\",\"quote\":\"Trusted proxy verification mechanisms include:\\n* IP address allowlists (e.g., verifying the socket remote address\\n  matches private proxy subnets or container network gateways).\\n* Mutual TLS (mTLS)\",\"change\":\"Specifies how upstreams authenticate peer proxies, setting the network trust boundary between untrusted clients and internal intermediaries.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

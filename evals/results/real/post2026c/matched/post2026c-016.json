@@ -1,0 +1,143 @@
+{
+  "caseId": "post2026c-016",
+  "stage": "match",
+  "promptVersion": "match-v1",
+  "replies": [
+    {
+      "text": "{\"matches\":[{\"expected\":\"E1\",\"reported\":\"T2\",\"reason\":\"Both cover stolen/replayed bearer WAG redeemed at authorization server before expiry.\"},{\"expected\":\"E2\",\"reported\":\"T1\",\"reason\":\"Both describe workload obtaining WAG for any authorization server lacking allowlist.\"},{\"expected\":\"E3\",\"reported\":\"T8\",\"reason\":\"Both cover token-type/key confusion between WAG and SVID via shared signing keys.\"},{\"expected\":\"E4\",\"reported\":\"T13\",\"reason\":\"Both cover issuer identifier/DNS control determining which SPIFFE IDs are accepted.\"},{\"expected\":\"E5\",\"reported\":\"T4\",\"reason\":\"Both cover compromised/unauthenticated Workload Endpoint minting WAGs for any entitled identity.\"},{\"expected\":\"E6\",\"reported\":\"T11\",\"reason\":\"Both cover broker reaching any workload/audience it's permitted to, with no cryptographic link.\"}]}",
+      "modelId": "claude-sonnet-5"
+    }
+  ],
+  "items": [
+    {
+      "id": "T1",
+      "stride": "ElevationOfPrivilege",
+      "title": "audience is only checked as an absolute URI, so grants can be minted for any authorization server"
+    },
+    {
+      "id": "T2",
+      "stride": "Spoofing",
+      "title": "A captured grant can be replayed at the authorization server because replay protection is only a SHOULD"
+    },
+    {
+      "id": "T3",
+      "stride": "ElevationOfPrivilege",
+      "title": "A sandbox broker acting for an agent can obtain tokens beyond the agent's current task"
+    },
+    {
+      "id": "T4",
+      "stride": "Spoofing",
+      "title": "Any local process on the host can ask the unauthenticated Workload Endpoint for a workload's grant"
+    },
+    {
+      "id": "T5",
+      "stride": "ElevationOfPrivilege",
+      "title": "Client-supplied spiffe_id selects which identity the grant is minted for"
+    },
+    {
+      "id": "T6",
+      "stride": "Tampering",
+      "title": "Workload-supplied values can reach the grant's claims through the 'unless the server can verify' escape"
+    },
+    {
+      "id": "T7",
+      "stride": "ElevationOfPrivilege",
+      "title": "Grants and access tokens outlive the workload instance and survive SPIFFE ID reuse"
+    },
+    {
+      "id": "T8",
+      "stride": "Spoofing",
+      "title": "Reusing trust-domain signing keys for grants lets other token types be accepted as grants"
+    },
+    {
+      "id": "T9",
+      "stride": "Repudiation",
+      "title": "No record ties a grant to the broker or caller that requested it, so delegated token use cannot be attributed"
+    },
+    {
+      "id": "T10",
+      "stride": "DenialOfService",
+      "title": "Denied callers are told to retry, and one grant per token request drives signing load"
+    },
+    {
+      "id": "T11",
+      "stride": "ElevationOfPrivilege",
+      "title": "Broker can mint grants for every workload it represents, with no cryptographic link to the workload"
+    },
+    {
+      "id": "T12",
+      "stride": "Spoofing",
+      "title": "Broker can present one workload's grant while acting for a different workload"
+    },
+    {
+      "id": "T13",
+      "stride": "Spoofing",
+      "title": "Operator-chosen issuer identifier can collide with another platform's issuer"
+    },
+    {
+      "id": "T14",
+      "stride": "InformationDisclosure",
+      "title": "Error codes turn FetchWAG into an oracle for identity and audience allow-lists"
+    },
+    {
+      "id": "T15",
+      "stride": "InformationDisclosure",
+      "title": "Omitting spiffe_id enumerates every entitled identity plus operator hints and the default identity"
+    },
+    {
+      "id": "T16",
+      "stride": "InformationDisclosure",
+      "title": "WAG claims hand internal workload naming and attestation attributes to any audience the caller names"
+    },
+    {
+      "id": "T17",
+      "stride": "InformationDisclosure",
+      "title": "Broker reference error reasons let a broker enumerate which workloads exist and are still running"
+    },
+    {
+      "id": "T18",
+      "stride": "InformationDisclosure",
+      "title": "Publicly published WAG metadata and JWK Set may expose non-WAG trust domain keys and rotation state"
+    },
+    {
+      "id": "T19",
+      "stride": "ElevationOfPrivilege",
+      "title": "Audience string normalisation mismatch between issuer policy and authorization server"
+    },
+    {
+      "id": "T20",
+      "stride": "InformationDisclosure",
+      "title": "Node proxy broker forwards a workload's access token to an unintended origin on redirect"
+    },
+    {
+      "id": "T21",
+      "stride": "Tampering",
+      "title": "Adding a key to the published WAG JWK Set lets an attacker forge grants for any workload"
+    },
+    {
+      "id": "T22",
+      "stride": "ElevationOfPrivilege",
+      "title": "The grant does not name the target resource, so one grant buys tokens for anything at that audience"
+    },
+    {
+      "id": "T23",
+      "stride": "InformationDisclosure",
+      "title": "A node-proxy broker accumulates grants and access tokens for every workload on the node"
+    },
+    {
+      "id": "T24",
+      "stride": "Spoofing",
+      "title": "A local process can impersonate the Workload Endpoint and collect audiences or serve attacker grants"
+    },
+    {
+      "id": "T25",
+      "stride": "DenialOfService",
+      "title": "Unavailable issuer metadata stops every authorization server from verifying grants"
+    },
+    {
+      "id": "T26",
+      "stride": "Repudiation",
+      "title": "Grants name the logical workload, so actions at the authorization server cannot be pinned to an instance"
+    }
+  ]
+}

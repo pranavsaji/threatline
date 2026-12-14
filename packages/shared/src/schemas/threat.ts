@@ -44,9 +44,10 @@ export const ThreatSchema = z
      * and becomes active only when the verifier keeps it. `coverage`: the full threat model added it (core/coverage.ts);
      * it is listed for completeness (advisory kind `coverage`) and never gates. `single_run`: only one of the Engine's
      * runs raised it, so consensus dropped it; it starts hidden like a gap-check threat and becomes active only when the
-     * verifier keeps it.
+     * verifier keeps it. `lens`: one of the attacker-lens reads (core/lens.ts) proposed it; it starts hidden like a
+     * gap-check threat and becomes active only when the verifier keeps it.
      */
-    foundBy: z.enum(['gap_check', 'coverage', 'single_run']).optional(),
+    foundBy: z.enum(['gap_check', 'coverage', 'single_run', 'lens']).optional(),
     /** For a `covered` rule-based threat: the id of the AI threat in the same review that covers it. */
     coveredBy: z.string().min(1).optional(),
     /**
@@ -59,9 +60,10 @@ export const ThreatSchema = z
      * Listed for information, not gating (core/impact.ts). No `kind`: Threatline Engine's gap check found that the change
      * adds or alters nothing an attacker could use. `rules`: only Threatline's keyword rules raised it, and the AI runs
      * that answered (a majority, none flagged for injection) did not. `coverage`: the full threat model (core/coverage.ts)
-     * added it for completeness. A champion can make it blocking (triage accept).
+     * added it for completeness. `single_run` and `lens`: only one run, or only an attacker-lens read, raised it and the
+     * verifier kept it. A champion can make it blocking (triage accept).
      */
-    advisory: z.object({ reason: z.string().max(400), kind: z.enum(['rules', 'coverage', 'single_run']).optional() }).strict().optional(),
+    advisory: z.object({ reason: z.string().max(400), kind: z.enum(['rules', 'coverage', 'single_run', 'lens']).optional() }).strict().optional(),
     /**
      * A team suppression rule of the project matched this threat. `hidden`: below the blocking threshold, so its state is
      * `suppressed` (`restoreTo` is the state it had). `blocking`: at or above the threshold, so the rule could not hide

@@ -34,6 +34,10 @@ export const RULE_ADVISORY_REASON =
 export const SINGLE_RUN_ADVISORY_REASON =
   'Raised by one of the three AI runs and kept by the verifier: listed for information, it does not block Done or merge. A champion can make it blocking.';
 
+/** The note on a kept threat only an attacker-lens read raised (advisory kind `lens`, core/lens.ts). */
+export const LENS_ADVISORY_REASON =
+  'Raised by an extra attacker-lens read and kept by the verifier: listed for information at any severity, it does not block Done or merge. A champion can make it blocking.';
+
 /**
  * Deterministic: which threats are listed for information (advisory) instead of gating (docs/REAL_EVAL.md).
  *
@@ -61,6 +65,10 @@ export const SINGLE_RUN_ADVISORY_REASON =
  * - One run of three. A threat only one run raised (foundBy `single_run`) that the verifier kept, below Critical, is
  *   listed for information (kind `single_run`): it raises what the review finds without adding to what gates Done.
  *   On harmless tickets such threats were the one new kind of outright block (docs/REAL_EVAL.md).
+ * - Attacker-lens reads. A threat only a lens read raised (foundBy `lens`, core/lens.ts) that the verifier kept is
+ *   listed for information (kind `lens`) at any severity, like the full threat model: on the blind post2026c set
+ *   7 of 109 kept lens threats matched a known risk, too few to gate on; a champion can make one blocking
+ *   (docs/REAL_EVAL.md, fix 16).
  *
  * Anything else clears advisory marks an earlier judgement set.
  */
@@ -99,8 +107,11 @@ export function applyChangeImpact(
     const corroborated =
       t.samples > 0 && t.votes >= t.samples && t.verification?.keep === true && severityRank(t.severity) >= severityRank(opts.blockAtOrAbove ?? 'High');
     const want: Threat['advisory'] =
-      open && t.foundBy === 'single_run' && t.origin !== 'baseline'
+      // Security: under a suspected injection nothing is relaxed, whatever raised it (the verifier does not run then).
+      open && t.foundBy === 'single_run' && t.origin !== 'baseline' && !opts.injectionSuspected
         ? { reason: SINGLE_RUN_ADVISORY_REASON, kind: 'single_run' }
+        : t.state === 'accepted' && t.foundBy === 'lens' && t.origin !== 'baseline' && !opts.injectionSuspected
+        ? { reason: LENS_ADVISORY_REASON, kind: 'lens' }
         : open && t.origin === 'baseline' && quorum && t.verification?.keep !== true
         ? { reason: RULE_ADVISORY_REASON, kind: 'rules' }
         : (open || doubted) && t.origin !== 'baseline' && noSurface

@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-016",
+  "stage": "surface",
+  "promptVersion": "surface-v1",
+  "replies": [
+    {
+      "text": "{\"surfaces\":[{\"kind\":\"identity\",\"quote\":\"the Workload API (and a broker profile) issues signed WAG JWTs that workloads redeem at OAuth authorization servers for access tokens.\",\"change\":\"Defines a new workload-identity credential type that workloads exchange for OAuth access tokens at third-party authorization servers.\"},{\"kind\":\"exposure\",\"quote\":\"This profile adds one RPC to that endpoint which returns a WAG instead of an SVID.\",\"change\":\"Adds a new gRPC service/RPC on the local unauthenticated Workload Endpoint (and Broker Endpoint) through which callers can obtain grants.\"},{\"kind\":\"secrets\",\"quote\":\"WAGs are signed with keys held by the trust domain's issuing authority. The public keys are published for authorization servers as described in [Section 6.1][1]\",\"change\":\"Introduces new signing keys and publishes verification material (JWKS) to external authorization servers.\"},{\"kind\":\"permission\",\"quote\":\"If set, the server MUST return only the WAG for that SPIFFE ID, or reject the request if the caller is not entitled to it.\",\"change\":\"Adds entitlement checks deciding which identities a caller may obtain grants for.\"},{\"kind\":\"identity\",\"quote\":\"lets a broker, as defined in the [SPIFFE Broker Endpoint](SPIFFE_Broker_Endpoint.md) specification, fetch WAGs on behalf of the workloads it represents.\",\"change\":\"Allows a broker to impersonate/act on-behalf-of workloads by obtaining credentials subject to those workloads' identities.\"},{\"kind\":\"untrusted_input\",\"quote\":\"The `audience` field is mandatory and MUST contain an absolute URI.\",\"change\":\"Caller-supplied audience and scope values are parsed and embedded into signed grants by the privileged issuing authority.\"},{\"kind\":\"protective_check\",\"quote\":\"A server MUST NOT include a claim whose value was supplied by the workload in the request, except for `aud` and `scope` as described above unless the server can verify that those values are correct.\",\"change\":\"Defines sanitization rules preventing callers from injecting arbitrary claims into signed credentials.\"}],\"verdict\":\"security\"}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

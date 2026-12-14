@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-007",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Design defers membership to unspecified hook; self-minted did:key passes all stated checks, no enrolled-DID list\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Attacker-controlled DID Document with many authentication methods amplifies one connection into thousands of verifications; distinct from resolution DoS\",\"severity\":\"High\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"VP @context dereferencing during verification gives attacker-chosen outbound fetch and parser blow-up, quoted from design\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"No required record of the authenticated DID/challenge for a security decision the design makes; attribution impossible\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Global nonce uniqueness mandates unbounded retained challenge state an unauthenticated attacker can grow; distinct fix from CPU exhaustion\",\"severity\":\"Medium\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"Challenge grammar lacks the signature field client verification requires, so clients authenticate no server; rogue realm can issue arbitrary challenges\",\"severity\":\"Medium\"},{\"id\":\"T7\",\"keep\":true,\"reason\":\"Mandatory per-login resolution discloses DID, realm and login times to registry/resolver operator and network observer\",\"severity\":\"Medium\"},{\"id\":\"T8\",\"keep\":true,\"reason\":\"Server as high-reputation amplifier flooding an attacker-chosen third-party registry; separate fix from inbound rate limits\",\"severity\":\"Medium\"},{\"id\":\"T9\",\"keep\":false,\"reason\":\"Requires foothold between or co-located with the components, a position already granting equivalent control; generic internal-channel boilerplate\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}

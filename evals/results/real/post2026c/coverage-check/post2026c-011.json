@@ -1,0 +1,11 @@
+{
+  "caseId": "post2026c-011",
+  "stage": "coverage-check",
+  "promptVersion": "coverage-check-v2",
+  "replies": [
+    {
+      "text": "{\"verdicts\":[{\"id\":\"T1\",\"keep\":true,\"reason\":\"Unrestricted URI scheme in a link clients render; javascript:/file: can execute in Electron clients.\",\"severity\":\"High\"},{\"id\":\"T2\",\"keep\":true,\"reason\":\"Design explicitly reuses well-known support shape; room-set contacts gaining server-level trust is specific.\",\"severity\":\"Medium\"},{\"id\":\"T3\",\"keep\":true,\"reason\":\"Design has bots resolving support_page fallback; attacker-chosen URL gives SSRF from bot's network.\",\"severity\":\"Medium\"},{\"id\":\"T4\",\"keep\":true,\"reason\":\"Design itself notes appeal path does not propagate; misrouted appeals to unrelated room operator.\",\"severity\":\"Medium\"},{\"id\":\"T5\",\"keep\":true,\"reason\":\"Design declares open extension of contact fields without schema; attacker keys flow into consumers.\",\"severity\":\"Low\"},{\"id\":\"T6\",\"keep\":true,\"reason\":\"No record of which single-state-key revision a bot acted on when routing reports.\",\"severity\":\"Low\"}]}",
+      "modelId": "claude-opus-5"
+    }
+  ]
+}
