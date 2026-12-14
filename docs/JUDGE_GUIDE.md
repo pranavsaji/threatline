@@ -113,12 +113,15 @@ that ran the rule.
 
 ## Without a Jira site
 
+To look before installing anything: [pranavsaji.github.io/threatline](https://pranavsaji.github.io/threatline/) is the
+real interface on fixed sample data, in your browser (no Jira site, no AI call, nothing gates).
+
 Everything above runs against fixture data in a local preview, no Atlassian site needed:
 
 ```bash
 pnpm install
 pnpm --filter @threatline/core-ui dev --port 5179   # then open http://localhost:5179/?state=ready (or ?view=admin, ?view=posture)
-pnpm test                                           # 2,546 tests in 204 files, including accessibility checks
+pnpm test                                           # 2,547 tests in 204 files, including accessibility checks
 pnpm threatline sign-demo                           # sign an attestation, then show that one changed character fails
 pnpm threatline eval --llm recorded --subset 30     # replay the recorded eval offline
 ```

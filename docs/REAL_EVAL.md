@@ -6,7 +6,7 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-14, final code: fixes 1–16, the full threat model and its check)
+## Results (2026-12-14, final code: fixes 1–17, the full threat model and its check)
 
 Re-measured on 2026-12-14 with [fix 15](#fix-15-the-security-surface-check-2026-12-14), the security surface check, on every
 set; the 25 KEPs of the real designs and the kep2026 set were rebuilt at 30,000 characters, what production reads of
@@ -516,7 +516,26 @@ verifier, full threat model and its check live):
 No lens threat blocks on any set (3.4 to 3.8 listed per design on the headline sets, none Critical). The two neutral designs that no longer block are re-run variance, not the lens reads:
 the re-run verifier lowered one Critical to an advisory High (neutral-021) and one High to Medium (neutral-024). The
 cost is noise: about four more threats per harmless design, listed for information and folded in the panel under the
-threats that do not block Done.
+threats that do not block Done. Fix 17 (below) removes most of it.
+
+### Fix 17: no attacker-lens threats on a change with no security surface (2026-12-14)
+
+Of the harmless designs above, 35 of 46 were judged by both reads of the security surface check to touch no security
+surface, and each still listed 3.6 to 3.9 attacker-lens threats, for information only. No design of any security set
+(positive, expert, kep2026, post2026, post2026b, post2026c) has been judged that way, so on such a change a lens threat
+is noise by construction. Fix 17 lists none there: the lens reads still run and the verifier still reads their
+threats (so the recorded reviews replay unchanged), but a kept one stays hidden with the reason "Kept, but not listed:
+two independent checks found no security surface in this change" (`LENS_NO_SURFACE_NOTE`, core/verify.ts).
+Measured by replaying the same recorded reviews, no model call:
+
+| Set | Threats shown per design: before fix 16 | fix 16 | **fix 17** | Blocked |
+| --- | --- | --- | --- | --- |
+| neutral2 (held out): 21 security-neutral 2026 designs | 8.6 | 13.1 | **9.8** | 2 of 21, unchanged |
+| neutral: 25 security-neutral 2026 KEPs | 9.8 | 13.3 | **10.9** | 6 of 25, unchanged |
+
+Every security set replays exactly as before (`evals/runner/headline.test.ts`), so recall is unchanged. The single-run
+and gap-check threats on these designs (1.6 to 2.3 and 1.7 to 2.2 per design) are left as they are: unlike the lens threats,
+they predate the surface check, and no marks show they are noise.
 
 ## Against the experts, blind: what is expert level?
 

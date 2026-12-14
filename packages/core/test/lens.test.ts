@@ -13,6 +13,7 @@ import {
   isGapCandidate,
   LENS_ADVISORY_REASON,
   LENS_CAP_NOTE,
+  LENS_NO_SURFACE_NOTE,
   lensCandidatesOf,
   normalizeFact,
   type Sample,
@@ -139,6 +140,21 @@ describe('the attacker-lens reads (Threatline Engine, beside the gap check)', ()
     // A second verification lists no more: the cap counts lens threats already listed.
     const again = applyVerification(verified, verified.map((t) => ({ threatId: t.id, keep: true, reason: 'real' })), { injectionSuspected: false, rules: true }).threats;
     expect(again.filter((t) => t.foundBy === 'lens' && t.state === 'accepted')).toHaveLength(MAX_LENS_SHOWN);
+  });
+
+  it('lists no kept lens threat on a change with no security surface, and says why; a security surface lists them', () => {
+    const threats = agreed();
+    const { candidates } = lensCandidatesOf([model([leak]), null, null], { review, bundle, threats, samples });
+    expect(candidates).toHaveLength(1);
+    const all = [...threats, ...candidates];
+    const keepAll = all.map((t) => ({ threatId: t.id, keep: true, reason: 'real' }));
+    const none = applyVerification(all, keepAll, { injectionSuspected: false, rules: true, surface: { surface: 'none' } }).threats.find((t) => t.foundBy === 'lens')!;
+    expect(none.state).toBe('dismissed');
+    expect(none.verification?.reason.startsWith(LENS_NO_SURFACE_NOTE)).toBe(true);
+    for (const surface of [{ surface: 'security' as const }, null, undefined]) {
+      const lens = applyVerification(all, keepAll, { injectionSuspected: false, rules: true, surface }).threats.find((t) => t.foundBy === 'lens')!;
+      expect(lens.state).toBe('accepted');
+    }
   });
 
   it('an advisory mark of the lens kind never relaxes a threat the lenses did not raise', () => {

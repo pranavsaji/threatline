@@ -111,18 +111,21 @@ export async function engineVerify(deps: Pick<PipelineDeps, 'llm' | 'policy'>, t
 
 /** Why a kept attacker-lens threat is not listed. */
 export const LENS_CAP_NOTE = `Kept, but only the ${MAX_LENS_SHOWN} most severe attacker-lens threats are listed.`;
+/** Why no kept attacker-lens threat is listed on a change the security surface check found touches no security surface. */
+export const LENS_NO_SURFACE_NOTE = 'Kept, but not listed: two independent checks found no security surface in this change.';
 
 /**
- * The attacker-lens candidates this verification may list: those kept on clean sources, at most MAX_LENS_SHOWN of
- * them, most severe first, in list order among equals; lens threats already listed by an earlier verification count.
+ * The attacker-lens candidates this verification may list: those kept on clean sources, at most `limit` of them
+ * (MAX_LENS_SHOWN, or none on a change with no security surface), most severe first, in list order among equals; lens
+ * threats already listed by an earlier verification count.
  */
-function lensWithinCap(threats: readonly Threat[], byId: ReadonlyMap<string, Verdict4>, tainted?: ReadonlySet<string>): Set<string> {
+function lensWithinCap(threats: readonly Threat[], byId: ReadonlyMap<string, Verdict4>, tainted: ReadonlySet<string> | undefined, limit: number): Set<string> {
   const listed = threats.filter((t) => t.foundBy === 'lens' && (t.state === 'accepted' || t.state === 'needs_human')).length;
   const kept = threats
     .map((t, n) => ({ t, n }))
     .filter(({ t }) => isGapCandidate(t) && t.foundBy === 'lens' && byId.get(t.id)?.keep === true && !t.citations.some((c) => tainted?.has(c.factId)))
     .sort((a, b) => severityRank(b.t.severity) - severityRank(a.t.severity) || a.n - b.n);
-  return new Set(kept.slice(0, Math.max(0, MAX_LENS_SHOWN - listed)).map(({ t }) => t.id));
+  return new Set(kept.slice(0, Math.max(0, limit - listed)).map(({ t }) => t.id));
 }
 
 /**
@@ -138,13 +141,24 @@ function lensWithinCap(threats: readonly Threat[], byId: ReadonlyMap<string, Ver
 export function applyVerification(
   threats: readonly Threat[],
   verdicts: readonly Verdict4[],
-  opts: { injectionSuspected: boolean; taintedFacts?: ReadonlySet<string>; blockAtOrAbove?: Severity; rules?: boolean },
+  opts: {
+    injectionSuspected: boolean;
+    taintedFacts?: ReadonlySet<string>;
+    blockAtOrAbove?: Severity;
+    rules?: boolean;
+    /** The security surface check's judgement (core/surface.ts): on "none", no attacker-lens threat is listed. */
+    surface?: { surface: 'none' | 'security' } | null;
+  },
 ): { threats: Threat[]; changed: Threat[] } {
   if (opts.injectionSuspected) return { threats: [...threats], changed: [] };
   const rules = opts.rules === true;
   const byId = new Map(verdicts.map((v) => [v.threatId, v]));
   const changed = new Map<string, Threat>();
-  const lensKept = lensWithinCap(threats, byId, opts.taintedFacts);
+  // Two independent reads found no security surface: the attacker-lens threats (listed for information only) would be
+  // noise by construction, so none is listed. On the harmless 2026 designs they were 3.6–3.9 per such design; no design
+  // of a security set has been judged to touch no security surface (docs/REAL_EVAL.md, fix 17).
+  const noSurface = opts.surface?.surface === 'none';
+  const lensKept = lensWithinCap(threats, byId, opts.taintedFacts, noSurface ? 0 : MAX_LENS_SHOWN);
   const next = threats.map((t) => {
     const v = byId.get(t.id);
     if (!v || !verifiable(t, rules)) return t;
@@ -158,7 +172,7 @@ export function applyVerification(
       const active = v.keep && !t.citations.some((c) => opts.taintedFacts?.has(c.factId));
       // Attacker-lens threats past the cap stay hidden, with the verifier's reason and why they are not listed.
       if (active && t.foundBy === 'lens' && !lensKept.has(t.id))
-        u = { ...t, verification: { keep: true, reason: `${LENS_CAP_NOTE} ${verification.reason}`.slice(0, 300) } };
+        u = { ...t, verification: { keep: true, reason: `${noSurface ? LENS_NO_SURFACE_NOTE : LENS_CAP_NOTE} ${verification.reason}`.slice(0, 300) } };
       else u = active ? { ...rest, state: 'accepted', verification } : { ...t, verification };
     } else if (v.keep) u = { ...t, verification };
     else if (t.citations.some((c) => opts.taintedFacts?.has(c.factId))) u = { ...t, verification };
