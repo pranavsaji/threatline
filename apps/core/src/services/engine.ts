@@ -272,11 +272,12 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   const blockAtOrAbove = policy.ok ? (await reviewPolicy(deps, policy.value, review)).blockAtOrAbove : 'Low';
   const untouched = verdicts.filter((v) => !triaged.value.has(v.threatId));
   if (untouched.length < verdicts.length) log('engine.verify_skipped_triaged', { reviewId: review.id, skipped: verdicts.length - untouched.length });
-  const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules });
   // The gap check's judgement of the change (core/impact.ts): on a change with no security impact, the threats stay
   // listed as advisory and gate nothing, except a Critical the verifier kept. Champion decisions are never touched.
-  // So are those of a change the security surface check found touches no security surface (core/surface.ts).
+  // So are those of a change the security surface check found touches no security surface (core/surface.ts), which
+  // also lists none of the attacker-lens threats (core/verify.ts).
   const { impact, surface } = await judgementsOf(deps, review);
+  const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules, surface });
   // Keyword-rule threats no answering run raised are listed for information the same way (kind `rules`).
   const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value, taintedFacts: tainted, blockAtOrAbove, surface });
   const changedIds = new Set([...verified.changed, ...relaxed.changed].map((t) => t.id));
