@@ -297,6 +297,8 @@ describe('bug 5: Show more threats and Explain report failures', () => {
     expect(await screen.findByText(/could not load more threats/i)).toBeTruthy();
     fail = false;
     await userEvent.click(screen.getByRole('button', { name: 'Show more threats' }));
+    // It has no requirement that blocks, so it joins the threats that do not block Done.
+    await userEvent.click(await screen.findByRole('button', { name: /^Show .* that (does|do) not block Done$/ }));
     expect(await screen.findByText('One more threat')).toBeTruthy();
     expect(screen.queryByText(/could not load more threats/i)).toBeNull();
   });
