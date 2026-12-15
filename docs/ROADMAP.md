@@ -36,6 +36,9 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 - **House rules** ([docs](HOUSE_RULES.md)): the organisation's own security requirements, checked on every review
   as met, not met, not applicable or unclear, quoting the design, with questions for the author when it does not say.
 - **Export** ([docs](EXPORT.md)): the threat model as Markdown and SARIF 2.1.0, scoped to the viewer.
+- **House rules for coding agents** ([docs](HOUSE_RULES.md#for-coding-agents-mcp-and-rovo)): `get-security-requirements`
+  and `get-review` return the organisation's rules, which are not met or unclear, and the questions for the author, so
+  a coding agent reads them before writing code; the Rovo agent reports them when it answers about a work item.
 
 ## Next
 
@@ -44,6 +47,5 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
    team type, but no incidents; vulnerabilities are shown since 6.0.0). When it does:
    incidents and postmortems from Opsgenie and others as review context, filtered to what each viewer may see.
 2. **Marketplace listing**, with per-site model and budget controls.
-3. **From the 2026-12-14 competitor scan**, not built yet: house rules and their results over MCP and in the Rovo agent
-   (coding agents read them before writing code, as Seezo and Prime offer); one threat model across an epic and its
-   stories (SecureFlag ThreatCanvas); a Slack digest of blocks.
+3. **From the 2026-12-14 competitor scan**, not built yet: one threat model across an epic and its stories
+   (SecureFlag ThreatCanvas); a Slack digest of blocks.

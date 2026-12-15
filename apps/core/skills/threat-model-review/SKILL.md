@@ -21,6 +21,7 @@ Call `get-security-requirements` with the work item key (for example `PAY-7`). O
 - `fileHints` are glob patterns for the code a requirement usually concerns. Use them to decide where tests belong.
 - `asvsIds` point to OWASP ASVS 5.0 requirements. `references/asvs-5-map.md` explains the chapters.
 - If `hiddenRequirements` is above zero, some requirements come from sources this person cannot open. Say so; do not guess what they are.
+- `houseRules` holds the organisation's own security rules (`rules`) and the latest review's result for each. Write the code to follow the rules. Name each result `not_met` or `unclear`, and pass on its `questions` for the author as written. House rules never block Done or merge on their own.
 
 ## 2. Before opening a pull request: check the change
 

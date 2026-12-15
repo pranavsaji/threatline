@@ -23,7 +23,8 @@ await build({
 writeFileSync('dist/package.json', JSON.stringify({ name: 'threatline-bundle', private: true, type: 'commonjs' }, null, 2));
 if (existsSync('src/prebuilt')) cpSync('src/prebuilt', 'dist', { recursive: true });
 
-// agent/prompt.md is generated from @threatline/prompts so the deployed agent and the offline evals share one prompt.
+// agent/prompt.md is generated from @threatline/prompts so the deployed agent and the offline evals share one review
+// prompt (the agent's adds only chat-only lines on answering questions, after the review instructions).
 mkdirSync('.build', { recursive: true });
 await build({ entryPoints: ['scripts/agent-prompt.ts'], outfile: '.build/agent-prompt.mjs', bundle: true, platform: 'node', format: 'esm', logLevel: 'warning' });
 const { text } = await import(pathToFileURL('.build/agent-prompt.mjs').href + `?t=${Date.now()}`);

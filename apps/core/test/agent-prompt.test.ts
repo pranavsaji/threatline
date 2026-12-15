@@ -5,6 +5,6 @@ import { agentPrompt } from '@threatline/prompts';
 
 describe('agent/prompt.md', () => {
   it('matches @threatline/prompts (run `pnpm --filter @threatline/core-app build` after editing the prompt)', () => {
-    expect(readFileSync(join(import.meta.dirname, '..', 'agent', 'prompt.md'), 'utf8')).toBe(`${agentPrompt()}\n`);
+    expect(readFileSync(join(import.meta.dirname, '..', 'agent', 'prompt.md'), 'utf8')).toBe(`${agentPrompt({ chat: true })}\n`);
   });
 });

@@ -215,7 +215,7 @@ modules:
       name: Get Threatline review
       function: getReviewFn
       actionVerb: GET
-      description: Returns Threatline's latest security review of a Jira work item - verdict and why, risk score, partial-context flag, threats with refs (T-1, T-2...) and quoted citations, and dataFlowDiagram (elements, flows, trust boundaries).
+      description: Returns Threatline's latest security review of a Jira work item - verdict and why, risk score, partial-context flag, threats with refs (T-1, T-2...) and quoted citations, dataFlowDiagram (elements, flows, trust boundaries), and house rules.
       inputs:
         issueKey:
           title: Issue key
@@ -226,7 +226,7 @@ modules:
       name: Get security requirements
       function: getRequirementsFn
       actionVerb: GET
-      description: Returns a Jira work item's security requirements with acceptance criteria, status, fix-by date, file hints, test skeletons, whether the latest pull request fixes each, and a fix brief if not. Call this before editing code.
+      description: Returns a Jira work item's security requirements (criteria, status, fix-by date, file hints, test skeletons, whether the latest pull request fixes each, fix brief) and the site's house rules with any not met or unclear. Call this before editing code.
       inputs:
         issueKey:
           title: Issue key

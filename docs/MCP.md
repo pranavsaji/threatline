@@ -8,12 +8,12 @@ as the signed-in user, with that user's Jira permissions.
 
 | Tool | What it does |
 | --- | --- |
-| `get-security-requirements` | A work item's requirements: Given/When/Then criteria, ASVS ids, status, fix-by date, file hints, and (with `testLanguage`) a test skeleton with one failing test per criterion. |
+| `get-security-requirements` | A work item's requirements: Given/When/Then criteria, ASVS ids, status, fix-by date, file hints, and (with `testLanguage`) a test skeleton with one failing test per criterion. Also `houseRules`: the organisation's own rules, which of them the latest review found not met or unclear, and the questions for the author ([house rules](HOUSE_RULES.md#for-coding-agents-mcp-and-rovo)). |
 | `check-change-risk` | Given changed paths, predicts whether the merge check would pass and why not. It scores them against the site's sensitive paths and the gate's own configuration files; the repository's Threatline settings and the destination branch's `.threatline/policy.yml` can add more, so a pass is a prediction. |
 | `get-merge-attestation` | Signs an attestation for one repository and one head commit, when the work item's verdict allows it. |
 | `verify-requirement` | Marks one requirement Verified with the pull request as evidence, as the caller, ledgered as made through an agent. It counts towards Done once a security champion confirms it or the fix check shows the change fixes it ([separation of duties](VERIFICATION.md)). |
 | `request-risk-acceptance` | Records a pending risk acceptance; a person must approve it in Jira. |
-| `get-review`, `explain-threat` | The cited threat model, and any threat explained in plain language, with what was seen before on this site (past incidents, the same threat verified or accepted elsewhere; only what the caller can open). |
+| `get-review`, `explain-threat` | The cited threat model (with the same `houseRules` block), and any threat explained in plain language, with what was seen before on this site (past incidents, the same threat verified or accepted elsewhere; only what the caller can open). |
 | `posture-summary` | Open requirements by severity, acceptances that expire soon, and how accurate Threatline has been here over 90 days ([accuracy](ACCURACY.md)). |
 
 What an agent can never do: approve or reject an acceptance, dismiss a threat, mark anything Not applicable, override
