@@ -1,4 +1,4 @@
-import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineLensReads, engineSurfaceCheck, engineVerify, lensCandidatesOf, requirementsFor, type ChangeImpact, type SurfaceJudgement, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
+import { applyChangeImpact, applyCoverageCheck, applyVerification, engineAgentRun, engineCoverage, engineCoverageCheck, wantsFullModel, engineExtract, engineGapCheck, engineHouseRules, engineLensReads, engineSurfaceCheck, engineVerify, lensCandidatesOf, requirementsFor, type ChangeImpact, type SurfaceJudgement, type Extracted, type Sample, type Usage, policyForProjects, projectOfIssueKey } from '@threatline/core';
 import { appError, err, ok, ThreatSchema, type ContextBundle, type Result, type Review, type SitePolicy, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
@@ -10,6 +10,7 @@ import { isLicensed, licenseRefusal } from './license.js';
 import { opsAlert } from './ops-alert.js';
 import { isTransientCode } from '../consumers/retry.js';
 import { commentOnSettle } from './verdict-comment.js';
+import { HOUSE_RULES_STAGE, readHouseRules } from './house-rules.js';
 
 type EngineJob = Extract<ReviewJob, { kind: 'engine' }>;
 const voidOk = (): Result<void> => ok(undefined);
@@ -475,12 +476,23 @@ async function gapCheck(deps: CoreDeps, review: Review, stageDeps: Parameters<ty
   if (!bundle.ok) return bundle;
   // The security surface check reads only the design, and the attacker-lens reads only the design and the threats the
   // runs agreed on, so both run beside the gap check in the same job (no extra wait).
-  const [g, sc, lensAnswers] = await Promise.all([
+  // The site's house rules (docs/HOUSE_RULES.md) read only the design too, so their check runs here as well, once per
+  // review and only when the site has rules. It is listed for information and changes no threat and no gate.
+  const [rules, rulesDone] = await Promise.all([readHouseRules(deps), deps.reviews.stage(review.id, HOUSE_RULES_STAGE)]);
+  const checkRules = rules.length > 0 && !(rulesDone.ok && (rulesDone.value?.status === 'done' || rulesDone.value?.status === 'failed'));
+  const [g, sc, lensAnswers, hr] = await Promise.all([
     engineGapCheck(stageDeps, review, bundle.value, threats.value, samples.value, usage),
     engineSurfaceCheck(stageDeps, review, bundle.value, usage),
     engineLensReads(stageDeps, review, bundle.value, threats.value, usage),
+    checkRules ? engineHouseRules(stageDeps, review, bundle.value, rules, usage) : Promise.resolve(null),
   ]);
   await record(deps, review, before, usage);
+  if (hr) {
+    if (!hr.ok && hr.error.code === 'budget') await tokenBudgetReached(deps, review, 'house-rules check', cap);
+    await deps.reviews.saveStage(review.id, HOUSE_RULES_STAGE, hr.ok ? 'done' : 'failed', hr.ok ? hr.value : undefined, hr.ok ? undefined : hr.error.code);
+    await trace(deps, review.id, 'house_rules', hr.ok ? 'done' : 'failed', hr.ok ? `${hr.value.results.filter((r) => r.status === 'not_met').length} of ${rules.length} house rule(s) not met` : hr.error.code);
+    log('engine.house_rules', { reviewId: review.id, rules: rules.length, ok: hr.ok, ...(hr.ok ? { notMet: hr.value.results.filter((r) => r.status === 'not_met').length, unclear: hr.value.results.filter((r) => r.status === 'unclear').length } : { code: hr.error.code }) });
+  }
   // The lens reads' leads are candidates like the gap check's (hidden until the verifier keeps one), minus any the gap
   // check or a single run already proposed. A failed read only means fewer candidates.
   const lens = lensCandidatesOf(lensAnswers, { review, bundle: bundle.value, threats: threats.value, samples: samples.value, taken: g.ok ? g.value.candidates : [] });

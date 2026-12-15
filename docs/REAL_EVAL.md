@@ -577,10 +577,48 @@ isolation", "separately granted permissions combine"). kep-019's plugin path hij
 that the judge had already matched. The full table, with the judge's reason for each, is at the end of
 `evals/results/2026-12-03-real-positive.md`.
 
+## A third-party model's marks on the fixed 50 (2026-12-14)
+
+Every marker so far was a Claude model, like the engine. As an outside opinion before any human marks,
+the fixed, blind 50 that the marking page asks people for first (`evals/results/real/human-first50.json`) was marked
+by a model from another vendor: **Meta's Llama 3.1 8B**, run locally through Ollama.
+
+- It used the same rubric as the Claude markers (real, duplicate or noise; severity right, too high or too low).
+- It saw the design text, the earlier threats in the same list, and the threat. It never saw the stratum, the gate
+  state or any other marker's view.
+- Each threat was marked three times with different seeds, and the majority was kept.
+- The marks are in `evals/results/real/third-party-marks.json`. `node scripts/third-party-marks.mjs` reruns it (free,
+  local), and `node scripts/third-party-compare.mjs` rebuilds this table. These are model marks, never written to the
+  marking page's human `marks`.
+
+| Stratum | Marked | Llama: real | Llama: severity too high (of real) | Claude consensus: real (where marked) |
+| --- | --- | --- | --- | --- |
+| Block Done outright | 20 | 19 (95%) | 19 of 19 | 16 of 20 (80%) |
+| Wait for a champion | 10 | 10 (100%) | 8 of 10 | 2 of 9 (22%) |
+| Full threat model, kept by its check | 8 | 8 (100%) | 6 of 8 | 3 of 5 (60%) |
+| Full threat model, dropped by its check | 7 | 5 (71%) | 2 of 5 | 1 of 5 (20%) |
+| Shown on harmless tickets | 5 | 3 (60%) | 2 of 3 | 0 of 5 (0%) |
+| **All 50** | 50 | 45 (90%) | 37 of 45 | 22 of 44 (50%) |
+
+The Llama marks agree with the Claude consensus on real versus not real for 25 of the 44 threats both marked (57%).
+Read this as a lenient outside opinion, **not** a better precision figure:
+
+- Llama 3.1 8B called almost everything real, including a process item ("test and lint checklist left unchecked") and
+  3 of the 5 threats shown on harmless tickets, which all three Claude markers called noise.
+- It ranks the strata the same way, though. The threats that block outright and the ones the full model's check
+  kept are the most often real. Harmless tickets and the check's drops are the least.
+- The one signal it adds: it called the severity **too high on 37 of the 45** it called real, including all 19
+  blocking threats. The Claude consensus called it too high on 8 of the 22 it called real here (5 of 16 blocking),
+  and on 126 of 383 across every marked threat. Both point the same way: severity is where Threatline overstates,
+  and the human marks should check it first.
+- A small local model is a weak marker. A stronger model from another vendor, and people, are still needed. **Human
+  marks: 0 of 50.**
+
 ## Caveats
 
 - **The judge and the markers are models.** Recall is graded by `claude-sonnet-5`, precision marked by three models
-  ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)); no person has marked these yet. The
+  ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)), and the fixed 50 also by a model from
+  another vendor ([Llama 3.1 8B](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)); no person has marked these yet. The
   marking page now starts with a fixed, blind, stratified 50 (20 blocking outright, 10 waiting for a champion, 8 the
   full threat model's check kept, 7 it dropped, 5 on harmless tickets; `evals/results/real/human-first50.json`), and
   `node scripts/human-marks.mjs <exported marks>` scores them by stratum.

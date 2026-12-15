@@ -1,9 +1,9 @@
-import { panelDelivery, panelDiff, panelEnrich, panelGet, panelRerun, panelStatus, panelThreats, panelWhatIf, threatExplain, type Viewer } from './panel.js';
+import { panelDelivery, panelDiff, panelEnrich, panelGet, panelRerun, panelStatus, panelThreats, panelWhatIf, panelExport, threatExplain, type Viewer } from './panel.js';
 import { fixCheckConfirm, requirementsConfirm, requirementsCreate, requirementsSetStatus } from './requirements.js';
 import { panelMemory } from './memory.js';
 import { reviewConfirm, threatsTriage } from './threats.js';
 import { confluencePublish } from './confluence.js';
-import { adminGetPolicy, adminInstallGate, adminProjectStatuses, adminPurgeProject, adminResumeReviews, adminRuns, adminSeed, adminSetNotifications, adminSetPolicy, adminSetupStatus, adminUsage, adminWarnOnly, adminWarnOnlyEnd } from './admin.js';
+import { adminGetHouseRules, adminSetHouseRules, adminGetPolicy, adminInstallGate, adminProjectStatuses, adminPurgeProject, adminResumeReviews, adminRuns, adminSeed, adminSetNotifications, adminSetPolicy, adminSetupStatus, adminUsage, adminWarnOnly, adminWarnOnlyEnd } from './admin.js';
 import { adminChampionGroupStatus } from './setup-groups.js';
 import { adminRoles } from './admin-roles.js';
 import { acceptanceDecide, acceptanceRequest, acceptanceRevoke, breakGlassOverride, overrideConfirm } from './acceptances.js';
@@ -41,6 +41,7 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'panel.memory': (deps, v) => panelMemory(deps, v),
     'panel.diff': (deps, v, payload) => panelDiff(deps, v, payload),
     'panel.whatIf': (deps, v, payload) => panelWhatIf(deps, v, payload),
+    'panel.export': (deps, v) => panelExport(deps, v),
     'threat.explain': (deps, v, payload) => threatExplain(deps, v, payload as { reviewId?: unknown; threatId?: unknown }),
     'requirements.create': (deps, v, payload) => requirementsCreate(deps, v, payload),
     'requirements.setStatus': (deps, v, payload) => requirementsSetStatus(deps, v, payload),
@@ -62,6 +63,8 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'admin.runs': (deps, v) => adminRuns(deps, { accountId: v.accountId }),
     'admin.usage': (deps, v) => adminUsage(deps, { accountId: v.accountId }),
     'admin.setNotifications': (deps, v, payload) => adminSetNotifications(deps, { accountId: v.accountId }, payload),
+    'admin.getHouseRules': (deps, v) => adminGetHouseRules(deps, { accountId: v.accountId }),
+    'admin.setHouseRules': (deps, v, payload) => adminSetHouseRules(deps, { accountId: v.accountId }, payload),
     'admin.installGate': (deps, v) => adminInstallGate(deps, { accountId: v.accountId }, env.gateExtensionKey?.() ?? null),
     'admin.projectStatuses': (deps, v, payload) => adminProjectStatuses(deps, { accountId: v.accountId }, payload),
     'posture.get': (deps, v, payload) => postureGet(deps, { accountId: v.accountId }, payload as { project?: unknown; team?: unknown }),

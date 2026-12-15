@@ -108,6 +108,8 @@ export interface PanelApi {
   /** A security champion confirms a requirement someone else marked Verified (docs/VERIFICATION.md). */
   confirmVerification?(requirementId: string): Promise<Requirement | ApiError>;
   publish(): Promise<{ pageId: string; url: string; created: boolean } | ApiError>;
+  /** The latest review's threat model as Markdown and SARIF 2.1.0, scoped to this viewer (docs/EXPORT.md). */
+  exportModel?(): Promise<{ name: string; markdown: string; sarif: string; hiddenThreats: number } | ApiError>;
   requestAcceptance(input: AcceptanceInput): Promise<{ acceptanceId: string; needsApprover: 'none' | 'tech_lead' | 'champion'; entryHash: string } | ApiError>;
   decideAcceptance(acceptanceId: string, decision: 'approve' | 'reject', note?: string): Promise<{ state: AcceptanceState; entryHash: string } | ApiError>;
   revokeAcceptance(acceptanceId: string, reason: string): Promise<{ entryHash: string } | ApiError>;
@@ -156,6 +158,7 @@ export function panelApiOver(invoke: Invoke): PanelApi {
     confirmFix: (requirementId) => invoke('fixCheck.confirm', { requirementId }),
     confirmVerification: (requirementId) => invoke('requirements.confirm', { requirementId }),
     publish: () => invoke('confluence.publish'),
+    exportModel: () => invoke('panel.export'),
     requestAcceptance: (input) => invoke('acceptance.request', { ...input }),
     decideAcceptance: (acceptanceId, decision, note) => invoke('acceptance.decide', { acceptanceId, decision, ...(note ? { note } : {}) }),
     revokeAcceptance: (acceptanceId, reason) => invoke('acceptance.revoke', { acceptanceId, reason }),
@@ -213,6 +216,10 @@ export interface AdminApi {
   resumeReviews(): Promise<{ resumed: true; entryHash: string } | ApiError>;
   /** Leave a key out to keep it; null turns it off. */
   setNotifications(n: { ops?: OpsConfig | null; digest?: DigestConfig | null }): Promise<{ ops: OpsConfig | null; digest: DigestConfig | null } | ApiError>;
+  /** House rules (docs/HOUSE_RULES.md): the site's own security requirements, numbered R1… as reviews check them. */
+  getHouseRules?(): Promise<{ rules: Array<{ id: string; text: string }>; max: number } | ApiError>;
+  /** Replaces the list; empty turns the check off. */
+  setHouseRules?(rules: string[]): Promise<{ rules: Array<{ id: string; text: string }>; max: number } | ApiError>;
   projectStatuses(projectKey: string): Promise<{ projectKey: string; statuses: string[] } | ApiError>;
   /** Adds the Done gate to the guarded transition in each enabled project's workflows, as the calling admin. */
   installGate(): Promise<GateInstallDto | ApiError>;
@@ -269,6 +276,8 @@ export function adminApiOver(invoke: Invoke): AdminApi {
     usage: () => invoke('admin.usage'),
     resumeReviews: () => invoke('admin.resumeReviews'),
     setNotifications: (n) => invoke('admin.setNotifications', { ...n }),
+    getHouseRules: () => invoke('admin.getHouseRules'),
+    setHouseRules: (rules) => invoke('admin.setHouseRules', { rules }),
     projectStatuses: (projectKey) => invoke('admin.projectStatuses', { projectKey }),
     installGate: () => invoke('admin.installGate'),
     ledgerProof: (seq) => invoke('ledger.proof', { seq }),

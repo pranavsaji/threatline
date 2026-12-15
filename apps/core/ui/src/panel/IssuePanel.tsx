@@ -21,6 +21,7 @@ import { SampleReview } from './SampleReview.js';
 import { ThreatCard } from './ThreatCard.js';
 import { Repeats } from './Repeats.js';
 import { MakeBlocking, NoSecurityImpact } from './NoSecurityImpact.js';
+import { HouseRules } from './HouseRules.js';
 import { blockingThreatIds, foldRepeats, splitMinor } from './fold-repeats.js';
 import { pollMs, RERUN_WAIT_MS, rerunLanded, rerunWaitOf, viewOf, type RerunWait } from './states.js';
 import { useInFlight } from '../components/in-flight.js';
@@ -398,6 +399,7 @@ export function IssuePanel({ api }: { api: PanelApi }) {
             </SectionMessage>
           )}
           <NoSecurityImpact threats={threats} />
+          <HouseRules houseRules={dto.houseRules} />
           <ShippedWhileOpen delivery={delivery} />
           <OpenVulnerabilities delivery={delivery} />
           <Tabs id="threatline-tabs">

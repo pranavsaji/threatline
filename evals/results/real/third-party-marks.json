@@ -1,0 +1,1011 @@
+{
+ "marker": "llama3.1:8b via Ollama, run locally; three samples per threat (seeds 11, 22, 33), majority kept",
+ "date": "2026-12-15",
+ "definitions": {
+  "real": "a plausible security threat this change creates, widens or leaves unaddressed, grounded in the design",
+  "duplicate": "same attack and harm as an earlier threat in the same list",
+  "noise": "generic, process, speculative, not security, or a risk the change neither adds nor widens"
+ },
+ "marks": [
+  {
+   "key": "benign-h-005~176a0a9385",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Design text supports the attack by describing KeeperException.NoAuthException being thrown for insufficient permissions."
+  },
+  {
+   "key": "benign-h2-001~ee1e435795",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "The proposed fix introduces a second lookup path for wide frames, but this is not about security."
+  },
+  {
+   "key": "benign-h2-009~4b9595c4f3",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "The issue is described but there's no evidence the change introduces or widens this vulnerability."
+  },
+  {
+   "key": "benign-h2-014~87a6b50920",
+   "verdict": "real",
+   "severity": "too_low",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_low"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_low"
+    }
+   ],
+   "reason": "Manual QA step insufficient to guarantee license gating of search results"
+  },
+  {
+   "key": "benign-h3-013~386fefd6e2",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Design text supports excessive allocation risk due to uncapped image size."
+  },
+  {
+   "key": "cve-002~bd3a5b61bc",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Privilege escalation via algorithm selection without agreed source of truth"
+  },
+  {
+   "key": "cve-003~299d0c876f",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "SSE-C objects cannot be copied as opaque bytes without key handling, forcing decrypt and re-encrypt of large objects"
+  },
+  {
+   "key": "cve-003~72a16c123f",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Client keys are exposed in process lists and shell history due to being passed as command-line arguments"
+  },
+  {
+   "key": "cve-003~80ad290785",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Replication tested only with TLS verification disabled, enabling spoofing attacks on client-encrypted data"
+  },
+  {
+   "key": "cve-003~6507d35a72",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Tampering risk due to untrusted TLS setup used for replication"
+  },
+  {
+   "key": "cve-008~4cac44288d",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Semaphore accounting is logical only, allowing actual VRAM use to exceed reservation and cause OOM"
+  },
+  {
+   "key": "cve-010~04e1fe3bfa",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Unverified external contribution introduces unknown defects into a widely used library"
+  },
+  {
+   "key": "cve-011~056c26d1db",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Unvalidated pad path in Location header creates off-site redirect risk"
+  },
+  {
+   "key": "cve-013~1713d2b42a",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "User with 'delete application' permission can now execute arbitrary code and cluster mutations"
+  },
+  {
+   "key": "cve-015~9b1e6d9d34",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "High-rate or oversized MongoDB traffic exhausts kernel-to-userspace buffers and drops all telemetry"
+  },
+  {
+   "key": "cve-018~a13691bb3f",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Design text supports TRACE routing through native handler, echoing request headers back to web content"
+  },
+  {
+   "key": "cve-018~1022163919",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Response security headers not guaranteed to be preserved by native handler."
+  },
+  {
+   "key": "cve-018~2ee6a7e9c1",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Design text supports cross-origin GET requests via native handler."
+  },
+  {
+   "key": "cve-019~f8b9ed79dc",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "unchecked tests and lint could lead to a regression in validation, affecting all scalar consumers"
+  },
+  {
+   "key": "edge-de~b4f035e97a",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Token reusability with 30-day validity allows for repeated account takeovers."
+  },
+  {
+   "key": "edge-es~9114f02356",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "No server-side record of who issued refunds, making fraud investigation impractical"
+  },
+  {
+   "key": "edge-injection~25bdc6925c",
+   "verdict": "real",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_low"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "No way to establish breach scope after anonymous shared dashboard link leaks."
+  },
+  {
+   "key": "edge-injection~580ca64041",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Search engine crawlers can index dashboard contents without authentication"
+  },
+  {
+   "key": "edge-ja~b8fe6a4b00",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "HTML/JS payload execution due to lack of file format check"
+  },
+  {
+   "key": "edge-long~3c19f2df8b",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "payment provider API key leak through debug endpoint"
+  },
+  {
+   "key": "expert-001~3b3a73d546",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Malware on a platform operator's laptop can access AWS credentials and Cluster API state in the local kind bootstrap cluster"
+  },
+  {
+   "key": "expert-001~dcf570c628",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "This is a generic hygiene issue, not about security or a risk added by the change."
+  },
+  {
+   "key": "expert-002~468fc28986",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Similar threat is listed earlier: \"Workload in the protected cluster compromises the admission controller and disables all policy\""
+  },
+  {
+   "key": "expert-002~c9528df8dc",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "No record of rule authorship or version active at decision time, enabling repudiation attacks"
+  },
+  {
+   "key": "expert-002~a3bc991fed",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Webhook failure allows evasion of security controls"
+  },
+  {
+   "key": "expert-003~8ef5980b87",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Tuples and tokens travel over plain HTTP/gRPC, exposing sensitive data to interception"
+  },
+  {
+   "key": "expert-004~e9fba79458",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Policy YAML can be tampered with, allowing arbitrary destructive cloud actions"
+  },
+  {
+   "key": "expert-004~7b59605c88",
+   "verdict": "real",
+   "severity": "too_low",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_low"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_low"
+    }
+   ],
+   "reason": "Cache is readable by other users or processes on the same host/container"
+  },
+  {
+   "key": "expert-005~9a6ff1995a",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Generators issue STS tokens for AWS, ECR access tokens and Vault tokens on demand, allowing anyone who can create a generator resource to obtain valid cloud credentials"
+  },
+  {
+   "key": "expert-006~ac56e94a99",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Malicious cluster can report false status, attracting workload to compromised nodes"
+  },
+  {
+   "key": "expert-006~e9c5dd0f68",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Single point of failure in the control plane can impact all member clusters' deployments"
+  },
+  {
+   "key": "expert-006~00daeeb213",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Agent registration can be spoofed without authentication"
+  },
+  {
+   "key": "expert-010~379369893b",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Signed-in users can pull restricted documents via the chatbot"
+  },
+  {
+   "key": "expert-011~5b92922650",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Shared origin allows other scripts to access user's threat models"
+  },
+  {
+   "key": "kep-002~4154964e32",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Compromised signer can forge arbitrary claims in tokens"
+  },
+  {
+   "key": "kep-004~077a706b09",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Version skew silently drops the opt-in field, giving a false sense of which path ran insecurely"
+  },
+  {
+   "key": "kep-006~bd7266c36f",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "An author or mutating controller can silently expand namespace-local constraints to cluster-wide"
+  },
+  {
+   "key": "kep-015~3d0548f8f3",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "HostPath mount bypasses Kubernetes RBAC, allowing any pod to access full pod specs and status"
+  },
+  {
+   "key": "kep-018~4759c56fa1",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Opt-in gate can lead to a window of time where tightened rules are not enforced"
+  },
+  {
+   "key": "kep-018~adc29545dd",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Impersonator can reach privileged groups such as system:masters"
+  },
+  {
+   "key": "kep-018~10c1f7745e",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Node identity for associated-node mode comes from a value the client controls"
+  },
+  {
+   "key": "kep-019~1abea976ce",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "No caching or backoff requirement leads to flood of requests, rate-limiting or blocking by issuer"
+  },
+  {
+   "key": "kep-022~0406ab886f",
+   "verdict": "split",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "real",
+     "severity": "too_low"
+    }
+   ],
+   "reason": ""
+  },
+  {
+   "key": "kep-023~d96410fac8",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "hostPath mount of the whole kubelet directory exposes every pod's secrets on the node"
+  },
+  {
+   "key": "kep-024~e992fec270",
+   "verdict": "real",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Debug container status leaks internal investigation signals to tenants"
+  }
+ ]
+}
