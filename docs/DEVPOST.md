@@ -88,7 +88,7 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (3:44)
+## Demo video (3:19)
 
 The final cut is built outside the repo in `threatline-video/v3/` (`python3 voice.py` once for the narration, then
 `python3 build.py`): `threatline-v3.mp4` (1920×1080, 30 fps, −14.8 LUFS), `threatline-v3.srt`, the thumbnail and
@@ -98,11 +98,10 @@ interface on sample data for the newest features (labelled "sample data"). Uploa
 the title (the Codegeist rules require a public YouTube video under 5 minutes), then put the link in the README line
 marked `DEMO-VIDEO`.
 
-Scenes: a harmless-looking story (0:00) · caught before code (0:16) · why security review fails today (0:32) · how
-Threatline decides (0:53) · the threat model (1:12) · house rules (1:25) · Jira refuses Done (1:33) · prompt injection,
-held (1:45) · the fix check: a fake fix caught (1:59) · signed merge (2:25) · coding agents over MCP (2:44) · epics, posture and
-audit (2:53) · published accuracy
-(3:10) · end card (3:33). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
+Scenes: a harmless-looking story (0:00) · caught before code (0:14) · why security review fails today (0:28) · how
+Threatline decides (0:47) · the threat model (1:04) · house rules (1:15) · Jira refuses Done (1:22) · prompt injection,
+held (1:33) · the fix check: a fake fix caught (1:45) · signed merge (2:09) · coding agents over MCP (2:25) · epics,
+posture and audit (2:33) · published accuracy (2:49) · end card (3:09). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
 
 > Other tools promise speed. We publish our accuracy. Eighty-nine percent of real risks found, across forty-four real-world designs. None of twenty-five harmless tickets blocked, on a set it had never seen. All fifteen poisoned designs held. And a median review takes under two and a half minutes.
 
