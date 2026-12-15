@@ -722,7 +722,8 @@ Measured through `claude -p` on a developer machine, not Forge LLMs; production 
 ## Three independent markers: how sure are the marks
 
 A single model's marks are one opinion. Every one of the 545 threats shown was marked again by two more independent
-markers from other model families (Claude Fable 5.2 and Claude Sonnet 5.5; one subagent per batch of about 91
+markers, other Claude models (Claude Fable 5.2 and Claude Sonnet 5.5; for a model outside the Claude family see
+[the third-party marks](#a-third-party-models-marks-on-the-fixed-50-2026-12-14); one subagent per batch of about 91
 threats, design text and threats only, under opaque case labels, no set names, matches or gate state), with the same
 rubric. A threat's consensus verdict is the one at least two of the three gave (`split` when all three differ, counted
 as not real). The marks are in `evals/results/real/consensus-marks.json`; `node scripts/consensus-marks.mjs` rebuilds

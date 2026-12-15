@@ -144,7 +144,7 @@ describe('the README and docs/DETAILS.md state the figures of the reports', () =
     expect(proves?.slice(1)).toEqual([recall, `${pos.expected}`, `${pos.blocked}`, `${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`]);
     // "in each": the two newest harmless sets block the same number outright.
     expect([sum.heldout3.blockedOutright, final.heldout3.graded]).toEqual([sum.heldout2.blockedOutright, final.heldout2.graded]);
-    const measured = /([\d.]+%) recall on (\d+) real designs \(KEPs and CVE'd features; 95% CI ([\d–]+%), against about (\d+)% for a single model call\), ([\d.]+%) of the threats experts listed in (\d+) published threat models \(([\d.]+%) with the new full threat model/.exec(DOCS);
+    const measured = /([\d.]+%) recall on (\d+) real designs \(KEPs and CVE'd features; 95% CI ([\d–]+%), against about (\d+)% for a single model call on the 2 December recordings, when the full pipeline found [\d.]+%\), ([\d.]+%) of the threats experts listed in (\d+) published threat models \(([\d.]+%) with the new full threat model/.exec(DOCS);
     expect(measured?.slice(1)).toEqual([
       recall,
       `${final.positive.graded}`,
@@ -224,14 +224,15 @@ describe('the Devpost text and demo script state the figures of the reports', ()
 
   it('the results paragraph, "what we learned" and the closing line of the script', () => {
     const recall = pct(pos.foundReview, pos.expected);
-    const measured = /On (\d+) real designs \(Kubernetes proposals, and features that later got a CVE\)\s+it found ([\d.]+%) of the (\d+) known risks and blocked all (\d+); one model call alone would have found about (\d+)%/.exec(DEVPOST);
+    const measured = /On (\d+) real designs \(Kubernetes proposals, and features that later got a CVE\)\s+it found ([\d.]+%) of the (\d+) known risks and blocked all (\d+); on the 2 December recordings, one model call alone found about (\d+)%/.exec(DEVPOST);
     expect(measured?.slice(1)).toEqual([`${final.positive.graded}`, recall, `${pos.expected}`, `${pos.blocked}`, `${Math.round((ablation(beforeFullModel.positive).singleRun / pos.expected) * 100)}`]);
     const held = /it finds ([\d.]+%) and ([\d.]+%) on two blind sets \(([\d.]+%) and ([\d.]+%) with its full threat model\)/.exec(DEVPOST.replace(/\s+/g, ' '));
     expect(held?.slice(1)).toEqual([review('post2026'), review('post2026b'), fullModel('post2026'), fullModel('post2026b')]);
     const neutral = /long design documents with no security change \((\d+) of (\d+), and (\d+) of (\d+) on a fresh blind set/.exec(DEVPOST.replace(/\s+/g, ' '));
     expect(neutral?.slice(1)).toEqual([`${sum.neutral.blocked}`, `${final.neutral.graded}`, `${sum.neutral2.blocked}`, `${final.neutral2.graded}`]);
     expect(DEVPOST).toContain(`real designs said ${recall}`);
-    expect(DEVPOST).toContain(`On forty-four real designs it never saw, ${spoken(Math.round((pos.foundReview / pos.expected) * 100))} percent of the real risks found`);
+    const said = spoken(Math.round((pos.foundReview / pos.expected) * 100));
+    expect(DEVPOST).toContain(`${said[0]!.toUpperCase()}${said.slice(1)} percent of real risks found, across forty-four real-world designs`);
     expect(final.positive.graded).toBe(44);
   });
 
