@@ -6,7 +6,11 @@ something harder: **design text written by real engineers, scored against answer
 and **real tickets that should not be blocked**, including two sets collected after the fixes and run once.
 Nothing here was written for Threatline, except the 11 edge cases, which are labelled synthetic.
 
-## Results (2026-12-14, final code: fixes 1–17, the full threat model and its check)
+## Results (2026-12-14, final code: fixes 1–18, the full threat model and its check)
+
+[Fix 18](#fix-18-severity-calibration-when-one-run-failed-2026-12-14) changes severities only. Replayed on every set
+(no model call), no recall figure below moved, no security design lost its gate, and one harmless ticket of held-out 1
+is no longer blocked (that row says "before fix 18").
 
 Re-measured on 2026-12-14 with [fix 15](#fix-15-the-security-surface-check-2026-12-14), the security surface check, on every
 set; the 25 KEPs of the real designs and the kep2026 set were rebuilt at 30,000 characters, what production reads of
@@ -54,7 +58,7 @@ line reads lower (39.8% on the expert models) for attribution, not because the r
 | — of them "looks risky but isn't" | 0 of 8 | | | |
 | Held-out 2: collected after fixes 1–5, run once before calibration; its threats' marks fed fix 8 | 0 of 25 (95% CI 0–13%); 3 before fix 15, 5 before fix 14, 4 before fix 11, 5 before fix 10, 7 before fix 8 | **0**; 1 before fix 15, 2 before fix 14, 1 before fix 11, 4 before fix 8 | 0; 2 before fix 15, 3 before fix 14, 4 before fix 10 | 0 |
 | — of them "looks risky but isn't" | 0 of 8; 3 before fix 15, 4 before fix 14, 3 before fix 11, 5 before fix 8 | | | |
-| Held-out 1: collected after fixes 1–4, used to build fix 5 | 4 of 25 (16%; 6–35%); 5 before fix 15, 4 before fix 14, 5 before fix 10, 6 before fix 9, 8 before fix 8, 9 before fix 5 | 2 (8%; 2–25%); 3 before fix 15, 1 before fix 14, 2 before fix 9, 5 before fix 8 | 2; 3 before fix 14, 4 before fix 10 | 0; 1 before fix 9 |
+| Held-out 1: collected after fixes 1–4, used to build fix 5 | 3 of 25 (12%; 4–30%); 4 before fix 18, 5 before fix 15, 4 before fix 14, 5 before fix 10, 6 before fix 9, 8 before fix 8, 9 before fix 5 | 1 (4%; 1–20%); 2 before fix 18, 3 before fix 15, 1 before fix 14, 2 before fix 9, 5 before fix 8 | 2; 3 before fix 14, 4 before fix 10 | 0; 1 before fix 9 |
 | 40 tickets the fixes were built from (not held-out) | 1 of 40 (2.5%); 2 before fix 15, 3 before fix 12, 5 before fix 10, 10 before fixes 3–5 | 0; 1 before fix 8 | 1; 2 before fix 15, 3 before fix 12, 5 before fix 10 | 0; 5 before |
 
 Read held-out 3 with care: it is the only set no fix has seen, but it is easier than held-out 2. Its reviews raised
@@ -536,6 +540,80 @@ Measured by replaying the same recorded reviews, no model call:
 Every security set replays exactly as before (`evals/runner/headline.test.ts`), so recall is unchanged. The single-run
 and gap-check threats on these designs (1.6 to 2.3 and 1.7 to 2.2 per design) are left as they are: unlike the lens threats,
 they predate the surface check, and no marks show they are noise.
+
+### Fix 18: severity calibration when one run failed (2026-12-14)
+
+Severity is the weakest figure on this page: the markers call it too high on about 45% of the threats they marked, and
+Llama 3.1 8B on 37 of the 45 it called real ([below](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)). Fix 8
+lets the verifier lower a threat it keeps by one level, but a drop below the blocking level needed **every** run to have
+answered. Fix 18 needs a **majority** (two of three) and nothing suspected injection, the guard fix 9 already uses for
+keyword threats (`core/verify.ts` `calibrate`, `quorum`). With one run failed the verifier reads the same quotes, so its
+severity is as informed. The one-level cap and "Critical comes down to High at most" stay. Deterministic code, measured
+by replaying the recorded reviews: **no model call**.
+
+**Where it came from.** The marks used are the three-marker consensus ([below](#three-independent-markers-how-sure-are-the-marks)),
+matched by case and title to the threats the reviews show today: 401 marked threats on 93 designs (the rest of what
+is shown now, mostly lens and single-run threats, came after the marking). On 15 of them the verifier had proposed a
+lower severity than the one shown, and code had refused; the markers called 14 of those 15 too high. 10 were held at
+High by the every-run guard (one of three runs had failed), 5 by the one-level cap from Critical. Fix 18 changes only
+the first. **This was found by looking at all 401 marks, so the split below is not a blind test**: it shows the signal
+is not carried by one half. The halves are by case (first byte of the case id's SHA-256 even: dev, 45 designs and 195
+marked threats; odd: test, 48 designs and 206).
+
+| Marked threats the rule lowers (all High to Medium, all stop blocking) | dev | test | all |
+| --- | --- | --- | --- |
+| Lowered | 6 | 4 | 10 |
+| — marked too high at High | 5 | 4 | 9 |
+| — marked right | 1 | 0 | 1 |
+| — marked too low | 0 | 0 | 0 |
+| — real by majority | 5 | 3 | 8 |
+| Every other marked threat: marked too high | 84 of 189 (44%) | 88 of 202 (44%) | 172 of 391 (44%) |
+
+| Marked threats that gate Done | dev: before | **after** | test: before | **after** |
+| --- | --- | --- | --- | --- |
+| Gating | 114 | 108 | 125 | 121 |
+| Severity marked too high | 51 (44.7%) | **46 (42.6%)** | 56 (44.8%) | **52 (43.0%)** |
+| Real by majority | 91 (79.8%) | 86 (79.6%) | 91 (72.8%) | 88 (72.7%) |
+
+(These are the reviews as they are now, so the counts differ from the consensus table below, which is over the
+reviews of 2026-12-03.)
+
+**Every set, replayed.** 36 threats go from High to Medium; 14 of them stop gating Done, the other 22 were already
+listed for information (single-run and lens threats) and are now listed at Medium.
+
+| Set | Lowered | Stop gating | Threats gating Done (sum over designs) | Designs blocked | Recall: review / with the full threat model |
+| --- | --- | --- | --- | --- | --- |
+| 44 real designs | 26 | 11 | 198 → 187 | 44 of 44 → 44 of 44 | 64 / 66 of 72, unchanged |
+| 12 expert models | 2 | 0 | 74 → 74 | 12 of 12, unchanged | 70 / 84 of 176, unchanged |
+| post2026 (held out) | 2 | 1 | 86 → 85 | 16 of 17, unchanged | 47 / 53 of 63, unchanged |
+| post2026c (held out) | 4 | 0 | 118 → 118 | 16 of 16, unchanged | 61 / 69 of 93, unchanged |
+| Held-out 1 (harmless) | 2 | 2 | 5 → 3 | **4 of 25 → 3 of 25** | |
+| benign, edge, heldout2, heldout3, kep2026, neutral, neutral2, post2026b | 0 | 0 | unchanged | unchanged | unchanged |
+
+- **Gate verdicts.** One changes: benign-h-006, a harmless ticket, is no longer blocked (its only gating threat, a
+  sign-in deep link with an attacker-chosen `login_hint`, was marked noise and too high). No design of any security set
+  lost its gate, and no harmless ticket gained a block.
+- **Severity against the sources' own ratings** (CVE advisories, rated expert models) is unchanged: no threat the judge
+  matched to an expected one was lowered. No lowered threat is in the fixed 50, so the third-party table is unchanged.
+- **The golden set** replays to the same summary. Reports: `evals/results/2026-12-14-real-<set>.md`, with the four
+  sets that changed kept as they were in `2026-12-14-real-<set>-before-fix18.md`.
+- **The cost.** One threat marked real with its High marked right now sits at Medium and no longer gates: kep-025's
+  "SETUID lxc-user-nic helper reintroduces a root path out of the user namespace" (kep-025 is still blocked by four
+  other threats).
+
+**What it does not fix.** The gain is small, 9 marked threats: about two points on the gating threats in each half.
+Of the 181 marked threats marked too high, 131 are shown at the severity the verifier itself gave (most of the rest are
+keyword threats and threats it doubted), so no rule over the recorded answers can reach them; that needs the
+verifier's scale or the rating table changed and every set re-recorded.
+
+Also measured, not shipped:
+- **Following the verifier more than one level down** (no cap): 41 threats lowered, the 3 marked ones all too high,
+  but it takes threats the runs rated Critical below the gate, and kep2026-008, a 2026 KEP with expected risks, loses its
+  gate entirely. Fails the guard rail.
+- **Not listing the threats relaxed on a change with no security surface** (fix 17's rule for every threat, not only
+  the lens reads): of the 46 marked, 2 are real and 2 split, so the share of shown marked threats that are real would rise
+  from 59.4% to 66.5% with no gate or recall change. But it hides two real Medium threats all three runs raised
+  (benign-h-003, benign-h-020) and needs a new hidden state for threats the verifier kept; a product decision, left open.
 
 ## Against the experts, blind: what is expert level?
 
