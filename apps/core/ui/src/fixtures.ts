@@ -38,6 +38,14 @@ const base: PanelDto = {
   threats: THREATS, threatsCursor: null, threatsTotal: THREATS.length, hiddenThreats: 0, covered: [], hiddenDiscarded: 0, hiddenRequirements: 0,
   discarded: [{ title: 'Quantum computers break the token', stride: 'InformationDisclosure', reason: 'unsupported_citation' }, { title: 'SQL injection in reset form', stride: 'Tampering', reason: 'low_votes' }],
   facts: FACTS,
+  houseRules: {
+    results: [
+      { ruleId: 'R1', rule: 'Sign-in links and tokens expire within 15 minutes.', status: 'not_met', quote: 'Customers sign in with a magic link sent to their email address.', factId: 'fact_body', reason: 'The design never says when the magic link expires.' },
+      { ruleId: 'R2', rule: 'Changing an account email requires signing in again.', status: 'unclear', reason: 'The design does not say whether the customer re-authenticates first.', question: 'Does the customer sign in again before the email address changes?' },
+      { ruleId: 'R3', rule: 'Public endpoints are rate limited.', status: 'not_met', quote: 'The reset page is public and accepts any email address.', factId: 'fact_body', reason: 'No rate limit on the public reset page.' },
+      { ruleId: 'R4', rule: 'Refunds above $50 need a second human approval.', status: 'not_applicable', reason: 'No refunds in this change.' },
+    ],
+  },
   requirements: [
     { id: 'req_1', threatId: 'thr_3', issueId: '66405', issueKey: 'PAY-6', title: 'Re-authenticate before changing the account email', criteria: [{ given: 'a signed-in customer', when: 'they change the email address', then: 'they must re-enter a one-time code sent to the old address' }], asvsIds: ['V2.1.1'], severity: 'Critical', status: 'Open', createdAt: '2026-11-01T09:00:00.000Z' },
     { id: 'req_2', threatId: 'thr_1', issueId: '66405', issueKey: 'PAY-6', title: 'Magic links expire after 15 minutes', criteria: [{ given: 'a magic link', when: 'it is older than 15 minutes or already used', then: 'sign-in is refused' }], asvsIds: [], severity: 'High', status: 'Open', createdAt: '2026-11-16T05:31:25.000Z' },

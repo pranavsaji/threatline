@@ -108,6 +108,9 @@ describe('keyboard path (Task 32)', () => {
     expect(document.activeElement!.textContent).toBe('INC-7');
     await userEvent.tab();
     expect(document.activeElement!.textContent).toBe('Turn 2 requirements into tasks');
+    // House rules (open because some are not met), then its Hide button.
+    await userEvent.tab();
+    expect(document.activeElement!.textContent).toBe('Hide');
     // The delivery alert (shipped while open) links its deployment before the tab row.
     await userEvent.tab();
     expect(document.activeElement!.textContent).toBe('payments-service #128');
