@@ -1,7 +1,7 @@
 import type { AcceptanceState, AdminPolicyDto, RolesDto, ApiError, InboxDecideDto, InboxDto, DataClass, Exposure, ThreatDiffDto, WhatIfDto, DigestConfig, DrillDto, Evidence, FactDto, OpsConfig, PanelDto, PostureDto, ReleaseReadinessResult, Requirement, RequirementStatus, RunDto, Severity, SitePolicy, Threat, ThreatExplanation, UsageDto, Stride, SuppressionRule, SuppressionsDto } from './types.js';
 import { ciApiOver, type CiApi } from './admin/ci-api.js';
 
-import type { ControlsPostureDto, DeliveryDto, SeenBeforeDto, StatusDto } from './types.js';
+import type { ControlsPostureDto, DeliveryDto, EpicModelDto, SeenBeforeDto, StatusDto } from './types.js';
 
 /** A compliance control on the posture page: framework id (SOC2, ISO27001, PCIDSS) and control id. */
 export interface ControlDrillQuery {
@@ -110,6 +110,13 @@ export interface PanelApi {
   publish(): Promise<{ pageId: string; url: string; created: boolean } | ApiError>;
   /** The latest review's threat model as Markdown and SARIF 2.1.0, scoped to this viewer (docs/EXPORT.md). */
   exportModel?(): Promise<{ name: string; markdown: string; sarif: string; hiddenThreats: number } | ApiError>;
+  /**
+   * On an epic: one threat model across the epic and the children this viewer can see (docs/EPIC.md). Absent in an API
+   * built by hand, where the panel offers no epic model.
+   */
+  epic?(): Promise<EpicModelDto | ApiError>;
+  /** The epic model as Markdown and SARIF 2.1.0, scoped to this viewer (docs/EPIC.md). */
+  exportEpic?(): Promise<{ name: string; markdown: string; sarif: string; hiddenThreats: number; hiddenWorkItems: number } | ApiError>;
   requestAcceptance(input: AcceptanceInput): Promise<{ acceptanceId: string; needsApprover: 'none' | 'tech_lead' | 'champion'; entryHash: string } | ApiError>;
   decideAcceptance(acceptanceId: string, decision: 'approve' | 'reject', note?: string): Promise<{ state: AcceptanceState; entryHash: string } | ApiError>;
   revokeAcceptance(acceptanceId: string, reason: string): Promise<{ entryHash: string } | ApiError>;
@@ -159,6 +166,8 @@ export function panelApiOver(invoke: Invoke): PanelApi {
     confirmVerification: (requirementId) => invoke('requirements.confirm', { requirementId }),
     publish: () => invoke('confluence.publish'),
     exportModel: () => invoke('panel.export'),
+    epic: () => invoke('panel.epic'),
+    exportEpic: () => invoke('panel.epicExport'),
     requestAcceptance: (input) => invoke('acceptance.request', { ...input }),
     decideAcceptance: (acceptanceId, decision, note) => invoke('acceptance.decide', { acceptanceId, decision, ...(note ? { note } : {}) }),
     revokeAcceptance: (acceptanceId, reason) => invoke('acceptance.revoke', { acceptanceId, reason }),

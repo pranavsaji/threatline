@@ -9,7 +9,7 @@ import { verdictWords } from '@threatline/shared/verdict-words';
 import { readHouseRuleResults } from '../services/house-rules.js';
 import { DataClassSchema, ExposureSchema, severityRank, type SitePolicy, type Acceptance, type DataClass, type Exposure, type Severity, type ContextFact, type Requirement, type Review, type Threat, type Verdict } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
-import type { JiraIssue } from '../adapters/jira.js';
+import { isEpic, type JiraIssue } from '../adapters/jira.js';
 import { log } from '../adapters/log.js';
 import { RERUN_LABEL } from '../triggers/on-issue-change.js';
 import { checkRerunLimit } from '../services/rate-limit.js';
@@ -123,6 +123,8 @@ export interface PanelDto {
   /** The latest fix check of a change for this work item (docs/FIX_CHECK.md), with findings for the shown requirements. */
   /** The work item's fix checks, one per repository, newest first (only those that concern a shown requirement). */
   fixChecks?: FixCheckDto[];
+  /** The work item is an epic: the panel offers the threat model across its children (panel.epic, docs/EPIC.md). */
+  isEpic?: true;
 }
 
 /**
@@ -219,7 +221,7 @@ export async function scopedReview(deps: CoreDeps, v: Viewer, reviewId: string, 
  * those from sources the viewer cannot open; when anything is hidden it is recomputed from what they can see (without
  * agent-run data classes, which carry no citations), exactly as panel.whatIf's `current`.
  */
-function viewerScore(stored: number, scoped: { threats: Threat[]; facts: ContextFact[]; hiddenFacts: number; hiddenThreats: number }): number {
+export function viewerScore(stored: number, scoped: { threats: Threat[]; facts: ContextFact[]; hiddenFacts: number; hiddenThreats: number }): number {
   if (scoped.hiddenFacts === 0 && scoped.hiddenThreats === 0) return stored;
   return riskScore(scoped.threats, reviewSignals(scoped.facts, []));
 }
@@ -235,7 +237,7 @@ function viewerVerdict<V extends object>(verdict: V | null, score: number | unde
  * The verdict this viewer is shown: the stored copy (computed once, which also stores it, when a reviewed item has no
  * KVS copy yet because it was reviewed before the mirror existed), with ancestors the viewer cannot browse anonymised.
  */
-async function shownVerdict(deps: CoreDeps, v: Viewer, review: Review | null, stored: StoredVerdict | undefined): Promise<StoredVerdict | null> {
+export async function shownVerdict(deps: CoreDeps, v: Viewer, review: Review | null, stored: StoredVerdict | undefined): Promise<StoredVerdict | null> {
   let verdict: StoredVerdict | null = stored ?? null;
   if (!verdict && review) {
     const fresh = await refreshVerdict(deps, v.issueId);
@@ -414,6 +416,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     ...(houseRules ? { houseRules } : {}),
     ...((auth.issue.labels ?? []).includes(DEMO_LABEL) ? { demoSample: true as const } : {}),
     ...(fixChecks.length > 0 ? { fixChecks } : {}),
+    ...(isEpic(auth.issue) ? { isEpic: true as const } : {}),
   };
 }
 

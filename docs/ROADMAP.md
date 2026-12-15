@@ -42,6 +42,10 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 - **Blocked work in Slack** ([docs](SLACK.md)): a daily or weekly digest and a within-15-minutes alert, built as Jira
   Automation rules over the indexed verdict, so Threatline itself still sends nothing outside Atlassian. Key, summary,
   gate state and link only.
+- **Epic threat model** ([docs](EPIC.md)): one threat model across an epic and its stories, from their reviews with no
+  new model call: each story's gate, risk and open requirements, the same threat on several stories once, totals by
+  severity and what stands between the epic and Done; children the viewer cannot open are counted, never named.
+  Exports as Markdown and SARIF.
 
 ## Next
 
@@ -50,5 +54,3 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
    team type, but no incidents; vulnerabilities are shown since 6.0.0). When it does:
    incidents and postmortems from Opsgenie and others as review context, filtered to what each viewer may see.
 2. **Marketplace listing**, with per-site model and budget controls.
-3. **From the 2026-12-14 competitor scan**, not built yet: one threat model across an epic and its stories
-   (SecureFlag ThreatCanvas).

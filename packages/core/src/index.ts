@@ -34,6 +34,7 @@ export * from './compliance.js';
 export * from './suppressions.js';
 export * from './diagram.js';
 export * from './memory.js';
+export * from './epic.js';
 export * from './first-look.js';
 export * from './fix-check.js';
 export * from './fix-brief.js';

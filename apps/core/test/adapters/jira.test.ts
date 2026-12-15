@@ -413,6 +413,23 @@ describe('jira client: permission checks as the user (impersonation)', () => {
     expect(app.calls).toHaveLength(0);
   });
 
+  it('childrenAs searches parent = <id> as the user (oldest first), so Jira returns only the children they can see', async () => {
+    const app = fakeHttp([]);
+    const bodies: Array<{ who: string; body: string }> = [];
+    const user = (who: string) => (path: string, init?: { body?: string }) => {
+      bodies.push({ who, body: init?.body ?? '' });
+      return fakeHttp([[/POST \/rest\/api\/3\/search\/jql/, { status: 200, body: JSON.stringify({ issues: [{ id: '10041', key: 'PAY-6', fields: { summary: 'Story', parent: { id: '10040', key: 'PAY-5' } } }] }) }]]).request(path, init as never);
+    };
+    const jira = createJiraClient(app.request, { sleep: noSleep().sleep, asUser: user as never });
+    const r = await jira.childrenAs!('acc-1', '10040', 100);
+    expect(r.ok && r.value.map((i) => i.key)).toEqual(['PAY-6']);
+    expect(bodies[0]!.who).toBe('acc-1');
+    expect(JSON.parse(bodies[0]!.body)).toMatchObject({ jql: 'parent = 10040 ORDER BY created ASC', maxResults: 100 });
+    expect(app.calls).toHaveLength(0);
+    expect((await jira.childrenAs!('acc-1', '1 OR project = SECRET', 100)).ok).toBe(false);
+    expect(createJiraClient(app.request, { sleep: noSleep().sleep }).childrenAs).toBeUndefined();
+  });
+
   it('a 404/403 for the user means no permission', async () => {
     const user = () => fakeHttp([[/mypermissions/, { status: 404, body: '{}' }]]).request;
     const jira = createJiraClient(fakeHttp([]).request, { sleep: noSleep().sleep, asUser: user });

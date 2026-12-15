@@ -19,7 +19,7 @@ describe('the static demo banner', () => {
   it('links every other view and marks the current one', async () => {
     render(<DemoBanner search="?demo&view=admin" />);
     const nav = screen.getByRole('navigation', { name: 'Demo views' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(5);
+    expect(within(nav).getAllByRole('link')).toHaveLength(6);
     expect(within(nav).getByText('Admin').getAttribute('aria-current')).toBe('page');
     expect(within(nav).getByRole('link', { name: 'Issue panel: a finished review' }).getAttribute('href')).toBe('?demo&state=ready');
     expect((await axe.run(document.body)).violations).toEqual([]);

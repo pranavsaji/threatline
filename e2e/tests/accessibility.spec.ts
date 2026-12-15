@@ -23,6 +23,7 @@ const SCREENS = [
   '?state=twoApprovals',
   '?state=reviewing',
   '?state=injection',
+  '?state=epic',
   '?state=failed',
   '?state=budget',
   '?state=partial',

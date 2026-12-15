@@ -1,7 +1,7 @@
 import { ROLES_FIXTURE } from './admin/roles-fixture.js';
 import type { AdminApi, InboxApi, PanelApi, PostureApi } from './bridge.js';
 import { ACCURACY_EMPTY, ACCURACY_FIXTURE, DRILL_FIXTURE, POSTURE_FIXTURE, RELEASE_FIXTURE } from './posture/fixtures.js';
-import { DIFF_FIXTURE, FIXTURES, SEEN_BEFORE_FIXTURE } from './fixtures.js';
+import { DIFF_FIXTURE, EPIC_MODEL_FIXTURE, FIXTURES, SEEN_BEFORE_FIXTURE } from './fixtures.js';
 import { ADMIN_POLICY_FIXTURE, RUNS_FIXTURE, USAGE_FIXTURE } from './admin/fixtures.js';
 import { CONTROLS_FIXTURE } from './compliance-fixtures.js';
 import { INBOX_FIXTURE } from './inbox/fixtures.js';
@@ -82,6 +82,12 @@ export function mockApi(state = new URLSearchParams(window.location.search).get(
     checkAttestation: async (token, expect = {}) => checkMockAttestation(token, expect),
     publish: async () => ({ pageId: '900', url: 'https://example.atlassian.net/wiki/spaces/PAY/pages/900', created: true }),
     exportModel: async () => ({ name: 'threatline-PAY-7-r2', markdown: '# Threat model: PAY-7\n', sarif: '{"version":"2.1.0","runs":[]}', hiddenThreats: 0 }),
+    // `?state=epic`: the threat model across PAY-5 and its stories; any other work item is not an epic.
+    epic: async () => (dto.isEpic ? structuredClone(EPIC_MODEL_FIXTURE) : { error: 'validation' as const, message: 'The epic threat model is shown on epics only.' }),
+    exportEpic: async () =>
+      dto.isEpic
+        ? { name: 'threatline-PAY-5-epic', markdown: '# Threat model: PAY-5 (epic)\n', sarif: '{"version":"2.1.0","runs":[]}', hiddenThreats: 1, hiddenWorkItems: 1 }
+        : { error: 'validation' as const, message: 'The epic threat model is shown on epics only.' },
     explain: async (_r, threatId) => {
       const t = dto.threats.find((x) => x.id === threatId);
       return { story: `${t?.plainLanguage ?? ''} ${t?.scenario ?? ''}`.trim(), fixes: ['Expire sign-in links after 15 minutes and after first use.'], refs: [{ framework: 'CWE', id: 'CWE-640', title: 'Weak Password Recovery Mechanism', url: 'https://cwe.mitre.org/data/definitions/640.html' }] };
