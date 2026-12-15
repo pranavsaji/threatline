@@ -102,6 +102,8 @@ export const ENDPOINTS = {
     'panel.diff': 'review.read',
     'panel.whatIf': 'review.read',
     'panel.export': 'review.read',
+    'panel.epic': 'review.read',
+    'panel.epicExport': 'review.read',
     'threat.explain': 'review.read',
     'attestation.check': 'review.read',
     'panel.rerun': 'review.run',

@@ -34,6 +34,7 @@ import { UnhideThreat } from './UnhideThreat.js';
 import { DiagramTab } from './DiagramTab.js';
 import { DeliveryTab, OpenVulnerabilities, ShippedWhileOpen, prSuggestions, useDelivery } from './DeliveryTab.js';
 import { useSeenBefore, type OpenIssue } from './SeenBefore.js';
+import { EpicModel } from './EpicModel.js';
 
 const STILL_STARTING = 'The review is still starting. Refresh the panel in a minute or two to see it.';
 /** Threatline Engine runs several analyses and a verifier itself: two to four minutes, not one. */
@@ -586,6 +587,8 @@ export function IssuePanel({ api }: { api: PanelApi }) {
           )}
         </>
       )}
+      {/* On an epic: the threat model across it and its stories (docs/EPIC.md), whatever the epic's own review state. */}
+      {dto.isEpic && <EpicModel api={api} onOpen={openIssue} />}
     </main>
   );
 }

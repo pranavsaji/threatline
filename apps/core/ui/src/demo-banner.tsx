@@ -5,6 +5,7 @@ const VIEWS: ReadonlyArray<{ label: string; query: string }> = [
   { label: 'Issue panel: a finished review', query: 'state=ready' },
   { label: 'First look, while a review runs', query: 'state=reviewing' },
   { label: 'A review resting on text that tells the AI what to do', query: 'state=injection' },
+  { label: 'Epic threat model', query: 'state=epic' },
   { label: 'Security gate label', query: 'view=status&state=ready' },
   { label: 'Admin', query: 'view=admin' },
   { label: 'Posture and champion inbox', query: 'view=posture' },

@@ -1,7 +1,7 @@
 import { appendLedger, requireSecondChampion, requirementsFor, selfConfirmed } from '@threatline/core';
 import { appError, err, ok, type Evidence, type Requirement, type RequirementStatus, type Result, type Threat } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
-import type { AdfDoc, AdfNode, JiraIssue } from '../adapters/jira.js';
+import { isEpic, type AdfDoc, type AdfNode, type JiraIssue } from '../adapters/jira.js';
 import { log } from '../adapters/log.js';
 import type { Viewer } from '../resolvers/panel.js';
 import { scopedReview } from '../resolvers/panel.js';
@@ -54,8 +54,6 @@ export function requirementDescription(req: Requirement, o: { issueKey: string; 
 
 export type SkipReason = 'not_found' | 'not_required' | 'exists' | 'in_progress' | 'failed' | 'no_child_type';
 
-/** Jira Cloud allows no sub-tasks under an epic: its requirements become child work items of a standard type. */
-export const isEpic = (issue: JiraIssue): boolean => !issue.issueType.subtask && /^epic$/i.test(issue.issueType.name.trim());
 
 /** For an epic: the project's Task type, else its Story type (never a sub-task or another epic). */
 async function epicChildType(deps: CoreDeps, issue: JiraIssue): Promise<Result<string | null>> {

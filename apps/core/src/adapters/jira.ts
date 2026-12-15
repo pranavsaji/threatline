@@ -68,6 +68,12 @@ export interface PostedComment {
 export interface JiraClient {
   issue(idOrKey: string): Promise<Result<JiraIssue>>;
   children(issueId: string): Promise<Result<JiraIssue[]>>;
+  /**
+   * Direct children (`parent = <id>`, oldest first) as this user sees them: the search runs as the user, so Jira's own
+   * permissions decide what comes back. At most `max`. Absent where no user transport exists (callers then filter the
+   * app's view with `browsable`).
+   */
+  childrenAs?(accountId: string, issueId: string, max: number): Promise<Result<JiraIssue[]>>;
   /** The newest comments first, at most COMMENT_WINDOW. */
   comments(issueId: string): Promise<Result<JiraComment[]>>;
   remoteLinks(issueId: string): Promise<Result<Array<{ url: string; title: string; globalId?: string }>>>;
@@ -108,6 +114,12 @@ export interface JiraClient {
    */
   installGate(accountId: string, projectKey: string, toStatus: string, extensionKey: string): Promise<Result<{ added: string[]; already: string[]; readOnly: string[] }>>;
 }
+
+/**
+ * An epic (by its work type's name). Jira Cloud allows no sub-tasks under an epic, so its requirements become child work
+ * items of a standard type; its issue panel also shows the threat model across its children (docs/EPIC.md).
+ */
+export const isEpic = (issue: Pick<JiraIssue, 'issueType'>): boolean => !issue.issueType.subtask && /^epic$/i.test(issue.issueType.name.trim());
 
 export const ISSUE_FIELDS = [
   'summary',
@@ -357,13 +369,13 @@ export function createJiraClient(request: FetchLike, opts: JiraClientOptions = {
     return ok((p.value.projectPermissions ?? []).some((pp) => pp.permission === permission && (pp.issues ?? []).includes(Number(id.value))));
   }
 
-  async function search(jql: string, fields: string[], max: number): Promise<Result<JiraIssue[]>> {
+  async function searchWith(c: typeof call, jql: string, fields: string[], max: number): Promise<Result<JiraIssue[]>> {
     const out: JiraIssue[] = [];
     let token: string | undefined;
     for (let page = 0; page < 20 && out.length < max; page++) {
       const body: Record<string, unknown> = { jql, fields, maxResults: Math.min(100, max - out.length) };
       if (token) body.nextPageToken = token;
-      const r = await call('/rest/api/3/search/jql', json('POST', body));
+      const r = await c('/rest/api/3/search/jql', json('POST', body));
       if (!r.ok) return r;
       const p = parse(z.object({ issues: z.array(IssueSchema), nextPageToken: z.string().nullish() }), r.value, 'search');
       if (!p.ok) return p;
@@ -373,6 +385,7 @@ export function createJiraClient(request: FetchLike, opts: JiraClientOptions = {
     }
     return ok(out.slice(0, max));
   }
+  const search = (jql: string, fields: string[], max: number) => searchWith(call, jql, fields, max);
 
   const voidOf = (r: Result<unknown>): Result<void> => (r.ok ? ok(undefined) : r);
 
@@ -384,6 +397,16 @@ export function createJiraClient(request: FetchLike, opts: JiraClientOptions = {
       if (!NUMERIC_ID.test(issueId)) return badRef('issue id');
       return search(`parent = ${issueId}`, ISSUE_FIELDS, 100);
     },
+
+    ...(opts.asUser
+      ? {
+          async childrenAs(accountId: string, issueId: string, max: number) {
+            if (!NUMERIC_ID.test(issueId)) return badRef('issue id');
+            if (!accountId) return ok([]);
+            return searchWith(userCall(accountId), `parent = ${issueId} ORDER BY created ASC`, ISSUE_FIELDS, max);
+          },
+        }
+      : {}),
 
     async comments(issueId) {
       if (!ISSUE_REF.test(issueId)) return badRef('issue id');

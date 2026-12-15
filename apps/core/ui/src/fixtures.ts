@@ -1,4 +1,4 @@
-import type { FactDto, PanelDto, SeenBeforeDto, Threat, ThreatDiffDto } from './types.js';
+import type { EpicModelDto, FactDto, PanelDto, SeenBeforeDto, Threat, ThreatDiffDto } from './types.js';
 import { REQUIREMENT_CONTROLS_FIXTURE } from './compliance-fixtures.js';
 import { DIAGRAM_FIXTURE } from './diagram-fixture.js';
 
@@ -83,8 +83,52 @@ const reviewing: PanelDto = withReview(
   },
 );
 
+/**
+ * The epic PAY-5 ("Customer account security"), whose stories are PAY-6 (the magic-link sign-in of `ready`) and PAY-7
+ * (changing the account email). `?state=epic`: the epic's own review passes; its panel offers the epic threat model.
+ */
+const epic: PanelDto = {
+  ...base,
+  issueId: '66404',
+  issueKey: 'PAY-5',
+  isEpic: true,
+  verdict: { ...base.verdict!, reviewId: 'rev_66404_1', state: 'pass', blockingCount: 0, maxOpenSeverity: null, reasons: [], panelUrl: '/browse/PAY-5' },
+  review: { ...base.review!, id: 'rev_66404_1', issueId: '66404', issueKey: 'PAY-5', riskScore: 38 },
+  threats: [THREATS.find((t) => t.id === 'thr_2')!],
+  threatsTotal: 1,
+  requirements: [],
+  requirementControls: {},
+  discarded: [],
+  history: [{ revision: 1, createdAt: '2026-11-16T05:30:43.000Z', riskScore: 38, status: 'ready', added: 1, removed: 0 }],
+};
+
+/** `panel.epic` for PAY-5 (docs/EPIC.md): two stories the viewer can see, one they cannot, one not reviewed yet. */
+export const EPIC_MODEL_FIXTURE: EpicModelDto = {
+  issueId: '66404',
+  issueKey: 'PAY-5',
+  items: [
+    { issueId: '66404', issueKey: 'PAY-5', summary: 'Customer account security', issueType: 'Epic', status: 'In Progress', epic: true, gate: 'pass', reviewStatus: 'ready', riskScore: 38, openRequirements: 0, openThreats: 0, hiddenThreats: 0 },
+    { issueId: '66405', issueKey: 'PAY-6', summary: 'Password reset by magic link', issueType: 'Story', status: 'In Progress', gate: 'block', reviewStatus: 'ready', riskScore: 72, openRequirements: 2, openThreats: 4, hiddenThreats: 0 },
+    { issueId: '66406', issueKey: 'PAY-7', summary: 'Change the account email', issueType: 'Story', status: 'To Do', gate: 'stale', reviewStatus: 'ready', riskScore: 64, openRequirements: 1, openThreats: 2, hiddenThreats: 1 },
+    { issueId: '66407', issueKey: 'PAY-8', summary: 'Sign-in audit trail', issueType: 'Story', status: 'To Do', gate: 'not_reviewed', reviewStatus: null, riskScore: null, openRequirements: 0, openThreats: 0, hiddenThreats: 0 },
+  ],
+  threats: [
+    { id: 'thr_3', title: 'Account takeover by changing the email after sign-in', stride: 'ElevationOfPrivilege', severity: 'Critical', component: 'Account settings', plainLanguage: 'A stolen link lets an attacker lock the real owner out for good.', cwes: ['CWE-620'], waiting: false, items: [{ issueKey: 'PAY-6', ref: 'T-1' }, { issueKey: 'PAY-7', ref: 'T-1' }], reason: 'same CWE-620; shared words: account, email, takeover' },
+    { id: 'thr_1', title: 'Magic links never expire', stride: 'Spoofing', severity: 'High', component: 'Magic link service', plainLanguage: 'Someone could reuse an old sign-in link to take over an account.', cwes: ['CWE-640'], waiting: false, items: [{ issueKey: 'PAY-6', ref: 'T-2' }] },
+    { id: 'thr_2', title: 'Reset page reveals which emails have accounts', stride: 'InformationDisclosure', severity: 'Medium', component: 'Reset API', plainLanguage: 'Anyone can learn which email addresses are customers.', cwes: ['CWE-204'], waiting: false, items: [{ issueKey: 'PAY-6', ref: 'T-3' }, { issueKey: 'PAY-7', ref: 'T-2' }], reason: 'same title and STRIDE category' },
+    { id: 'thr_4', title: 'Reset endpoint can be flooded', stride: 'DenialOfService', severity: 'Low', component: 'reset-api', plainLanguage: 'Someone could send thousands of reset emails.', cwes: [], waiting: true, items: [{ issueKey: 'PAY-6', ref: 'T-4' }] },
+  ],
+  totals: { Critical: 1, High: 1, Medium: 1, Low: 1 },
+  blockers: { epic: { gate: 'pass', reasons: [] }, children: ['PAY-6', 'PAY-7'] },
+  hiddenChildren: 1,
+  hiddenThreats: 1,
+  capped: false,
+  cap: 100,
+};
+
 export const FIXTURES: Record<string, PanelDto> = {
   ready: base,
+  epic,
   // A change with no security impact (core/impact.ts): the threats are listed for information and the gate passes.
   advisory: {
     ...base,
