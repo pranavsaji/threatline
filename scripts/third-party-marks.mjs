@@ -61,6 +61,7 @@ const VERDICTS = new Set(['real', 'duplicate', 'noise']);
 const SEVS = new Set(['right', 'too_high', 'too_low', 'n/a']);
 
 async function ask(system, prompt, seed) {
+  // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- the local Ollama server on this machine only
   const res = await fetch('http://127.0.0.1:11434/api/chat', {
     method: 'POST',
     body: JSON.stringify({ model: MODEL, stream: false, format: 'json', options: { temperature: 0.6, seed, num_ctx: 12288 }, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] }),
