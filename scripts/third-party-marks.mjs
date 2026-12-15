@@ -13,14 +13,14 @@
 //   node scripts/third-party-marks.mjs /tmp/marking.json evals/results/real/third-party-marks.json
 //
 // OpenAI instead of Ollama (paid API: 50 threats x 3 samples, about 1M input tokens): put OPENAI_API_KEY in .env, then
-//   MARK_PROVIDER=openai MARK_MODEL=gpt-5 node scripts/third-party-marks.mjs /tmp/marking.json evals/results/real/third-party-marks-openai.json
+//   MARK_PROVIDER=openai MARK_MODEL=gpt-5.5 node scripts/third-party-marks.mjs /tmp/marking.json evals/results/real/third-party-marks-openai.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const [dataPath, out] = process.argv.slice(2);
 if (!dataPath || !out) throw new Error('usage: node scripts/third-party-marks.mjs <marking data.json> <out.json>');
 const PROVIDER = process.env.MARK_PROVIDER ?? 'ollama';
 if (PROVIDER === 'openai' && !process.env.OPENAI_API_KEY && existsSync('.env')) process.loadEnvFile('.env');
-const MODEL = process.env.MARK_MODEL ?? (PROVIDER === 'openai' ? 'gpt-5' : 'llama3.1:8b');
+const MODEL = process.env.MARK_MODEL ?? (PROVIDER === 'openai' ? 'gpt-5.5' : 'llama3.1:8b');
 const SEEDS = [11, 22, 33];
 const DESIGN_CHARS = 24000;
 
@@ -130,7 +130,9 @@ for (const f of order) {
       try {
         votes.push(await ask(SYSTEM, user(c, t, earlier), seed + attempt * 100));
         break;
-      } catch {
+      } catch (e) {
+        // A provider error (retired model, bad key, quota) is not a mark: stop, and keep what is already written.
+        if (/^(openai|ollama) \d/.test(e.message) && !/^(openai|ollama) (429|5\d\d)/.test(e.message)) throw e;
         if (attempt === 2) votes.push(null);
       }
     }

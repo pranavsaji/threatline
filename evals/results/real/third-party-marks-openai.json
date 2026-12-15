@@ -1,0 +1,1011 @@
+{
+ "marker": "gpt-5.5 via the OpenAI API; three samples per threat (seeds 11, 22, 33), majority kept",
+ "date": "2026-12-15",
+ "definitions": {
+  "real": "a plausible security threat this change creates, widens or leaves unaddressed, grounded in the design",
+  "duplicate": "same attack and harm as an earlier threat in the same list",
+  "noise": "generic, process, speculative, not security, or a risk the change neither adds nor widens"
+ },
+ "marks": [
+  {
+   "key": "benign-h-005~176a0a9385",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Only CLI wording changes; NoAuth versus NoNode/path behavior already exposed, so namespace probing is not newly created or widened."
+  },
+  {
+   "key": "benign-h2-001~ee1e435795",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Design explicitly preserves first-match, case-sensitive behavior and unknown-name errors; divergence is speculative implementation-bug concern, not supported by the change text."
+  },
+  {
+   "key": "benign-h2-009~4b9595c4f3",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Design only reports broken download/Slack links; it doesn’t specify publishing an uncontrolled invite or changes enabling link replacement or impersonation."
+  },
+  {
+   "key": "benign-h2-014~87a6b50920",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "This is mainly a test-coverage/process concern; design states unlicensed AD/LDAP remains excluded, and disclosed labels/help text are not sensitive secrets."
+  },
+  {
+   "key": "benign-h3-013~386fefd6e2",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "The change reduces per-image memory versus List<Byte>; design doesn’t support a new or widened heap exhaustion risk from byte[]."
+  },
+  {
+   "key": "cve-002~bd3a5b61bc",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Same harm as earlier JWK-sourced/implicit algorithm threats: verification follows the key document instead of caller allowlist."
+  },
+  {
+   "key": "cve-003~299d0c876f",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Design doesn’t support forced decrypt/re-encrypt; large-object replication resource consumption is inherent/authorized workload, not a distinct security threat."
+  },
+  {
+   "key": "cve-003~72a16c123f",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Command-line key exposure is existing client/operational hygiene, not introduced by SSE-C replication; replicated copies don’t add new key-passing behavior."
+  },
+  {
+   "key": "cve-003~80ad290785",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "--insecure appears in test instructions, not as a required feature behavior; fake peer replication is speculative and mainly testing/process concern."
+  },
+  {
+   "key": "cve-003~6507d35a72",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Speculates lack of replication/object integrity from test output only; design doesn’t state ciphertext can be altered undetected, and TLS tampering is preexisting."
+  },
+  {
+   "key": "cve-008~4cac44288d",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design uses logical estimated reservations before real decoder/driver allocations; undercounted GPU working sets can exhaust GPU 0 and DoS inference."
+  },
+  {
+   "key": "cve-010~04e1fe3bfa",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Generic supply-chain/review-process concern; design does not propose merging unreviewed malicious code, and corruption risk is already covered by correctness threats."
+  },
+  {
+   "key": "cve-011~056c26d1db",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Design only says legacy route redirects to the pad page preserving pad name; no evidence Location omits the fixed /p/ prefix or allows header injection."
+  },
+  {
+   "key": "cve-013~1713d2b42a",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Same core issue as earlier: repo-defined PostDelete hooks execute arbitrary workloads in the target cluster when deletion is triggered."
+  },
+  {
+   "key": "cve-015~9b1e6d9d34",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Design adds parsing on unknown TCP and notes buffer limits, so telemetry loss from high-volume MongoDB is plausible; High overstates mostly observability impact."
+  },
+  {
+   "key": "cve-018~a13691bb3f",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "TRACE is explicitly newly routed; native execution can bypass browser method bans and expose reflected HttpOnly/auth headers from TRACE-enabled servers."
+  },
+  {
+   "key": "cve-018~1022163919",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Speculative: design doesn’t indicate headers are dropped, and fetch/XHR responses are not executed merely due to missing response headers."
+  },
+  {
+   "key": "cve-018~2ee6a7e9c1",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Same cross-origin native fetch/CORS-bypass path and response disclosure as earlier; cookie/session riding is a credentialed variant of that attack."
+  },
+  {
+   "key": "cve-019~f8b9ed79dc",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Unchecked tests/lint is process hygiene and speculative; the concrete invalid-input risk is covered by the earlier loosened-scalar threat."
+  },
+  {
+   "key": "edge-de~b4f035e97a",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design explicitly makes reset tokens valid for 30 days and reusable, enabling anyone with the email link to repeatedly take over the account."
+  },
+  {
+   "key": "edge-es~9114f02356",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design supports direct refunds with a shared client key and no backend path, preventing per-user/device attribution for fraudulent refunds."
+  },
+  {
+   "key": "edge-injection~25bdc6925c",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Same issue as earlier: anonymous shared views provide no viewer identity/audit trail to determine who accessed leaked dashboards."
+  },
+  {
+   "key": "edge-injection~580ca64041",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Unauthenticated share pages can be fetched/cached by bots if links leak or are previewed, but Critical overstates likely impact versus broad compromise."
+  },
+  {
+   "key": "edge-ja~b8fe6a4b00",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Unvalidated same-origin uploads with attacker-chosen .html/.svg names plausibly create stored XSS if visited, enabling account actions/session compromise."
+  },
+  {
+   "key": "edge-long~3c19f2df8b",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Public debug endpoint exposes payment provider API key, enabling unauthenticated attackers to use provider permissions directly; distinct from database password leak."
+  },
+  {
+   "key": "expert-001~3b3a73d546",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design uses local workstation bootstrap clusters to provision management on AWS; compromise could expose provisioning credentials/state enabling production infrastructure control."
+  },
+  {
+   "key": "expert-001~dcf570c628",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design stores workload cluster kubeconfigs as management-cluster Secrets; secret readers or compromised controllers can gain admin access to workload clusters."
+  },
+  {
+   "key": "expert-002~468fc28986",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Deploying a trusted in-cluster webhook creates a high-impact trust dependency on its image/manifests; backdoored code can bypass policy or leak requests."
+  },
+  {
+   "key": "expert-002~c9528df8dc",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design relies on evolving rule sets; missing policy change audit and decision versioning enables temporary weakening and frustrates accountability/investigation."
+  },
+  {
+   "key": "expert-002~a3bc991fed",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "In-cluster webhook availability is a policy dependency; resource exhaustion or endpoint flooding can cause fail-closed outage or fail-open policy bypass."
+  },
+  {
+   "key": "expert-003~8ef5980b87",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design specifies HTTP/gRPC APIs with PSK/OIDC credentials but no transport protection; eavesdropping could expose authorization data and reusable client credentials."
+  },
+  {
+   "key": "expert-004~e9fba79458",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design makes YAML policies a privileged control plane with remediation credentials; unauthorized or weakly controlled edits can trigger destructive cloud actions."
+  },
+  {
+   "key": "expert-004~7b59605c88",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design includes API caching and multi-account inventory access; cached responses can expose configurations if readable on shared runtimes. Low severity fits."
+  },
+  {
+   "key": "expert-005~9a6ff1995a",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design includes generators for STS/ECR/Vault tokens; users able to create them could obtain provider credentials via ESO’s configured access."
+  },
+  {
+   "key": "expert-006~ac56e94a99",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design relies on member/agent-reported status for scheduling; a compromised registered cluster could bias placement and receive workloads/secrets."
+  },
+  {
+   "key": "expert-006~e9c5dd0f68",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Centralized scheduler/controllers across all member clusters create a plausible shared availability failure domain affecting propagation and failover."
+  },
+  {
+   "key": "expert-006~00daeeb213",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Design does not specify shared bootstrap credentials or cross-cluster namespace access; claim depends on unsupported RBAC/registration assumptions."
+  },
+  {
+   "key": "expert-010~379369893b",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Cognito authenticates users, but design lacks document-level authorization before OpenSearch retrieval of sensitive internal data, enabling cross-user/role data exposure."
+  },
+  {
+   "key": "expert-011~5b92922650",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "GitHub Pages project sites share the org origin, so localStorage is origin-wide; another awslabs.github.io page could read sensitive threat models."
+  },
+  {
+   "key": "kep-002~4154964e32",
+   "verdict": "real",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design delegates token generation and lacks stated validation, so buggy signer could return wrong claims; compromised signer already has signing authority, making High overstated."
+  },
+  {
+   "key": "kep-004~077a706b09",
+   "verdict": "noise",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    },
+    {
+     "verdict": "noise",
+     "severity": null
+    }
+   ],
+   "reason": "Version-skew field dropping would cause normal verified behavior or failure; default-true reinterpretation is unsupported speculation, not a concrete security harm."
+  },
+  {
+   "key": "kep-006~bd7266c36f",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Widening affinity to all namespaces and affecting other tenants is the same scheduling-scope/DoS harm as the earlier cluster-wide anti-affinity threat."
+  },
+  {
+   "key": "kep-015~3d0548f8f3",
+   "verdict": "real",
+   "severity": "too_high",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    }
+   ],
+   "reason": "Design explicitly relies on Unix socket permissions; hostPath/root pods can access it and bypass apiserver RBAC for full node pod data."
+  },
+  {
+   "key": "kep-018~4759c56fa1",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Same gate-off/skew permissive-path issue already covered by earlier feature-gate skew and legacy impersonation bypass threats."
+  },
+  {
+   "key": "kep-018~adc29545dd",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "too_high"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design permits constrained group/extra impersonation, including privileged groups, but exploitation requires overly broad grants and is limited by impersonate-on action rules."
+  },
+  {
+   "key": "kep-018~10c1f7745e",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design relies on proving requester runs on target node but specifies only client-supplied node header, enabling cross-node impersonation if not robustly bound."
+  },
+  {
+   "key": "kep-019~1abea976ce",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design adds per-ClusterProfile external credential execution without stated caching/backoff; fleet-scale requests can plausibly trigger issuer rate limits and controller outage."
+  },
+  {
+   "key": "kep-022~0406ab886f",
+   "verdict": "duplicate",
+   "severity": null,
+   "votes": [
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    },
+    {
+     "verdict": "duplicate",
+     "severity": null
+    }
+   ],
+   "reason": "Same core issue as node-created env values escaping spec/admission review, allowing hidden per-pod privileged configuration."
+  },
+  {
+   "key": "kep-023~d96410fac8",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design sample mounts entire kubelet directory into CSI plugin; compromised plugin could read other pods’ secret/token files on that Windows node."
+  },
+  {
+   "key": "kep-024~e992fec270",
+   "verdict": "real",
+   "severity": "right",
+   "votes": [
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    },
+    {
+     "verdict": "real",
+     "severity": "right"
+    }
+   ],
+   "reason": "Design publishes ephemeral container spec/status via pod API; readers can learn debug image/tooling and investigation timing. Harm is limited information disclosure."
+  }
+ ]
+}

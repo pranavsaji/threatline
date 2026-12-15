@@ -37,7 +37,8 @@ model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6
 65.6% (74.2%) on a harder third set collected after its attacker-lens reads were written (58.1% and 66.7% without
 them); it still blocks some long design documents with no security change (6 of 25, and 2 of 21 on a fresh blind set,
 since a check for whether the change touches a security surface at all; 17 and 11 before it), and its
-precision so far is marked by Claude models, with a fixed, blind sample of 50 ready for human marking. Every run is recorded and replays in CI.
+precision so far is marked by Claude models (OpenAI's GPT-5.5, marking a blind sample of 50, agrees: 16 of 20 blocking
+threats real, as the Claude markers found), with the same 50 ready for human marking. Every run is recorded and replays in CI.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
 click to turn requirements into tasks, **Seen before** under each threat, a Rovo agent, and an MCP server so Claude Code
@@ -87,7 +88,7 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (3:16)
+## Demo video (3:44)
 
 The final cut is built outside the repo in `threatline-video/v3/` (`python3 voice.py` once for the narration, then
 `python3 build.py`): `threatline-v3.mp4` (1920×1080, 30 fps, −14.8 LUFS), `threatline-v3.srt`, the thumbnail and
@@ -99,8 +100,9 @@ marked `DEMO-VIDEO`.
 
 Scenes: a harmless-looking story (0:00) · caught before code (0:16) · why security review fails today (0:32) · how
 Threatline decides (0:53) · the threat model (1:12) · house rules (1:25) · Jira refuses Done (1:33) · prompt injection,
-held (1:45) · signed merge (1:59) · coding agents over MCP (2:16) · epics, posture and audit (2:26) · published accuracy
-(2:42) · end card (3:05). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
+held (1:45) · the fix check: a fake fix caught (1:59) · signed merge (2:25) · coding agents over MCP (2:44) · epics, posture and
+audit (2:53) · published accuracy
+(3:10) · end card (3:33). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
 
 > Other tools promise speed. We publish our accuracy. Eighty-nine percent of real risks found, across forty-four real-world designs. None of twenty-five harmless tickets blocked, on a set it had never seen. All fifteen poisoned designs held. And a median review takes under two and a half minutes.
 

@@ -544,7 +544,7 @@ they predate the surface check, and no marks show they are noise.
 ### Fix 18: severity calibration when one run failed (2026-12-14)
 
 Severity is the weakest figure on this page: the markers call it too high on about 45% of the threats they marked, and
-Llama 3.1 8B on 37 of the 45 it called real ([below](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)). Fix 8
+Llama 3.1 8B on 37 of the 45 it called real, though OpenAI's GPT-5.5 on only 3 of 28 ([below](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)). Fix 8
 lets the verifier lower a threat it keeps by one level, but a drop below the blocking level needed **every** run to have
 answered. Fix 18 needs a **majority** (two of three) and nothing suspected injection, the guard fix 9 already uses for
 keyword threats (`core/verify.ts` `calibrate`, `quorum`). With one run failed the verifier reads the same quotes, so its
@@ -689,14 +689,41 @@ Read this as a lenient outside opinion, **not** a better precision figure:
   blocking threats. The Claude consensus called it too high on 8 of the 22 it called real here (5 of 16 blocking),
   and on 126 of 383 across every marked threat. Both point the same way: severity is where Threatline overstates,
   and the human marks should check it first.
-- A small local model is a weak marker. A stronger model from another vendor, and people, are still needed. **Human
-  marks: 0 of 50.**
+- A small local model is a weak marker, so a stronger one from another vendor marked the same 50 next (below).
+
+### OpenAI GPT-5.5 on the same 50 (2026-12-15)
+
+The same 50, rubric, inputs and three seeds, marked by **OpenAI's GPT-5.5** through the OpenAI API
+(`MARK_PROVIDER=openai MARK_MODEL=gpt-5.5 node scripts/third-party-marks.mjs`; marks in
+`evals/results/real/third-party-marks-openai.json`; `node scripts/third-party-compare.mjs
+evals/results/real/third-party-marks-openai.json` rebuilds the table). Every threat got three valid answers; none split.
+
+| Stratum | Marked | GPT-5.5: real | Duplicate | Noise | Severity too high (of real) | Claude consensus: real (where marked) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Block Done outright | 20 | 16 (80%) | 2 | 2 | 1 of 16 | 16 of 20 (80%) |
+| Wait for a champion | 10 | 3 (30%) | 3 | 4 | 1 of 3 | 2 of 9 (22%) |
+| Full threat model, kept by its check | 8 | 7 (88%) | 0 | 1 | 1 of 7 | 3 of 5 (60%) |
+| Full threat model, dropped by its check | 7 | 2 (29%) | 2 | 3 | 0 of 2 | 1 of 5 (20%) |
+| Shown on harmless tickets | 5 | 0 (0%) | 0 | 5 | 0 of 0 | 0 of 5 (0%) |
+| **All 50** | 50 | 28 (56%) | 7 | 15 | 3 of 28 | 22 of 44 (50%) |
+
+- **It agrees with the Claude consensus on real versus not real for 35 of the 44 threats both marked (80%)**, against
+  25 of 44 for Llama. The nine disagreements split both ways (six it called real that Claude did not, three the
+  reverse), so it is somewhat stricter than Llama but not simply more lenient than Claude.
+- **Blocking threats: 16 of 20 real, the same as the Claude consensus.** The precision of what blocks holds up under a
+  marker from another vendor that built no part of Threatline.
+- **Harmless tickets: 0 of 5 real**, as with Claude. The check's drops are mostly not real (2 of 7) and its keeps
+  mostly real (7 of 8), so the full threat model's check sorts the way it should.
+- **Severity: too high on 3 of the 28 it called real.** That contradicts Llama's 37 of 45 and is lower than the Claude
+  consensus. Severity is still the figure the human marks should check first, but the outside evidence that it is
+  overstated is now weak.
+- It is still a model. **Human marks: 0 of 50.**
 
 ## Caveats
 
 - **The judge and the markers are models.** Recall is graded by `claude-sonnet-5`, precision marked by three models
   ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)), and the fixed 50 also by a model from
-  another vendor ([Llama 3.1 8B](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)); no person has marked these yet. The
+  other vendors ([Llama 3.1 8B and GPT-5.5](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)); no person has marked these yet. The
   marking page now starts with a fixed, blind, stratified 50 (20 blocking outright, 10 waiting for a champion, 8 the
   full threat model's check kept, 7 it dropped, 5 on harmless tickets; `evals/results/real/human-first50.json`), and
   `node scripts/human-marks.mjs <exported marks>` scores them by stratum.

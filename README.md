@@ -11,7 +11,7 @@ is written, turns the threats that matter into security requirements, and refuse
 each one is fixed or knowingly accepted by someone allowed to accept it.
 
 <!-- DEMO-VIDEO: replace the line below with the public YouTube link once uploaded. -->
-**Demo video (3:16):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
+**Demo video (3:44):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
 **Install:** [Jira](#install) · [Bitbucket](#install) · **Everything else:** [Threatline in detail](docs/DETAILS.md)
 
 ![Threatline issue panel: what stands between this work item and Done](docs/screenshots/jira-1-issue-panel.png)
@@ -72,26 +72,17 @@ Marketplace apps checked: Bex AI, ThreatCanvas and Palosade. Sources:
 
 On **real** designs it did not write: 88.9% of 72 risks from Kubernetes design proposals and features that later got a CVE, every one of the 44 blocked; on short harmless tickets held out from tuning, 0 of 25 blocked outright in each of the two newest sets ([real-world eval](docs/REAL_EVAL.md)). Long design documents with no security change are harder (below).
 
-Where it falls short, measured the same way:
+| Measured on | Result | Read it with |
+| --- | --- | --- |
+| 44 real designs: Kubernetes proposals and features that later got a CVE (72 risks) | **88.9%** of risks found; all 44 blocked | Re-measured after each fix, so a development set |
+| 47 designs written after the model's training data, in three blind sets | **74.6%, 77.1%, 65.6%** found (84.1%, 88.6%, 74.2% with the full threat model) | Never tuned on: the honest recall |
+| Short harmless tickets held out from tuning (two sets of 25) | **0** blocked outright in each | Short tickets are where it is quiet |
+| Long design documents with no security change | **6 of 25** and **2 of 21** blocked | Where it is noisiest |
+| 12 published expert threat models | **36.9%** of what experts listed (47.7% with the full threat model) | Experts still find more |
+| Precision: threats that block outright | **81%** real (195 of 241), by three Claude markers; OpenAI's GPT-5.5, marking blind, agrees: 16 of 20 sampled | No person has marked them yet ([outside marks](docs/REAL_EVAL.md#a-third-party-models-marks-on-the-fixed-50-2026-12-14)) |
 
-- **Training data helps it.** On 17 designs written after March 2026 (after the model's training data; collected
-  blind, never tuned on), read in full as production reads them, it finds 74.6% of the risks, 84.1% with its full
-  threat model, against 90.6% on older Kubernetes proposals with the same code. A second blind set of 14 such designs,
-  collected on 2026-12-14 and committed before any run, gives 77.1% and 88.6% (62 of 70; 8 missed). Most of what
-  those two sets missed was never proposed at all, so three attacker-lens reads were added (fix 16: a participant
-  abusing its role, an observer learning from what is visible, replay and races at the edges). On a third blind set
-  collected after they were written (16 harder designs, 93 risks) they lift recall from 58.1% to 65.6%, and from
-  66.7% to 74.2% with the full threat model; their threats are listed for information and never block.
-- **It still blocks some long documents with no security change.** A security surface check (2026-12-14) now lets a
-  change that two independent reads find no security surface in pass without blocking: 6 of 25 long,
-  security-neutral 2026 design proposals are blocked (17 before it; 8 on the run before fix 16, the two fewer from
-  the verifier re-run, not the lens reads), and 2 of 21 in a fresh blind set collected for the test (11 before). The cost: 4 of the 9 designs it freed had a threat that markers called real on 2026-12-04;
-  those threats are still shown, as advisory. Short tickets are where it is quiet.
-- **Experts find more.** Against 12 published expert threat models it finds 36.9% of what the experts listed (47.7%
-  with its full threat model, which never gates).
-- **No person has marked its threats yet.** Its precision so far comes from three independent Claude models
-  (81% of the threats that block outright are real, 195 of 241); a fixed, blind sample of 50 is ready for human marking (none marked yet; a non-Claude model, Llama 3.1 8B, has marked it), and there is no pilot
-  team yet ([pilot kit](docs/PILOT.md)).
+How each figure moved, fix by fix, and every run's raw output: [real-world eval](docs/REAL_EVAL.md). There is no pilot
+team yet ([pilot kit](docs/PILOT.md)).
 
 On a live site, **Accuracy here** on the posture page measures it on your own work: how often your security champions
 agreed with it ([accuracy](docs/ACCURACY.md)).
