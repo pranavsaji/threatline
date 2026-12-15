@@ -81,6 +81,7 @@ export function mockApi(state = new URLSearchParams(window.location.search).get(
     // Fixture only: tokens sealed by mock-attestation.ts (the ones above) check as valid; one changed character fails.
     checkAttestation: async (token, expect = {}) => checkMockAttestation(token, expect),
     publish: async () => ({ pageId: '900', url: 'https://example.atlassian.net/wiki/spaces/PAY/pages/900', created: true }),
+    exportModel: async () => ({ name: 'threatline-PAY-7-r2', markdown: '# Threat model: PAY-7\n', sarif: '{"version":"2.1.0","runs":[]}', hiddenThreats: 0 }),
     explain: async (_r, threatId) => {
       const t = dto.threats.find((x) => x.id === threatId);
       return { story: `${t?.plainLanguage ?? ''} ${t?.scenario ?? ''}`.trim(), fixes: ['Expire sign-in links after 15 minutes and after first use.'], refs: [{ framework: 'CWE', id: 'CWE-640', title: 'Weak Password Recovery Mechanism', url: 'https://cwe.mitre.org/data/definitions/640.html' }] };
@@ -100,6 +101,7 @@ export function mockAdminApi(
   if (state === 'first') Object.assign(dto, { saved: false, policy: { ...dto.policy, enabledProjects: [] } });
   const DAY = 86_400_000;
   const sup = structuredClone(SUPPRESSIONS_FIXTURE);
+  let houseRules = ['Every new endpoint authenticates its callers.', 'Refunds above $50 need a second human approval.'];
   return {
     getPolicy: async () => structuredClone(dto),
     roles: async () => structuredClone(ROLES_FIXTURE),
@@ -120,6 +122,12 @@ export function mockAdminApi(
     runs: async () => ({ runs: structuredClone(RUNS_FIXTURE) }),
     usage: async () => structuredClone(USAGE_FIXTURE),
     resumeReviews: async () => ({ resumed: true, entryHash: 'a'.repeat(64) }),
+    getHouseRules: async () => ({ rules: houseRules.map((text, n) => ({ id: `R${n + 1}`, text })), max: 20 }),
+    setHouseRules: async (rules) => {
+      if (rules.length > 20) return { error: 'validation' as const, message: 'At most 20 house rules.' };
+      houseRules = [...new Set(rules.map((r) => r.trim()).filter(Boolean))];
+      return { rules: houseRules.map((text, n) => ({ id: `R${n + 1}`, text })), max: 20 };
+    },
     setNotifications: async (n) => {
       if (n.ops !== undefined) dto.ops = n.ops;
       if (n.digest !== undefined) dto.digest = n.digest;

@@ -17,6 +17,7 @@ import { Incidents } from './Incidents.js';
 import { ReviewMode } from './ReviewMode.js';
 import { WarnOnly } from './WarnOnly.js';
 import { Notifications } from './Notifications.js';
+import { HouseRulesEditor } from './HouseRulesEditor.js';
 import { Runs } from './Runs.js';
 import { DataRetention } from './DataRetention.js';
 import { Suppressions } from './Suppressions.js';
@@ -28,6 +29,7 @@ const SECTIONS = [
   { id: 'demo', title: 'Demo data', needsPolicy: false, group: 'start' },
   { id: 'projects', title: 'Projects and transitions', needsPolicy: true, group: 'start' },
   { id: 'severity', title: 'Severity policy', needsPolicy: true, group: 'rules' },
+  { id: 'house-rules', title: 'House rules', needsPolicy: false, group: 'rules' },
   { id: 'roles', title: 'Roles', needsPolicy: true, group: 'rules' },
   { id: 'review-mode', title: 'Review mode', needsPolicy: true, group: 'rules' },
   { id: 'budgets', title: 'Budgets', needsPolicy: true, group: 'rules' },
@@ -84,6 +86,7 @@ export function AdminPage({ api, section }: { api: AdminApi; /** Open on the tab
     demo: () => <DemoData api={api} />,
     projects: () => p && <Projects key={`p-${dto!.saved}`} {...p} />,
     severity: () => p && <SeverityPolicy {...p} />,
+    'house-rules': () => <HouseRulesEditor api={api} />,
     roles: () => p && <Roles key={`r-${dto!.saved}`} {...p} />,
     'review-mode': () => p && <ReviewMode {...p} recentAuthors={dto?.recentReviewAuthors ?? []} />,
     budgets: () => p && <Budgets {...p} />,

@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C547%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C571%20passing-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-88.9%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
@@ -31,6 +31,9 @@ each one is fixed or knowingly accepted by someone allowed to accept it.
 5. **Keeps a person in charge.** A developer's own "verified" counts once a security champion confirms it or the fix
    check shows the fix; accepting a risk needs a different approver, a reason and an expiry. Every decision goes into a
    hash-chained ledger.
+6. **Checks your own rules.** An admin writes the organisation's security requirements once ([house rules](docs/HOUSE_RULES.md));
+   every review says met, not met, not applicable or unclear for each, quoting the design, and asks the author a
+   question when the design does not say. The threat model exports as Markdown or SARIF ([export](docs/EXPORT.md)).
 
 Nothing leaves Atlassian: no external host in either manifest, and logs hold ids, timings and counts only.
 
@@ -47,9 +50,15 @@ we looked and found none, not that none exists.
 | Checks that the fix landed in code | Yes, quoting the lines | Prime and Apiiro, not tied to a gate | None found |
 | Publishes recall or precision | Yes, on held-out sets ([real-world eval](docs/REAL_EVAL.md)) | None found | None found |
 | Requirement library and compliance breadth | ASVS 5, CWE and OWASP LLM and Agentic mappings | Far larger (ThreatModeler and IriusRisk: 3,500+ requirements) | Varies |
+| Checks your organisation's own security rules | Yes, every review, quoting the design; information only | AWS Security Agent, Seezo, Prime | ThreatCanvas (risk templates) |
+| Export | Markdown, SARIF 2.1.0, Confluence page | PDF (AWS), SARIF (STRIDE GPT) | Varies |
+| Speed claim, and how it is backed | Median 147 s per review on the real designs, with tokens per review, published from the eval runs ([time and tokens](docs/REAL_EVAL.md#time-and-tokens-live-claude--p-runs)) | "90%" less time (IriusRisk, citing a Forrester study); "5× faster" (ThreatModeler); neither says how it was measured | None found |
 
 AI design-review tools checked: ThreatModeler with IriusRisk, AWS Security Agent, Seezo, Apiiro, Prime and Clover.
 Marketplace apps checked: Bex AI, ThreatCanvas and Palosade. Sources:
+[IriusRisk](https://iriusrisk.com/ai-threat-modeling) · [ThreatModeler](https://www.threatmodeler.ai/) ·
+[AWS Security Agent](https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html) ·
+[STRIDE GPT](https://github.com/mrwadams/stride-gpt) ·
 [Seezo](https://seezo.io/) · [Apiiro](https://www.helpnetsecurity.com/2026/03/23/apiiro-ai-threat-modeling/) ·
 [Prime](https://www.primesec.ai/) ·
 [ThreatModeler Nexus](https://www.helpnetsecurity.com/2026/06/26/threatmodeler-introduces-nexus-to-automate-threat-modeling-with-ai-governance/) ·
@@ -173,7 +182,7 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,547 tests in 204 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,571 tests in 210 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).
@@ -204,7 +213,7 @@ Both links install the production apps. Rovo is optional; Threatline Engine need
 | [Testing the gate](docs/TESTING.md) | Property tests of what the gate promises, and the mutation score of its decision code |
 | [Separation of duties](docs/VERIFICATION.md) | Who can clear the gate: a verification counts once a champion stands behind it or the fix check shows the fix |
 | [Roles and permissions](docs/ROLES.md) | Who can do what: the permission map, roles per project, approval rules, two-person break-glass |
-| [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
+| [House rules](docs/HOUSE_RULES.md) · [Export](docs/EXPORT.md) · [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
 | [Operations](docs/OPERATIONS.md) | Logs to watch, alerts, re-running reviews, budgets |
 | [Pilot](docs/PILOT.md) | A two-week pilot with one team: setup, what to measure, what to ask |
 | [Pricing](docs/PRICING.md) · [Licensing](docs/LICENSING.md) · [Marketplace](docs/MARKETPLACE.md) | Cost per review, price, Paid via Atlassian, listing |

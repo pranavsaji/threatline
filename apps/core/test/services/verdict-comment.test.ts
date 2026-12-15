@@ -210,6 +210,25 @@ describe('verdictCommentLines: wording and the leak rule', () => {
     ...over,
   });
 
+  it('house rules: counts, each rule not met by its text, and the questions only when every source is the work item itself', () => {
+    const houseRules = [
+      { ruleId: 'R1', rule: 'Every public endpoint verifies its caller.', status: 'not_met' as const, reason: 'No caller check.' },
+      { ruleId: 'R2', rule: 'Refund events are kept at most 30 days.', status: 'unclear' as const, reason: 'Not described.', question: 'How long are refund events kept?' },
+      { ruleId: 'R3', rule: 'Secrets live in the vault.', status: 'not_applicable' as const, reason: 'No secrets.' },
+    ];
+    const own = verdictCommentLines(input({ facts: [ISSUE_FACT], houseRules }));
+    const at = own.indexOf('House rules: 1 not met, 1 unclear, 1 not applicable.');
+    expect(at).toBeGreaterThan(0);
+    expect(own.slice(at + 1, at + 4)).toEqual([`${BULLET}Not met, R1: Every public endpoint verifies its caller.`, 'Questions for the author (answer in the description and the review re-runs):', `${BULLET}R2: How long are refund events kept?`]);
+    // A linked page that not everyone here may open: the model's question is not posted, only counted.
+    const shared = verdictCommentLines(input({ houseRules }));
+    expect(shared.join('\n')).not.toContain('How long are refund events kept?');
+    expect(shared).toContain('Threatline has 1 question for the author about the house rules: see the Threatline panel.');
+    expect(shared).toContain(`${BULLET}Not met, R1: Every public endpoint verifies its caller.`);
+    // No results (no rules, or the check did not run): no house-rules line at all.
+    expect(verdictCommentLines(input()).some((l) => l.startsWith('House rules'))).toBe(false);
+  });
+
   it('when only open requirements block, the headline counts them and no one-line list repeats the count', () => {
     const lines = verdictCommentLines(input({ verdict: { state: 'block', blockingCount: 2, reasons: [{ code: 'open_requirement', message: '2 open security requirements at High or above.', requirementIds: ['r1', 'r2'] }] } }));
     expect(lines.slice(0, 2)).toEqual([`Threatline security review: ${VERDICT.block.icon} ${VERDICT.block.label}`, '2 security requirements stand between this work item and Done.']);

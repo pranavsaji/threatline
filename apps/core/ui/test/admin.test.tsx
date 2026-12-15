@@ -339,7 +339,7 @@ describe('Admin page layout (Task 30)', () => {
     expect(screen.queryByRole('form', { name: 'Severity policy' })).toBeNull();
     await userEvent.click(screen.getByRole('tab', { name: 'Rules' }));
     await screen.findByRole('form', { name: 'Severity policy' });
-    expect(await onTab()).toEqual(['Severity policy', 'Roles', 'Review mode', 'Budgets', 'Incidents', 'Warn-only mode', 'Notifications', 'Suppressions']);
+    expect(await onTab()).toEqual(['Severity policy', 'House rules', 'Roles', 'Review mode', 'Budgets', 'Incidents', 'Warn-only mode', 'Notifications', 'Suppressions']);
     await userEvent.click(screen.getByRole('tab', { name: 'Records and keys' }));
     await screen.findByRole('table', { name: 'Last 50 runs' });
     expect(await onTab()).toEqual(['Recent runs', 'Signing keys', 'CI verification', 'Risk ledger', 'Data retention']);

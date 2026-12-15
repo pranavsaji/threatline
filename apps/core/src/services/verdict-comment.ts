@@ -1,4 +1,4 @@
-import { count } from '@threatline/core';
+import { count, houseRuleCounts, houseRuleQuestions, type HouseRuleResult } from '@threatline/core';
 import { headlineOf, onlyOpenRequirements, verdictWords } from '@threatline/shared/verdict-words';
 import { SEVERITIES, severityRank, type ContextFact, type Requirement, type Review, type Severity, type Threat, type Verdict } from '@threatline/shared';
 import type { AdfDoc, AdfNode } from '../adapters/jira.js';
@@ -7,6 +7,7 @@ import type { CoreDeps } from '../deps.js';
 import { postComment } from './notify.js';
 import { readVerdict } from './verdict-service.js';
 import { citesOnlyTheWorkItem } from './viewer-scope.js';
+import { readHouseRuleResults } from './house-rules.js';
 
 /**
  * The verdict comment (docs/ENGINE.md, "When a review settles"): one plain comment on the work item, as Threatline,
@@ -55,6 +56,8 @@ export interface CommentInput {
   threats: readonly Threat[];
   facts: readonly ContextFact[];
   requirements: readonly Requirement[];
+  /** The site's house rules as this review checked them (docs/HOUSE_RULES.md), when it did. */
+  houseRules?: readonly HouseRuleResult[] | null;
 }
 
 /**
@@ -118,9 +121,30 @@ export function verdictCommentLines(i: CommentInput): string[] {
     // The panel's header button ("Turn N requirements into tasks", CreateTasks.tsx) counts the same open, untasked ones.
     lines.push(untasked > 0 ? `${head} One click turns ${untasked === 1 ? 'the open one into a task' : `the ${untasked} open ones into tasks`}: "Turn ${count(untasked, 'requirement')} into tasks" in the Threatline panel.` : head);
   }
+  lines.push(...houseRuleLines(i));
   if (r.modelIds.includes('threatline-rules')) lines.push("From Threatline's rule-based checks: AI review is off on this site.");
   lines.push('Evidence, requirements and next steps are in the Threatline panel on this work item.');
   return lines;
+}
+
+/**
+ * House rules (docs/HOUSE_RULES.md): the counts, each rule not met by number and text (administrators' own words, safe
+ * to post), then the questions for the author. A question is a model's words about the sources, so it is posted only
+ * when every source the review read is this work item's own and none looked like instructions to an AI; otherwise the
+ * comment says the questions are in the panel.
+ */
+function houseRuleLines(i: CommentInput): string[] {
+  const results = i.houseRules ?? [];
+  if (results.length === 0) return [];
+  const c = houseRuleCounts(results);
+  const parts = [c.not_met ? `${c.not_met} not met` : '', c.unclear ? `${c.unclear} unclear` : '', c.met ? `${c.met} met` : '', c.not_applicable ? `${c.not_applicable} not applicable` : ''].filter(Boolean);
+  const lines = [`House rules: ${parts.join(', ')}.`];
+  for (const r of results.filter((x) => x.status === 'not_met')) lines.push(`${BULLET}Not met, ${r.ruleId}: ${oneLine(r.rule)}`);
+  const questions = houseRuleQuestions(results);
+  if (questions.length === 0) return lines;
+  const own = i.facts.every((f) => !f.injectionSuspected && citesOnlyTheWorkItem({ citations: [{ factId: f.id, quote: '' }] }, i.facts, i.issueId));
+  if (!own) return [...lines, `Threatline has ${count(questions.length, 'question')} for the author about the house rules: see the Threatline panel.`];
+  return [...lines, `Questions for the author (answer in the description and the review re-runs):`, ...questions.map((q) => `${BULLET}${q.ruleId}: ${oneLine(q.question)}`)];
 }
 
 /** The lines as an ADF comment: the verdict line bold, a paragraph per line, and the reasons as one bullet list. */
@@ -183,7 +207,8 @@ async function settle(deps: CoreDeps, reviewId: string): Promise<Outcome> {
     await deps.reviews.saveStage(review.id, COMMENT_STAGE, 'failed', undefined, 'unreadable', at);
     return 'failed';
   }
-  const lines = verdictCommentLines({ issueId: review.issueId, review, verdict, threats: threats.value, facts: facts.value, requirements: requirements.value });
+  const houseRules = await readHouseRuleResults(deps, review.id).catch(() => null);
+  const lines = verdictCommentLines({ issueId: review.issueId, review, verdict, threats: threats.value, facts: facts.value, requirements: requirements.value, houseRules });
   const posted = await postComment(deps, review.issueId, verdictCommentDoc(lines));
   // Not retried: a failed post leaves the stage failed (visible under Recent runs), never a second comment later.
   await deps.reviews.saveStage(review.id, COMMENT_STAGE, posted ? 'done' : 'failed', posted ? { state: key.state, blockingCount: key.blockingCount } : undefined, posted ? undefined : 'comment_failed', at);

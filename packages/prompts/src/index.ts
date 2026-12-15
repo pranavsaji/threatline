@@ -11,3 +11,4 @@ export * from './fix-check.js';
 export * from './coverage.js';
 export * from './surface.js';
 export * from './lens.js';
+export * from './house-rules.js';

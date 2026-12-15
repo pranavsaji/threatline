@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { purgeFixChecks } from '../services/fix-check-store.js';
-import { appendLedger, WARN_ONLY_MAX_DAYS, warnOnlyUntil } from '@threatline/core';
+import { appendLedger, HOUSE_RULE_MAX_CHARS, HOUSE_RULE_MIN_CHARS, houseRulesFrom, MAX_HOUSE_RULES, WARN_ONLY_MAX_DAYS, warnOnlyUntil, type HouseRule } from '@threatline/core';
 import { SitePolicySchema, type SitePolicy } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
 import { monthOf, pauseReasons, RECENT_INGESTS_KEY } from '../services/budget.js';
 import { DIGEST_CONFIG_KEY } from '../services/digest.js';
+import { HOUSE_RULES_KEY, readHouseRules } from '../services/house-rules.js';
 import { OPS_CONFIG_KEY, opsAlert } from '../services/ops-alert.js';
 import { bumpPolicyVersion, POLICY_VERSION_KEY, policyVersion } from '../services/verdict-service.js';
 import { seedDemo, type SeedResult } from '../seeder/seed.js';
@@ -519,4 +520,50 @@ export async function adminInstallGate(deps: CoreDeps, a: Admin, extensionKey: s
   // Nothing changed anywhere and every project failed: the first failure is the answer, as before.
   if (firstError && failed.length === policy.value.enabledProjects.length && added.length === 0) return firstError;
   return failed.length > 0 ? { projects, failed } : { projects };
+}
+
+const HouseRulesPayload = z
+  .object({
+    rules: z
+      .array(
+        z
+          .string()
+          .trim()
+          .min(HOUSE_RULE_MIN_CHARS, `Write each rule as a sentence of at least ${HOUSE_RULE_MIN_CHARS} characters.`)
+          .max(HOUSE_RULE_MAX_CHARS, `Keep each rule under ${HOUSE_RULE_MAX_CHARS} characters: one requirement per rule.`),
+      )
+      .max(MAX_HOUSE_RULES, `At most ${MAX_HOUSE_RULES} house rules.`),
+  })
+  .strict();
+
+/** `admin.getHouseRules`: the site's house rules (docs/HOUSE_RULES.md), numbered as reviews will check them. */
+export async function adminGetHouseRules(deps: CoreDeps, a: Admin): Promise<{ rules: HouseRule[]; max: number } | ApiError> {
+  const denied = await requireAdmin(deps, a);
+  if (denied) return denied;
+  return { rules: await readHouseRules(deps), max: MAX_HOUSE_RULES };
+}
+
+/**
+ * `admin.setHouseRules`: replaces the site's house rules; an empty list turns the check off. Ledgered with the old and
+ * new rules (administrators' own words, never secrets). Reviews that already ran keep the rules they were checked
+ * against; the next review of each work item checks the new ones.
+ */
+export async function adminSetHouseRules(deps: CoreDeps, a: Admin, payload: unknown): Promise<{ rules: HouseRule[]; max: number } | ApiError> {
+  const denied = await requireAdmin(deps, a);
+  if (denied) return denied;
+  const p = HouseRulesPayload.safeParse(payload);
+  if (!p.success) return { error: 'validation', message: p.error.issues[0]?.message ?? 'Invalid house rules.' };
+  const next = houseRulesFrom(p.data.rules);
+  const current = await readHouseRules(deps);
+  if (JSON.stringify(current) === JSON.stringify(next)) return { rules: next, max: MAX_HOUSE_RULES };
+  const row = await appendLedger(deps.ledger, deps.clock, 'policy.changed', { fields: ['houseRules'], changes: { houseRules: { from: current.map((r) => r.text), to: next.map((r) => r.text) } } }, a.accountId);
+  if (!row.ok) return apiError(row.error);
+  try {
+    if (next.length === 0) await deps.state.delete(HOUSE_RULES_KEY);
+    else await deps.state.set(HOUSE_RULES_KEY, { texts: next.map((r) => r.text) });
+  } catch {
+    return { error: 'unavailable' };
+  }
+  log('house_rules.changed', { rules: next.length });
+  return { rules: next, max: MAX_HOUSE_RULES };
 }

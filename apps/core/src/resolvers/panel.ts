@@ -3,7 +3,10 @@ import { verificationPending } from '../services/engine.js';
 import { z } from 'zod';
 import { ACCEPTANCE_EVENTS, rebuildAcceptances, reviewSignals, riskScore, threatDiff, whatIfScore, type DiscardedThreat, type Role } from '@threatline/core';
 import { cweById, getAsvs, type ControlRef } from '@threatline/frameworks';
-import { requirementControls } from '@threatline/core';
+import { requirementControls, threatModelMarkdown, threatModelSarif, type HouseRuleResult } from '@threatline/core';
+import { PROMPT_VERSION } from '@threatline/prompts';
+import { verdictWords } from '@threatline/shared/verdict-words';
+import { readHouseRuleResults } from '../services/house-rules.js';
 import { DataClassSchema, ExposureSchema, severityRank, type SitePolicy, type Acceptance, type DataClass, type Exposure, type Severity, type ContextFact, type Requirement, type Review, type Threat, type Verdict } from '@threatline/shared';
 import type { CoreDeps } from '../deps.js';
 import type { JiraIssue } from '../adapters/jira.js';
@@ -104,6 +107,13 @@ export interface PanelDto {
    * Display only; absent once the review settles, and on reviews gathered before the first look existed.
    */
   firstLook?: FirstLookDto;
+  /**
+   * The site's house rules as this review checked them (docs/HOUSE_RULES.md): met, not met, not applicable or unclear,
+   * with the design's words and a question for the author when unclear. Information only, never gating. For a viewer
+   * who cannot open every source the review read, only each rule and its status (`detailsHidden`): the reasons and
+   * questions were written by a model that read them all.
+   */
+  houseRules?: { results: HouseRuleResult[]; detailsHidden?: true };
   /**
    * The work item is part of Threatline's demo data (labelled `threatline-demo`): while its own review runs, the panel
    * offers a recorded, labelled finished review of the demo refund story, so a first-time viewer sees the end result
@@ -313,6 +323,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
   let score = review?.riskScore ?? 0;
   let sketchVisible = false;
   let firstLook: FirstLookDto | undefined;
+  let houseRules: PanelDto['houseRules'];
   if (review) {
     const scoped = await scopedReview(deps, v, review.id, cache);
     if (!scoped) return { error: 'unavailable' };
@@ -332,6 +343,7 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     sketchVisible = scoped.hiddenFacts === 0;
     if (scoped.hiddenFacts === 0) discarded = all;
     else hiddenDiscarded = all.length;
+    houseRules = await scopedHouseRules(deps, review.id, scoped);
   }
 
   // Added/removed per revision count only threats this viewer can see (each revision scoped with its own facts).
@@ -399,9 +411,52 @@ export async function panelGet(deps: CoreDeps, v: Viewer): Promise<PanelDto | De
     ...(verifying ? { verifying: true } : {}),
     ...(isLicensed(license) ? {} : { licenseInactive: true as const }),
     ...(firstLook ? { firstLook } : {}),
+    ...(houseRules ? { houseRules } : {}),
     ...((auth.issue.labels ?? []).includes(DEMO_LABEL) ? { demoSample: true as const } : {}),
     ...(fixChecks.length > 0 ? { fixChecks } : {}),
   };
+}
+
+/**
+ * A review's house-rules results as this viewer may see them (docs/HOUSE_RULES.md): all of it when they can open every
+ * source the review read; otherwise only each rule and its status, since the reasons and questions were written by a
+ * model that read them all. Undefined when the review checked none.
+ */
+async function scopedHouseRules(deps: CoreDeps, reviewId: string, scoped: { facts: ContextFact[]; hiddenFacts: number }): Promise<PanelDto['houseRules']> {
+  const rules = await readHouseRuleResults(deps, reviewId).catch(() => null);
+  if (!rules) return undefined;
+  if (scoped.hiddenFacts > 0) return { results: rules.map((x) => ({ ruleId: x.ruleId, rule: x.rule, status: x.status, reason: '' })), detailsHidden: true };
+  const visible = new Set(scoped.facts.map((f) => f.id));
+  return { results: rules.map((x) => (x.factId && !visible.has(x.factId) ? { ruleId: x.ruleId, rule: x.rule, status: x.status, reason: x.reason } : x)) };
+}
+
+/**
+ * `panel.export` (docs/EXPORT.md): the latest review's threat model as Markdown and SARIF 2.1.0, built from exactly what
+ * this viewer may see (the panel's own scoping): threats citing a source they cannot open are left out and counted.
+ */
+export async function panelExport(deps: CoreDeps, v: Viewer): Promise<{ name: string; markdown: string; sarif: string; hiddenThreats: number } | Denied> {
+  const auth = await authorise(deps, v, 'browse');
+  if ('error' in auth) return auth;
+  const [latest, stored] = await Promise.all([deps.reviews.latest(v.issueId), readVerdict(deps, v.issueId).then((r) => (r.ok ? r.value : undefined))]);
+  if (!latest.ok) return { error: 'unavailable' };
+  const review = latest.value;
+  if (!review) return { error: 'not_found' };
+  const scoped = await scopedReview(deps, v, review.id);
+  if (!scoped) return { error: 'unavailable' };
+  const houseRules = await scopedHouseRules(deps, review.id, scoped);
+  const verdict = await shownVerdict(deps, v, review, stored);
+  const input = {
+    issueKey: auth.issueKey,
+    revision: review.revision,
+    reviewedAt: review.updatedAt,
+    riskScore: viewerScore(review.riskScore, scoped),
+    ...(verdict ? { verdict: verdictWords(verdict).label } : {}),
+    threats: listedThreats(scoped.threats),
+    facts: scoped.facts.map((f) => ({ id: f.id, title: f.title, url: f.url })),
+    houseRules: houseRules && !houseRules.detailsHidden ? houseRules.results : null,
+    toolVersion: PROMPT_VERSION,
+  };
+  return { name: `threatline-${auth.issueKey}-r${review.revision}`, markdown: threatModelMarkdown(input), sarif: JSON.stringify(threatModelSarif(input), null, 2), hiddenThreats: scoped.hiddenThreats };
 }
 
 export async function panelThreats(deps: CoreDeps, v: Viewer, p: { cursor?: unknown }): Promise<{ threats: Threat[]; cursor: number | null } | Denied> {
