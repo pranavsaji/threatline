@@ -1,6 +1,6 @@
 # Threatline
 
-![tests](https://img.shields.io/badge/tests-2%2C571%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-2%2C611%20passing-brightgreen)
 ![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-88.9%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
@@ -51,6 +51,9 @@ we looked and found none, not that none exists.
 | Publishes recall or precision | Yes, on held-out sets ([real-world eval](docs/REAL_EVAL.md)) | None found | None found |
 | Requirement library and compliance breadth | ASVS 5, CWE and OWASP LLM and Agentic mappings | Far larger (ThreatModeler and IriusRisk: 3,500+ requirements) | Varies |
 | Checks your organisation's own security rules | Yes, every review, quoting the design; information only | AWS Security Agent, Seezo, Prime | ThreatCanvas (risk templates) |
+| House rules in the coding agent | Yes: over MCP (`get-security-requirements`) and in the Rovo agent, with which rules are not met | Seezo, Prime | No |
+| One threat model across an epic | Yes, from its stories' reviews, no extra model call | — | ThreatCanvas |
+| Blocked work in Slack | Through Jira Automation; Threatline itself sends nothing outside Atlassian | Varies | Varies |
 | Export | Markdown, SARIF 2.1.0, Confluence page | PDF (AWS), SARIF (STRIDE GPT) | Varies |
 | Speed claim, and how it is backed | Median 147 s per review on the real designs, with tokens per review, published from the eval runs ([time and tokens](docs/REAL_EVAL.md#time-and-tokens-live-claude--p-runs)) | "90%" less time (IriusRisk, citing a Forrester study); "5× faster" (ThreatModeler); neither says how it was measured | None found |
 
@@ -182,7 +185,7 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,571 tests in 210 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,611 tests in 215 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).
