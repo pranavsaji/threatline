@@ -278,7 +278,7 @@ async function applyAndStore(deps: CoreDeps, review: Review, verdicts: Verdicts,
   // So are those of a change the security surface check found touches no security surface (core/surface.ts), which
   // also lists none of the attacker-lens threats (core/verify.ts).
   const { impact, surface } = await judgementsOf(deps, review);
-  const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules, surface });
+  const verified = applyVerification(threats.value, untouched, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove, rules, quorum, surface });
   // Keyword-rule threats no answering run raised are listed for information the same way (kind `rules`).
   const relaxed = applyChangeImpact(verified.threats, impact, { rules, quorum, injectionSuspected: false, triaged: triaged.value, taintedFacts: tainted, blockAtOrAbove, surface });
   const changedIds = new Set([...verified.changed, ...relaxed.changed].map((t) => t.id));

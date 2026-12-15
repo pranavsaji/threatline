@@ -185,7 +185,7 @@ export async function runCase(c: CleanCase, llm: LlmPort | null, samples: number
     if (!v.ok && v.error.code !== 'schema') return err(v.error);
     if (!v.ok) return ok({ id: c.id, threats, riskScore: score, injectionSuspected: out.injectionSuspected, blocking: blockingOf(threats), quotes: [...runs.flatMap((x) => x.quotes)], modelIds: [...new Set(runs.map((x) => x.modelId).filter((m): m is string => !!m))], tokensIn: runs.reduce((n, x) => n + x.tokensIn, 0), tokensOut: runs.reduce((n, x) => n + x.tokensOut, 0), verifyFailed: true, ...(extracted ? { extract: extracted } : {}) });
     const tainted = new Set(b.facts.filter((f) => f.injectionSuspected).map((f) => f.id));
-    threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules, surface }).threats;
+    threats = applyVerification(threats, v.value, { injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, rules, quorum, surface }).threats;
     // As in production (services/engine.ts applyAndStore): a change with no security impact leaves its threats advisory.
     threats = applyChangeImpact(threats, impact, { rules, quorum, injectionSuspected: false, taintedFacts: tainted, blockAtOrAbove: DEFAULT_SITE_POLICY.blockAtOrAbove, surface }).threats;
     score = riskScore(threats, out.signals);

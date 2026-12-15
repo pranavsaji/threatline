@@ -32,10 +32,16 @@ describe('severity calibration: the verifier may lower a severity by one level, 
     expect(severityOf(t.likelihood, t.impact)).toBe('High');
   });
 
-  it('crossing below the blocking level needs a complete, clean review (rules); otherwise it stays at the blocking level', () => {
+  it('crossing below the blocking level needs a majority of the runs and a clean review (quorum, or rules); otherwise it stays at the blocking level', () => {
     expect(calibrate(threat({}), 'Medium', opts).severity).toBe('Medium');
     expect(calibrate(threat({}), 'Medium', { ...opts, rules: false }).severity).toBe('High');
     expect(calibrate(threat({}), 'Medium', { ...opts, rules: false }).calibration).toBeUndefined();
+    expect(calibrate(threat({}), 'Medium', { ...opts, rules: false, quorum: false }).severity).toBe('High');
+    // Fix 18: one of three runs failed, two answered. The verifier read the same quotes, so its severity counts.
+    expect(calibrate(threat({ votes: 2, samples: 2 }), 'Medium', { ...opts, rules: false, quorum: true })).toMatchObject({ severity: 'Medium', calibration: { from: 'High' } });
+    // Still one level at most, and Critical still stops at High.
+    expect(calibrate(threat({}), 'Low', { ...opts, rules: false, quorum: true }).severity).toBe('Medium');
+    expect(calibrate(threat({ severity: 'Critical', likelihood: 5, impact: 5 }), 'Low', { ...opts, rules: false, quorum: true }).severity).toBe('High');
     // A site that blocks at Medium: High to Medium stays blocking, so no guard is needed.
     expect(calibrate(threat({}), 'Medium', { ...opts, rules: false, blockAtOrAbove: 'Medium' }).severity).toBe('Medium');
   });
@@ -77,6 +83,15 @@ describe('the verifier carries the severity through, and applyVerification uses 
   it('without rules a blocking threat is not lowered below the blocking level', () => {
     const applied = applyVerification([kept], [{ threatId: 'a', keep: true, reason: 'r', severity: 'Low' }], { injectionSuspected: false, blockAtOrAbove: 'High', rules: false });
     expect(applied.threats[0]!.severity).toBe('High');
+  });
+
+  it('with a majority of the runs (quorum) a blocking threat may come below the blocking level (fix 18)', () => {
+    const verdict = [{ threatId: 'a', keep: true, reason: 'Needs a cluster admin first.', severity: 'Medium' as const }];
+    const applied = applyVerification([kept], verdict, { injectionSuspected: false, blockAtOrAbove: 'High', rules: false, quorum: true });
+    expect([applied.threats[0]!.severity, applied.threats[0]!.calibration?.from]).toEqual(['Medium', 'High']);
+    // A threat resting on a flagged source is never lowered, whatever the runs.
+    const tainted = applyVerification([kept], verdict, { injectionSuspected: false, taintedFacts: new Set(['f1']), blockAtOrAbove: 'High', rules: false, quorum: true });
+    expect(tainted.threats[0]!.severity).toBe('High');
   });
 
   it('under suspected injection nothing changes at all', () => {

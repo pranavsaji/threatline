@@ -20,18 +20,21 @@ const SEVERITY_BY_RANK: readonly Severity[] = ['Low', 'Medium', 'High', 'Critica
  * Severity calibration (docs/REAL_EVAL.md): the verifier's severity for a threat it kept may LOWER the threat's
  * severity, by one level at most, and never raise it. An independent marking of 546 real-world threats found 54% rated
  * too high and none too low. A drop that would take the threat below the site's blocking level (so it stops gating
- * Done or merge) is allowed only with `rules`: every run answered and nothing suspected injection, the same guard the
- * "no security impact" relaxation uses; otherwise the threat stays at the blocking level. Nothing resting on a flagged
- * source is lowered. Likelihood and impact are lowered with it, so a champion's later edit (which recomputes severity
- * from them) does not silently undo it, and can raise it back. Pure; idempotent (it starts from `calibration.from`).
+ * Done or merge) is allowed only when a majority of the expected runs answered and nothing suspected injection
+ * (`quorum`, or `rules`: every run answered), the guard keyword-only threats use (core/impact.ts); otherwise the threat
+ * stays at the blocking level. Fix 18 (docs/REAL_EVAL.md): this guard used to need every run, and of the marked threats
+ * it kept at High in a review with one failed run, 9 of 10 were marked too high (none too low); the verifier read the
+ * same quotes either way. Nothing resting on a flagged source is lowered. Likelihood and impact are lowered with it, so
+ * a champion's later edit (which recomputes severity from them) does not silently undo it, and can raise it back.
+ * Pure; idempotent (it starts from `calibration.from`).
  */
-export function calibrate(t: Threat, proposed: Severity | undefined, opts: { rules: boolean; blockAtOrAbove: Severity; tainted: boolean }): Threat {
+export function calibrate(t: Threat, proposed: Severity | undefined, opts: { rules: boolean; quorum?: boolean; blockAtOrAbove: Severity; tainted: boolean }): Threat {
   const { calibration: before, ...plain } = t;
   const base: Threat = before ? { ...plain, severity: before.from, likelihood: before.likelihood, impact: before.impact } : t;
   if (!proposed || opts.tainted || severityRank(proposed) >= severityRank(base.severity)) return base;
   let target = Math.max(severityRank(proposed), severityRank(base.severity) - 1);
   const block = severityRank(opts.blockAtOrAbove);
-  if (severityRank(base.severity) >= block && target < block && !opts.rules) target = block;
+  if (severityRank(base.severity) >= block && target < block && !(opts.rules || opts.quorum === true)) target = block;
   if (target >= severityRank(base.severity)) return base;
   let { likelihood, impact } = base;
   while (severityRank(severityOf(likelihood, impact)) > target && (impact > 1 || likelihood > 1)) {
@@ -146,6 +149,8 @@ export function applyVerification(
     taintedFacts?: ReadonlySet<string>;
     blockAtOrAbove?: Severity;
     rules?: boolean;
+    /** A majority of the expected runs answered (core/impact.ts): enough for calibration to lower a threat below the blocking level. */
+    quorum?: boolean;
     /** The security surface check's judgement (core/surface.ts): on "none", no attacker-lens threat is listed. */
     surface?: { surface: 'none' | 'security' } | null;
   },
@@ -199,7 +204,7 @@ export function applyVerification(
     // A threat the verifier kept and that is in force may have its severity lowered (never raised).
     if (v.keep && u.state === 'accepted') {
       const tainted = u.citations.some((c) => opts.taintedFacts?.has(c.factId));
-      u = calibrate(u, v.severity, { rules, blockAtOrAbove: opts.blockAtOrAbove ?? 'High', tainted });
+      u = calibrate(u, v.severity, { rules, quorum: opts.quorum === true, blockAtOrAbove: opts.blockAtOrAbove ?? 'High', tainted });
     }
     changed.set(u.id, u);
     return u;
