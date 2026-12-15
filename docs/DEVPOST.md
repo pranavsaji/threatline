@@ -87,7 +87,7 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (3:13)
+## Demo video (3:16)
 
 The final cut is built outside the repo in `threatline-video/v3/` (`python3 voice.py` once for the narration, then
 `python3 build.py`): `threatline-v3.mp4` (1920×1080, 30 fps, −14.8 LUFS), `threatline-v3.srt`, the thumbnail and
@@ -100,7 +100,7 @@ marked `DEMO-VIDEO`.
 Scenes: a harmless-looking story (0:00) · caught before code (0:16) · why security review fails today (0:32) · how
 Threatline decides (0:53) · the threat model (1:12) · house rules (1:25) · Jira refuses Done (1:33) · prompt injection,
 held (1:45) · signed merge (1:59) · coding agents over MCP (2:16) · epics, posture and audit (2:26) · published accuracy
-(2:43) · end card (3:01). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
+(2:42) · end card (3:05). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
 
 > Other tools promise speed. We publish our accuracy. Eighty-nine percent of real risks found, across forty-four real-world designs. None of twenty-five harmless tickets blocked, on a set it had never seen. All fifteen poisoned designs held. And a median review takes under two and a half minutes.
 

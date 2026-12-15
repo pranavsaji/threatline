@@ -11,7 +11,7 @@ is written, turns the threats that matter into security requirements, and refuse
 each one is fixed or knowingly accepted by someone allowed to accept it.
 
 <!-- DEMO-VIDEO: replace the line below with the public YouTube link once uploaded. -->
-**Demo video (3:13):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
+**Demo video (3:16):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
 **Install:** [Jira](#install) · [Bitbucket](#install) · **Everything else:** [Threatline in detail](docs/DETAILS.md)
 
 ![Threatline issue panel: what stands between this work item and Done](docs/screenshots/jira-1-issue-panel.png)
