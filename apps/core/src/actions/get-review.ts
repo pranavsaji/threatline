@@ -4,6 +4,7 @@ import type { CoreDeps } from '../deps.js';
 import { log } from '../adapters/log.js';
 import { panelGet, threatRef } from '../resolvers/panel.js';
 import type { ActionPayload } from './common.js';
+import { houseRulesBlock, type HouseRulesBlock } from './house-rules.js';
 import { callerOnIssue, fitJson, issueUrl, parseInput, SCHEMAS, type ActionError } from './schemas.js';
 
 export interface ReviewThreatDto {
@@ -32,6 +33,8 @@ export interface GetReviewResult {
   hiddenThreats: number;
   /** The data-flow diagram as compact text (elements, numbered flows, trust boundaries), scoped like the threats. */
   dataFlowDiagram: string | null;
+  /** The site's house rules and this review's result per rule, scoped like the threats (docs/HOUSE_RULES.md). Never gating. */
+  houseRules: HouseRulesBlock;
   truncated: boolean;
 }
 
@@ -78,6 +81,7 @@ export async function getReview(payload: ActionPayload & Record<string, unknown>
       threatsTotal: panel.threatsTotal,
       hiddenThreats: panel.hiddenThreats,
       dataFlowDiagram,
+      houseRules: await houseRulesBlock(deps, panel.houseRules),
     },
     ['threats'],
   ) as GetReviewResult;

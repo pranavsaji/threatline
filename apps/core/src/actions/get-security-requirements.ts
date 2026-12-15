@@ -3,6 +3,7 @@ import type { CoreDeps } from '../deps.js';
 import { scanForInjection } from '@threatline/core';
 import { fixCheckFor, panelGet, type FixCheckDto } from '../resolvers/panel.js';
 import type { ActionPayload } from './common.js';
+import { houseRulesBlock, type HouseRulesBlock } from './house-rules.js';
 import { callerOnIssue, fitJson, issueUrl, parseInput, SCHEMAS, type ActionError } from './schemas.js';
 
 export interface RequirementDto {
@@ -47,6 +48,12 @@ export interface GetRequirementsResult {
   panelUrl: string;
   requirements: RequirementDto[];
   hiddenRequirements: number;
+  /**
+   * The site's house rules (docs/HOUSE_RULES.md), so code follows them from the start, and the latest review's result
+   * per rule as this caller may see it (not met and unclear, with the questions for the author). Information only:
+   * a house rule never blocks Done or merge.
+   */
+  houseRules: HouseRulesBlock;
   truncated: boolean;
 }
 
@@ -112,5 +119,6 @@ export async function getSecurityRequirements(payload: ActionPayload & Record<st
       const fix = fixCheckDtoFor(panel.fixChecks, r.id);
       return fix ? { ...dto, fixCheck: fix } : dto;
     });
-  return fitJson({ issueKey: panel.issueKey, panelUrl: await issueUrl(deps, panel.issueKey), requirements, hiddenRequirements: panel.hiddenRequirements }, ['requirements']);
+  const houseRules = await houseRulesBlock(deps, panel.houseRules);
+  return fitJson({ issueKey: panel.issueKey, panelUrl: await issueUrl(deps, panel.issueKey), requirements, hiddenRequirements: panel.hiddenRequirements, houseRules }, ['requirements']);
 }

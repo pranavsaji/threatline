@@ -27,6 +27,7 @@ const views = [
   ['state=ready', 'Issue panel: a finished review', 'The verdict, the threats in plain language with the sentence each quotes, requirements and the merge attestation.'],
   ['state=reviewing', 'First look, while a review runs', 'Rule-based risks in seconds, before any AI call; the gate already blocks.'],
   ['state=injection', 'A design that tells the AI what to do', 'The paragraph is flagged, and the threats resting on it wait for a security champion.'],
+  ['state=epic', 'Epic threat model', 'One threat model across an epic and its stories: the gate of each story, and the same threat on two stories shown once.'],
   ['view=status&state=ready', 'Security gate label', 'What Jira shows beside every work item.'],
   ['view=admin', 'Admin', 'Setup checklist, review mode, roles, policy, the risk ledger.'],
   ['view=posture', 'Posture and champion inbox', 'Open risk across projects, accuracy here, and the threats waiting for a person.'],

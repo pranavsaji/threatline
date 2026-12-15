@@ -104,7 +104,11 @@ export function fakeJira(issues: JiraIssue[]): JiraClient & { props: Map<string,
       commented.push({ issueId, adf });
       return ok({ id: String(30000 + commented.length), authorAccountId: APP_ACCOUNT });
     },
-    search: async () => ok([]),
+    // `parent = N` (the epic threat model) answers from the issues; any other JQL finds nothing.
+    search: async (jql) => {
+      const parent = /^parent = (\d+)\b/.exec(jql)?.[1];
+      return ok(parent ? issues.filter((i) => i.parent?.id === parent).map((i) => structuredClone(i)) : []);
+    },
   };
 }
 

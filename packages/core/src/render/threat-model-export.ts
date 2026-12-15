@@ -18,6 +18,16 @@ export interface ThreatModelExportInput {
   facts: ReadonlyArray<{ id: string; title: string; url: string }>;
   houseRules?: readonly HouseRuleResult[] | null;
   toolVersion: string;
+  /**
+   * An epic's model across its work items (docs/EPIC.md): the work items it reads (the epic first), and on which of
+   * them each threat (by id) stands. `issueKey` is then the epic's, `revision` the epic's own review (0 when none), and
+   * `riskScore` the highest across the work items. Only work items this viewer can see; the others are counted.
+   */
+  epic?: {
+    workItems: ReadonlyArray<{ key: string; gate: string; riskScore: number | null }>;
+    threatItems: Readonly<Record<string, readonly string[]>>;
+    hiddenWorkItems: number;
+  };
 }
 
 const EXPORTED: ReadonlySet<Threat['state']> = new Set(['accepted', 'needs_human', 'proposed']);
@@ -44,18 +54,27 @@ const cwes = (t: Threat) => t.mappings.filter((m) => m.framework === 'CWE').map(
 export function threatModelMarkdown(i: ThreatModelExportInput): string {
   const facts = new Map(i.facts.map((f) => [f.id, f]));
   const list = exported(i);
+  const e = i.epic;
   const out: string[] = [
-    `# Threat model: ${md(i.issueKey)}`,
+    `# Threat model: ${md(i.issueKey)}${e ? ' (epic)' : ''}`,
     '',
-    `Threatline review, revision ${i.revision}, ${i.reviewedAt.slice(0, 10)}. Risk score ${i.riskScore}${i.verdict ? `; ${md(i.verdict)}` : ''}.`,
+    e
+      ? `Threatline epic threat model across ${e.workItems.length} work item${e.workItems.length === 1 ? '' : 's'}, ${i.reviewedAt.slice(0, 10)}. Highest risk score ${i.riskScore}${i.verdict ? `; the epic itself: ${md(i.verdict)}` : ''}.`
+      : `Threatline review, revision ${i.revision}, ${i.reviewedAt.slice(0, 10)}. Risk score ${i.riskScore}${i.verdict ? `; ${md(i.verdict)}` : ''}.`,
     '',
     `${list.length} threat${list.length === 1 ? '' : 's'}: ${ORDER.flatMap((s) => {
       const n = list.filter((t) => t.severity === s).length;
       return n ? [`${n} ${s}`] : [];
     }).join(', ') || 'none'}.`,
   ];
+  if (e) {
+    out.push('', '## Work items', '');
+    for (const w of e.workItems) out.push(`- ${md(w.key)}: ${md(w.gate)}${w.riskScore === null ? '' : `, risk score ${w.riskScore}`}`);
+    if (e.hiddenWorkItems > 0) out.push(`- ${e.hiddenWorkItems} more you cannot open (not included)`);
+  }
   list.forEach((t, n) => {
     out.push('', `## T${n + 1}. ${md(t.title)}`, '', `- Severity: ${t.severity} (likelihood ${t.likelihood}, impact ${t.impact}); STRIDE: ${t.stride}; ${statusOf(t)}`);
+    if (e) out.push(`- Work items: ${(e.threatItems[t.id] ?? []).map(md).join(', ')}`);
     if (t.component) out.push(`- Component: ${md(t.component)}`);
     if (t.mappings.length) out.push(`- Mappings: ${t.mappings.map((m) => `${m.framework} ${md(m.refId)}`).join(', ')}`);
     out.push('', md(t.plainLanguage || t.scenario));
@@ -105,21 +124,33 @@ export function threatModelSarif(i: ThreatModelExportInput): Record<string, unkn
             })),
           },
         },
-        automationDetails: { id: `threatline/${i.issueKey}/r${i.revision}` },
+        automationDetails: { id: i.epic ? `threatline/${i.issueKey}/epic` : `threatline/${i.issueKey}/r${i.revision}` },
         results: list.map((t, n) => {
           const sources = t.citations.flatMap((c) => {
             const f = facts.get(c.factId);
             return f ? [{ f, quote: c.quote }] : [];
           });
+          const items = i.epic?.threatItems[t.id];
+          const where = (key: string) => ({ name: t.component || key, fullyQualifiedName: `${key}/${t.component || 'design'}`, kind: 'module' });
           return {
             ruleId: id(n),
             ruleIndex: n,
             level: LEVEL[t.severity],
             message: { text: `${t.title}: ${t.scenario}` },
-            locations: [{ logicalLocations: [{ name: t.component || i.issueKey, fullyQualifiedName: `${i.issueKey}/${t.component || 'design'}`, kind: 'module' }] }],
+            locations: [{ logicalLocations: items?.length ? items.map(where) : [where(i.issueKey)] }],
             ...(sources.length ? { relatedLocations: sources.map((s, k) => ({ id: k, physicalLocation: { artifactLocation: { uri: s.f.url } }, message: { text: s.quote } })) } : {}),
             partialFingerprints: { threatlineTitle: `${i.issueKey}:${t.title.toLowerCase()}` },
-            properties: { severity: t.severity, likelihood: t.likelihood, impact: t.impact, status: statusOf(t), gating: gating(t), votes: t.votes, samples: t.samples, mappings: t.mappings.map((m) => `${m.framework}:${m.refId}`) },
+            properties: {
+              severity: t.severity,
+              likelihood: t.likelihood,
+              impact: t.impact,
+              status: statusOf(t),
+              gating: gating(t),
+              votes: t.votes,
+              samples: t.samples,
+              mappings: t.mappings.map((m) => `${m.framework}:${m.refId}`),
+              ...(items ? { workItems: [...items] } : {}),
+            },
           };
         }),
         properties: {
@@ -128,6 +159,7 @@ export function threatModelSarif(i: ThreatModelExportInput): Record<string, unkn
           reviewedAt: i.reviewedAt,
           riskScore: i.riskScore,
           ...(i.verdict ? { verdict: i.verdict } : {}),
+          ...(i.epic ? { epic: { workItems: i.epic.workItems.map((w) => ({ ...w })), hiddenWorkItems: i.epic.hiddenWorkItems } } : {}),
           ...(i.houseRules?.length ? { houseRules: i.houseRules.map((r) => ({ id: r.ruleId, rule: r.rule, status: r.status, ...(r.question ? { question: r.question } : {}) })) } : {}),
         },
       },

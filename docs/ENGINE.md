@@ -85,9 +85,11 @@ Code decides what a verifier verdict does:
 - **Severity calibration** (`verify-v2`, `core/verify.ts` `calibrate`). For each threat it keeps, the verifier also
   says what severity the threat deserves, on a stated scale (who can attack, with what effort, what is harmed, how
   widely). Code may only **lower** a severity, by **one level** at most, and never raise one: Critical comes down to
-  High at most, so it still blocks. A drop that would take a threat below the blocking level needs the same guard as
-  "no security impact" (every run answered, nothing suspected injection); otherwise the threat stays at the blocking
-  level. Nothing citing a flagged source is lowered. Likelihood and impact are lowered with it, the old values are
+  High at most, so it still blocks. A drop that would take a threat below the blocking level needs a majority of the
+  runs to have answered (two of three) and nothing suspected injection, the guard keyword-only threats use; otherwise
+  the threat stays at the blocking level. It needed every run until fix 18: with one run failed, the verifier still
+  reads the same quotes, and 9 of the 10 marked threats that guard kept at High were marked too high
+  ([REAL_EVAL.md](REAL_EVAL.md#fix-18-severity-calibration-when-one-run-failed-2026-12-14)). Nothing citing a flagged source is lowered. Likelihood and impact are lowered with it, the old values are
   recorded, the card says "Severity lowered from High by the verifier: …", the open requirement takes the new
   severity, and a champion can set it back by editing likelihood or impact. Why: an independent marking of 546
   real-world threats found severity too high on 54% and never too low ([REAL_EVAL.md](REAL_EVAL.md)).

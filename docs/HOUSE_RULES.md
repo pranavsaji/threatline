@@ -51,10 +51,54 @@ the description.
   looked like instructions to an AI. Otherwise the comment says how many questions are waiting in the panel. The
   author answers in the description, and the re-run checks again.
 - **The export** ([Markdown and SARIF](EXPORT.md)) lists them with the threats.
+- **Coding agents and the Rovo agent**: `get-security-requirements` and `get-review` return them as `houseRules`
+  (next section).
 
 A viewer who cannot open every source the review read sees each rule and its result, but not the reasons, quotes or
 questions, because those were written by a model that read every source. This is the same fail-closed rule the panel
 applies to discarded threats.
+
+## For coding agents (MCP) and Rovo
+
+`get-security-requirements` and `get-review` (Rovo actions and MCP tools) return a `houseRules` block, so an agent
+that writes code for a work item reads the organisation's rules, and which of them the design does not meet, before it
+writes any code. The [MCP skill](../mcp-skill/skill.md) already has coding agents call `get-security-requirements`
+before editing code, so the rules arrive with no extra step.
+
+```json
+"houseRules": {
+  "rules": [
+    { "id": "R1", "text": "Every webhook verifies the sender's signature." },
+    { "id": "R2", "text": "Refunds above $50 need a second human approval." }
+  ],
+  "results": [
+    { "ruleId": "R1", "rule": "Every webhook verifies the sender's signature.", "status": "not_met",
+      "reason": "The design names no signature check on the refund webhook.", "quote": "Public webhook that receives refund events" },
+    { "ruleId": "R2", "rule": "Refunds above $50 need a second human approval.", "status": "unclear",
+      "reason": "The design does not say who approves refunds.", "question": "Who approves a refund above $50?" }
+  ],
+  "questions": [{ "ruleId": "R2", "question": "Who approves a refund above $50?" }]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `rules` | The rules in force now, in the administrators' words. The next review checks these. Empty when the site has none. |
+| `results` | The latest review's result per rule, in rule order, with the rule's text as that review checked it. `null` when no review has checked the rules yet (no review, no rules at the time, or the check did not run): the agent still has `rules` to follow. |
+| `detailsHidden` | `true` when the caller cannot open every source the review read. `results` then has each rule and its status only, with no reason, quote or question, and `questions` is empty. The same rule as the panel. |
+| `questions` | The questions for the author from the unclear rules, at most three. The author answers in the work item's description, and the review re-runs. |
+
+The caller needs to see the work item (`review.read`, the same as the rest of both answers). A reason, quote or
+question that reads like instructions to an AI is left out of the answer, as for the fix check's text.
+
+The Rovo agent's prompt tells it to report the rules not met and unclear, with their reasons and the questions for the
+author, whenever it answers about a work item, and never to describe a house rule as blocking. These lines are in
+the deployed agent's prompt only (`agentPrompt({ chat: true })`). The review instructions that Threatline Engine and the
+evals run are unchanged, so the agent prompt's version and fingerprint (`v1.4.0`) still describe them.
+
+There is no separate `get-house-rules` tool. Both actions above return the rules for any work item the caller can see,
+including one with no review yet. A tool with no work item would show the rules to anyone on the site, not only to
+people who can see a Threatline work item, and would be one more tool for an administrator to turn on.
 
 ## Cost
 

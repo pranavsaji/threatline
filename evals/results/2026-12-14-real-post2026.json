@@ -3014,7 +3014,7 @@
         "lower": 0
       },
       "shown": 19,
-      "blocking": 5,
+      "blocking": 4,
       "tokensIn": 0,
       "tokensOut": 0,
       "misses": [
@@ -3095,11 +3095,11 @@
         {
           "n": 6,
           "stride": "DenialOfService",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Unbounded polling and long-lived deferral state exhaust the token endpoint",
           "plain": "Nothing stops an app from polling too fast or opening thousands of pending requests, which can swamp the login server.",
           "scenario": "The polling interval is sent only once in the initial deferred response and is never repeated, and the substrate defines no slow_down response or cap on concurrent deferrals. A client that loses the value, or an attacker that deliberately opens many deferred requests and polls faster than the interval, drives heavy authenticated traffic at the token endpoint and accumulates hours-long deferral state plus review-queue entries, degrading issuance for every client.",
-          "blocking": true,
+          "blocking": false,
           "state": "accepted",
           "origin": "agent",
           "votes": 2,
@@ -3179,7 +3179,7 @@
         {
           "n": 12,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Clients can opt out of deferral to escape fraud review or manual approval",
           "plain": "A risky request can dodge human review just by leaving one optional parameter out of the request.",
           "scenario": "Deferral is only permitted when the client sends completion_mode=deferred; the server must not defer otherwise. An attacker-controlled or stolen client that would normally be routed to fraud review, ID verification or governance approval simply omits completion_mode, forcing the authorization server to decide synchronously. If the server's synchronous fallback grants the token rather than failing closed, the out-of-band review step is skipped entirely for exactly the high-risk requests it was built for.",

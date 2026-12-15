@@ -53,7 +53,8 @@ export function HouseRules({ houseRules }: { houseRules: PanelDto['houseRules'] 
                 </div>
                 {r.reason && <span style={{ color: token('color.text.subtle'), font: token('font.body.small') }}>{r.reason}</span>}
                 {r.quote && (
-                  <blockquote style={{ margin: 0, paddingLeft: 8, borderLeft: `2px solid ${token('color.border')}`, font: token('font.body.small') }}>“{r.quote}”</blockquote>
+                  // Not a <blockquote>: Atlaskit's CSS reset draws its own quote marks around one, doubling ours.
+                  <p style={{ margin: 0, paddingLeft: 8, borderLeft: `2px solid ${token('color.border')}`, font: token('font.body.small') }}>“{r.quote}”</p>
                 )}
                 {r.question && (
                   <span style={{ font: token('font.body.small') }}>

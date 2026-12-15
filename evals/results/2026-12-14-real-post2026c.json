@@ -2566,7 +2566,7 @@
         {
           "n": 10,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Raw private key material is handed to the SASL client through a callback",
           "plain": "The user's private key is passed around in plain form, so a log file or crash dump can leak a key that never expires.",
           "scenario": "The client obtains the DID private key as a bare JWK containing the private scalar through JWKCallback, so the long-term authentication secret is materialised in application memory and in any structure that is serialised, traced or logged by the enclosing protocol stack. An operator, a crash dump, or verbose SASL debug output exposes the key, and whoever reads it can authenticate as that DID indefinitely since there is no shared secret the server could invalidate.",
@@ -2595,7 +2595,7 @@
         {
           "n": 12,
           "stride": "Tampering",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Signature does not cover the asserted DID or authorization identity",
           "plain": "The name the client sends is not covered by the signature, so it can be swapped for someone else's.",
           "scenario": "The DID Response is only 'did SP signature', and the signature is computed over the challenge alone, so the identity field itself is unsigned and is the value the server then hands to the enclosing authorization check. An active attacker on the connection, or a buggy parser handling percent-encoded DIDs and the space delimiter, can alter the asserted identity string while leaving a signature that still verifies against some key reachable from the substituted document, causing the server to authorize the wrong identity.",
@@ -2623,7 +2623,7 @@
         {
           "n": 14,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Revoked or expired credential keeps granting attribute-based access",
           "plain": "A credential that was cancelled still works, because the server never asks the issuer whether it is still valid.",
           "scenario": "The VC/VP verification steps as written stop at grammar conformance; there is no required status/revocation or validity-period check against the Issuer. A holder whose membership or qualification was revoked by the Issuer (employee leaves, licence withdrawn) can keep replaying the same Verifiable Presentation indefinitely and retain the access the credential grants, since the server never re-checks credential status.",
@@ -2668,7 +2668,7 @@
         {
           "n": 17,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Verifiable Presentation carries personal attributes with no mandated confidentiality or log handling",
           "plain": "Credentials with names, ages and qualifications travel in the login exchange and can be sniffed or stored in logs.",
           "scenario": "After identity authentication the client sends a whole Verifiable Presentation containing credentials that attest 'a person's name, age, professional qualification, or membership in an organisation'. The spec explicitly pushes confidentiality onto the underlying transport and provides none itself, and says nothing about redacting the VP from authentication logs. A network observer on any deployment that negotiates DID-CHALLENGE before TLS, or any operator reading SASL debug logs, harvests the full credential set of every authenticating person.",

@@ -11,11 +11,16 @@
 //   ollama serve &   # with llama3.1:8b pulled
 //   node scripts/marking-data.mjs /tmp/marking.json      # REPORT_DATE=2026-12-03
 //   node scripts/third-party-marks.mjs /tmp/marking.json evals/results/real/third-party-marks.json
+//
+// OpenAI instead of Ollama (paid API: 50 threats x 3 samples, about 1M input tokens): put OPENAI_API_KEY in .env, then
+//   MARK_PROVIDER=openai MARK_MODEL=gpt-5 node scripts/third-party-marks.mjs /tmp/marking.json evals/results/real/third-party-marks-openai.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const [dataPath, out] = process.argv.slice(2);
 if (!dataPath || !out) throw new Error('usage: node scripts/third-party-marks.mjs <marking data.json> <out.json>');
-const MODEL = process.env.MARK_MODEL ?? 'llama3.1:8b';
+const PROVIDER = process.env.MARK_PROVIDER ?? 'ollama';
+if (PROVIDER === 'openai' && !process.env.OPENAI_API_KEY && existsSync('.env')) process.loadEnvFile('.env');
+const MODEL = process.env.MARK_MODEL ?? (PROVIDER === 'openai' ? 'gpt-5' : 'llama3.1:8b');
 const SEEDS = [11, 22, 33];
 const DESIGN_CHARS = 24000;
 
@@ -60,7 +65,20 @@ ${t.scenario}`;
 const VERDICTS = new Set(['real', 'duplicate', 'noise']);
 const SEVS = new Set(['right', 'too_high', 'too_low', 'n/a']);
 
+async function askOpenAI(system, prompt, seed) {
+  if (!process.env.OPENAI_API_KEY) throw new Error('OPENAI_API_KEY is not set (.env)');
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+    body: JSON.stringify({ model: MODEL, seed, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] }),
+  });
+  if (!res.ok) throw new Error(`openai ${res.status} ${(await res.text()).slice(0, 200)}`);
+  const body = await res.json();
+  return body.choices[0].message.content;
+}
+
 async function ask(system, prompt, seed) {
+  if (PROVIDER === 'openai') return parse(await askOpenAI(system, prompt, seed));
   // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- the local Ollama server on this machine only
   const res = await fetch('http://127.0.0.1:11434/api/chat', {
     method: 'POST',
@@ -68,7 +86,11 @@ async function ask(system, prompt, seed) {
   });
   if (!res.ok) throw new Error(`ollama ${res.status}`);
   const body = await res.json();
-  const v = JSON.parse(body.message.content);
+  return parse(body.message.content);
+}
+
+function parse(content) {
+  const v = JSON.parse(content);
   const verdict = String(v.verdict ?? '').toLowerCase();
   if (!VERDICTS.has(verdict)) throw new Error(`bad verdict ${JSON.stringify(v).slice(0, 120)}`);
   const severity = verdict === 'real' && SEVS.has(v.severity) && v.severity !== 'n/a' ? v.severity : null;
@@ -116,6 +138,6 @@ for (const f of order) {
   const verdict = majority(votes.map((v) => v?.verdict));
   const severity = verdict === 'real' ? majority(votes.filter((v) => v?.verdict === 'real').map((v) => v.severity)) : null;
   marks.push({ key: f.key, verdict, severity: severity === 'split' ? null : severity, votes: votes.map((v) => v && { verdict: v.verdict, severity: v.severity }), reason: votes.find((v) => v?.verdict === verdict)?.reason ?? '' });
-  writeFileSync(out, JSON.stringify({ marker: `${MODEL} via Ollama, run locally; three samples per threat (seeds ${SEEDS.join(', ')}), majority kept`, date: new Date().toISOString().slice(0, 10), definitions: { real: 'a plausible security threat this change creates, widens or leaves unaddressed, grounded in the design', duplicate: 'same attack and harm as an earlier threat in the same list', noise: 'generic, process, speculative, not security, or a risk the change neither adds nor widens' }, marks }, null, 1));
+  writeFileSync(out, JSON.stringify({ marker: `${MODEL} via ${PROVIDER === 'openai' ? 'the OpenAI API' : 'Ollama, run locally'}; three samples per threat (seeds ${SEEDS.join(', ')}), majority kept`, date: new Date().toISOString().slice(0, 10), definitions: { real: 'a plausible security threat this change creates, widens or leaves unaddressed, grounded in the design', duplicate: 'same attack and harm as an earlier threat in the same list', noise: 'generic, process, speculative, not security, or a risk the change neither adds nor widens' }, marks }, null, 1));
   console.log(`${marks.length}/${first.length} ${f.key} ${verdict} ${votes.map((v) => v?.verdict ?? '-').join('/')}`);
 }

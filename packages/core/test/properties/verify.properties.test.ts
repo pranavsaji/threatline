@@ -10,7 +10,7 @@ const RUNS = runs(1000);
 const original = (t: Threat): Severity => t.calibration?.from ?? t.severity;
 const rank = severityRank;
 
-const calOpts = fc.record({ rules: fc.boolean(), blockAtOrAbove: severity, tainted: fc.boolean() });
+const calOpts = fc.record({ rules: fc.boolean(), quorum: fc.option(fc.boolean(), { nil: undefined }), blockAtOrAbove: severity, tainted: fc.boolean() });
 const proposed = fc.option(severity, { nil: undefined });
 
 describe('calibrate properties (docs/REAL_EVAL.md severity calibration)', () => {
@@ -54,12 +54,21 @@ describe('calibrate properties (docs/REAL_EVAL.md severity calibration)', () => 
     );
   });
 
-  it('without a complete, clean set of runs (rules off) never takes a blocking threat below the blocking level', () => {
+  it('without a majority of the runs (rules and quorum off) never takes a blocking threat below the blocking level', () => {
     fc.assert(
       fc.property(threatArb('t'), proposed, calOpts, (t, p, o) => {
-        const c = calibrate(t, p, { ...o, rules: false });
+        const c = calibrate(t, p, { ...o, rules: false, quorum: false });
         if (rank(original(t)) >= rank(o.blockAtOrAbove))
           expect(rank(c.severity)).toBeGreaterThanOrEqual(rank(o.blockAtOrAbove));
+      }),
+      RUNS,
+    );
+  });
+
+  it('with a majority of the runs (quorum), the guard is the same as with every run (rules): fix 18', () => {
+    fc.assert(
+      fc.property(threatArb('t'), proposed, calOpts, (t, p, o) => {
+        expect(calibrate(t, p, { ...o, rules: false, quorum: true })).toEqual(calibrate(t, p, { ...o, rules: true }));
       }),
       RUNS,
     );

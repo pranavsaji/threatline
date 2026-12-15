@@ -36,6 +36,16 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 - **House rules** ([docs](HOUSE_RULES.md)): the organisation's own security requirements, checked on every review
   as met, not met, not applicable or unclear, quoting the design, with questions for the author when it does not say.
 - **Export** ([docs](EXPORT.md)): the threat model as Markdown and SARIF 2.1.0, scoped to the viewer.
+- **House rules for coding agents** ([docs](HOUSE_RULES.md#for-coding-agents-mcp-and-rovo)): `get-security-requirements`
+  and `get-review` return the organisation's rules, which are not met or unclear, and the questions for the author, so
+  a coding agent reads them before writing code; the Rovo agent reports them when it answers about a work item.
+- **Blocked work in Slack** ([docs](SLACK.md)): a daily or weekly digest and a within-15-minutes alert, built as Jira
+  Automation rules over the indexed verdict, so Threatline itself still sends nothing outside Atlassian. Key, summary,
+  gate state and link only.
+- **Epic threat model** ([docs](EPIC.md)): one threat model across an epic and its stories, from their reviews with no
+  new model call: each story's gate, risk and open requirements, the same threat on several stories once, totals by
+  severity and what stands between the epic and Done; children the viewer cannot open are counted, never named.
+  Exports as Markdown and SARIF.
 
 ## Next
 
@@ -44,6 +54,3 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
    team type, but no incidents; vulnerabilities are shown since 6.0.0). When it does:
    incidents and postmortems from Opsgenie and others as review context, filtered to what each viewer may see.
 2. **Marketplace listing**, with per-site model and budget controls.
-3. **From the 2026-12-14 competitor scan**, not built yet: house rules and their results over MCP and in the Rovo agent
-   (coding agents read them before writing code, as Seezo and Prime offer); one threat model across an epic and its
-   stories (SecureFlag ThreatCanvas); a Slack digest of blocks.

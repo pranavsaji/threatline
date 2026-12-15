@@ -1,6 +1,7 @@
 import { panelDelivery, panelDiff, panelEnrich, panelGet, panelRerun, panelStatus, panelThreats, panelWhatIf, panelExport, threatExplain, type Viewer } from './panel.js';
 import { fixCheckConfirm, requirementsConfirm, requirementsCreate, requirementsSetStatus } from './requirements.js';
 import { panelMemory } from './memory.js';
+import { panelEpic, panelEpicExport } from './epic.js';
 import { reviewConfirm, threatsTriage } from './threats.js';
 import { confluencePublish } from './confluence.js';
 import { adminGetHouseRules, adminSetHouseRules, adminGetPolicy, adminInstallGate, adminProjectStatuses, adminPurgeProject, adminResumeReviews, adminRuns, adminSeed, adminSetNotifications, adminSetPolicy, adminSetupStatus, adminUsage, adminWarnOnly, adminWarnOnlyEnd } from './admin.js';
@@ -42,6 +43,8 @@ export function resolverTable(env: { enricher: () => Enricher; delivery?: () => 
     'panel.diff': (deps, v, payload) => panelDiff(deps, v, payload),
     'panel.whatIf': (deps, v, payload) => panelWhatIf(deps, v, payload),
     'panel.export': (deps, v) => panelExport(deps, v),
+    'panel.epic': (deps, v) => panelEpic(deps, v),
+    'panel.epicExport': (deps, v) => panelEpicExport(deps, v),
     'threat.explain': (deps, v, payload) => threatExplain(deps, v, payload as { reviewId?: unknown; threatId?: unknown }),
     'requirements.create': (deps, v, payload) => requirementsCreate(deps, v, payload),
     'requirements.setStatus': (deps, v, payload) => requirementsSetStatus(deps, v, payload),

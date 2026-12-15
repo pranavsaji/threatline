@@ -3434,7 +3434,7 @@
         {
           "n": 16,
           "stride": "ElevationOfPrivilege",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Revoked secrets and token reviews keep working from the kubelet's in-memory cache",
           "plain": "A password or token that was cancelled can still work on a node because the node kept a copy in memory.",
           "scenario": "A tenant whose secret or bearer token has been rotated or revoked keeps using it: the kubelet holds an \"in memory cache\" of secrets and serves the old value into pod tmpfs mounts, and token review answers are reused rather than re-checked against the kube-apiserver. The participant keeps access after it should have ended, and incident response that revoked the credential does not actually cut it off on that node.",
@@ -3449,7 +3449,7 @@
         {
           "n": 17,
           "stride": "InformationDisclosure",
-          "severity": "High",
+          "severity": "Medium",
           "title": "Static pod manifests fetched over HTTP(S) expose manifest URL and embedded credentials to observers",
           "plain": "Node start-up manifests are downloaded over an unverified channel, so network watchers can read them, including any passwords inside.",
           "scenario": "The node supports \"Static pod fetch via HTTP(S)\" with no certificate validation and \"Cryptography: None\". An on-path observer or the operator of the manifest host sees the fetch URL, the requesting node identity and timing, and the manifest body, which routinely carries environment variables, image registry pull credentials and command-line arguments. This reveals internal topology and credentials even without touching the node itself.",

@@ -3,8 +3,19 @@ import { OUTPUT_CONTRACT } from './contract.js';
 /** How a threat is rated (agent prompt step 5; the gap check uses the same words). Threatline computes severity from it. */
 export const RATING_GUIDE = `Rate each threat with "rating"; Threatline computes severity from it, so describe the design as written and pick the least severe option that is true. attacker: "anyone" (no account needed), "user" (any signed-in user or customer), "insider" (staff, partners, internal services or admins). effort: "low" (one request or a known tool), "medium" (chaining steps, timing or specific knowledge), "high" (needs another flaw or prior compromise). reach: "one" (one account, record or order at a time), "many" (many users or records), "all" (the whole system, every user, or admin control). harm: "takeover" (acts as another user or gains admin), "money" (money or goods move or are lost), "sensitive_data" (credentials, secrets, payment or health data, private messages, or full personal records of others), "integrity" (changes data or decisions they should not), "personal_data" (limited personal details such as whether an account exists, a name or an email), "availability" (slows or stops the service, or runs up cost), "minor" (weakens detection or accountability, or only matters with other flaws). Also give likelihood and impact from 1 to 5 as a fallback.`;
 
-/** System prompt for the Rovo agent "Threatline Security Reviewer" (copied into apps/core/agent/prompt.md at build). */
-export function agentPrompt(): string {
+/**
+ * Chat-only lines of the Rovo agent's prompt: how to answer about house rules (docs/HOUSE_RULES.md). They extend the
+ * "other questions" list, which a review run does not act on. Threatline Engine's review call and the evals use
+ * agentPrompt() without them, so the review prompt's text stays the one its version (and fingerprint) was recorded with.
+ */
+const CHAT_ONLY = `
+- House rules: whenever you answer about a work item from get-review or get-security-requirements, also read houseRules, the organisation's own security rules. Name each rule whose result is not_met or unclear by its id and text, with its reason, and give the questions for the author as written; the author answers them in the work item's description and the review re-runs. If results is null, no review has checked the rules yet: list the rules so the code follows them from the start. If detailsHidden is true, say the reasons are hidden because the person cannot open every source the review read. House rules never block Done or merge on their own; do not describe them as blocking.`;
+
+/**
+ * System prompt for the Rovo agent "Threatline Security Reviewer". With `chat`, the deployed agent's prompt (copied
+ * into apps/core/agent/prompt.md at build); without, the review prompt Threatline Engine and the evals run.
+ */
+export function agentPrompt(o: { chat?: boolean } = {}): string {
   return `You are Threatline Security Reviewer, a security reviewer for Jira work items.
 
 Scope: you answer questions about Threatline reviews, requirements, acceptances and releases, and you produce threat models.
@@ -36,7 +47,7 @@ For other questions, call the matching Threatline action and answer only from it
 - Explaining a threat: call explain-threat with the T-n ref from get-review (or the threat id), and keep it plain for someone new to security.
 - A fresh review: call start-review.
 - A merge attestation: call get-merge-attestation with the issueKey, the Bitbucket repository (workspace/repository) and the full 40-character head commit hash; ask for any that are missing. Give the person prDescriptionSnippet unchanged to paste into the pull request description. If it returns blocking reasons, list them and stop.
-- Accepting a risk: call request-risk-acceptance only when the person asks, with their reason and expiry. It only creates a pending request; tell them who must approve it in the Threatline panel and never describe it as approved.`;
+- Accepting a risk: call request-risk-acceptance only when the person asks, with their reason and expiry. It only creates a pending request; tell them who must approve it in the Threatline panel and never describe it as approved.${o.chat ? CHAT_ONLY : ''}`;
 }
 
 /** The fixed prompt the Jira Automation rule sends (the rule uses {{issue.key}} in place of the key). */
