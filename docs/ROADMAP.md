@@ -39,6 +39,9 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 - **House rules for coding agents** ([docs](HOUSE_RULES.md#for-coding-agents-mcp-and-rovo)): `get-security-requirements`
   and `get-review` return the organisation's rules, which are not met or unclear, and the questions for the author, so
   a coding agent reads them before writing code; the Rovo agent reports them when it answers about a work item.
+- **Blocked work in Slack** ([docs](SLACK.md)): a daily or weekly digest and a within-15-minutes alert, built as Jira
+  Automation rules over the indexed verdict, so Threatline itself still sends nothing outside Atlassian. Key, summary,
+  gate state and link only.
 
 ## Next
 
@@ -48,4 +51,4 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
    incidents and postmortems from Opsgenie and others as review context, filtered to what each viewer may see.
 2. **Marketplace listing**, with per-site model and budget controls.
 3. **From the 2026-12-14 competitor scan**, not built yet: one threat model across an epic and its stories
-   (SecureFlag ThreatCanvas); a Slack digest of blocks.
+   (SecureFlag ThreatCanvas).

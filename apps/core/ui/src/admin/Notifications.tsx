@@ -4,9 +4,13 @@ import type { ApiError, DigestConfig, OpsConfig } from '../types.js';
 import { field } from '../panel/form-styles.js';
 import { useInFlight } from '../components/in-flight.js';
 import { grid2, hint, h2, Labeled, PolicyForm, sectionStyle, splitList } from './policy-editor.js';
+import { SlackRecipe } from './SlackRecipe.js';
 
-/** Where Threatline comments its ops alerts (failure rate, paused budget, warn-only) and where the Monday digest goes. */
-export function Notifications({ api, ops, digest }: { api: AdminApi; ops: OpsConfig | null; digest: DigestConfig | null }) {
+/**
+ * Where Threatline comments its ops alerts (failure rate, paused budget, warn-only) and where the Monday digest goes,
+ * then how to get blocked work into Slack with a Jira Automation rule (`projects` scopes its JQL).
+ */
+export function Notifications({ api, ops, digest, projects }: { api: AdminApi; ops: OpsConfig | null; digest: DigestConfig | null; projects: readonly string[] }) {
   const id = useId();
   const [issueKey, setIssueKey] = useState(ops?.issueKey ?? '');
   const [people, setPeople] = useState(ops?.accountIds.join(', ') ?? '');
@@ -48,6 +52,7 @@ export function Notifications({ api, ops, digest }: { api: AdminApi; ops: OpsCon
           <Labeled text="Digest parent page ID">{(fid) => <input id={fid} value={parent} onChange={(e) => setParent(e.target.value)} inputMode="numeric" placeholder="The space home page if empty" style={field} />}</Labeled>
         </div>
       </PolicyForm>
+      <SlackRecipe projects={projects} />
     </section>
   );
 }
