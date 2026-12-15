@@ -69,6 +69,9 @@ reached*.
 Alerts go to the **Ops alerts work item** (admin page → Notifications) as one comment that mentions its admins. Each
 alert is deduplicated by its key, and each is also logged (see above).
 
+Blocked work items are not ops alerts. To get them in Slack, build the Jira Automation rules in [SLACK.md](SLACK.md)
+(admin page → Notifications → Send to Slack shows the JQL).
+
 | Alert (key) | Fires when | Do |
 | --- | --- | --- |
 | Fail rate (`alert:failrate:<hour>`, hourly) | More than 20% of the reviews **created in the last hour** failed, timed out, or were settled on only some of their runs after the agent timeout. The text breaks down how many were budget-paused, how many got no run at all, and how many runs were refused as not from a review author. | **No run at all, Rovo mode:** open Project settings → Automation → the Threatline rules → Audit log. Re-select Threatline in each Use agent step if it says the agent is deactivated (this happens after app updates). **No run at all, Engine mode:** search `llm.gave_up` and `job.retries_exhausted`. A Forge LLM outage passes; `forbidden` needs a model list update. **Partial:** usually rate limits or slow Rovo runs. Check `llm.failed` statuses and Rovo credits. **Refused runs:** admin → Review mode → Who can submit AI review runs must be the Automation rule owner. |

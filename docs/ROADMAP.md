@@ -36,6 +36,9 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 - **House rules** ([docs](HOUSE_RULES.md)): the organisation's own security requirements, checked on every review
   as met, not met, not applicable or unclear, quoting the design, with questions for the author when it does not say.
 - **Export** ([docs](EXPORT.md)): the threat model as Markdown and SARIF 2.1.0, scoped to the viewer.
+- **Blocked work in Slack** ([docs](SLACK.md)): a daily or weekly digest and a within-15-minutes alert, built as Jira
+  Automation rules over the indexed verdict, so Threatline itself still sends nothing outside Atlassian. Key, summary,
+  gate state and link only.
 
 ## Next
 
@@ -46,4 +49,4 @@ Ranked by how much each widens the gap between "a security checklist" and "secur
 2. **Marketplace listing**, with per-site model and budget controls.
 3. **From the 2026-12-14 competitor scan**, not built yet: house rules and their results over MCP and in the Rovo agent
    (coding agents read them before writing code, as Seezo and Prime offer); one threat model across an epic and its
-   stories (SecureFlag ThreatCanvas); a Slack digest of blocks.
+   stories (SecureFlag ThreatCanvas).

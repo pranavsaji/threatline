@@ -213,7 +213,7 @@ Both links install the production apps. Rovo is optional; Threatline Engine need
 | [Testing the gate](docs/TESTING.md) | Property tests of what the gate promises, and the mutation score of its decision code |
 | [Separation of duties](docs/VERIFICATION.md) | Who can clear the gate: a verification counts once a champion stands behind it or the fix check shows the fix |
 | [Roles and permissions](docs/ROLES.md) | Who can do what: the permission map, roles per project, approval rules, two-person break-glass |
-| [House rules](docs/HOUSE_RULES.md) · [Export](docs/EXPORT.md) · [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
+| [House rules](docs/HOUSE_RULES.md) · [Export](docs/EXPORT.md) · [Slack](docs/SLACK.md) · [Incidents](docs/INCIDENTS.md) · [Seen before](docs/MEMORY.md) · [Champion inbox](docs/CHAMPION_INBOX.md) · [Diagram](docs/DIAGRAM.md) · [Suppressions](docs/SUPPRESSIONS.md) · [Compliance](docs/COMPLIANCE.md) · [Accuracy](docs/ACCURACY.md) | Each feature in depth |
 | [Operations](docs/OPERATIONS.md) | Logs to watch, alerts, re-running reviews, budgets |
 | [Pilot](docs/PILOT.md) | A two-week pilot with one team: setup, what to measure, what to ask |
 | [Pricing](docs/PRICING.md) · [Licensing](docs/LICENSING.md) · [Marketplace](docs/MARKETPLACE.md) | Cost per review, price, Paid via Atlassian, listing |

@@ -92,7 +92,7 @@ export function AdminPage({ api, section }: { api: AdminApi; /** Open on the tab
     budgets: () => p && <Budgets {...p} />,
     incidents: () => p && <Incidents key={`i-${dto!.saved}`} {...p} />,
     'warn-only': () => p && <WarnOnly api={api} policy={p.policy} onChanged={onSaved} />,
-    notifications: () => p && <Notifications api={api} ops={dto!.ops} digest={dto!.digest} />,
+    notifications: () => p && <Notifications api={api} ops={dto!.ops} digest={dto!.digest} projects={p.policy.enabledProjects} />,
     suppressions: () => <Suppressions api={api} />,
     runs: () => <Runs api={api} />,
     keys: () => <Keys api={api} />,
