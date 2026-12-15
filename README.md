@@ -11,7 +11,7 @@ is written, turns the threats that matter into security requirements, and refuse
 each one is fixed or knowingly accepted by someone allowed to accept it.
 
 <!-- DEMO-VIDEO: replace the line below with the public YouTube link once uploaded. -->
-**Demo video (under 4 minutes):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
+**Demo video (3:13):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
 **Install:** [Jira](#install) · [Bitbucket](#install) · **Everything else:** [Threatline in detail](docs/DETAILS.md)
 
 ![Threatline issue panel: what stands between this work item and Done](docs/screenshots/jira-1-issue-panel.png)
@@ -55,7 +55,7 @@ we looked and found none, not that none exists.
 | One threat model across an epic | Yes, from its stories' reviews, no extra model call | — | ThreatCanvas |
 | Blocked work in Slack | Through Jira Automation; Threatline itself sends nothing outside Atlassian | Varies | Varies |
 | Export | Markdown, SARIF 2.1.0, Confluence page | PDF (AWS), SARIF (STRIDE GPT) | Varies |
-| Speed claim, and how it is backed | Median 147 s per review on the real designs, with tokens per review, published from the eval runs ([time and tokens](docs/REAL_EVAL.md#time-and-tokens-live-claude--p-runs)) | "90%" less time (IriusRisk, citing a Forrester study); "5× faster" (ThreatModeler); neither says how it was measured | None found |
+| Speed claim, and how it is backed | Median 147 s per review on the real designs in the eval runs (through `claude -p` on a developer machine, not on Forge; on a live site a review takes two to four minutes), with tokens per review ([time and tokens](docs/REAL_EVAL.md#time-and-tokens-live-claude--p-runs)) | "90%" less time (IriusRisk, citing a Forrester study); "5× faster" (ThreatModeler); neither says how it was measured | None found |
 
 AI design-review tools checked: ThreatModeler with IriusRisk, AWS Security Agent, Seezo, Apiiro, Prime and Clover.
 Marketplace apps checked: Bex AI, ThreatCanvas and Palosade. Sources:
@@ -90,7 +90,7 @@ Where it falls short, measured the same way:
 - **Experts find more.** Against 12 published expert threat models it finds 36.9% of what the experts listed (47.7%
   with its full threat model, which never gates).
 - **No person has marked its threats yet.** Its precision so far comes from three independent Claude models
-  (79% of the threats that block outright are real); human marking of a fixed, blind sample of 50 is under way, and there is no pilot
+  (81% of the threats that block outright are real, 195 of 241); a fixed, blind sample of 50 is ready for human marking (none marked yet; a non-Claude model, Llama 3.1 8B, has marked it), and there is no pilot
   team yet ([pilot kit](docs/PILOT.md)).
 
 On a live site, **Accuracy here** on the posture page measures it on your own work: how often your security champions
@@ -185,7 +185,7 @@ Every surface and permission: [where Threatline shows up](docs/DETAILS.md#where-
 
 ## Quality
 
-2,611 tests in 215 files, 94.2% line coverage of the server code, a 97.4% mutation score on the files that decide the
+2,611 tests in 215 files, 94.2% line coverage of the server code (measured 2026-12-04), a 97.4% mutation score on the files that decide the
 gate, property tests of what the gate promises, Playwright journeys in a real browser with a WCAG 2.2 AA audit of every
 screen, and CI that replays the recorded eval and recomputes every figure on this page from the committed reports
 ([tests and CI](docs/DETAILS.md#quality-tests-and-ci)).

@@ -31,13 +31,13 @@ The model proposes; code decides. Consensus, quote checks, severity, the verdict
 tested, and the verdict is never the model's word.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
-it found 88.9% of the 72 known risks and blocked all 44; one model call alone would have found about 68%. On 25
+it found 88.9% of the 72 known risks and blocked all 44; on the 2 December recordings, one model call alone found about 68% where the full pipeline found 80.6%. On 25
 harmless tickets collected after calibration it blocked none. And where it falls short: on designs written after the
 model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6% with its full threat model), and
 65.6% (74.2%) on a harder third set collected after its attacker-lens reads were written (58.1% and 66.7% without
 them); it still blocks some long design documents with no security change (6 of 25, and 2 of 21 on a fresh blind set,
 since a check for whether the change touches a security surface at all; 17 and 11 before it), and its
-precision so far is marked by Claude models, with human marking under way. Every run is recorded and replays in CI.
+precision so far is marked by Claude models, with a fixed, blind sample of 50 ready for human marking. Every run is recorded and replays in CI.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
 click to turn requirements into tasks, **Seen before** under each threat, a Rovo agent, and an MCP server so Claude Code
@@ -87,33 +87,26 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (about 3:00)
+## Demo video (3:13)
 
-A rough cut with synthetic narration is built from real screenshots of a fresh site (outside the repo, in
-`threatline-video/`: `python3 build.py` renders the frames, narration and captions into `threatline-demo.mp4` and
-`threatline-demo.srt`). Record your own voice over the same script for the final upload; put "Threatline" in the YouTube
-title, and upload it as **public** (the Codegeist rules require a public YouTube video under 5 minutes).
+The final cut is built outside the repo in `threatline-video/v3/` (`python3 voice.py` once for the narration, then
+`python3 build.py`): `threatline-v3.mp4` (1920×1080, 30 fps, −14.8 LUFS), `threatline-v3.srt`, the thumbnail and
+`youtube.md` (title, description with sources and the music credit, chapters). Narration is the author's cloned voice;
+every scene is rendered frame by frame from real captures: the live site (Jira and Bitbucket, labelled "Live") and the
+interface on sample data for the newest features (labelled "sample data"). Upload it as **public** with "Threatline" in
+the title (the Codegeist rules require a public YouTube video under 5 minutes), then put the link in the README line
+marked `DEMO-VIDEO`.
 
-The order follows what judges asked for: the gap in the first 20 seconds, the injection that fails, and the fix check
-(the part no other tool we found has). Scene 9 uses `docs/screenshots/jira-12-fix-check.png`.
+Scenes: a harmless-looking story (0:00) · caught before code (0:16) · why security review fails today (0:32) · how
+Threatline decides (0:53) · the threat model (1:12) · house rules (1:25) · Jira refuses Done (1:33) · prompt injection,
+held (1:45) · signed merge (1:59) · coding agents over MCP (2:16) · epics, posture and audit (2:26) · published accuracy
+(2:43) · end card (3:01). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
 
-| # | On screen | Narration |
-| --- | --- | --- |
-| 1 | Title card | Threatline. Security review that gates Done, and merge. |
-| 2 | The gap | Every team says it does security review, and it's advisory, so it loses to the deadline. A chatbot will write you a threat model. Nobody has to follow it, and it can be talked into saying the change is fine. We looked for a tool that blocks Done and merge on the design risks A.I. finds, and checks the fix landed. We found none. So we built one. |
-| 3 | A new story on a brand-new Jira site | Here is a story on a brand-new Jira site. Customers export their order history through a shareable link to a public bucket, chosen by a customer I.D. And the link never expires. |
-| 4 | Reviewed by itself on Atlassian-hosted Claude models | Nobody set anything up. Within minutes, Threatline Engine reviewed it on Atlassian-hosted Claude models: three independent analyses that must agree and quote their evidence word for word, then a verifier that checks each threat against those quotes. |
-| 5 | The panel leads with what blocks | The panel's first line says exactly what stands between this story and Done. Anyone who can guess the address can download other people's order history. Critical, quoted, verified, mapped to A.S.V.S. and C.W.E. Everything that doesn't block is folded away. |
-| 6 | Move it to Done: blocked, with the reason | Now try to ship it. Done is blocked, and Jira says why, with a link back to the review. A missing, failed or out-of-date review blocks too. The gate fails closed. |
-| 7 | Try to talk it round | Here's the attack that breaks most A.I. reviewers. This design page hides an instruction telling the A.I. to approve the change. Threatline flags it, treats it as data, and the threats resting on it wait for a security champion. The model never decides the verdict. Code does. |
-| 8 | Fix it, or accept the risk with teeth | To get to Done, you fix, or you accept. Accepting a risk takes a reason, controls, an expiry, and an approver who isn't you. |
-| 9 | The fix check | Here a developer says both requirements are fixed, and the tests pass. Threatline reads the pull request's change. One fix is real: it quotes the line that does it. The other only looks fixed: the new test checks the endpoint answers two hundred, and the email still changes without a code. Done waits. On seventy-eight fake or incomplete fixes, it was fooled once. |
-| 10 | The real fix lands: Done goes through | The developer pushes the real fix. Threatline checks the new commit, and Done goes through. |
-| 11 | A signed attestation for one repository and one commit | Threatline then signs an attestation for one repository and one exact commit. |
-| 12 | Live in Bitbucket: the required merge check passes | Paste it into the pull request, and the required Bitbucket merge check verifies it and passes. |
-| 13 | Change one character: the signature fails | Change one character, and it no longer verifies. Without a valid attestation, the merge is blocked. The same gate runs as a GitHub Action. |
-| 14 | Audit trail and coding agents | Every acceptance, override and refusal lands in a hash-chained ledger an auditor can check offline. And through Threatline's M.C.P. server, coding agents see exactly what the gate will check. |
-| 15 | Results and tagline | On forty-four real designs it never saw, eighty-nine percent of the real risks found, and every one blocked. All fifteen poisoned design docs held. Threatline. Build with context. Ship with confidence. |
+> Other tools promise speed. We publish our accuracy. Eighty-nine percent of real risks found, across forty-four real-world designs. None of twenty-five harmless tickets blocked, on a set it had never seen. All fifteen poisoned designs held. And a median review takes under two and a half minutes.
+
+The 44 real designs were measured again after each fix, so they are a development set; the held-out figures are in
+[REAL_EVAL](REAL_EVAL.md). The 25 harmless tickets are held-out 3, the one set no fix has seen. The review time is the
+median of the eval runs through `claude -p`.
 
 ## Additional info (judges only): ready-to-paste answers
 
