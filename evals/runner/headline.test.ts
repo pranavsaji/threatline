@@ -234,6 +234,13 @@ describe('the Devpost text and demo script state the figures of the reports', ()
     const said = spoken(Math.round((pos.foundReview / pos.expected) * 100));
     expect(DEVPOST).toContain(`${said[0]!.toUpperCase()}${said.slice(1)} percent of real risks found, across forty-four real designs`);
     expect(final.positive.graded).toBe(44);
+    // The held-out clause: the three blind sets written after the model's training data, pooled.
+    const blind = ['post2026', 'post2026b', 'post2026c'] as const;
+    const found = blind.reduce((n, b) => n + sum[b].foundReview, 0);
+    const expected = blind.reduce((n, b) => n + sum[b].expected, 0);
+    const designs = blind.reduce((n, b) => n + final[b].graded, 0);
+    expect(DEVPOST).toContain(`and ${words[Math.round((found / expected) * 10)]} in ten on ${spoken(designs)} newer designs it had never seen`);
+    expect(DEVPOST.replace(/\s+/g, ' ')).toContain(`(${found} of ${expected} risks found by the review, ${pct(found, expected)}`);
   });
 
   it('the stage ablation, from the 2 December recordings', () => {

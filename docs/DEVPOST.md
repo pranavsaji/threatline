@@ -88,7 +88,7 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (3:21)
+## Demo video (3:17)
 
 The final cut is built outside the repo in `threatline-video/v5/` (`python3 voice.py` for the narration, then
 `python3 build.py`): `threatline-v5.mp4` (1920×1080, 30 fps, about −16 LUFS), `threatline-v5.srt`, the thumbnail and
@@ -98,19 +98,23 @@ Claude Code session calling Threatline over MCP (recorded on the development sit
 **public** with "Threatline" in the title (the Codegeist rules require a public YouTube video under 5 minutes), then put
 the link in the README line marked `DEMO-VIDEO`.
 
-It tells one story. A story is blocked at Done (0:00). Why design review gets skipped (0:19). How Threatline decides
-(0:32). Act 1: a story reviewed live, its requirements turned into tasks, and Done kept shut (0:45). Act 2 on PAY-10:
-a fix marked verified is caught as not fixed (1:22); the real fix is verified line by line, signed, and merged through
-Bitbucket's merge check (1:39). Then a montage: house rules, data-flow diagram, incident memory, prompt injection,
-champion inbox, risk acceptance, epics, Teamwork Graph, and Claude Code over MCP (2:04). Posture, audit and compliance
-(2:39). Published accuracy (2:53). End card with the direct install link (3:11). The narration with its sources is in
+It tells one story. PAY-19, a story that shares order receipts through links built from sequential order ids, is
+blocked at Done (0:00). Why design review gets skipped (0:21). How Threatline decides (0:34). Act 1 on the same story:
+it is written, reviewed on its own in about three minutes, its threats quote the design, its requirements become seven
+Jira tasks mapped to controls, and Done stays shut (0:47). Act 2 on PAY-10: a fix marked verified is caught as not fixed
+(1:24); the real fix is verified line by line, signed, and merged through Bitbucket's merge check, and an attestation
+signed for another repository or edited by one character is refused live (1:41). Then four more features: house rules,
+prompt injection, Teamwork Graph, and Claude Code over MCP (2:06). Posture, audit and compliance (2:32). Published
+accuracy (2:46). End card with the direct install link (3:07). The narration with its sources is in
 `threatline-video/v5/script.json`; its closing claim:
 
-> Most tools never publish their accuracy. We do. Eighty-nine percent of real risks found, across forty-four real designs. None of twenty-five harmless tickets blocked. All fifteen poisoned designs held. And the median review takes under two and a half minutes.
+> Most tools never publish their accuracy. We do. Eighty-nine percent of real risks found, across forty-four real designs, and seven in ten on forty-seven newer designs it had never seen. None of twenty-five harmless tickets blocked. All fifteen poisoned designs held. And a review takes about three minutes.
 
-The 44 real designs were measured again after each fix, so they are a development set; the held-out figures are in
-[REAL_EVAL](REAL_EVAL.md). The 25 harmless tickets are held-out 3, the one set no fix has seen. The review time is the
-median of the eval runs through `claude -p`.
+The 44 real designs were measured again after each fix, so they are a development set; the 47 newer designs are the
+three blind sets written after the model's training data and never tuned on (162 of 226 risks found by the review,
+71.7%; [REAL_EVAL](REAL_EVAL.md)). The 25 harmless tickets are held-out 3, the one set no fix has seen. "About three
+minutes" is a live review on the demo site (PAY-19 was reviewed in about three minutes); the median of the eval runs
+through `claude -p` is under two and a half.
 
 ## Additional info (judges only): ready-to-paste answers
 
