@@ -88,7 +88,7 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (3:12)
+## Demo video (3:00)
 
 The final cut is built outside the repo in `threatline-video/v5/` (`python3 voice.py` for the narration, then
 `python3 build.py`): `threatline-v5.mp4` (1920×1080, 30 fps, about −16 LUFS), `threatline-v5.srt`, the thumbnail and
@@ -99,15 +99,15 @@ Claude Code session calling Threatline over MCP (recorded on the development sit
 the link in the README line marked `DEMO-VIDEO`.
 
 It tells one story. PAY-19, a story that shares order receipts through links built from sequential order ids, is
-blocked at Done (0:00). Why design review gets skipped (0:21). How Threatline decides (0:34). Act 1 on the same story:
+blocked at Done (0:00). Why design review gets skipped (0:21). How Threatline decides (0:26). Act 1 on the same story:
 it is written, reviewed on its own in about three minutes, its threats quote the design, its requirements become seven
-Jira tasks mapped to controls, and Done stays shut (0:47). Act 2 stays on PAY-19: the requirements are marked verified
-against a pull request that only encodes the order number, and the fix check says not fixed (1:24); the real fix (a random
+Jira tasks mapped to controls, and Done stays shut (0:32). Act 2 stays on PAY-19: the requirements are marked verified
+against a pull request that only encodes the order number, and the fix check says not fixed (1:09); the real fix (a random
 token, private headers, a redacted view) shows the line that fixes each requirement, Threatline signs an attestation for
 that commit, Bitbucket's merge check refuses the sensitive files until the attestation is in the pull request, then passes,
-the pull request merges, and Jira moves PAY-19 to Done (1:41). Attestations signed for another repository or edited by one
-character are refused live (2:10). Two more features: prompt injection held, and Claude Code over MCP (2:15). Audit
-ledger and compliance export (2:30). Published accuracy (2:41). End card with the direct install link (3:02). The narration with its sources is in
+the pull request merges, and Jira moves PAY-19 to Done (1:27). Attestations signed for another repository or edited by one
+character are refused live (1:56). Two more features: prompt injection held, and Claude Code over MCP (2:01). Audit
+ledger and compliance export (2:16). Published accuracy, including that long design documents are still sometimes blocked wrongly (2:26). End card with the direct install link (2:51). The narration with its sources is in
 `threatline-video/v5/script.json`; its closing claim:
 
 > Most tools never publish their accuracy. We do. Eighty-nine percent of real risks found, across forty-four real designs, and seven in ten on forty-seven newer designs it had never seen. None of twenty-five harmless tickets blocked. All fifteen poisoned designs held. And a review takes about three minutes.
