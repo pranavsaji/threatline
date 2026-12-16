@@ -1,7 +1,8 @@
 # Threatline
 
 ![tests](https://img.shields.io/badge/tests-2%2C611%20passing-brightgreen)
-![real-world recall](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-88.9%25-blue)
+![real-world recall, development set](https://img.shields.io/badge/real--world%20recall%20%2844%20real%20designs%29-88.9%25-blue)
+![held-out recall](https://img.shields.io/badge/held--out%20recall%20%2847%20unseen%20designs%29-71.7%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
 **Security review that gates Done and merge.**
