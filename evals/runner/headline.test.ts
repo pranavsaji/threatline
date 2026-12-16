@@ -232,7 +232,7 @@ describe('the Devpost text and demo script state the figures of the reports', ()
     expect(neutral?.slice(1)).toEqual([`${sum.neutral.blocked}`, `${final.neutral.graded}`, `${sum.neutral2.blocked}`, `${final.neutral2.graded}`]);
     expect(DEVPOST).toContain(`real designs said ${recall}`);
     const said = spoken(Math.round((pos.foundReview / pos.expected) * 100));
-    expect(DEVPOST).toContain(`${said[0]!.toUpperCase()}${said.slice(1)} percent of real risks found, across forty-four real-world designs`);
+    expect(DEVPOST).toContain(`${said[0]!.toUpperCase()}${said.slice(1)} percent of real risks found, across forty-four real designs`);
     expect(final.positive.graded).toBe(44);
   });
 

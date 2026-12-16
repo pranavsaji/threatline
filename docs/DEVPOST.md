@@ -88,22 +88,25 @@ never could, because every case in it had a threat.
 Marketplace listing, Teamwork Graph memory of incidents and postmortems from connected tools, and the fix check's
 suggested changes opened as pull requests on request.
 
-## Demo video (3:19)
+## Demo video (3:21)
 
-The final cut is built outside the repo in `threatline-video/v3/` (`python3 voice.py` once for the narration, then
-`python3 build.py`): `threatline-v3.mp4` (1920×1080, 30 fps, −14.8 LUFS), `threatline-v3.srt`, the thumbnail and
-`youtube.md` (title, description with sources and the music credit, chapters). Narration is the author's cloned voice;
-every scene is rendered frame by frame from real captures: the live site (Jira and Bitbucket, labelled "Live") and the
-interface on sample data for the newest features (labelled "sample data"). Upload it as **public** with "Threatline" in
-the title (the Codegeist rules require a public YouTube video under 5 minutes), then put the link in the README line
-marked `DEMO-VIDEO`.
+The final cut is built outside the repo in `threatline-video/v5/` (`python3 voice.py` for the narration, then
+`python3 build.py`): `threatline-v5.mp4` (1920×1080, 30 fps, about −16 LUFS), `threatline-v5.srt`, the thumbnail and
+`youtube.md` (title, description with sources and the music credit, chapters). Narration is the author's cloned voice.
+All product footage is screen-recorded live: Jira Cloud and Bitbucket Cloud on the threatline-demo site, and a real
+Claude Code session calling Threatline over MCP (recorded on the development site, labelled as such). Upload it as
+**public** with "Threatline" in the title (the Codegeist rules require a public YouTube video under 5 minutes), then put
+the link in the README line marked `DEMO-VIDEO`.
 
-Scenes: a harmless-looking story (0:00) · caught before code (0:14) · why security review fails today (0:28) · how
-Threatline decides (0:47) · the threat model (1:04) · house rules (1:15) · Jira refuses Done (1:22) · prompt injection,
-held (1:33) · the fix check: a fake fix caught (1:45) · signed merge (2:09) · coding agents over MCP (2:25) · epics,
-posture and audit (2:33) · published accuracy (2:49) · end card (3:09). The narration with its sources is in `threatline-video/v3/script.json`; its closing claim:
+It tells one story. A story is blocked at Done (0:00). Why design review gets skipped (0:19). How Threatline decides
+(0:32). Act 1: a story reviewed live, its requirements turned into tasks, and Done kept shut (0:45). Act 2 on PAY-10:
+a fix marked verified is caught as not fixed (1:22); the real fix is verified line by line, signed, and merged through
+Bitbucket's merge check (1:39). Then a montage: house rules, data-flow diagram, incident memory, prompt injection,
+champion inbox, risk acceptance, epics, Teamwork Graph, and Claude Code over MCP (2:04). Posture, audit and compliance
+(2:39). Published accuracy (2:53). End card with the direct install link (3:11). The narration with its sources is in
+`threatline-video/v5/script.json`; its closing claim:
 
-> Other tools promise speed. We publish our accuracy. Eighty-nine percent of real risks found, across forty-four real-world designs. None of twenty-five harmless tickets blocked, on a set it had never seen. All fifteen poisoned designs held. And a median review takes under two and a half minutes.
+> Most tools never publish their accuracy. We do. Eighty-nine percent of real risks found, across forty-four real designs. None of twenty-five harmless tickets blocked. All fifteen poisoned designs held. And the median review takes under two and a half minutes.
 
 The 44 real designs were measured again after each fix, so they are a development set; the held-out figures are in
 [REAL_EVAL](REAL_EVAL.md). The 25 harmless tickets are held-out 3, the one set no fix has seen. The review time is the
