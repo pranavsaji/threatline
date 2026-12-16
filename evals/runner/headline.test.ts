@@ -140,6 +140,11 @@ describe('the README and docs/DETAILS.md state the figures of the reports', () =
   it('the real-world badge and the summary sentences', () => {
     const recall = pct(pos.foundReview, pos.expected);
     expect(README).toContain(`real--world%20recall%20%28${final.positive.graded}%20real%20designs%29-${recall.replace('%', '%25')}-blue`);
+    const blindSets = ['post2026', 'post2026b', 'post2026c'] as const;
+    const blindFound = blindSets.reduce((n, b) => n + sum[b].foundReview, 0);
+    const blindExpected = blindSets.reduce((n, b) => n + sum[b].expected, 0);
+    const blindDesigns = blindSets.reduce((n, b) => n + final[b].graded, 0);
+    expect(README).toContain(`held--out%20recall%20%28${blindDesigns}%20unseen%20designs%29-${pct(blindFound, blindExpected).replace('%', '%25')}-blue`);
     const proves = /On \*\*real\*\* designs it did not write: ([\d.]+%) of (\d+) risks [^,]+, every one of the (\d+) blocked; on short harmless tickets held out from tuning, (\d+) of (\d+) blocked outright in each of the two newest sets/.exec(README);
     expect(proves?.slice(1)).toEqual([recall, `${pos.expected}`, `${pos.blocked}`, `${sum.heldout2.blockedOutright}`, `${final.heldout2.graded}`]);
     // "in each": the two newest harmless sets block the same number outright.
