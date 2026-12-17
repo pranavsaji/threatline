@@ -31,15 +31,11 @@ The model proposes; code decides. Consensus, quote checks, severity, the verdict
 tested, and the verdict is never the model's word.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
-it found 88.9% of the 72 known risks and blocked all 44; on the 2 December recordings, one model call alone found about 68% where the full pipeline found 80.6%. On 25
-harmless tickets collected after calibration it blocked none. And where it falls short: on designs written after the
-model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6% with its full threat model), and
-65.6% (74.2%) on a harder third set collected after its attacker-lens reads were written (58.1% and 66.7% without
-them); it still blocks some long design documents with no security change (6 of 25, and 2 of 21 on a fresh blind set,
-since a check for whether the change touches a security surface at all; 17 and 11 before it), and its
-precision so far is marked by Claude models (OpenAI's GPT-5.5, marking a blind sample of 50, agrees: 16 of 20 blocking
-threats real, as the Claude markers found; the author, marking the same 50 by hand, found 18 of 20; an outside
-reviewer's marks are next). Every run is recorded and replays in CI.
+it found 88.9% of the 72 known risks; on 47 designs written after the model's training data, held out and run once, it
+finds 71.7%. It blocked none of 25 short harmless tickets, but still blocks some long design documents with no
+security change (6 of 25). Of the threats that block, 80-90% are real by three markers: Claude models, OpenAI's
+GPT-5.5 marking blind (16 of 20), and the author by hand (18 of 20); an outside reviewer's marks are next. Every run
+is recorded and replays in CI; the full numbers are in docs/REAL_EVAL.md.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
 click to turn requirements into tasks, **Seen before** under each threat, a Rovo agent, and an MCP server so Claude Code
@@ -95,9 +91,8 @@ The final cut is built outside the repo in `threatline-video/v5/` (`python3 voic
 `python3 build.py`): `threatline-v5.mp4` (1920×1080, 30 fps, about −16 LUFS), `threatline-v5.srt`, the thumbnail and
 `youtube.md` (title, description with sources and the music credit, chapters). Narration is the author's cloned voice.
 All product footage is screen-recorded live: Jira Cloud and Bitbucket Cloud on the threatline-demo site, and a real
-Claude Code session calling Threatline over MCP (recorded on the development site, labelled as such). Upload it as
-**public** with "Threatline" in the title (the Codegeist rules require a public YouTube video under 5 minutes), then put
-the link in the README line marked `DEMO-VIDEO`.
+Claude Code session calling Threatline over MCP (recorded on the development site, labelled as such). It is public on
+YouTube: https://www.youtube.com/watch?v=U8euhc9-CL0 (the Codegeist rules require a public video under 5 minutes).
 
 It tells one story. PAY-19, a story that shares order receipts through links built from sequential order ids, is
 blocked at Done (0:00). Why design review gets skipped (0:21). How Threatline decides (0:26). Act 1 on the same story:
