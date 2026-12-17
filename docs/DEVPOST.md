@@ -31,15 +31,11 @@ The model proposes; code decides. Consensus, quote checks, severity, the verdict
 tested, and the verdict is never the model's word.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
-it found 88.9% of the 72 known risks and blocked all 44; on the 2 December recordings, one model call alone found about 68% where the full pipeline found 80.6%. On 25
-harmless tickets collected after calibration it blocked none. And where it falls short: on designs written after the
-model's training data it finds 74.6% and 77.1% on two blind sets (84.1% and 88.6% with its full threat model), and
-65.6% (74.2%) on a harder third set collected after its attacker-lens reads were written (58.1% and 66.7% without
-them); it still blocks some long design documents with no security change (6 of 25, and 2 of 21 on a fresh blind set,
-since a check for whether the change touches a security surface at all; 17 and 11 before it), and its
-precision so far is marked by Claude models (OpenAI's GPT-5.5, marking a blind sample of 50, agrees: 16 of 20 blocking
-threats real, as the Claude markers found; the author, marking the same 50 by hand, found 18 of 20; an outside
-reviewer's marks are next). Every run is recorded and replays in CI.
+it found 88.9% of the 72 known risks; on 47 designs written after the model's training data, held out and run once, it
+finds 71.7%. It blocked none of 25 short harmless tickets, but still blocks some long design documents with no
+security change (6 of 25). Of the threats that block, 80-90% are real by three markers: Claude models, OpenAI's
+GPT-5.5 marking blind (16 of 20), and the author by hand (18 of 20); an outside reviewer's marks are next. Every run
+is recorded and replays in CI; the full numbers are in docs/REAL_EVAL.md.
 
 **Where you already look:** a Security gate label beside every work item, one comment when the review settles, one
 click to turn requirements into tasks, **Seen before** under each threat, a Rovo agent, and an MCP server so Claude Code

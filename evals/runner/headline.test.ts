@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { productionReplay, RESULTS } from './gates.js';
-import { ablation, REAL_SETS, runRealEval, summarizeReal, wilson, type RealReport, type RealSet } from './real.js';
+import { ablation, REAL_SETS, runRealEval, summarizeReal, wilson, type RealReport } from './real.js';
 import type { EvalReport } from './run.js';
 import { runEval } from './run.js';
 
@@ -224,26 +224,22 @@ describe('the Devpost text and demo script state the figures of the reports', ()
   const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
   /** 85 → "eighty-five", as the narration says it. */
   const spoken = (n: number) => (n % 10 ? `${tens[Math.floor(n / 10)]}-${words[n % 10]}` : tens[n / 10]!);
-  const review = (s: RealSet) => pct(sum[s].foundReview, sum[s].expected);
-  const fullModel = (s: RealSet) => pct(sum[s].found, sum[s].expected);
 
   it('the results paragraph, "what we learned" and the closing line of the script', () => {
     const recall = pct(pos.foundReview, pos.expected);
-    const measured = /On (\d+) real designs \(Kubernetes proposals, and features that later got a CVE\)\s+it found ([\d.]+%) of the (\d+) known risks and blocked all (\d+); on the 2 December recordings, one model call alone found about (\d+)%/.exec(DEVPOST);
-    expect(measured?.slice(1)).toEqual([`${final.positive.graded}`, recall, `${pos.expected}`, `${pos.blocked}`, `${Math.round((ablation(beforeFullModel.positive).singleRun / pos.expected) * 100)}`]);
-    const held = /it finds ([\d.]+%) and ([\d.]+%) on two blind sets \(([\d.]+%) and ([\d.]+%) with its full threat model\)/.exec(DEVPOST.replace(/\s+/g, ' '));
-    expect(held?.slice(1)).toEqual([review('post2026'), review('post2026b'), fullModel('post2026'), fullModel('post2026b')]);
-    const neutral = /long design documents with no security change \((\d+) of (\d+), and (\d+) of (\d+) on a fresh blind set/.exec(DEVPOST.replace(/\s+/g, ' '));
-    expect(neutral?.slice(1)).toEqual([`${sum.neutral.blocked}`, `${final.neutral.graded}`, `${sum.neutral2.blocked}`, `${final.neutral2.graded}`]);
-    expect(DEVPOST).toContain(`real designs said ${recall}`);
-    const said = spoken(Math.round((pos.foundReview / pos.expected) * 100));
-    expect(DEVPOST).toContain(`${said[0]!.toUpperCase()}${said.slice(1)} percent of real risks found, across forty-four real designs`);
-    expect(final.positive.graded).toBe(44);
     // The held-out clause: the three blind sets written after the model's training data, pooled.
     const blind = ['post2026', 'post2026b', 'post2026c'] as const;
     const found = blind.reduce((n, b) => n + sum[b].foundReview, 0);
     const expected = blind.reduce((n, b) => n + sum[b].expected, 0);
     const designs = blind.reduce((n, b) => n + final[b].graded, 0);
+    const measured = /On (\d+) real designs \(Kubernetes proposals, and features that later got a CVE\) it found ([\d.]+%) of the (\d+) known risks; on (\d+) designs written after the model's training data, held out and run once, it finds ([\d.]+%)/.exec(DEVPOST.replace(/\s+/g, ' '));
+    expect(measured?.slice(1)).toEqual([`${final.positive.graded}`, recall, `${pos.expected}`, `${designs}`, pct(found, expected)]);
+    const neutral = /long design documents with no security change \((\d+) of (\d+)\)/.exec(DEVPOST.replace(/\s+/g, ' '));
+    expect(neutral?.slice(1)).toEqual([`${sum.neutral.blocked}`, `${final.neutral.graded}`]);
+    expect(DEVPOST).toContain(`real designs said ${recall}`);
+    const said = spoken(Math.round((pos.foundReview / pos.expected) * 100));
+    expect(DEVPOST).toContain(`${said[0]!.toUpperCase()}${said.slice(1)} percent of real risks found, across forty-four real designs`);
+    expect(final.positive.graded).toBe(44);
     expect(DEVPOST).toContain(`and ${words[Math.round((found / expected) * 10)]} in ten on ${spoken(designs)} newer designs it had never seen`);
     expect(DEVPOST.replace(/\s+/g, ' ')).toContain(`(${found} of ${expected} risks found by the review, ${pct(found, expected)}`);
   });
