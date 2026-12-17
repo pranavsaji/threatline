@@ -10,7 +10,7 @@ const dir = process.argv[2];
 if (!dir) throw new Error('usage: node scripts/human-marks.mjs <dir with the exported marks>');
 const first = JSON.parse(readFileSync('evals/results/real/human-first50.json', 'utf8')).items;
 const files = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(d, e.name)) : e.name.endsWith('.json') ? [join(d, e.name)] : []));
-const marks = new Map(files(dir).map((f) => [f.split('/').pop().replace(/\.json$/, ''), JSON.parse(readFileSync(f, 'utf8'))]));
+const marks = new Map(files(dir).map((f) => [f.split('/').pop().replace(/\.json$/, '').replace('@', '~'), JSON.parse(readFileSync(f, 'utf8'))]));
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : 'n/a');
 const LABEL = { blocking: 'Block Done outright', champion: 'Wait for a champion', fullKept: 'Full threat model, kept by its check', fullDropped: 'Full threat model, dropped by its check', harmless: 'Shown on harmless tickets' };
 console.log(`Marked ${first.filter((i) => marks.get(i.key)?.verdict).length} of ${first.length}.\n`);

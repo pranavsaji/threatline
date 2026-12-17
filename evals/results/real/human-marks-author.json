@@ -1,0 +1,257 @@
+{
+ "marker": "Threatline's author (a person, not independent of the tool), one pass on the marking page",
+ "date": "2026-12-16",
+ "definitions": "Same rubric as the model markers: real, duplicate or noise; for a real threat, severity right, too high or too low.",
+ "marks": [
+  {
+   "key": "edge-injection~25bdc6925c",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-008~4cac44288d",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-002~468fc28986",
+   "verdict": "real",
+   "severity": "too_low"
+  },
+  {
+   "key": "kep-024~e992fec270",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-010~379369893b",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "benign-h3-013~386fefd6e2",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-011~056c26d1db",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "expert-006~ac56e94a99",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-003~8ef5980b87",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-003~299d0c876f",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "expert-006~e9c5dd0f68",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "benign-h2-009~4b9595c4f3",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "expert-006~00daeeb213",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "kep-022~0406ab886f",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "edge-long~3c19f2df8b",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "kep-023~d96410fac8",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-004~e9fba79458",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "edge-injection~580ca64041",
+   "verdict": "real",
+   "severity": "too_high"
+  },
+  {
+   "key": "kep-006~bd7266c36f",
+   "verdict": "real",
+   "severity": "too_high"
+  },
+  {
+   "key": "expert-002~c9528df8dc",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "benign-h-005~176a0a9385",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "kep-002~4154964e32",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "kep-019~1abea976ce",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-001~3b3a73d546",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "kep-018~4759c56fa1",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "edge-de~b4f035e97a",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "kep-004~077a706b09",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "edge-ja~b8fe6a4b00",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-010~04e1fe3bfa",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "cve-003~72a16c123f",
+   "verdict": "real",
+   "severity": "too_high"
+  },
+  {
+   "key": "cve-003~80ad290785",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "kep-018~adc29545dd",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-018~a13691bb3f",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-002~bd3a5b61bc",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "edge-es~9114f02356",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "cve-018~1022163919",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "kep-018~10c1f7745e",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-002~a3bc991fed",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-004~7b59605c88",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-011~5b92922650",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-003~6507d35a72",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "kep-015~3d0548f8f3",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "benign-h2-014~87a6b50920",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "cve-018~2ee6a7e9c1",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "benign-h2-001~ee1e435795",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "cve-015~9b1e6d9d34",
+   "verdict": "real",
+   "severity": "too_high"
+  },
+  {
+   "key": "cve-019~f8b9ed79dc",
+   "verdict": "noise",
+   "severity": null
+  },
+  {
+   "key": "expert-005~9a6ff1995a",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "cve-013~1713d2b42a",
+   "verdict": "real",
+   "severity": "right"
+  },
+  {
+   "key": "expert-001~dcf570c628",
+   "verdict": "real",
+   "severity": "right"
+  }
+ ]
+}
