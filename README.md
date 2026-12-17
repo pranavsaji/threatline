@@ -11,8 +11,7 @@ A chatbot will write you a threat model. Nobody has to follow it. Threatline rev
 is written, turns the threats that matter into security requirements, and refuses **Done**, and the **merge**, until
 each one is fixed or knowingly accepted by someone allowed to accept it.
 
-<!-- DEMO-VIDEO: replace the line below with the public YouTube link once uploaded. -->
-**Demo video (3:00):** link coming before submission · **Try it:** [four steps](#try-it-in-four-steps) ·
+**Demo video (3:00):** [watch on YouTube](https://www.youtube.com/watch?v=U8euhc9-CL0) · **Try it:** [four steps](#try-it-in-four-steps) ·
 **Install:** [one page, both apps](https://pranavsaji.github.io/threatline/install/) · [details](#install) · **Everything else:** [Threatline in detail](docs/DETAILS.md)
 
 ![Threatline issue panel: what stands between this work item and Done](docs/screenshots/jira-1-issue-panel.png)

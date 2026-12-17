@@ -91,9 +91,8 @@ The final cut is built outside the repo in `threatline-video/v5/` (`python3 voic
 `python3 build.py`): `threatline-v5.mp4` (1920×1080, 30 fps, about −16 LUFS), `threatline-v5.srt`, the thumbnail and
 `youtube.md` (title, description with sources and the music credit, chapters). Narration is the author's cloned voice.
 All product footage is screen-recorded live: Jira Cloud and Bitbucket Cloud on the threatline-demo site, and a real
-Claude Code session calling Threatline over MCP (recorded on the development site, labelled as such). Upload it as
-**public** with "Threatline" in the title (the Codegeist rules require a public YouTube video under 5 minutes), then put
-the link in the README line marked `DEMO-VIDEO`.
+Claude Code session calling Threatline over MCP (recorded on the development site, labelled as such). It is public on
+YouTube: https://www.youtube.com/watch?v=U8euhc9-CL0 (the Codegeist rules require a public video under 5 minutes).
 
 It tells one story. PAY-19, a story that shares order receipts through links built from sequential order ids, is
 blocked at Done (0:00). Why design review gets skipped (0:21). How Threatline decides (0:26). Act 1 on the same story:
