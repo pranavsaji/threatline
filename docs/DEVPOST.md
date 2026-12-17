@@ -4,15 +4,18 @@ Copy the sections below into the Devpost form. The demo script is for a video of
 
 ## Tagline
 
-Security review that gates Done and merge: AI threat models that quote their evidence, enforced by code the AI cannot
-talk past.
+AI security design review for every Jira story: threat models that quote the design, enforced at Done and merge by
+code the AI cannot talk past.
 
 ## Inspiration
 
-Every team says it does security review: a checklist in the ticket, a threat-model page nobody updates, a reviewer
-pinged the night before release. It is advisory, so it loses to the deadline. AI made it worse: a chatbot will write a
-threat model, but it invents risks, misses real ones, and can be talked into saying the change is fine. We wanted a
-review that is specific to the work, cites its evidence, and is enforced where work finishes: Done and the merge.
+A story says customers can share a receipt through a link built from the order number. It reads fine, it ships on
+Friday, and from then on anyone can read every customer's receipt by changing one number in the link. Nobody looked at
+the design, because nobody had to. Every team says it does security review: a checklist in the ticket, a threat-model
+page nobody updates, a reviewer pinged the night before release. It is advisory, so it loses to the deadline. AI made
+it worse: a chatbot will write a threat model, but it invents risks, misses real ones, and can be talked into saying
+the change is fine. We wanted a review that is specific to the work, cites its evidence, and is enforced where work
+finishes: Done and the merge.
 
 ## What it does
 
@@ -29,6 +32,10 @@ review that is specific to the work, cites its evidence, and is enforced where w
 
 The model proposes; code decides. Consensus, quote checks, severity, the verdict and both gates are deterministic and
 tested, and the verdict is never the model's word.
+
+**Against the obvious alternatives.** One model call, the obvious way to build this, finds 68% of the 72 known risks in
+44 real designs; Threatline's pipeline found 81% on the same recorded reviews, and finds 88.9% today. A gate that trusts
+the developer's "verified" passes all 78 fake or incomplete fixes in the fix-check set; Threatline's fix check passed 1.
 
 **Measured on designs we did not write.** On 44 real designs (Kubernetes proposals, and features that later got a CVE)
 it found 88.9% of the 72 known risks; on 47 designs written after the model's training data, held out and run once, it

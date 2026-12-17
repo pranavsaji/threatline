@@ -248,6 +248,10 @@ describe('the Devpost text and demo script state the figures of the reports', ()
     const a = ablation(beforeFullModel.positive);
     const whole = (k: number) => `${Math.round((k / a.expected) * 100)}%`;
     expect(DEVPOST).toContain(`what each Engine stage adds (2 December recordings): one run ${whole(a.singleRun)}, three runs ${whole(a.runs)}, with the gap check ${whole(a.runs + a.gap)}.`);
+    // The baseline sentence at the top of the README and in the Devpost story: one call against the pipeline, then today.
+    const baseline = `One model call, the obvious way to build this, finds ${whole(a.singleRun)} of the ${a.expected} known risks in ${final.positive.graded} real designs; Threatline's pipeline found ${whole(a.runs + a.gap)} on the same recorded reviews, and finds ${pct(pos.foundReview, pos.expected)} today.`;
+    expect(README.replace(/\s*\n>?\s*/g, ' ')).toContain(baseline);
+    expect(DEVPOST.replace(/\s+/g, ' ')).toContain(baseline);
   });
 });
 

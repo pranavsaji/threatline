@@ -5,7 +5,17 @@
 ![held-out recall](https://img.shields.io/badge/held--out%20recall%20%2847%20unseen%20designs%29-71.7%25-blue)
 ![egress](https://img.shields.io/badge/egress-none-informational)
 
-**Security review that gates Done and merge.**
+**AI security design review for every Jira story, enforced at Done and at merge.**
+
+A story says customers can share a receipt through a link built from the order number. It reads fine. It also means
+anyone could read every customer's receipt by changing one number in the link. Threatline finds that in the design,
+before a line of code: Done stays shut, a pull request that only encodes the order number is caught as a fake fix, and
+Bitbucket refuses the merge until the real fix is signed for its commit. That is PAY-19, the story in the demo video.
+
+> **Against the obvious alternatives.** One model call, the obvious way to build this, finds 68% of the 72 known risks
+> in 44 real designs; Threatline's pipeline found 81% on the same recorded reviews, and finds 88.9% today. A gate that
+> trusts the developer's "verified" passes all 78 fake or incomplete fixes in the fix-check set; Threatline's fix check
+> passed 1. ([real-world eval](docs/REAL_EVAL.md), [fix check](docs/FIX_CHECK.md))
 
 A chatbot will write you a threat model. Nobody has to follow it. Threatline reviews every Jira story's design when it
 is written, turns the threats that matter into security requirements, and refuses **Done**, and the **merge**, until
