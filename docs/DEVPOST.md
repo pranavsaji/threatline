@@ -141,13 +141,15 @@ Fields not listed here (submitter type, country, age, eligibility, employment, s
   12 actions, a reusable skill and an MCP server for coding agents. Forge SQL, KVS, secret storage and queues hold state; nothing egresses.
 - **Category:** Apps for Software Teams. **Why:** it changes how software teams ship: security requirements become part
   of Done and of the merge, in Jira and Bitbucket, where developers already work.
-- **Bonus prize (the form allows one):** recommended **Best Marketplace published app**: Threatline for Bitbucket was
-  submitted for listing on 2026-11-24 (give the Marketplace review ticket link); Threatline for Jira will be listed as
+- **Bonus prize (the form allows one):** **Best Marketplace published app** (chosen and submitted on 2026-12-16). The rules
+  accept an app "published to the Marketplace or submitted for listing", with either the listing link or the Marketplace
+  review ticket link. Threatline for Bitbucket was submitted for listing on 2026-11-24 (review ticket
+  http://go.atlassian.com/marketplace-support/ECOHELP-189315); Threatline for Jira will be listed as
   Paid via Atlassian after judging, because Marketplace accepts apps that require Jira and use Confluence only as paid
   apps. The MCP bonus is the most crowded (over a hundred public entries declare `rovo:mcp`). Alternative text for
   **Best app with Atlassian MCP**: Threatline's MCP tools close the loop for coding agents: Claude Code or
   Cursor read the requirements the gate checks, write the fix and its tests, mark each requirement verified with the
   pull request as evidence (ledgered), and fetch the signed merge attestation. Walkthrough: `docs/MCP.md`. The Rovo agent
-  also qualifies it for Best Agents. **If the Bitbucket listing is still pending on 2026-12-20**, claim the MCP bonus
-  with the text above instead: "submitted for listing" is weaker than a live listing.
+  also qualifies it for Best Agents. A pending listing is enough for the Marketplace bonus, so there is no reason to
+  switch.
 - **AI tools used:** Claude Code (Claude) for pair programming and the eval harness; Forge LLMs (Claude) inside the app.
