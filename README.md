@@ -80,7 +80,7 @@ On **real** designs it did not write: 88.9% of 72 risks from Kubernetes design p
 | Short harmless tickets held out from tuning (two sets of 25) | **0** blocked outright in each | Short tickets are where it is quiet |
 | Long design documents with no security change | **6 of 25** and **2 of 21** blocked | Where it is noisiest |
 | 12 published expert threat models | **36.9%** of what experts listed (47.7% with the full threat model) | Experts still find more |
-| Precision: threats that block outright | **81%** real (195 of 241), by three Claude markers; OpenAI's GPT-5.5, marking blind, agrees: 16 of 20 sampled | No person has marked them yet ([outside marks](docs/REAL_EVAL.md#a-third-party-models-marks-on-the-fixed-50-2026-12-14)) |
+| Precision: threats that block outright | **81%** real (195 of 241), by three Claude markers; on a blind sample of 20, OpenAI's GPT-5.5 finds 16 real and a person 18 | The person is Threatline's author, not an independent reviewer ([outside and human marks](docs/REAL_EVAL.md#a-persons-marks-on-the-fixed-50-2026-12-16)) |
 
 How each figure moved, fix by fix, and every run's raw output: [real-world eval](docs/REAL_EVAL.md). There is no pilot
 team yet ([pilot kit](docs/PILOT.md)).

@@ -717,13 +717,42 @@ evals/results/real/third-party-marks-openai.json` rebuilds the table). Every thr
 - **Severity: too high on 3 of the 28 it called real.** That contradicts Llama's 37 of 45 and is lower than the Claude
   consensus. Severity is still the figure the human marks should check first, but the outside evidence that it is
   overstated is now weak.
-- It is still a model. **Human marks: 0 of 50.**
+- It is still a model.
+
+## A person's marks on the fixed 50 (2026-12-16)
+
+The same 50, marked on the marking page by **Threatline's author**: a person, but not independent of the tool, in
+one pass. Same rubric, blind to the stratum and to every model's marks. Marks in
+`evals/results/real/human-marks-author.json`; `node scripts/third-party-compare.mjs
+evals/results/real/human-marks-author.json` rebuilds this table.
+
+| Stratum | Marked | Author: real | Noise | Severity too high (of real) | GPT-5.5: real | Claude consensus: real (where marked) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Block Done outright | 20 | **18 (90%)** | 2 | 0 of 18 | 16 of 20 | 16 of 20 (80%) |
+| Wait for a champion | 10 | 6 (60%) | 4 | 2 of 6 | 3 of 10 | 2 of 9 (22%) |
+| Full threat model, kept by its check | 8 | 8 (100%) | 0 | 2 of 8 | 7 of 8 | 3 of 5 (60%) |
+| Full threat model, dropped by its check | 7 | 3 (43%) | 4 | 0 of 3 | 2 of 7 | 1 of 5 (20%) |
+| Shown on harmless tickets | 5 | 1 (20%) | 4 | 0 of 1 | 0 of 5 | 0 of 5 (0%) |
+| **All 50** | 50 | **36 (72%)** | 14 | 4 of 36 | 28 of 50 | 22 of 44 (50%) |
+
+- **Blocking threats: 18 of 20 real**, against 16 of 20 for both GPT-5.5 and the Claude consensus. Three markers,
+  two of them models from different vendors and one a person, put the precision of what blocks at 80–90%.
+- **The strata sort the same way for every marker**: what blocks and what the full model's check keeps are mostly
+  real; what the check drops and what shows on harmless tickets mostly are not.
+- **Severity: right on 31 of the 36 called real**, too high on 4, too low on 1. With GPT-5.5's 3 of 28, the evidence
+  that Threatline overstates severity is now weak.
+- **The author is more lenient than the models overall** (72% real against 56% for GPT-5.5 and 50% for Claude). Real
+  or not agrees with GPT-5.5 on 40 of 50 (80%) and with the Claude consensus on 32 of 44 (73%); most disagreements are
+  threats the author called real and Claude called noise.
+- **Not independent.** The person who built the tool marked it, once. An outside security reviewer's marks on the same
+  50 are the next step; the page takes them as they are.
 
 ## Caveats
 
 - **The judge and the markers are models.** Recall is graded by `claude-sonnet-5`, precision marked by three models
   ([threat by threat](#threat-by-threat-how-many-of-the-threats-shown-are-real)), and the fixed 50 also by a model from
-  other vendors ([Llama 3.1 8B and GPT-5.5](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)); no person has marked these yet. The
+  other vendors ([Llama 3.1 8B and GPT-5.5](#a-third-party-models-marks-on-the-fixed-50-2026-12-14)). One person has marked
+  the fixed 50: Threatline's author, not an independent reviewer ([below](#a-persons-marks-on-the-fixed-50-2026-12-16)). The
   marking page now starts with a fixed, blind, stratified 50 (20 blocking outright, 10 waiting for a champion, 8 the
   full threat model's check kept, 7 it dropped, 5 on harmless tickets; `evals/results/real/human-first50.json`), and
   `node scripts/human-marks.mjs <exported marks>` scores them by stratum.
