@@ -143,8 +143,10 @@ Fields not listed here (submitter type, country, age, eligibility, employment, s
   of Done and of the merge, in Jira and Bitbucket, where developers already work.
 - **Bonus prize (the form allows one):** **Best Marketplace published app** (chosen and submitted on 2026-12-16). The rules
   accept an app "published to the Marketplace or submitted for listing", with either the listing link or the Marketplace
-  review ticket link. Threatline for Bitbucket was submitted for listing on 2026-11-24 (review ticket
-  http://go.atlassian.com/marketplace-support/ECOHELP-189315); Threatline for Jira will be listed as
+  review ticket link. Threatline for Bitbucket was submitted for listing on 2026-11-24; that review timed out on
+  2026-12-08, and after the security questionnaire, Privacy & Security tab and partner identity form were completed it
+  was resubmitted on 2026-12-20 (review ticket http://go.atlassian.com/marketplace-support/ECOHELP-200739, the link
+  on the Devpost form); Threatline for Jira will be listed as
   Paid via Atlassian after judging, because Marketplace accepts apps that require Jira and use Confluence only as paid
   apps. The MCP bonus is the most crowded (over a hundred public entries declare `rovo:mcp`). Alternative text for
   **Best app with Atlassian MCP**: Threatline's MCP tools close the loop for coding agents: Claude Code or
